@@ -13,6 +13,7 @@ local function chain(...) return table.concat({ ... }, " ;; ") end
 local CAT_KEYPRESS = chain(
     "/run WFT()",
     "/startattack",
+    "/cast [harm,nodead] Skull Bash",
     "/use [combat] 13", "/use [combat] 14",
     "/cast [combat] Berserk", "/cast [combat] Tiger's Fury")
 
@@ -80,13 +81,13 @@ WoWForeverPresets = {
         -- HOLD CTRL while pressing for AoE: the builder becomes Swipe and Thrash replaces
         -- Rake. Release for single target. Every press: retarget the closest enemy if you
         -- have no live hostile target, auto-attack, and fire trinkets, Berserk and
-        -- Tiger's Fury when ready in combat. Macros can't read combo points, so the
+        -- Tiger's Fury when ready in combat, and Skull Bash (interrupt) whenever it is ready. Macros can't read combo points, so the
         -- finishers at 3 points (Rip) count presses (3 builders = 3 points); /forever reset
         -- if a failed cast drifts the count.
         { name = "Feral Cat - ST + AoE (Forever)", fn = "sequential", reset = "combat/target",
           pre = "/cast [noform:3] Cat Form", keypress = CAT_KEYPRESS, post = "",
           steps = {
-              chain("[combat] Faerie Fire (Feral)", CAT_BUILD),
+              chain("[combat] Faerie Fire (Feral)", "Shred", "Claw"),
               chain("[mod:ctrl] Thrash", "Rake", CAT_BUILD),
               CAT_BUILD, CAT_BUILD, CAT_BUILD,
               chain("Rip", CAT_BUILD),
