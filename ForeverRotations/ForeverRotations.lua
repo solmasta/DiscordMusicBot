@@ -218,6 +218,62 @@ local function pickupMacro()
     return true
 end
 
+-- Key binding. With the GSE-style engine the key is bound straight to the sequence button
+-- ("CLICK ForeverRotationsSeq:LeftButton"), so it works in every form and needs no action bar
+-- slot. With the plain-macro engine it is bound to the WFRotation macro. The binding also shows
+-- in Esc > Options > Key Bindings > AddOns > Forever Rotations.
+BINDING_HEADER_FOREVERROTATIONS = "Forever Rotations"
+_G["BINDING_NAME_CLICK ForeverRotationsSeq:LeftButton"] = "Run rotation (sequence button)"
+
+local SEQ_BINDING = "CLICK ForeverRotationsSeq:LeftButton"
+local MACRO_BINDING = "MACRO " .. MACRO_NAME
+
+local function bindTarget(gse)
+    if gse == nil then gse = WF.engineGSE() end
+    return gse and SEQ_BINDING or MACRO_BINDING
+end
+
+local function boundKeys()
+    return { GetBindingKey(bindTarget()) }
+end
+
+local function bindKey(key)
+    if InCombatLockdown() then say("can't change key bindings in combat.") return false end
+    key = (key or ""):upper():gsub("%s+", "")
+    if key == "" then say("usage: /forever bind F") return false end
+    if not WF.engineGSE() and GetMacroIndexByName(MACRO_NAME) == 0 then
+        say("pick a rotation first, so the macro exists.") return false
+    end
+    if SetBinding(key, bindTarget()) then
+        SaveBindings(GetCurrentBindingSet())
+        say(key .. " now runs your rotation (works in every form, no action bar slot needed).")
+        if WF.refreshUI then WF.refreshUI() end
+        return true
+    end
+    say("couldn't bind " .. key .. ".")
+    return false
+end
+
+local function clearKeys()
+    if InCombatLockdown() then say("can't change key bindings in combat.") return false end
+    for _, k in ipairs(boundKeys()) do SetBinding(k) end
+    SaveBindings(GetCurrentBindingSet())
+    say("key binding cleared.")
+    if WF.refreshUI then WF.refreshUI() end
+    return true
+end
+
+-- When the engine changes, move any keys from the old target to the new one.
+local function moveBindings(toGSE)
+    if InCombatLockdown() then return end
+    local from, to = bindTarget(not toGSE), bindTarget(toGSE)
+    local moved = false
+    for _, k in ipairs({ GetBindingKey(from) }) do SetBinding(k, to); moved = true end
+    if moved then SaveBindings(GetCurrentBindingSet()) end
+end
+
+WF.bindKey, WF.clearKeys, WF.boundKeys, WF.moveBindings = bindKey, clearKeys, boundKeys, moveBindings
+
 -- Shared with UI.lua
 WF.presets, WF.build, WF.applyPreset = PRESETS, build, applyPreset
 WF.pickup, WF.iconFor, WF.say = pickupMacro, iconFor, say
@@ -275,6 +331,7 @@ local function help()
     print("  minimap              - show/hide the minimap button")
     print("  fast [off]           - quicker cycles: cast on key down + 400 ms spell queue")
     print("  bleeds [on|off]      - show/hide the debuff / Slice and Dice timers")
+    print("  bind <key> / unbind  - bind a key to the rotation (works in every form)")
     print("  engine gse|macro     - GSE-style sequences (default) or a plain macro")
     print("  debug / diag         - print each press / print the engine state")
 end
@@ -319,8 +376,13 @@ SlashCmdList.FOREVERROTATIONS = function(input)
         say("debug " .. (ForeverRotationsDB.debug and "on: every press prints its step" or "off") .. ".")
     elseif lc == "diag" then
         if WF.seqDiag then WF.seqDiag() end
+    elseif lc == "bind" then
+        bindKey(rest)
+    elseif lc == "unbind" then
+        clearKeys()
     elseif lc == "engine" then
         ForeverRotationsDB.engine = (rest == "macro") and "macro" or "gse"
+        moveBindings(ForeverRotationsDB.engine ~= "macro")
         say("engine: " .. (WF.engineGSE() and "GSE-style sequences" or "plain macro") .. ". Click your rotation again to apply.")
         if WF.refreshUI then WF.refreshUI() end
     elseif lc == "try" then

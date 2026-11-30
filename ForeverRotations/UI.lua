@@ -5,7 +5,8 @@
 local _, WF = ...
 
 local win, previewScroll, preview, meter, meterBar, hdrIcon, hdrName, hdrDesc, hdrStatus, statusMsg, fastBox, bleedBox
-local engineBox, listContent
+local engineBox, listContent, keyBtn
+local capturing = false
 local rows, listObjs = {}, {}
 local selected = nil          -- preset table
 local currentText = ""
@@ -84,8 +85,10 @@ local function refreshUI()
         state = ("  |cffaaaaaa(%s version, %d step%s)|r"):format(WF.seqState.context, WF.seqState.steps,
             WF.seqState.steps == 1 and "" or "s")
     end
-    hdrStatus:SetText(isActive(selected) and ("|cff55ff55Active on your macro|r" .. state)
-        or "|cffffcc00Click it in the list to use it|r")
+    local keys = table.concat(WF.boundKeys(), ", ")
+    hdrStatus:SetText((isActive(selected) and ("|cff55ff55Active|r" .. state)
+        or "|cffffcc00Click it in the list to use it|r") .. "   Key: |cffffffff" .. (keys ~= "" and keys or "none") .. "|r")
+    if keyBtn then keyBtn:SetText(capturing and "Press a key..." or (keys ~= "" and ("Key: " .. keys) or "Set key")) end
     if engineBox then engineBox:SetChecked(WF.engineGSE() and true or false) end
 end
 WF.refreshUI = refreshUI
@@ -169,6 +172,50 @@ local function buildList(content)
         end
     end
     content:SetHeight(math.max(ROW_H, y))
+end
+
+----------------------------------------------------------------------
+-- Key capture for "Set key" (keyboard keys and extra mouse buttons, with Shift/Ctrl/Alt)
+----------------------------------------------------------------------
+local MODIFIER_KEYS = { LSHIFT = 1, RSHIFT = 1, LCTRL = 1, RCTRL = 1, LALT = 1, RALT = 1, LMETA = 1, RMETA = 1 }
+
+local function modifiers()
+    return (IsAltKeyDown() and "ALT-" or "") .. (IsControlKeyDown() and "CTRL-" or "")
+        .. (IsShiftKeyDown() and "SHIFT-" or "")
+end
+
+local function stopCapture(msg)
+    capturing = false
+    if win then win:EnableKeyboard(false) end
+    setStatus(msg or "")
+    refreshUI()
+end
+
+local function startCapture()
+    if InCombatLockdown() then setStatus("|cffff5555Can't change key bindings in combat.|r") return end
+    capturing = true
+    win:EnableKeyboard(true)
+    win:SetPropagateKeyboardInput(false)
+    setStatus("Press the key or mouse button for your rotation (Esc cancels)...")
+    refreshUI()
+end
+
+local function captured(key)
+    capturing = false
+    win:EnableKeyboard(false)
+    if WF.bindKey(key) then stopCapture("|cff55ff55Bound " .. key .. ". It works in every form.|r")
+    else stopCapture("|cffff5555Couldn't bind " .. key .. " (see chat).|r") end
+end
+
+local function onKeyDown(_, key)
+    if not capturing or MODIFIER_KEYS[key] then return end
+    if key == "ESCAPE" then stopCapture() return end
+    captured(modifiers() .. key)
+end
+
+local function onMouseDown(_, button)
+    if not capturing or button == "LeftButton" or button == "RightButton" then return end
+    captured(modifiers() .. ((button == "MiddleButton") and "BUTTON3" or button:upper()))
 end
 
 ----------------------------------------------------------------------
@@ -273,6 +320,9 @@ local function buildWindow()
         db().winPos = { p, rp, x, y }
     end)
     win:SetFrameStrata("DIALOG")
+    win:SetScript("OnKeyDown", onKeyDown)
+    win:SetScript("OnMouseDown", onMouseDown)
+    win:SetScript("OnHide", function() if capturing then stopCapture() end end)
     tinsert(UISpecialFrames, "ForeverRotationsUI")
     win.TitleText:SetText("Forever Rotations")
 
@@ -349,11 +399,19 @@ local function buildWindow()
     meterBar = win:CreateTexture(nil, "ARTWORK")
     meterBar:SetHeight(3); meterBar:SetPoint("TOPLEFT", 16, -488); meterBar:SetWidth(1)
 
-    local pick = makeButton(win, 372, 30, "Pick up macro  (drop it on an action bar)", function()
+    local pick = makeButton(win, 150, 30, "Pick up macro", function()
         if WF.pickup() then setStatus("Click an action bar slot to drop it.") end
     end)
     pick:SetPoint("TOPLEFT", 14, -498)
-    tip(pick, "Use a bar that does not change when you shapeshift, so the button is there in every form.")
+    tip(pick, "Puts the macro on your cursor for an action bar. Use a bar that does not change when you shapeshift.")
+    keyBtn = makeButton(win, 150, 30, "Set key", function()
+        if capturing then stopCapture() else startCapture() end
+    end)
+    keyBtn:SetPoint("TOPLEFT", 168, -498)
+    tip(keyBtn, "Click, then press a key or mouse button (Shift/Ctrl/Alt allowed). The key runs your rotation in every form, no action bar needed. Esc cancels.")
+    local clr = makeButton(win, 64, 30, "Clear", function() WF.clearKeys(); setStatus("Key binding cleared.") end)
+    clr:SetPoint("TOPLEFT", 322, -498)
+    tip(clr, "Remove the key binding.")
     statusMsg = win:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     statusMsg:SetPoint("TOPLEFT", 16, -534); statusMsg:SetWidth(368); statusMsg:SetJustifyH("LEFT"); statusMsg:SetWordWrap(false)
 
@@ -386,6 +444,7 @@ local function buildWindow()
     engineBox.text:SetText("GSE-style sequences (untick for a plain macro)")
     engineBox:SetScript("OnClick", function(self)
         db().engine = self:GetChecked() and "gse" or "macro"
+        WF.moveBindings(db().engine ~= "macro")
         if selected and not InCombatLockdown() then choose(selected) else refreshUI() end
     end)
     tip(engineBox, "On: the macro clicks a hidden button that steps through the sequence, like GSE (multi-step, "

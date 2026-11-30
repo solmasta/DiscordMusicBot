@@ -12,7 +12,7 @@ ignore = {
 globals = {
     "ForeverRotationsDB",
     "SLASH_FOREVERROTATIONS1", "SLASH_FOREVERROTATIONS2",
-    "SlashCmdList", "StaticPopupDialogs",
+    "SlashCmdList", "StaticPopupDialogs", "BINDING_HEADER_FOREVERROTATIONS",
 }
 
 -- WoW API this addon reads. Anything else is reported, which catches typos.

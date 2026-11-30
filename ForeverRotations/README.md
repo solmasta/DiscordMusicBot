@@ -19,12 +19,13 @@ and restart the game (or `/reload`).
 ## Use
 
 1. Click the minimap button or type `/forever` to open the window.
-2. Click a rotation. It goes onto your `WFRotation` macro straight away; the list marks it
-   **ACTIVE**.
-3. Click **Pick up macro** and drop it on an action bar slot.
+2. Click a rotation. It is loaded straight away; the list marks it **ACTIVE**.
+3. Click **Set key** and press the key (or extra mouse button) you want. That key runs the rotation in
+   every form, with no action bar slot needed. Or click **Pick up macro** and drop the `WFRotation`
+   macro on a bar that does not change when you shapeshift.
 
-Shapeshift into Cat or Bear Form yourself: the macros never change form. Druid forms swap
-your main action bar, so put the macro on a bar that does not change with forms.
+The key also appears in Esc > Options > Key Bindings > AddOns > Forever Rotations. `/forever bind F`
+and `/forever unbind` work too. Shapeshift into your form yourself: the macros never change form.
 
 ## Rotations
 
@@ -121,7 +122,8 @@ your previous settings.
 ## Slash commands
 
 `/forever` (or `/wf`) opens the window. Also: `list`, `<number or name>`, `macro`, `show`,
-`try <spell>`, `minimap`, `bleeds [on|off]`, `fast [off]`, `engine gse|macro`, `debug`, `diag`, `help`.
+`try <spell>`, `bind <key>`, `unbind`, `minimap`, `bleeds [on|off]`, `fast [off]`, `engine gse|macro`,
+`debug`, `diag`, `help`.
 
 ## Notes
 
