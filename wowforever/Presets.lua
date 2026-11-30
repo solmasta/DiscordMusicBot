@@ -10,6 +10,12 @@
 -- Spell names are Retail-style; edit them in the editor if your client differs.
 local function chain(...) return table.concat({ ... }, " ;; ") end
 
+local CAT_KEYPRESS = chain(
+    '/run if not UnitCanAttack("player","target") or UnitIsDead("target") then TargetNearestEnemy() end',
+    "/startattack",
+    "/use [combat] 13", "/use [combat] 14",
+    "/cast [combat] Berserk", "/cast [combat] Tiger's Fury")
+
 WoWForeverPresets = {
     WARRIOR = {
         { name = "Arms", fn = "sequential", reset = "combat/target", pre = "/cast [nostance:1] Battle Stance",
@@ -67,21 +73,13 @@ WoWForeverPresets = {
         { name = "Balance", fn = "sequential", reset = "combat/target", pre = "/cast [noform:5] Moonkin Form",
           keypress = "", post = "",
           steps = { chain("Starsurge", "Wrath") } },
-        -- WoW: Forever Feral (guide, patch 1.60.1). One preset for cat.
-        -- Every press: retarget the closest enemy if you have no live hostile target,
-        -- auto-attack, then fire cooldowns whenever they are ready in combat
-        -- (trinkets, Tiger's Fury, Berserk). Loop: Faerie Fire, Rake, 3 fillers, Ferocious
-        -- Bite at 3 combo points (3 fillers = 3 points; macros can't read combo points,
-        -- so this counts presses - /forever reset if a failed cast makes it drift), 3 more
-        -- fillers, Bite, Shifting Power. Shred falls back to Claw from the front.
-        { name = "Feral Cat (Forever)", fn = "sequential", reset = "combat/target",
-          pre = "/cast [noform:3] Cat Form",
-          keypress = chain(
-              '/run if not UnitCanAttack("player","target") or UnitIsDead("target") then TargetNearestEnemy() end',
-              "/startattack",
-              "/use [combat] 13", "/use [combat] 14",
-              "/cast [combat] Berserk", "/cast [combat] Tiger's Fury"),
-          post = "",
+        -- WoW: Forever Feral (guide, patch 1.60.1). Two cat presets sharing one
+        -- keypress block: retarget the closest enemy if you have no live hostile target,
+        -- auto-attack, and fire cooldowns whenever ready in combat (trinkets, Berserk,
+        -- Tiger's Fury). Macros can't read combo points, so finishers at 3 points count
+        -- presses (3 builders = 3 points); /forever reset if a failed cast drifts the count.
+        { name = "Feral Cat - Single Target (Forever)", fn = "sequential", reset = "combat/target",
+          pre = "/cast [noform:3] Cat Form", keypress = CAT_KEYPRESS, post = "",
           steps = {
               "[combat] Faerie Fire (Feral)",
               "Rake",
@@ -89,6 +87,16 @@ WoWForeverPresets = {
               chain("Ferocious Bite", "Shred", "Claw"),
               chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"),
               chain("Ferocious Bite", "Shred", "Claw"),
+              "Shifting Power",
+          } },
+        { name = "Feral Cat - AoE (Forever)", fn = "sequential", reset = "combat/target",
+          pre = "/cast [noform:3] Cat Form", keypress = CAT_KEYPRESS, post = "",
+          steps = {
+              "Thrash",
+              chain("Swipe (Cat)", "Swipe"), chain("Swipe (Cat)", "Swipe"), chain("Swipe (Cat)", "Swipe"),
+              chain("Ferocious Bite", "Swipe (Cat)", "Swipe"),
+              chain("Swipe (Cat)", "Swipe"), chain("Swipe (Cat)", "Swipe"), chain("Swipe (Cat)", "Swipe"),
+              chain("Ferocious Bite", "Swipe (Cat)", "Swipe"),
               "Shifting Power",
           } },
     },
