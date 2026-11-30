@@ -396,6 +396,7 @@ local function help()
     print("  vars                - print the watched values")
     print("  refresh             - re-sync the macro/sequence (use instead of /reload)")
     print("  sound on|off        - FINISH alert sound")
+    print("  diag                - dump button/macro/form state (send this when it breaks)")
     print("  forms               - show shapeshift form numbers (Cat Form etc.)")
     print("  debug               - print every press (click type, step, macro size)")
     print("  last                - print the macro text from the last press (debug)")
@@ -413,6 +414,23 @@ SlashCmdList.WOWFOREVER = function(input)
     local s = db.active
     if cmd == "ui" then
         WF.toggleUI() return
+    elseif cmd == "diag" then
+        say("diagnostics (send me this):")
+        print(("  button: shown=%s alpha=%s width=%s type=%s"):format(
+            tostring(btn:IsShown()), tostring(btn:GetAlpha()), tostring(btn:GetWidth()), tostring(btn:GetAttribute("type"))))
+        print(("  state: step=%s started=%s pendingup=%s"):format(
+            tostring(btn:GetAttribute("step")), tostring(btn:GetAttribute("started")), tostring(btn:GetAttribute("pendingup"))))
+        local k1, k2 = GetBindingKey("CLICK " .. BUTTON_NAME .. ":LeftButton")
+        print("  keybind: " .. tostring(k1) .. " / " .. tostring(k2))
+        print(("  form: current=%s catIndex=%s knownForms=%s"):format(
+            tostring(GetShapeshiftForm and GetShapeshiftForm()), tostring(formIndex("Cat Form")),
+            tostring(GetNumShapeshiftForms and GetNumShapeshiftForms())))
+        print("  bar macro index: " .. tostring(GetMacroIndexByName and GetMacroIndexByName(MACRO_NAME)))
+        print("  in combat: " .. tostring(InCombatLockdown()) .. ", pending apply: " .. tostring(pending))
+        local m = btn:GetAttribute("macrotext")
+        print("  macrotext (" .. (m and #m or 0) .. " chars):")
+        print(m or "  (none yet - press once)")
+        return
     elseif cmd == "forms" then
         local n = GetNumShapeshiftForms and GetNumShapeshiftForms() or 0
         say("shapeshift forms known: " .. n .. ", current form number: " .. tostring(GetShapeshiftForm and GetShapeshiftForm() or "?"))
@@ -519,6 +537,7 @@ f:RegisterEvent("ADDON_LOADED")
 f:RegisterEvent("PLAYER_REGEN_ENABLED")
 f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:RegisterEvent("UPDATE_SHAPESHIFT_FORMS")
+f:RegisterEvent("UPDATE_SHAPESHIFT_FORM")
 f:RegisterEvent("SPELLS_CHANGED")
 f:RegisterEvent("PLAYER_TARGET_CHANGED")
 f:RegisterEvent("CVAR_UPDATE")
@@ -530,6 +549,8 @@ f:SetScript("OnEvent", function(_, event, arg1)
     elseif event == "PLAYER_REGEN_ENABLED" then
         -- always re-sync after combat so the macro can't stay stale (keeps the step)
         if pending then apply() else apply(true) end
+    elseif event == "UPDATE_SHAPESHIFT_FORM" then
+        if db.debug then say("shapeshift: now form " .. tostring(GetShapeshiftForm and GetShapeshiftForm())) end
     elseif event == "UPDATE_SHAPESHIFT_FORMS" or event == "SPELLS_CHANGED" then
         -- learned a form/spell: recompute form numbers (debounced, out of combat only)
         if not WF.resyncQueued then
