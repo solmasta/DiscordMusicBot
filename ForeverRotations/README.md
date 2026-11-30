@@ -65,10 +65,10 @@ How to use each rotation (the window shows the same text under **How to use** wh
 - **Combat - Single Target:** One target. Press every time it is ready: Shank when ready, Sinister Strikes, Slice and Dice, Eviscerate. Kick, Cold Blood and Adrenaline Rush stay on their own keys.
 - **Combat - Smart:** Uses the Blade Flurry version inside dungeons (packs) and the single-target one in raids and the open world, switching when you zone. Press it every time it is ready.
 - **Combat - AoE (Blade Flurry):** 2+ enemies standing together. Same as Single Target, plus Blade Flurry whenever it is ready so your hits also strike a second enemy.
-- **Beast Mastery - Single Target:** Ranged, one target, pet out. Hunter's Mark once per target, Serpent Sting every 15 seconds, Rapid Fire and Bestial Wrath when ready, Summon Hawk twice then Arcane Shot, Aimed Shot otherwise. Intimidation and traps stay on your own keys.
-- **Beast Mastery - AoE:** Ranged, packs, pet out. Point your mouse at the pack and press: Hunter's Mark, Rapid Fire, Bestial Wrath and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.
-- **Marksmanship - Single Target:** Ranged, one target. Hunter's Mark once per target, Serpent Sting every 15 seconds, Rapid Fire when ready, then the best shot off cooldown. Use traps, Viper Sting and Tranquilizing Shot yourself when needed.
-- **Marksmanship - AoE:** Ranged, packs. Point your mouse at the pack and press: Hunter's Mark, Rapid Fire and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.
+- **Beast Mastery - Single Target:** Ranged, one target. Sends your pet in, then Hunter's Mark once per target, Serpent Sting every 15 seconds, Rapid Fire and Bestial Wrath when ready, Summon Hawk twice then Arcane Shot, Aimed Shot otherwise. Intimidation and traps stay on your own keys.
+- **Beast Mastery - AoE:** Ranged, packs. Point your mouse at the pack and press: sends your pet in, Hunter's Mark, Rapid Fire, Bestial Wrath and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.
+- **Marksmanship - Single Target:** Ranged, one target. Sends your pet in, then Hunter's Mark once per target, Serpent Sting every 15 seconds, Rapid Fire when ready, then the best shot off cooldown. Use traps, Viper Sting and Tranquilizing Shot yourself when needed.
+- **Marksmanship - AoE:** Ranged, packs. Point your mouse at the pack and press: sends your pet in, Hunter's Mark, Rapid Fire and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.
 - **Assassination - Single Target:** One target. Press every time it is ready: Shank when ready, Mutilate, Slice and Dice, Eviscerate. Press Cold Blood yourself before a 5-point Eviscerate.
 
 ## How fast to press

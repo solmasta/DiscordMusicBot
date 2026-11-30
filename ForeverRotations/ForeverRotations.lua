@@ -141,14 +141,16 @@ local PRESETS = {
     -- whenever it is ready. Hunter's Mark is cast once per target ("/castsequence ... , null").
     -- Serpent Sting is re-cast about every 15 seconds, or on a new target (reset=target/15).
     -- The shots are plain /cast lines in priority order: the first one off cooldown fires.
+    -- Every Hunter rotation first sends your pet at the target (/petattack), then Hunter's Mark.
     -- Not in the macro: traps, Viper Sting, Tranquilizing Shot (the guide uses them only when a
     -- fight asks for it), and Trueshot Aura (keep it up yourself).
     { name = "Hunter - Marksmanship ST", group = "hunter", profile = "Single Target",
       title = "Marksmanship - Single Target", desc = "Mark, Serpent Sting, then Arcane / Aimed / Sniper Shot.",
-      howto = "Ranged, one target. Hunter's Mark once per target, Serpent Sting every 15 seconds, Rapid Fire when ready, then the best shot off cooldown. Use traps, Viper Sting and Tranquilizing Shot yourself when needed.",
+      howto = "Ranged, one target. Sends your pet in, then Hunter's Mark once per target, Serpent Sting every 15 seconds, Rapid Fire when ready, then the best shot off cooldown. Use traps, Viper Sting and Tranquilizing Shot yourself when needed.",
       speed = "Tap steadily, about every 0.25 to 0.5 seconds. Aimed Shot has a cast time; presses during it are ignored.",
       icon = "Aimed Shot", track = { "Hunter's Mark", "Serpent Sting" }, lines = {
         "/targetenemy [noharm][dead]",
+        "/petattack",
         "/castsequence reset=target Hunter's Mark, null",
         "/castsequence reset=target/15 Serpent Sting, null",
         "/cast Rapid Fire",
@@ -163,10 +165,11 @@ local PRESETS = {
     -- to you (the guide: run in for it only if mana allows and no other trap is needed).
     { name = "Hunter - Marksmanship AOE", group = "hunter", profile = "AoE",
       title = "Marksmanship - AoE", desc = "Multi-Shot when ready, else Volley at your cursor.",
-      howto = "Ranged, packs. Point your mouse at the pack and press: Hunter's Mark, Rapid Fire and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.",
+      howto = "Ranged, packs. Point your mouse at the pack and press: sends your pet in, Hunter's Mark, Rapid Fire and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.",
       speed = "Tap steadily, about every 0.5 seconds. While Volley channels, presses do nothing, so it always runs its full duration.",
       icon = "Volley", track = { "Hunter's Mark" }, lines = {
         "/targetenemy [noharm][dead]",
+        "/petattack",
         "/castsequence [nochanneling] reset=target Hunter's Mark, null",
         "/cast [nochanneling] Rapid Fire",
         "/cast [nochanneling] Multi-Shot",
@@ -182,10 +185,11 @@ local PRESETS = {
     -- there is something to stun), traps, Viper Sting, Tranquilizing Shot, Trueshot Aura.
     { name = "Hunter - Beast Mastery ST", group = "beastmastery", profile = "Single Target",
       title = "Beast Mastery - Single Target", desc = "Mark, Sting, Hawk x2 + Arcane Shot, Aimed Shot; cooldowns.",
-      howto = "Ranged, one target, pet out. Hunter's Mark once per target, Serpent Sting every 15 seconds, Rapid Fire and Bestial Wrath when ready, Summon Hawk twice then Arcane Shot, Aimed Shot otherwise. Intimidation and traps stay on your own keys.",
+      howto = "Ranged, one target. Sends your pet in, then Hunter's Mark once per target, Serpent Sting every 15 seconds, Rapid Fire and Bestial Wrath when ready, Summon Hawk twice then Arcane Shot, Aimed Shot otherwise. Intimidation and traps stay on your own keys.",
       speed = "Tap steadily, about every 0.25 to 0.5 seconds. Aimed Shot has a cast time; presses during it are ignored.",
       icon = "Bestial Wrath", track = { "Hunter's Mark", "Serpent Sting" }, lines = {
         "/targetenemy [noharm][dead]",
+        "/petattack",
         "/castsequence reset=target Hunter's Mark, null",
         "/castsequence reset=target/15 Serpent Sting, null",
         "/cast Rapid Fire",
@@ -199,10 +203,11 @@ local PRESETS = {
     -- a Volley short. Explosive Trap is left to you (only if mana allows).
     { name = "Hunter - Beast Mastery AOE", group = "beastmastery", profile = "AoE",
       title = "Beast Mastery - AoE", desc = "Cooldowns, Multi-Shot when ready, else Volley at your cursor.",
-      howto = "Ranged, packs, pet out. Point your mouse at the pack and press: Hunter's Mark, Rapid Fire, Bestial Wrath and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.",
+      howto = "Ranged, packs. Point your mouse at the pack and press: sends your pet in, Hunter's Mark, Rapid Fire, Bestial Wrath and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.",
       speed = "Tap steadily, about every 0.5 seconds. While Volley channels, presses do nothing, so it always runs its full duration.",
       icon = "Volley", track = { "Hunter's Mark" }, lines = {
         "/targetenemy [noharm][dead]",
+        "/petattack",
         "/castsequence [nochanneling] reset=target Hunter's Mark, null",
         "/cast [nochanneling] Rapid Fire",
         "/cast [nochanneling] Bestial Wrath",
