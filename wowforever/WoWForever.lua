@@ -161,14 +161,22 @@ btn:SetAttribute("started", 0)
 
 local SNIPPET = [=[
     if button == "RightButton" then self:SetAttribute("macrotext", "") return end
-    -- The game may send a down click, an up click, or both for one press.
-    -- Handle the first; turn a trailing up click into a no-op so one press = one step.
-    if down then
-        self:SetAttribute("pendingup", 1)
-    elseif (self:GetAttribute("pendingup") or 0) == 1 then
-        self:SetAttribute("pendingup", 0)
-        self:SetAttribute("macrotext", "")
-        return
+    -- One press may arrive as a down click, an up click, or both. Process exactly one.
+    -- clickmode ("down"/"up") follows the game's cast-on-key-down setting, so it is
+    -- stateless; "auto" (setting unreadable) falls back to pairing up-after-down.
+    local mode = self:GetAttribute("clickmode") or "auto"
+    if mode == "down" then
+        if not down then self:SetAttribute("macrotext", "") return end
+    elseif mode == "up" then
+        if down then self:SetAttribute("macrotext", "") return end
+    else
+        if down then
+            self:SetAttribute("pendingup", 1)
+        elseif (self:GetAttribute("pendingup") or 0) == 1 then
+            self:SetAttribute("pendingup", 0)
+            self:SetAttribute("macrotext", "")
+            return
+        end
     end
     local n = #macros
     if n == 0 then self:SetAttribute("macrotext", "") return end
@@ -227,6 +235,12 @@ RegisterStateDriver(btn, "combat", "[combat] 1; 0")
 local function updateClicks()
     btn:RegisterForClicks("AnyDown", "AnyUp")
     btn:SetAttribute("pendingup", 0)
+    local mode = "auto"
+    if GetCVarBool then
+        local ok, v = pcall(GetCVarBool, "ActionButtonUseKeyDown")
+        if ok and v ~= nil then mode = v and "down" or "up" end
+    end
+    btn:SetAttribute("clickmode", mode)
 end
 
 local function resetSteps()
@@ -433,8 +447,9 @@ SlashCmdList.WOWFOREVER = function(input)
         say("diagnostics (send me this):")
         print(("  button: shown=%s alpha=%s width=%s type=%s"):format(
             tostring(btn:IsShown()), tostring(btn:GetAlpha()), tostring(btn:GetWidth()), tostring(btn:GetAttribute("type"))))
-        print(("  state: step=%s started=%s pendingup=%s"):format(
-            tostring(btn:GetAttribute("step")), tostring(btn:GetAttribute("started")), tostring(btn:GetAttribute("pendingup"))))
+        print(("  state: step=%s started=%s pendingup=%s clickmode=%s"):format(
+            tostring(btn:GetAttribute("step")), tostring(btn:GetAttribute("started")), tostring(btn:GetAttribute("pendingup")),
+            tostring(btn:GetAttribute("clickmode"))))
         local k1, k2 = GetBindingKey("CLICK " .. BUTTON_NAME .. ":LeftButton")
         print("  keybind: " .. tostring(k1) .. " / " .. tostring(k2))
         print(("  form: current=%s catIndex=%s knownForms=%s"):format(
@@ -571,7 +586,6 @@ f:RegisterEvent("PLAYER_REGEN_ENABLED")
 f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:RegisterEvent("UPDATE_SHAPESHIFT_FORMS")
 f:RegisterEvent("UPDATE_SHAPESHIFT_FORM")
-f:RegisterEvent("SPELLS_CHANGED")
 f:RegisterEvent("PLAYER_TARGET_CHANGED")
 f:RegisterEvent("CVAR_UPDATE")
 f:SetScript("OnEvent", function(_, event, arg1)
@@ -584,7 +598,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
         if pending then apply() else apply(true) end
     elseif event == "UPDATE_SHAPESHIFT_FORM" then
         if db.debug then say("shapeshift: now form " .. tostring(GetShapeshiftForm and GetShapeshiftForm())) end
-    elseif event == "UPDATE_SHAPESHIFT_FORMS" or event == "SPELLS_CHANGED" then
+    elseif event == "UPDATE_SHAPESHIFT_FORMS" then
         -- learned a form/spell: recompute form numbers (debounced, out of combat only)
         if not WF.resyncQueued then
             WF.resyncQueued = true
@@ -599,6 +613,6 @@ f:SetScript("OnEvent", function(_, event, arg1)
     elseif event == "PLAYER_TARGET_CHANGED" then
         if not InCombatLockdown() and (db.active.reset or ""):find("target") then resetSteps() end
     elseif event == "CVAR_UPDATE" then
-        if arg1 == "ActionButtonUseKeyDown" and not InCombatLockdown() then updateClicks() end
+        if tostring(arg1):lower() == "actionbuttonusekeydown" and not InCombatLockdown() then updateClicks() end
     end
 end)

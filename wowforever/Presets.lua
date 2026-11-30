@@ -41,7 +41,7 @@ WoWForeverPresets = {
           steps = { chain("Between the Eyes", "Dispatch", "Pistol Shot", "Sinister Strike") } },
     },
     PRIEST = {
-        { name = "Shadow", fn = "sequential", reset = "combat/target", pre = "/cast [noform] Shadowform",
+        { name = "Shadow", fn = "sequential", reset = "combat/target", pre = "/cast [noform] !Shadowform",
           keypress = "", post = "",
           steps = { chain("Shadow Word: Death", "Mind Blast", "Mind Flay") } },
     },
@@ -72,7 +72,7 @@ WoWForeverPresets = {
           steps = { chain("Rising Sun Kick", "Fists of Fury", "Blackout Kick", "Tiger Palm") } },
     },
     DRUID = {
-        { name = "Balance", fn = "sequential", reset = "combat/target", pre = "/cast [noform:{Moonkin Form}] Moonkin Form",
+        { name = "Balance", fn = "sequential", reset = "combat/target", pre = "/cast [noform:{Moonkin Form}] !Moonkin Form",
           keypress = "", post = "",
           steps = { chain("Starsurge", "Wrath") } },
         -- WoW: Forever Feral (guide, patch 1.60.1), using only abilities the guide lists
@@ -80,7 +80,7 @@ WoWForeverPresets = {
         -- 3 combo points by press count (Rake + 2 builders, or 3 builders; macros can't
         -- read combo points, so use /forever reset if a failed cast drifts the count).
         { name = "Feral Cat (Forever)", fn = "sequential", reset = "combat/target",
-          pre = "/cast [noform:{Cat Form}] Cat Form", keypress = CAT_KEYPRESS, post = "",
+          pre = "/cast [noform:{Cat Form}] !Cat Form", keypress = CAT_KEYPRESS, post = "",
           steps = {
               chain("[combat] Faerie Fire (Feral)", CAT_BUILD),
               chain("Rake", CAT_BUILD),
