@@ -31,17 +31,21 @@ local CAT_COMMON = {
     "/use [combat] 14",
     "/cast [mod:alt,harm] Ferocious Bite",
 }
-local function cat(builder)
+local function cat(builder, full)
     local l = {}
-    for _, x in ipairs(CAT_COMMON) do l[#l + 1] = x end
+    if full then for _, x in ipairs(CAT_COMMON) do l[#l + 1] = x end end
     l[#l + 1] = ("/castsequence reset=combat/target Rake, %s, %s, Rip, %s, %s, %s, Rip")
         :format(builder, builder, builder, builder, builder)
     return l
 end
 
 local PRESETS = {
-    { name = "Druid - Feral Cat (behind target)", icon = "Rake", lines = cat("Shred") },
-    { name = "Druid - Feral Cat (in front)",      icon = "Rake", lines = cat("Claw") },
+    -- Minimal = only the spell sequence (use this to test: if you still leave cat form
+    -- with it, one of Rake/Shred/Claw/Rip is the cause; if not, an extra line is).
+    { name = "Druid - Feral Cat MINIMAL (behind target)", icon = "Rake", lines = cat("Shred", false) },
+    { name = "Druid - Feral Cat MINIMAL (in front)",      icon = "Rake", lines = cat("Claw", false) },
+    { name = "Druid - Feral Cat FULL (behind target)", icon = "Rake", lines = cat("Shred", true) },
+    { name = "Druid - Feral Cat FULL (in front)",      icon = "Rake", lines = cat("Claw", true) },
     { name = "Druid - Balance", icon = "Wrath", lines = {
         "/cast [noform:{Moonkin Form}] !Moonkin Form", "/cast Starsurge", "/cast Wrath" } },
     { name = "Warrior - Arms", icon = "Mortal Strike", lines = {
