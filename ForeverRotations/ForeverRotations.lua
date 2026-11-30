@@ -128,6 +128,43 @@ local PRESETS = {
     } },
 }
 
+-- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
+-- and its single-target version everywhere else (open world, raids, PvP), switching by itself when
+-- you zone or join a group. Built from the single-target and AoE rotations above, so each version
+-- behaves exactly like those. In plain-macro mode they use the single-target version.
+do
+    local function byName(n)
+        for i, p in ipairs(PRESETS) do if p.name == n then return p, i end end
+    end
+    local function oneStep(p)
+        return { fn = "sequential", keypress = "", keyrelease = "", pre = "", post = "",
+            steps = { table.concat(p.lines, "\n") } }
+    end
+    local function smart(def)
+        local st = byName(def.st)
+        local aoe = byName(def.aoe)
+        if not st or not aoe then return end
+        local _, first = byName(def.before)
+        table.insert(PRESETS, first, {
+            name = def.name, group = st.group, profile = "Smart", title = def.title, desc = def.desc,
+            howto = def.howto, icon = def.icon, track = st.track, lines = st.lines,
+            versions = { default = oneStep(st), dungeon = oneStep(aoe) },
+        })
+    end
+    smart({ name = "Druid - Bear Tank SMART", st = "Druid - Bear Tank ALL-IN-ONE (no mods)",
+        aoe = "Druid - Bear Tank AOE", before = "Druid - Bear Tank ALL-IN-ONE (no mods)",
+        title = "Bear Tank - Smart", icon = "Swipe",
+        desc = "Single target; switches to AoE in dungeons by itself.",
+        howto = "Bear Form. Uses the AoE rotation inside dungeons and the single-target one everywhere else, "
+            .. "switching when you zone. Primal Bite when ready; press Maul yourself when Rage is high." })
+    smart({ name = "Rogue - Combat SMART", st = "Rogue - Combat ALL-IN-ONE (no mods)",
+        aoe = "Rogue - Combat AOE", before = "Rogue - Combat ALL-IN-ONE (no mods)",
+        title = "Combat - Smart", icon = "Blade Flurry",
+        desc = "Single target; adds Blade Flurry in dungeons by itself.",
+        howto = "Uses the Blade Flurry version inside dungeons (packs) and the single-target one in raids and the "
+            .. "open world, switching when you zone. Press it every time it is ready." })
+end
+
 local function build(p)
     -- No #showtooltip line: for a spell this character has not learned it shows the "?" icon
     -- on the action bar. The macro's own icon (set in applyPreset) is used instead.
@@ -188,7 +225,7 @@ local function applyPreset(p, pickup, quiet)
         if not ok then say("|cffff5555" .. err .. "|r") return false end
         text = "/click " .. WF.seqButtonName
     else
-        if p.versions then say("your own sequences need the GSE-style engine (window Options).") return false end
+        if p.versions and not p.lines then say("your own sequences need the GSE-style engine (window Options).") return false end
         text = build(p)
         if #text > MAX then
             say(("|cffff5555too long:|r %d characters (limit %d). Macro not changed."):format(#text, MAX))

@@ -41,15 +41,23 @@ Every rotation uses only abilities from the Forever class guides.
 | **Combat Rogue** | Shank on cooldown; Sinister Strike x2, Slice and Dice, Sinister Strike x2, Eviscerate | Blade Flurry on cooldown + the single-target loop |
 | **Assassination Rogue** | Shank on cooldown; Mutilate x2, Slice and Dice, Mutilate x2, Eviscerate | none: the guide says Assassination has no AoE |
 
+**Smart rotations (GSE-style versions):** **Bear Tank - Smart** and **Combat - Smart** are one rotation
+with two versions: the AoE version inside dungeons and the single-target version everywhere else (open
+world, raids, PvP). The addon switches by itself when you zone or join a group, and the window header
+shows which version is active. Each version is exactly the matching Single Target / AoE rotation. In
+plain-macro mode they use the single-target version.
+
 How to use each rotation (the window shows the same text under **How to use** when you select one):
 
 - **Feral Cat - Single Target:** Cat Form, one target, from the front or behind. Press it every time it is ready; tapping fast is fine. Restarts at Rake when you change target or leave combat.
 - **Feral Cat - Multi-Target:** Cat Form, 2+ enemies. Each press Rakes your target and moves to the next one, so every mob bleeds. Spends no combo points: switch to Single Target to finish one off.
 - **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Primal Bite when ready, otherwise Lacerate. Press Maul yourself when Rage is high; Growl and defensives stay on their own keys.
+- **Bear Tank - Smart:** Bear Form. Uses the AoE rotation inside dungeons and the single-target one everywhere else, switching when you zone. Primal Bite when ready; press Maul yourself when Rage is high.
 - **Bear Tank - AoE:** Bear Form, tanking a pack. Primal Bite when ready, then Lacerate and three Swipes. Growl or Challenging Roar yourself when a mob runs at someone else.
 - **Balance - Single Target:** Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps both DoTs up and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.
 - **Balance - AoE:** 5+ enemies or trash. Point your mouse at the pack and press: Hurricane lands there. Pressing again while it channels does nothing, so it won't cancel itself.
 - **Combat - Single Target:** One target. Press every time it is ready: Shank when ready, Sinister Strikes, Slice and Dice, Eviscerate. Kick, Cold Blood and Adrenaline Rush stay on their own keys.
+- **Combat - Smart:** Uses the Blade Flurry version inside dungeons (packs) and the single-target one in raids and the open world, switching when you zone. Press it every time it is ready.
 - **Combat - AoE (Blade Flurry):** 2+ enemies standing together. Same as Single Target, plus Blade Flurry whenever it is ready so your hits also strike a second enemy.
 - **Assassination - Single Target:** One target. Press every time it is ready: Shank when ready, Mutilate, Slice and Dice, Eviscerate. Press Cold Blood yourself before a 5-point Eviscerate.
 
