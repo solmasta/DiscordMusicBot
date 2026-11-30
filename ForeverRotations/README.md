@@ -79,10 +79,25 @@ Not in any macro (press them yourself): Maul, Barkskin, Frenzied Regeneration, G
 Demoralizing Roar, Faerie Fire, Kick, Kidney Shot, Gouge, Vanish, Garrote, Cold Blood, Adrenaline Rush,
 trinkets, potions and Thistle Tea. The macros never change your form.
 
-## Your own sequences (GSE-style)
+## Browse, use and customize rotations
 
-Use **New**, **Edit**, **Delete**, **Import** and **Export** under the rotation list. Built-in rotations
-are read-only; **Edit** opens a copy. A sequence is plain text:
+- **Use:** click a rotation for your class; it becomes active straight away.
+- **All classes:** tick it above the list to see every built-in rotation, including other classes'.
+  Those are marked with the class they are for: you can read them, **Export** them or **Customize** a copy.
+- **Customize:** opens an editor on a copy of the selected rotation (or on your own one, to change it).
+  Fill in plain fields instead of writing the text format:
+  - **Name**, and **Version** (click to switch between Everywhere, Open world, Dungeons, Raids, PvP;
+    the addon uses the version for where you are, else Everywhere).
+  - **Order:** Sequential (1, 2, 3...) or Priority (1, 1-2, 1-2-3...).
+  - **Every press, before / after**, **First press only**, **After each loop**: optional macro lines.
+  - **Steps:** one per line, a spell name or macro lines joined with `;;`.
+  - A live meter shows the number of steps and the longest press (limit 255 characters).
+  **Save and use** stores it under **MY SEQUENCES** and makes it active. **Text mode** shows the same
+  thing as text.
+- **New** starts an empty rotation in the same editor. **Delete** removes one of yours.
+- **Import / Export:** share a rotation as text: Export shows it to copy; Import takes pasted text.
+
+The text format, for Text mode, Import and Export:
 
 ```
 name: My Cat

@@ -130,6 +130,26 @@ function WF.seqLongest(p)
     return longest
 end
 
+-- Longest press for a single version table (used by the form editor's live meter).
+function WF.seqVersionLongest(v)
+    local _, _, _, longest = compile(v)
+    return longest
+end
+
+-- A deep copy of any rotation as an editable sequence of your own.
+function WF.seqCopy(p)
+    local src = toSequence(p)
+    local c = { name = src.name, title = src.title, desc = src.desc, icon = src.icon, group = src.group,
+        howto = src.howto or p.howto, track = src.track, custom = true, versions = {} }
+    for k, v in pairs(src.versions) do
+        local steps = {}
+        for i, st in ipairs(v.steps or {}) do steps[i] = oneLine(st) end
+        c.versions[k] = { fn = v.fn or "sequential", keypress = oneLine(v.keypress), keyrelease = oneLine(v.keyrelease),
+            pre = oneLine(v.pre), post = oneLine(v.post), steps = steps }
+    end
+    return c
+end
+
 ----------------------------------------------------------------------
 -- The secure button
 ----------------------------------------------------------------------
