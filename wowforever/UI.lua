@@ -6,7 +6,7 @@ local win, eb, status, savedLabel, savedIdx = nil, nil, nil, nil, 1
 local function db() return WF.getDB() end
 
 ----------------------------------------------------------------------
--- Floating button
+-- Hidden click button
 ----------------------------------------------------------------------
 local function spellIcon()
     local seq = WF.getSeq()
@@ -23,43 +23,9 @@ end
 
 WF.spellIcon = spellIcon
 
+-- The secure button stays (macros and keybinds /click it) but is hidden.
 local function setupButton()
-    local b = WF.button
-    b:SetSize(48, 48)
-    b:SetFrameStrata("MEDIUM")
-    b:SetClampedToScreen(true)
-    b:SetMovable(true)
-    b:RegisterForDrag("LeftButton")
-    local pos = db().btnPos
-    if pos then b:SetPoint(pos[1], UIParent, pos[2], pos[3], pos[4]) else b:SetPoint("CENTER", 0, -150) end
-
-    b.icon = b:CreateTexture(nil, "BACKGROUND")
-    b.icon:SetAllPoints()
-    b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
-    b:SetPushedTexture("Interface\\Buttons\\UI-Quickslot-Depress")
-    b.label = b:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall")
-    b.label:SetPoint("BOTTOM", 0, 2)
-
-    b:SetScript("OnDragStart", function(self)
-        if IsShiftKeyDown() and not InCombatLockdown() then self:StartMoving() end
-    end)
-    b:SetScript("OnDragStop", function(self)
-        self:StopMovingOrSizing()
-        local p, _, rp, x, y = self:GetPoint()
-        db().btnPos = { p, rp, x, y }
-    end)
-    b:SetScript("OnEnter", function(self)
-        local s = WF.getSeq()
-        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        GameTooltip:AddLine("WoW Forever: " .. s.name)
-        GameTooltip:AddLine(("%s, %d step(s)"):format(s.fn, #s.steps), 1, 1, 1)
-        GameTooltip:AddLine("Right-click: open editor", 0.7, 0.7, 0.7)
-        GameTooltip:AddLine("Shift-drag: move", 0.7, 0.7, 0.7)
-        GameTooltip:Show()
-    end)
-    b:SetScript("OnLeave", GameTooltip_Hide)
-    b:HookScript("OnClick", function(_, mouse) if mouse == "RightButton" then WF.toggleUI() end end)
-    b:Show()
+    WF.button:Hide()
 end
 
 ----------------------------------------------------------------------

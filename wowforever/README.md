@@ -2,9 +2,8 @@
 
 GSE-style sequences. Install: copy this folder to `Interface/AddOns/WoWForever`.
 
-Open the editor with `/forever ui` (or right-click the floating button).
-Each press of the floating button, or of a macro containing
-`/click WoWForeverRotation`, advances the sequence one step.
+Open the editor with `/forever ui`. Each press of a macro containing
+`/click WoWForeverRotation` (use the Pick up macro button) advances the sequence one step.
 
 A sequence has:
 
