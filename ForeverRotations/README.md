@@ -41,13 +41,19 @@ Three profiles: **Uptime** keeps bleeds and debuffs rolling, **Threat** is highe
 
 | Rotation | What a press does |
 |---|---|
+| **Feral Cat - All-in-One** | No keys at all: Rake, Claw, Claw, Rip. Best bleed uptime in the simulation. |
 | **Feral Cat - Uptime** (default) | Loops Rake, Claw, Claw, Rip (Rip at 3 combo points). Short loop, so Rake and Rip stay up as much as possible. |
 | **Feral Cat - High Damage** | Loops Rake, 4 Claw, Rip, 5 Claw, Ferocious Bite (spends at 5 combo points, one Rip per loop). |
 | **Feral Cat - Front + Rear** | Shred from behind, Claw from the front; you spend combo points with the keys above. |
+| **Bear Tank - All-in-One** | No keys at all: Maul, then Lacerate, Lacerate, Swipe on repeat. |
 | **Bear Tank - Uptime** | Maul + Lacerate every press: keeps the bleed refreshed and stacked. |
 | **Bear Tank - Threat** | Maul, then Lacerate x5 and Swipe x2. |
 | **Bear Tank - High Damage** | Maul + Swipe every press; Lacerate only when Swipe can't be cast. |
 | **Bear Tank - One Button** | Maul, then alternates Lacerate and Swipe (single target + AoE). |
+
+The **All-in-One** rotations have no modifier lines at all, so Shift, Alt and Ctrl do nothing
+special: you just press. (The cat one is simulation-optimised; the bear one is a reasoned choice,
+because there is no rage or Lacerate data to simulate.)
 
 There is no cat Threat rotation: cats want less threat, not more.
 

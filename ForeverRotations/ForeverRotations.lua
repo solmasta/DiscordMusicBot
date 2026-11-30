@@ -39,6 +39,17 @@ local PRESETS = {
         "/cast [mod:ctrl] Ferocious Bite",
         "/castsequence [nomod] reset=combat/target Rake, Claw, Claw, Rip",
     } },
+    -- ALL-IN-ONE (no modifier keys): just press. Optimised by simulation over 10 / 15 / 20
+    -- energy per second (assumed Rake 9s, Rip 12s, 8% miss): of six loops tried, this short one
+    -- gave the highest Rake and Rip uptime at every energy level while spending combo points
+    -- about as fast as the long loops (see PR notes). Works from the front or the back (Claw).
+    { name = "Druid - Feral Cat ALL-IN-ONE (no mods)", group = "cat", profile = "All-in-One",
+      title = "Feral Cat - All-in-One", desc = "No keys needed. Rake, Claw, Claw, Rip: best uptime.",
+      icon = "Rake", tooltip = false, track = { "Rake", "Rip" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/castsequence reset=combat/target Rake, Claw, Claw, Rip",
+    } },
     -- HIGH DAMAGE: spend at 5 combo points, ONE Rip per loop (no clipping) and Ferocious Bite
     -- as the second spender: Rake(1cp) + 4 Claw = 5 -> Rip, then 5 Claw = 5 -> Bite.
     -- 12 casts per loop; when Energy is the limit the bleeds are down part of the time.
@@ -66,6 +77,18 @@ local PRESETS = {
         "/cast [nomod] Claw",
     } },
     ------------------------------------------------------------------ BEAR
+    -- ALL-IN-ONE (no modifier keys): just press. Maul on every swing, then Lacerate, Lacerate,
+    -- Swipe on repeat: two Lacerates in three keeps the bleed stacked and refreshed on a single
+    -- target, and Swipe hits everything else nearby. (Bear numbers are not simulated: no
+    -- rage or Lacerate data for Forever, so this is a reasoned choice, not a measured one.)
+    { name = "Druid - Bear Tank ALL-IN-ONE (no mods)", group = "bear", profile = "All-in-One",
+      title = "Bear Tank - All-in-One", desc = "No keys needed. Maul, then Lacerate, Lacerate, Swipe.",
+      icon = "Maul", tooltip = false, track = { "Lacerate", "Demoralizing Roar" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/cast Maul",
+        "/castsequence reset=combat/target Lacerate, Lacerate, Swipe",
+    } },
     -- UPTIME: Maul + Lacerate on every press keeps the Lacerate bleed refreshed and fully
     -- stacked. Plain press = Maul (next-swing rage dump, off the global cooldown) then Lacerate.
     { name = "Druid - Bear Tank (Shift=Swipe Ctrl=Growl Alt=Dem. Roar)", group = "bear", profile = "Uptime",
