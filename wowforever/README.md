@@ -26,6 +26,9 @@ Rake, Alt for Rip, Ctrl for Ferocious Bite, so you spend combo points when you c
 Bear tank (preset 3): plain press = Maul then Lacerate; Shift = Swipe, Ctrl = Growl,
 Alt = Demoralizing Roar. Enrage and Frenzied Regeneration are left for you to press.
 
+Bear tank ONE BUTTON (preset 4): plain press alternates Lacerate and Swipe (Maul added);
+it can't count enemies, so use preset 3 if you want to choose Swipe yourself.
+
 The macros never shapeshift for you. Druid forms swap your main action bar, so use a key bind
 or a bar that doesn't change with forms.
 

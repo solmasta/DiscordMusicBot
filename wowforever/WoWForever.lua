@@ -54,6 +54,18 @@ local PRESETS = {
         "/cast [harm] Maul",
         "/cast [harm,nomod] Lacerate",
     } },
+    -- Bear tank ONE BUTTON for single target and AoE: a macro can't count enemies, so
+    -- the plain press alternates Lacerate (single-target threat, stacks) and Swipe (hits
+    -- every nearby enemy). Maul (next-swing rage dump) rides along. Ctrl = Growl, Alt =
+    -- Demoralizing Roar if you want them; those skip the rotation for that press.
+    { name = "Druid - Bear Tank ONE BUTTON (single + AoE)", icon = "Maul", lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/cast [mod:ctrl,harm] Growl",
+        "/cast [mod:alt] Demoralizing Roar",
+        "/cast [harm,nomod] Maul",
+        "/castsequence [nomod,harm] reset=combat/target Lacerate, Swipe",
+    } },
 }
 
 local function build(p)
