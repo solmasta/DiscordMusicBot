@@ -262,6 +262,37 @@ local PRESETS = {
         "/cast [combat] Adrenaline Rush",
         "/castsequence [nomod] reset=combat/target Sinister Strike, Sinister Strike, Slice and Dice, Sinister Strike, Sinister Strike, Eviscerate",
     } },
+    ------------------------------------------------------------------ ROGUE (Assassination)
+    -- From the Forever Assassination Rogue guide: build with Mutilate, keep Slice and Dice up
+    -- at all times, Eviscerate at 4+ combo points, Shank on cooldown (free Energy, more poison),
+    -- Cold Blood on a full 5-point Eviscerate. A macro cannot read combo points or buff timers,
+    -- so the loops count casts. Simulated (assumed: Mutilate +2 points, SnD 9s +3s per extra
+    -- point, 10 / 15 / 20 energy per second) Slice and Dice uptime and Eviscerate points per second:
+    --   Mut,Mut,SnD                    95 / 97 / 97%   0.00 pt/s  (Uptime preset; spend with Ctrl)
+    --   Mut,Mut,SnD,Mut,Mut,Evisc      58 / 85 / 95%   0.13 / 0.19 / 0.25  (All-in-One)
+    --   Mut,SnD,Mut,Mut,Evi,Mut,Mut,Evi  30 / 45 / 53% but 0.18 / 0.26 / 0.33: more Eviscerate
+    -- costs Slice and Dice uptime, which the guide ranks first, so there is no separate
+    -- High Damage rotation. Modifier keys on Assassination:
+    --   Shift = Cold Blood   Alt = Slice and Dice   Ctrl = Eviscerate
+    --   (Shift + Ctrl together = Cold Blood then Eviscerate, the guide's Cold Blood use)
+    -- Not in any macro: Vanish + Garrote opener, Kick, Kidney Shot, Gouge, potions, Thistle Tea.
+    { name = "Rogue - Assassination ALL-IN-ONE (no mods)", group = "assassination", profile = "All-in-One",
+      title = "Assassination - All-in-One", desc = "No keys. Shank on cooldown; Mutilate, SnD, Eviscerate.",
+      icon = "Mutilate", track = { "buff:Slice and Dice" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/cast Shank",
+        "/castsequence reset=combat/target Mutilate, Mutilate, Slice and Dice, Mutilate, Mutilate, Eviscerate",
+    } },
+    { name = "Rogue - Assassination UPTIME", group = "assassination", profile = "Uptime",
+      title = "Assassination - Uptime", desc = "Max Slice and Dice. Shift Cold Blood, Alt SnD, Ctrl Evisc.",
+      icon = "Slice and Dice", track = { "buff:Slice and Dice" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/cast [mod:shift] Cold Blood",
+        "/cast [mod:alt] Slice and Dice; [mod:ctrl] Eviscerate",
+        "/cast [nomod] Shank",
+        "/castsequence [nomod] reset=combat/target Mutilate, Mutilate, Slice and Dice",
+    } },
 }
 
 local function build(p)
@@ -300,10 +331,11 @@ local SPELL_ICONS = {
     ["Sinister Strike"] = "Spell_Shadow_RitualOfSacrifice", ["Slice and Dice"] = "Ability_Rogue_SliceDice",
     ["Eviscerate"] = "Ability_Rogue_Eviscerate", ["Blade Flurry"] = "Ability_Warrior_PunishingBlow",
     ["Adrenaline Rush"] = "Spell_Shadow_ShadowWordDominate",
+    ["Mutilate"] = "Ability_Rogue_ShadowStrikes", ["Cold Blood"] = "Spell_Ice_Lament",
 }
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
-    rogue = "Ability_BackStab",
+    rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes",
 }
 local function iconOrFallback(name, group)
     local id = iconFor(name or "")

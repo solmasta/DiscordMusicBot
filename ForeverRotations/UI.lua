@@ -14,8 +14,9 @@ local GROUPS = {
     { key = "bear", label = "BEAR FORM" },
     { key = "balance", label = "MOONKIN FORM" },
     { key = "rogue", label = "COMBAT ROGUE" },
+    { key = "assassination", label = "ASSASSINATION ROGUE" },
 }
-local GROUP_CLASS = { cat = "DRUID", bear = "DRUID", balance = "DRUID", rogue = "ROGUE" }
+local GROUP_CLASS = { cat = "DRUID", bear = "DRUID", balance = "DRUID", rogue = "ROGUE", assassination = "ROGUE" }
 local function mine(p) return GROUP_CLASS[p.group] == WF.playerClass end
 local ROW_H, HEAD_H, LIST_W = 44, 22, 334
 

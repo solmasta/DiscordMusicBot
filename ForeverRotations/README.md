@@ -1,6 +1,6 @@
 # Forever Rotations
 
-One-button rotation macros for **Druids (Feral cat, Feral bear, Balance) and Combat Rogues in WoW:
+One-button rotation macros for **Druids (Feral cat, Feral bear, Balance) and Combat and Assassination Rogues in WoW:
 Forever**. On any other class the addon stays quiet: no minimap button, no timers, no chat messages.
 
 The addon writes one normal game macro, `WFRotation`, from the rotation you pick. There are
@@ -34,7 +34,8 @@ your main action bar, so put the macro on a bar that does not change with forms.
 
 Holding a key does that one move instead of the rotation for that press. **Balance** has no
 bite or taunt, so its keys are: Shift = Insect Swarm, Alt = Moonfire, Ctrl = Starfire. **Combat Rogue**
-keys: Shift = Blade Flurry, Alt = Slice and Dice, Ctrl = Eviscerate.
+keys: Shift = Blade Flurry, Alt = Slice and Dice, Ctrl = Eviscerate. **Assassination Rogue** keys: Shift =
+Cold Blood, Alt = Slice and Dice, Ctrl = Eviscerate (Shift + Ctrl together = Cold Blood, then Eviscerate).
 
 ## Rotations
 
@@ -106,6 +107,20 @@ Not in any macro (press them yourself): Kick, Kidney Shot, Gouge, Vanish, Garrot
 guide uses it on your first 5-point Eviscerate), Blade Flurry as an opener, potions and Thistle Tea.
 The macros use Sinister Strike (standard Combat); Backstab needs you behind the target. To fit the
 255-character limit the longer Rogue macros leave out the targeting and Shank lines.
+
+**Assassination Rogue** (from the Forever Assassination guide): build with Mutilate, keep Slice and Dice
+up, Eviscerate at 4+ combo points, Shank on cooldown, Cold Blood on a full 5-point Eviscerate. Loops
+were simulated the same way (assumed Mutilate +2 points, SnD 9s +3s per extra point, 10/15/20 energy
+per second).
+
+| Rotation | What a press does |
+|---|---|
+| **Assassination - All-in-One** | No keys: Shank on cooldown, then Mutilate x2, Slice and Dice, Mutilate x2, Eviscerate. Slice and Dice up 58 / 85 / 95% of the time. |
+| **Assassination - Uptime** | Mutilate x2, Slice and Dice: Slice and Dice up 95 / 97 / 97%. Spend with the Ctrl key (Shift + Ctrl = Cold Blood + Eviscerate). Shank on cooldown. |
+
+There is no separate Assassination High Damage rotation: an Eviscerate-heavy loop spends points faster but
+drops Slice and Dice uptime to 30 / 45 / 53%, and the guide ranks Slice and Dice uptime first. Not in any
+macro: Vanish + Garrote opener, Kick, Kidney Shot, Gouge, potions and Thistle Tea.
 
 There is no cat Threat rotation: cats want less threat, not more.
 

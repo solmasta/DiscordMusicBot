@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: Forever Rotations
-## Notes: One-button rotation macros for Druids and Combat Rogues in WoW: Forever. Plain game macros, no hidden code.
+## Notes: One-button rotation macros for Druids and Combat and Assassination Rogues in WoW: Forever. Plain game macros, no hidden code.
 ## Author: solmasta
-## Version: 2.9.0
+## Version: 2.10.0
 ## IconTexture: Interface\Icons\Ability_Druid_Disembowel
 ## Category: Combat
 ## SavedVariables: ForeverRotationsDB
