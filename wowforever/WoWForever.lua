@@ -106,7 +106,7 @@ local function iconFor(name)
 end
 
 -- Create or update the macro, then put it on the cursor.
-local function applyPreset(p, pickup)
+local function applyPreset(p, pickup, quiet)
     if InCombatLockdown() then say("can't edit macros in combat.") return false end
     local text = build(p)
     if #text > MAX then
@@ -123,11 +123,15 @@ local function applyPreset(p, pickup)
         EditMacro(idx, nil, icon, text)
     end
     WoWForeverDB.last = p.name
-    say(("macro '%s' set to: %s (%d chars)"):format(MACRO_NAME, p.name, #text))
+    WoWForeverDB.lastText = text -- what we wrote, to tell later if you edited the macro yourself
+    if not quiet then
+        say(("macro '%s' set to: %s (%d chars)"):format(MACRO_NAME, p.name, #text))
+    end
     if pickup then
         PickupMacro(GetMacroIndexByName(MACRO_NAME))
         say("it's on your cursor: click an action bar slot, or use /forever bind <key>.")
     end
+    if WF.refreshUI then WF.refreshUI() end
     return true
 end
 
@@ -148,6 +152,7 @@ local function bindKey(key)
     if SetBinding(key, "MACRO " .. MACRO_NAME) then
         SaveBindings(GetCurrentBindingSet())
         say(key .. " now runs the rotation (works in every form; no action bar needed).")
+        if WF.refreshUI then WF.refreshUI() end
         return true
     end
     say("couldn't bind '" .. key .. "'.")
@@ -222,10 +227,17 @@ f:SetScript("OnEvent", function(_, event, name)
         if WF.initUI then WF.initUI() end
         say("loaded. Click the minimap button or type /forever.")
     elseif event == "PLAYER_ENTERING_WORLD" and WoWForeverDB and WoWForeverDB.last
-        and not InCombatLockdown() and GetMacroIndexByName(MACRO_NAME) ~= 0 then
-        -- keep the macro text in step with the installed addon version
-        for _, p in ipairs(PRESETS) do
-            if p.name == WoWForeverDB.last then applyPreset(p, false) end
+        and not InCombatLockdown() then
+        -- Keep the macro in step with the installed addon version, silently, but only
+        -- if you have not edited it yourself (its text still matches what we wrote).
+        local idx = GetMacroIndexByName(MACRO_NAME)
+        if idx ~= 0 then
+            local _, _, body = GetMacroInfo(idx)
+            if body == WoWForeverDB.lastText then
+                for _, p in ipairs(PRESETS) do
+                    if p.name == WoWForeverDB.last and build(p) ~= body then applyPreset(p, false, true) end
+                end
+            end
         end
     end
 end)

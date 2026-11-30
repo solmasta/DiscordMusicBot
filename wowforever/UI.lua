@@ -55,6 +55,8 @@ local function refreshHeader()
     keyBtn:SetText(capturing and "Press a key..." or (keys ~= "" and ("Key: " .. keys) or "Set key"))
 end
 
+WF.refreshUI = refreshHeader
+
 local function selectPreset(p)
     if not p then return end
     selected = p
