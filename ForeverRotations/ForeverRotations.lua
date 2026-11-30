@@ -10,288 +10,100 @@ local function say(msg) print("|cff33ccffForever Rotations|r: " .. msg) end
 
 -- Presets: each is a list of macro lines. castsequence advances only when the
 -- cast succeeds, so it waits for Energy by itself.
--- MODIFIER KEYS: every rotation uses the same layout, so the keys always mean the same thing.
---   Shift = AoE / bleed   (cat: Rake            bear: Swipe)
---   Alt   = debuff / spend (cat: Rip             bear: Demoralizing Roar)
---   Ctrl  = bite / taunt   (cat: Ferocious Bite  bear: Growl)
--- A plain press (no key) runs the rotation. A press with a key does that one move instead
--- (the rotation lines are guarded with [nomod]).
---
--- PROFILES: Uptime = keep bleeds/debuffs rolling, Threat = highest threat (tank),
--- High Damage = most damage per press.
--- Only abilities listed in Forever's published Feral Druid guides are used. A macro cannot
--- read combo points, so cat loops count casts (a dodged Claw can leave you at 4 points; loops
--- restart when combat ends or you change target). Macros are capped at 255 characters.
--- Shifting Power, Faerie Fire and trinkets are left out: caster-form spells can shift you out
--- of Cat Form.
+-- ONE BUTTON, NO MODIFIER KEYS: every spec has a Single Target rotation and, where its Forever
+-- kit has an AoE ability, an AoE rotation. Just press the key; Shift / Alt / Ctrl do nothing.
+-- Every rotation uses only abilities from the Forever class guides. A macro cannot read combo
+-- points, Rage, buff timers or how many enemies are near, so loops count casts and restart
+-- when combat ends or you change target. Macros are capped at 255 characters.
+-- No AoE rotation for Feral Cat (Swipe is a Bear ability in Forever) or Assassination (the
+-- guide: no AoE; play Combat for cleave).
 local PRESETS = {
-    ------------------------------------------------------------------ CAT
-    -- UPTIME: a short 4-cast loop (Rake, 2 Claw, Rip at 3 combo points) so both bleeds come
-    -- around often enough to stay up (stress-tested ~75-100% Rake, ~85-98% Rip uptime at
-    -- 10-20 energy/s with assumed Rake 9s / Rip 12s, vs ~30-57% for the long loop).
-    { name = "Druid - Feral Cat UPTIME (Rip at 3 combo, front+rear)", group = "cat", profile = "Uptime",
-      title = "Feral Cat - Uptime", desc = "Rake, Claw, Claw, Rip at 3 combo. Keeps both bleeds up.",
-      icon = "Rake", tooltip = false, track = { "Rake", "Rip" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/startattack",
-        "/cast [mod:shift] Rake",
-        "/cast [mod:alt] Rip",
-        "/cast [mod:ctrl] Ferocious Bite",
-        "/castsequence [nomod] reset=combat/target Rake, Claw, Claw, Rip",
-    } },
-    -- ALL-IN-ONE (no modifier keys): just press. Optimised by simulation over 10 / 15 / 20
-    -- energy per second (assumed Rake 9s, Rip 12s, 8% miss): of six loops tried, this short one
-    -- gave the highest Rake and Rip uptime at every energy level while spending combo points
-    -- about as fast as the long loops (see PR notes). Works from the front or the back (Claw).
-    { name = "Druid - Feral Cat ALL-IN-ONE (no mods)", group = "cat", profile = "All-in-One",
-      title = "Feral Cat - All-in-One", desc = "No keys needed. Rake, Claw, Claw, Rip: best uptime.",
-      icon = "Rake", tooltip = false, track = { "Rake", "Rip" }, lines = {
+    ------------------------------------------------------------------ FERAL CAT
+    -- Rake, Claw, Claw, Rip (Rip at 3 combo points). Won a six-loop simulation on Rake/Rip
+    -- uptime at 10-20 energy/s. Claw works from the front or the back. Trinkets, Shifting Power
+    -- and Faerie Fire are left out (they could shift you out of Cat Form).
+    { name = "Druid - Feral Cat ALL-IN-ONE (no mods)", group = "cat", profile = "Single Target",
+      title = "Feral Cat - Single Target", desc = "Rake, Claw, Claw, Rip. Best bleed uptime.",
+      icon = "Rake", track = { "Rake", "Rip" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/castsequence reset=combat/target Rake, Claw, Claw, Rip",
     } },
-    -- HIGH DAMAGE: spend at 5 combo points, ONE Rip per loop (no clipping) and Ferocious Bite
-    -- as the second spender: Rake(1cp) + 4 Claw = 5 -> Rip, then 5 Claw = 5 -> Bite.
-    -- 12 casts per loop; when Energy is the limit the bleeds are down part of the time.
-    { name = "Druid - Feral Cat ONE BUTTON (Rip at 5 combo, front+rear)", group = "cat", profile = "High Damage",
-      title = "Feral Cat - High Damage", desc = "Rake, 4 Claw, Rip, 5 Claw, Bite. Spends at 5 combo.",
-      icon = "Rake", tooltip = false, track = { "Rake", "Rip" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/startattack",
-        "/cast [mod:shift] Rake",
-        "/cast [mod:alt] Rip",
-        "/cast [mod:ctrl] Ferocious Bite",
-        "/castsequence [nomod] reset=combat/target Rake, Claw, Claw, Claw, Claw, Rip, Claw, Claw, Claw, Claw, Claw, Ferocious Bite",
-    } },
-    -- FRONT + REAR (you choose when to spend): plain press = Shred from behind, Claw from the
-    -- front (a failed Shred falls through to Claw); the modifier keys do the spending.
-    { name = "Druid - Feral Cat FRONT+REAR (Shift=Rake Alt=Rip Ctrl=Bite)", group = "cat", profile = "Manual",
-      title = "Feral Cat - Front + Rear", desc = "Shred or Claw. Shift Rake, Alt Rip, Ctrl Bite.",
-      icon = "Shred", track = { "Rake", "Rip" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/startattack",
-        "/cast [mod:shift] Rake",
-        "/cast [mod:alt] Rip",
-        "/cast [mod:ctrl] Ferocious Bite",
-        "/cast [nomod] Shred",
-        "/cast [nomod] Claw",
-    } },
-    ------------------------------------------------------------------ BEAR
-    -- From the Forever Feral Druid Tank guide: Primal Bite whenever available; keep 5 Lacerate
-    -- stacks and fill with Lacerate (Swipe only against bleed-immune targets); Maul only to
-    -- dump spare Rage (over 35). Every plain press below casts Primal Bite first. WARNING: a
-    -- macro cannot read Rage, so the rotations that include Maul spend Rage on it every press,
-    -- which can leave too little for Primal Bite when Rage is low (off-tanking, light hitters).
-    -- Use the All-in-One (no Maul) rotation then. The guide's Maul thresholds are over 35 Rage on a
-    -- single target and over 50 in AoE; Challenging Roar (for mobs chasing other players) is not
-    -- in any macro.
-    -- ALL-IN-ONE (no modifier keys): just press. Primal Bite whenever it is ready (the guide's
-    -- top priority), then Lacerate, Lacerate, Swipe on repeat: two Lacerates in three keeps the
-    -- bleed stacked on one target and Swipe hits everything else nearby. Maul is NOT in this
-    -- one: the guide says to Maul only with spare Rage (over 35) so it never starves Primal
-    -- Bite, and a macro cannot read Rage, so the no-keys version leaves it out.
-    -- (Bear numbers are not simulated: no rage or Lacerate data for Forever.)
-    { name = "Druid - Bear Tank ALL-IN-ONE (no mods)", group = "bear", profile = "All-in-One",
-      title = "Bear Tank - All-in-One", desc = "No keys. Primal Bite, Lacerate, Lacerate, Swipe.",
-      icon = "Lacerate", tooltip = false, track = { "Lacerate", "Demoralizing Roar" }, lines = {
+    ------------------------------------------------------------------ BEAR TANK
+    -- Tank guide single target: Primal Bite whenever available, keep Lacerate stacked, fill with
+    -- Lacerate. Maul is left out: the guide says Maul only with spare Rage (over 35) so it never
+    -- costs you Primal Bite, and a macro cannot read Rage. Press Maul yourself when Rage is high.
+    { name = "Druid - Bear Tank ALL-IN-ONE (no mods)", group = "bear", profile = "Single Target",
+      title = "Bear Tank - Single Target", desc = "Primal Bite on cooldown, Lacerate.",
+      icon = "Lacerate", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast Primal Bite",
-        "/castsequence reset=combat/target Lacerate, Lacerate, Swipe",
+        "/cast Lacerate",
     } },
-    -- UPTIME: Maul + Lacerate on every press keeps the Lacerate bleed refreshed and fully
-    -- stacked. Plain press = Maul (next-swing rage dump, off the global cooldown) then Lacerate.
-    { name = "Druid - Bear Tank (Shift=Swipe Ctrl=Growl Alt=Dem. Roar)", group = "bear", profile = "Uptime",
-      title = "Bear Tank - Uptime", desc = "Guide single target: Primal Bite, Maul, Lacerate.",
-      icon = "Maul", track = { "Lacerate", "Demoralizing Roar" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/startattack",
-        "/cast [mod:ctrl] Growl",
-        "/cast [mod:alt] Demoralizing Roar",
-        "/cast [mod:shift] Swipe",
-        "/cast [nomod] Primal Bite",
-        "/cast [nomod] Maul",
-        "/cast [nomod] Lacerate",
-    } },
-    -- THREAT: Maul every swing, then Lacerate x5 to stack the bleed and Swipe x2 for AoE
-    -- threat, repeating. (Enrage is left out on purpose: it is off the global cooldown, so a
-    -- trailing "/cast Enrage" fires whenever ready, not only when you are out of rage.)
-    { name = "Druid - Bear Tank MAX THREAT", group = "bear", profile = "Threat",
-      title = "Bear Tank - Threat", desc = "Primal Bite, Maul, Lacerate x4 + Swipe.",
-      icon = "Lacerate", tooltip = false, track = { "Lacerate", "Demoralizing Roar" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/startattack",
-        "/cast [mod:ctrl] Growl",
-        "/cast [mod:alt] Demoralizing Roar",
-        "/cast [mod:shift] Swipe",
-        "/cast [nomod] Primal Bite",
-        "/cast [nomod] Maul",
-        "/castsequence [nomod] reset=combat/target Lacerate, Lacerate, Lacerate, Lacerate, Swipe",
-    } },
-    -- AoE (guide AoE priority): Primal Bite whenever available, Swipe for AoE damage and threat,
-    -- Lacerate kept on your target, Maul to dump spare Rage (the guide says over 50 in AoE; a
-    -- macro cannot read Rage, so see the Rage warning above). Loop: Lacerate, then 3 Swipes.
+    -- Tank guide AoE: keep Lacerate on your target, Primal Bite whenever available, Swipe for AoE
+    -- damage and threat. Loop: Lacerate, then three Swipes. No Maul (same Rage reason).
     { name = "Druid - Bear Tank AOE", group = "bear", profile = "AoE",
-      title = "Bear Tank - AoE", desc = "Primal Bite, Maul, then Lacerate + 3 Swipes.",
-      icon = "Swipe", tooltip = false, track = { "Lacerate", "Demoralizing Roar" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/startattack",
-        "/cast [mod:ctrl] Growl",
-        "/cast [mod:alt] Demoralizing Roar",
-        "/cast [mod:shift] Swipe",
-        "/cast [nomod] Primal Bite",
-        "/cast [nomod] Maul",
-        "/castsequence [nomod] reset=combat/target Lacerate, Swipe, Swipe, Swipe",
-    } },
-    -- HIGH DAMAGE: Maul and Swipe on every press (Swipe is the bear's main damage and hits
-    -- everything nearby); Lacerate only when Swipe cannot be cast.
-    { name = "Druid - Bear Tank HIGH DAMAGE", group = "bear", profile = "High Damage",
-      title = "Bear Tank - High Damage", desc = "Primal Bite, Maul, Swipe; Lacerate when out of Swipe.",
+      title = "Bear Tank - AoE", desc = "Primal Bite on cooldown, Lacerate + 3 Swipes.",
       icon = "Swipe", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
-        "/cast [mod:ctrl] Growl",
-        "/cast [mod:alt] Demoralizing Roar",
-        "/cast [nomod] Primal Bite",
-        "/cast [nomod] Maul",
-        "/cast [mod:shift][nomod] Swipe",
-        "/cast [nomod] Lacerate",
-    } },
-    -- ONE BUTTON (single target + AoE, balanced): a macro cannot count enemies, so the plain
-    -- press alternates Lacerate (single-target threat, stacks) and Swipe (hits every enemy).
-    { name = "Druid - Bear Tank ONE BUTTON (single + AoE)", group = "bear", profile = "Balanced",
-      title = "Bear Tank - One Button", desc = "Primal Bite, Maul, then Lacerate / Swipe.",
-      icon = "Maul", track = { "Lacerate", "Demoralizing Roar" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/startattack",
-        "/cast [mod:ctrl] Growl",
-        "/cast [mod:alt] Demoralizing Roar",
-        "/cast [mod:shift] Swipe",
-        "/cast [nomod] Primal Bite",
-        "/cast [nomod] Maul",
-        "/castsequence [nomod] reset=combat/target Lacerate, Swipe",
+        "/cast Primal Bite",
+        "/castsequence reset=combat/target Lacerate, Swipe, Swipe, Swipe",
     } },
     ------------------------------------------------------------------ BALANCE
-    -- From the Forever Balance Druid guide: pull with Wrath, apply Insect Swarm and Moonfire,
-    -- then cycle one Wrath into two Starfire (each Wrath that LANDS banks two Eclipse charges
-    -- and both Starfires spend them). Moonfire (15s) and Insect Swarm (14s) fit about two
-    -- Wrath/Starfire cycles, so the loop below refreshes both DoTs every 8 casts. A macro
-    -- cannot see a missed Wrath (no Eclipse charges), so a miss shifts the cycle; the loop
-    -- restarts when combat ends or you change target. No Faerie Fire (the guide has one druid
-    -- hold it) and no Moonkin Form cast (shift yourself). Modifier keys on Balance:
-    --   Shift = Insect Swarm   Alt = Moonfire   Ctrl = Starfire
-    { name = "Druid - Balance ALL-IN-ONE (no mods)", group = "balance", profile = "All-in-One",
-      title = "Balance - All-in-One", desc = "No keys. Wrath, both DoTs, Starfire x2, repeat.",
-      icon = "Wrath", tooltip = false, track = { "Insect Swarm", "Moonfire" }, lines = {
+    -- Balance guide: pull with Wrath, apply Insect Swarm and Moonfire, then one Wrath into two
+    -- Starfire (a Wrath that lands banks Eclipse charges for both). Both DoTs are refreshed every
+    -- 8 casts (about two Wrath/Starfire cycles). A missed Wrath cannot be seen by a macro.
+    { name = "Druid - Balance ALL-IN-ONE (no mods)", group = "balance", profile = "Single Target",
+      title = "Balance - Single Target", desc = "Wrath, both DoTs, Starfire x2, Wrath, Starfire x2.",
+      icon = "Wrath", track = { "Insect Swarm", "Moonfire" }, lines = {
         "/targetenemy [noharm][dead]",
         "/castsequence reset=combat/target Wrath, Insect Swarm, Moonfire, Starfire, Starfire, Wrath, Starfire, Starfire",
     } },
-    { name = "Druid - Balance UPTIME", group = "balance", profile = "Uptime",
-      title = "Balance - Uptime", desc = "Same loop. Shift Swarm, Alt Moonfire, Ctrl Starfire.",
-      icon = "Wrath", tooltip = false, track = { "Insect Swarm", "Moonfire" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/cast [mod:shift] Insect Swarm",
-        "/cast [mod:alt] Moonfire",
-        "/cast [mod:ctrl] Starfire",
-        "/castsequence [nomod] reset=combat/target Wrath, Insect Swarm, Moonfire, Starfire, Starfire, Wrath, Starfire, Starfire",
-    } },
-    -- AOE (guide AoE tab): with five or more enemies, or on trash that dies before DoTs finish,
-    -- channel Hurricane. Plain press = Hurricane at your MOUSE POINTER ([@cursor]; keep the cursor
-    -- over the pack), and it will not re-cast while Hurricane is already channelling, so extra
-    -- presses cannot cancel it. For up to four enemies the guide spreads Insect Swarm then
-    -- Moonfire on each target and attacks one main target: use the keys for that (Tab to a target,
-    -- Shift = Insect Swarm, Alt = Moonfire) and the Balance Uptime rotation on the main target.
-    -- A macro cannot count enemies or track which target has your DoTs.
+    -- Balance guide AoE: with five or more enemies, or on trash, channel Hurricane. Cast at your
+    -- MOUSE POINTER ([@cursor]); it will not re-cast while Hurricane is already channelling.
     { name = "Druid - Balance AOE", group = "balance", profile = "AoE",
       title = "Balance - AoE", desc = "Hurricane at your cursor. 5+ enemies or trash.",
-      icon = "Hurricane", tooltip = false, track = { "Insect Swarm", "Moonfire" }, lines = {
+      icon = "Hurricane", track = { "Insect Swarm", "Moonfire" }, lines = {
         "/targetenemy [noharm][dead]",
-        "/cast [mod:shift] Insect Swarm",
-        "/cast [mod:alt] Moonfire",
-        "/cast [mod:ctrl] Starfire",
-        "/cast [nomod,nochanneling:Hurricane,@cursor] Hurricane",
+        "/cast [nochanneling:Hurricane,@cursor] Hurricane",
     } },
-    -- MANA SAVER: the guide says Moonfire is your most expensive spell and that chain-casting
-    -- Wrath is the answer to running low on mana. Insect Swarm, then Wrath only (about 14s of
-    -- Wrath per Swarm); Moonfire is left to the Alt key. Use it while waiting on a rune, potion
-    -- or Innervate.
-    { name = "Druid - Balance MANA SAVER", group = "balance", profile = "Mana Saver",
-      title = "Balance - Mana Saver", desc = "Insect Swarm, then Wrath. For when mana runs low.",
-      icon = "Wrath", tooltip = false, track = { "Insect Swarm", "Moonfire" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/cast [mod:shift] Insect Swarm",
-        "/cast [mod:alt] Moonfire",
-        "/cast [mod:ctrl] Starfire",
-        "/castsequence [nomod] reset=combat/target Insect Swarm, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath",
-    } },
-    ------------------------------------------------------------------ ROGUE (Combat)
-    -- From the Forever Combat Rogue guide: keep Slice and Dice up at all times, build with Sinister
-    -- Strike (standard deep Combat; Backstab needs you behind the target), dump spare combo points
-    -- into Eviscerate, use Shank on cooldown for the free Energy. A macro cannot read combo points
-    -- or buff timers, so the loops count casts. Simulated (assumed SnD 9s +3s per extra point,
-    -- 10 / 15 / 20 energy per second) Slice and Dice uptime:
-    --   SS,SS,SS,SnD            87 / 96 / 97%   (Uptime preset; spend with the Ctrl key)
-    --   SS,SS,SnD,SS,SS,Evisc   48 / 73 / 94%   (All-in-One and High Damage)
-    --   SS,SnD,SS,SS,SS,SS,Evi  33 / 44 / 54%   (my first loop: dropped)
-    -- Modifier keys on Rogue:  Shift = Blade Flurry   Alt = Slice and Dice   Ctrl = Eviscerate
-    -- Not in any macro (press yourself): Kick, Kidney Shot, Gouge, Vanish, Garrote, Cold Blood
-    -- (guide: on your first 5-point Eviscerate), potions and Thistle Tea. Macros are capped at 255
-    -- characters, so the longer rotations leave out the targeting / Shank lines.
-    { name = "Rogue - Combat ALL-IN-ONE (no mods)", group = "rogue", profile = "All-in-One",
-      title = "Combat - All-in-One", desc = "No keys. Shank on cooldown; builds, SnD, Eviscerate.",
+    ------------------------------------------------------------------ COMBAT ROGUE
+    -- Combat guide: Slice and Dice up at all times, build with Sinister Strike, dump spare points
+    -- into Eviscerate, Shank on cooldown. Loop chosen by simulation (assumed SnD 9s +3s per extra
+    -- point): Slice and Dice up 48 / 73 / 94% at 10 / 15 / 20 energy/s while spending on Eviscerate.
+    { name = "Rogue - Combat ALL-IN-ONE (no mods)", group = "rogue", profile = "Single Target",
+      title = "Combat - Single Target", desc = "Shank on cooldown; Sinister Strike, SnD, Eviscerate.",
       icon = "Sinister Strike", track = { "buff:Slice and Dice" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast Shank",
         "/castsequence reset=combat/target Sinister Strike, Sinister Strike, Slice and Dice, Sinister Strike, Sinister Strike, Eviscerate",
     } },
-    { name = "Rogue - Combat UPTIME", group = "rogue", profile = "Uptime",
-      title = "Combat - Uptime", desc = "Max Slice and Dice uptime. Shift BF, Alt SnD, Ctrl Evisc.",
-      icon = "Slice and Dice", track = { "buff:Slice and Dice" }, lines = {
+    -- Combat guide AoE: no true AoE; Blade Flurry gives cleave, and you carry on the single-target
+    -- rotation. Blade Flurry is used as soon as it is ready in combat (off the global cooldown).
+    { name = "Rogue - Combat AOE", group = "rogue", profile = "AoE",
+      title = "Combat - AoE (Blade Flurry)", desc = "Blade Flurry on cooldown + the single-target loop.",
+      icon = "Blade Flurry", track = { "buff:Slice and Dice" }, lines = {
         "/targetenemy [noharm][dead]",
-        "/cast [mod:shift] Blade Flurry; [mod:alt] Slice and Dice; [mod:ctrl] Eviscerate",
-        "/cast [nomod] Shank",
-        "/castsequence [nomod] reset=combat/target Sinister Strike, Sinister Strike, Sinister Strike, Slice and Dice",
+        "/startattack",
+        "/cast [combat] Blade Flurry",
+        "/cast Shank",
+        "/castsequence reset=combat/target Sinister Strike, Sinister Strike, Slice and Dice, Sinister Strike, Sinister Strike, Eviscerate",
     } },
-    -- HIGH DAMAGE: the All-in-One loop (it spends combo points on Eviscerate) and Adrenaline Rush as
-    -- soon as it is ready in combat (off the global cooldown). No targeting or Shank line (length).
-    { name = "Rogue - Combat HIGH DAMAGE", group = "rogue", profile = "High Damage",
-      title = "Combat - High Damage", desc = "Builds, SnD, Eviscerate + Adrenaline Rush on cooldown.",
-      icon = "Adrenaline Rush", track = { "buff:Slice and Dice" }, lines = {
-        "/cast [mod:shift] Blade Flurry; [mod:alt] Slice and Dice; [mod:ctrl] Eviscerate",
-        "/cast [combat] Adrenaline Rush",
-        "/castsequence [nomod] reset=combat/target Sinister Strike, Sinister Strike, Slice and Dice, Sinister Strike, Sinister Strike, Eviscerate",
-    } },
-    ------------------------------------------------------------------ ROGUE (Assassination)
-    -- From the Forever Assassination Rogue guide: build with Mutilate, keep Slice and Dice up
-    -- at all times, Eviscerate at 4+ combo points, Shank on cooldown (free Energy, more poison),
-    -- Cold Blood on a full 5-point Eviscerate. A macro cannot read combo points or buff timers,
-    -- so the loops count casts. Simulated (assumed: Mutilate +2 points, SnD 9s +3s per extra
-    -- point, 10 / 15 / 20 energy per second) Slice and Dice uptime and Eviscerate points per second:
-    --   Mut,Mut,SnD                    95 / 97 / 97%   0.00 pt/s  (Uptime preset; spend with Ctrl)
-    --   Mut,Mut,SnD,Mut,Mut,Evisc      58 / 85 / 95%   0.13 / 0.19 / 0.25  (All-in-One)
-    --   Mut,SnD,Mut,Mut,Evi,Mut,Mut,Evi  30 / 45 / 53% but 0.18 / 0.26 / 0.33: more Eviscerate
-    -- costs Slice and Dice uptime, which the guide ranks first, so there is no separate
-    -- High Damage rotation. Modifier keys on Assassination:
-    --   Shift = Cold Blood   Alt = Slice and Dice   Ctrl = Eviscerate
-    --   (Shift + Ctrl together = Cold Blood then Eviscerate, the guide's Cold Blood use)
-    -- Not in any macro: Vanish + Garrote opener, Kick, Kidney Shot, Gouge, potions, Thistle Tea.
-    { name = "Rogue - Assassination ALL-IN-ONE (no mods)", group = "assassination", profile = "All-in-One",
-      title = "Assassination - All-in-One", desc = "No keys. Shank on cooldown; Mutilate, SnD, Eviscerate.",
+    ------------------------------------------------------------------ ASSASSINATION ROGUE
+    -- Assassination guide: build with Mutilate, Slice and Dice up at all times, Eviscerate at 4+
+    -- points, Shank on cooldown. Loop chosen by simulation (assumed Mutilate +2 points): Slice and
+    -- Dice up 58 / 85 / 95% at 10 / 15 / 20 energy/s while spending on Eviscerate. Cold Blood is not
+    -- in the macro (the guide saves it for a full 5-point Eviscerate).
+    { name = "Rogue - Assassination ALL-IN-ONE (no mods)", group = "assassination", profile = "Single Target",
+      title = "Assassination - Single Target", desc = "Shank on cooldown; Mutilate, SnD, Eviscerate.",
       icon = "Mutilate", track = { "buff:Slice and Dice" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast Shank",
         "/castsequence reset=combat/target Mutilate, Mutilate, Slice and Dice, Mutilate, Mutilate, Eviscerate",
-    } },
-    { name = "Rogue - Assassination UPTIME", group = "assassination", profile = "Uptime",
-      title = "Assassination - Uptime", desc = "Max Slice and Dice. Shift Cold Blood, Alt SnD, Ctrl Evisc.",
-      icon = "Slice and Dice", track = { "buff:Slice and Dice" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/cast [mod:shift] Cold Blood",
-        "/cast [mod:alt] Slice and Dice; [mod:ctrl] Eviscerate",
-        "/cast [nomod] Shank",
-        "/castsequence [nomod] reset=combat/target Mutilate, Mutilate, Slice and Dice",
     } },
 }
 
