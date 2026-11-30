@@ -2,7 +2,7 @@
 -- (WFRotation) through the functions exported by WoWForever.lua.
 local _, WF = ...
 
-local win, scroll, content, preview, meter, meterBar, hdrIcon, hdrName, hdrStatus, keyBtn, showAll, keyMsg
+local win, scroll, content, preview, meter, meterBar, hdrIcon, hdrName, hdrStatus, keyBtn, showAll, keyMsg, fastBox
 local rowPool, shown = {}, {}
 local selected = nil          -- preset table
 local currentText = ""
@@ -52,6 +52,7 @@ local function refreshHeader()
         active and "|cff55ff55Active on your macro|r"
             or (macroExists and "|cffffcc00Not applied yet|r" or "|cffff7777No macro yet|r"),
         keys ~= "" and keys or "none"))
+    if fastBox and WF.fastOn then fastBox:SetChecked(WF.fastOn() and true or false) end
     keyBtn:SetText(capturing and "Press a key..." or (keys ~= "" and ("Key: " .. keys) or "Set key"))
 end
 
@@ -303,7 +304,8 @@ local function buildWindow()
         if WF.toggleBleeds then WF.toggleBleeds(self:GetChecked() and true or false) end
     end)
 
-    local fast = CreateFrame("CheckButton", nil, win, "UICheckButtonTemplate")
+    fastBox = CreateFrame("CheckButton", nil, win, "UICheckButtonTemplate")
+    local fast = fastBox
     fast:SetSize(24, 24); fast:SetPoint("TOPLEFT", 12, -608)
     fast.text = fast:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     fast.text:SetPoint("LEFT", fast, "RIGHT", 2, 0)

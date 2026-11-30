@@ -146,6 +146,8 @@ local function applyPreset(p, pickup, quiet)
         say("it's on your cursor: click an action bar slot, or use /forever bind <key>.")
     end
     if WF.setTracked then WF.setTracked(p.track) end
+    -- Applying any rotation (cat or bear) turns on fast response unless you switched it off yourself.
+    if not quiet and not WoWForeverDB.fast and not WoWForeverDB.fastOptOut and WF.setFast then WF.setFast(true) end
     if WF.refreshUI then WF.refreshUI() end
     return true
 end
@@ -202,6 +204,7 @@ local function setFast(on)
         db.fastPrev = nil
     end
     db.fast = on and true or false
+    db.fastOptOut = not on -- remember a deliberate "off" so applying a preset does not turn it back on
     say("fast response " .. (on and "ON (cast on key down, 400 ms spell queue)" or "OFF (previous settings restored)") .. ".")
     if WF.refreshUI then WF.refreshUI() end
     return true
@@ -280,8 +283,10 @@ f:SetScript("OnEvent", function(_, event, name)
         if WF.initBleeds then WF.initBleeds() end
         say("loaded. Click the minimap button or type /forever.")
     elseif event == "PLAYER_ENTERING_WORLD" and WoWForeverDB and WoWForeverDB.fast
-        and not InCombatLockdown() and GetCVar("SpellQueueWindow") ~= "400" then
-        pcall(SetCVar, "SpellQueueWindow", 400) -- carry an older queue setting over to 400
+        and not InCombatLockdown() then
+        -- keep the fast-response game options in place (the game can reset them)
+        if GetCVar("SpellQueueWindow") ~= "400" then pcall(SetCVar, "SpellQueueWindow", 400) end
+        if GetCVar("ActionButtonUseKeyDown") ~= "1" then pcall(SetCVar, "ActionButtonUseKeyDown", 1) end
     end
     if event == "PLAYER_ENTERING_WORLD" and WoWForeverDB and WoWForeverDB.last
         and not InCombatLockdown() then

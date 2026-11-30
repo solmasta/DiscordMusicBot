@@ -35,7 +35,8 @@ it can't count enemies, so use preset 3 if you want to choose Swipe yourself.
 
 Fast response (`/forever fast`, or the checkbox): a held key never repeats a macro in WoW, so tap
 the key. This turns on cast-on-key-down and a 400 ms spell queue so taps register as early as
-possible. `/forever fast off` restores your previous settings.
+possible. Applying any rotation (cat or bear) turns it on automatically; `/forever fast off` (or untick
+the box) restores your previous settings and keeps it off.
 
 Bleed timers: a small movable box shows how long YOUR debuffs for the active preset
 (cat: Rake, Rip, Faerie Fire; bear: Lacerate, Demoralizing Roar) have left on the target (green > 5s, yellow <= 5s, red <= 2s, DOWN when missing). Toggle
