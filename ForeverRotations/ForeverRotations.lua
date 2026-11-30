@@ -21,14 +21,15 @@ local PRESETS = {
         "/use [combat] 13",
         "/use [combat] 14",
         "/castsequence reset=combat/target Rake, Claw, Claw, Rip",
-        "/cast [combat] Shifting Power",
-        "/cast [combat] Faerie Fire",
+        "/cast [harm,combat] Shifting Power",
+        "/cast [harm,combat] Faerie Fire",
     } },
     -- ONE BUTTON, no modifier keys, front or back (Claw works everywhere), built for
     -- constant uptime: auto-attack always on, trinkets on cooldown, and ONE Rip per
     -- loop (no clipping) with Ferocious Bite as the second 5-point spender:
     --   Rake(1cp) + 4 Claw = 5 -> Rip, then 5 Claw = 5 -> Ferocious Bite, repeat.
-    -- A loop is 12 casts, about one Rip/Rake duration, so the bleeds roll over.
+    -- A loop is 12 casts. When Energy is the limit that takes far longer than a bleed
+    -- lasts, so Rake/Rip are down for part of it; use UPTIME if uptime matters more.
     -- A macro can't read combo points or debuff timers, so this counts casts: a
     -- dodged Claw can leave you at 4 (resets on combat end / target change).
     -- When the next step can't be cast yet (usually low Energy) it falls through to
@@ -40,8 +41,8 @@ local PRESETS = {
         "/use [combat] 13",
         "/use [combat] 14",
         "/castsequence reset=combat/target Rake, Claw, Claw, Claw, Claw, Rip, Claw, Claw, Claw, Claw, Claw, Ferocious Bite",
-        "/cast [combat] Shifting Power",
-        "/cast [combat] Faerie Fire",
+        "/cast [harm,combat] Shifting Power",
+        "/cast [harm,combat] Faerie Fire",
     } },
     -- Works from the front AND the back: the game itself picks Shred (behind) or Claw
     -- (front) because a failed Shred falls through to Claw. A macro can't see combo
@@ -134,7 +135,7 @@ local function applyPreset(p, pickup, quiet)
         if not ok then ok = pcall(CreateMacro, MACRO_NAME, icon, text, false) end
         if not ok then say("couldn't create the macro (macro slots full?).") return false end
     else
-        EditMacro(idx, nil, icon, text)
+        EditMacro(idx, MACRO_NAME, icon, text) -- name passed explicitly so no client renames it
     end
     ForeverRotationsDB.last = p.name
     ForeverRotationsDB.lastText = text -- what we wrote, to tell later if you edited the macro yourself
@@ -232,8 +233,15 @@ local function help()
     print("  bleeds [on|off]      - show/hide the Rake/Rip/Faerie Fire/Lacerate timers")
 end
 
+local _, PLAYER_CLASS = UnitClass("player")
+WF.isDruid = (PLAYER_CLASS == "DRUID")
+
 SLASH_FOREVERROTATIONS1, SLASH_FOREVERROTATIONS2 = "/forever", "/wf"
 SlashCmdList.FOREVERROTATIONS = function(input)
+    if not WF.isDruid then
+        say("these rotations are for Druids only, so there is nothing to set up on this character.")
+        return
+    end
     local cmd, rest = (input or ""):match("^(%S*)%s*(.-)$")
     local lc = cmd:lower()
     if lc == "" or lc == "ui" then
@@ -276,16 +284,19 @@ f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:SetScript("OnEvent", function(_, event, name)
     if event == "ADDON_LOADED" and name == "ForeverRotations" then
         ForeverRotationsDB = ForeverRotationsDB or {}
+        if not WF.isDruid then return end -- Druid-only: no minimap button, timers or chat line
         if WF.initUI then WF.initUI() end
         if WF.initBleeds then WF.initBleeds() end
         say("loaded. Click the minimap button or type /forever.")
+    elseif not WF.isDruid then
+        return
     elseif event == "PLAYER_ENTERING_WORLD" and ForeverRotationsDB and ForeverRotationsDB.fast
         and not InCombatLockdown() then
         -- keep the fast-response game options in place (the game can reset them)
         if GetCVar("SpellQueueWindow") ~= "400" then pcall(SetCVar, "SpellQueueWindow", 400) end
         if GetCVar("ActionButtonUseKeyDown") ~= "1" then pcall(SetCVar, "ActionButtonUseKeyDown", 1) end
     end
-    if event == "PLAYER_ENTERING_WORLD" and ForeverRotationsDB and ForeverRotationsDB.last
+    if WF.isDruid and event == "PLAYER_ENTERING_WORLD" and ForeverRotationsDB and ForeverRotationsDB.last
         and not InCombatLockdown() then
         -- Keep the macro in step with the installed addon version, silently, but only
         -- if you have not edited it yourself (its text still matches what we wrote).

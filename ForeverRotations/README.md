@@ -1,6 +1,7 @@
 # Forever Rotations
 
-One-button rotation macros for **Feral Druids (cat and bear) in WoW: Forever**.
+One-button rotation macros for **Feral Druids (cat and bear) in WoW: Forever**. On any other
+class the addon stays quiet: no minimap button, no timers, no chat messages.
 
 The addon writes one normal game macro, `WFRotation`, from the rotation you pick. There are
 no hidden buttons and no protected code: the macro is plain `/castsequence` and `/cast`
@@ -54,7 +55,9 @@ the window or with `/forever bleeds`.
 A held key never repeats a macro in WoW, so you tap the key. The **Fast response** checkbox
 (or `/forever fast`) turns on two normal game options so taps register as early as possible:
 cast on key down, and a 400 ms spell queue. This changes those options for all your action
-buttons. `/forever fast off` restores your previous settings.
+buttons. While it is on, the addon re-applies both options at every login and zone change, so
+changing them by hand won't stick; turn fast response off first. `/forever fast off` restores
+your previous settings.
 
 ## Slash commands
 
