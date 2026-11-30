@@ -1,5 +1,5 @@
 -- Forever Rotations: builds ONE normal game macro from a preset and
--- puts it on your cursor / a key. No hidden buttons, no secure code - the macro
+-- puts it on your cursor. No hidden buttons, no secure code - the macro
 -- is plain /castsequence + /cast lines, so nothing here can get out of sync.
 
 local _, WF = ...
@@ -15,7 +15,8 @@ local PRESETS = {
     -- bleeds come around often enough to stay up. Stress-tested at 10 / 15 / 20 energy per
     -- second with assumed Rake 9s / Rip 12s: ~75-100% Rake and ~85-98% Rip uptime, versus
     -- ~30-57% for the 12-cast one-button loop. Trade-off: Rip is cast at 3 combo points.
-    { name = "Druid - Feral Cat UPTIME (Rip at 3 combo, front+rear)", icon = "Rake", tooltip = false, track = { "Rake", "Rip", "Faerie Fire" }, lines = {
+    { name = "Druid - Feral Cat UPTIME (Rip at 3 combo, front+rear)", group = "cat", title = "Feral Cat - Uptime", desc = "Rake, Claw, Claw, Rip at 3 combo. Keeps both bleeds up.",
+      icon = "Rake", tooltip = false, track = { "Rake", "Rip", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/use [combat] 13",
@@ -35,7 +36,8 @@ local PRESETS = {
     -- When the next step can't be cast yet (usually low Energy) it falls through to
     -- Shifting Power (+40 Energy), then Faerie Fire as a free filler: no idle GCDs.
     -- (No #showtooltip line, to stay under the 255-character limit.)
-    { name = "Druid - Feral Cat ONE BUTTON (Rip at 5 combo, front+rear)", icon = "Rake", tooltip = false, track = { "Rake", "Rip", "Faerie Fire" }, lines = {
+    { name = "Druid - Feral Cat ONE BUTTON (Rip at 5 combo, front+rear)", group = "cat", title = "Feral Cat - One Button", desc = "Rake, 4 Claw, Rip, 5 Claw, Bite. Spends at 5 combo.",
+      icon = "Rake", tooltip = false, track = { "Rake", "Rip", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/use [combat] 13",
@@ -48,7 +50,8 @@ local PRESETS = {
     -- (front) because a failed Shred falls through to Claw. A macro can't see combo
     -- points, so you choose when to spend them: hold a key while pressing.
     --   no key = builder (Shred/Claw)   Shift = Rake   Alt = Rip   Ctrl = Ferocious Bite
-    { name = "Druid - Feral Cat FRONT+REAR (Shift=Rake Alt=Rip Ctrl=Bite)", icon = "Shred", track = { "Rake", "Rip", "Faerie Fire" }, lines = {
+    { name = "Druid - Feral Cat FRONT+REAR (Shift=Rake Alt=Rip Ctrl=Bite)", group = "cat", title = "Feral Cat - Front + Rear", desc = "Shred or Claw. Shift Rake, Alt Rip, Ctrl Bite.",
+      icon = "Shred", track = { "Rake", "Rip", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/use [combat] 13",
@@ -64,7 +67,8 @@ local PRESETS = {
     -- Plain press = Maul (rage dump on your next swing, off the global cooldown) then
     -- Lacerate (stacking bleed, good single-target threat). Hold a key to change it:
     --   Shift = Swipe (AoE threat)   Ctrl = Growl (taunt)   Alt = Demoralizing Roar
-    { name = "Druid - Bear Tank (Shift=Swipe Ctrl=Growl Alt=Dem. Roar)", icon = "Maul", track = { "Lacerate", "Demoralizing Roar" }, lines = {
+    { name = "Druid - Bear Tank (Shift=Swipe Ctrl=Growl Alt=Dem. Roar)", group = "bear", title = "Bear Tank", desc = "Maul + Lacerate. Shift Swipe, Ctrl Growl, Alt Roar.",
+      icon = "Maul", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast [mod:alt] Demoralizing Roar",
@@ -77,7 +81,8 @@ local PRESETS = {
     -- the plain press alternates Lacerate (single-target threat, stacks) and Swipe (hits
     -- every nearby enemy). Maul (next-swing rage dump) rides along. Ctrl = Growl, Alt =
     -- Demoralizing Roar if you want them; those skip the rotation for that press.
-    { name = "Druid - Bear Tank ONE BUTTON (single + AoE)", icon = "Maul", track = { "Lacerate", "Demoralizing Roar" }, lines = {
+    { name = "Druid - Bear Tank ONE BUTTON (single + AoE)", group = "bear", title = "Bear Tank - One Button", desc = "Maul, then Lacerate / Swipe. Single target + AoE.",
+      icon = "Maul", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast [mod:ctrl,harm] Growl",
@@ -90,7 +95,8 @@ local PRESETS = {
     -- the bleed stays refreshed. Ctrl = Growl, Alt = Demoralizing Roar.
     -- (Enrage is deliberately NOT here: it is off the global cooldown, so a trailing
     -- "/cast Enrage" fires whenever it is ready, not only when you are out of rage.)
-    { name = "Druid - Bear Tank MAX THREAT", icon = "Lacerate", track = { "Lacerate", "Demoralizing Roar" }, lines = {
+    { name = "Druid - Bear Tank MAX THREAT", group = "bear", title = "Bear Tank - Max Threat", desc = "Maul, Lacerate x5, Swipe x2.",
+      icon = "Lacerate", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast [mod:ctrl] Growl",
@@ -144,7 +150,7 @@ local function applyPreset(p, pickup, quiet)
     end
     if pickup then
         PickupMacro(GetMacroIndexByName(MACRO_NAME))
-        say("it's on your cursor: click an action bar slot, or use /forever bind <key>.")
+        say("it's on your cursor: click an action bar slot.")
     end
     if WF.setTracked then WF.setTracked(p.track) end
     if WF.refreshUI then WF.refreshUI() end
@@ -153,31 +159,16 @@ end
 
 local function pickupMacro()
     local idx = GetMacroIndexByName(MACRO_NAME)
-    if idx == 0 then say("no macro yet: choose a preset and click Apply (or /forever list).") return false end
+    if idx == 0 then say("no macro yet: open /forever and click a rotation.") return false end
     if InCombatLockdown() then say("can't pick up macros in combat.") return false end
     PickupMacro(idx)
     say("macro on your cursor: click a slot on an action bar that does not change with forms.")
     return true
 end
 
-local function bindKey(key)
-    if InCombatLockdown() then say("can't change bindings in combat.") return false end
-    key = (key or ""):upper():gsub("%s+", "")
-    if key == "" then say("type a key first, e.g. F") return false end
-    if GetMacroIndexByName(MACRO_NAME) == 0 then say("choose a preset and click Apply first.") return false end
-    if SetBinding(key, "MACRO " .. MACRO_NAME) then
-        SaveBindings(GetCurrentBindingSet())
-        say(key .. " now runs the rotation (works in every form; no action bar needed).")
-        if WF.refreshUI then WF.refreshUI() end
-        return true
-    end
-    say("couldn't bind '" .. key .. "'.")
-    return false
-end
-
 -- Shared with UI.lua
 WF.presets, WF.build, WF.applyPreset = PRESETS, build, applyPreset
-WF.pickup, WF.bindKey, WF.iconFor, WF.say = pickupMacro, bindKey, iconFor, say
+WF.pickup, WF.iconFor, WF.say = pickupMacro, iconFor, say
 WF.macroName = MACRO_NAME
 
 
@@ -227,7 +218,6 @@ local function help()
     print("  macro                - pick the macro up again")
     print("  show                 - print the macro text")
     print("  try <spell>          - make the macro a single /cast <spell> (for testing)")
-    print("  bind <key>           - bind a key to the macro (e.g. /forever bind F)")
     print("  minimap              - show/hide the minimap button")
     print("  fast [off]           - quicker cycles: cast on key down + 400 ms spell queue")
     print("  bleeds [on|off]      - show/hide the Rake/Rip/Faerie Fire/Lacerate timers")
@@ -270,8 +260,6 @@ SlashCmdList.FOREVERROTATIONS = function(input)
     elseif lc == "try" then
         if rest == "" then say("usage: /forever try <spell name>") return end
         applyPreset({ name = "Test: " .. rest, icon = rest, lines = { "/cast " .. rest } }, true)
-    elseif lc == "bind" then
-        bindKey(rest)
     else
         local p = find(input)
         if p then applyPreset(p, true) else say("no preset matches '" .. input .. "'; try /forever list") end
