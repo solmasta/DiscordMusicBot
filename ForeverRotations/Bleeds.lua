@@ -1,0 +1,158 @@
+-- Forever Rotations bleed/debuff timers: shows how long YOUR Rake, Rip, Faerie Fire and
+-- Lacerate have left on the target. Display only - a macro cannot act on these.
+local _, WF = ...
+
+local DEFAULT_TRACK = { "Rake", "Rip", "Faerie Fire", "Lacerate", "Demoralizing Roar" }
+local ROW_H, W = 22, 214
+local frame, rows = nil, {}
+
+local function db() return ForeverRotationsDB end
+
+-- Which debuffs are shown follows the active preset (its `track` list).
+
+-- returns expirationTime, duration, stacks for a debuff on the target that YOU applied
+local function myDebuff(name)
+    if AuraUtil and AuraUtil.FindAuraByName then
+        local ok, n, _, count, _, duration, expires = pcall(AuraUtil.FindAuraByName, name, "target", "HARMFUL|PLAYER")
+        if ok then
+            if n then return expires, duration, count end
+            return nil
+        end
+    end
+    if C_UnitAuras and C_UnitAuras.GetAuraDataBySpellName then
+        local ok, a = pcall(C_UnitAuras.GetAuraDataBySpellName, "target", name, "HARMFUL|PLAYER")
+        if ok then
+            if a then return a.expirationTime, a.duration, a.applications end
+            return nil
+        end
+    end
+    if UnitDebuff then
+        for i = 1, 40 do
+            local n, _, count, _, duration, expires, source = UnitDebuff("target", i)
+            if not n then break end
+            if n == name and source == "player" then return expires, duration, count end
+        end
+    end
+end
+
+local function update()
+    if not frame then return end
+    local has = UnitExists("target") and UnitCanAttack("player", "target") and not UnitIsDead("target")
+    frame:SetAlpha(has and 1 or 0.4)
+    local now = GetTime()
+    for _, r in ipairs(rows) do
+      if r.spell then
+        local expires, duration, stacks
+        if has then expires, duration, stacks = myDebuff(r.spell) end
+        local remaining = expires and expires > 0 and (expires - now) or nil
+        if remaining and remaining > 0 then
+            local frac = (duration and duration > 0) and math.min(1, remaining / duration) or 1
+            r.fill:SetWidth(math.max(1, (W - 28) * frac))
+            local red, green, blue = 0.25, 0.75, 0.3          -- healthy
+            if remaining <= 2 then red, green, blue = 0.85, 0.2, 0.2   -- refresh now
+            elseif remaining <= 5 then red, green, blue = 0.9, 0.75, 0.15 end -- refresh soon
+            r.fill:SetColorTexture(red, green, blue, 0.9)
+            local label = ("%.1fs"):format(remaining)
+            if stacks and stacks > 1 then label = label .. " x" .. stacks end
+            r.time:SetText(label)
+        else
+            r.fill:SetWidth(1)
+            r.fill:SetColorTexture(0.5, 0.1, 0.1, 0.9)
+            r.time:SetText(has and "|cffff5555DOWN|r" or "-")
+        end
+      end
+    end
+end
+
+
+local function makeRow(i)
+    local r = {}
+    r.icon = frame:CreateTexture(nil, "ARTWORK")
+    r.icon:SetSize(18, 18)
+    r.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+    r.back = frame:CreateTexture(nil, "BACKGROUND", nil, 1)
+    r.back:SetColorTexture(0, 0, 0, 0.6)
+    r.back:SetSize(W - 30, 14)
+    r.fill = frame:CreateTexture(nil, "ARTWORK")
+    r.fill:SetHeight(14); r.fill:SetWidth(1)
+    r.name = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    r.time = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    rows[i] = r
+    return r
+end
+
+-- Show rows for these debuff names (only ones this character has; all if none match).
+function WF.setTracked(list)
+    if not frame then return end
+    list = list or DEFAULT_TRACK
+    local use = {}
+    for _, spell in ipairs(list) do
+        if WF.iconFor and WF.iconFor(spell) ~= 134400 then use[#use + 1] = spell end
+    end
+    if #use == 0 then use = list end
+    for i, spell in ipairs(use) do
+        local r = rows[i] or makeRow(i)
+        local y = -4 - (i - 1) * ROW_H
+        r.spell = spell
+        r.icon:ClearAllPoints(); r.icon:SetPoint("TOPLEFT", 4, y)
+        r.icon:SetTexture(WF.iconFor and WF.iconFor(spell) or 134400)
+        r.back:ClearAllPoints(); r.back:SetPoint("TOPLEFT", 26, y - 2)
+        r.fill:ClearAllPoints(); r.fill:SetPoint("TOPLEFT", 26, y - 2)
+        r.name:ClearAllPoints(); r.name:SetPoint("TOPLEFT", 30, y - 3); r.name:SetText(spell)
+        r.time:ClearAllPoints(); r.time:SetPoint("TOPRIGHT", -8, y - 3)
+        r.icon:Show(); r.back:Show(); r.fill:Show(); r.name:Show(); r.time:Show()
+    end
+    for i = #use + 1, #rows do
+        local r = rows[i]
+        r.spell = nil
+        r.icon:Hide(); r.back:Hide(); r.fill:Hide(); r.name:Hide(); r.time:Hide()
+    end
+    frame:SetSize(W, 8 + #use * ROW_H)
+end
+
+local function build()
+    frame = CreateFrame("Frame", "ForeverRotationsBleeds", UIParent)
+    frame:SetClampedToScreen(true)
+    frame:SetMovable(true); frame:EnableMouse(true)
+    frame:RegisterForDrag("LeftButton")
+    frame:SetScript("OnDragStart", frame.StartMoving)
+    frame:SetScript("OnDragStop", function(self)
+        self:StopMovingOrSizing()
+        local p, _, rp, x, y = self:GetPoint()
+        db().bleedPos = { p, rp, x, y }
+    end)
+    local pos = db().bleedPos
+    if pos then frame:SetPoint(pos[1], UIParent, pos[2], pos[3], pos[4]) else frame:SetPoint("CENTER", 0, -160) end
+
+    local bg = frame:CreateTexture(nil, "BACKGROUND")
+    bg:SetAllPoints(); bg:SetColorTexture(0, 0, 0, 0.45)
+
+    local acc = 0
+    frame:SetScript("OnUpdate", function(_, dt)
+        acc = acc + dt
+        if acc < 0.1 then return end
+        acc = 0
+        update()
+    end)
+    frame:SetShown(not db().bleedsHidden)
+end
+
+function WF.bleedsShown()
+    return frame and frame:IsShown() or false
+end
+
+function WF.toggleBleeds(on)
+    if not frame then return end
+    if on == nil then on = not frame:IsShown() end
+    db().bleedsHidden = not on
+    frame:SetShown(on)
+end
+
+function WF.initBleeds()
+    build()
+    local track
+    for _, p in ipairs(WF.presets or {}) do
+        if p.name == db().last then track = p.track end
+    end
+    WF.setTracked(track)
+end
