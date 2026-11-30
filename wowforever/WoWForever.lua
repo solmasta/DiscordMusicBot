@@ -60,29 +60,6 @@ local PRESETS = {
     { name = "Druid - Feral Cat MINIMAL (in front)",      icon = "Rake", lines = cat("Claw", false) },
     { name = "Druid - Feral Cat FULL (behind target)", icon = "Rake", lines = cat("Shred", true) },
     { name = "Druid - Feral Cat FULL (in front)",      icon = "Rake", lines = cat("Claw", true) },
-    { name = "Druid - Balance", icon = "Wrath", lines = {
-        "/cast Starsurge", "/cast Wrath" } },
-    { name = "Warrior - Arms", icon = "Mortal Strike", lines = {
-        "/startattack", "/cast Execute", "/cast Mortal Strike", "/cast Overpower", "/cast Slam" } },
-    { name = "Warrior - Fury", icon = "Bloodthirst", lines = {
-        "/startattack", "/cast Execute", "/cast Rampage", "/cast Bloodthirst", "/cast Raging Blow", "/cast Whirlwind" } },
-    { name = "Paladin - Retribution", icon = "Judgment", lines = {
-        "/startattack", "/cast Hammer of Wrath", "/cast Blade of Justice", "/cast Judgment", "/cast Crusader Strike" } },
-    { name = "Hunter - Beast Mastery", icon = "Kill Command", lines = {
-        "/cast [nopet] Call Pet 1", "/petattack", "/cast Kill Command", "/cast Barbed Shot", "/cast Cobra Shot" } },
-    { name = "Rogue - Outlaw", icon = "Sinister Strike", lines = {
-        "/startattack", "/cast Between the Eyes", "/cast Dispatch", "/cast Pistol Shot", "/cast Sinister Strike" } },
-    { name = "Priest - Shadow", icon = "Mind Blast", lines = {
-        "/cast Shadow Word: Death", "/cast Mind Blast", "/cast Mind Flay" } },
-    { name = "Mage - Frost", icon = "Frostbolt", lines = { "/cast Ice Lance", "/cast Frostbolt" } },
-    { name = "Mage - Fire", icon = "Fireball", lines = { "/cast Pyroblast", "/cast Fire Blast", "/cast Fireball" } },
-    { name = "Warlock - Affliction", icon = "Shadow Bolt", lines = {
-        "/cast [nopet] Summon Imp",
-        "/castsequence reset=combat/target Agony, Corruption, Unstable Affliction, Shadow Bolt, Shadow Bolt" } },
-    { name = "Warlock - Destruction", icon = "Incinerate", lines = {
-        "/cast [nopet] Summon Imp", "/cast Conflagrate", "/cast Chaos Bolt", "/cast Incinerate" } },
-    { name = "Shaman - Elemental", icon = "Lightning Bolt", lines = {
-        "/cast Lava Burst", "/cast Earth Shock", "/cast Lightning Bolt" } },
 }
 
 local function build(p)
