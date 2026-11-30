@@ -16,6 +16,9 @@ local CAT_KEYPRESS = chain(
     "/use [combat] 13", "/use [combat] 14",
     "/cast [combat] Berserk", "/cast [combat] Tiger's Fury")
 
+-- Builder: Swipe while Shift is held (AoE), otherwise Shred, or Claw from the front.
+local CAT_BUILD = chain("[mod:shift] Swipe (Cat)", "[mod:shift] Swipe", "Shred", "Claw")
+
 WoWForeverPresets = {
     WARRIOR = {
         { name = "Arms", fn = "sequential", reset = "combat/target", pre = "/cast [nostance:1] Battle Stance",
@@ -73,31 +76,23 @@ WoWForeverPresets = {
         { name = "Balance", fn = "sequential", reset = "combat/target", pre = "/cast [noform:5] Moonkin Form",
           keypress = "", post = "",
           steps = { chain("Starsurge", "Wrath") } },
-        -- WoW: Forever Feral (guide, patch 1.60.1). Two cat presets sharing one
-        -- keypress block: retarget the closest enemy if you have no live hostile target,
-        -- auto-attack, and fire cooldowns whenever ready in combat (trinkets, Berserk,
-        -- Tiger's Fury). Macros can't read combo points, so finishers at 3 points count
-        -- presses (3 builders = 3 points); /forever reset if a failed cast drifts the count.
-        { name = "Feral Cat - Single Target (Forever)", fn = "sequential", reset = "combat/target",
+        -- WoW: Forever Feral (guide, patch 1.60.1). One all-in-one cat preset.
+        -- HOLD SHIFT while pressing for AoE: the builder becomes Swipe and Thrash replaces
+        -- Rake. Release for single target. Every press: retarget the closest enemy if you
+        -- have no live hostile target, auto-attack, and fire trinkets, Berserk and
+        -- Tiger's Fury when ready in combat. Macros can't read combo points, so the
+        -- finisher at 3 points counts presses (3 builders = 3 points); /forever reset
+        -- if a failed cast drifts the count.
+        { name = "Feral Cat - ST + AoE (Forever)", fn = "sequential", reset = "combat/target",
           pre = "/cast [noform:3] Cat Form", keypress = CAT_KEYPRESS, post = "",
           steps = {
-              chain("[combat] Faerie Fire (Feral)", "Shred", "Claw"),
-              chain("Rake", "Shred", "Claw"),
-              chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"),
-              chain("Ferocious Bite", "Shred", "Claw"),
-              chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"),
-              chain("Ferocious Bite", "Shred", "Claw"),
-              chain("Shifting Power", "Shred", "Claw"),
-          } },
-        { name = "Feral Cat - AoE (Forever)", fn = "sequential", reset = "combat/target",
-          pre = "/cast [noform:3] Cat Form", keypress = CAT_KEYPRESS, post = "",
-          steps = {
-              chain("Thrash", "Swipe (Cat)", "Swipe"),
-              chain("Swipe (Cat)", "Swipe"), chain("Swipe (Cat)", "Swipe"), chain("Swipe (Cat)", "Swipe"),
-              chain("Ferocious Bite", "Swipe (Cat)", "Swipe"),
-              chain("Swipe (Cat)", "Swipe"), chain("Swipe (Cat)", "Swipe"), chain("Swipe (Cat)", "Swipe"),
-              chain("Ferocious Bite", "Swipe (Cat)", "Swipe"),
-              chain("Shifting Power", "Swipe (Cat)", "Swipe"),
+              chain("[combat] Faerie Fire (Feral)", CAT_BUILD),
+              chain("[mod:shift] Thrash", "Rake", CAT_BUILD),
+              CAT_BUILD, CAT_BUILD, CAT_BUILD,
+              chain("Ferocious Bite", CAT_BUILD),
+              CAT_BUILD, CAT_BUILD, CAT_BUILD,
+              chain("Ferocious Bite", CAT_BUILD),
+              chain("Shifting Power", CAT_BUILD),
           } },
     },
     DEMONHUNTER = {
