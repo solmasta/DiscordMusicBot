@@ -11,7 +11,7 @@
 local function chain(...) return table.concat({ ... }, " ;; ") end
 
 local CAT_KEYPRESS = chain(
-    '/run if not UnitCanAttack("player","target") or UnitIsDead("target") then TargetNearestEnemy() end',
+    "/run WFT()",
     "/startattack",
     "/use [combat] 13", "/use [combat] 14",
     "/cast [combat] Berserk", "/cast [combat] Tiger's Fury")
@@ -81,23 +81,23 @@ WoWForeverPresets = {
         { name = "Feral Cat - Single Target (Forever)", fn = "sequential", reset = "combat/target",
           pre = "/cast [noform:3] Cat Form", keypress = CAT_KEYPRESS, post = "",
           steps = {
-              "[combat] Faerie Fire (Feral)",
-              "Rake",
+              chain("[combat] Faerie Fire (Feral)", "Shred", "Claw"),
+              chain("Rake", "Shred", "Claw"),
               chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"),
               chain("Ferocious Bite", "Shred", "Claw"),
               chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"),
               chain("Ferocious Bite", "Shred", "Claw"),
-              "Shifting Power",
+              chain("Shifting Power", "Shred", "Claw"),
           } },
         { name = "Feral Cat - AoE (Forever)", fn = "sequential", reset = "combat/target",
           pre = "/cast [noform:3] Cat Form", keypress = CAT_KEYPRESS, post = "",
           steps = {
-              "Thrash",
+              chain("Thrash", "Swipe (Cat)", "Swipe"),
               chain("Swipe (Cat)", "Swipe"), chain("Swipe (Cat)", "Swipe"), chain("Swipe (Cat)", "Swipe"),
               chain("Ferocious Bite", "Swipe (Cat)", "Swipe"),
               chain("Swipe (Cat)", "Swipe"), chain("Swipe (Cat)", "Swipe"), chain("Swipe (Cat)", "Swipe"),
               chain("Ferocious Bite", "Swipe (Cat)", "Swipe"),
-              "Shifting Power",
+              chain("Shifting Power", "Swipe (Cat)", "Swipe"),
           } },
     },
     DEMONHUNTER = {

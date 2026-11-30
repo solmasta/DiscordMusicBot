@@ -186,10 +186,24 @@ local function resetSteps()
     btn:SetAttribute("started", 0)
 end
 
+-- Helper called from macros ("/run WFT()"): keeps a live hostile target.
+function WFT()
+    if not UnitCanAttack("player", "target") or UnitIsDead("target") then TargetNearestEnemy() end
+end
+
+local MAX_MACRO = 255 -- the game truncates macro text longer than this
+
 local function esc(s) return "[=======[" .. s .. "]=======]" end
 
 local function pushToEnv(seq)
     local steps, pre, post, kp, kr = compile(seq)
+    local longest = 0
+    for _, st in ipairs(steps) do
+        longest = math.max(longest, #pre + #kp + #st + 1 + #kr + #post)
+    end
+    if longest > MAX_MACRO then
+        say(("|cffff5555warning:|r a press can build %d characters; the game cuts macros at %d. Shorten pre/keypress/post or the longest step."):format(longest, MAX_MACRO))
+    end
     btn:Execute("macros = newtable()")
     for i, s in ipairs(steps) do btn:Execute("macros[" .. i .. "] = " .. esc(s)) end
     btn:Execute(("pre, post, kpress, krelease = %s, %s, %s, %s"):format(esc(pre), esc(post), esc(kp), esc(kr)))
@@ -331,7 +345,9 @@ SlashCmdList.WOWFOREVER = function(input)
         WF.toggleUI() return
     elseif cmd == "last" then
         say("macro text built on the last press:")
-        print(btn:GetAttribute("macrotext") or "(none yet - press the button once)")
+        local m = btn:GetAttribute("macrotext")
+        print(m or "(none yet - press the button once)")
+        if m then say(#m .. " characters (limit " .. MAX_MACRO .. ")") end
         return
     elseif cmd == "macro" then
         pickupMacro() return
