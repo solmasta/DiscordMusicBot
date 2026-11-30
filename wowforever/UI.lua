@@ -45,9 +45,18 @@ local function spellIcon()
 end
 WF.spellIcon = spellIcon
 
--- The secure button stays (macros and keybinds /click it) but is hidden.
+-- The secure button stays (macros and keybinds /click it) but is invisible:
+-- a shown 1px, fully transparent, click-through frame is the safest way to
+-- keep /click working (a Hide()n frame may not receive clicks on every client).
 local function setupButton()
-    WF.button:Hide()
+    if InCombatLockdown() then return end
+    local b = WF.button
+    b:SetSize(1, 1)
+    b:ClearAllPoints()
+    b:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 0, 0)
+    b:SetAlpha(0)
+    b:EnableMouse(false)
+    b:Show()
 end
 
 ----------------------------------------------------------------------

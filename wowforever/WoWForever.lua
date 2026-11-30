@@ -172,7 +172,7 @@ local SNIPPET = [=[
     self:SetAttribute("macrotext", head .. kpress .. text .. "\n" .. krelease .. tail)
 ]=]
 
-btn:Execute([=[ macros = newtable(); pre = ""; post = ""; kpress = ""; krelease = ""; fn = "sequential"; resetcombat = 1 ]=])
+pcall(btn.Execute, btn, [=[ macros = newtable(); pre = ""; post = ""; kpress = ""; krelease = ""; fn = "sequential"; resetcombat = 1 ]=])
 SecureHandlerWrapScript(btn, "OnClick", btn, SNIPPET)
 btn:SetAttribute("_onstate-combat", [=[
     if newstate == "0" and resetcombat == 1 then
