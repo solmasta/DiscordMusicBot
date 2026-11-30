@@ -187,15 +187,18 @@ local function resetSteps()
 end
 
 -- Helper called from macros ("/run WFT()"): keeps a live hostile target.
+-- (Kept for old macros; presets now use /targetenemy, which is safe in combat.)
 function WFT()
-    if not UnitCanAttack("player", "target") or UnitIsDead("target") then TargetNearestEnemy() end
+    if not UnitCanAttack("player", "target") or UnitIsDead("target") then
+        pcall(TargetNearestEnemy)
+    end
 end
 
 local MAX_MACRO = 255 -- the game truncates macro text longer than this
 
 local function esc(s) return "[=======[" .. s .. "]=======]" end
 
-local function pushToEnv(seq)
+local function pushToEnv(seq, keepSteps)
     local steps, pre, post, kp, kr = compile(seq)
     local longest = 0
     for _, st in ipairs(steps) do
@@ -209,17 +212,17 @@ local function pushToEnv(seq)
     btn:Execute(("pre, post, kpress, krelease = %s, %s, %s, %s"):format(esc(pre), esc(post), esc(kp), esc(kr)))
     btn:Execute(('fn = "%s"'):format(seq.fn))
     btn:Execute("resetcombat = " .. ((seq.reset or ""):find("combat") and 1 or 0))
-    resetSteps()
+    if not keepSteps then resetSteps() end
 end
 
 local pending = false
-local function apply()
+local function apply(keepSteps)
     if InCombatLockdown() then
         pending = true
         say("in combat; will apply when combat ends.")
         return false
     end
-    pushToEnv(db.active)
+    pushToEnv(db.active, keepSteps)
     pending = false
     if WF.refreshUI then WF.refreshUI(false) end
     return true
@@ -283,7 +286,18 @@ local function libraryNames()
     return t
 end
 
-WF.say, WF.apply, WF.button = say, apply, btn
+-- Full re-sync without /reload: click mode, secure environment, step state.
+local function refreshAll()
+    if InCombatLockdown() then
+        pending = true
+        say("in combat; will refresh when combat ends.")
+        return
+    end
+    updateClicks()
+    if apply() then say("refreshed: sequence re-synced, no /reload needed.") end
+end
+
+WF.say, WF.apply, WF.button, WF.refreshAll = say, apply, btn, refreshAll
 WF.getSeq = function() return db.active end
 WF.getDB = function() return db end
 WF.setSeq, WF.serialize, WF.parse = setSeq, serialize, parse
@@ -335,6 +349,8 @@ local function help()
     print("  hud [on|off]        - target health / combo / energy readout")
     print("  finish <percent>    - health % that lights the FINISH prompt (default 20)")
     print("  vars                - print the watched values")
+    print("  refresh             - re-sync the macro/sequence (use instead of /reload)")
+    print("  sound on|off        - FINISH alert sound")
     print("  last                - print the macro text from the last press (debug)")
     print("  macro               - pick up an action-bar macro to drop on a bar")
     print("  reset               - restart the sequence now")
@@ -350,6 +366,8 @@ SlashCmdList.WOWFOREVER = function(input)
     local s = db.active
     if cmd == "ui" then
         WF.toggleUI() return
+    elseif cmd == "refresh" or cmd == "reload" then
+        refreshAll() return
     elseif cmd == "last" then
         say("macro text built on the last press:")
         local m = btn:GetAttribute("macrotext")
@@ -441,6 +459,7 @@ end
 local f = CreateFrame("Frame")
 f:RegisterEvent("ADDON_LOADED")
 f:RegisterEvent("PLAYER_REGEN_ENABLED")
+f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:RegisterEvent("PLAYER_TARGET_CHANGED")
 f:RegisterEvent("CVAR_UPDATE")
 f:SetScript("OnEvent", function(_, event, arg1)
@@ -449,7 +468,10 @@ f:SetScript("OnEvent", function(_, event, arg1)
     elseif not db then
         return
     elseif event == "PLAYER_REGEN_ENABLED" then
-        if pending then apply() end
+        -- always re-sync after combat so the macro can't stay stale (keeps the step)
+        if pending then apply() else apply(true) end
+    elseif event == "PLAYER_ENTERING_WORLD" then
+        if not InCombatLockdown() then updateClicks(); apply(true) end
     elseif event == "PLAYER_TARGET_CHANGED" then
         if not InCombatLockdown() and (db.active.reset or ""):find("target") then resetSteps() end
     elseif event == "CVAR_UPDATE" then

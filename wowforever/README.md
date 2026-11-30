@@ -42,3 +42,7 @@ die, combo points and Energy. When the target is at or below 20% health (change
 with `/forever finish <percent>`) it shows FINISH: hold **Alt** while pressing the
 macro to cast Ferocious Bite first. `/forever vars` prints the watched values.
 Macros can't read health themselves, so the Alt key is how you act on the prompt.
+
+`/forever refresh` (or the Refresh button) re-syncs the macro and sequence without a `/reload`.
+The addon also re-syncs automatically after every fight and on zoning.
+`/forever sound on|off` toggles the alert played when FINISH lights up.

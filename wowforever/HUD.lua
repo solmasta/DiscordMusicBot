@@ -27,6 +27,12 @@ local function readEnergy()
     return UnitPower("player", t) or 0
 end
 
+local wasFinish = false
+local function alert()
+    if db().sound == false then return end
+    pcall(PlaySound, (SOUNDKIT and SOUNDKIT.RAID_WARNING) or 8959, "Master")
+end
+
 local function sample()
     local now = GetTime()
     if UnitExists("target") and UnitCanAttack("player", "target") and not UnitIsDead("target") then
@@ -50,6 +56,8 @@ local function sample()
     vars.combo = readCombo()
     vars.energy = readEnergy()
     vars.finish = vars.targetHealthPct ~= nil and vars.targetHealthPct <= (db().finishPct or 20)
+    if vars.finish and not wasFinish then alert() end
+    wasFinish = vars.finish
 end
 
 local function render()
@@ -123,6 +131,11 @@ function WF.hudCommand(cmd, rest)
         else
             WF.say("usage: /forever finish <percent>, e.g. /forever finish 20")
         end
+        return true
+    elseif cmd == "sound" then
+        db().sound = rest ~= "off"
+        WF.say("FINISH sound " .. (db().sound and "on" or "off") .. ".")
+        if db().sound then alert() end
         return true
     elseif cmd == "vars" then
         sample()

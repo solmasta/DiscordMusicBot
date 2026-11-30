@@ -172,9 +172,13 @@ local function buildWindow()
         end
     end):SetPoint("TOPLEFT", 286, y)
 
-    makeButton(win, 416, 24, "Pick up macro - then click an action bar slot", function()
+    makeButton(win, 280, 24, "Pick up macro, then click a bar slot", function()
         WF.pickupMacro()
     end):SetPoint("TOPLEFT", 14, y - 30)
+    makeButton(win, 130, 24, "Refresh (no /reload)", function()
+        WF.refreshAll()
+        msg:SetText("Refreshed.")
+    end):SetPoint("TOPLEFT", 300, y - 30)
 
     local hint = win:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     hint:SetPoint("BOTTOMLEFT", 14, 10); hint:SetWidth(430); hint:SetJustifyH("LEFT")
