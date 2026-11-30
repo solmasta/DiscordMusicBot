@@ -40,10 +40,33 @@ local function fillDefaults(s)
     return s
 end
 
+-- Shapeshift form numbers depend on which forms you have learned (e.g. Cat Form is
+-- 3 only if you know Aquatic Form, otherwise 2). A wrong number makes
+-- "[noform:N] Cat Form" fire while already in cat, which CANCELS the form.
+-- So {Form Name} in any macro text is replaced by the real form number.
+local function formIndex(name)
+    if not GetNumShapeshiftForms or not GetShapeshiftFormInfo then return nil end
+    for i = 1, GetNumShapeshiftForms() do
+        local _, b, _, d = GetShapeshiftFormInfo(i)
+        local n
+        if type(b) == "string" then
+            n = b
+        elseif d then
+            n = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(d)) or (GetSpellInfo and GetSpellInfo(d))
+        end
+        if n == name then return i end
+    end
+end
+
+local function expandForms(text)
+    return (text:gsub("{(.-)}", function(n) return tostring(formIndex(n) or 3) end))
+end
+WF.formIndex = formIndex
+
 -- A line becomes a macro command; bare spell names get "/cast " in front.
 -- ";;" inside a line separates several commands.
 local function normBlock(text)
-    local t = (text or ""):gsub(";;", "\n")
+    local t = expandForms(text or ""):gsub(";;", "\n")
     local out = {}
     for part in t:gmatch("[^\n]+") do
         part = trim(part)
@@ -373,6 +396,7 @@ local function help()
     print("  vars                - print the watched values")
     print("  refresh             - re-sync the macro/sequence (use instead of /reload)")
     print("  sound on|off        - FINISH alert sound")
+    print("  forms               - show shapeshift form numbers (Cat Form etc.)")
     print("  debug               - print every press (click type, step, macro size)")
     print("  last                - print the macro text from the last press (debug)")
     print("  macro               - pick up an action-bar macro to drop on a bar")
@@ -389,6 +413,13 @@ SlashCmdList.WOWFOREVER = function(input)
     local s = db.active
     if cmd == "ui" then
         WF.toggleUI() return
+    elseif cmd == "forms" then
+        local n = GetNumShapeshiftForms and GetNumShapeshiftForms() or 0
+        say("shapeshift forms known: " .. n .. ", current form number: " .. tostring(GetShapeshiftForm and GetShapeshiftForm() or "?"))
+        for _, name in ipairs({ "Cat Form", "Bear Form", "Dire Bear Form", "Moonkin Form" }) do
+            print(("  %s -> form %s"):format(name, tostring(formIndex(name))))
+        end
+        return
     elseif cmd == "debug" then
         db.debug = not db.debug
         say("debug " .. (db.debug and "on: each press prints its click type and step" or "off"))
@@ -487,6 +518,8 @@ local f = CreateFrame("Frame")
 f:RegisterEvent("ADDON_LOADED")
 f:RegisterEvent("PLAYER_REGEN_ENABLED")
 f:RegisterEvent("PLAYER_ENTERING_WORLD")
+f:RegisterEvent("UPDATE_SHAPESHIFT_FORMS")
+f:RegisterEvent("SPELLS_CHANGED")
 f:RegisterEvent("PLAYER_TARGET_CHANGED")
 f:RegisterEvent("CVAR_UPDATE")
 f:SetScript("OnEvent", function(_, event, arg1)
@@ -497,6 +530,16 @@ f:SetScript("OnEvent", function(_, event, arg1)
     elseif event == "PLAYER_REGEN_ENABLED" then
         -- always re-sync after combat so the macro can't stay stale (keeps the step)
         if pending then apply() else apply(true) end
+    elseif event == "UPDATE_SHAPESHIFT_FORMS" or event == "SPELLS_CHANGED" then
+        -- learned a form/spell: recompute form numbers (debounced, out of combat only)
+        if not WF.resyncQueued then
+            WF.resyncQueued = true
+            local function go()
+                WF.resyncQueued = false
+                if not InCombatLockdown() then apply(true) end
+            end
+            if C_Timer and C_Timer.After then C_Timer.After(1, go) else go() end
+        end
     elseif event == "PLAYER_ENTERING_WORLD" then
         if not InCombatLockdown() then updateClicks(); apply(true) end
     elseif event == "PLAYER_TARGET_CHANGED" then
