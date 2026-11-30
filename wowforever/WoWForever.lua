@@ -27,7 +27,6 @@ end
 -- cast succeeds, so it waits for Energy by itself.
 local CAT_COMMON = {
     "/targetenemy [noharm][dead]",
-    "/cast [noform:{Cat Form}] !Cat Form",
     "/use [combat] 13",
     "/use [combat] 14",
     "/cast [mod:alt,harm] Ferocious Bite",

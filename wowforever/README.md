@@ -13,8 +13,9 @@ Install: copy this folder to `Interface/AddOns/WoWForever`.
 /forever show            print the macro text
 ```
 
-Feral Cat: hold Alt to cast Ferocious Bite first; Cat Form is cast with `!` so it
-can't toggle you out of form. The Cat Form number is looked up for your character.
+Feral Cat: hold Alt to cast Ferocious Bite first. The macro does NOT cast Cat Form
+(on this client any Cat Form cast while already in cat toggles you out), so shift
+into cat yourself.
 `/castsequence` only advances when a cast succeeds, so it waits for Energy by itself,
 and resets on combat end / target change.
 
