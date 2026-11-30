@@ -15,6 +15,9 @@ Install: copy this folder to `Interface/AddOns/WoWForever`.
 Slash commands: `/forever list`, `/forever <number or name>`, `/forever macro`,
 `/forever show`, `/forever bind <key>`, `/forever try <spell>`, `/forever minimap`.
 
+Feral Cat UPTIME: a short Rake, Claw, Claw, Rip loop (Rip at 3 combo) that keeps both bleeds
+up far more often than the long 5-combo loop when Energy is the limit.
+
 Feral Cat ONE BUTTON (preset 1): no modifier keys, front or rear. Rake, 4 Claws, Rip at
 5 combo, 5 Claws, Ferocious Bite (one Rip per loop so it never clips; Shifting Power and
 Faerie Fire fill any wait for Energy). Counts casts (a miss can leave you at 4); resets on combat end
@@ -34,8 +37,7 @@ Bleed timers: a small movable box shows how long YOUR debuffs for the active pre
 (cat: Rake, Rip, Faerie Fire; bear: Lacerate, Demoralizing Roar) have left on the target (green > 5s, yellow <= 5s, red <= 2s, DOWN when missing). Toggle
 in the window or with `/forever bleeds`. Display only; the macro can't act on it.
 
-Bear tank MAX THREAT (preset 5): Maul every swing plus Lacerate x5 then Swipe x2, with Enrage
-as the rage fallback (Enrage lowers armor: more threat, less survivability).
+Bear tank MAX THREAT: Maul every swing plus Lacerate x5 then Swipe x2.
 
 The macros never shapeshift for you. Druid forms swap your main action bar, so use a key bind
 or a bar that doesn't change with forms.

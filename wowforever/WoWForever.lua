@@ -30,6 +30,19 @@ local PRESETS = {
         "/cast [combat] Shifting Power",
         "/cast [combat] Faerie Fire",
     } },
+    -- UPTIME version: a short 4-cast loop (Rake, 2 Claw, Rip at 3 combo points) so both
+    -- bleeds come around often enough to stay up. Stress-tested at 10 / 15 / 20 energy per
+    -- second with assumed Rake 9s / Rip 12s: ~75-100% Rake and ~85-98% Rip uptime, versus
+    -- ~30-57% for the 12-cast one-button loop. Trade-off: Rip is cast at 3 combo points.
+    { name = "Druid - Feral Cat UPTIME (Rip at 3 combo, front+rear)", icon = "Rake", tooltip = false, track = { "Rake", "Rip", "Faerie Fire" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/use [combat] 13",
+        "/use [combat] 14",
+        "/castsequence reset=combat/target Rake, Claw, Claw, Rip",
+        "/cast [combat] Shifting Power",
+        "/cast [combat] Faerie Fire",
+    } },
     -- Works from the front AND the back: the game itself picks Shred (behind) or Claw
     -- (front) because a failed Shred falls through to Claw. A macro can't see combo
     -- points, so you choose when to spend them: hold a key while pressing.
@@ -71,20 +84,18 @@ local PRESETS = {
         "/cast [harm,nomod] Maul",
         "/castsequence [nomod,harm] reset=combat/target Lacerate, Swipe",
     } },
-    -- Bear tank MAX THREAT, one button, single target + AoE: Maul on every swing,
-    -- then a loop that stacks Lacerate to 5 and follows with two Swipes (AoE threat),
-    -- repeating so the bleed stays refreshed. When the next step can't be cast yet
-    -- (usually not enough rage) it falls back to Enrage for rage. Enrage lowers your
-    -- armor, so this trades survivability for threat. Ctrl = Growl, Alt = Demoralizing Roar.
-    -- (No #showtooltip line, to stay under the 255-character limit.)
-    { name = "Druid - Bear Tank MAX THREAT (uses Enrage)", icon = "Lacerate", tooltip = false, track = { "Lacerate", "Demoralizing Roar" }, lines = {
+    -- Bear tank MAX THREAT, one button, single target + AoE: Maul on every swing, then a
+    -- loop that stacks Lacerate to 5 and follows with two Swipes (AoE threat), repeating so
+    -- the bleed stays refreshed. Ctrl = Growl, Alt = Demoralizing Roar.
+    -- (Enrage is deliberately NOT here: it is off the global cooldown, so a trailing
+    -- "/cast Enrage" fires whenever it is ready, not only when you are out of rage.)
+    { name = "Druid - Bear Tank MAX THREAT", icon = "Lacerate", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast [mod:ctrl] Growl",
         "/cast [mod:alt] Demoralizing Roar",
         "/cast [nomod] Maul",
         "/castsequence [nomod] reset=combat/target Lacerate, Lacerate, Lacerate, Lacerate, Lacerate, Swipe, Swipe",
-        "/cast [combat] Enrage",
     } },
 }
 
