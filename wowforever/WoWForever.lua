@@ -25,6 +25,20 @@ local function cat(builder, full)
 end
 
 local PRESETS = {
+    -- Works from the front AND the back: the game itself picks Shred (behind) or Claw
+    -- (front) because a failed Shred falls through to Claw. A macro can't see combo
+    -- points, so you choose when to spend them: hold a key while pressing.
+    --   no key = builder (Shred/Claw)   Shift = Rake   Alt = Rip   Ctrl = Ferocious Bite
+    { name = "Druid - Feral Cat FRONT+REAR (Shift=Rake Alt=Rip Ctrl=Bite)", icon = "Shred", lines = {
+        "/targetenemy [noharm][dead]",
+        "/use [combat] 13",
+        "/use [combat] 14",
+        "/cast [mod:alt,harm] Rip",
+        "/cast [mod:ctrl,harm] Ferocious Bite",
+        "/cast [mod:shift,harm] Rake",
+        "/cast [harm] Shred",
+        "/cast [harm] Claw",
+    } },
     -- Minimal = only the spell sequence (use this to test: if you still leave cat form
     -- with it, one of Rake/Shred/Claw/Rip is the cause; if not, an extra line is).
     { name = "Druid - Feral Cat MINIMAL (behind target)", icon = "Rake", lines = cat("Shred", false) },

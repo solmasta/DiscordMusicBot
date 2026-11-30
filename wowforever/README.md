@@ -12,7 +12,11 @@ Install: copy this folder to `Interface/AddOns/WoWForever`.
 Slash commands: `/forever list`, `/forever <number or name>`, `/forever macro`,
 `/forever show`, `/forever bind <key>`, `/forever try <spell>`, `/forever minimap`.
 
-Feral Cat: use the "in front" presets (Claw) unless you are always behind the target;
+Feral Cat FRONT+REAR (preset 1): one macro for either position. Plain press = Shred
+from behind, Claw from the front (the game falls through automatically). Hold Shift for
+Rake, Alt for Rip, Ctrl for Ferocious Bite, so you spend combo points when you choose.
+
+Feral Cat sequence presets: use the "in front" presets (Claw) unless you are always behind the target;
 Shred only works from behind and a `/castsequence` waits on it. Hold Alt for Ferocious
 Bite. The macros never shapeshift for you. Druid forms swap your main action bar, so use
 a key bind or a bar that doesn't change with forms.
