@@ -223,14 +223,11 @@ end
 
 local function presetToSeq(label, p)
     local s = newSeq(label)
-    if p.mode == "sequence" then
-        for i, sp in ipairs(p.spells) do s.steps[i] = sp end
-    else
-        local parts = {}
-        for _, sp in ipairs(p.spells) do parts[#parts + 1] = "/cast " .. sp end
-        s.steps[1] = table.concat(parts, " ;; ")
+    for _, k in ipairs({ "fn", "reset", "pre", "post", "keypress", "keyrelease" }) do
+        if p[k] then s[k] = p[k] end
     end
-    return s
+    for i, step in ipairs(p.steps) do s.steps[i] = step end
+    return fillDefaults(s)
 end
 
 local function presetList(all)
