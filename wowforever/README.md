@@ -30,6 +30,10 @@ Alt = Demoralizing Roar. Enrage and Frenzied Regeneration are left for you to pr
 Bear tank ONE BUTTON (preset 4): plain press alternates Lacerate and Swipe (Maul added);
 it can't count enemies, so use preset 3 if you want to choose Swipe yourself.
 
+Bleed timers: a small movable box shows how long YOUR Rake, Rip, Faerie Fire and Lacerate
+have left on the target (green > 5s, yellow <= 5s, red <= 2s, DOWN when missing). Toggle
+in the window or with `/forever bleeds`. Display only; the macro can't act on it.
+
 The macros never shapeshift for you. Druid forms swap your main action bar, so use a key bind
 or a bar that doesn't change with forms.
 

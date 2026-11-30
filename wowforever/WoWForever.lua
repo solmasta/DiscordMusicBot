@@ -171,6 +171,7 @@ local function help()
     print("  try <spell>          - make the macro a single /cast <spell> (for testing)")
     print("  bind <key>           - bind a key to the macro (e.g. /forever bind F)")
     print("  minimap              - show/hide the minimap button")
+    print("  bleeds [on|off]      - show/hide the Rake/Rip/Faerie Fire/Lacerate timers")
 end
 
 SLASH_WOWFOREVER1, SLASH_WOWFOREVER2 = "/forever", "/wf"
@@ -189,6 +190,9 @@ SlashCmdList.WOWFOREVER = function(input)
         WoWForeverDB.minimapHidden = not WoWForeverDB.minimapHidden
         if WF.updateMinimap then WF.updateMinimap() end
         say("minimap button " .. (WoWForeverDB.minimapHidden and "hidden" or "shown") .. ".")
+    elseif lc == "bleeds" then
+        if WF.toggleBleeds then WF.toggleBleeds(rest == "on" and true or (rest == "off" and false or nil)) end
+        say("bleed timers " .. ((WF.bleedsShown and WF.bleedsShown()) and "shown (drag to move)" or "hidden") .. ".")
     elseif lc == "show" then
         local idx = GetMacroIndexByName(MACRO_NAME)
         if idx == 0 then say("no macro yet.") else
@@ -213,6 +217,7 @@ f:SetScript("OnEvent", function(_, event, name)
     if event == "ADDON_LOADED" and name == "WoWForever" then
         WoWForeverDB = WoWForeverDB or {}
         if WF.initUI then WF.initUI() end
+        if WF.initBleeds then WF.initBleeds() end
         say("loaded. Click the minimap button or type /forever.")
     elseif event == "PLAYER_ENTERING_WORLD" and WoWForeverDB and WoWForeverDB.last
         and not InCombatLockdown() then

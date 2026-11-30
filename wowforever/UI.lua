@@ -168,7 +168,7 @@ end
 ----------------------------------------------------------------------
 local function buildWindow()
     win = CreateFrame("Frame", "WoWForeverUI", UIParent, "BasicFrameTemplateWithInset")
-    win:SetSize(400, 600)
+    win:SetSize(400, 628)
     local pos = db().winPos
     if pos then win:SetPoint(pos[1], UIParent, pos[2], pos[3], pos[4]) else win:SetPoint("CENTER") end
     win:SetMovable(true); win:EnableMouse(true); win:SetClampedToScreen(true)
@@ -256,6 +256,16 @@ local function buildWindow()
     local clr = makeButton(win, 70, 26, "Clear", clearKeys)
     clr:SetPoint("TOPLEFT", 248, -532)
     tip(clr, "Remove the key binding.")
+
+    local bleeds = CreateFrame("CheckButton", nil, win, "UICheckButtonTemplate")
+    bleeds:SetSize(24, 24); bleeds:SetPoint("TOPLEFT", 12, -566)
+    bleeds.text = bleeds:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    bleeds.text:SetPoint("LEFT", bleeds, "RIGHT", 2, 0)
+    bleeds.text:SetText("Show bleed timers (Rake / Rip / Faerie Fire / Lacerate)")
+    bleeds:SetChecked(not db().bleedsHidden)
+    bleeds:SetScript("OnClick", function(self)
+        if WF.toggleBleeds then WF.toggleBleeds(self:GetChecked() and true or false) end
+    end)
 
     local foot = win:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     foot:SetPoint("BOTTOMLEFT", 14, 8); foot:SetWidth(372); foot:SetJustifyH("LEFT")
