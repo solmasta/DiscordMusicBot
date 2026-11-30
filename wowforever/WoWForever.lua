@@ -44,18 +44,32 @@ end
 -- 3 only if you know Aquatic Form, otherwise 2). A wrong number makes
 -- "[noform:N] Cat Form" fire while already in cat, which CANCELS the form.
 -- So {Form Name} in any macro text is replaced by the real form number.
-local function formIndex(name)
-    if not GetNumShapeshiftForms or not GetShapeshiftFormInfo then return nil end
-    for i = 1, GetNumShapeshiftForms() do
-        local _, b, _, d = GetShapeshiftFormInfo(i)
-        local n
-        if type(b) == "string" then
-            n = b
-        elseif d then
-            n = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(d)) or (GetSpellInfo and GetSpellInfo(d))
-        end
-        if n == name then return i end
+local function spellNameById(id)
+    if type(id) ~= "number" then return nil end
+    if C_Spell and C_Spell.GetSpellName then
+        local n = C_Spell.GetSpellName(id)
+        if n then return n end
     end
+    if GetSpellInfo then return (GetSpellInfo(id)) end
+end
+
+-- Resolution order: your manual override (/forever form Cat Form=2), the client's
+-- form list (matched by name or spell id, whatever order the client returns them in),
+-- then a guess from how many forms you know.
+local function formIndex(name)
+    local ov = WoWForeverDB and WoWForeverDB.forms and WoWForeverDB.forms[name]
+    if ov then return ov end
+    local n = GetNumShapeshiftForms and GetNumShapeshiftForms() or 0
+    if GetShapeshiftFormInfo then
+        for i = 1, n do
+            local r = { GetShapeshiftFormInfo(i) }
+            for _, v in ipairs(r) do
+                if v == name or spellNameById(v) == name then return i end
+            end
+        end
+    end
+    if name == "Cat Form" and n > 0 then return n <= 2 and 2 or 3 end
+    return nil
 end
 
 local function expandForms(text)
@@ -397,6 +411,7 @@ local function help()
     print("  refresh             - re-sync the macro/sequence (use instead of /reload)")
     print("  sound on|off        - FINISH alert sound")
     print("  diag                - dump button/macro/form state (send this when it breaks)")
+    print("  form Cat Form=2     - force a form number (if the auto-detect is wrong); form clear")
     print("  forms               - show shapeshift form numbers (Cat Form etc.)")
     print("  debug               - print every press (click type, step, macro size)")
     print("  last                - print the macro text from the last press (debug)")
@@ -430,6 +445,21 @@ SlashCmdList.WOWFOREVER = function(input)
         local m = btn:GetAttribute("macrotext")
         print("  macrotext (" .. (m and #m or 0) .. " chars):")
         print(m or "  (none yet - press once)")
+        return
+    elseif cmd == "form" then
+        local name, num = rest:match("^(.-)%s*=%s*(%d+)$")
+        db.forms = db.forms or {}
+        if rest == "clear" then
+            db.forms = {}
+            say("form overrides cleared.")
+        elseif name and name ~= "" then
+            db.forms[name] = tonumber(num)
+            say(("%s is now form %s."):format(name, num))
+        else
+            say("usage: /forever form Cat Form=2   (or: /forever form clear)")
+            return
+        end
+        apply(true)
         return
     elseif cmd == "forms" then
         local n = GetNumShapeshiftForms and GetNumShapeshiftForms() or 0
