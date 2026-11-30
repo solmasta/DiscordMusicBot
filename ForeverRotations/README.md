@@ -45,11 +45,18 @@ Three profiles: **Uptime** keeps bleeds and debuffs rolling, **Threat** is highe
 | **Feral Cat - Uptime** (default) | Loops Rake, Claw, Claw, Rip (Rip at 3 combo points). Short loop, so Rake and Rip stay up as much as possible. |
 | **Feral Cat - High Damage** | Loops Rake, 4 Claw, Rip, 5 Claw, Ferocious Bite (spends at 5 combo points, one Rip per loop). |
 | **Feral Cat - Front + Rear** | Shred from behind, Claw from the front; you spend combo points with the keys above. |
-| **Bear Tank - All-in-One** | No keys at all: Maul, then Lacerate, Lacerate, Swipe on repeat. |
-| **Bear Tank - Uptime** | Maul + Lacerate every press: keeps the bleed refreshed and stacked. |
-| **Bear Tank - Threat** | Maul, then Lacerate x5 and Swipe x2. |
-| **Bear Tank - High Damage** | Maul + Swipe every press; Lacerate only when Swipe can't be cast. |
-| **Bear Tank - One Button** | Maul, then alternates Lacerate and Swipe (single target + AoE). |
+| **Bear Tank - All-in-One** | No keys at all: Primal Bite whenever ready, then Lacerate, Lacerate, Swipe on repeat. No Maul (see below). |
+| **Bear Tank - Uptime** | Primal Bite, Maul, Lacerate every press: keeps the bleed refreshed and stacked. |
+| **Bear Tank - Threat** | Primal Bite, Maul, then Lacerate x4 and Swipe. |
+| **Bear Tank - High Damage** | Primal Bite, Maul, Swipe every press; Lacerate only when Swipe can't be cast. |
+| **Bear Tank - One Button** | Primal Bite, Maul, then alternates Lacerate and Swipe (single target + AoE). |
+
+**Bear priorities** follow the Forever Feral Druid Tank guide: Primal Bite whenever it is
+available, keep Lacerate stacked, and use Maul only to dump spare Rage (over 35). A macro cannot
+read Rage, so the rotations that include Maul spend Rage on it every press. When Rage is low
+(off-tanking, light hitters) that can leave too little for Primal Bite, so use **All-in-One**,
+which has no Maul. Not in any macro: Barkskin, Frenzied Regeneration, Challenging Roar and the
+Enrage opener (press those yourself).
 
 The **All-in-One** rotations have no modifier lines at all, so Shift, Alt and Ctrl do nothing
 special: you just press. (The cat one is simulation-optimised; the bear one is a reasoned choice,

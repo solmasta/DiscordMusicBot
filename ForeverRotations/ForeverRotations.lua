@@ -77,28 +77,37 @@ local PRESETS = {
         "/cast [nomod] Claw",
     } },
     ------------------------------------------------------------------ BEAR
-    -- ALL-IN-ONE (no modifier keys): just press. Maul on every swing, then Lacerate, Lacerate,
-    -- Swipe on repeat: two Lacerates in three keeps the bleed stacked and refreshed on a single
-    -- target, and Swipe hits everything else nearby. (Bear numbers are not simulated: no
-    -- rage or Lacerate data for Forever, so this is a reasoned choice, not a measured one.)
+    -- From the Forever Feral Druid Tank guide: Primal Bite whenever available; keep 5 Lacerate
+    -- stacks and fill with Lacerate (Swipe only against bleed-immune targets); Maul only to
+    -- dump spare Rage (over 35). Every plain press below casts Primal Bite first. WARNING: a
+    -- macro cannot read Rage, so the rotations that include Maul spend Rage on it every press,
+    -- which can leave too little for Primal Bite when Rage is low (off-tanking, light hitters).
+    -- Use the All-in-One (no Maul) rotation then.
+    -- ALL-IN-ONE (no modifier keys): just press. Primal Bite whenever it is ready (the guide's
+    -- top priority), then Lacerate, Lacerate, Swipe on repeat: two Lacerates in three keeps the
+    -- bleed stacked on one target and Swipe hits everything else nearby. Maul is NOT in this
+    -- one: the guide says to Maul only with spare Rage (over 35) so it never starves Primal
+    -- Bite, and a macro cannot read Rage, so the no-keys version leaves it out.
+    -- (Bear numbers are not simulated: no rage or Lacerate data for Forever.)
     { name = "Druid - Bear Tank ALL-IN-ONE (no mods)", group = "bear", profile = "All-in-One",
-      title = "Bear Tank - All-in-One", desc = "No keys needed. Maul, then Lacerate, Lacerate, Swipe.",
-      icon = "Maul", tooltip = false, track = { "Lacerate", "Demoralizing Roar" }, lines = {
+      title = "Bear Tank - All-in-One", desc = "No keys. Primal Bite, Lacerate, Lacerate, Swipe.",
+      icon = "Lacerate", tooltip = false, track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
-        "/cast Maul",
+        "/cast Primal Bite",
         "/castsequence reset=combat/target Lacerate, Lacerate, Swipe",
     } },
     -- UPTIME: Maul + Lacerate on every press keeps the Lacerate bleed refreshed and fully
     -- stacked. Plain press = Maul (next-swing rage dump, off the global cooldown) then Lacerate.
     { name = "Druid - Bear Tank (Shift=Swipe Ctrl=Growl Alt=Dem. Roar)", group = "bear", profile = "Uptime",
-      title = "Bear Tank - Uptime", desc = "Maul + Lacerate. Keeps the bleed stacked.",
+      title = "Bear Tank - Uptime", desc = "Primal Bite, Maul, Lacerate. Bleed stays stacked.",
       icon = "Maul", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast [mod:ctrl] Growl",
         "/cast [mod:alt] Demoralizing Roar",
         "/cast [mod:shift] Swipe",
+        "/cast [nomod] Primal Bite",
         "/cast [nomod] Maul",
         "/cast [nomod] Lacerate",
     } },
@@ -106,25 +115,27 @@ local PRESETS = {
     -- threat, repeating. (Enrage is left out on purpose: it is off the global cooldown, so a
     -- trailing "/cast Enrage" fires whenever ready, not only when you are out of rage.)
     { name = "Druid - Bear Tank MAX THREAT", group = "bear", profile = "Threat",
-      title = "Bear Tank - Threat", desc = "Maul, Lacerate x5, Swipe x2.",
+      title = "Bear Tank - Threat", desc = "Primal Bite, Maul, Lacerate x4 + Swipe.",
       icon = "Lacerate", tooltip = false, track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast [mod:ctrl] Growl",
         "/cast [mod:alt] Demoralizing Roar",
         "/cast [mod:shift] Swipe",
+        "/cast [nomod] Primal Bite",
         "/cast [nomod] Maul",
-        "/castsequence [nomod] reset=combat/target Lacerate, Lacerate, Lacerate, Lacerate, Lacerate, Swipe, Swipe",
+        "/castsequence [nomod] reset=combat/target Lacerate, Lacerate, Lacerate, Lacerate, Swipe",
     } },
     -- HIGH DAMAGE: Maul and Swipe on every press (Swipe is the bear's main damage and hits
     -- everything nearby); Lacerate only when Swipe cannot be cast.
     { name = "Druid - Bear Tank HIGH DAMAGE", group = "bear", profile = "High Damage",
-      title = "Bear Tank - High Damage", desc = "Maul + Swipe spam; Lacerate when out of Swipe.",
+      title = "Bear Tank - High Damage", desc = "Primal Bite, Maul, Swipe; Lacerate when out of Swipe.",
       icon = "Swipe", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast [mod:ctrl] Growl",
         "/cast [mod:alt] Demoralizing Roar",
+        "/cast [nomod] Primal Bite",
         "/cast [nomod] Maul",
         "/cast [mod:shift][nomod] Swipe",
         "/cast [nomod] Lacerate",
@@ -132,13 +143,14 @@ local PRESETS = {
     -- ONE BUTTON (single target + AoE, balanced): a macro cannot count enemies, so the plain
     -- press alternates Lacerate (single-target threat, stacks) and Swipe (hits every enemy).
     { name = "Druid - Bear Tank ONE BUTTON (single + AoE)", group = "bear", profile = "Balanced",
-      title = "Bear Tank - One Button", desc = "Maul, then Lacerate / Swipe. Single target + AoE.",
+      title = "Bear Tank - One Button", desc = "Primal Bite, Maul, then Lacerate / Swipe.",
       icon = "Maul", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast [mod:ctrl] Growl",
         "/cast [mod:alt] Demoralizing Roar",
         "/cast [mod:shift] Swipe",
+        "/cast [nomod] Primal Bite",
         "/cast [nomod] Maul",
         "/castsequence [nomod] reset=combat/target Lacerate, Swipe",
     } },
