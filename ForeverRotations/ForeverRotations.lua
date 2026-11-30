@@ -172,6 +172,27 @@ local PRESETS = {
         "/cast [nochanneling] Multi-Shot",
         "/cast [nochanneling,@cursor] Volley",
     } },
+    ------------------------------------------------------------------ BEAST MASTERY HUNTER
+    -- From the Forever Beast Mastery Hunter guide (priority): keep Hunter's Mark and Serpent Sting
+    -- up, use Summon Hawk, cast Arcane Shot every third time instead of Summon Hawk, then Aimed
+    -- Shot; Rapid Fire and Bestial Wrath whenever they are up. "Summon Hawk, Summon Hawk, Arcane
+    -- Shot" is a /castsequence: it only moves on when the cast succeeds, so while Summon Hawk is on
+    -- cooldown the press falls through to Aimed Shot. Hunter's Mark once per target; Serpent
+    -- Sting about every 15 seconds or on a new target. Not in the macro: Intimidation (use it when
+    -- there is something to stun), traps, Viper Sting, Tranquilizing Shot, Trueshot Aura.
+    { name = "Hunter - Beast Mastery ST", group = "beastmastery", profile = "Single Target",
+      title = "Beast Mastery - Single Target", desc = "Mark, Sting, Hawk x2 + Arcane Shot, Aimed Shot; cooldowns.",
+      howto = "Ranged, one target, pet out. Hunter's Mark once per target, Serpent Sting every 15 seconds, Rapid Fire and Bestial Wrath when ready, Summon Hawk twice then Arcane Shot, Aimed Shot otherwise. Intimidation and traps stay on your own keys.",
+      speed = "Tap steadily, about every 0.25 to 0.5 seconds. Aimed Shot has a cast time; presses during it are ignored.",
+      icon = "Bestial Wrath", track = { "Hunter's Mark", "Serpent Sting" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/castsequence reset=target Hunter's Mark, null",
+        "/castsequence reset=target/15 Serpent Sting, null",
+        "/cast Rapid Fire",
+        "/cast Bestial Wrath",
+        "/castsequence reset=combat Summon Hawk, Summon Hawk, Arcane Shot",
+        "/cast Aimed Shot",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
@@ -251,11 +272,11 @@ local SPELL_ICONS = {
     ["Aimed Shot"] = "INV_Spear_07", ["Arcane Shot"] = "Ability_ImpalingBolt",
     ["Serpent Sting"] = "Ability_Hunter_Quickshot", ["Hunter's Mark"] = "Ability_Hunter_SniperShot",
     ["Rapid Fire"] = "Ability_Hunter_RunningShot", ["Multi-Shot"] = "Ability_UpgradeMoonGlaive",
-    ["Volley"] = "Ability_Marksmanship",
+    ["Volley"] = "Ability_Marksmanship", ["Bestial Wrath"] = "Ability_Druid_FerociousBite",
 }
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
-    rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes", hunter = "Ability_Marksmanship",
+    rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes", hunter = "Ability_Marksmanship", beastmastery = "Ability_Hunter_BeastCall",
 }
 local function iconOrFallback(name, group)
     local id = iconFor(name or "")
