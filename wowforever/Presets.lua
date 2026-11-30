@@ -38,6 +38,13 @@ WoWForeverPresets = {
     },
     DRUID = {
         { name = "Balance", mode = "priority", spells = { "Starsurge", "Wrath" } },
+        -- WoW: Forever Feral (Wowhead guide, patch 1.60.1). A macro can't read bleed
+        -- timers or Clearcasting, so Rake/Rip uptime is approximated by sequence.
+        -- Refresh Rake/Rip by hand when they fall off; use Shifting Power when no
+        -- Energy is wasted, and Ferocious Bite when the target is about to die.
+        { name = "Feral (Forever)", mode = "sequence", spells = { "Rake", "Shred", "Shred", "Shred", "Shred", "Shred", "Rip" } },
+        { name = "Feral filler (Forever)", mode = "priority", spells = { "Shred", "Claw" } },
+        { name = "Feral finisher (Forever)", mode = "priority", spells = { "Ferocious Bite", "Shred", "Claw" } },
     },
     DEMONHUNTER = {
         { name = "Havoc", mode = "priority", spells = { "Eye Beam", "Blade Dance", "Chaos Strike", "Demon's Bite" } },
