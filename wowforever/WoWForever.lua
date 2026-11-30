@@ -120,6 +120,15 @@ btn:SetAttribute("started", 0)
 
 local SNIPPET = [=[
     if button == "RightButton" then self:SetAttribute("macrotext", "") return end
+    -- The game may send a down click, an up click, or both for one press.
+    -- Handle the first; turn a trailing up click into a no-op so one press = one step.
+    if down then
+        self:SetAttribute("pendingup", 1)
+    elseif (self:GetAttribute("pendingup") or 0) == 1 then
+        self:SetAttribute("pendingup", 0)
+        self:SetAttribute("macrotext", "")
+        return
+    end
     local n = #macros
     if n == 0 then self:SetAttribute("macrotext", "") return end
     local step = self:GetAttribute("step") or 1
@@ -175,8 +184,8 @@ btn:SetAttribute("_onstate-combat", [=[
 RegisterStateDriver(btn, "combat", "[combat] 1; 0")
 
 local function updateClicks()
-    local down = GetCVarBool and GetCVarBool("ActionButtonUseKeyDown")
-    btn:RegisterForClicks(down and "AnyDown" or "AnyUp")
+    btn:RegisterForClicks("AnyDown", "AnyUp")
+    btn:SetAttribute("pendingup", 0)
 end
 
 local function resetSteps()
@@ -214,6 +223,15 @@ local function pushToEnv(seq, keepSteps)
     btn:Execute("resetcombat = " .. ((seq.reset or ""):find("combat") and 1 or 0))
     if not keepSteps then resetSteps() end
 end
+
+-- /forever debug: print what each press did (button, down/up, step, macro size).
+btn:HookScript("PostClick", function(self, mouse, down)
+    if db and db.debug then
+        local m = self:GetAttribute("macrotext") or ""
+        print(("|cff33ccffWF|r click %s %s -> next step %s, macro %d chars"):format(
+            tostring(mouse), down and "down" or "up", tostring(self:GetAttribute("step")), #m))
+    end
+end)
 
 local pending = false
 local function apply(keepSteps)
@@ -351,6 +369,7 @@ local function help()
     print("  vars                - print the watched values")
     print("  refresh             - re-sync the macro/sequence (use instead of /reload)")
     print("  sound on|off        - FINISH alert sound")
+    print("  debug               - print every press (click type, step, macro size)")
     print("  last                - print the macro text from the last press (debug)")
     print("  macro               - pick up an action-bar macro to drop on a bar")
     print("  reset               - restart the sequence now")
@@ -366,6 +385,10 @@ SlashCmdList.WOWFOREVER = function(input)
     local s = db.active
     if cmd == "ui" then
         WF.toggleUI() return
+    elseif cmd == "debug" then
+        db.debug = not db.debug
+        say("debug " .. (db.debug and "on: each press prints its click type and step" or "off"))
+        return
     elseif cmd == "refresh" or cmd == "reload" then
         refreshAll() return
     elseif cmd == "last" then
