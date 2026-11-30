@@ -24,5 +24,5 @@ read_globals = {
     "IsShiftKeyDown", "Minimap", "PickupMacro", "RAID_CLASS_COLORS", "SaveBindings",
     "SetBinding", "SetCVar", "UIParent", "UISpecialFrames", "UnitCanAttack", "UnitClass",
     "UnitBuff", "UnitDebuff", "UnitExists", "UnitIsDead", "tinsert",
-    "IsInInstance", "SecureHandlerWrapScript", "StaticPopup_Show", "YES", "NO",
+    "IsInInstance", "GetCVarBool", "SecureHandlerWrapScript", "StaticPopup_Show", "YES", "NO",
 }

@@ -165,10 +165,20 @@ btn:SetAlpha(0)
 btn:EnableMouse(false)
 btn:RegisterForClicks("AnyUp", "AnyDown")
 
--- One press can reach the button as a down click, an up click, or both. Handle the first one
--- and turn a trailing up click into a no-op, so one press is always exactly one step.
+-- One press can reach the button as a down click, an up click, or both, and the game's secure
+-- button only runs its macro on the one that matches "cast on key down" (ActionButtonUseKeyDown).
+-- So the snippet builds the step on exactly that click ("kd" attribute, 1 = down, 0 = up) and
+-- blanks the other one. If that setting cannot be read ("kd" unset), it falls back to: handle the
+-- first click of a pair, blank a trailing up click.
 local SNIPPET = [=[
-    if down then
+    local kd = self:GetAttribute("kd")
+    if kd ~= nil then
+        local isDown = down and true or false
+        if (kd == 1) ~= isDown then
+            self:SetAttribute("macrotext", "")
+            return
+        end
+    elseif down then
         self:SetAttribute("pendingup", 1)
     elseif (self:GetAttribute("pendingup") or 0) == 1 then
         self:SetAttribute("pendingup", 0)
@@ -221,6 +231,15 @@ btn:HookScript("PostClick", function(self, mouse, down)
             tostring(self:GetAttribute("step")), #m))
     end
 end)
+
+-- Keep the button's "kd" attribute in step with the game's cast-on-key-down option.
+local function updateKeyDown()
+    if InCombatLockdown() then return end
+    local ok, v = pcall(GetCVarBool, "ActionButtonUseKeyDown")
+    if ok and v ~= nil then btn:SetAttribute("kd", v and 1 or 0) else btn:SetAttribute("kd", nil) end
+end
+WF.seqUpdateKeyDown = updateKeyDown
+updateKeyDown()
 
 local function resetSteps()
     if InCombatLockdown() then return end
@@ -383,9 +402,16 @@ f:RegisterEvent("PLAYER_TARGET_CHANGED")
 f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:RegisterEvent("ZONE_CHANGED_NEW_AREA")
 f:RegisterEvent("GROUP_ROSTER_UPDATE")
-f:SetScript("OnEvent", function(_, event)
+f:RegisterEvent("CVAR_UPDATE")
+f:SetScript("OnEvent", function(_, event, arg1)
+    if event == "CVAR_UPDATE" then
+        if tostring(arg1):lower() == "actionbuttonusekeydown" then updateKeyDown() end
+        return
+    end
     if not WF.supported or not db() then return end
+    if event == "PLAYER_ENTERING_WORLD" then updateKeyDown() end
     if event == "PLAYER_REGEN_ENABLED" then
+        updateKeyDown()
         if WF.seqPending then WF.seqLoad(WF.seqPending) end
         resetSteps()
         reloadIfContextChanged()
@@ -404,7 +430,7 @@ function WF.seqDiag()
     WF.say(("engine: %s | loaded: %s | version: %s | steps: %s | longest press: %s"):format(
         WF.engineGSE() and "GSE-style" or "plain macro", s and s.name or "none", s and s.context or "-",
         s and s.steps or "-", s and s.longest or "-"))
-    print(("  button: step=%s started=%s pendingup=%s shown=%s"):format(tostring(btn:GetAttribute("step")),
-        tostring(btn:GetAttribute("started")), tostring(btn:GetAttribute("pendingup")), tostring(btn:IsShown())))
+    print(("  button: step=%s started=%s keydown=%s pendingup=%s"):format(tostring(btn:GetAttribute("step")),
+        tostring(btn:GetAttribute("started")), tostring(btn:GetAttribute("kd")), tostring(btn:GetAttribute("pendingup"))))
     print("  last press macro text: " .. (btn:GetAttribute("macrotext") or "(none yet)"))
 end

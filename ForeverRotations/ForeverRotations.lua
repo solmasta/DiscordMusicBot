@@ -358,6 +358,7 @@ local function setFast(on)
         db.fastPrev = nil
     end
     db.fast = on and true or false
+    if WF.seqUpdateKeyDown then WF.seqUpdateKeyDown() end
     say("fast response " .. (on and "ON (cast on key down, 400 ms spell queue)" or "OFF (previous settings restored)") .. ".")
     if WF.refreshUI then WF.refreshUI() end
     return true
