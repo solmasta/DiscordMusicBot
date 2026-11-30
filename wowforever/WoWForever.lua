@@ -332,6 +332,9 @@ local function help()
     print("  set A, B, C         - each spell becomes one step")
     print("  add <spell> / remove <n> / clear")
     print("  step sequential|priority|reverse|random")
+    print("  hud [on|off]        - target health / combo / energy readout")
+    print("  finish <percent>    - health % that lights the FINISH prompt (default 20)")
+    print("  vars                - print the watched values")
     print("  last                - print the macro text from the last press (debug)")
     print("  macro               - pick up an action-bar macro to drop on a bar")
     print("  reset               - restart the sequence now")
@@ -397,6 +400,8 @@ SlashCmdList.WOWFOREVER = function(input)
         return
     elseif cmd == "show" or cmd == "" then
         show() return
+    elseif WF.hudCommand and WF.hudCommand(cmd, rest) then
+        return
     else
         help() return
     end
@@ -429,6 +434,7 @@ local function init()
     updateClicks()
     apply()
     if WF.initUI then WF.initUI() end
+    if WF.initHUD then WF.initHUD() end
     say("loaded. Type /forever ui to open the editor.")
 end
 

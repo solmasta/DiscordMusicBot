@@ -12,7 +12,8 @@ local function chain(...) return table.concat({ ... }, " ;; ") end
 
 -- Every press: keep a live hostile target and pop trinkets in combat.
 -- (Cat has no interrupt/AoE/cooldown abilities in Forever other than Shifting Power.)
-local CAT_KEYPRESS = chain("/run WFT()", "/use [combat] 13", "/use [combat] 14")
+-- Hold ALT when the HUD says FINISH (target under 20%) to cast Ferocious Bite first.
+local CAT_KEYPRESS = chain("/run WFT()", "/cast [mod:alt,harm] Ferocious Bite", "/use [combat] 13", "/use [combat] 14")
 
 -- Builder: Shred from behind, Claw from the front.
 local CAT_BUILD = chain("Shred", "Claw")

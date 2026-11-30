@@ -34,3 +34,11 @@ Rip
 Presets for your class load from the window; save your own with Save & Apply
 (import/export is copy/paste of that text). Slash commands: `/forever` for help.
 Changes made in combat apply when combat ends.
+
+## HUD and finish prompt
+
+`/forever hud` toggles a movable readout of target health %, estimated time to
+die, combo points and Energy. When the target is at or below 20% health (change
+with `/forever finish <percent>`) it shows FINISH: hold **Alt** while pressing the
+macro to cast Ferocious Bite first. `/forever vars` prints the watched values.
+Macros can't read health themselves, so the Alt key is how you act on the prompt.
