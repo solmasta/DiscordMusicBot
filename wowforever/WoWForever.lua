@@ -25,6 +25,17 @@ local function cat(builder, full)
 end
 
 local PRESETS = {
+    -- ONE BUTTON, no modifier keys, works from the front or the back (Claw works
+    -- everywhere). Rake gives a combo point, so Rake + 4 Claws = 5, then Rip; after
+    -- Rip, 5 Claws = 5, then Rip. A macro can't read combo points, so this counts
+    -- successful casts: a dodged/missed Claw can leave you at 4 (it resets when
+    -- combat ends or you change target). /castsequence waits for Energy by itself.
+    { name = "Druid - Feral Cat ONE BUTTON (Rip at 5 combo, front+rear)", icon = "Rake", lines = {
+        "/targetenemy [noharm][dead]",
+        "/use [combat] 13",
+        "/use [combat] 14",
+        "/castsequence reset=combat/target Rake, Claw, Claw, Claw, Claw, Rip, Claw, Claw, Claw, Claw, Claw, Rip",
+    } },
     -- Works from the front AND the back: the game itself picks Shred (behind) or Claw
     -- (front) because a failed Shred falls through to Claw. A macro can't see combo
     -- points, so you choose when to spend them: hold a key while pressing.

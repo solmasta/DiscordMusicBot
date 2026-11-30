@@ -12,7 +12,11 @@ Install: copy this folder to `Interface/AddOns/WoWForever`.
 Slash commands: `/forever list`, `/forever <number or name>`, `/forever macro`,
 `/forever show`, `/forever bind <key>`, `/forever try <spell>`, `/forever minimap`.
 
-Feral Cat FRONT+REAR (preset 1): one macro for either position. Plain press = Shred
+Feral Cat ONE BUTTON (preset 1): no modifier keys, front or rear. Rake, 4 Claws, Rip at
+5 combo, 5 Claws, Rip. Counts casts (a miss can leave you at 4); resets on combat end
+or target change.
+
+Feral Cat FRONT+REAR (preset 2): one macro for either position. Plain press = Shred
 from behind, Claw from the front (the game falls through automatically). Hold Shift for
 Rake, Alt for Rip, Ctrl for Ferocious Bite, so you spend combo points when you choose.
 
