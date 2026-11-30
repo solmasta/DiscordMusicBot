@@ -156,6 +156,22 @@ local PRESETS = {
         "/cast Aimed Shot",
         "/cast Sniper Shot",
     } },
+    -- AoE (guide AoE priority): Hunter's Mark on your target, Multi-Shot (best with 4 or fewer
+    -- enemies), Volley for its full duration. A macro cannot count enemies, so each press casts
+    -- Multi-Shot when it is ready and otherwise channels Volley at your MOUSE POINTER. Every line
+    -- is guarded with [nochanneling] so a press never cuts a Volley short. Explosive Trap is left
+    -- to you (the guide: run in for it only if mana allows and no other trap is needed).
+    { name = "Hunter - Marksmanship AOE", group = "hunter", profile = "AoE",
+      title = "Marksmanship - AoE", desc = "Multi-Shot when ready, else Volley at your cursor.",
+      howto = "Ranged, packs. Point your mouse at the pack and press: Hunter's Mark, Rapid Fire and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.",
+      speed = "Tap steadily, about every 0.5 seconds. While Volley channels, presses do nothing, so it always runs its full duration.",
+      icon = "Volley", track = { "Hunter's Mark" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/castsequence [nochanneling] reset=target Hunter's Mark, null",
+        "/cast [nochanneling] Rapid Fire",
+        "/cast [nochanneling] Multi-Shot",
+        "/cast [nochanneling,@cursor] Volley",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
@@ -234,7 +250,8 @@ local SPELL_ICONS = {
     ["Mutilate"] = "Ability_Rogue_ShadowStrikes", ["Cold Blood"] = "Spell_Ice_Lament",
     ["Aimed Shot"] = "INV_Spear_07", ["Arcane Shot"] = "Ability_ImpalingBolt",
     ["Serpent Sting"] = "Ability_Hunter_Quickshot", ["Hunter's Mark"] = "Ability_Hunter_SniperShot",
-    ["Rapid Fire"] = "Ability_Hunter_RunningShot",
+    ["Rapid Fire"] = "Ability_Hunter_RunningShot", ["Multi-Shot"] = "Ability_UpgradeMoonGlaive",
+    ["Volley"] = "Ability_Marksmanship",
 }
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
