@@ -201,7 +201,7 @@ end
 ----------------------------------------------------------------------
 local function buildWindow()
     win = CreateFrame("Frame", "WoWForeverUI", UIParent, "BasicFrameTemplateWithInset")
-    win:SetSize(400, 650)
+    win:SetSize(400, 676)
     local pos = db().winPos
     if pos then win:SetPoint(pos[1], UIParent, pos[2], pos[3], pos[4]) else win:SetPoint("CENTER") end
     win:SetMovable(true); win:EnableMouse(true); win:SetClampedToScreen(true)
@@ -302,6 +302,17 @@ local function buildWindow()
     bleeds:SetScript("OnClick", function(self)
         if WF.toggleBleeds then WF.toggleBleeds(self:GetChecked() and true or false) end
     end)
+
+    local fast = CreateFrame("CheckButton", nil, win, "UICheckButtonTemplate")
+    fast:SetSize(24, 24); fast:SetPoint("TOPLEFT", 12, -608)
+    fast.text = fast:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    fast.text:SetPoint("LEFT", fast, "RIGHT", 2, 0)
+    fast.text:SetText("Fast response (cast on key down, 400 ms spell queue)")
+    fast:SetChecked(WF.fastOn and WF.fastOn() and true or false)
+    fast:SetScript("OnClick", function(self)
+        if not WF.setFast(self:GetChecked() and true or false) then self:SetChecked(not self:GetChecked()) end
+    end)
+    tip(fast, "A held key does not repeat a macro in WoW, so tap the key. This makes each tap register as early as possible and queues a tap made just before the global cooldown ends.")
 
     local foot = win:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     foot:SetPoint("BOTTOMLEFT", 14, 8); foot:SetWidth(372); foot:SetJustifyH("LEFT")

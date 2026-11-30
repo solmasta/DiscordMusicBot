@@ -11,6 +11,19 @@ local function say(msg) print("|cff33ccffWoW Forever|r: " .. msg) end
 -- Presets: each is a list of macro lines. castsequence advances only when the
 -- cast succeeds, so it waits for Energy by itself.
 local PRESETS = {
+    -- UPTIME version: a short 4-cast loop (Rake, 2 Claw, Rip at 3 combo points) so both
+    -- bleeds come around often enough to stay up. Stress-tested at 10 / 15 / 20 energy per
+    -- second with assumed Rake 9s / Rip 12s: ~75-100% Rake and ~85-98% Rip uptime, versus
+    -- ~30-57% for the 12-cast one-button loop. Trade-off: Rip is cast at 3 combo points.
+    { name = "Druid - Feral Cat UPTIME (Rip at 3 combo, front+rear)", icon = "Rake", tooltip = false, track = { "Rake", "Rip", "Faerie Fire" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/use [combat] 13",
+        "/use [combat] 14",
+        "/castsequence reset=combat/target Rake, Claw, Claw, Rip",
+        "/cast [combat] Shifting Power",
+        "/cast [combat] Faerie Fire",
+    } },
     -- ONE BUTTON, no modifier keys, front or back (Claw works everywhere), built for
     -- constant uptime: auto-attack always on, trinkets on cooldown, and ONE Rip per
     -- loop (no clipping) with Ferocious Bite as the second 5-point spender:
@@ -27,19 +40,6 @@ local PRESETS = {
         "/use [combat] 13",
         "/use [combat] 14",
         "/castsequence reset=combat/target Rake, Claw, Claw, Claw, Claw, Rip, Claw, Claw, Claw, Claw, Claw, Ferocious Bite",
-        "/cast [combat] Shifting Power",
-        "/cast [combat] Faerie Fire",
-    } },
-    -- UPTIME version: a short 4-cast loop (Rake, 2 Claw, Rip at 3 combo points) so both
-    -- bleeds come around often enough to stay up. Stress-tested at 10 / 15 / 20 energy per
-    -- second with assumed Rake 9s / Rip 12s: ~75-100% Rake and ~85-98% Rip uptime, versus
-    -- ~30-57% for the 12-cast one-button loop. Trade-off: Rip is cast at 3 combo points.
-    { name = "Druid - Feral Cat UPTIME (Rip at 3 combo, front+rear)", icon = "Rake", tooltip = false, track = { "Rake", "Rip", "Faerie Fire" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/startattack",
-        "/use [combat] 13",
-        "/use [combat] 14",
-        "/castsequence reset=combat/target Rake, Claw, Claw, Rip",
         "/cast [combat] Shifting Power",
         "/cast [combat] Faerie Fire",
     } },
@@ -179,6 +179,34 @@ WF.presets, WF.build, WF.applyPreset = PRESETS, build, applyPreset
 WF.pickup, WF.bindKey, WF.iconFor, WF.say = pickupMacro, bindKey, iconFor, say
 WF.macroName = MACRO_NAME
 
+
+-- "Fast response": a held key never repeats a macro in WoW (one key press = one macro run),
+-- so the way to get quick cycles is to make each press register as early as possible:
+-- cast on key DOWN, and a 400 ms spell queue so a press made just before the global
+-- cooldown ends is queued instead of dropped. Both are normal game options.
+local function setFast(on)
+    if InCombatLockdown() then say("can't change game options in combat.") return false end
+    local db = WoWForeverDB
+    if on then
+        if not db.fastPrev then
+            db.fastPrev = { kd = GetCVar("ActionButtonUseKeyDown"), sq = GetCVar("SpellQueueWindow") }
+        end
+        pcall(SetCVar, "ActionButtonUseKeyDown", 1)
+        pcall(SetCVar, "SpellQueueWindow", 400)
+    else
+        local prev = db.fastPrev or {}
+        pcall(SetCVar, "ActionButtonUseKeyDown", prev.kd or 0)
+        pcall(SetCVar, "SpellQueueWindow", prev.sq or 100)
+        db.fastPrev = nil
+    end
+    db.fast = on and true or false
+    say("fast response " .. (on and "ON (cast on key down, 400 ms spell queue)" or "OFF (previous settings restored)") .. ".")
+    if WF.refreshUI then WF.refreshUI() end
+    return true
+end
+WF.setFast = setFast
+WF.fastOn = function() return WoWForeverDB and WoWForeverDB.fast end
+
 local function find(q)
     local n = tonumber(q)
     if n and PRESETS[n] then return PRESETS[n] end
@@ -198,6 +226,7 @@ local function help()
     print("  try <spell>          - make the macro a single /cast <spell> (for testing)")
     print("  bind <key>           - bind a key to the macro (e.g. /forever bind F)")
     print("  minimap              - show/hide the minimap button")
+    print("  fast [off]           - quicker cycles: cast on key down + 400 ms spell queue")
     print("  bleeds [on|off]      - show/hide the Rake/Rip/Faerie Fire/Lacerate timers")
 end
 
@@ -217,6 +246,8 @@ SlashCmdList.WOWFOREVER = function(input)
         WoWForeverDB.minimapHidden = not WoWForeverDB.minimapHidden
         if WF.updateMinimap then WF.updateMinimap() end
         say("minimap button " .. (WoWForeverDB.minimapHidden and "hidden" or "shown") .. ".")
+    elseif lc == "fast" then
+        setFast(rest ~= "off")
     elseif lc == "bleeds" then
         if WF.toggleBleeds then WF.toggleBleeds(rest == "on" and true or (rest == "off" and false or nil)) end
         say("bleed timers " .. ((WF.bleedsShown and WF.bleedsShown()) and "shown (drag to move)" or "hidden") .. ".")

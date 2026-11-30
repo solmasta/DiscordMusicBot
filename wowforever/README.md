@@ -33,6 +33,10 @@ Alt = Demoralizing Roar. Enrage and Frenzied Regeneration are left for you to pr
 Bear tank ONE BUTTON (preset 4): plain press alternates Lacerate and Swipe (Maul added);
 it can't count enemies, so use preset 3 if you want to choose Swipe yourself.
 
+Fast response (`/forever fast`, or the checkbox): a held key never repeats a macro in WoW, so tap
+the key. This turns on cast-on-key-down and a 400 ms spell queue so taps register as early as
+possible. `/forever fast off` restores your previous settings.
+
 Bleed timers: a small movable box shows how long YOUR debuffs for the active preset
 (cat: Rake, Rip, Faerie Fire; bear: Lacerate, Demoralizing Roar) have left on the target (green > 5s, yellow <= 5s, red <= 2s, DOWN when missing). Toggle
 in the window or with `/forever bleeds`. Display only; the macro can't act on it.
