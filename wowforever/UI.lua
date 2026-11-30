@@ -307,7 +307,7 @@ local function buildWindow()
     fast:SetSize(24, 24); fast:SetPoint("TOPLEFT", 12, -608)
     fast.text = fast:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     fast.text:SetPoint("LEFT", fast, "RIGHT", 2, 0)
-    fast.text:SetText("Fast response (cast on key down, 400 ms spell queue)")
+    fast.text:SetText("Fast response (cast on key down, 250 ms spell queue)")
     fast:SetChecked(WF.fastOn and WF.fastOn() and true or false)
     fast:SetScript("OnClick", function(self)
         if not WF.setFast(self:GetChecked() and true or false) then self:SetChecked(not self:GetChecked()) end

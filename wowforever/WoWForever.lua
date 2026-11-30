@@ -182,7 +182,7 @@ WF.macroName = MACRO_NAME
 
 -- "Fast response": a held key never repeats a macro in WoW (one key press = one macro run),
 -- so the way to get quick cycles is to make each press register as early as possible:
--- cast on key DOWN, and a 400 ms spell queue so a press made just before the global
+-- cast on key DOWN, and a 250 ms spell queue so a press made just before the global
 -- cooldown ends is queued instead of dropped. Both are normal game options.
 local function setFast(on)
     if InCombatLockdown() then say("can't change game options in combat.") return false end
@@ -192,7 +192,7 @@ local function setFast(on)
             db.fastPrev = { kd = GetCVar("ActionButtonUseKeyDown"), sq = GetCVar("SpellQueueWindow") }
         end
         pcall(SetCVar, "ActionButtonUseKeyDown", 1)
-        pcall(SetCVar, "SpellQueueWindow", 400)
+        pcall(SetCVar, "SpellQueueWindow", 250)
     else
         local prev = db.fastPrev or {}
         pcall(SetCVar, "ActionButtonUseKeyDown", prev.kd or 0)
@@ -200,7 +200,7 @@ local function setFast(on)
         db.fastPrev = nil
     end
     db.fast = on and true or false
-    say("fast response " .. (on and "ON (cast on key down, 400 ms spell queue)" or "OFF (previous settings restored)") .. ".")
+    say("fast response " .. (on and "ON (cast on key down, 250 ms spell queue)" or "OFF (previous settings restored)") .. ".")
     if WF.refreshUI then WF.refreshUI() end
     return true
 end
@@ -226,7 +226,7 @@ local function help()
     print("  try <spell>          - make the macro a single /cast <spell> (for testing)")
     print("  bind <key>           - bind a key to the macro (e.g. /forever bind F)")
     print("  minimap              - show/hide the minimap button")
-    print("  fast [off]           - quicker cycles: cast on key down + 400 ms spell queue")
+    print("  fast [off]           - quicker cycles: cast on key down + 250 ms spell queue")
     print("  bleeds [on|off]      - show/hide the Rake/Rip/Faerie Fire/Lacerate timers")
 end
 
@@ -277,7 +277,11 @@ f:SetScript("OnEvent", function(_, event, name)
         if WF.initUI then WF.initUI() end
         if WF.initBleeds then WF.initBleeds() end
         say("loaded. Click the minimap button or type /forever.")
-    elseif event == "PLAYER_ENTERING_WORLD" and WoWForeverDB and WoWForeverDB.last
+    elseif event == "PLAYER_ENTERING_WORLD" and WoWForeverDB and WoWForeverDB.fast
+        and not InCombatLockdown() and GetCVar("SpellQueueWindow") ~= "250" then
+        pcall(SetCVar, "SpellQueueWindow", 250) -- carry an older 400 ms setting over to 250
+    end
+    if event == "PLAYER_ENTERING_WORLD" and WoWForeverDB and WoWForeverDB.last
         and not InCombatLockdown() then
         -- Keep the macro in step with the installed addon version, silently, but only
         -- if you have not edited it yourself (its text still matches what we wrote).
