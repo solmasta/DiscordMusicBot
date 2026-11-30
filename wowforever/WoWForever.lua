@@ -29,12 +29,16 @@ local PRESETS = {
     -- everywhere). Rake gives a combo point, so Rake + 4 Claws = 5, then Rip; after
     -- Rip, 5 Claws = 5, then Rip. A macro can't read combo points, so this counts
     -- successful casts: a dodged/missed Claw can leave you at 4 (it resets when
-    -- combat ends or you change target). /castsequence waits for Energy by itself.
+    -- combat ends or you change target). When the next step can't be cast yet (usually
+    -- low Energy) the macro falls through to Shifting Power (+40 Energy), then Faerie
+    -- Feral as a free filler, so no press is wasted waiting for Energy.
     { name = "Druid - Feral Cat ONE BUTTON (Rip at 5 combo, front+rear)", icon = "Rake", lines = {
         "/targetenemy [noharm][dead]",
         "/use [combat] 13",
         "/use [combat] 14",
         "/castsequence reset=combat/target Rake, Claw, Claw, Claw, Claw, Rip, Claw, Claw, Claw, Claw, Claw, Rip",
+        "/cast [harm,combat] Shifting Power",
+        "/cast [harm,combat] Faerie Fire",
     } },
     -- Works from the front AND the back: the game itself picks Shred (behind) or Claw
     -- (front) because a failed Shred falls through to Claw. A macro can't see combo
@@ -79,10 +83,6 @@ local PRESETS = {
         "/cast [nopet] Summon Imp", "/cast Conflagrate", "/cast Chaos Bolt", "/cast Incinerate" } },
     { name = "Shaman - Elemental", icon = "Lightning Bolt", lines = {
         "/cast Lava Burst", "/cast Earth Shock", "/cast Lightning Bolt" } },
-    { name = "Death Knight - Frost", icon = "Obliterate", lines = {
-        "/startattack", "/cast Frost Strike", "/cast Obliterate", "/cast Howling Blast" } },
-    { name = "Monk - Windwalker", icon = "Tiger Palm", lines = {
-        "/startattack", "/cast Rising Sun Kick", "/cast Fists of Fury", "/cast Blackout Kick", "/cast Tiger Palm" } },
 }
 
 local function build(p)

@@ -25,6 +25,6 @@ Shred only works from behind and a `/castsequence` waits on it. Hold Alt for Fer
 Bite. The macros never shapeshift for you. Druid forms swap your main action bar, so use
 a key bind or a bar that doesn't change with forms.
 
-Other classes' presets use Retail spell names; edit the macro in the macro window if a
+Other classes' presets use Retail spell names (Monks, Death Knights, Demon Hunters and Evokers do not exist in Forever and are not included); edit the macro in the macro window if a
 name differs. Macros are limited to 255 characters. The macro refreshes from your last
 preset at login.
