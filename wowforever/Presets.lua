@@ -16,8 +16,8 @@ local CAT_KEYPRESS = chain(
     "/use [combat] 13", "/use [combat] 14",
     "/cast [combat] Berserk", "/cast [combat] Tiger's Fury")
 
--- Builder: Swipe while Shift is held (AoE), otherwise Shred, or Claw from the front.
-local CAT_BUILD = chain("[mod:shift] Swipe (Cat)", "[mod:shift] Swipe", "Shred", "Claw")
+-- Builder: Swipe while Ctrl is held (AoE), otherwise Shred, or Claw from the front.
+local CAT_BUILD = chain("[mod:ctrl] Swipe (Cat)", "[mod:ctrl] Swipe", "Shred", "Claw")
 
 WoWForeverPresets = {
     WARRIOR = {
@@ -77,7 +77,7 @@ WoWForeverPresets = {
           keypress = "", post = "",
           steps = { chain("Starsurge", "Wrath") } },
         -- WoW: Forever Feral (guide, patch 1.60.1). One all-in-one cat preset.
-        -- HOLD SHIFT while pressing for AoE: the builder becomes Swipe and Thrash replaces
+        -- HOLD CTRL while pressing for AoE: the builder becomes Swipe and Thrash replaces
         -- Rake. Release for single target. Every press: retarget the closest enemy if you
         -- have no live hostile target, auto-attack, and fire trinkets, Berserk and
         -- Tiger's Fury when ready in combat. Macros can't read combo points, so the
@@ -87,7 +87,7 @@ WoWForeverPresets = {
           pre = "/cast [noform:3] Cat Form", keypress = CAT_KEYPRESS, post = "",
           steps = {
               chain("[combat] Faerie Fire (Feral)", CAT_BUILD),
-              chain("[mod:shift] Thrash", "Rake", CAT_BUILD),
+              chain("[mod:ctrl] Thrash", "Rake", CAT_BUILD),
               CAT_BUILD, CAT_BUILD, CAT_BUILD,
               chain("Ferocious Bite", CAT_BUILD),
               CAT_BUILD, CAT_BUILD, CAT_BUILD,
