@@ -16,13 +16,12 @@ local PRESETS = {
     -- second with assumed Rake 9s / Rip 12s: ~75-100% Rake and ~85-98% Rip uptime, versus
     -- ~30-57% for the 12-cast one-button loop. Trade-off: Rip is cast at 3 combo points.
     { name = "Druid - Feral Cat UPTIME (Rip at 3 combo, front+rear)", group = "cat", title = "Feral Cat - Uptime", desc = "Rake, Claw, Claw, Rip at 3 combo. Keeps both bleeds up.",
-      icon = "Rake", tooltip = false, track = { "Rake", "Rip", "Faerie Fire" }, lines = {
+      icon = "Rake", tooltip = false, track = { "Rake", "Rip" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/use [combat] 13",
         "/use [combat] 14",
         "/castsequence reset=combat/target Rake, Claw, Claw, Rip",
-        "/cast [harm,combat] Faerie Fire",
     } },
     -- ONE BUTTON, no modifier keys, front or back (Claw works everywhere), built for
     -- constant uptime: auto-attack always on, trinkets on cooldown, and ONE Rip per
@@ -32,24 +31,23 @@ local PRESETS = {
     -- lasts, so Rake/Rip are down for part of it; use UPTIME if uptime matters more.
     -- A macro can't read combo points or debuff timers, so this counts casts: a
     -- dodged Claw can leave you at 4 (resets on combat end / target change).
-    -- When the next step can't be cast yet (usually low Energy) it falls through to
-    -- Faerie Fire as a filler. (Shifting Power is removed for now: it may shift you out of form.)
+    -- (Shifting Power and the Faerie Fire filler are removed for now: casting a caster-form
+    -- spell from Cat Form can shift you out of form. The macro only attacks.)
     -- (No #showtooltip line, to stay under the 255-character limit.)
     { name = "Druid - Feral Cat ONE BUTTON (Rip at 5 combo, front+rear)", group = "cat", title = "Feral Cat - One Button", desc = "Rake, 4 Claw, Rip, 5 Claw, Bite. Spends at 5 combo.",
-      icon = "Rake", tooltip = false, track = { "Rake", "Rip", "Faerie Fire" }, lines = {
+      icon = "Rake", tooltip = false, track = { "Rake", "Rip" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/use [combat] 13",
         "/use [combat] 14",
         "/castsequence reset=combat/target Rake, Claw, Claw, Claw, Claw, Rip, Claw, Claw, Claw, Claw, Claw, Ferocious Bite",
-        "/cast [harm,combat] Faerie Fire",
     } },
     -- Works from the front AND the back: the game itself picks Shred (behind) or Claw
     -- (front) because a failed Shred falls through to Claw. A macro can't see combo
     -- points, so you choose when to spend them: hold a key while pressing.
     --   no key = builder (Shred/Claw)   Shift = Rake   Alt = Rip   Ctrl = Ferocious Bite
     { name = "Druid - Feral Cat FRONT+REAR (Shift=Rake Alt=Rip Ctrl=Bite)", group = "cat", title = "Feral Cat - Front + Rear", desc = "Shred or Claw. Shift Rake, Alt Rip, Ctrl Bite.",
-      icon = "Shred", track = { "Rake", "Rip", "Faerie Fire" }, lines = {
+      icon = "Shred", track = { "Rake", "Rip" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/use [combat] 13",

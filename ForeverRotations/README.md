@@ -35,8 +35,8 @@ your main action bar, so put the macro on a bar that does not change with forms.
 | 6 | **Bear Tank MAX THREAT** | Maul, then Lacerate x5 and Swipe x2. Ctrl = Growl, Alt = Demoralizing Roar. |
 
 The cat rotations also target the nearest enemy, keep auto-attack on and use both trinkets
-in combat. When the next cat step cannot be cast yet (usually low Energy), rotations 1 and 2
-fall through to Faerie Fire. (Shifting Power is left out for now.)
+in combat. They only attack: Shifting Power and Faerie Fire are left out for now, because
+casting a caster-form spell from Cat Form can shift you out of form.
 
 `/castsequence` only moves on when a cast succeeds, so the cat loops wait for Energy by
 themselves. A macro cannot read combo points, so the loops count casts: a dodged or missed
@@ -45,7 +45,7 @@ Claw can leave you one point short. Loops restart when combat ends or you change
 ## Bleed timers
 
 A small movable box shows how long **your** debuffs for the active rotation have left on the
-target (cat: Rake, Rip, Faerie Fire; bear: Lacerate, Demoralizing Roar). Green above 5
+target (cat: Rake, Rip; bear: Lacerate, Demoralizing Roar). Green above 5
 seconds, yellow at 5 or less, red at 2 or less, DOWN when missing. Display only. Toggle it in
 the window or with `/forever bleeds`.
 
