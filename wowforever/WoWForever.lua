@@ -136,6 +136,7 @@ local function help()
     print("  <number or name>     - set the macro to that preset and pick it up")
     print("  macro                - pick the macro up again")
     print("  show                 - print the macro text")
+    print("  try <spell>          - make the macro a single /cast <spell> (for testing)")
     print("  bind <key>           - bind a key to the macro (e.g. /forever bind F)")
 end
 
@@ -156,6 +157,10 @@ SlashCmdList.WOWFOREVER = function(input)
             local _, _, body = GetMacroInfo(idx)
             print(body)
         end
+    elseif lc == "try" then
+        -- one-spell test macro: /forever try Rake
+        if rest == "" then say("usage: /forever try <spell name>") return end
+        applyPreset({ name = "Test: " .. rest, icon = rest, lines = { "/cast " .. rest } }, true)
     elseif lc == "bind" then
         if InCombatLockdown() then say("can't change bindings in combat.") return end
         if rest == "" then say("usage: /forever bind F") return end
