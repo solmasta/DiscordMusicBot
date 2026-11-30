@@ -1,29 +1,24 @@
--- WoW Forever front end: main window + floating rotation button.
+-- WoW Forever front end: sequence editor window + floating button.
 local _, WF = ...
 
-local MAX_ROWS = 10
-local win, rows, presetBtns = nil, {}, {}
-local previewBox, modeBtn, addBox, presetHolder
+local win, eb, status, savedLabel, savedIdx = nil, nil, nil, nil, 1
 
 local function db() return WF.getDB() end
 
-local function swap(i, j)
-    local sp = db().spells
-    if sp[i] and sp[j] then sp[i], sp[j] = sp[j], sp[i]; WF.apply() end
-end
-
 ----------------------------------------------------------------------
--- Floating rotation button (the thing you actually press)
+-- Floating button
 ----------------------------------------------------------------------
 local function spellIcon()
-    local first = db().spells[1]
-    if first then
-        local name = first:gsub("^%b[]%s*", "")
+    local seq = WF.getSeq()
+    local step = seq and seq.steps[1]
+    if step then
+        local name = step:match("/%a+%s+(.-)%s*;;") or step:match("/%a+%s+(.+)") or step
+        name = name:gsub("^%b[]%s*", ""):gsub("^!", "")
         local info = C_Spell and C_Spell.GetSpellInfo and C_Spell.GetSpellInfo(name)
         local icon = info and info.iconID or (GetSpellTexture and GetSpellTexture(name))
         if icon then return icon end
     end
-    return 134400 -- question mark
+    return 134400
 end
 
 local function setupButton()
@@ -38,9 +33,6 @@ local function setupButton()
 
     b.icon = b:CreateTexture(nil, "BACKGROUND")
     b.icon:SetAllPoints()
-    b.border = b:CreateTexture(nil, "OVERLAY")
-    b.border:SetAllPoints()
-    b.border:SetColorTexture(0.2, 0.8, 1, 0.0)
     b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
     b:SetPushedTexture("Interface\\Buttons\\UI-Quickslot-Depress")
     b.label = b:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall")
@@ -55,46 +47,35 @@ local function setupButton()
         db().btnPos = { p, rp, x, y }
     end)
     b:SetScript("OnEnter", function(self)
+        local s = WF.getSeq()
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        GameTooltip:AddLine("WoW Forever Rotation")
-        GameTooltip:AddLine("Click / keybind: " .. db().mode .. " rotation", 1, 1, 1)
-        GameTooltip:AddLine("Right-click: open window", 0.7, 0.7, 0.7)
+        GameTooltip:AddLine("WoW Forever: " .. s.name)
+        GameTooltip:AddLine(("%s, %d step(s)"):format(s.fn, #s.steps), 1, 1, 1)
+        GameTooltip:AddLine("Right-click: open editor", 0.7, 0.7, 0.7)
         GameTooltip:AddLine("Shift-drag: move", 0.7, 0.7, 0.7)
         GameTooltip:Show()
     end)
     b:SetScript("OnLeave", GameTooltip_Hide)
-    -- Right-click opens the window without disturbing the secure left-click macro.
-    b:SetAttribute("type2", "")
-    b:HookScript("OnClick", function(_, mouse, down) if mouse == "RightButton" and not down then WF.toggleUI() end end)
+    b:HookScript("OnClick", function(_, mouse) if mouse == "RightButton" then WF.toggleUI() end end)
     b:Show()
 end
 
 ----------------------------------------------------------------------
--- Main window
+-- Window
 ----------------------------------------------------------------------
-local function refresh()
-    if not win then return end
-    local d = db()
-    modeBtn:SetText("Mode: " .. (d.mode == "sequence" and "Sequence" or "Priority"))
-    for i = 1, MAX_ROWS do
-        local r = rows[i]
-        local s = d.spells[i]
-        if s then
-            r.text:SetText(i .. ". " .. s)
-            r:Show()
-        else
-            r:Hide()
-        end
-    end
-    previewBox:SetText(WF.buildMacro())
-    previewBox:SetCursorPosition(0)
-    local more = #d.spells - MAX_ROWS
-    win.more:SetText(more > 0 and ("+" .. more .. " more (use /forever)") or "")
+local function refresh(updateText)
     local b = WF.button
+    local s = WF.getSeq()
     if b.icon then
         b.icon:SetTexture(spellIcon())
-        b.label:SetText(d.mode == "sequence" and "SEQ" or "PRI")
+        b.label:SetText(({ sequential = "SEQ", priority = "PRI", reverse = "REV", random = "RND" })[s.fn] or "")
     end
+    if not win then return end
+    if updateText then eb:SetText(WF.serialize(s)); eb:SetCursorPosition(0) end
+    status:SetText(("Active: |cffffffff%s|r  (%s, %d steps)"):format(s.name, s.fn, #s.steps))
+    local names = WF.libraryNames()
+    if savedIdx > #names then savedIdx = math.max(1, #names) end
+    savedLabel:SetText(names[savedIdx] or "(none saved)")
 end
 WF.refreshUI = refresh
 
@@ -106,97 +87,106 @@ end
 
 local function buildWindow()
     win = CreateFrame("Frame", "WoWForeverUI", UIParent, "BasicFrameTemplateWithInset")
-    win:SetSize(380, 560)
+    win:SetSize(460, 600)
     win:SetPoint("CENTER")
     win:SetMovable(true); win:EnableMouse(true); win:SetClampedToScreen(true)
     win:RegisterForDrag("LeftButton")
     win:SetScript("OnDragStart", win.StartMoving)
     win:SetScript("OnDragStop", win.StopMovingOrSizing)
     win:SetFrameStrata("DIALOG")
-    tinsert(UISpecialFrames, "WoWForeverUI") -- Esc closes
-    win.TitleText:SetText("WoW Forever - Rotation Macro")
+    tinsert(UISpecialFrames, "WoWForeverUI")
+    win.TitleText:SetText("WoW Forever - Sequence Editor")
+
+    local y = -32
+    status = win:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    status:SetPoint("TOPLEFT", 14, y)
+    y = y - 22
 
     -- Presets
     local h1 = win:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    h1:SetPoint("TOPLEFT", 14, -32); h1:SetText("Presets (your class)")
-
+    h1:SetPoint("TOPLEFT", 14, y); h1:SetText("Presets (your class)")
+    y = y - 20
     local list = WF.presetList(false)
     if #list == 0 then
         local t = win:CreateFontString(nil, "OVERLAY", "GameFontDisable")
-        t:SetPoint("TOPLEFT", 14, -52); t:SetText("No presets for your class.")
+        t:SetPoint("TOPLEFT", 14, y); t:SetText("No presets for your class.")
+        y = y - 22
     end
-    local pw = 172
+    local pw = 212
     for i, e in ipairs(list) do
         local col, row = (i - 1) % 2, math.floor((i - 1) / 2)
-        local b = makeButton(win, pw, 22, e.preset.name, function() WF.loadPreset(e) end)
-        b:SetPoint("TOPLEFT", 14 + col * (pw + 6), -52 - row * 24)
-        presetBtns[i] = b
+        makeButton(win, pw, 22, e.preset.name, function() WF.loadPreset(e) end)
+            :SetPoint("TOPLEFT", 14 + col * (pw + 6), y - row * 24)
     end
-    local presetRows = math.max(1, math.ceil(#list / 2))
-    local y = -52 - presetRows * 24 - 10
+    y = y - math.ceil(#list / 2) * 24 - 8
 
-    -- Mode toggle + clear
-    modeBtn = makeButton(win, 172, 22, "Mode", function()
-        local d = db(); d.mode = d.mode == "priority" and "sequence" or "priority"; WF.apply()
-    end)
-    modeBtn:SetPoint("TOPLEFT", 14, y)
-    makeButton(win, 172, 22, "Clear list", function() db().spells = {}; WF.apply() end)
-        :SetPoint("TOPLEFT", 192, y)
-    y = y - 32
-
-    -- Spell list
+    -- Saved sequences
     local h2 = win:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    h2:SetPoint("TOPLEFT", 14, y); h2:SetText("Spell order (top = first)")
-    y = y - 20
-    for i = 1, MAX_ROWS do
-        local r = CreateFrame("Frame", nil, win)
-        r:SetSize(352, 20)
-        r:SetPoint("TOPLEFT", 14, y - (i - 1) * 21)
-        r.text = r:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-        r.text:SetPoint("LEFT", 2, 0); r.text:SetWidth(250); r.text:SetJustifyH("LEFT")
-        local function mini(label, x, fn)
-            local b = makeButton(r, 24, 20, label, fn); b:SetPoint("RIGHT", x, 0)
-        end
-        mini("x", 0, function() table.remove(db().spells, i); WF.apply() end)
-        mini("v", -26, function() swap(i, i + 1) end)
-        mini("^", -52, function() swap(i, i - 1) end)
-        rows[i] = r
+    h2:SetPoint("TOPLEFT", 14, y); h2:SetText("Saved")
+    savedLabel = win:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    savedLabel:SetPoint("TOPLEFT", 90, y); savedLabel:SetWidth(150); savedLabel:SetJustifyH("LEFT")
+    local function cycle(d)
+        local n = #WF.libraryNames()
+        if n > 0 then savedIdx = (savedIdx - 1 + d) % n + 1 end
+        refresh(false)
     end
-    y = y - MAX_ROWS * 21 - 4
-    win.more = win:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    win.more:SetPoint("TOPLEFT", 14, y)
-    y = y - 14
-
-    -- Add box
-    addBox = CreateFrame("EditBox", nil, win, "InputBoxTemplate")
-    addBox:SetSize(250, 22); addBox:SetPoint("TOPLEFT", 20, y); addBox:SetAutoFocus(false)
-    local function add()
-        local t = addBox:GetText():match("^%s*(.-)%s*$")
-        if t ~= "" then table.insert(db().spells, t); addBox:SetText(""); WF.apply() end
-        addBox:ClearFocus()
-    end
-    addBox:SetScript("OnEnterPressed", add)
-    makeButton(win, 90, 22, "Add spell", add):SetPoint("TOPLEFT", 276, y)
+    makeButton(win, 24, 20, "<", function() cycle(-1) end):SetPoint("TOPLEFT", 244, y + 3)
+    makeButton(win, 24, 20, ">", function() cycle(1) end):SetPoint("TOPLEFT", 270, y + 3)
+    makeButton(win, 60, 20, "Load", function()
+        local n = WF.libraryNames()[savedIdx]
+        if n then WF.loadSaved(n) end
+    end):SetPoint("TOPLEFT", 300, y + 3)
+    makeButton(win, 60, 20, "Delete", function()
+        local n = WF.libraryNames()[savedIdx]
+        if n then WF.deleteSaved(n); refresh(false) end
+    end):SetPoint("TOPLEFT", 362, y + 3)
     y = y - 30
 
-    -- Macro preview (select + Ctrl-C to copy into a real macro)
+    -- Editor
     local h3 = win:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    h3:SetPoint("TOPLEFT", 14, y); h3:SetText("Macro text (click, Ctrl-A, Ctrl-C)")
-    y = y - 18
-    previewBox = CreateFrame("EditBox", nil, win, "InputBoxTemplate")
-    previewBox:SetMultiLine(true); previewBox:SetAutoFocus(false)
-    previewBox:SetFontObject(ChatFontNormal)
-    previewBox:SetSize(340, 60); previewBox:SetPoint("TOPLEFT", 20, y)
-    previewBox:SetScript("OnEscapePressed", previewBox.ClearFocus)
-    previewBox:SetScript("OnTextChanged", function(self, user)
-        if user then self:SetText(WF.buildMacro()) end -- read-only
-    end)
+    h3:SetPoint("TOPLEFT", 14, y)
+    h3:SetText("Sequence (also import/export: copy or paste, then Save)")
+    y = y - 20
+    local sf = CreateFrame("ScrollFrame", "WoWForeverScroll", win, "UIPanelScrollFrameTemplate")
+    sf:SetPoint("TOPLEFT", 18, y); sf:SetSize(398, 270)
+    local bg = win:CreateTexture(nil, "BACKGROUND")
+    bg:SetColorTexture(0, 0, 0, 0.55)
+    bg:SetPoint("TOPLEFT", sf, -4, 4); bg:SetPoint("BOTTOMRIGHT", sf, 24, -4)
+    eb = CreateFrame("EditBox", nil, sf)
+    eb:SetMultiLine(true); eb:SetAutoFocus(false)
+    eb:SetFontObject(ChatFontNormal)
+    eb:SetWidth(390); eb:SetHeight(900)
+    eb:SetScript("OnEscapePressed", eb.ClearFocus)
+    sf:SetScrollChild(eb)
+    sf:SetScript("OnMouseDown", function() eb:SetFocus() end)
+    y = y - 282
+
+    -- Actions
+    local msg = win:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    msg:SetPoint("TOPLEFT", 14, y - 30); msg:SetWidth(430); msg:SetJustifyH("LEFT")
+    makeButton(win, 130, 24, "Save & Apply", function()
+        local seq, err = WF.parse(eb:GetText())
+        if not seq then msg:SetText("|cffff5555" .. err .. "|r") return end
+        WF.setSeq(seq, true)
+        msg:SetText("|cff55ff55Saved and applied.|r")
+        eb:ClearFocus()
+    end):SetPoint("TOPLEFT", 14, y)
+    makeButton(win, 130, 24, "Revert", function()
+        refresh(true); msg:SetText("")
+    end):SetPoint("TOPLEFT", 150, y)
+    makeButton(win, 130, 24, "Restart sequence", function()
+        local b = WF.button
+        if not InCombatLockdown() then
+            b:SetAttribute("step", 1); b:SetAttribute("limit", 1); b:SetAttribute("started", 0)
+            msg:SetText("Sequence restarted.")
+        end
+    end):SetPoint("TOPLEFT", 286, y)
 
     local hint = win:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    hint:SetPoint("BOTTOMLEFT", 14, 12); hint:SetWidth(352); hint:SetJustifyH("LEFT")
-    hint:SetText("Press the floating button, or make a macro:  /click WoWForeverRotation")
+    hint:SetPoint("BOTTOMLEFT", 14, 10); hint:SetWidth(430); hint:SetJustifyH("LEFT")
+    hint:SetText("Steps: one per line; bare names mean /cast; use ;; for several commands per step. step: sequential, priority, reverse or random.")
     win:Hide()
-    refresh()
+    refresh(true)
 end
 
 function WF.toggleUI()
@@ -206,5 +196,5 @@ end
 
 function WF.initUI()
     setupButton()
-    refresh()
+    refresh(false)
 end

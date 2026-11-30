@@ -1,38 +1,201 @@
--- WoW Forever: rotation macro helper.
--- Keeps a spell list, builds a macro from it, and exposes a secure button
--- you can press from any macro with:  /click WoWForeverRotation
--- Slash: /forever (or /wf)
+-- WoW Forever: GSE-style sequence builder.
+-- A sequence has: PreMacro (runs once at the start), KeyPress / KeyRelease lines
+-- (run on every press), a list of steps, a step function (sequential, priority,
+-- reverse priority, random) and a PostMacro (runs when a loop completes).
+-- Press the secure button (or /click WoWForeverRotation) to advance one step.
 
 local _, WF = ...
 local ADDON = "WoW Forever"
 local BUTTON_NAME = "WoWForeverRotation"
-
-local defaults = {
-    mode = "priority",   -- "priority": first castable spell wins each press
-                         -- "sequence": step through spells one press at a time
-    spells = {},         -- ordered list of spell names (optionally with [conditions])
-    reset = "combat/target", -- castsequence reset rule
-}
+local FUNCS = { sequential = true, priority = true, reverse = true, random = true }
 
 local db
-local btn = CreateFrame("Button", BUTTON_NAME, UIParent, "SecureActionButtonTemplate")
-btn:RegisterForClicks("AnyUp", "AnyDown")
-btn:SetAttribute("type", "macro")
 
-local function say(msg)
-    print("|cff33ccff" .. ADDON .. "|r: " .. msg)
+local function say(msg) print("|cff33ccff" .. ADDON .. "|r: " .. msg) end
+local function trim(s) return (s or ""):match("^%s*(.-)%s*$") end
+
+----------------------------------------------------------------------
+-- Sequence data helpers
+----------------------------------------------------------------------
+local function newSeq(name)
+    return { name = name or "My Sequence", fn = "sequential", reset = "combat/target",
+             pre = "", post = "", keypress = "", keyrelease = "", steps = {} }
 end
 
-local function buildMacro()
-    if #db.spells == 0 then return "" end
-    if db.mode == "sequence" then
-        return "#showtooltip\n/castsequence reset=" .. db.reset .. " " .. table.concat(db.spells, ", ")
+local function copySeq(s)
+    local c = newSeq(s.name)
+    for _, k in ipairs({ "fn", "reset", "pre", "post", "keypress", "keyrelease" }) do c[k] = s[k] end
+    for i, v in ipairs(s.steps or {}) do c.steps[i] = v end
+    return c
+end
+
+local function fillDefaults(s)
+    local d = newSeq(s.name)
+    for k, v in pairs(d) do if s[k] == nil then s[k] = v end end
+    if not FUNCS[s.fn] then s.fn = "sequential" end
+    return s
+end
+
+-- A line becomes a macro command; bare spell names get "/cast " in front.
+-- ";;" inside a line separates several commands.
+local function normBlock(text)
+    local t = (text or ""):gsub(";;", "\n")
+    local out = {}
+    for part in t:gmatch("[^\n]+") do
+        part = trim(part)
+        if part ~= "" then
+            local c = part:sub(1, 1)
+            out[#out + 1] = (c == "/" or c == "#") and part or ("/cast " .. part)
+        end
     end
-    local lines = { "#showtooltip" }
-    for _, s in ipairs(db.spells) do
-        lines[#lines + 1] = "/cast " .. s
+    return table.concat(out, "\n")
+end
+
+local function compile(seq)
+    local steps = {}
+    for _, line in ipairs(seq.steps) do
+        local b = normBlock(line)
+        if b ~= "" then steps[#steps + 1] = b end
     end
+    local function seg(t) local b = normBlock(t); return b ~= "" and (b .. "\n") or "" end
+    return steps, seg(seq.pre), seg(seq.post), seg(seq.keypress), seg(seq.keyrelease)
+end
+
+-- Text form used by the editor and for import/export.
+local function serialize(seq)
+    local lines = {
+        "name: " .. seq.name,
+        "step: " .. seq.fn,
+        "reset: " .. seq.reset,
+        "pre: " .. seq.pre,
+        "keypress: " .. seq.keypress,
+        "keyrelease: " .. seq.keyrelease,
+        "post: " .. seq.post,
+        "steps:",
+    }
+    for _, s in ipairs(seq.steps) do lines[#lines + 1] = s end
     return table.concat(lines, "\n")
+end
+
+local function parse(text)
+    local seq = newSeq("Imported")
+    local inSteps = false
+    for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+        line = trim(line)
+        if inSteps then
+            if line ~= "" then seq.steps[#seq.steps + 1] = line end
+        elseif line:lower() == "steps:" then
+            inSteps = true
+        elseif line ~= "" then
+            local k, v = line:match("^(%w+)%s*:%s*(.*)$")
+            if not k then return nil, "can't read line: " .. line end
+            k = k:lower()
+            if k == "name" then
+                if v ~= "" then seq.name = v end
+            elseif k == "step" then
+                v = v:lower()
+                if not FUNCS[v] then return nil, "step must be sequential, priority, reverse or random" end
+                seq.fn = v
+            elseif k == "reset" then
+                seq.reset = v
+            elseif k == "pre" or k == "post" or k == "keypress" or k == "keyrelease" then
+                seq[k] = v
+            else
+                return nil, "unknown field: " .. k
+            end
+        end
+    end
+    if #seq.steps == 0 then return nil, "no steps (put them under a 'steps:' line)" end
+    return seq
+end
+
+----------------------------------------------------------------------
+-- Secure button: advances the sequence one step per click
+----------------------------------------------------------------------
+local btn = CreateFrame("Button", BUTTON_NAME, UIParent, "SecureActionButtonTemplate,SecureHandlerStateTemplate")
+btn:SetAttribute("type", "macro")
+btn:SetAttribute("step", 1)
+btn:SetAttribute("limit", 1)
+btn:SetAttribute("started", 0)
+
+local SNIPPET = [=[
+    if button == "RightButton" then self:SetAttribute("macrotext", "") return end
+    local n = #macros
+    if n == 0 then self:SetAttribute("macrotext", "") return end
+    local step = self:GetAttribute("step") or 1
+    local limit = self:GetAttribute("limit") or 1
+    if step > n then step = 1 end
+    if limit > n then limit = 1 end
+    local head = ""
+    if (self:GetAttribute("started") or 0) ~= 1 then
+        head = pre
+        self:SetAttribute("started", 1)
+    end
+    local text = macros[step]
+    local nextstep = 1
+    local wrapped = false
+    if fn == "random" then
+        nextstep = random(1, n)
+    elseif fn == "priority" then
+        if step >= limit then
+            limit = limit % n + 1
+            nextstep = 1
+            wrapped = (limit == 1)
+        else
+            nextstep = step + 1
+        end
+    elseif fn == "reverse" then
+        if step == 1 then
+            limit = limit % n + 1
+            nextstep = limit
+            wrapped = (limit == 1)
+        else
+            nextstep = step - 1
+        end
+    else
+        nextstep = step % n + 1
+        wrapped = (step == n)
+    end
+    self:SetAttribute("step", nextstep)
+    self:SetAttribute("limit", limit)
+    local tail = ""
+    if wrapped then tail = post end
+    self:SetAttribute("macrotext", head .. kpress .. text .. "\n" .. krelease .. tail)
+]=]
+
+btn:Execute([=[ macros = newtable(); pre = ""; post = ""; kpress = ""; krelease = ""; fn = "sequential"; resetcombat = 1 ]=])
+SecureHandlerWrapScript(btn, "OnClick", btn, SNIPPET)
+btn:SetAttribute("_onstate-combat", [=[
+    if newstate == "0" and resetcombat == 1 then
+        self:SetAttribute("step", 1)
+        self:SetAttribute("limit", 1)
+        self:SetAttribute("started", 0)
+    end
+]=])
+RegisterStateDriver(btn, "combat", "[combat] 1; 0")
+
+local function updateClicks()
+    local down = GetCVarBool and GetCVarBool("ActionButtonUseKeyDown")
+    btn:RegisterForClicks(down and "AnyDown" or "AnyUp")
+end
+
+local function resetSteps()
+    if InCombatLockdown() then return end
+    btn:SetAttribute("step", 1)
+    btn:SetAttribute("limit", 1)
+    btn:SetAttribute("started", 0)
+end
+
+local function esc(s) return "[=======[" .. s .. "]=======]" end
+
+local function pushToEnv(seq)
+    local steps, pre, post, kp, kr = compile(seq)
+    btn:Execute("macros = newtable()")
+    for i, s in ipairs(steps) do btn:Execute("macros[" .. i .. "] = " .. esc(s)) end
+    btn:Execute(("pre, post, kpress, krelease = %s, %s, %s, %s"):format(esc(pre), esc(post), esc(kp), esc(kr)))
+    btn:Execute(('fn = "%s"'):format(seq.fn))
+    btn:Execute("resetcombat = " .. ((seq.reset or ""):find("combat") and 1 or 0))
+    resetSteps()
 end
 
 local pending = false
@@ -40,24 +203,36 @@ local function apply()
     if InCombatLockdown() then
         pending = true
         say("in combat; will apply when combat ends.")
-        return
+        return false
     end
-    btn:SetAttribute("macrotext", buildMacro())
+    pushToEnv(db.active)
     pending = false
-    if WF.refreshUI then WF.refreshUI() end
+    if WF.refreshUI then WF.refreshUI(false) end
+    return true
 end
 
-local function show()
-    say("mode = " .. db.mode .. ", " .. #db.spells .. " spell(s)")
-    for i, s in ipairs(db.spells) do print(("  %d. %s"):format(i, s)) end
-    local m = buildMacro()
-    if m ~= "" then
-        say("macro text (paste into a macro, or use /click " .. BUTTON_NAME .. "):")
-        print(m)
+----------------------------------------------------------------------
+-- Public API (used by UI.lua and the slash commands)
+----------------------------------------------------------------------
+local function setSeq(seq, save)
+    db.active = fillDefaults(seq)
+    if save then db.library[seq.name] = copySeq(seq) end
+    apply()
+    if WF.refreshUI then WF.refreshUI(true) end
+end
+
+local function presetToSeq(label, p)
+    local s = newSeq(label)
+    if p.mode == "sequence" then
+        for i, sp in ipairs(p.spells) do s.steps[i] = sp end
+    else
+        local parts = {}
+        for _, sp in ipairs(p.spells) do parts[#parts + 1] = "/cast " .. sp end
+        s.steps[1] = table.concat(parts, " ;; ")
     end
+    return s
 end
 
--- Presets ---------------------------------------------------------------
 local function presetList(all)
     local list = {}
     local _, class = UnitClass("player")
@@ -77,68 +252,63 @@ local function presetList(all)
 end
 
 local function loadPreset(entry)
-    db.mode = entry.preset.mode
-    db.spells = { unpack(entry.preset.spells) }
-    apply()
+    setSeq(presetToSeq(entry.label, entry.preset), false)
     say("loaded preset: " .. entry.label)
-    show()
 end
 
 local function findPreset(query)
-    local list = presetList(true)
+    local mine, all = presetList(false), presetList(true)
     local n = tonumber(query)
-    local mine = presetList(false)
     if n and mine[n] then return mine[n] end
     query = query:lower()
     for _, e in ipairs(mine) do if e.label:lower():find(query, 1, true) then return e end end
-    for _, e in ipairs(list) do if e.label:lower():find(query, 1, true) then return e end end
+    for _, e in ipairs(all) do if e.label:lower():find(query, 1, true) then return e end end
+end
+
+local function libraryNames()
+    local t = {}
+    for k in pairs(db.library) do t[#t + 1] = k end
+    table.sort(t)
+    return t
+end
+
+WF.say, WF.apply, WF.button = say, apply, btn
+WF.getSeq = function() return db.active end
+WF.getDB = function() return db end
+WF.setSeq, WF.serialize, WF.parse = setSeq, serialize, parse
+WF.presetList, WF.loadPreset = presetList, loadPreset
+WF.libraryNames = libraryNames
+WF.loadSaved = function(name) if db.library[name] then setSeq(copySeq(db.library[name]), false) return true end end
+WF.deleteSaved = function(name) db.library[name] = nil end
+
+----------------------------------------------------------------------
+-- Slash commands
+----------------------------------------------------------------------
+local function show()
+    local s = db.active
+    say(("%s  [%s, %d step(s), reset %s]"):format(s.name, s.fn, #s.steps, s.reset))
+    print(serialize(s))
 end
 
 local function help()
-    say("commands:")
-    print("  /forever set Spell A, Spell B, [@focus] Spell C  - replace list")
-    print("  /forever add <spell>      - append a spell")
-    print("  /forever remove <number>  - remove by position")
-    print("  /forever clear            - empty the list")
-    print("  /forever mode priority|sequence")
-    print("  /forever reset <rule>     - castsequence reset (e.g. combat/target)")
-    print("  /forever ui               - pick a preset for your class")
-    print("  /forever presets [all]    - list presets; /forever preset <# or name> loads one")
-    print("  /forever show             - list spells and the generated macro")
-    print("  Bind with a macro:  /click " .. BUTTON_NAME)
+    say("commands (/forever or /wf):")
+    print("  ui                  - open the editor window")
+    print("  presets [all] / preset <# or name> - list / load presets")
+    print("  set A, B, C         - each spell becomes one step")
+    print("  add <spell> / remove <n> / clear")
+    print("  step sequential|priority|reverse|random")
+    print("  reset               - restart the sequence now")
+    print("  save [name] / list / load <name> / delete <name>")
+    print("  show                - print the active sequence")
+    print("  Bind: macro containing  /click " .. BUTTON_NAME)
 end
-
-local function parseList(str)
-    local out = {}
-    for part in str:gmatch("[^,]+") do
-        part = part:match("^%s*(.-)%s*$")
-        if part ~= "" then out[#out + 1] = part end
-    end
-    return out
-end
-
-WF.say, WF.apply, WF.buildMacro = say, function() apply() end, buildMacro
-WF.presetList, WF.loadPreset, WF.button = presetList, loadPreset, btn
-WF.getDB = function() return db end
 
 SLASH_WOWFOREVER1, SLASH_WOWFOREVER2 = "/forever", "/wf"
 SlashCmdList.WOWFOREVER = function(input)
     local cmd, rest = (input or ""):match("^(%S*)%s*(.-)$")
     cmd = cmd:lower()
-    if cmd == "set" then
-        db.spells = parseList(rest)
-    elseif cmd == "add" and rest ~= "" then
-        db.spells[#db.spells + 1] = rest
-    elseif cmd == "remove" then
-        local n = tonumber(rest)
-        if n and db.spells[n] then table.remove(db.spells, n) else say("bad position.") return end
-    elseif cmd == "clear" then
-        db.spells = {}
-    elseif cmd == "mode" and (rest == "priority" or rest == "sequence") then
-        db.mode = rest
-    elseif cmd == "reset" and rest ~= "" then
-        db.reset = rest
-    elseif cmd == "ui" then
+    local s = db.active
+    if cmd == "ui" then
         WF.toggleUI() return
     elseif cmd == "presets" then
         for i, e in ipairs(presetList(rest == "all")) do print(("  %d. %s"):format(i, e.label)) end
@@ -146,6 +316,39 @@ SlashCmdList.WOWFOREVER = function(input)
     elseif cmd == "preset" then
         local e = findPreset(rest)
         if e then loadPreset(e) else say("no such preset; try /forever presets") end
+        return
+    elseif cmd == "set" then
+        s.steps = {}
+        for part in rest:gmatch("[^,]+") do
+            part = trim(part)
+            if part ~= "" then s.steps[#s.steps + 1] = part end
+        end
+    elseif cmd == "add" and rest ~= "" then
+        s.steps[#s.steps + 1] = rest
+    elseif cmd == "remove" then
+        local n = tonumber(rest)
+        if n and s.steps[n] then table.remove(s.steps, n) else say("bad position.") return end
+    elseif cmd == "clear" then
+        s.steps = {}
+    elseif cmd == "step" and FUNCS[rest:lower()] then
+        s.fn = rest:lower()
+    elseif cmd == "reset" then
+        resetSteps() say("sequence reset.") return
+    elseif cmd == "save" then
+        if rest ~= "" then s.name = rest end
+        db.library[s.name] = copySeq(s)
+        say("saved as '" .. s.name .. "'.")
+        if WF.refreshUI then WF.refreshUI(true) end
+        return
+    elseif cmd == "list" then
+        for _, n in ipairs(libraryNames()) do print("  " .. n) end
+        return
+    elseif cmd == "load" then
+        if not WF.loadSaved(rest) then say("no saved sequence named '" .. rest .. "'.") end
+        return
+    elseif cmd == "delete" then
+        WF.deleteSaved(rest) say("deleted '" .. rest .. "'.")
+        if WF.refreshUI then WF.refreshUI(false) end
         return
     elseif cmd == "show" or cmd == "" then
         show() return
@@ -156,20 +359,49 @@ SlashCmdList.WOWFOREVER = function(input)
     show()
 end
 
+----------------------------------------------------------------------
+-- Events
+----------------------------------------------------------------------
+local function init()
+    WoWForeverDB = WoWForeverDB or {}
+    db = WoWForeverDB
+    db.library = db.library or {}
+    if not db.active then
+        local s = newSeq("My Sequence")
+        if db.spells and #db.spells > 0 then -- migrate from the old version
+            if db.mode == "sequence" then
+                for i, sp in ipairs(db.spells) do s.steps[i] = sp end
+            else
+                local parts = {}
+                for _, sp in ipairs(db.spells) do parts[#parts + 1] = "/cast " .. sp end
+                s.steps[1] = table.concat(parts, " ;; ")
+            end
+        end
+        db.active = s
+    end
+    db.spells, db.mode, db.reset = nil, nil, nil
+    fillDefaults(db.active)
+    updateClicks()
+    apply()
+    if WF.initUI then WF.initUI() end
+    say("loaded. Type /forever ui to open the editor.")
+end
+
 local f = CreateFrame("Frame")
 f:RegisterEvent("ADDON_LOADED")
 f:RegisterEvent("PLAYER_REGEN_ENABLED")
-f:SetScript("OnEvent", function(_, event, name)
-    if event == "ADDON_LOADED" and name == "WoWForever" then
-        WoWForeverDB = WoWForeverDB or {}
-        db = WoWForeverDB
-        for k, v in pairs(defaults) do
-            if db[k] == nil then db[k] = type(v) == "table" and {} or v end
-        end
-        apply()
-        if WF.initUI then WF.initUI() end
-        say("loaded. Type /forever for help.")
-    elseif event == "PLAYER_REGEN_ENABLED" and pending then
-        apply()
+f:RegisterEvent("PLAYER_TARGET_CHANGED")
+f:RegisterEvent("CVAR_UPDATE")
+f:SetScript("OnEvent", function(_, event, arg1)
+    if event == "ADDON_LOADED" then
+        if arg1 == "WoWForever" then init() end
+    elseif not db then
+        return
+    elseif event == "PLAYER_REGEN_ENABLED" then
+        if pending then apply() end
+    elseif event == "PLAYER_TARGET_CHANGED" then
+        if not InCombatLockdown() and (db.active.reset or ""):find("target") then resetSteps() end
+    elseif event == "CVAR_UPDATE" then
+        if arg1 == "ActionButtonUseKeyDown" and not InCombatLockdown() then updateClicks() end
     end
 end)
