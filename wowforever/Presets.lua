@@ -10,14 +10,12 @@
 -- Spell names are Retail-style; edit them in the editor if your client differs.
 local function chain(...) return table.concat({ ... }, " ;; ") end
 
-local CAT_KEYPRESS = chain(
-    "/run WFT()",
-    "/cast [mod:shift,harm] Skull Bash",
-    "/use [combat] 13", "/use [combat] 14",
-    "/cast [combat] Berserk", "/cast [combat] Tiger's Fury")
+-- Every press: keep a live hostile target and pop trinkets in combat.
+-- (Cat has no interrupt/AoE/cooldown abilities in Forever other than Shifting Power.)
+local CAT_KEYPRESS = chain("/run WFT()", "/use [combat] 13", "/use [combat] 14")
 
--- Builder: Swipe while Ctrl is held (AoE), otherwise Shred, or Claw from the front.
-local CAT_BUILD = chain("[mod:ctrl] Swipe (Cat)", "[mod:ctrl] Swipe", "Shred", "Claw")
+-- Builder: Shred from behind, Claw from the front.
+local CAT_BUILD = chain("Shred", "Claw")
 
 WoWForeverPresets = {
     WARRIOR = {
@@ -76,24 +74,18 @@ WoWForeverPresets = {
         { name = "Balance", fn = "sequential", reset = "combat/target", pre = "/cast [noform:5] Moonkin Form",
           keypress = "", post = "",
           steps = { chain("Starsurge", "Wrath") } },
-        -- WoW: Forever Feral (guide, patch 1.60.1). One all-in-one cat preset.
-        -- HOLD CTRL while pressing for AoE: the builder becomes Swipe and Thrash replaces
-        -- Rake. Release for single target. Every press: retarget the closest enemy if you
-        -- have no live hostile target, auto-attack, and fire trinkets, Berserk and
-        -- Tiger's Fury when ready in combat, and Skull Bash (interrupt) while Shift is held. Macros can't read combo points, so the
-        -- finishers at 3 points (Rip) count presses (3 builders = 3 points); /forever reset
-        -- if a failed cast drifts the count. Mangle (Cat) is a bleed-boosting builder; Rake/Mangle
-        -- also give combo points, so Rip lands on the 5th press after a Rip.
-        { name = "Feral Cat - ST + AoE (Forever)", fn = "sequential", reset = "combat/target",
+        -- WoW: Forever Feral (guide, patch 1.60.1), using only abilities the guide lists
+        -- for cat: Rake, Rip, Shred, Claw, Faerie Fire, Shifting Power. Rip is cast at
+        -- 3 combo points by press count (Rake + 2 builders, or 3 builders; macros can't
+        -- read combo points, so use /forever reset if a failed cast drifts the count).
+        { name = "Feral Cat (Forever)", fn = "sequential", reset = "combat/target",
           pre = "/cast [noform:3] Cat Form", keypress = CAT_KEYPRESS, post = "",
           steps = {
-              chain("[combat] Faerie Fire (Feral)", "Shred", "Claw"),
-              chain("[mod:ctrl] Thrash", "Rake", CAT_BUILD),
-              chain("Mangle (Cat)", CAT_BUILD),
-              CAT_BUILD,
-              chain("Rip", CAT_BUILD),
+              chain("[combat] Faerie Fire (Feral)", CAT_BUILD),
+              chain("Rake", CAT_BUILD),
               CAT_BUILD, CAT_BUILD,
-              chain("Mangle (Cat)", CAT_BUILD),
+              chain("Rip", CAT_BUILD),
+              CAT_BUILD, CAT_BUILD, CAT_BUILD,
               chain("Rip", CAT_BUILD),
               chain("Shifting Power", CAT_BUILD),
           } },
