@@ -76,14 +76,15 @@ local PRESETS = {
     -- repeating so the bleed stays refreshed. When the next step can't be cast yet
     -- (usually not enough rage) it falls back to Enrage for rage. Enrage lowers your
     -- armor, so this trades survivability for threat. Ctrl = Growl, Alt = Demoralizing Roar.
-    { name = "Druid - Bear Tank MAX THREAT (uses Enrage)", icon = "Lacerate", track = { "Lacerate", "Demoralizing Roar" }, lines = {
+    -- (No #showtooltip line, to stay under the 255-character limit.)
+    { name = "Druid - Bear Tank MAX THREAT (uses Enrage)", icon = "Lacerate", tooltip = false, track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
-        "/cast [mod:ctrl,harm] Growl",
+        "/cast [mod:ctrl] Growl",
         "/cast [mod:alt] Demoralizing Roar",
-        "/cast [harm,nomod] Maul",
-        "/castsequence [nomod,harm] reset=combat/target Lacerate, Lacerate, Lacerate, Lacerate, Lacerate, Swipe, Swipe",
-        "/cast [nomod,harm,combat] Enrage",
+        "/cast [nomod] Maul",
+        "/castsequence [nomod] reset=combat/target Lacerate, Lacerate, Lacerate, Lacerate, Lacerate, Swipe, Swipe",
+        "/cast [combat] Enrage",
     } },
 }
 
