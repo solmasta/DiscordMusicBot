@@ -2,7 +2,7 @@
 -- (WFRotation) through the functions exported by WoWForever.lua.
 local _, WF = ...
 
-local win, scroll, content, preview, meter, meterBar, hdrIcon, hdrName, hdrStatus, keyBtn, showAll
+local win, scroll, content, preview, meter, meterBar, hdrIcon, hdrName, hdrStatus, keyBtn, showAll, keyMsg
 local rowPool, shown = {}, {}
 local selected = nil          -- preset table
 local currentText = ""
@@ -129,37 +129,70 @@ end
 ----------------------------------------------------------------------
 local MODIFIER_KEYS = { LSHIFT = 1, RSHIFT = 1, LCTRL = 1, RCTRL = 1, LALT = 1, RALT = 1, LMETA = 1, RMETA = 1 }
 
+local function setMsg(text)
+    if keyMsg then keyMsg:SetText(text or "") end
+end
+
+-- Make sure the WFRotation macro exists (creating it from the selected rotation) and
+-- then bind. Binding needs the macro, which is why "Set key" used to fail silently.
+local function tryBind(combo)
+    if GetMacroIndexByName(WF.macroName) == 0 then
+        if not (selected and WF.applyPreset(selected, false, true)) then
+            setMsg("|cffff5555Couldn't create the macro. Select a rotation and click Apply first.|r")
+            return
+        end
+    end
+    if WF.bindKey(combo) then
+        setMsg("|cff55ff55Bound " .. combo .. " to the rotation.|r")
+    else
+        setMsg("|cffff5555Couldn't bind " .. combo .. " (see chat).|r")
+    end
+    refreshHeader()
+end
+
 local function stopCapture()
     capturing = false
     win:EnableKeyboard(false)
+    setMsg("")
     refreshHeader()
 end
 
 local function startCapture()
-    if InCombatLockdown() then WF.say("can't change bindings in combat.") return end
+    if InCombatLockdown() then setMsg("|cffff5555Can't change bindings in combat.|r") return end
     capturing = true
     win:EnableKeyboard(true)
     win:SetPropagateKeyboardInput(false)
+    setMsg("Press the key or mouse button you want (Esc cancels)...")
     refreshHeader()
+end
+
+local function modifiers()
+    return (IsAltKeyDown() and "ALT-" or "") .. (IsControlKeyDown() and "CTRL-" or "")
+        .. (IsShiftKeyDown() and "SHIFT-" or "")
 end
 
 local function onKeyDown(_, key)
     if not capturing then return end
     if MODIFIER_KEYS[key] then return end
     if key == "ESCAPE" then stopCapture() return end
-    local combo = (IsAltKeyDown() and "ALT-" or "") .. (IsControlKeyDown() and "CTRL-" or "")
-        .. (IsShiftKeyDown() and "SHIFT-" or "") .. key
     capturing = false
     win:EnableKeyboard(false)
-    WF.bindKey(combo)
-    refreshHeader()
+    tryBind(modifiers() .. key)
+end
+
+local function onMouseDown(_, button)
+    if not capturing or button == "LeftButton" or button == "RightButton" then return end
+    local name = (button == "MiddleButton") and "BUTTON3" or button:upper()
+    capturing = false
+    win:EnableKeyboard(false)
+    tryBind(modifiers() .. name)
 end
 
 local function clearKeys()
     if InCombatLockdown() then WF.say("can't change bindings in combat.") return end
     for _, k in ipairs(bindingKeys()) do SetBinding(k) end
     SaveBindings(GetCurrentBindingSet())
-    WF.say("key binding cleared.")
+    setMsg("Key binding cleared.")
     refreshHeader()
 end
 
@@ -168,7 +201,7 @@ end
 ----------------------------------------------------------------------
 local function buildWindow()
     win = CreateFrame("Frame", "WoWForeverUI", UIParent, "BasicFrameTemplateWithInset")
-    win:SetSize(400, 628)
+    win:SetSize(400, 650)
     local pos = db().winPos
     if pos then win:SetPoint(pos[1], UIParent, pos[2], pos[3], pos[4]) else win:SetPoint("CENTER") end
     win:SetMovable(true); win:EnableMouse(true); win:SetClampedToScreen(true)
@@ -181,6 +214,7 @@ local function buildWindow()
     end)
     win:SetFrameStrata("DIALOG")
     win:SetScript("OnKeyDown", onKeyDown)
+    win:SetScript("OnMouseDown", onMouseDown)
     win:SetScript("OnHide", function() if capturing then stopCapture() end end)
     tinsert(UISpecialFrames, "WoWForeverUI")
     win.TitleText:SetText("WoW Forever")
@@ -253,12 +287,14 @@ local function buildWindow()
     end)
     keyBtn:SetPoint("TOPLEFT", 12, -532)
     tip(keyBtn, "Click, then press the key (with Shift/Ctrl/Alt if you like). Works in every form. Esc cancels.")
+    keyMsg = win:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    keyMsg:SetPoint("TOPLEFT", 14, -564); keyMsg:SetWidth(372); keyMsg:SetJustifyH("LEFT")
     local clr = makeButton(win, 70, 26, "Clear", clearKeys)
     clr:SetPoint("TOPLEFT", 248, -532)
     tip(clr, "Remove the key binding.")
 
     local bleeds = CreateFrame("CheckButton", nil, win, "UICheckButtonTemplate")
-    bleeds:SetSize(24, 24); bleeds:SetPoint("TOPLEFT", 12, -566)
+    bleeds:SetSize(24, 24); bleeds:SetPoint("TOPLEFT", 12, -584)
     bleeds.text = bleeds:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     bleeds.text:SetPoint("LEFT", bleeds, "RIGHT", 2, 0)
     bleeds.text:SetText("Show bleed timers (Rake / Rip / Faerie Fire / Lacerate)")
