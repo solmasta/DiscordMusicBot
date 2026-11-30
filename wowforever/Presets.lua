@@ -100,3 +100,16 @@ WoWForeverPresets = {
           steps = { chain("Eternity Surge", "Disintegrate", "Living Flame") } },
     },
 }
+
+-- Forms, stances and pets must be re-checked on EVERY press, not once at the start,
+-- or the sequence keeps casting in the wrong form after you shapeshift out and back.
+-- So each preset's "pre" line is folded into the front of its "keypress" block
+-- (the [noform]/[nopet] conditions make it a no-op when already correct).
+for _, list in pairs(WoWForeverPresets) do
+    for _, p in ipairs(list) do
+        if p.pre and p.pre ~= "" then
+            p.keypress = (p.keypress and p.keypress ~= "") and (p.pre .. " ;; " .. p.keypress) or p.pre
+            p.pre = ""
+        end
+    end
+end

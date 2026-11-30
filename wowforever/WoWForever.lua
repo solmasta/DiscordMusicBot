@@ -9,6 +9,10 @@ local ADDON = "WoW Forever"
 local BUTTON_NAME = "WoWForeverRotation"
 local FUNCS = { sequential = true, priority = true, reverse = true, random = true }
 
+-- Key Bindings menu entry (Bindings.xml): bind a key straight to the rotation button.
+BINDING_HEADER_WOWFOREVER = "WoW Forever"
+_G["BINDING_NAME_CLICK WoWForeverRotation:LeftButton"] = "Rotation (next step)"
+
 local db
 
 local function say(msg) print("|cff33ccff" .. ADDON .. "|r: " .. msg) end

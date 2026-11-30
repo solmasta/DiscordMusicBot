@@ -46,3 +46,16 @@ Macros can't read health themselves, so the Alt key is how you act on the prompt
 `/forever refresh` (or the Refresh button) re-syncs the macro and sequence without a `/reload`.
 The addon also re-syncs automatically after every fight and on zoning.
 `/forever sound on|off` toggles the alert played when FINISH lights up.
+
+## Shapeshifting / action bars
+
+Druid forms swap your main action bar for a form-specific page, so a macro placed
+on the normal bar disappears when you shapeshift. Two fixes:
+
+1. **Best:** Esc > Options > Key Bindings > AddOns > WoW Forever > "Rotation (next
+   step)" and bind a key. A key bind ignores action bar paging completely.
+2. Or drop the macro on a bar that does not page (e.g. Action Bar 2), or put the
+   same macro in that slot on each form's bar.
+
+Cat Form (and other form/stance/pet lines) is re-checked on every press, so the
+rotation recovers by itself after you shapeshift out and back.
