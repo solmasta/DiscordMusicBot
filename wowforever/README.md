@@ -23,6 +23,9 @@ Feral Cat FRONT+REAR (preset 2): one macro for either position. Plain press = Sh
 from behind, Claw from the front (the game falls through automatically). Hold Shift for
 Rake, Alt for Rip, Ctrl for Ferocious Bite, so you spend combo points when you choose.
 
+Bear tank (preset 3): plain press = Maul then Lacerate; Shift = Swipe, Ctrl = Growl,
+Alt = Demoralizing Roar. Enrage and Frenzied Regeneration are left for you to press.
+
 The macros never shapeshift for you. Druid forms swap your main action bar, so use a key bind
 or a bar that doesn't change with forms.
 

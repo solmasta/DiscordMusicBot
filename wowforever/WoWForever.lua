@@ -40,6 +40,20 @@ local PRESETS = {
         "/cast [harm] Shred",
         "/cast [harm] Claw",
     } },
+    -- Bear tank, using only the Bear Form abilities in the Forever guide: Growl,
+    -- Demoralizing Roar, Lacerate, Maul, Swipe. Shift into Bear/Dire Bear yourself.
+    -- Plain press = Maul (rage dump on your next swing, off the global cooldown) then
+    -- Lacerate (stacking bleed, good single-target threat). Hold a key to change it:
+    --   Shift = Swipe (AoE threat)   Ctrl = Growl (taunt)   Alt = Demoralizing Roar
+    { name = "Druid - Bear Tank (Shift=Swipe Ctrl=Growl Alt=Dem. Roar)", icon = "Maul", lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/cast [mod:alt] Demoralizing Roar",
+        "/cast [mod:ctrl,harm] Growl",
+        "/cast [mod:shift,harm] Swipe",
+        "/cast [harm] Maul",
+        "/cast [harm,nomod] Lacerate",
+    } },
 }
 
 local function build(p)
