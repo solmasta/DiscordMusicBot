@@ -12,6 +12,7 @@ local currentText = ""
 local GROUPS = {
     { key = "cat",  label = "CAT FORM" },
     { key = "bear", label = "BEAR FORM" },
+    { key = "balance", label = "MOONKIN FORM" },
 }
 local ROW_H, HEAD_H, LIST_W = 44, 22, 334
 

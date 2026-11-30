@@ -1,6 +1,6 @@
 # Forever Rotations
 
-One-button rotation macros for **Feral Druids (cat and bear) in WoW: Forever**. On any other
+One-button rotation macros for **Druids (Feral cat, Feral bear and Balance) in WoW: Forever**. On any other
 class the addon stays quiet: no minimap button, no timers, no chat messages.
 
 The addon writes one normal game macro, `WFRotation`, from the rotation you pick. There are
@@ -32,7 +32,8 @@ your main action bar, so put the macro on a bar that does not change with forms.
 | **Alt** | Rip | Demoralizing Roar |
 | **Ctrl** | Ferocious Bite | Growl |
 
-Holding a key does that one move instead of the rotation for that press.
+Holding a key does that one move instead of the rotation for that press. **Balance** has no
+bite or taunt, so its keys are: Shift = Insect Swarm, Alt = Moonfire, Ctrl = Starfire.
 
 ## Rotations
 
@@ -63,6 +64,20 @@ Enrage opener (press those yourself).
 The **All-in-One** rotations have no modifier lines at all, so Shift, Alt and Ctrl do nothing
 special: you just press. (The cat one is simulation-optimised; the bear one is a reasoned choice,
 because there is no rage or Lacerate data to simulate.)
+
+**Balance** (from the Forever Balance guide): the loop pulls with Wrath, applies Insect Swarm and
+Moonfire, then does Starfire x2, Wrath, Starfire x2, so both DoTs are refreshed every 8 casts and
+each Wrath banks Eclipse charges for the Starfires after it. A missed Wrath banks nothing and a macro
+cannot see it, so a miss shifts the cycle (it restarts on combat end or a new target).
+
+| Rotation | What a press does |
+|---|---|
+| **Balance - All-in-One** | No keys: Wrath, Insect Swarm, Moonfire, Starfire x2, Wrath, Starfire x2, repeat. |
+| **Balance - Uptime** | Same loop, plus the Shift / Alt / Ctrl keys above. |
+| **Balance - Mana Saver** | Insect Swarm, then Wrath only. The guide's answer to running low on mana (Moonfire is your most expensive spell). |
+
+There is no Threat or High Damage Balance rotation: the guide gives one damage cycle and a mana
+saver, and casters do not tank. Shift into Moonkin Form yourself.
 
 There is no cat Threat rotation: cats want less threat, not more.
 

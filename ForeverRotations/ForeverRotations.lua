@@ -171,6 +171,43 @@ local PRESETS = {
         "/cast [nomod] Maul",
         "/castsequence [nomod] reset=combat/target Lacerate, Swipe",
     } },
+    ------------------------------------------------------------------ BALANCE
+    -- From the Forever Balance Druid guide: pull with Wrath, apply Insect Swarm and Moonfire,
+    -- then cycle one Wrath into two Starfire (each Wrath that LANDS banks two Eclipse charges
+    -- and both Starfires spend them). Moonfire (15s) and Insect Swarm (14s) fit about two
+    -- Wrath/Starfire cycles, so the loop below refreshes both DoTs every 8 casts. A macro
+    -- cannot see a missed Wrath (no Eclipse charges), so a miss shifts the cycle; the loop
+    -- restarts when combat ends or you change target. No Faerie Fire (the guide has one druid
+    -- hold it) and no Moonkin Form cast (shift yourself). Modifier keys on Balance:
+    --   Shift = Insect Swarm   Alt = Moonfire   Ctrl = Starfire
+    { name = "Druid - Balance ALL-IN-ONE (no mods)", group = "balance", profile = "All-in-One",
+      title = "Balance - All-in-One", desc = "No keys. Wrath, both DoTs, Starfire x2, repeat.",
+      icon = "Wrath", tooltip = false, track = { "Insect Swarm", "Moonfire" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/castsequence reset=combat/target Wrath, Insect Swarm, Moonfire, Starfire, Starfire, Wrath, Starfire, Starfire",
+    } },
+    { name = "Druid - Balance UPTIME", group = "balance", profile = "Uptime",
+      title = "Balance - Uptime", desc = "Same loop. Shift Swarm, Alt Moonfire, Ctrl Starfire.",
+      icon = "Wrath", tooltip = false, track = { "Insect Swarm", "Moonfire" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/cast [mod:shift] Insect Swarm",
+        "/cast [mod:alt] Moonfire",
+        "/cast [mod:ctrl] Starfire",
+        "/castsequence [nomod] reset=combat/target Wrath, Insect Swarm, Moonfire, Starfire, Starfire, Wrath, Starfire, Starfire",
+    } },
+    -- MANA SAVER: the guide says Moonfire is your most expensive spell and that chain-casting
+    -- Wrath is the answer to running low on mana. Insect Swarm, then Wrath only (about 14s of
+    -- Wrath per Swarm); Moonfire is left to the Alt key. Use it while waiting on a rune, potion
+    -- or Innervate.
+    { name = "Druid - Balance MANA SAVER", group = "balance", profile = "Mana Saver",
+      title = "Balance - Mana Saver", desc = "Insect Swarm, then Wrath. For when mana runs low.",
+      icon = "Wrath", tooltip = false, track = { "Insect Swarm", "Moonfire" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/cast [mod:shift] Insect Swarm",
+        "/cast [mod:alt] Moonfire",
+        "/cast [mod:ctrl] Starfire",
+        "/castsequence [nomod] reset=combat/target Insect Swarm, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath",
+    } },
 }
 
 local function build(p)
