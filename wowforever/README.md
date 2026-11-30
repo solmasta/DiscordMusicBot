@@ -34,6 +34,9 @@ Bleed timers: a small movable box shows how long YOUR debuffs for the active pre
 (cat: Rake, Rip, Faerie Fire; bear: Lacerate, Demoralizing Roar) have left on the target (green > 5s, yellow <= 5s, red <= 2s, DOWN when missing). Toggle
 in the window or with `/forever bleeds`. Display only; the macro can't act on it.
 
+Bear tank MAX THREAT (preset 5): Maul every swing plus Lacerate x5 then Swipe x2, with Enrage
+as the rage fallback (Enrage lowers armor: more threat, less survivability).
+
 The macros never shapeshift for you. Druid forms swap your main action bar, so use a key bind
 or a bar that doesn't change with forms.
 
