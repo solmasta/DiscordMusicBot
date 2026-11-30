@@ -161,25 +161,13 @@ btn:SetAttribute("started", 0)
 
 local SNIPPET = [=[
     if button == "RightButton" then self:SetAttribute("macrotext", "") return end
-    -- One press may arrive as a down click, an up click, or both. Process exactly one.
-    -- clickmode ("down"/"up") follows the game's cast-on-key-down setting, so it is
-    -- stateless; "auto" (setting unreadable) falls back to pairing up-after-down.
-    local mode = self:GetAttribute("clickmode") or "auto"
-    if mode == "down" then
-        if not down then self:SetAttribute("macrotext", "") return end
-    elseif mode == "up" then
-        if down then self:SetAttribute("macrotext", "") return end
-    else
-        if down then
-            self:SetAttribute("pendingup", 1)
-        elseif (self:GetAttribute("pendingup") or 0) == 1 then
-            self:SetAttribute("pendingup", 0)
-            self:SetAttribute("macrotext", "")
-            return
-        end
-    end
     local n = #macros
-    if n == 0 then self:SetAttribute("macrotext", "") return end
+    if n == 0 then
+        self:SetAttribute("why", "no steps loaded in the secure environment")
+        self:SetAttribute("macrotext", "")
+        return
+    end
+    self:SetAttribute("why", "ok")
     local step = self:GetAttribute("step") or 1
     local limit = self:GetAttribute("limit") or 1
     if step > n then step = 1 end
@@ -232,15 +220,18 @@ btn:SetAttribute("_onstate-combat", [=[
 ]=])
 RegisterStateDriver(btn, "combat", "[combat] 1; 0")
 
+-- Exactly one click type is registered, so each press runs the snippet exactly once
+-- (no filtering inside the snippet that could swallow a click). A CLICK key binding
+-- delivers both down and up, so either choice works for it; /click macros follow the
+-- game's cast-on-key-down setting, so match that. Unreadable setting -> key down.
 local function updateClicks()
-    btn:RegisterForClicks("AnyDown", "AnyUp")
-    btn:SetAttribute("pendingup", 0)
-    local mode = "auto"
+    local useDown = true
     if GetCVarBool then
         local ok, v = pcall(GetCVarBool, "ActionButtonUseKeyDown")
-        if ok and v ~= nil then mode = v and "down" or "up" end
+        if ok and v ~= nil then useDown = v and true or false end
     end
-    btn:SetAttribute("clickmode", mode)
+    btn:RegisterForClicks(useDown and "AnyDown" or "AnyUp")
+    btn.wfClicks = useDown and "AnyDown" or "AnyUp"
 end
 
 local function resetSteps()
@@ -283,8 +274,9 @@ end
 btn:HookScript("PostClick", function(self, mouse, down)
     if db and db.debug then
         local m = self:GetAttribute("macrotext") or ""
-        print(("|cff33ccffWF|r click %s %s -> next step %s, macro %d chars"):format(
-            tostring(mouse), down and "down" or "up", tostring(self:GetAttribute("step")), #m))
+        print(("|cff33ccffWF|r click %s %s -> next step %s, macro %d chars (%s)"):format(
+            tostring(mouse), down and "down" or "up", tostring(self:GetAttribute("step")), #m,
+            tostring(self:GetAttribute("why"))))
     end
 end)
 
@@ -447,9 +439,9 @@ SlashCmdList.WOWFOREVER = function(input)
         say("diagnostics (send me this):")
         print(("  button: shown=%s alpha=%s width=%s type=%s"):format(
             tostring(btn:IsShown()), tostring(btn:GetAlpha()), tostring(btn:GetWidth()), tostring(btn:GetAttribute("type"))))
-        print(("  state: step=%s started=%s pendingup=%s clickmode=%s"):format(
-            tostring(btn:GetAttribute("step")), tostring(btn:GetAttribute("started")), tostring(btn:GetAttribute("pendingup")),
-            tostring(btn:GetAttribute("clickmode"))))
+        print(("  state: step=%s started=%s registered=%s last=%s"):format(
+            tostring(btn:GetAttribute("step")), tostring(btn:GetAttribute("started")),
+            tostring(btn.wfClicks), tostring(btn:GetAttribute("why"))))
         local k1, k2 = GetBindingKey("CLICK " .. BUTTON_NAME .. ":LeftButton")
         print("  keybind: " .. tostring(k1) .. " / " .. tostring(k2))
         print(("  form: current=%s catIndex=%s knownForms=%s"):format(
