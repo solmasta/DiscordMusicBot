@@ -157,7 +157,7 @@ end
 function WF.initBleeds()
     build()
     local track
-    for _, p in ipairs(WF.presets or {}) do
+    for _, p in ipairs(WF.allPresets and WF.allPresets() or WF.presets or {}) do
         if p.name == db().last then track = p.track end
     end
     WF.setTracked(track)

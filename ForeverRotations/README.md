@@ -3,10 +3,13 @@
 One-button rotation macros for **Druids (Feral cat, Feral bear, Balance) and Combat and Assassination Rogues in WoW:
 Forever**. On any other class the addon stays quiet: no minimap button, no timers, no chat messages.
 
-The addon writes one normal game macro, `WFRotation`, from the rotation you pick. There are
-no hidden buttons and no protected code: the macro is plain `/castsequence` and `/cast`
-lines that the game runs itself. Every rotation uses only abilities listed in the Forever class
-guides on Wowhead.
+The addon works like GSE: your `WFRotation` macro clicks a hidden sequence button, and each press
+runs the next step of the rotation you picked. Sequences can have many steps (each press up to the
+game's 255-character macro limit), lines that run on every press, once at the start or after each
+loop, sequential or priority stepping, and separate versions for open world, dungeons, raids and PvP
+that switch automatically when you zone. You can write your own in the window and share them as
+text. Untick **GSE-style sequences** in Options to go back to writing the rotation straight into a
+plain macro. Every built-in rotation uses only abilities listed in the Forever class guides on Wowhead.
 
 ## Install
 
@@ -63,6 +66,42 @@ Not in any macro (press them yourself): Maul, Barkskin, Frenzied Regeneration, G
 Demoralizing Roar, Faerie Fire, Kick, Kidney Shot, Gouge, Vanish, Garrote, Cold Blood, Adrenaline Rush,
 trinkets, potions and Thistle Tea. The macros never change your form.
 
+## Your own sequences (GSE-style)
+
+Use **New**, **Edit**, **Delete**, **Import** and **Export** under the rotation list. Built-in rotations
+are read-only; **Edit** opens a copy. A sequence is plain text:
+
+```
+name: My Cat
+group: cat
+version: default
+step: sequential
+keypress: /targetenemy [noharm][dead] ;; /startattack
+keyrelease:
+pre:
+post:
+steps:
+/castsequence reset=combat/target Rake, Claw, Claw, Rip
+version: dungeon
+step: sequential
+keypress: /startattack
+steps:
+/cast Rake ;; /targetenemy
+```
+
+- `version:` is `default`, `world`, `dungeon`, `raid` or `pvp`; the one for where you are is used,
+  else `default`.
+- `step:` is `sequential` (1, 2, 3, ...) or `priority` (1, 1-2, 1-2-3, ...). Each press runs the
+  next step, whether or not its spell could be cast.
+- `keypress` / `keyrelease` run on every press before / after the step; `pre` runs once at the start;
+  `post` runs after each full loop. `;;` separates lines; a bare spell name means `/cast` it.
+- Each press (pre + keypress + step + keyrelease + post) must fit in 255 characters; the window shows
+  the longest press.
+- Sequences restart when combat ends or (out of combat) you change target.
+
+`/forever debug` prints every press (click type, next step, characters); `/forever diag` prints the
+engine state. If a rotation misbehaves, those two outputs are what to send.
+
 ## Bleed timers
 
 A small movable box shows how long **your** debuffs for the active rotation have left on the
@@ -82,7 +121,7 @@ your previous settings.
 ## Slash commands
 
 `/forever` (or `/wf`) opens the window. Also: `list`, `<number or name>`, `macro`, `show`,
-`try <spell>`, `minimap`, `bleeds [on|off]`, `fast [off]`, `help`.
+`try <spell>`, `minimap`, `bleeds [on|off]`, `fast [off]`, `engine gse|macro`, `debug`, `diag`, `help`.
 
 ## Notes
 

@@ -5,7 +5,8 @@
 local _, WF = ...
 
 local win, previewScroll, preview, meter, meterBar, hdrIcon, hdrName, hdrDesc, hdrStatus, statusMsg, fastBox, bleedBox
-local rows = {}
+local engineBox, listContent
+local rows, listObjs = {}, {}
 local selected = nil          -- preset table
 local currentText = ""
 
@@ -15,9 +16,18 @@ local GROUPS = {
     { key = "balance", label = "MOONKIN FORM" },
     { key = "rogue", label = "COMBAT ROGUE" },
     { key = "assassination", label = "ASSASSINATION ROGUE" },
+    { key = "custom", label = "MY SEQUENCES" },
 }
 local GROUP_CLASS = { cat = "DRUID", bear = "DRUID", balance = "DRUID", rogue = "ROGUE", assassination = "ROGUE" }
-local function mine(p) return GROUP_CLASS[p.group] == WF.playerClass end
+-- Your own sequences are shown under their group if it is one of yours, else under MY SEQUENCES.
+local function groupOf(p)
+    if p.versions and p.custom and not GROUP_CLASS[p.group or ""] then return "custom" end
+    return p.group
+end
+local function mine(p)
+    local g = groupOf(p)
+    return g == "custom" or GROUP_CLASS[g] == WF.playerClass
+end
 local ROW_H, HEAD_H, LIST_W = 44, 22, 334
 
 local function db() return ForeverRotationsDB end
@@ -69,19 +79,31 @@ local function refreshUI()
     hdrIcon:SetTexture(WF.iconOrFallback(selected.icon or "", selected.group))
     hdrName:SetText(selected.title or selected.name)
     hdrDesc:SetText(selected.desc or "")
-    hdrStatus:SetText(isActive(selected) and "|cff55ff55Active on your macro|r"
+    local state = ""
+    if isActive(selected) and WF.engineGSE() and WF.seqState and WF.seqState.name == selected.name then
+        state = ("  |cffaaaaaa(%s version, %d step%s)|r"):format(WF.seqState.context, WF.seqState.steps,
+            WF.seqState.steps == 1 and "" or "s")
+    end
+    hdrStatus:SetText(isActive(selected) and ("|cff55ff55Active on your macro|r" .. state)
         or "|cffffcc00Click it in the list to use it|r")
+    if engineBox then engineBox:SetChecked(WF.engineGSE() and true or false) end
 end
 WF.refreshUI = refreshUI
 
 local function showText(p)
-    currentText = WF.build(p)
+    local len
+    if WF.engineGSE() or p.versions then
+        currentText = WF.seqSerialize(p)
+        len = WF.seqLongest(p)
+    else
+        currentText = WF.build(p)
+        len = #currentText
+    end
     preview:SetText(currentText)
     preview:SetCursorPosition(0)
     if previewScroll then previewScroll:SetVerticalScroll(0) end
-    local len = #currentText
     local over = len > 255
-    meter:SetText(("%d / 255 characters"):format(len))
+    meter:SetText(("longest press %d / 255"):format(len))
     meter:SetTextColor(over and 1 or 0.6, over and 0.3 or 0.6, over and 0.3 or 0.6)
     meterBar:SetWidth(math.max(1, math.min(len, 255) / 255 * 368))
     meterBar:SetColorTexture(over and 0.9 or 0.25, over and 0.2 or 0.65, 0.3, 0.9)
@@ -106,13 +128,16 @@ end
 -- Rotation list, grouped by form
 ----------------------------------------------------------------------
 local function buildList(content)
+    for _, o in ipairs(listObjs) do o:Hide() end
+    listObjs, rows = {}, {}
     local y = 0
     for _, g in ipairs(GROUPS) do
         local list = {}
-        for _, p in ipairs(WF.presets) do if p.group == g.key and mine(p) then list[#list + 1] = p end end
+        for _, p in ipairs(WF.allPresets()) do if groupOf(p) == g.key and mine(p) then list[#list + 1] = p end end
         if #list > 0 then
             local h = content:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
             h:SetPoint("TOPLEFT", 6, -y - 6); h:SetText(g.label)
+            listObjs[#listObjs + 1] = h
             y = y + HEAD_H
             for _, p in ipairs(list) do
                 local r = CreateFrame("Button", nil, content)
@@ -138,6 +163,7 @@ local function buildList(content)
                 r:SetScript("OnClick", function(self) choose(self.preset) end)
                 tip(r, (p.title or p.name) .. "\n" .. (p.desc or "") .. "\n\nClick to put it on your macro.")
                 rows[#rows + 1] = r
+                listObjs[#listObjs + 1] = r
                 y = y + ROW_H
             end
         end
@@ -146,11 +172,96 @@ local function buildList(content)
 end
 
 ----------------------------------------------------------------------
+-- Sequence editor (new / edit / import / export), GSE-style text format
+----------------------------------------------------------------------
+local editor, editBox, editMsg, editSave
+local editMode, editOriginal
+
+local function rebuildList()
+    if listContent then buildList(listContent) end
+    refreshUI()
+end
+
+local function openEditor(text, mode, original)
+    editMode, editOriginal = mode, original
+    if not editor then
+        editor = CreateFrame("Frame", "ForeverRotationsEditor", UIParent, "BasicFrameTemplateWithInset")
+        editor:SetSize(480, 520); editor:SetPoint("CENTER", 40, 0)
+        editor:SetMovable(true); editor:EnableMouse(true); editor:SetClampedToScreen(true)
+        editor:RegisterForDrag("LeftButton")
+        editor:SetScript("OnDragStart", editor.StartMoving)
+        editor:SetScript("OnDragStop", editor.StopMovingOrSizing)
+        editor:SetFrameStrata("FULLSCREEN_DIALOG")
+        tinsert(UISpecialFrames, "ForeverRotationsEditor")
+        local help = editor:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        help:SetPoint("TOPLEFT", 14, -30); help:SetWidth(452); help:SetJustifyH("LEFT")
+        help:SetText("One field per line: name, version (default/world/dungeon/raid/pvp), step (sequential/priority), "
+            .. "keypress, keyrelease, pre, post, then 'steps:' with one step per line. ';;' puts several lines in one step. "
+            .. "Copy this text to share a sequence; paste one here and Save to import it.")
+        local bg = editor:CreateTexture(nil, "BACKGROUND")
+        bg:SetColorTexture(0, 0, 0, 0.6)
+        bg:SetPoint("TOPLEFT", 12, -78); bg:SetSize(456, 376)
+        local sc = CreateFrame("ScrollFrame", "ForeverRotationsEditorScroll", editor, "UIPanelScrollFrameTemplate")
+        sc:SetPoint("TOPLEFT", 16, -82); sc:SetSize(424, 368)
+        sc:SetClipsChildren(true)
+        editBox = CreateFrame("EditBox", nil, sc)
+        editBox:SetMultiLine(true); editBox:SetAutoFocus(false)
+        editBox:SetFontObject(ChatFontNormal)
+        editBox:SetWidth(420); editBox:SetHeight(900)
+        editBox:SetScript("OnEscapePressed", editBox.ClearFocus)
+        sc:SetScrollChild(editBox)
+        sc:SetScript("OnMouseDown", function() editBox:SetFocus() end)
+        editMsg = editor:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        editMsg:SetPoint("BOTTOMLEFT", 14, 44); editMsg:SetWidth(452); editMsg:SetJustifyH("LEFT"); editMsg:SetWordWrap(false)
+        editSave = makeButton(editor, 160, 26, "Save", function()
+            local seq, err = WF.seqParse(editBox:GetText())
+            if not seq then editMsg:SetText("|cffff5555" .. err .. "|r") return end
+            if editMode == "edit" and editOriginal and editOriginal.name ~= seq.name then
+                WF.seqDelete(editOriginal.name) -- renamed: replace the old one
+            end
+            seq = WF.seqSave(seq)
+            editor:Hide()
+            rebuildList()
+            for _, r in ipairs(rows) do if r.preset.name == seq.name then r:Click() end end
+        end)
+        editSave:SetPoint("BOTTOMLEFT", 12, 12)
+        makeButton(editor, 100, 26, "Close", function() editor:Hide() end):SetPoint("BOTTOMRIGHT", -12, 12)
+    end
+    editor.TitleText:SetText(mode == "export" and "Export (copy the text)" or
+        (mode == "import" and "Import (paste a sequence, then Save)" or
+        (mode == "edit" and "Edit sequence" or "New sequence")))
+    editSave:SetText(mode == "export" and "Save as my sequence" or "Save")
+    editMsg:SetText("")
+    editBox:SetText(text or "")
+    editBox:SetCursorPosition(0)
+    editor:Show()
+    if mode == "export" then editBox:HighlightText(); editBox:SetFocus() end
+end
+
+local function newTemplate()
+    local base = selected and WF.seqSerialize(selected) or "name: My Sequence\nsteps:\n"
+    base = base:gsub("^name: [^\n]*", "name: My " .. ((selected and (selected.title or selected.name)) or "Sequence"), 1)
+    return base
+end
+
+StaticPopupDialogs["FOREVERROTATIONS_DELETE"] = {
+    text = "Delete your sequence \"%s\"?",
+    button1 = YES, button2 = NO,
+    OnAccept = function(_, name)
+        WF.seqDelete(name)
+        if db().last == name then db().last = nil end
+        selected = nil
+        rebuildList()
+    end,
+    timeout = 0, whileDead = true, hideOnEscape = true,
+}
+
+----------------------------------------------------------------------
 -- Window
 ----------------------------------------------------------------------
 local function buildWindow()
     win = CreateFrame("Frame", "ForeverRotationsUI", UIParent, "BasicFrameTemplateWithInset")
-    win:SetSize(400, 636)
+    win:SetSize(400, 662)
     local pos = db().winPos
     if pos then win:SetPoint(pos[1], UIParent, pos[2], pos[3], pos[4]) else win:SetPoint("CENTER") end
     win:SetMovable(true); win:EnableMouse(true); win:SetClampedToScreen(true)
@@ -186,11 +297,35 @@ local function buildWindow()
     -- rotations
     heading("Rotations", -112)
     local scroll = CreateFrame("ScrollFrame", "ForeverRotationsList", win, "UIPanelScrollFrameTemplate")
-    scroll:SetPoint("TOPLEFT", 14, -132); scroll:SetSize(LIST_W, 220)
+    scroll:SetPoint("TOPLEFT", 14, -132); scroll:SetSize(LIST_W, 190)
     local content = CreateFrame("Frame", nil, scroll)
     content:SetSize(LIST_W, ROW_H)
     scroll:SetScrollChild(content)
+    listContent = content
     buildList(content)
+
+    -- sequence actions
+    local actions = {
+        { "New", "Make your own sequence, starting from the selected one.", function()
+            openEditor(newTemplate(), "new") end },
+        { "Edit", "Edit your own sequence (built-in rotations open as a copy).", function()
+            if not selected then return end
+            if selected.custom then openEditor(WF.seqSerialize(selected), "edit", selected)
+            else openEditor(newTemplate(), "new") end
+        end },
+        { "Delete", "Delete your own sequence.", function()
+            if selected and selected.custom then StaticPopup_Show("FOREVERROTATIONS_DELETE", selected.name, nil, selected.name)
+            else setStatus("Only your own sequences can be deleted.") end
+        end },
+        { "Import", "Paste a sequence someone shared.", function() openEditor("", "import") end },
+        { "Export", "Copy the selected sequence as text to share it.", function()
+            if selected then openEditor(WF.seqSerialize(selected), "export") end end },
+    }
+    for i, a in ipairs(actions) do
+        local b = makeButton(win, 72, 22, a[1], a[3])
+        b:SetPoint("TOPLEFT", 14 + (i - 1) * 75, -328)
+        tip(b, a[2])
+    end
 
     -- macro text
     heading("Macro", -364)
@@ -244,15 +379,27 @@ local function buildWindow()
     end)
     tip(fastBox, "Turns on cast on key down and a 400 ms spell queue (game options, all action buttons). Untick to restore your previous settings.")
 
+    engineBox = CreateFrame("CheckButton", nil, win, "UICheckButtonTemplate")
+    engineBox:SetSize(24, 24); engineBox:SetPoint("TOPLEFT", 14, -598)
+    engineBox.text = engineBox:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    engineBox.text:SetPoint("LEFT", engineBox, "RIGHT", 2, 0)
+    engineBox.text:SetText("GSE-style sequences (untick for a plain macro)")
+    engineBox:SetScript("OnClick", function(self)
+        db().engine = self:GetChecked() and "gse" or "macro"
+        if selected and not InCombatLockdown() then choose(selected) else refreshUI() end
+    end)
+    tip(engineBox, "On: the macro clicks a hidden button that steps through the sequence, like GSE (multi-step, "
+        .. "keypress/pre/post, versions per zone type). Off: the rotation is written straight into the macro.")
+
     local foot = win:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     foot:SetPoint("BOTTOMLEFT", 16, 10); foot:SetWidth(368); foot:SetJustifyH("LEFT"); foot:SetWordWrap(false)
     foot:SetText("Shift into your form yourself; the macro never changes form.")
 
     win:Hide()
     -- start on the rotation already on the macro, else the first (Uptime) - without re-applying
-    for _, p in ipairs(WF.presets) do if p.name == db().last then selected = p end end
+    for _, p in ipairs(WF.allPresets()) do if p.name == db().last then selected = p end end
     if not selected then
-        for _, p in ipairs(WF.presets) do if mine(p) then selected = p break end end
+        for _, p in ipairs(WF.allPresets()) do if mine(p) then selected = p break end end
     end
     selected = selected or WF.presets[1]
     showText(selected)

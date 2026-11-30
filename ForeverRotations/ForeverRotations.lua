@@ -172,10 +172,19 @@ end
 -- Create or update the macro, then put it on the cursor.
 local function applyPreset(p, pickup, quiet)
     if InCombatLockdown() then say("can't edit macros in combat.") return false end
-    local text = build(p)
-    if #text > MAX then
-        say(("|cffff5555too long:|r %d characters (limit %d). Macro not changed."):format(#text, MAX))
-        return false
+    local text
+    if WF.engineGSE and WF.engineGSE() then
+        -- GSE-style engine: the macro clicks the sequence button; the button holds the steps.
+        local ok, err = WF.seqLoad(p)
+        if not ok then say("|cffff5555" .. err .. "|r") return false end
+        text = "/click " .. WF.seqButtonName
+    else
+        if p.versions then say("your own sequences need the GSE-style engine (window Options).") return false end
+        text = build(p)
+        if #text > MAX then
+            say(("|cffff5555too long:|r %d characters (limit %d). Macro not changed."):format(#text, MAX))
+            return false
+        end
     end
     local icon = iconOrFallback(p.icon or "", p.group)
     local idx = GetMacroIndexByName(MACRO_NAME)
@@ -246,10 +255,11 @@ WF.setFast = setFast
 WF.fastOn = function() return ForeverRotationsDB and ForeverRotationsDB.fast end
 
 local function find(q)
+    local all = WF.allPresets and WF.allPresets() or PRESETS
     local n = tonumber(q)
-    if n and PRESETS[n] then return PRESETS[n] end
+    if n and all[n] then return all[n] end
     q = q:lower()
-    for _, p in ipairs(PRESETS) do
+    for _, p in ipairs(all) do
         if p.name:lower():find(q, 1, true) then return p end
     end
 end
@@ -264,7 +274,9 @@ local function help()
     print("  try <spell>          - make the macro a single /cast <spell> (for testing)")
     print("  minimap              - show/hide the minimap button")
     print("  fast [off]           - quicker cycles: cast on key down + 400 ms spell queue")
-    print("  bleeds [on|off]      - show/hide the Rake/Rip/Faerie Fire/Lacerate timers")
+    print("  bleeds [on|off]      - show/hide the debuff / Slice and Dice timers")
+    print("  engine gse|macro     - GSE-style sequences (default) or a plain macro")
+    print("  debug / diag         - print each press / print the engine state")
 end
 
 local _, PLAYER_CLASS = UnitClass("player")
@@ -284,7 +296,7 @@ SlashCmdList.FOREVERROTATIONS = function(input)
     elseif lc == "help" then
         help()
     elseif lc == "list" then
-        for i, p in ipairs(PRESETS) do print(("  %d. %s"):format(i, p.name)) end
+        for i, p in ipairs(WF.allPresets()) do print(("  %d. %s"):format(i, p.title or p.name)) end
     elseif lc == "macro" then
         pickupMacro()
     elseif lc == "minimap" then
@@ -302,6 +314,15 @@ SlashCmdList.FOREVERROTATIONS = function(input)
             local _, _, body = GetMacroInfo(idx)
             print(body)
         end
+    elseif lc == "debug" then
+        ForeverRotationsDB.debug = not ForeverRotationsDB.debug
+        say("debug " .. (ForeverRotationsDB.debug and "on: every press prints its step" or "off") .. ".")
+    elseif lc == "diag" then
+        if WF.seqDiag then WF.seqDiag() end
+    elseif lc == "engine" then
+        ForeverRotationsDB.engine = (rest == "macro") and "macro" or "gse"
+        say("engine: " .. (WF.engineGSE() and "GSE-style sequences" or "plain macro") .. ". Click your rotation again to apply.")
+        if WF.refreshUI then WF.refreshUI() end
     elseif lc == "try" then
         if rest == "" then say("usage: /forever try <spell name>") return end
         applyPreset({ name = "Test: " .. rest, icon = rest, lines = { "/cast " .. rest } }, true)
@@ -336,9 +357,14 @@ f:SetScript("OnEvent", function(_, event, name)
         local idx = GetMacroIndexByName(MACRO_NAME)
         if idx ~= 0 then
             local _, _, body = GetMacroInfo(idx)
-            if body == ForeverRotationsDB.lastText then
-                for _, p in ipairs(PRESETS) do
-                    if p.name == ForeverRotationsDB.last and build(p) ~= body then applyPreset(p, false, true) end
+            for _, p in ipairs(WF.allPresets()) do
+                if p.name == ForeverRotationsDB.last then
+                    local want = WF.engineGSE() and ("/click " .. WF.seqButtonName) or (not p.versions and build(p))
+                    if body == ForeverRotationsDB.lastText and want and want ~= body then
+                        applyPreset(p, false, true)          -- macro is ours and out of date
+                    elseif WF.engineGSE() and body == "/click " .. WF.seqButtonName then
+                        WF.seqLoad(p)                         -- load the steps into the button
+                    end
                 end
             end
         end
