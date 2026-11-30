@@ -71,7 +71,7 @@ WoWForeverPresets = {
         -- or Clearcasting, so uptime is approximated by the loop: Rake, 4 filler,
         -- Rip, 4 filler, Shifting Power. Shred falls back to Claw from the front.
         { name = "Feral (Forever)", fn = "sequential", reset = "combat/target",
-          pre = "/cast [noform:3] Cat Form", keypress = "/startattack", post = "",
+          pre = "/cast [noform:3] Cat Form", keypress = "/targetenemy [noharm][dead] ;; /startattack", post = "",
           steps = {
               "Rake",
               chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"),
@@ -79,11 +79,14 @@ WoWForeverPresets = {
               chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"),
               "Shifting Power",
           } },
-        -- Fillers build combo points, then Ferocious Bite spends them (falls back to filler).
+        -- Auto-targets the closest enemy. Each Shred/Claw adds 1 combo point, so
+        -- 3 fillers then Ferocious Bite = finisher at 3 combo points (macros can't
+        -- read combo points, so this counts presses; use "Restart sequence" if a
+        -- cast fails and the count drifts).
         { name = "Feral filler + finisher (Forever)", fn = "sequential", reset = "combat/target",
-          pre = "/cast [noform:3] Cat Form", keypress = "/startattack", post = "",
+          pre = "/cast [noform:3] Cat Form", keypress = "/targetenemy [noharm][dead] ;; /startattack", post = "",
           steps = {
-              chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"),
+              chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"),
               chain("Ferocious Bite", "Shred", "Claw"),
           } },
     },
