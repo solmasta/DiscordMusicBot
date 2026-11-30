@@ -23,5 +23,5 @@ read_globals = {
     "GetSpellInfo", "GetTime", "InCombatLockdown", "IsAltKeyDown", "IsControlKeyDown",
     "IsShiftKeyDown", "Minimap", "PickupMacro", "RAID_CLASS_COLORS", "SaveBindings",
     "SetBinding", "SetCVar", "UIParent", "UISpecialFrames", "UnitCanAttack", "UnitClass",
-    "UnitDebuff", "UnitExists", "UnitIsDead", "tinsert",
+    "UnitBuff", "UnitDebuff", "UnitExists", "UnitIsDead", "tinsert",
 }
