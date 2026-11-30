@@ -65,7 +65,7 @@ local function setupButton()
     b:SetScript("OnLeave", GameTooltip_Hide)
     -- Right-click opens the window without disturbing the secure left-click macro.
     b:SetAttribute("type2", "")
-    b:HookScript("OnClick", function(_, mouse) if mouse == "RightButton" then WF.toggleUI() end end)
+    b:HookScript("OnClick", function(_, mouse, down) if mouse == "RightButton" and not down then WF.toggleUI() end end)
     b:Show()
 end
 
