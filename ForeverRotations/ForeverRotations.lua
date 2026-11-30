@@ -224,6 +224,44 @@ local PRESETS = {
         "/cast [mod:ctrl] Starfire",
         "/castsequence [nomod] reset=combat/target Insect Swarm, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath, Wrath",
     } },
+    ------------------------------------------------------------------ ROGUE (Combat)
+    -- From the Forever Combat Rogue guide: keep Slice and Dice up at all times, build with Sinister
+    -- Strike (standard deep Combat; Backstab needs you behind the target), dump spare combo points
+    -- into Eviscerate, use Shank on cooldown for the free Energy. A macro cannot read combo points
+    -- or buff timers, so the loops count casts. Simulated (assumed SnD 9s +3s per extra point,
+    -- 10 / 15 / 20 energy per second) Slice and Dice uptime:
+    --   SS,SS,SS,SnD            87 / 96 / 97%   (Uptime preset; spend with the Ctrl key)
+    --   SS,SS,SnD,SS,SS,Evisc   48 / 73 / 94%   (All-in-One and High Damage)
+    --   SS,SnD,SS,SS,SS,SS,Evi  33 / 44 / 54%   (my first loop: dropped)
+    -- Modifier keys on Rogue:  Shift = Blade Flurry   Alt = Slice and Dice   Ctrl = Eviscerate
+    -- Not in any macro (press yourself): Kick, Kidney Shot, Gouge, Vanish, Garrote, Cold Blood
+    -- (guide: on your first 5-point Eviscerate), potions and Thistle Tea. Macros are capped at 255
+    -- characters, so the longer rotations leave out the targeting / Shank lines.
+    { name = "Rogue - Combat ALL-IN-ONE (no mods)", group = "rogue", profile = "All-in-One",
+      title = "Combat - All-in-One", desc = "No keys. Shank on cooldown; builds, SnD, Eviscerate.",
+      icon = "Sinister Strike", track = { "buff:Slice and Dice" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/cast Shank",
+        "/castsequence reset=combat/target Sinister Strike, Sinister Strike, Slice and Dice, Sinister Strike, Sinister Strike, Eviscerate",
+    } },
+    { name = "Rogue - Combat UPTIME", group = "rogue", profile = "Uptime",
+      title = "Combat - Uptime", desc = "Max Slice and Dice uptime. Shift BF, Alt SnD, Ctrl Evisc.",
+      icon = "Slice and Dice", track = { "buff:Slice and Dice" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/cast [mod:shift] Blade Flurry; [mod:alt] Slice and Dice; [mod:ctrl] Eviscerate",
+        "/cast [nomod] Shank",
+        "/castsequence [nomod] reset=combat/target Sinister Strike, Sinister Strike, Sinister Strike, Slice and Dice",
+    } },
+    -- HIGH DAMAGE: the All-in-One loop (it spends combo points on Eviscerate) and Adrenaline Rush as
+    -- soon as it is ready in combat (off the global cooldown). No targeting or Shank line (length).
+    { name = "Rogue - Combat HIGH DAMAGE", group = "rogue", profile = "High Damage",
+      title = "Combat - High Damage", desc = "Builds, SnD, Eviscerate + Adrenaline Rush on cooldown.",
+      icon = "Adrenaline Rush", track = { "buff:Slice and Dice" }, lines = {
+        "/cast [mod:shift] Blade Flurry; [mod:alt] Slice and Dice; [mod:ctrl] Eviscerate",
+        "/cast [combat] Adrenaline Rush",
+        "/castsequence [nomod] reset=combat/target Sinister Strike, Sinister Strike, Slice and Dice, Sinister Strike, Sinister Strike, Eviscerate",
+    } },
 }
 
 local function build(p)
@@ -259,9 +297,13 @@ local SPELL_ICONS = {
     ["Wrath"] = "Spell_Nature_AbolishMagic", ["Starfire"] = "Spell_Arcane_StarFire",
     ["Moonfire"] = "Spell_Nature_StarFall", ["Insect Swarm"] = "Spell_Nature_InsectSwarm",
     ["Hurricane"] = "Spell_Nature_Cyclone", ["Faerie Fire"] = "Spell_Nature_FaerieFire",
+    ["Sinister Strike"] = "Spell_Shadow_RitualOfSacrifice", ["Slice and Dice"] = "Ability_Rogue_SliceDice",
+    ["Eviscerate"] = "Ability_Rogue_Eviscerate", ["Blade Flurry"] = "Ability_Warrior_PunishingBlow",
+    ["Adrenaline Rush"] = "Spell_Shadow_ShadowWordDominate",
 }
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
+    rogue = "Ability_BackStab",
 }
 local function iconOrFallback(name, group)
     local id = iconFor(name or "")
@@ -370,12 +412,13 @@ local function help()
 end
 
 local _, PLAYER_CLASS = UnitClass("player")
-WF.isDruid = (PLAYER_CLASS == "DRUID")
+WF.playerClass = PLAYER_CLASS
+WF.supported = (PLAYER_CLASS == "DRUID" or PLAYER_CLASS == "ROGUE")
 
 SLASH_FOREVERROTATIONS1, SLASH_FOREVERROTATIONS2 = "/forever", "/wf"
 SlashCmdList.FOREVERROTATIONS = function(input)
-    if not WF.isDruid then
-        say("these rotations are for Druids only, so there is nothing to set up on this character.")
+    if not WF.supported then
+        say("these rotations are for Druids and Rogues only, so there is nothing to set up on this character.")
         return
     end
     local cmd, rest = (input or ""):match("^(%S*)%s*(.-)$")
@@ -418,11 +461,11 @@ f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:SetScript("OnEvent", function(_, event, name)
     if event == "ADDON_LOADED" and name == "ForeverRotations" then
         ForeverRotationsDB = ForeverRotationsDB or {}
-        if not WF.isDruid then return end -- Druid-only: no minimap button, timers or chat line
+        if not WF.supported then return end -- Druid / Rogue only: no minimap button, timers or chat line
         if WF.initUI then WF.initUI() end
         if WF.initBleeds then WF.initBleeds() end
         say("loaded. Click the minimap button or type /forever.")
-    elseif not WF.isDruid then
+    elseif not WF.supported then
         return
     elseif event == "PLAYER_ENTERING_WORLD" and ForeverRotationsDB and ForeverRotationsDB.fast
         and not InCombatLockdown() then
@@ -430,7 +473,7 @@ f:SetScript("OnEvent", function(_, event, name)
         if GetCVar("SpellQueueWindow") ~= "400" then pcall(SetCVar, "SpellQueueWindow", 400) end
         if GetCVar("ActionButtonUseKeyDown") ~= "1" then pcall(SetCVar, "ActionButtonUseKeyDown", 1) end
     end
-    if WF.isDruid and event == "PLAYER_ENTERING_WORLD" and ForeverRotationsDB and ForeverRotationsDB.last
+    if WF.supported and event == "PLAYER_ENTERING_WORLD" and ForeverRotationsDB and ForeverRotationsDB.last
         and not InCombatLockdown() then
         -- Keep the macro in step with the installed addon version, silently, but only
         -- if you have not edited it yourself (its text still matches what we wrote).

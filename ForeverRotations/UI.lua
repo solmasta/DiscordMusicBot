@@ -13,7 +13,10 @@ local GROUPS = {
     { key = "cat",  label = "CAT FORM" },
     { key = "bear", label = "BEAR FORM" },
     { key = "balance", label = "MOONKIN FORM" },
+    { key = "rogue", label = "COMBAT ROGUE" },
 }
+local GROUP_CLASS = { cat = "DRUID", bear = "DRUID", balance = "DRUID", rogue = "ROGUE" }
+local function mine(p) return GROUP_CLASS[p.group] == WF.playerClass end
 local ROW_H, HEAD_H, LIST_W = 44, 22, 334
 
 local function db() return ForeverRotationsDB end
@@ -105,7 +108,7 @@ local function buildList(content)
     local y = 0
     for _, g in ipairs(GROUPS) do
         local list = {}
-        for _, p in ipairs(WF.presets) do if p.group == g.key then list[#list + 1] = p end end
+        for _, p in ipairs(WF.presets) do if p.group == g.key and mine(p) then list[#list + 1] = p end end
         if #list > 0 then
             local h = content:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
             h:SetPoint("TOPLEFT", 6, -y - 6); h:SetText(g.label)
@@ -166,7 +169,8 @@ local function buildWindow()
     card:SetColorTexture(0, 0, 0, 0.4)
     card:SetPoint("TOPLEFT", 12, -30); card:SetSize(376, 72)
     local accent = win:CreateTexture(nil, "ARTWORK")
-    accent:SetColorTexture(1, 0.49, 0.04, 0.9) -- druid orange
+    if WF.playerClass == "ROGUE" then accent:SetColorTexture(1, 0.96, 0.41, 0.9) -- rogue yellow
+    else accent:SetColorTexture(1, 0.49, 0.04, 0.9) end -- druid orange
     accent:SetPoint("TOPLEFT", 12, -30); accent:SetSize(3, 72)
     hdrIcon = win:CreateTexture(nil, "ARTWORK")
     hdrIcon:SetSize(52, 52); hdrIcon:SetPoint("TOPLEFT", 24, -40)
@@ -246,6 +250,9 @@ local function buildWindow()
     win:Hide()
     -- start on the rotation already on the macro, else the first (Uptime) - without re-applying
     for _, p in ipairs(WF.presets) do if p.name == db().last then selected = p end end
+    if not selected then
+        for _, p in ipairs(WF.presets) do if mine(p) then selected = p break end end
+    end
     selected = selected or WF.presets[1]
     showText(selected)
 end
@@ -289,7 +296,8 @@ local function buildMinimap()
     border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
     local icon = mm:CreateTexture(nil, "BACKGROUND")
     icon:SetSize(20, 20); icon:SetPoint("CENTER", 0, 1)
-    icon:SetTexture(WF.iconOrFallback("Rake", "cat"))
+    if WF.playerClass == "ROGUE" then icon:SetTexture(WF.iconOrFallback("Sinister Strike", "rogue"))
+    else icon:SetTexture(WF.iconOrFallback("Rake", "cat")) end
     icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
 
     mm:SetScript("OnClick", function(_, button)

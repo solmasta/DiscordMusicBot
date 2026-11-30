@@ -1,7 +1,7 @@
 # Forever Rotations
 
-One-button rotation macros for **Druids (Feral cat, Feral bear and Balance) in WoW: Forever**. On any other
-class the addon stays quiet: no minimap button, no timers, no chat messages.
+One-button rotation macros for **Druids (Feral cat, Feral bear, Balance) and Combat Rogues in WoW:
+Forever**. On any other class the addon stays quiet: no minimap button, no timers, no chat messages.
 
 The addon writes one normal game macro, `WFRotation`, from the rotation you pick. There are
 no hidden buttons and no protected code: the macro is plain `/castsequence` and `/cast`
@@ -33,7 +33,8 @@ your main action bar, so put the macro on a bar that does not change with forms.
 | **Ctrl** | Ferocious Bite | Growl |
 
 Holding a key does that one move instead of the rotation for that press. **Balance** has no
-bite or taunt, so its keys are: Shift = Insect Swarm, Alt = Moonfire, Ctrl = Starfire.
+bite or taunt, so its keys are: Shift = Insect Swarm, Alt = Moonfire, Ctrl = Starfire. **Combat Rogue**
+keys: Shift = Blade Flurry, Alt = Slice and Dice, Ctrl = Eviscerate.
 
 ## Rotations
 
@@ -86,6 +87,25 @@ your main target.
 
 There is no Threat or High Damage Balance rotation: the guide gives one damage cycle and a mana
 saver, and casters do not tank. Shift into Moonkin Form yourself.
+
+**Combat Rogue** (from the Forever Combat Rogue guide): keep Slice and Dice up, build with Sinister
+Strike, dump spare points into Eviscerate, Shank on cooldown. A macro cannot read combo points or buff
+timers, so the loops count casts. The guide's priority is Slice and Dice uptime, so I simulated
+loops (assumed SnD 9s +3s per extra combo point, 10/15/20 energy per second): the Uptime loop
+(Sinister Strike x3, Slice and Dice) keeps it up 87 / 96 / 97% of the time, the All-in-One loop
+(Sinister Strike x2, Slice and Dice, Sinister Strike x2, Eviscerate) 48 / 73 / 94% while also
+spending points on Eviscerate. The timer box shows your own Slice and Dice buff.
+
+| Rotation | What a press does |
+|---|---|
+| **Combat - All-in-One** | No keys: Shank on cooldown, then Sinister Strike x2, Slice and Dice, Sinister Strike x2, Eviscerate. |
+| **Combat - Uptime** | Sinister Strike x3, Slice and Dice for maximum Slice and Dice uptime; spend with the Ctrl key. Shank on cooldown. |
+| **Combat - High Damage** | The All-in-One loop plus Adrenaline Rush as soon as it is ready in combat. |
+
+Not in any macro (press them yourself): Kick, Kidney Shot, Gouge, Vanish, Garrote, Cold Blood (the
+guide uses it on your first 5-point Eviscerate), Blade Flurry as an opener, potions and Thistle Tea.
+The macros use Sinister Strike (standard Combat); Backstab needs you behind the target. To fit the
+255-character limit the longer Rogue macros leave out the targeting and Shank lines.
 
 There is no cat Threat rotation: cats want less threat, not more.
 
