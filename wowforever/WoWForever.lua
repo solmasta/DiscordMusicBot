@@ -7,22 +7,6 @@ local MAX = 255 -- the game cuts macros at 255 characters
 
 local function say(msg) print("|cff33ccffWoW Forever|r: " .. msg) end
 
--- {Form Name} -> that form's number for THIS character (Cat Form is 2 or 3...)
-local function formIndex(name)
-    local n = GetNumShapeshiftForms and GetNumShapeshiftForms() or 0
-    for i = 1, n do
-        for _, v in ipairs({ GetShapeshiftFormInfo(i) }) do
-            if v == name then return i end
-            if type(v) == "number" then
-                local sn = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(v)) or (GetSpellInfo and GetSpellInfo(v))
-                if sn == name then return i end
-            end
-        end
-    end
-    if name == "Cat Form" and n > 0 then return n <= 2 and 2 or 3 end
-    return 3
-end
-
 -- Presets: each is a list of macro lines. castsequence advances only when the
 -- cast succeeds, so it waits for Energy by itself.
 local CAT_COMMON = {
@@ -47,7 +31,7 @@ local PRESETS = {
     { name = "Druid - Feral Cat FULL (behind target)", icon = "Rake", lines = cat("Shred", true) },
     { name = "Druid - Feral Cat FULL (in front)",      icon = "Rake", lines = cat("Claw", true) },
     { name = "Druid - Balance", icon = "Wrath", lines = {
-        "/cast [noform:{Moonkin Form}] !Moonkin Form", "/cast Starsurge", "/cast Wrath" } },
+        "/cast Starsurge", "/cast Wrath" } },
     { name = "Warrior - Arms", icon = "Mortal Strike", lines = {
         "/startattack", "/cast Execute", "/cast Mortal Strike", "/cast Overpower", "/cast Slam" } },
     { name = "Warrior - Fury", icon = "Bloodthirst", lines = {
@@ -59,7 +43,7 @@ local PRESETS = {
     { name = "Rogue - Outlaw", icon = "Sinister Strike", lines = {
         "/startattack", "/cast Between the Eyes", "/cast Dispatch", "/cast Pistol Shot", "/cast Sinister Strike" } },
     { name = "Priest - Shadow", icon = "Mind Blast", lines = {
-        "/cast [noform] !Shadowform", "/cast Shadow Word: Death", "/cast Mind Blast", "/cast Mind Flay" } },
+        "/cast Shadow Word: Death", "/cast Mind Blast", "/cast Mind Flay" } },
     { name = "Mage - Frost", icon = "Frostbolt", lines = { "/cast Ice Lance", "/cast Frostbolt" } },
     { name = "Mage - Fire", icon = "Fireball", lines = { "/cast Pyroblast", "/cast Fire Blast", "/cast Fireball" } },
     { name = "Warlock - Affliction", icon = "Shadow Bolt", lines = {
@@ -80,7 +64,6 @@ local function build(p)
     if p.icon then body[1] = "#showtooltip " .. p.icon end
     for _, l in ipairs(p.lines) do body[#body + 1] = l end
     local text = table.concat(body, "\n")
-    text = text:gsub("{(.-)}", function(n) return tostring(formIndex(n)) end)
     return text
 end
 

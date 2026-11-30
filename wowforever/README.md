@@ -15,9 +15,7 @@ Install: copy this folder to `Interface/AddOns/WoWForever`.
 
 The macro refreshes itself from the last preset you chose each time you log in or zone.
 
-Feral Cat: hold Alt to cast Ferocious Bite first. The macro does NOT cast Cat Form
-(on this client any Cat Form cast while already in cat toggles you out), so shift
-into cat yourself.
+Feral Cat: hold Alt to cast Ferocious Bite first. The macros never shapeshift for you (no Cat/Moonkin/Shadowform lines): change form yourself.
 `/castsequence` only advances when a cast succeeds, so it waits for Energy by itself,
 and resets on combat end / target change.
 
