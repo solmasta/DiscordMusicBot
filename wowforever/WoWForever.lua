@@ -194,9 +194,11 @@ local function setFast(on)
         pcall(SetCVar, "ActionButtonUseKeyDown", 1)
         pcall(SetCVar, "SpellQueueWindow", 250)
     else
-        local prev = db.fastPrev or {}
-        pcall(SetCVar, "ActionButtonUseKeyDown", prev.kd or 0)
-        pcall(SetCVar, "SpellQueueWindow", prev.sq or 100)
+        local prev = db.fastPrev
+        if prev then -- only restore values we actually saved; never guess defaults
+            if prev.kd then pcall(SetCVar, "ActionButtonUseKeyDown", prev.kd) end
+            if prev.sq then pcall(SetCVar, "SpellQueueWindow", prev.sq) end
+        end
         db.fastPrev = nil
     end
     db.fast = on and true or false
