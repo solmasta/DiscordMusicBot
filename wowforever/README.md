@@ -13,6 +13,8 @@ Install: copy this folder to `Interface/AddOns/WoWForever`.
 /forever show            print the macro text
 ```
 
+The macro refreshes itself from the last preset you chose each time you log in or zone.
+
 Feral Cat: hold Alt to cast Ferocious Bite first. The macro does NOT cast Cat Form
 (on this client any Cat Form cast while already in cat toggles you out), so shift
 into cat yourself.

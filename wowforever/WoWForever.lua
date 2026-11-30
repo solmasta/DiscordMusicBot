@@ -34,7 +34,7 @@ local CAT_COMMON = {
 local function cat(builder)
     local l = {}
     for _, x in ipairs(CAT_COMMON) do l[#l + 1] = x end
-    l[#l + 1] = ("/castsequence reset=combat/target Rake, %s, %s, Rip, %s, %s, %s, Rip, Shifting Power")
+    l[#l + 1] = ("/castsequence reset=combat/target Rake, %s, %s, Rip, %s, %s, %s, Rip")
         :format(builder, builder, builder, builder, builder)
     return l
 end
@@ -170,9 +170,16 @@ end
 
 local f = CreateFrame("Frame")
 f:RegisterEvent("ADDON_LOADED")
-f:SetScript("OnEvent", function(_, _, name)
-    if name == "WoWForever" then
+f:RegisterEvent("PLAYER_ENTERING_WORLD")
+f:SetScript("OnEvent", function(_, event, name)
+    if event == "ADDON_LOADED" and name == "WoWForever" then
         WoWForeverDB = WoWForeverDB or {}
         say("loaded. /forever list, then /forever <number>.")
+    elseif event == "PLAYER_ENTERING_WORLD" and WoWForeverDB and WoWForeverDB.last
+        and not InCombatLockdown() and GetMacroIndexByName(MACRO_NAME) ~= 0 then
+        -- keep the macro text in step with the installed addon version
+        for _, p in ipairs(PRESETS) do
+            if p.name == WoWForeverDB.last then applyPreset(p, false) end
+        end
     end
 end)
