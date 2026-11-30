@@ -4,7 +4,7 @@
 -- "Apply" step and no key-binding panel: you drop the macro on an action bar.
 local _, WF = ...
 
-local win, preview, meter, meterBar, hdrIcon, hdrName, hdrDesc, hdrStatus, statusMsg, fastBox, bleedBox
+local win, previewScroll, preview, meter, meterBar, hdrIcon, hdrName, hdrDesc, hdrStatus, statusMsg, fastBox, bleedBox
 local rows = {}
 local selected = nil          -- preset table
 local currentText = ""
@@ -73,6 +73,7 @@ local function showText(p)
     currentText = WF.build(p)
     preview:SetText(currentText)
     preview:SetCursorPosition(0)
+    if previewScroll then previewScroll:SetVerticalScroll(0) end
     local len = #currentText
     local over = len > 255
     meter:SetText(("%d / 255 characters"):format(len))
@@ -192,14 +193,14 @@ local function buildWindow()
     local bg = win:CreateTexture(nil, "BACKGROUND")
     bg:SetColorTexture(0, 0, 0, 0.55)
     bg:SetPoint("TOPLEFT", 14, -382); bg:SetSize(372, 104)
-    local pscroll = CreateFrame("ScrollFrame", "ForeverRotationsPreview", win, "UIPanelScrollFrameTemplate")
-    pscroll:SetPoint("TOPLEFT", 18, -386); pscroll:SetSize(340, 94)
-    pscroll:SetClipsChildren(true)
-    preview = CreateFrame("EditBox", nil, pscroll)
+    previewScroll = CreateFrame("ScrollFrame", "ForeverRotationsPreview", win, "UIPanelScrollFrameTemplate")
+    previewScroll:SetPoint("TOPLEFT", 18, -386); previewScroll:SetSize(340, 94)
+    previewScroll:SetClipsChildren(true)
+    preview = CreateFrame("EditBox", nil, previewScroll)
     preview:SetMultiLine(true); preview:SetAutoFocus(false)
     preview:SetFontObject(ChatFontNormal)
     preview:SetWidth(336); preview:SetHeight(170)
-    pscroll:SetScrollChild(preview)
+    previewScroll:SetScrollChild(preview)
     preview:SetScript("OnEscapePressed", preview.ClearFocus)
     preview:SetScript("OnTextChanged", function(self, user)
         if user then self:SetText(currentText) end -- read-only
