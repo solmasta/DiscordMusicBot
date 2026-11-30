@@ -163,11 +163,13 @@ local SNIPPET = [=[
     if button == "RightButton" then self:SetAttribute("macrotext", "") return end
     local n = #macros
     if n == 0 then
+        self:SetAttribute("gen", -1)
         self:SetAttribute("why", "no steps loaded in the secure environment")
         self:SetAttribute("macrotext", "")
         return
     end
     self:SetAttribute("why", "ok")
+    self:SetAttribute("gen", envgen or 0)
     local step = self:GetAttribute("step") or 1
     local limit = self:GetAttribute("limit") or 1
     if step > n then step = 1 end
@@ -264,14 +266,23 @@ local function pushToEnv(seq, keepSteps)
     end
     btn:Execute("macros = newtable()")
     for i, s in ipairs(steps) do btn:Execute("macros[" .. i .. "] = " .. esc(s)) end
+    WF.gen = (WF.gen or 0) + 1
     btn:Execute(("pre, post, kpress, krelease = %s, %s, %s, %s"):format(esc(pre), esc(post), esc(kp), esc(kr)))
     btn:Execute(('fn = "%s"'):format(seq.fn))
     btn:Execute("resetcombat = " .. ((seq.reset or ""):find("combat") and 1 or 0))
+    btn:Execute("envgen = " .. WF.gen)
     if not keepSteps then resetSteps() end
 end
 
 -- /forever debug: print what each press did (button, down/up, step, macro size).
 btn:HookScript("PostClick", function(self, mouse, down)
+    -- Self-heal: if the secure side does not hold the sequence we last sent
+    -- (it was empty or stale), re-send it as soon as we are out of combat.
+    if db and mouse ~= "RightButton" and not InCombatLockdown()
+        and self:GetAttribute("gen") ~= (WF.gen or 0) then
+        print("|cff33ccffWF|r the macro was out of sync (" .. tostring(self:GetAttribute("why")) .. "); re-synced - press again.")
+        WF.apply(true)
+    end
     if db and db.debug then
         local m = self:GetAttribute("macrotext") or ""
         print(("|cff33ccffWF|r click %s %s -> next step %s, macro %d chars (%s)"):format(
