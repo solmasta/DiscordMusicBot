@@ -81,7 +81,7 @@ WoWForeverPresets = {
         -- Rake. Release for single target. Every press: retarget the closest enemy if you
         -- have no live hostile target, auto-attack, and fire trinkets, Berserk and
         -- Tiger's Fury when ready in combat. Macros can't read combo points, so the
-        -- finishers at 3 points (Rip, then Ferocious Bite) count presses (3 builders = 3 points); /forever reset
+        -- finishers at 3 points (Rip) count presses (3 builders = 3 points); /forever reset
         -- if a failed cast drifts the count.
         { name = "Feral Cat - ST + AoE (Forever)", fn = "sequential", reset = "combat/target",
           pre = "/cast [noform:3] Cat Form", keypress = CAT_KEYPRESS, post = "",
@@ -91,7 +91,7 @@ WoWForeverPresets = {
               CAT_BUILD, CAT_BUILD, CAT_BUILD,
               chain("Rip", CAT_BUILD),
               CAT_BUILD, CAT_BUILD, CAT_BUILD,
-              chain("Ferocious Bite", CAT_BUILD),
+              chain("Rip", CAT_BUILD),
               chain("Shifting Power", CAT_BUILD),
           } },
     },
