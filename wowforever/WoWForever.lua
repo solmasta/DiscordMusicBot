@@ -281,6 +281,26 @@ WF.deleteSaved = function(name) db.library[name] = nil end
 ----------------------------------------------------------------------
 -- Slash commands
 ----------------------------------------------------------------------
+local MACRO_NAME = "WFRotation"
+local function pickupMacro()
+    if InCombatLockdown() then say("can't create macros in combat.") return end
+    local icon = WF.spellIcon and WF.spellIcon() or 134400
+    local body = "/click " .. BUTTON_NAME
+    local idx = GetMacroIndexByName(MACRO_NAME)
+    if idx == 0 then
+        local ok = pcall(CreateMacro, MACRO_NAME, icon, body, true)
+        if not ok then ok = pcall(CreateMacro, MACRO_NAME, icon, body, false) end
+        if not ok then say("couldn't create the macro (are your macro slots full?).") return end
+        idx = GetMacroIndexByName(MACRO_NAME)
+    else
+        EditMacro(idx, nil, icon, body)
+    end
+    if idx == 0 then say("couldn't find the macro after creating it.") return end
+    PickupMacro(idx)
+    say("macro '" .. MACRO_NAME .. "' is on your cursor: click an action bar slot to drop it.")
+end
+WF.pickupMacro = pickupMacro
+
 local function show()
     local s = db.active
     say(("%s  [%s, %d step(s), reset %s]"):format(s.name, s.fn, #s.steps, s.reset))
@@ -294,6 +314,7 @@ local function help()
     print("  set A, B, C         - each spell becomes one step")
     print("  add <spell> / remove <n> / clear")
     print("  step sequential|priority|reverse|random")
+    print("  macro               - pick up an action-bar macro to drop on a bar")
     print("  reset               - restart the sequence now")
     print("  save [name] / list / load <name> / delete <name>")
     print("  show                - print the active sequence")
@@ -307,6 +328,8 @@ SlashCmdList.WOWFOREVER = function(input)
     local s = db.active
     if cmd == "ui" then
         WF.toggleUI() return
+    elseif cmd == "macro" then
+        pickupMacro() return
     elseif cmd == "presets" then
         for i, e in ipairs(presetList(rest == "all")) do print(("  %d. %s"):format(i, e.label)) end
         return

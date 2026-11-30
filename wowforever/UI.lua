@@ -21,6 +21,8 @@ local function spellIcon()
     return 134400
 end
 
+WF.spellIcon = spellIcon
+
 local function setupButton()
     local b = WF.button
     b:SetSize(48, 48)
@@ -87,7 +89,7 @@ end
 
 local function buildWindow()
     win = CreateFrame("Frame", "WoWForeverUI", UIParent, "BasicFrameTemplateWithInset")
-    win:SetSize(460, 600)
+    win:SetSize(460, 640)
     win:SetPoint("CENTER")
     win:SetMovable(true); win:EnableMouse(true); win:SetClampedToScreen(true)
     win:RegisterForDrag("LeftButton")
@@ -163,7 +165,7 @@ local function buildWindow()
 
     -- Actions
     local msg = win:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    msg:SetPoint("TOPLEFT", 14, y - 30); msg:SetWidth(430); msg:SetJustifyH("LEFT")
+    msg:SetPoint("TOPLEFT", 14, y - 62); msg:SetWidth(430); msg:SetJustifyH("LEFT")
     makeButton(win, 130, 24, "Save & Apply", function()
         local seq, err = WF.parse(eb:GetText())
         if not seq then msg:SetText("|cffff5555" .. err .. "|r") return end
@@ -181,6 +183,10 @@ local function buildWindow()
             msg:SetText("Sequence restarted.")
         end
     end):SetPoint("TOPLEFT", 286, y)
+
+    makeButton(win, 416, 24, "Pick up macro - then click an action bar slot", function()
+        WF.pickupMacro()
+    end):SetPoint("TOPLEFT", 14, y - 30)
 
     local hint = win:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     hint:SetPoint("BOTTOMLEFT", 14, 10); hint:SetWidth(430); hint:SetJustifyH("LEFT")
