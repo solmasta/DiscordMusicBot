@@ -19,12 +19,10 @@ local PRESETS = {
       icon = "Rake", tooltip = false, track = { "Rake", "Rip" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
-        "/use [combat] 13",
-        "/use [combat] 14",
         "/castsequence reset=combat/target Rake, Claw, Claw, Rip",
     } },
     -- ONE BUTTON, no modifier keys, front or back (Claw works everywhere), built for
-    -- constant uptime: auto-attack always on, trinkets on cooldown, and ONE Rip per
+    -- constant uptime: auto-attack always on, and ONE Rip per
     -- loop (no clipping) with Ferocious Bite as the second 5-point spender:
     --   Rake(1cp) + 4 Claw = 5 -> Rip, then 5 Claw = 5 -> Ferocious Bite, repeat.
     -- A loop is 12 casts. When Energy is the limit that takes far longer than a bleed
@@ -38,8 +36,6 @@ local PRESETS = {
       icon = "Rake", tooltip = false, track = { "Rake", "Rip" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
-        "/use [combat] 13",
-        "/use [combat] 14",
         "/castsequence reset=combat/target Rake, Claw, Claw, Claw, Claw, Rip, Claw, Claw, Claw, Claw, Claw, Ferocious Bite",
     } },
     -- Works from the front AND the back: the game itself picks Shred (behind) or Claw
@@ -50,8 +46,6 @@ local PRESETS = {
       icon = "Shred", track = { "Rake", "Rip" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
-        "/use [combat] 13",
-        "/use [combat] 14",
         "/cast [mod:alt,harm] Rip",
         "/cast [mod:ctrl,harm] Ferocious Bite",
         "/cast [mod:shift,harm] Rake",

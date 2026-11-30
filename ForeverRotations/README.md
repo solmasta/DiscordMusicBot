@@ -34,9 +34,9 @@ your main action bar, so put the macro on a bar that does not change with forms.
 | 5 | **Bear Tank ONE BUTTON** | Maul, then alternates Lacerate and Swipe (single target + AoE). Ctrl = Growl, Alt = Demoralizing Roar. |
 | 6 | **Bear Tank MAX THREAT** | Maul, then Lacerate x5 and Swipe x2. Ctrl = Growl, Alt = Demoralizing Roar. |
 
-The cat rotations also target the nearest enemy, keep auto-attack on and use both trinkets
-in combat. They only attack: Shifting Power and Faerie Fire are left out for now, because
-casting a caster-form spell from Cat Form can shift you out of form.
+The cat rotations also target the nearest enemy and keep auto-attack on. They only attack:
+trinkets, Shifting Power and Faerie Fire are left out for now, so nothing in them can take you
+out of Cat Form except the cat abilities themselves.
 
 `/castsequence` only moves on when a cast succeeds, so the cat loops wait for Energy by
 themselves. A macro cannot read combo points, so the loops count casts: a dodged or missed
