@@ -16,13 +16,12 @@ and restart the game (or `/reload`).
 ## Use
 
 1. Click the minimap button or type `/forever` to open the window.
-2. Pick a rotation. Double-click it, or click **Apply to macro**.
-3. Either click **Set key** and press a key or mouse button, or click **Pick up macro** and
-   drop it on an action bar slot.
+2. Click a rotation. It goes onto your `WFRotation` macro straight away; the list marks it
+   **ACTIVE**.
+3. Click **Pick up macro** and drop it on an action bar slot.
 
 Shapeshift into Cat or Bear Form yourself: the macros never change form. Druid forms swap
-your main action bar, so a key bind (or a bar that does not change with forms) is the most
-reliable way to press it.
+your main action bar, so put the macro on a bar that does not change with forms.
 
 ## Rotations
 
@@ -62,7 +61,7 @@ your previous settings.
 ## Slash commands
 
 `/forever` (or `/wf`) opens the window. Also: `list`, `<number or name>`, `macro`, `show`,
-`bind <key>`, `try <spell>`, `minimap`, `bleeds [on|off]`, `fast [off]`, `help`.
+`try <spell>`, `minimap`, `bleeds [on|off]`, `fast [off]`, `help`.
 
 ## Notes
 
