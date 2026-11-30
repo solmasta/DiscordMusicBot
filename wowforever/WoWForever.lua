@@ -298,8 +298,12 @@ WF.deleteSaved = function(name) db.library[name] = nil end
 local MACRO_NAME = "WFRotation"
 local function pickupMacro()
     if InCombatLockdown() then say("can't create macros in combat.") return end
-    local icon = WF.spellIcon and WF.spellIcon() or 134400
-    local body = "/click " .. BUTTON_NAME
+    local icon, spell = 134400, nil
+    if WF.spellIcon then icon, spell = WF.spellIcon() end
+    icon = icon or 134400
+    -- #showtooltip keeps the icon in step with the spell even if the client
+    -- ignores the icon passed in.
+    local body = (spell and ("#showtooltip " .. spell .. "\n") or "") .. "/click " .. BUTTON_NAME
     local idx = GetMacroIndexByName(MACRO_NAME)
     if idx == 0 then
         local ok = pcall(CreateMacro, MACRO_NAME, icon, body, true)

@@ -12,8 +12,7 @@ local function chain(...) return table.concat({ ... }, " ;; ") end
 
 local CAT_KEYPRESS = chain(
     "/run WFT()",
-    "/startattack",
-    "/cast [mod:shift,harm,nodead] Skull Bash",
+    "/cast [mod:shift,harm] Skull Bash",
     "/use [combat] 13", "/use [combat] 14",
     "/cast [combat] Berserk", "/cast [combat] Tiger's Fury")
 

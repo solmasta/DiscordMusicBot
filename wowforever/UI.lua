@@ -8,19 +8,41 @@ local function db() return WF.getDB() end
 ----------------------------------------------------------------------
 -- Hidden click button
 ----------------------------------------------------------------------
+local function iconFor(name)
+    name = name:gsub("^%b[]%s*", ""):gsub("^!", "")
+    name = name:match("^%s*(.-)%s*$")
+    if name == "" then return nil end
+    if C_Spell and C_Spell.GetSpellInfo then
+        local info = C_Spell.GetSpellInfo(name)
+        if info and info.iconID then return info.iconID, name end
+    end
+    if GetSpellInfo then
+        local _, _, icon = GetSpellInfo(name)
+        if icon then return icon, name end
+    end
+    if GetSpellTexture then
+        local icon = GetSpellTexture(name)
+        if icon then return icon, name end
+    end
+end
+
+-- Returns icon, spellName for the first spell in the sequence the client knows.
 local function spellIcon()
     local seq = WF.getSeq()
-    local step = seq and seq.steps[1]
-    if step then
-        local name = step:match("/%a+%s+(.-)%s*;;") or step:match("/%a+%s+(.+)") or step
-        name = name:gsub("^%b[]%s*", ""):gsub("^!", "")
-        local info = C_Spell and C_Spell.GetSpellInfo and C_Spell.GetSpellInfo(name)
-        local icon = info and info.iconID or (GetSpellTexture and GetSpellTexture(name))
-        if icon then return icon end
+    for _, step in ipairs(seq and seq.steps or {}) do
+        local text = step:gsub(";;", "\n")
+        for line in text:gmatch("[^\n]+") do
+            line = line:match("^%s*(.-)%s*$")
+            local name = line:match("^/cast%s+(.+)") or line:match("^/use%s+(.+)")
+            if not name and line:sub(1, 1) ~= "/" and line:sub(1, 1) ~= "#" then name = line end
+            if name then
+                local icon, spell = iconFor(name)
+                if icon then return icon, spell end
+            end
+        end
     end
     return 134400
 end
-
 WF.spellIcon = spellIcon
 
 -- The secure button stays (macros and keybinds /click it) but is hidden.
@@ -35,7 +57,7 @@ local function refresh(updateText)
     local b = WF.button
     local s = WF.getSeq()
     if b.icon then
-        b.icon:SetTexture(spellIcon())
+        b.icon:SetTexture((spellIcon()))
         b.label:SetText(({ sequential = "SEQ", priority = "PRI", reverse = "REV", random = "RND" })[s.fn] or "")
     end
     if not win then return end
