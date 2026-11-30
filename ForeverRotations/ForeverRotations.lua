@@ -1,4 +1,4 @@
--- WoW Forever (simple version): builds ONE normal game macro from a preset and
+-- Forever Rotations: builds ONE normal game macro from a preset and
 -- puts it on your cursor / a key. No hidden buttons, no secure code - the macro
 -- is plain /castsequence + /cast lines, so nothing here can get out of sync.
 
@@ -6,7 +6,7 @@ local _, WF = ...
 local MACRO_NAME = "WFRotation"
 local MAX = 255 -- the game cuts macros at 255 characters
 
-local function say(msg) print("|cff33ccffWoW Forever|r: " .. msg) end
+local function say(msg) print("|cff33ccffForever Rotations|r: " .. msg) end
 
 -- Presets: each is a list of macro lines. castsequence advances only when the
 -- cast succeeds, so it waits for Energy by itself.
@@ -136,8 +136,8 @@ local function applyPreset(p, pickup, quiet)
     else
         EditMacro(idx, nil, icon, text)
     end
-    WoWForeverDB.last = p.name
-    WoWForeverDB.lastText = text -- what we wrote, to tell later if you edited the macro yourself
+    ForeverRotationsDB.last = p.name
+    ForeverRotationsDB.lastText = text -- what we wrote, to tell later if you edited the macro yourself
     if not quiet then
         say(("macro '%s' set to: %s (%d chars)"):format(MACRO_NAME, p.name, #text))
     end
@@ -146,8 +146,6 @@ local function applyPreset(p, pickup, quiet)
         say("it's on your cursor: click an action bar slot, or use /forever bind <key>.")
     end
     if WF.setTracked then WF.setTracked(p.track) end
-    -- Applying any rotation (cat or bear) turns on fast response unless you switched it off yourself.
-    if not quiet and not WoWForeverDB.fast and not WoWForeverDB.fastOptOut and WF.setFast then WF.setFast(true) end
     if WF.refreshUI then WF.refreshUI() end
     return true
 end
@@ -188,7 +186,7 @@ WF.macroName = MACRO_NAME
 -- cooldown ends is queued instead of dropped. Both are normal game options.
 local function setFast(on)
     if InCombatLockdown() then say("can't change game options in combat.") return false end
-    local db = WoWForeverDB
+    local db = ForeverRotationsDB
     if on then
         if not db.fastPrev then
             db.fastPrev = { kd = GetCVar("ActionButtonUseKeyDown"), sq = GetCVar("SpellQueueWindow") }
@@ -204,13 +202,12 @@ local function setFast(on)
         db.fastPrev = nil
     end
     db.fast = on and true or false
-    db.fastOptOut = not on -- remember a deliberate "off" so applying a preset does not turn it back on
     say("fast response " .. (on and "ON (cast on key down, 400 ms spell queue)" or "OFF (previous settings restored)") .. ".")
     if WF.refreshUI then WF.refreshUI() end
     return true
 end
 WF.setFast = setFast
-WF.fastOn = function() return WoWForeverDB and WoWForeverDB.fast end
+WF.fastOn = function() return ForeverRotationsDB and ForeverRotationsDB.fast end
 
 local function find(q)
     local n = tonumber(q)
@@ -235,8 +232,8 @@ local function help()
     print("  bleeds [on|off]      - show/hide the Rake/Rip/Faerie Fire/Lacerate timers")
 end
 
-SLASH_WOWFOREVER1, SLASH_WOWFOREVER2 = "/forever", "/wf"
-SlashCmdList.WOWFOREVER = function(input)
+SLASH_FOREVERROTATIONS1, SLASH_FOREVERROTATIONS2 = "/forever", "/wf"
+SlashCmdList.FOREVERROTATIONS = function(input)
     local cmd, rest = (input or ""):match("^(%S*)%s*(.-)$")
     local lc = cmd:lower()
     if lc == "" or lc == "ui" then
@@ -248,9 +245,9 @@ SlashCmdList.WOWFOREVER = function(input)
     elseif lc == "macro" then
         pickupMacro()
     elseif lc == "minimap" then
-        WoWForeverDB.minimapHidden = not WoWForeverDB.minimapHidden
+        ForeverRotationsDB.minimapHidden = not ForeverRotationsDB.minimapHidden
         if WF.updateMinimap then WF.updateMinimap() end
-        say("minimap button " .. (WoWForeverDB.minimapHidden and "hidden" or "shown") .. ".")
+        say("minimap button " .. (ForeverRotationsDB.minimapHidden and "hidden" or "shown") .. ".")
     elseif lc == "fast" then
         setFast(rest ~= "off")
     elseif lc == "bleeds" then
@@ -277,27 +274,27 @@ local f = CreateFrame("Frame")
 f:RegisterEvent("ADDON_LOADED")
 f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:SetScript("OnEvent", function(_, event, name)
-    if event == "ADDON_LOADED" and name == "WoWForever" then
-        WoWForeverDB = WoWForeverDB or {}
+    if event == "ADDON_LOADED" and name == "ForeverRotations" then
+        ForeverRotationsDB = ForeverRotationsDB or {}
         if WF.initUI then WF.initUI() end
         if WF.initBleeds then WF.initBleeds() end
         say("loaded. Click the minimap button or type /forever.")
-    elseif event == "PLAYER_ENTERING_WORLD" and WoWForeverDB and WoWForeverDB.fast
+    elseif event == "PLAYER_ENTERING_WORLD" and ForeverRotationsDB and ForeverRotationsDB.fast
         and not InCombatLockdown() then
         -- keep the fast-response game options in place (the game can reset them)
         if GetCVar("SpellQueueWindow") ~= "400" then pcall(SetCVar, "SpellQueueWindow", 400) end
         if GetCVar("ActionButtonUseKeyDown") ~= "1" then pcall(SetCVar, "ActionButtonUseKeyDown", 1) end
     end
-    if event == "PLAYER_ENTERING_WORLD" and WoWForeverDB and WoWForeverDB.last
+    if event == "PLAYER_ENTERING_WORLD" and ForeverRotationsDB and ForeverRotationsDB.last
         and not InCombatLockdown() then
         -- Keep the macro in step with the installed addon version, silently, but only
         -- if you have not edited it yourself (its text still matches what we wrote).
         local idx = GetMacroIndexByName(MACRO_NAME)
         if idx ~= 0 then
             local _, _, body = GetMacroInfo(idx)
-            if body == WoWForeverDB.lastText then
+            if body == ForeverRotationsDB.lastText then
                 for _, p in ipairs(PRESETS) do
-                    if p.name == WoWForeverDB.last and build(p) ~= body then applyPreset(p, false, true) end
+                    if p.name == ForeverRotationsDB.last and build(p) ~= body then applyPreset(p, false, true) end
                 end
             end
         end

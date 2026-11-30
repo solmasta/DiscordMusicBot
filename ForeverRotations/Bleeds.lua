@@ -1,4 +1,4 @@
--- WoW Forever bleed/debuff timers: shows how long YOUR Rake, Rip, Faerie Fire and
+-- Forever Rotations bleed/debuff timers: shows how long YOUR Rake, Rip, Faerie Fire and
 -- Lacerate have left on the target. Display only - a macro cannot act on these.
 local _, WF = ...
 
@@ -6,7 +6,7 @@ local DEFAULT_TRACK = { "Rake", "Rip", "Faerie Fire", "Lacerate", "Demoralizing 
 local ROW_H, W = 22, 214
 local frame, rows = nil, {}
 
-local function db() return WoWForeverDB end
+local function db() return ForeverRotationsDB end
 
 -- Which debuffs are shown follows the active preset (its `track` list).
 
@@ -111,7 +111,7 @@ function WF.setTracked(list)
 end
 
 local function build()
-    frame = CreateFrame("Frame", "WoWForeverBleeds", UIParent)
+    frame = CreateFrame("Frame", "ForeverRotationsBleeds", UIParent)
     frame:SetClampedToScreen(true)
     frame:SetMovable(true); frame:EnableMouse(true)
     frame:RegisterForDrag("LeftButton")

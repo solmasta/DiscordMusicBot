@@ -1,5 +1,5 @@
--- WoW Forever window + minimap button. The window only edits the normal game macro
--- (WFRotation) through the functions exported by WoWForever.lua.
+-- Forever Rotations window + minimap button. The window only edits the normal game macro
+-- (WFRotation) through the functions exported by ForeverRotations.lua.
 local _, WF = ...
 
 local win, scroll, content, preview, meter, meterBar, hdrIcon, hdrName, hdrStatus, keyBtn, showAll, keyMsg, fastBox
@@ -8,7 +8,7 @@ local selected = nil          -- preset table
 local currentText = ""
 local capturing = false
 
-local function db() return WoWForeverDB end
+local function db() return ForeverRotationsDB end
 local _, PLAYER_TOKEN = UnitClass("player")
 
 local function classOf(p)
@@ -201,7 +201,7 @@ end
 -- Window
 ----------------------------------------------------------------------
 local function buildWindow()
-    win = CreateFrame("Frame", "WoWForeverUI", UIParent, "BasicFrameTemplateWithInset")
+    win = CreateFrame("Frame", "ForeverRotationsUI", UIParent, "BasicFrameTemplateWithInset")
     win:SetSize(400, 676)
     local pos = db().winPos
     if pos then win:SetPoint(pos[1], UIParent, pos[2], pos[3], pos[4]) else win:SetPoint("CENTER") end
@@ -217,8 +217,8 @@ local function buildWindow()
     win:SetScript("OnKeyDown", onKeyDown)
     win:SetScript("OnMouseDown", onMouseDown)
     win:SetScript("OnHide", function() if capturing then stopCapture() end end)
-    tinsert(UISpecialFrames, "WoWForeverUI")
-    win.TitleText:SetText("WoW Forever")
+    tinsert(UISpecialFrames, "ForeverRotationsUI")
+    win.TitleText:SetText("Forever Rotations")
 
     -- header card
     local card = win:CreateTexture(nil, "BACKGROUND")
@@ -241,7 +241,7 @@ local function buildWindow()
     showAll.text:SetPoint("LEFT", showAll, "RIGHT", 2, 0); showAll.text:SetText("All classes")
     showAll:SetScript("OnClick", function() rebuildList() end)
 
-    scroll = CreateFrame("ScrollFrame", "WoWForeverList", win, "UIPanelScrollFrameTemplate")
+    scroll = CreateFrame("ScrollFrame", "ForeverRotationsList", win, "UIPanelScrollFrameTemplate")
     scroll:SetPoint("TOPLEFT", 14, -120); scroll:SetSize(334, 156)
     content = CreateFrame("Frame", nil, scroll)
     content:SetSize(334, 26)
@@ -350,7 +350,7 @@ function WF.updateMinimap()
 end
 
 local function buildMinimap()
-    mm = CreateFrame("Button", "WoWForeverMinimapButton", Minimap)
+    mm = CreateFrame("Button", "ForeverRotationsMinimapButton", Minimap)
     mm:SetSize(31, 31)
     mm:SetFrameStrata("MEDIUM"); mm:SetFrameLevel(8)
     mm:RegisterForClicks("AnyUp")
@@ -370,7 +370,7 @@ local function buildMinimap()
     end)
     mm:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-        GameTooltip:AddLine("WoW Forever")
+        GameTooltip:AddLine("Forever Rotations")
         GameTooltip:AddLine("Rotation: " .. (db().last or "none chosen"), 1, 1, 1)
         local keys = table.concat(bindingKeys(), ", ")
         GameTooltip:AddLine("Key: " .. (keys ~= "" and keys or "none"), 1, 1, 1)
