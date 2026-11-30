@@ -10,89 +10,114 @@ local function say(msg) print("|cff33ccffForever Rotations|r: " .. msg) end
 
 -- Presets: each is a list of macro lines. castsequence advances only when the
 -- cast succeeds, so it waits for Energy by itself.
+-- MODIFIER KEYS: every rotation uses the same layout, so the keys always mean the same thing.
+--   Shift = AoE / bleed   (cat: Rake            bear: Swipe)
+--   Alt   = debuff / spend (cat: Rip             bear: Demoralizing Roar)
+--   Ctrl  = bite / taunt   (cat: Ferocious Bite  bear: Growl)
+-- A plain press (no key) runs the rotation. A press with a key does that one move instead
+-- (the rotation lines are guarded with [nomod]).
+--
+-- PROFILES: Uptime = keep bleeds/debuffs rolling, Threat = highest threat (tank),
+-- High Damage = most damage per press.
+-- Only abilities listed in Forever's published Feral Druid guides are used. A macro cannot
+-- read combo points, so cat loops count casts (a dodged Claw can leave you at 4 points; loops
+-- restart when combat ends or you change target). Macros are capped at 255 characters.
+-- Shifting Power, Faerie Fire and trinkets are left out: caster-form spells can shift you out
+-- of Cat Form.
 local PRESETS = {
-    -- UPTIME version: a short 4-cast loop (Rake, 2 Claw, Rip at 3 combo points) so both
-    -- bleeds come around often enough to stay up. Stress-tested at 10 / 15 / 20 energy per
-    -- second with assumed Rake 9s / Rip 12s: ~75-100% Rake and ~85-98% Rip uptime, versus
-    -- ~30-57% for the 12-cast one-button loop. Trade-off: Rip is cast at 3 combo points.
-    { name = "Druid - Feral Cat UPTIME (Rip at 3 combo, front+rear)", group = "cat", title = "Feral Cat - Uptime", desc = "Rake, Claw, Claw, Rip at 3 combo. Keeps both bleeds up.",
+    ------------------------------------------------------------------ CAT
+    -- UPTIME: a short 4-cast loop (Rake, 2 Claw, Rip at 3 combo points) so both bleeds come
+    -- around often enough to stay up (stress-tested ~75-100% Rake, ~85-98% Rip uptime at
+    -- 10-20 energy/s with assumed Rake 9s / Rip 12s, vs ~30-57% for the long loop).
+    { name = "Druid - Feral Cat UPTIME (Rip at 3 combo, front+rear)", group = "cat", profile = "Uptime",
+      title = "Feral Cat - Uptime", desc = "Rake, Claw, Claw, Rip at 3 combo. Keeps both bleeds up.",
       icon = "Rake", tooltip = false, track = { "Rake", "Rip" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
-        "/castsequence reset=combat/target Rake, Claw, Claw, Rip",
+        "/cast [mod:shift] Rake",
+        "/cast [mod:alt] Rip",
+        "/cast [mod:ctrl] Ferocious Bite",
+        "/castsequence [nomod] reset=combat/target Rake, Claw, Claw, Rip",
     } },
-    -- ONE BUTTON, no modifier keys, front or back (Claw works everywhere), built for
-    -- constant uptime: auto-attack always on, and ONE Rip per
-    -- loop (no clipping) with Ferocious Bite as the second 5-point spender:
-    --   Rake(1cp) + 4 Claw = 5 -> Rip, then 5 Claw = 5 -> Ferocious Bite, repeat.
-    -- A loop is 12 casts. When Energy is the limit that takes far longer than a bleed
-    -- lasts, so Rake/Rip are down for part of it; use UPTIME if uptime matters more.
-    -- A macro can't read combo points or debuff timers, so this counts casts: a
-    -- dodged Claw can leave you at 4 (resets on combat end / target change).
-    -- (Shifting Power and the Faerie Fire filler are removed for now: casting a caster-form
-    -- spell from Cat Form can shift you out of form. The macro only attacks.)
-    -- (No #showtooltip line, to stay under the 255-character limit.)
-    { name = "Druid - Feral Cat ONE BUTTON (Rip at 5 combo, front+rear)", group = "cat", title = "Feral Cat - One Button", desc = "Rake, 4 Claw, Rip, 5 Claw, Bite. Spends at 5 combo.",
+    -- HIGH DAMAGE: spend at 5 combo points, ONE Rip per loop (no clipping) and Ferocious Bite
+    -- as the second spender: Rake(1cp) + 4 Claw = 5 -> Rip, then 5 Claw = 5 -> Bite.
+    -- 12 casts per loop; when Energy is the limit the bleeds are down part of the time.
+    { name = "Druid - Feral Cat ONE BUTTON (Rip at 5 combo, front+rear)", group = "cat", profile = "High Damage",
+      title = "Feral Cat - High Damage", desc = "Rake, 4 Claw, Rip, 5 Claw, Bite. Spends at 5 combo.",
       icon = "Rake", tooltip = false, track = { "Rake", "Rip" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
-        "/castsequence reset=combat/target Rake, Claw, Claw, Claw, Claw, Rip, Claw, Claw, Claw, Claw, Claw, Ferocious Bite",
+        "/cast [mod:shift] Rake",
+        "/cast [mod:alt] Rip",
+        "/cast [mod:ctrl] Ferocious Bite",
+        "/castsequence [nomod] reset=combat/target Rake, Claw, Claw, Claw, Claw, Rip, Claw, Claw, Claw, Claw, Claw, Ferocious Bite",
     } },
-    -- Works from the front AND the back: the game itself picks Shred (behind) or Claw
-    -- (front) because a failed Shred falls through to Claw. A macro can't see combo
-    -- points, so you choose when to spend them: hold a key while pressing.
-    --   no key = builder (Shred/Claw)   Shift = Rake   Alt = Rip   Ctrl = Ferocious Bite
-    { name = "Druid - Feral Cat FRONT+REAR (Shift=Rake Alt=Rip Ctrl=Bite)", group = "cat", title = "Feral Cat - Front + Rear", desc = "Shred or Claw. Shift Rake, Alt Rip, Ctrl Bite.",
+    -- FRONT + REAR (you choose when to spend): plain press = Shred from behind, Claw from the
+    -- front (a failed Shred falls through to Claw); the modifier keys do the spending.
+    { name = "Druid - Feral Cat FRONT+REAR (Shift=Rake Alt=Rip Ctrl=Bite)", group = "cat", profile = "Manual",
+      title = "Feral Cat - Front + Rear", desc = "Shred or Claw. Shift Rake, Alt Rip, Ctrl Bite.",
       icon = "Shred", track = { "Rake", "Rip" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
-        "/cast [mod:alt,harm] Rip",
-        "/cast [mod:ctrl,harm] Ferocious Bite",
-        "/cast [mod:shift,harm] Rake",
-        "/cast [harm] Shred",
-        "/cast [harm] Claw",
+        "/cast [mod:shift] Rake",
+        "/cast [mod:alt] Rip",
+        "/cast [mod:ctrl] Ferocious Bite",
+        "/cast [nomod] Shred",
+        "/cast [nomod] Claw",
     } },
-    -- Bear tank, using only the Bear Form abilities in the Forever guide: Growl,
-    -- Demoralizing Roar, Lacerate, Maul, Swipe. Shift into Bear/Dire Bear yourself.
-    -- Plain press = Maul (rage dump on your next swing, off the global cooldown) then
-    -- Lacerate (stacking bleed, good single-target threat). Hold a key to change it:
-    --   Shift = Swipe (AoE threat)   Ctrl = Growl (taunt)   Alt = Demoralizing Roar
-    { name = "Druid - Bear Tank (Shift=Swipe Ctrl=Growl Alt=Dem. Roar)", group = "bear", title = "Bear Tank", desc = "Maul + Lacerate. Shift Swipe, Ctrl Growl, Alt Roar.",
+    ------------------------------------------------------------------ BEAR
+    -- UPTIME: Maul + Lacerate on every press keeps the Lacerate bleed refreshed and fully
+    -- stacked. Plain press = Maul (next-swing rage dump, off the global cooldown) then Lacerate.
+    { name = "Druid - Bear Tank (Shift=Swipe Ctrl=Growl Alt=Dem. Roar)", group = "bear", profile = "Uptime",
+      title = "Bear Tank - Uptime", desc = "Maul + Lacerate. Keeps the bleed stacked.",
       icon = "Maul", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
+        "/cast [mod:ctrl] Growl",
         "/cast [mod:alt] Demoralizing Roar",
-        "/cast [mod:ctrl,harm] Growl",
-        "/cast [mod:shift,harm] Swipe",
-        "/cast [harm] Maul",
-        "/cast [harm,nomod] Lacerate",
+        "/cast [mod:shift] Swipe",
+        "/cast [nomod] Maul",
+        "/cast [nomod] Lacerate",
     } },
-    -- Bear tank ONE BUTTON for single target and AoE: a macro can't count enemies, so
-    -- the plain press alternates Lacerate (single-target threat, stacks) and Swipe (hits
-    -- every nearby enemy). Maul (next-swing rage dump) rides along. Ctrl = Growl, Alt =
-    -- Demoralizing Roar if you want them; those skip the rotation for that press.
-    { name = "Druid - Bear Tank ONE BUTTON (single + AoE)", group = "bear", title = "Bear Tank - One Button", desc = "Maul, then Lacerate / Swipe. Single target + AoE.",
-      icon = "Maul", track = { "Lacerate", "Demoralizing Roar" }, lines = {
+    -- THREAT: Maul every swing, then Lacerate x5 to stack the bleed and Swipe x2 for AoE
+    -- threat, repeating. (Enrage is left out on purpose: it is off the global cooldown, so a
+    -- trailing "/cast Enrage" fires whenever ready, not only when you are out of rage.)
+    { name = "Druid - Bear Tank MAX THREAT", group = "bear", profile = "Threat",
+      title = "Bear Tank - Threat", desc = "Maul, Lacerate x5, Swipe x2.",
+      icon = "Lacerate", tooltip = false, track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
-        "/cast [mod:ctrl,harm] Growl",
+        "/cast [mod:ctrl] Growl",
         "/cast [mod:alt] Demoralizing Roar",
-        "/cast [harm,nomod] Maul",
-        "/castsequence [nomod,harm] reset=combat/target Lacerate, Swipe",
+        "/cast [mod:shift] Swipe",
+        "/cast [nomod] Maul",
+        "/castsequence [nomod] reset=combat/target Lacerate, Lacerate, Lacerate, Lacerate, Lacerate, Swipe, Swipe",
     } },
-    -- Bear tank MAX THREAT, one button, single target + AoE: Maul on every swing, then a
-    -- loop that stacks Lacerate to 5 and follows with two Swipes (AoE threat), repeating so
-    -- the bleed stays refreshed. Ctrl = Growl, Alt = Demoralizing Roar.
-    -- (Enrage is deliberately NOT here: it is off the global cooldown, so a trailing
-    -- "/cast Enrage" fires whenever it is ready, not only when you are out of rage.)
-    { name = "Druid - Bear Tank MAX THREAT", group = "bear", title = "Bear Tank - Max Threat", desc = "Maul, Lacerate x5, Swipe x2.",
-      icon = "Lacerate", track = { "Lacerate", "Demoralizing Roar" }, lines = {
+    -- HIGH DAMAGE: Maul and Swipe on every press (Swipe is the bear's main damage and hits
+    -- everything nearby); Lacerate only when Swipe cannot be cast.
+    { name = "Druid - Bear Tank HIGH DAMAGE", group = "bear", profile = "High Damage",
+      title = "Bear Tank - High Damage", desc = "Maul + Swipe spam; Lacerate when out of Swipe.",
+      icon = "Swipe", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast [mod:ctrl] Growl",
         "/cast [mod:alt] Demoralizing Roar",
         "/cast [nomod] Maul",
-        "/castsequence [nomod] reset=combat/target Lacerate, Lacerate, Lacerate, Lacerate, Lacerate, Swipe, Swipe",
+        "/cast [mod:shift][nomod] Swipe",
+        "/cast [nomod] Lacerate",
+    } },
+    -- ONE BUTTON (single target + AoE, balanced): a macro cannot count enemies, so the plain
+    -- press alternates Lacerate (single-target threat, stacks) and Swipe (hits every enemy).
+    { name = "Druid - Bear Tank ONE BUTTON (single + AoE)", group = "bear", profile = "Balanced",
+      title = "Bear Tank - One Button", desc = "Maul, then Lacerate / Swipe. Single target + AoE.",
+      icon = "Maul", track = { "Lacerate", "Demoralizing Roar" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/cast [mod:ctrl] Growl",
+        "/cast [mod:alt] Demoralizing Roar",
+        "/cast [mod:shift] Swipe",
+        "/cast [nomod] Maul",
+        "/castsequence [nomod] reset=combat/target Lacerate, Swipe",
     } },
 }
 

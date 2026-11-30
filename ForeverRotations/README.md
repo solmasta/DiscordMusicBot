@@ -23,16 +23,33 @@ and restart the game (or `/reload`).
 Shapeshift into Cat or Bear Form yourself: the macros never change form. Druid forms swap
 your main action bar, so put the macro on a bar that does not change with forms.
 
+## Modifier keys (the same on every rotation)
+
+| Key | Cat | Bear |
+|---|---|---|
+| plain press | runs the rotation | runs the rotation |
+| **Shift** | Rake | Swipe |
+| **Alt** | Rip | Demoralizing Roar |
+| **Ctrl** | Ferocious Bite | Growl |
+
+Holding a key does that one move instead of the rotation for that press.
+
 ## Rotations
 
-| # | Rotation | What a press does |
-|---|---|---|
-| 1 | **Feral Cat UPTIME** (default) | Loops Rake, Claw, Claw, Rip (Rip at 3 combo points). Short loop, so Rake and Rip stay up as much as possible. |
-| 2 | **Feral Cat ONE BUTTON** | Loops Rake, 4 Claw, Rip, 5 Claw, Ferocious Bite (spenders at 5 combo points, one Rip per loop). |
-| 3 | **Feral Cat FRONT+REAR** | Shred from behind, Claw from the front. Shift = Rake, Alt = Rip, Ctrl = Ferocious Bite. |
-| 4 | **Bear Tank** | Maul + Lacerate. Shift = Swipe, Ctrl = Growl, Alt = Demoralizing Roar. |
-| 5 | **Bear Tank ONE BUTTON** | Maul, then alternates Lacerate and Swipe (single target + AoE). Ctrl = Growl, Alt = Demoralizing Roar. |
-| 6 | **Bear Tank MAX THREAT** | Maul, then Lacerate x5 and Swipe x2. Ctrl = Growl, Alt = Demoralizing Roar. |
+Three profiles: **Uptime** keeps bleeds and debuffs rolling, **Threat** is highest threat,
+**High Damage** is most damage per press.
+
+| Rotation | What a press does |
+|---|---|
+| **Feral Cat - Uptime** (default) | Loops Rake, Claw, Claw, Rip (Rip at 3 combo points). Short loop, so Rake and Rip stay up as much as possible. |
+| **Feral Cat - High Damage** | Loops Rake, 4 Claw, Rip, 5 Claw, Ferocious Bite (spends at 5 combo points, one Rip per loop). |
+| **Feral Cat - Front + Rear** | Shred from behind, Claw from the front; you spend combo points with the keys above. |
+| **Bear Tank - Uptime** | Maul + Lacerate every press: keeps the bleed refreshed and stacked. |
+| **Bear Tank - Threat** | Maul, then Lacerate x5 and Swipe x2. |
+| **Bear Tank - High Damage** | Maul + Swipe every press; Lacerate only when Swipe can't be cast. |
+| **Bear Tank - One Button** | Maul, then alternates Lacerate and Swipe (single target + AoE). |
+
+There is no cat Threat rotation: cats want less threat, not more.
 
 The cat rotations also target the nearest enemy and keep auto-attack on. They only attack:
 trinkets, Shifting Power and Faerie Fire are left out for now, so nothing in them can take you
