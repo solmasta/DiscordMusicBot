@@ -2,14 +2,13 @@
 -- (WFRotation) through the functions exported by ForeverRotations.lua.
 local _, WF = ...
 
-local win, scroll, content, preview, meter, meterBar, hdrIcon, hdrName, hdrStatus, keyBtn, showAll, keyMsg, fastBox
+local win, scroll, content, preview, meter, meterBar, hdrIcon, hdrName, hdrStatus, keyBtn, keyMsg, fastBox
 local rowPool, shown = {}, {}
 local selected = nil          -- preset table
 local currentText = ""
 local capturing = false
 
 local function db() return ForeverRotationsDB end
-local _, PLAYER_TOKEN = UnitClass("player")
 
 local function classOf(p)
     return (p.name:match("^(.-) %- ") or ""):upper()
@@ -75,18 +74,11 @@ local function selectPreset(p)
 end
 
 ----------------------------------------------------------------------
--- Preset list (filtered to your class unless "all classes" is ticked)
+-- Preset list
 ----------------------------------------------------------------------
 local function rebuildList()
     shown = {}
-    for _, p in ipairs(WF.presets) do
-        if showAll:GetChecked() or classOf(p) == PLAYER_TOKEN or classOf(p) == "" then
-            shown[#shown + 1] = p
-        end
-    end
-    if #shown == 0 then -- not a class we have presets for: show everything
-        for _, p in ipairs(WF.presets) do shown[#shown + 1] = p end
-    end
+    for _, p in ipairs(WF.presets) do shown[#shown + 1] = p end
     for i, p in ipairs(shown) do
         local r = rowPool[i]
         if not r then
@@ -235,12 +227,6 @@ local function buildWindow()
     -- list
     local h1 = win:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     h1:SetPoint("TOPLEFT", 14, -98); h1:SetText("Rotations")
-    showAll = CreateFrame("CheckButton", nil, win, "UICheckButtonTemplate")
-    showAll:SetSize(22, 22); showAll:SetPoint("TOPRIGHT", -112, -94)
-    showAll.text = showAll:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    showAll.text:SetPoint("LEFT", showAll, "RIGHT", 2, 0); showAll.text:SetText("All classes")
-    showAll:SetScript("OnClick", function() rebuildList() end)
-
     scroll = CreateFrame("ScrollFrame", "ForeverRotationsList", win, "UIPanelScrollFrameTemplate")
     scroll:SetPoint("TOPLEFT", 14, -120); scroll:SetSize(334, 156)
     content = CreateFrame("Frame", nil, scroll)
