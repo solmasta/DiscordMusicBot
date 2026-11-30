@@ -2,11 +2,13 @@
 -- Lacerate have left on the target. Display only - a macro cannot act on these.
 local _, WF = ...
 
-local TRACK = { "Rake", "Rip", "Faerie Fire", "Lacerate" }
+local DEFAULT_TRACK = { "Rake", "Rip", "Faerie Fire", "Lacerate", "Demoralizing Roar" }
 local ROW_H, W = 22, 214
 local frame, rows = nil, {}
 
 local function db() return WoWForeverDB end
+
+-- Which debuffs are shown follows the active preset (its `track` list).
 
 -- returns expirationTime, duration, stacks for a debuff on the target that YOU applied
 local function myDebuff(name)
@@ -39,6 +41,7 @@ local function update()
     frame:SetAlpha(has and 1 or 0.4)
     local now = GetTime()
     for _, r in ipairs(rows) do
+      if r.spell then
         local expires, duration, stacks
         if has then expires, duration, stacks = myDebuff(r.spell) end
         local remaining = expires and expires > 0 and (expires - now) or nil
@@ -57,7 +60,54 @@ local function update()
             r.fill:SetColorTexture(0.5, 0.1, 0.1, 0.9)
             r.time:SetText(has and "|cffff5555DOWN|r" or "-")
         end
+      end
     end
+end
+
+
+local function makeRow(i)
+    local r = {}
+    r.icon = frame:CreateTexture(nil, "ARTWORK")
+    r.icon:SetSize(18, 18)
+    r.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+    r.back = frame:CreateTexture(nil, "BACKGROUND", nil, 1)
+    r.back:SetColorTexture(0, 0, 0, 0.6)
+    r.back:SetSize(W - 30, 14)
+    r.fill = frame:CreateTexture(nil, "ARTWORK")
+    r.fill:SetHeight(14); r.fill:SetWidth(1)
+    r.name = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    r.time = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    rows[i] = r
+    return r
+end
+
+-- Show rows for these debuff names (only ones this character has; all if none match).
+function WF.setTracked(list)
+    if not frame then return end
+    list = list or DEFAULT_TRACK
+    local use = {}
+    for _, spell in ipairs(list) do
+        if WF.iconFor and WF.iconFor(spell) ~= 134400 then use[#use + 1] = spell end
+    end
+    if #use == 0 then use = list end
+    for i, spell in ipairs(use) do
+        local r = rows[i] or makeRow(i)
+        local y = -4 - (i - 1) * ROW_H
+        r.spell = spell
+        r.icon:ClearAllPoints(); r.icon:SetPoint("TOPLEFT", 4, y)
+        r.icon:SetTexture(WF.iconFor and WF.iconFor(spell) or 134400)
+        r.back:ClearAllPoints(); r.back:SetPoint("TOPLEFT", 26, y - 2)
+        r.fill:ClearAllPoints(); r.fill:SetPoint("TOPLEFT", 26, y - 2)
+        r.name:ClearAllPoints(); r.name:SetPoint("TOPLEFT", 30, y - 3); r.name:SetText(spell)
+        r.time:ClearAllPoints(); r.time:SetPoint("TOPRIGHT", -8, y - 3)
+        r.icon:Show(); r.back:Show(); r.fill:Show(); r.name:Show(); r.time:Show()
+    end
+    for i = #use + 1, #rows do
+        local r = rows[i]
+        r.spell = nil
+        r.icon:Hide(); r.back:Hide(); r.fill:Hide(); r.name:Hide(); r.time:Hide()
+    end
+    frame:SetSize(W, 8 + #use * ROW_H)
 end
 
 local function build()
@@ -76,33 +126,6 @@ local function build()
 
     local bg = frame:CreateTexture(nil, "BACKGROUND")
     bg:SetAllPoints(); bg:SetColorTexture(0, 0, 0, 0.45)
-
-    -- only rows for abilities this character actually has (fall back to all)
-    local known = {}
-    for _, spell in ipairs(TRACK) do
-        if WF.iconFor and WF.iconFor(spell) ~= 134400 then known[#known + 1] = spell end
-    end
-    if #known == 0 then known = TRACK end
-
-    for i, spell in ipairs(known) do
-        local r = { spell = spell }
-        local y = -4 - (i - 1) * ROW_H
-        r.icon = frame:CreateTexture(nil, "ARTWORK")
-        r.icon:SetSize(18, 18); r.icon:SetPoint("TOPLEFT", 4, y)
-        r.icon:SetTexture(WF.iconFor and WF.iconFor(spell) or 134400)
-        r.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
-        r.back = frame:CreateTexture(nil, "BACKGROUND", nil, 1)
-        r.back:SetColorTexture(0, 0, 0, 0.6)
-        r.back:SetPoint("TOPLEFT", 26, y - 2); r.back:SetSize(W - 30, 14)
-        r.fill = frame:CreateTexture(nil, "ARTWORK")
-        r.fill:SetPoint("TOPLEFT", 26, y - 2); r.fill:SetHeight(14); r.fill:SetWidth(1)
-        r.name = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-        r.name:SetPoint("TOPLEFT", 30, y - 3); r.name:SetText(spell)
-        r.time = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-        r.time:SetPoint("TOPRIGHT", -8, y - 3)
-        rows[i] = r
-    end
-    frame:SetSize(W, 8 + #known * ROW_H)
 
     local acc = 0
     frame:SetScript("OnUpdate", function(_, dt)
@@ -127,4 +150,9 @@ end
 
 function WF.initBleeds()
     build()
+    local track
+    for _, p in ipairs(WF.presets or {}) do
+        if p.name == db().last then track = p.track end
+    end
+    WF.setTracked(track)
 end

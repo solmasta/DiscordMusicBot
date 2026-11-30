@@ -21,7 +21,7 @@ local PRESETS = {
     -- When the next step can't be cast yet (usually low Energy) it falls through to
     -- Shifting Power (+40 Energy), then Faerie Fire as a free filler: no idle GCDs.
     -- (No #showtooltip line, to stay under the 255-character limit.)
-    { name = "Druid - Feral Cat ONE BUTTON (Rip at 5 combo, front+rear)", icon = "Rake", tooltip = false, lines = {
+    { name = "Druid - Feral Cat ONE BUTTON (Rip at 5 combo, front+rear)", icon = "Rake", tooltip = false, track = { "Rake", "Rip", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/use [combat] 13",
@@ -34,7 +34,7 @@ local PRESETS = {
     -- (front) because a failed Shred falls through to Claw. A macro can't see combo
     -- points, so you choose when to spend them: hold a key while pressing.
     --   no key = builder (Shred/Claw)   Shift = Rake   Alt = Rip   Ctrl = Ferocious Bite
-    { name = "Druid - Feral Cat FRONT+REAR (Shift=Rake Alt=Rip Ctrl=Bite)", icon = "Shred", lines = {
+    { name = "Druid - Feral Cat FRONT+REAR (Shift=Rake Alt=Rip Ctrl=Bite)", icon = "Shred", track = { "Rake", "Rip", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/use [combat] 13",
@@ -50,7 +50,7 @@ local PRESETS = {
     -- Plain press = Maul (rage dump on your next swing, off the global cooldown) then
     -- Lacerate (stacking bleed, good single-target threat). Hold a key to change it:
     --   Shift = Swipe (AoE threat)   Ctrl = Growl (taunt)   Alt = Demoralizing Roar
-    { name = "Druid - Bear Tank (Shift=Swipe Ctrl=Growl Alt=Dem. Roar)", icon = "Maul", lines = {
+    { name = "Druid - Bear Tank (Shift=Swipe Ctrl=Growl Alt=Dem. Roar)", icon = "Maul", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast [mod:alt] Demoralizing Roar",
@@ -63,7 +63,7 @@ local PRESETS = {
     -- the plain press alternates Lacerate (single-target threat, stacks) and Swipe (hits
     -- every nearby enemy). Maul (next-swing rage dump) rides along. Ctrl = Growl, Alt =
     -- Demoralizing Roar if you want them; those skip the rotation for that press.
-    { name = "Druid - Bear Tank ONE BUTTON (single + AoE)", icon = "Maul", lines = {
+    { name = "Druid - Bear Tank ONE BUTTON (single + AoE)", icon = "Maul", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast [mod:ctrl,harm] Growl",
@@ -119,6 +119,7 @@ local function applyPreset(p, pickup, quiet)
         PickupMacro(GetMacroIndexByName(MACRO_NAME))
         say("it's on your cursor: click an action bar slot, or use /forever bind <key>.")
     end
+    if WF.setTracked then WF.setTracked(p.track) end
     if WF.refreshUI then WF.refreshUI() end
     return true
 end
