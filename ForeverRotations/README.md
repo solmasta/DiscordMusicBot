@@ -19,13 +19,17 @@ and restart the game (or `/reload`).
 ## Use
 
 1. Click the minimap button or type `/forever` to open the window.
-2. Click a rotation. It is loaded straight away; the list marks it **ACTIVE**.
-3. Click **Set key** and press the key (or extra mouse button) you want. That key runs the rotation in
-   every form, with no action bar slot needed. Or click **Pick up macro** and drop the `WFRotation`
-   macro on a bar that does not change when you shapeshift.
+2. Click a rotation. It becomes the **active** rotation straight away (the list marks it **ACTIVE**).
+3. Either:
+   - **Set key:** press a key or extra mouse button. That key always runs the **active** rotation, in
+     every form, with no action bar slot needed. Clicking another rotation changes what the key does.
+   - **Pick up macro:** puts **that rotation's own macro** (for example `FR Cat ST`, `FR Bear AoE`) on
+     your cursor. Drop it on any action bar slot. Pick up several to have Single Target and AoE side by
+     side: each slot always runs its own rotation, whichever one is active in the window.
 
-The key also appears in Esc > Options > Key Bindings > AddOns > Forever Rotations. `/forever bind F`
-and `/forever unbind` work too. Shapeshift into your form yourself: the macros never change form.
+Use action bar slots on a bar that does not change when you shapeshift. The key also appears in Esc >
+Options > Key Bindings > AddOns > Forever Rotations; `/forever bind F` and `/forever unbind` work too.
+Shapeshift into your form yourself: the macros never change form.
 
 ## Rotations
 

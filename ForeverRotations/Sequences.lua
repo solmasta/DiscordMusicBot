@@ -153,18 +153,6 @@ end
 ----------------------------------------------------------------------
 -- The secure button
 ----------------------------------------------------------------------
-local btn = CreateFrame("Button", BUTTON, UIParent, "SecureActionButtonTemplate,SecureHandlerBaseTemplate")
-btn:SetAttribute("type", "macro")
-btn:SetAttribute("step", 1)
-btn:SetAttribute("limit", 1)
-btn:SetAttribute("started", 0)
-btn:SetAttribute("pendingup", 0)
-btn:SetSize(1, 1)
-btn:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 0, 0)
-btn:SetAlpha(0)
-btn:EnableMouse(false)
-btn:RegisterForClicks("AnyUp", "AnyDown")
-
 -- One press can reach the button as a down click, an up click, or both, and the game's secure
 -- button only runs its macro on the one that matches "cast on key down" (ActionButtonUseKeyDown).
 -- So the snippet builds the step on exactly that click ("kd" attribute, 1 = down, 0 = up) and
@@ -221,42 +209,65 @@ local SNIPPET = [=[
     self:SetAttribute("macrotext", head .. text .. tail)
 ]=]
 
-pcall(btn.Execute, btn, [=[ macros = newtable(); pre = ""; post = ""; fn = "sequential" ]=])
-pcall(SecureHandlerWrapScript, btn, "OnClick", btn, SNIPPET)
+-- Every sequence button: the main one (the active rotation, used by WFRotation and the key
+-- binding) plus one per rotation you picked up as its own action-bar macro.
+local buttons = {}
 
-btn:HookScript("PostClick", function(self, mouse, down)
-    if db() and db().debug then
-        local m = self:GetAttribute("macrotext") or ""
-        print(("|cff33ccffFR|r %s click -> next step %s, %d chars"):format(down and "down" or "up",
-            tostring(self:GetAttribute("step")), #m))
-    end
-end)
+local function newSeqButton(name)
+    local b = CreateFrame("Button", name, UIParent, "SecureActionButtonTemplate,SecureHandlerBaseTemplate")
+    b:SetAttribute("type", "macro")
+    b:SetAttribute("step", 1)
+    b:SetAttribute("limit", 1)
+    b:SetAttribute("started", 0)
+    b:SetAttribute("pendingup", 0)
+    b:SetSize(1, 1)
+    b:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 0, 0)
+    b:SetAlpha(0)
+    b:EnableMouse(false)
+    b:RegisterForClicks("AnyUp", "AnyDown")
+    pcall(b.Execute, b, [=[ macros = newtable(); pre = ""; post = ""; fn = "sequential" ]=])
+    pcall(SecureHandlerWrapScript, b, "OnClick", b, SNIPPET)
+    b:HookScript("PostClick", function(self, mouse, down)
+        if db() and db().debug then
+            local m = self:GetAttribute("macrotext") or ""
+            print(("|cff33ccffFR|r %s: %s click -> next step %s, %d chars"):format(self:GetName(),
+                down and "down" or "up", tostring(self:GetAttribute("step")), #m))
+        end
+    end)
+    local ok, v = pcall(GetCVarBool, "ActionButtonUseKeyDown")
+    if ok and v ~= nil then b:SetAttribute("kd", v and 1 or 0) end
+    buttons[#buttons + 1] = b
+    return b
+end
 
--- Keep the button's "kd" attribute in step with the game's cast-on-key-down option.
+local btn = newSeqButton(BUTTON)
+
+-- Keep every button's "kd" attribute in step with the game's cast-on-key-down option.
 local function updateKeyDown()
     if InCombatLockdown() then return end
     local ok, v = pcall(GetCVarBool, "ActionButtonUseKeyDown")
-    if ok and v ~= nil then btn:SetAttribute("kd", v and 1 or 0) else btn:SetAttribute("kd", nil) end
+    for _, b in ipairs(buttons) do
+        if ok and v ~= nil then b:SetAttribute("kd", v and 1 or 0) else b:SetAttribute("kd", nil) end
+    end
 end
 WF.seqUpdateKeyDown = updateKeyDown
-updateKeyDown()
+
+local function resetButton(b)
+    b:SetAttribute("step", 1)
+    b:SetAttribute("limit", 1)
+    b:SetAttribute("started", 0)
+    b:SetAttribute("pendingup", 0)
+end
 
 local function resetSteps()
     if InCombatLockdown() then return end
-    btn:SetAttribute("step", 1)
-    btn:SetAttribute("limit", 1)
-    btn:SetAttribute("started", 0)
-    btn:SetAttribute("pendingup", 0)
+    for _, b in ipairs(buttons) do resetButton(b) end
 end
 
 local function esc(s) return "[=======[" .. s .. "]=======]" end
 
--- Load a rotation into the button. Returns true, or false and a reason.
-function WF.seqLoad(p)
-    if InCombatLockdown() then
-        WF.seqPending = p
-        return false, "in combat: it will load when combat ends."
-    end
+-- Load a rotation into one button. Returns ok, error, context, steps, longest.
+local function loadButton(b, p)
     local seq = toSequence(p)
     local ctx, v = pickVersion(seq)
     if not v or not v.steps or #v.steps == 0 then return false, "this sequence has no steps." end
@@ -264,14 +275,55 @@ function WF.seqLoad(p)
     if longest > MAX then
         return false, ("a press can build %d characters; the limit is %d. Shorten the longest step."):format(longest, MAX)
     end
-    btn:Execute("macros = newtable()")
-    for i, t in ipairs(steps) do btn:Execute("macros[" .. i .. "] = " .. esc(t)) end
-    btn:Execute(("pre, post = %s, %s"):format(esc(pre), esc(post)))
-    btn:Execute(('fn = "%s"'):format(v.fn == "priority" and "priority" or "sequential"))
-    resetSteps()
+    b:Execute("macros = newtable()")
+    for i, t in ipairs(steps) do b:Execute("macros[" .. i .. "] = " .. esc(t)) end
+    b:Execute(("pre, post = %s, %s"):format(esc(pre), esc(post)))
+    b:Execute(('fn = "%s"'):format(v.fn == "priority" and "priority" or "sequential"))
+    resetButton(b)
+    return true, nil, ctx, #steps, longest
+end
+
+-- The active rotation (WFRotation macro and key binding).
+function WF.seqLoad(p)
+    if InCombatLockdown() then
+        WF.seqPending = p
+        return false, "in combat: it will load when combat ends."
+    end
+    local ok, err, ctx, n, longest = loadButton(btn, p)
+    if not ok then return false, err end
     WF.seqPending = nil
-    WF.seqState = { name = seq.name, context = ctx, steps = #steps, longest = longest }
+    WF.seqState = { name = toSequence(p).name, context = ctx, steps = n, longest = longest }
     return true
+end
+
+-- A rotation's own button, for its own action-bar macro (several rotations on different slots).
+local slotButtons, slotContext, slotPending = {}, {}, {}
+
+function WF.slotButtonName(p)
+    db().slotIds = db().slotIds or {}
+    local id = db().slotIds[p.name]
+    if not id then
+        id = (db().slotNext or 0) + 1
+        db().slotNext = id
+        db().slotIds[p.name] = id
+    end
+    return "ForeverRotationsSlot" .. id
+end
+
+function WF.slotLoad(p)
+    if InCombatLockdown() then
+        slotPending[p.name] = p
+        return false, "in combat: it will load when combat ends."
+    end
+    local name = WF.slotButtonName(p)
+    local b = slotButtons[name]
+    if not b then
+        b = _G[name] or newSeqButton(name)
+        slotButtons[name] = b
+    end
+    local ok, err, ctx = loadButton(b, p)
+    if ok then slotContext[p.name] = ctx; slotPending[p.name] = nil end
+    return ok, err
 end
 
 ----------------------------------------------------------------------
@@ -384,14 +436,31 @@ local function lastPreset()
     end
 end
 
-local function reloadIfContextChanged()
+local function presetByName(name)
+    for _, p in ipairs(WF.allPresets()) do
+        if p.name == name then return p end
+    end
+end
+
+-- Load (or re-load, when the zone type changed) the active rotation and every rotation that has
+-- its own action-bar macro. Rotation buttons must exist before their macros are pressed, so this
+-- also runs on login.
+local function reloadIfContextChanged(force)
     if not WF.supported or not db() or not WF.engineGSE() then return end
     local p = lastPreset()
-    if not p then return end
-    local ctx = pickVersion(toSequence(p))
-    if not WF.seqState or WF.seqState.name ~= p.name or WF.seqState.context ~= ctx then
-        local ok = WF.seqLoad(p)
-        if ok and WF.refreshUI then WF.refreshUI() end
+    if p then
+        local ctx = pickVersion(toSequence(p))
+        if force or not WF.seqState or WF.seqState.name ~= p.name or WF.seqState.context ~= ctx then
+            local ok = WF.seqLoad(p)
+            if ok and WF.refreshUI then WF.refreshUI() end
+        end
+    end
+    for name in pairs(db().slots or {}) do
+        local sp = presetByName(name)
+        if sp then
+            local ctx = pickVersion(toSequence(sp))
+            if force or slotPending[name] or slotContext[name] ~= ctx then WF.slotLoad(sp) end
+        end
     end
 end
 WF.seqEnsureLoaded = reloadIfContextChanged
@@ -413,12 +482,13 @@ f:SetScript("OnEvent", function(_, event, arg1)
     if event == "PLAYER_REGEN_ENABLED" then
         updateKeyDown()
         if WF.seqPending then WF.seqLoad(WF.seqPending) end
+        for _, sp in pairs(slotPending) do WF.slotLoad(sp) end
         resetSteps()
         reloadIfContextChanged()
     elseif event == "PLAYER_TARGET_CHANGED" then
         resetSteps() -- only takes effect out of combat
     elseif not InCombatLockdown() then
-        reloadIfContextChanged()
+        reloadIfContextChanged(event == "PLAYER_ENTERING_WORLD")
     end
 end)
 
@@ -433,4 +503,7 @@ function WF.seqDiag()
     print(("  button: step=%s started=%s keydown=%s pendingup=%s"):format(tostring(btn:GetAttribute("step")),
         tostring(btn:GetAttribute("started")), tostring(btn:GetAttribute("kd")), tostring(btn:GetAttribute("pendingup"))))
     print("  last press macro text: " .. (btn:GetAttribute("macrotext") or "(none yet)"))
+    for name, mname in pairs(db().slots or {}) do
+        print(("  own macro '%s' -> %s, loaded version: %s"):format(mname, name, tostring(slotContext[name] or "not loaded")))
+    end
 end

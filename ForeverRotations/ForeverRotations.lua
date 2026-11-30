@@ -360,6 +360,75 @@ local function pickupMacro()
     return true
 end
 
+-- Each rotation can also have its OWN action-bar macro, so you can put several rotations on
+-- different slots (for example Single Target and AoE side by side). The macro is named after the
+-- rotation ("FR Cat ST"); with the GSE-style engine it clicks that rotation's own sequence button,
+-- otherwise it holds the rotation's macro lines. It always runs the same rotation, whichever one is
+-- active in the window.
+local SHORT = {
+    { "Single Target", "ST" }, { "Multi%-Target", "Multi" }, { "AoE %(Blade Flurry%)", "AoE" },
+    { "Feral Cat", "Cat" }, { "Bear Tank", "Bear" }, { "Balance", "Bal" }, { "Assassination", "Assn" },
+    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { " %- ", " " },
+}
+local function slotMacroName(p)
+    local t = p.title or p.name
+    for _, r in ipairs(SHORT) do t = t:gsub(r[1], r[2]) end
+    local base = ("FR " .. t):sub(1, 16)
+    ForeverRotationsDB.slots = ForeverRotationsDB.slots or {}
+    for other, used in pairs(ForeverRotationsDB.slots) do -- two different rotations, same name
+        if used == base and other ~= p.name then base = base:sub(1, 13) .. " " .. (#base % 10) .. "b" end
+    end
+    return base
+end
+
+local function slotMacroText(p)
+    if WF.engineGSE() then
+        local ok, err = WF.slotLoad(p)
+        if not ok then return nil, err end
+        return "/click " .. WF.slotButtonName(p)
+    end
+    if p.versions and not p.lines then return nil, "your own rotations need the GSE-style engine (window Options)." end
+    return build(p)
+end
+
+local function pickupRotation(p)
+    if not p then return false end
+    if InCombatLockdown() then say("can't pick up macros in combat.") return false end
+    local text, err = slotMacroText(p)
+    if not text then say("|cffff5555" .. err .. "|r") return false end
+    local mname = slotMacroName(p)
+    local icon = macroIcon(p.icon or "", p.group)
+    local idx = GetMacroIndexByName(mname)
+    if idx == 0 then
+        local ok = pcall(CreateMacro, mname, icon, text, true)
+        if not ok then ok = pcall(CreateMacro, mname, icon, text, false) end
+        if not ok then say("couldn't create the macro (macro slots full?).") return false end
+        idx = GetMacroIndexByName(mname)
+    else
+        EditMacro(idx, mname, icon, text)
+    end
+    ForeverRotationsDB.slots[p.name] = mname
+    PickupMacro(idx)
+    say(("'%s' is on your cursor: drop it on any action bar slot. It always runs %s."):format(mname, p.title or p.name))
+    return true
+end
+
+-- After switching engines, rewrite every rotation macro you placed so it matches.
+local function refreshSlotMacros()
+    if InCombatLockdown() then return end
+    for name, mname in pairs(ForeverRotationsDB.slots or {}) do
+        local idx = GetMacroIndexByName(mname)
+        local rot
+        for _, q in ipairs(WF.allPresets()) do if q.name == name then rot = q end end
+        if idx ~= 0 and rot then
+            local text = slotMacroText(rot)
+            if text then EditMacro(idx, mname, macroIcon(rot.icon or "", rot.group), text) end
+        end
+    end
+end
+
+WF.pickupRotation, WF.refreshSlotMacros = pickupRotation, refreshSlotMacros
+
 -- Key binding. With the GSE-style engine the key is bound straight to the sequence button
 -- ("CLICK ForeverRotationsSeq:LeftButton"), so it works in every form and needs no action bar
 -- slot. With the plain-macro engine it is bound to the WFRotation macro. The binding also shows
@@ -526,6 +595,7 @@ SlashCmdList.FOREVERROTATIONS = function(input)
     elseif lc == "engine" then
         ForeverRotationsDB.engine = (rest == "macro") and "macro" or "gse"
         moveBindings(ForeverRotationsDB.engine ~= "macro")
+        refreshSlotMacros()
         say("engine: " .. (WF.engineGSE() and "GSE-style sequences" or "plain macro") .. ". Click your rotation again to apply.")
         if WF.refreshUI then WF.refreshUI() end
     elseif lc == "try" then

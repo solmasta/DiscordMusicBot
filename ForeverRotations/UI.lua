@@ -320,6 +320,7 @@ StaticPopupDialogs["FOREVERROTATIONS_DELETE"] = {
     button1 = YES, button2 = NO,
     OnAccept = function(_, name)
         WF.seqDelete(name)
+        if db().slots then db().slots[name] = nil end
         if db().last == name then db().last = nil end
         selected = nil
         rebuildList()
@@ -608,10 +609,14 @@ local function buildWindow()
     meterBar:SetHeight(3); meterBar:SetPoint("TOPLEFT", 16, -576); meterBar:SetWidth(1)
 
     local pick = makeButton(win, 150, 30, "Pick up macro", function()
-        if WF.pickup() then setStatus("Click an action bar slot to drop it.") end
+        if not selected then return end
+        if not mine(selected) then setStatus("That rotation is for another class.") return end
+        if WF.pickupRotation(selected) then
+            setStatus("Drop it on any slot. It always runs " .. (selected.title or selected.name) .. ".")
+        end
     end)
     pick:SetPoint("TOPLEFT", 14, -586)
-    tip(pick, "Puts the macro on your cursor for an action bar. Use a bar that does not change when you shapeshift.")
+    tip(pick, "Puts THIS rotation's own macro on your cursor. Pick up several (for example Single Target and AoE) and put them on different slots: each one always runs its own rotation. Use a bar that does not change when you shapeshift.")
     keyBtn = makeButton(win, 150, 30, "Set key", function()
         if capturing then stopCapture() else startCapture() end
     end)
@@ -653,6 +658,7 @@ local function buildWindow()
     engineBox:SetScript("OnClick", function(self)
         db().engine = self:GetChecked() and "gse" or "macro"
         WF.moveBindings(db().engine ~= "macro")
+        WF.refreshSlotMacros()
         if selected and not InCombatLockdown() then choose(selected) else refreshUI() end
     end)
     tip(engineBox, "On: the macro clicks a hidden button that steps through the sequence, like GSE (multi-step, "
