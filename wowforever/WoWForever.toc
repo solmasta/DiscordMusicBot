@@ -1,0 +1,8 @@
+## Interface: 110107, 110105, 50503, 40402, 11507
+## Title: WoW Forever - Rotation Macro
+## Notes: Build a rotation/priority macro from a spell list and bind it to one button.
+## Author: solmasta
+## Version: 1.0.0
+## SavedVariables: WoWForeverDB
+
+WoWForever.lua
