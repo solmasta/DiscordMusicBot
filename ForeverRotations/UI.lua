@@ -65,7 +65,7 @@ local function refreshUI()
     hdrName:SetText(selected.title or selected.name)
     hdrDesc:SetText(selected.desc or "")
     hdrStatus:SetText(isActive(selected) and "|cff55ff55Active on your macro|r"
-        or "|cffffcc00Click it in the list to put it on your macro|r")
+        or "|cffffcc00Click it in the list to use it|r")
 end
 WF.refreshUI = refreshUI
 
@@ -87,11 +87,11 @@ local function choose(p)
     selected = p
     showText(p)
     if InCombatLockdown() then
-        setStatus("|cffff5555In combat: click it again after combat to put it on your macro.|r")
+        setStatus("|cffff5555In combat. Click it again after combat.|r")
     elseif WF.applyPreset(p, false, true) then
         setStatus("|cff55ff55" .. (p.title or p.name) .. " is now on your macro.|r")
     else
-        setStatus("|cffff5555Couldn't update the macro (see chat).|r")
+        setStatus("|cffff5555Couldn't update the macro. See chat.|r")
     end
     refreshUI()
 end
@@ -122,7 +122,7 @@ local function buildList(content)
                 icon:SetSize(32, 32); icon:SetPoint("LEFT", 4, 0)
                 icon:SetTexture(WF.iconFor(p.icon or "")); icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
                 local t = r:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-                t:SetPoint("TOPLEFT", icon, "TOPRIGHT", 8, -1); t:SetText(p.title or p.name)
+                t:SetPoint("TOPLEFT", icon, "TOPRIGHT", 8, -1); t:SetWidth(LIST_W - 110); t:SetJustifyH("LEFT"); t:SetWordWrap(false); t:SetText(p.title or p.name)
                 local d = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
                 d:SetPoint("TOPLEFT", t, "BOTTOMLEFT", 0, -3)
                 d:SetWidth(LIST_W - 110); d:SetJustifyH("LEFT"); d:SetWordWrap(false)
@@ -170,11 +170,11 @@ local function buildWindow()
     hdrIcon:SetSize(52, 52); hdrIcon:SetPoint("TOPLEFT", 24, -40)
     hdrIcon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
     hdrName = win:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-    hdrName:SetPoint("TOPLEFT", hdrIcon, "TOPRIGHT", 10, -1); hdrName:SetWidth(300); hdrName:SetJustifyH("LEFT")
+    hdrName:SetPoint("TOPLEFT", hdrIcon, "TOPRIGHT", 10, -1); hdrName:SetWidth(300); hdrName:SetJustifyH("LEFT"); hdrName:SetWordWrap(false)
     hdrDesc = win:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    hdrDesc:SetPoint("TOPLEFT", hdrName, "BOTTOMLEFT", 0, -4); hdrDesc:SetWidth(300); hdrDesc:SetJustifyH("LEFT")
+    hdrDesc:SetPoint("TOPLEFT", hdrName, "BOTTOMLEFT", 0, -4); hdrDesc:SetWidth(300); hdrDesc:SetJustifyH("LEFT"); hdrDesc:SetWordWrap(false)
     hdrStatus = win:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    hdrStatus:SetPoint("TOPLEFT", hdrDesc, "BOTTOMLEFT", 0, -5)
+    hdrStatus:SetPoint("TOPLEFT", hdrDesc, "BOTTOMLEFT", 0, -5); hdrStatus:SetWidth(300); hdrStatus:SetJustifyH("LEFT"); hdrStatus:SetWordWrap(false)
 
     -- rotations
     heading("Rotations", -112)
@@ -192,10 +192,14 @@ local function buildWindow()
     local bg = win:CreateTexture(nil, "BACKGROUND")
     bg:SetColorTexture(0, 0, 0, 0.55)
     bg:SetPoint("TOPLEFT", 14, -382); bg:SetSize(372, 104)
-    preview = CreateFrame("EditBox", nil, win)
+    local pscroll = CreateFrame("ScrollFrame", "ForeverRotationsPreview", win, "UIPanelScrollFrameTemplate")
+    pscroll:SetPoint("TOPLEFT", 18, -386); pscroll:SetSize(340, 94)
+    pscroll:SetClipsChildren(true)
+    preview = CreateFrame("EditBox", nil, pscroll)
     preview:SetMultiLine(true); preview:SetAutoFocus(false)
     preview:SetFontObject(ChatFontNormal)
-    preview:SetSize(360, 96); preview:SetPoint("TOPLEFT", 20, -387)
+    preview:SetWidth(336); preview:SetHeight(170)
+    pscroll:SetScrollChild(preview)
     preview:SetScript("OnEscapePressed", preview.ClearFocus)
     preview:SetScript("OnTextChanged", function(self, user)
         if user then self:SetText(currentText) end -- read-only
@@ -209,7 +213,7 @@ local function buildWindow()
     pick:SetPoint("TOPLEFT", 14, -498)
     tip(pick, "Use a bar that does not change when you shapeshift, so the button is there in every form.")
     statusMsg = win:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    statusMsg:SetPoint("TOPLEFT", 16, -534); statusMsg:SetWidth(368); statusMsg:SetJustifyH("LEFT")
+    statusMsg:SetPoint("TOPLEFT", 16, -534); statusMsg:SetWidth(368); statusMsg:SetJustifyH("LEFT"); statusMsg:SetWordWrap(false)
 
     -- options
     heading("Options", -556)
@@ -234,8 +238,8 @@ local function buildWindow()
     tip(fastBox, "Turns on cast on key down and a 400 ms spell queue (game options, all action buttons). Untick to restore your previous settings.")
 
     local foot = win:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    foot:SetPoint("BOTTOMLEFT", 16, 10); foot:SetWidth(368); foot:SetJustifyH("LEFT")
-    foot:SetText("Shift into Cat or Bear Form yourself; the macro never changes form.")
+    foot:SetPoint("BOTTOMLEFT", 16, 10); foot:SetWidth(368); foot:SetJustifyH("LEFT"); foot:SetWordWrap(false)
+    foot:SetText("Shift into your form yourself; the macro never changes form.")
 
     win:Hide()
     -- start on the rotation already on the macro, else the first (Uptime) - without re-applying
