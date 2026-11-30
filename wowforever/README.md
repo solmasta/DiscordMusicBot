@@ -15,7 +15,7 @@ Presets: `/forever ui` opens a picker for your class; or `/forever presets` then
 `/forever preset 1` (or by name, e.g. `/forever preset frost mage`). Presets are
 starting points defined in `Presets.lua`; edit them freely.
 
-Bind it: make a macro containing `/click WoWForeverRotation` and put it on
+A floating button appears on screen (shift-drag to move, right-click to open the window). Or make a macro containing `/click WoWForeverRotation` and put it on
 your action bar, or paste the printed macro text directly.
 Conditionals work: `/forever add [@focus,harm] Polymorph`.
 

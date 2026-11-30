@@ -3,6 +3,7 @@
 -- you can press from any macro with:  /click WoWForeverRotation
 -- Slash: /forever (or /wf)
 
+local _, WF = ...
 local ADDON = "WoW Forever"
 local BUTTON_NAME = "WoWForeverRotation"
 
@@ -43,6 +44,7 @@ local function apply()
     end
     btn:SetAttribute("macrotext", buildMacro())
     pending = false
+    if WF.refreshUI then WF.refreshUI() end
 end
 
 local function show()
@@ -92,31 +94,6 @@ local function findPreset(query)
     for _, e in ipairs(list) do if e.label:lower():find(query, 1, true) then return e end end
 end
 
-local ui
-local function toggleUI()
-    if ui then ui:SetShown(not ui:IsShown()) return end
-    ui = CreateFrame("Frame", "WoWForeverUI", UIParent, "BasicFrameTemplateWithInset")
-    ui:SetSize(260, 60 + 28 * math.max(1, #presetList(false)))
-    ui:SetPoint("CENTER")
-    ui:SetMovable(true); ui:EnableMouse(true)
-    ui:RegisterForDrag("LeftButton")
-    ui:SetScript("OnDragStart", ui.StartMoving)
-    ui:SetScript("OnDragStop", ui.StopMovingOrSizing)
-    ui.TitleText:SetText("WoW Forever Presets")
-    local mine = presetList(false)
-    if #mine == 0 then
-        local t = ui:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-        t:SetPoint("TOP", 0, -40); t:SetText("No presets for your class.")
-    end
-    for i, e in ipairs(mine) do
-        local b = CreateFrame("Button", nil, ui, "UIPanelButtonTemplate")
-        b:SetSize(220, 24)
-        b:SetPoint("TOP", 0, -30 - (i - 1) * 28)
-        b:SetText(e.label)
-        b:SetScript("OnClick", function() loadPreset(e) end)
-    end
-end
-
 local function help()
     say("commands:")
     print("  /forever set Spell A, Spell B, [@focus] Spell C  - replace list")
@@ -140,6 +117,10 @@ local function parseList(str)
     return out
 end
 
+WF.say, WF.apply, WF.buildMacro = say, function() apply() end, buildMacro
+WF.presetList, WF.loadPreset, WF.button = presetList, loadPreset, btn
+WF.getDB = function() return db end
+
 SLASH_WOWFOREVER1, SLASH_WOWFOREVER2 = "/forever", "/wf"
 SlashCmdList.WOWFOREVER = function(input)
     local cmd, rest = (input or ""):match("^(%S*)%s*(.-)$")
@@ -158,7 +139,7 @@ SlashCmdList.WOWFOREVER = function(input)
     elseif cmd == "reset" and rest ~= "" then
         db.reset = rest
     elseif cmd == "ui" then
-        toggleUI() return
+        WF.toggleUI() return
     elseif cmd == "presets" then
         for i, e in ipairs(presetList(rest == "all")) do print(("  %d. %s"):format(i, e.label)) end
         return
@@ -186,6 +167,7 @@ f:SetScript("OnEvent", function(_, event, name)
             if db[k] == nil then db[k] = type(v) == "table" and {} or v end
         end
         apply()
+        if WF.initUI then WF.initUI() end
         say("loaded. Type /forever for help.")
     elseif event == "PLAYER_REGEN_ENABLED" and pending then
         apply()
