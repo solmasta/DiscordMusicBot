@@ -16,7 +16,8 @@ Slash commands: `/forever list`, `/forever <number or name>`, `/forever macro`,
 `/forever show`, `/forever bind <key>`, `/forever try <spell>`, `/forever minimap`.
 
 Feral Cat ONE BUTTON (preset 1): no modifier keys, front or rear. Rake, 4 Claws, Rip at
-5 combo, 5 Claws, Rip. Counts casts (a miss can leave you at 4); resets on combat end
+5 combo, 5 Claws, Ferocious Bite (one Rip per loop so it never clips; Shifting Power and
+Faerie Fire fill any wait for Energy). Counts casts (a miss can leave you at 4); resets on combat end
 or target change.
 
 Feral Cat FRONT+REAR (preset 2): one macro for either position. Plain press = Shred

@@ -11,20 +11,24 @@ local function say(msg) print("|cff33ccffWoW Forever|r: " .. msg) end
 -- Presets: each is a list of macro lines. castsequence advances only when the
 -- cast succeeds, so it waits for Energy by itself.
 local PRESETS = {
-    -- ONE BUTTON, no modifier keys, works from the front or the back (Claw works
-    -- everywhere). Rake gives a combo point, so Rake + 4 Claws = 5, then Rip; after
-    -- Rip, 5 Claws = 5, then Rip. A macro can't read combo points, so this counts
-    -- successful casts: a dodged/missed Claw can leave you at 4 (it resets when
-    -- combat ends or you change target). When the next step can't be cast yet (usually
-    -- low Energy) the macro falls through to Shifting Power (+40 Energy), then Faerie
-    -- Feral as a free filler, so no press is wasted waiting for Energy.
-    { name = "Druid - Feral Cat ONE BUTTON (Rip at 5 combo, front+rear)", icon = "Rake", lines = {
+    -- ONE BUTTON, no modifier keys, front or back (Claw works everywhere), built for
+    -- constant uptime: auto-attack always on, trinkets on cooldown, and ONE Rip per
+    -- loop (no clipping) with Ferocious Bite as the second 5-point spender:
+    --   Rake(1cp) + 4 Claw = 5 -> Rip, then 5 Claw = 5 -> Ferocious Bite, repeat.
+    -- A loop is 12 casts, about one Rip/Rake duration, so the bleeds roll over.
+    -- A macro can't read combo points or debuff timers, so this counts casts: a
+    -- dodged Claw can leave you at 4 (resets on combat end / target change).
+    -- When the next step can't be cast yet (usually low Energy) it falls through to
+    -- Shifting Power (+40 Energy), then Faerie Fire as a free filler: no idle GCDs.
+    -- (No #showtooltip line, to stay under the 255-character limit.)
+    { name = "Druid - Feral Cat ONE BUTTON (Rip at 5 combo, front+rear)", icon = "Rake", tooltip = false, lines = {
         "/targetenemy [noharm][dead]",
+        "/startattack",
         "/use [combat] 13",
         "/use [combat] 14",
-        "/castsequence reset=combat/target Rake, Claw, Claw, Claw, Claw, Rip, Claw, Claw, Claw, Claw, Claw, Rip",
-        "/cast [harm,combat] Shifting Power",
-        "/cast [harm,combat] Faerie Fire",
+        "/castsequence reset=combat/target Rake, Claw, Claw, Claw, Claw, Rip, Claw, Claw, Claw, Claw, Claw, Ferocious Bite",
+        "/cast [combat] Shifting Power",
+        "/cast [combat] Faerie Fire",
     } },
     -- Works from the front AND the back: the game itself picks Shred (behind) or Claw
     -- (front) because a failed Shred falls through to Claw. A macro can't see combo
@@ -32,6 +36,7 @@ local PRESETS = {
     --   no key = builder (Shred/Claw)   Shift = Rake   Alt = Rip   Ctrl = Ferocious Bite
     { name = "Druid - Feral Cat FRONT+REAR (Shift=Rake Alt=Rip Ctrl=Bite)", icon = "Shred", lines = {
         "/targetenemy [noharm][dead]",
+        "/startattack",
         "/use [combat] 13",
         "/use [combat] 14",
         "/cast [mod:alt,harm] Rip",
@@ -70,7 +75,7 @@ local PRESETS = {
 
 local function build(p)
     local body = {}
-    if p.icon then body[1] = "#showtooltip " .. p.icon end
+    if p.icon and p.tooltip ~= false then body[1] = "#showtooltip " .. p.icon end
     for _, l in ipairs(p.lines) do body[#body + 1] = l end
     local text = table.concat(body, "\n")
     return text
