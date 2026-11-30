@@ -82,7 +82,9 @@ local PRESETS = {
     -- dump spare Rage (over 35). Every plain press below casts Primal Bite first. WARNING: a
     -- macro cannot read Rage, so the rotations that include Maul spend Rage on it every press,
     -- which can leave too little for Primal Bite when Rage is low (off-tanking, light hitters).
-    -- Use the All-in-One (no Maul) rotation then.
+    -- Use the All-in-One (no Maul) rotation then. The guide's Maul thresholds are over 35 Rage on a
+    -- single target and over 50 in AoE; Challenging Roar (for mobs chasing other players) is not
+    -- in any macro.
     -- ALL-IN-ONE (no modifier keys): just press. Primal Bite whenever it is ready (the guide's
     -- top priority), then Lacerate, Lacerate, Swipe on repeat: two Lacerates in three keeps the
     -- bleed stacked on one target and Swipe hits everything else nearby. Maul is NOT in this
@@ -100,7 +102,7 @@ local PRESETS = {
     -- UPTIME: Maul + Lacerate on every press keeps the Lacerate bleed refreshed and fully
     -- stacked. Plain press = Maul (next-swing rage dump, off the global cooldown) then Lacerate.
     { name = "Druid - Bear Tank (Shift=Swipe Ctrl=Growl Alt=Dem. Roar)", group = "bear", profile = "Uptime",
-      title = "Bear Tank - Uptime", desc = "Primal Bite, Maul, Lacerate. Bleed stays stacked.",
+      title = "Bear Tank - Uptime", desc = "Guide single target: Primal Bite, Maul, Lacerate.",
       icon = "Maul", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
@@ -125,6 +127,21 @@ local PRESETS = {
         "/cast [nomod] Primal Bite",
         "/cast [nomod] Maul",
         "/castsequence [nomod] reset=combat/target Lacerate, Lacerate, Lacerate, Lacerate, Swipe",
+    } },
+    -- AoE (guide AoE priority): Primal Bite whenever available, Swipe for AoE damage and threat,
+    -- Lacerate kept on your target, Maul to dump spare Rage (the guide says over 50 in AoE; a
+    -- macro cannot read Rage, so see the Rage warning above). Loop: Lacerate, then 3 Swipes.
+    { name = "Druid - Bear Tank AOE", group = "bear", profile = "AoE",
+      title = "Bear Tank - AoE", desc = "Primal Bite, Maul, then Lacerate + 3 Swipes.",
+      icon = "Swipe", tooltip = false, track = { "Lacerate", "Demoralizing Roar" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/cast [mod:ctrl] Growl",
+        "/cast [mod:alt] Demoralizing Roar",
+        "/cast [mod:shift] Swipe",
+        "/cast [nomod] Primal Bite",
+        "/cast [nomod] Maul",
+        "/castsequence [nomod] reset=combat/target Lacerate, Swipe, Swipe, Swipe",
     } },
     -- HIGH DAMAGE: Maul and Swipe on every press (Swipe is the bear's main damage and hits
     -- everything nearby); Lacerate only when Swipe cannot be cast.
