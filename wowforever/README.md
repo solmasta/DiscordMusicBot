@@ -5,9 +5,12 @@ secure code: the macro is plain `/castsequence` and `/cast` lines.
 
 Install: copy this folder to `Interface/AddOns/WoWForever`.
 
-- Click the **minimap button** (drag it to move it) or type `/forever` to open the window.
-- Pick a rotation, click **Apply to macro**, then **Pick up macro** and drop it on an
-  action bar slot - or type a key in the box and click **Bind** (works in every form).
+- Click the **minimap button** (drag to move; right-click picks up the macro) or type
+  `/forever` to open the window.
+- The window shows your class's rotations (tick "All classes" for the rest), the exact
+  macro text with a 255-character meter, and whether the macro is active.
+- Double-click a rotation (or click **Apply to macro**), then **Pick up macro** and drop it
+  on an action bar slot - or click **Set key**, press a key, and it's bound in every form.
 
 Slash commands: `/forever list`, `/forever <number or name>`, `/forever macro`,
 `/forever show`, `/forever bind <key>`, `/forever try <spell>`, `/forever minimap`.
