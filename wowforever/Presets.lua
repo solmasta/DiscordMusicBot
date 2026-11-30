@@ -67,27 +67,20 @@ WoWForeverPresets = {
         { name = "Balance", fn = "sequential", reset = "combat/target", pre = "/cast [noform:5] Moonkin Form",
           keypress = "", post = "",
           steps = { chain("Starsurge", "Wrath") } },
-        -- WoW: Forever Feral (guide, patch 1.60.1). Macros can't read bleed timers
-        -- or Clearcasting, so uptime is approximated by the loop: Rake, 4 filler,
-        -- Rip, 4 filler, Shifting Power. Shred falls back to Claw from the front.
-        { name = "Feral (Forever)", fn = "sequential", reset = "combat/target",
+        -- WoW: Forever Feral (guide, patch 1.60.1). One preset for cat:
+        -- targets the closest enemy, keeps Rake up, builds with Shred (Claw from the
+        -- front) and finishes with Ferocious Bite at 3 combo points (3 fillers = 3 points;
+        -- macros can't read combo points, so this counts presses - use /forever reset
+        -- if a failed cast makes the count drift), then Shifting Power.
+        { name = "Feral Cat (Forever)", fn = "sequential", reset = "combat/target",
           pre = "/cast [noform:3] Cat Form", keypress = "/targetenemy [noharm][dead] ;; /startattack", post = "",
           steps = {
               "Rake",
-              chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"),
-              "Rip",
-              chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"),
-              "Shifting Power",
-          } },
-        -- Auto-targets the closest enemy. Each Shred/Claw adds 1 combo point, so
-        -- 3 fillers then Ferocious Bite = finisher at 3 combo points (macros can't
-        -- read combo points, so this counts presses; use "Restart sequence" if a
-        -- cast fails and the count drifts).
-        { name = "Feral filler + finisher (Forever)", fn = "sequential", reset = "combat/target",
-          pre = "/cast [noform:3] Cat Form", keypress = "/targetenemy [noharm][dead] ;; /startattack", post = "",
-          steps = {
               chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"),
               chain("Ferocious Bite", "Shred", "Claw"),
+              chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"),
+              chain("Ferocious Bite", "Shred", "Claw"),
+              "Shifting Power",
           } },
     },
     DEMONHUNTER = {
