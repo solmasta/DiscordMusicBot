@@ -135,6 +135,27 @@ local PRESETS = {
         "/cast Shank",
         "/castsequence reset=combat/target Mutilate, Mutilate, Slice and Dice, Mutilate, Mutilate, Eviscerate",
     } },
+    ------------------------------------------------------------------ MARKSMANSHIP HUNTER
+    -- From the Forever Marksmanship Hunter guide: a priority rotation. Keep Hunter's Mark and
+    -- Serpent Sting up, then Arcane Shot, Aimed Shot, Sniper Shot (when talented); Rapid Fire
+    -- whenever it is ready. Hunter's Mark is cast once per target ("/castsequence ... , null").
+    -- Serpent Sting is re-cast about every 15 seconds, or on a new target (reset=target/15).
+    -- The shots are plain /cast lines in priority order: the first one off cooldown fires.
+    -- Not in the macro: traps, Viper Sting, Tranquilizing Shot (the guide uses them only when a
+    -- fight asks for it), and Trueshot Aura (keep it up yourself).
+    { name = "Hunter - Marksmanship ST", group = "hunter", profile = "Single Target",
+      title = "Marksmanship - Single Target", desc = "Mark, Serpent Sting, then Arcane / Aimed / Sniper Shot.",
+      howto = "Ranged, one target. Hunter's Mark once per target, Serpent Sting every 15 seconds, Rapid Fire when ready, then the best shot off cooldown. Use traps, Viper Sting and Tranquilizing Shot yourself when needed.",
+      speed = "Tap steadily, about every 0.25 to 0.5 seconds. Aimed Shot has a cast time; presses during it are ignored.",
+      icon = "Aimed Shot", track = { "Hunter's Mark", "Serpent Sting" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/castsequence reset=target Hunter's Mark, null",
+        "/castsequence reset=target/15 Serpent Sting, null",
+        "/cast Rapid Fire",
+        "/cast Arcane Shot",
+        "/cast Aimed Shot",
+        "/cast Sniper Shot",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
@@ -211,10 +232,13 @@ local SPELL_ICONS = {
     ["Eviscerate"] = "Ability_Rogue_Eviscerate", ["Blade Flurry"] = "Ability_Warrior_PunishingBlow",
     ["Adrenaline Rush"] = "Spell_Shadow_ShadowWordDominate",
     ["Mutilate"] = "Ability_Rogue_ShadowStrikes", ["Cold Blood"] = "Spell_Ice_Lament",
+    ["Aimed Shot"] = "INV_Spear_07", ["Arcane Shot"] = "Ability_ImpalingBolt",
+    ["Serpent Sting"] = "Ability_Hunter_Quickshot", ["Hunter's Mark"] = "Ability_Hunter_SniperShot",
+    ["Rapid Fire"] = "Ability_Hunter_RunningShot",
 }
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
-    rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes",
+    rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes", hunter = "Ability_Marksmanship",
 }
 local function iconOrFallback(name, group)
     local id = iconFor(name or "")
@@ -403,12 +427,12 @@ end
 
 local _, PLAYER_CLASS = UnitClass("player")
 WF.playerClass = PLAYER_CLASS
-WF.supported = (PLAYER_CLASS == "DRUID" or PLAYER_CLASS == "ROGUE")
+WF.supported = (PLAYER_CLASS == "DRUID" or PLAYER_CLASS == "ROGUE" or PLAYER_CLASS == "HUNTER")
 
 SLASH_FOREVERROTATIONS1, SLASH_FOREVERROTATIONS2 = "/forever", "/wf"
 SlashCmdList.FOREVERROTATIONS = function(input)
     if not WF.supported then
-        say("these rotations are for Druids and Rogues only, so there is nothing to set up on this character.")
+        say("these rotations are for Druids, Rogues and Hunters only, so there is nothing to set up on this character.")
         return
     end
     local cmd, rest = (input or ""):match("^(%S*)%s*(.-)$")

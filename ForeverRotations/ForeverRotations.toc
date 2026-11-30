@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: Forever Rotations
-## Notes: GSE-style one-button rotations and sequences for Druids and Rogues in WoW: Forever.
+## Notes: GSE-style one-button rotations and sequences for Druids, Rogues and Hunters in WoW: Forever.
 ## Author: solmasta
-## Version: 4.5.2
+## Version: 4.6.0
 ## IconTexture: Interface\Icons\Ability_Druid_Disembowel
 ## Category: Combat
 ## SavedVariables: ForeverRotationsDB
