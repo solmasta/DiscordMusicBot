@@ -31,7 +31,7 @@ Every rotation uses only abilities from the Forever class guides.
 
 | Spec | Single Target | AoE |
 |---|---|---|
-| **Feral Cat** | Rake, Claw, Claw, Rip (Rip at 3 combo points) | none: Swipe is a Bear ability in Forever |
+| **Feral Cat** | Rake, Claw, Claw, Rip (Rip at 3 combo points) | **Multi-Target:** Rake, then switch to the next enemy (spreads Rake over a pack) |
 | **Bear Tank** | Primal Bite whenever ready, Lacerate | Primal Bite whenever ready, then Lacerate + 3 Swipes |
 | **Balance** | Wrath, Insect Swarm, Moonfire, Starfire x2, Wrath, Starfire x2 | Hurricane at your mouse pointer (5+ enemies or trash) |
 | **Combat Rogue** | Shank on cooldown; Sinister Strike x2, Slice and Dice, Sinister Strike x2, Eviscerate | Blade Flurry on cooldown + the single-target loop |
@@ -41,6 +41,10 @@ How they were chosen:
 
 - **Feral Cat:** the loop with the best Rake and Rip uptime in a simulation of six loops (assumed
   Rake 9s, Rip 12s, 10 to 20 energy per second). Claw works from the front or the back.
+- **Feral Cat Multi-Target:** not from the guide (Cat Form has no AoE ability in Forever; Swipe is a
+  Bear ability). Each press Rakes your target and then switches to the next enemy, so a pack ends up
+  with Rake on every mob. It moves your target on every press, even when you lack Energy, and it
+  spends no combo points.
 - **Bear Tank:** the tank guide's priorities. **Maul is not in either bear macro**: the guide says to
   Maul only with spare Rage (over 35 single target, over 50 AoE) so it never costs you Primal Bite,
   and a macro cannot read Rage. Press Maul yourself when Rage is high.

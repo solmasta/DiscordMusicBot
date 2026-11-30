@@ -15,8 +15,8 @@ local function say(msg) print("|cff33ccffForever Rotations|r: " .. msg) end
 -- Every rotation uses only abilities from the Forever class guides. A macro cannot read combo
 -- points, Rage, buff timers or how many enemies are near, so loops count casts and restart
 -- when combat ends or you change target. Macros are capped at 255 characters.
--- No AoE rotation for Feral Cat (Swipe is a Bear ability in Forever) or Assassination (the
--- guide: no AoE; play Combat for cleave).
+-- No AoE rotation for Assassination (the guide: no AoE; play Combat for cleave). Feral Cat has
+-- no AoE ability in Forever (Swipe is a Bear ability), so its pack rotation spreads Rake instead.
 local PRESETS = {
     ------------------------------------------------------------------ FERAL CAT
     -- Rake, Claw, Claw, Rip (Rip at 3 combo points). Won a six-loop simulation on Rake/Rip
@@ -28,6 +28,18 @@ local PRESETS = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/castsequence reset=combat/target Rake, Claw, Claw, Rip",
+    } },
+    -- MULTI-TARGET (not from the guide; Cat Form has no AoE ability in Forever): Rake the target,
+    -- then switch to the next enemy, so repeated presses put a Rake bleed on every mob in a pack.
+    -- Each press moves your target, even when there is not enough Energy to Rake, and combo points
+    -- stay on the mob you left, so this spends nothing: it only spreads bleeds.
+    { name = "Druid - Feral Cat MULTI (Rake spread)", group = "cat", profile = "Multi-Target",
+      title = "Feral Cat - Multi-Target", desc = "Rakes each enemy in turn; switches target every press.",
+      icon = "Rake", track = { "Rake" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/cast Rake",
+        "/targetenemy",
     } },
     ------------------------------------------------------------------ BEAR TANK
     -- Tank guide single target: Primal Bite whenever available, keep Lacerate stacked, fill with
