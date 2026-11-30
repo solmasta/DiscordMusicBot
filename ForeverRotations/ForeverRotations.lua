@@ -24,6 +24,7 @@ local PRESETS = {
     -- and Faerie Fire are left out (they could shift you out of Cat Form).
     { name = "Druid - Feral Cat ALL-IN-ONE (no mods)", group = "cat", profile = "Single Target",
       title = "Feral Cat - Single Target", desc = "Rake, Claw, Claw, Rip. Best bleed uptime.",
+      howto = "Cat Form, one target, from the front or behind. Press it every time it is ready; tapping fast is fine. Restarts at Rake when you change target or leave combat.",
       icon = "Rake", track = { "Rake", "Rip" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
@@ -35,6 +36,7 @@ local PRESETS = {
     -- stay on the mob you left, so this spends nothing: it only spreads bleeds.
     { name = "Druid - Feral Cat MULTI (Rake spread)", group = "cat", profile = "Multi-Target",
       title = "Feral Cat - Multi-Target", desc = "Rakes each enemy in turn; switches target every press.",
+      howto = "Cat Form, 2+ enemies. Each press Rakes your target and moves to the next one, so every mob bleeds. Spends no combo points: switch to Single Target to finish one off.",
       icon = "Rake", track = { "Rake" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
@@ -47,6 +49,7 @@ local PRESETS = {
     -- costs you Primal Bite, and a macro cannot read Rage. Press Maul yourself when Rage is high.
     { name = "Druid - Bear Tank ALL-IN-ONE (no mods)", group = "bear", profile = "Single Target",
       title = "Bear Tank - Single Target", desc = "Primal Bite on cooldown, Lacerate.",
+      howto = "Bear Form, tanking one target. Press steadily: Primal Bite when ready, otherwise Lacerate. Press Maul yourself when Rage is high; Growl and defensives stay on their own keys.",
       icon = "Lacerate", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
@@ -57,6 +60,7 @@ local PRESETS = {
     -- damage and threat. Loop: Lacerate, then three Swipes. No Maul (same Rage reason).
     { name = "Druid - Bear Tank AOE", group = "bear", profile = "AoE",
       title = "Bear Tank - AoE", desc = "Primal Bite on cooldown, Lacerate + 3 Swipes.",
+      howto = "Bear Form, tanking a pack. Primal Bite when ready, then Lacerate and three Swipes. Growl or Challenging Roar yourself when a mob runs at someone else.",
       icon = "Swipe", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
@@ -69,6 +73,7 @@ local PRESETS = {
     -- 8 casts (about two Wrath/Starfire cycles). A missed Wrath cannot be seen by a macro.
     { name = "Druid - Balance ALL-IN-ONE (no mods)", group = "balance", profile = "Single Target",
       title = "Balance - Single Target", desc = "Wrath, both DoTs, Starfire x2, Wrath, Starfire x2.",
+      howto = "Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps both DoTs up and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.",
       icon = "Wrath", track = { "Insect Swarm", "Moonfire" }, lines = {
         "/targetenemy [noharm][dead]",
         "/castsequence reset=combat/target Wrath, Insect Swarm, Moonfire, Starfire, Starfire, Wrath, Starfire, Starfire",
@@ -77,6 +82,7 @@ local PRESETS = {
     -- MOUSE POINTER ([@cursor]); it will not re-cast while Hurricane is already channelling.
     { name = "Druid - Balance AOE", group = "balance", profile = "AoE",
       title = "Balance - AoE", desc = "Hurricane at your cursor. 5+ enemies or trash.",
+      howto = "5+ enemies or trash. Point your mouse at the pack and press: Hurricane lands there. Pressing again while it channels does nothing, so it won't cancel itself.",
       icon = "Hurricane", track = { "Insect Swarm", "Moonfire" }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [nochanneling:Hurricane,@cursor] Hurricane",
@@ -87,6 +93,7 @@ local PRESETS = {
     -- point): Slice and Dice up 48 / 73 / 94% at 10 / 15 / 20 energy/s while spending on Eviscerate.
     { name = "Rogue - Combat ALL-IN-ONE (no mods)", group = "rogue", profile = "Single Target",
       title = "Combat - Single Target", desc = "Shank on cooldown; Sinister Strike, SnD, Eviscerate.",
+      howto = "One target. Press every time it is ready: Shank when ready, Sinister Strikes, Slice and Dice, Eviscerate. Kick, Cold Blood and Adrenaline Rush stay on their own keys.",
       icon = "Sinister Strike", track = { "buff:Slice and Dice" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
@@ -97,6 +104,7 @@ local PRESETS = {
     -- rotation. Blade Flurry is used as soon as it is ready in combat (off the global cooldown).
     { name = "Rogue - Combat AOE", group = "rogue", profile = "AoE",
       title = "Combat - AoE (Blade Flurry)", desc = "Blade Flurry on cooldown + the single-target loop.",
+      howto = "2+ enemies standing together. Same as Single Target, plus Blade Flurry whenever it is ready so your hits also strike a second enemy.",
       icon = "Blade Flurry", track = { "buff:Slice and Dice" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
@@ -111,6 +119,7 @@ local PRESETS = {
     -- in the macro (the guide saves it for a full 5-point Eviscerate).
     { name = "Rogue - Assassination ALL-IN-ONE (no mods)", group = "assassination", profile = "Single Target",
       title = "Assassination - Single Target", desc = "Shank on cooldown; Mutilate, SnD, Eviscerate.",
+      howto = "One target. Press every time it is ready: Shank when ready, Mutilate, Slice and Dice, Eviscerate. Press Cold Blood yourself before a 5-point Eviscerate.",
       icon = "Mutilate", track = { "buff:Slice and Dice" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",

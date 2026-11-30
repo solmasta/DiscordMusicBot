@@ -5,7 +5,7 @@
 local _, WF = ...
 
 local win, previewScroll, preview, meter, meterBar, hdrIcon, hdrName, hdrDesc, hdrStatus, statusMsg, fastBox, bleedBox
-local engineBox, listContent, keyBtn
+local engineBox, listContent, keyBtn, howText
 local capturing = false
 local rows, listObjs = {}, {}
 local selected = nil          -- preset table
@@ -77,6 +77,11 @@ local function refreshUI()
     if fastBox and WF.fastOn then fastBox:SetChecked(WF.fastOn() and true or false) end
     if bleedBox then bleedBox:SetChecked(not db().bleedsHidden) end
     if not selected then return end
+    if howText then
+        howText:SetText(selected.howto or (selected.custom and
+            "Your own sequence: each press runs the next step. Change it with Edit; the README explains the format."
+            or "Press it every time it is ready."))
+    end
     hdrIcon:SetTexture(WF.iconOrFallback(selected.icon or "", selected.group))
     hdrName:SetText(selected.title or selected.name)
     hdrDesc:SetText(selected.desc or "")
@@ -164,7 +169,7 @@ local function buildList(content)
                 r.badge = r:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
                 r.badge:SetPoint("RIGHT", -8, 0); r.badge:SetText("|cff55ff55ACTIVE|r"); r.badge:Hide()
                 r:SetScript("OnClick", function(self) choose(self.preset) end)
-                tip(r, (p.title or p.name) .. "\n" .. (p.desc or "") .. "\n\nClick to put it on your macro.")
+                tip(r, (p.title or p.name) .. "\n" .. (p.desc or "") .. (p.howto and ("\n\n" .. p.howto) or "") .. "\n\nClick to make it active.")
                 rows[#rows + 1] = r
                 listObjs[#listObjs + 1] = r
                 y = y + ROW_H
@@ -308,7 +313,7 @@ StaticPopupDialogs["FOREVERROTATIONS_DELETE"] = {
 ----------------------------------------------------------------------
 local function buildWindow()
     win = CreateFrame("Frame", "ForeverRotationsUI", UIParent, "BasicFrameTemplateWithInset")
-    win:SetSize(400, 662)
+    win:SetSize(400, 732)
     local pos = db().winPos
     if pos then win:SetPoint(pos[1], UIParent, pos[2], pos[3], pos[4]) else win:SetPoint("CENTER") end
     win:SetMovable(true); win:EnableMouse(true); win:SetClampedToScreen(true)
@@ -377,15 +382,21 @@ local function buildWindow()
         tip(b, a[2])
     end
 
+    -- how to use the selected rotation
+    heading("How to use", -362)
+    howText = win:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    howText:SetPoint("TOPLEFT", 16, -382); howText:SetWidth(368); howText:SetJustifyH("LEFT")
+    howText:SetJustifyV("TOP"); howText:SetHeight(48); howText:SetSpacing(2)
+
     -- macro text
-    heading("Macro", -364)
+    heading("Macro", -434)
     meter = win:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    meter:SetPoint("TOPRIGHT", -18, -366)
+    meter:SetPoint("TOPRIGHT", -18, -436)
     local bg = win:CreateTexture(nil, "BACKGROUND")
     bg:SetColorTexture(0, 0, 0, 0.55)
-    bg:SetPoint("TOPLEFT", 14, -382); bg:SetSize(372, 104)
+    bg:SetPoint("TOPLEFT", 14, -452); bg:SetSize(372, 104)
     previewScroll = CreateFrame("ScrollFrame", "ForeverRotationsPreview", win, "UIPanelScrollFrameTemplate")
-    previewScroll:SetPoint("TOPLEFT", 18, -386); previewScroll:SetSize(340, 94)
+    previewScroll:SetPoint("TOPLEFT", 18, -456); previewScroll:SetSize(340, 94)
     previewScroll:SetClipsChildren(true)
     preview = CreateFrame("EditBox", nil, previewScroll)
     preview:SetMultiLine(true); preview:SetAutoFocus(false)
@@ -397,28 +408,28 @@ local function buildWindow()
         if user then self:SetText(currentText) end -- read-only
     end)
     meterBar = win:CreateTexture(nil, "ARTWORK")
-    meterBar:SetHeight(3); meterBar:SetPoint("TOPLEFT", 16, -488); meterBar:SetWidth(1)
+    meterBar:SetHeight(3); meterBar:SetPoint("TOPLEFT", 16, -558); meterBar:SetWidth(1)
 
     local pick = makeButton(win, 150, 30, "Pick up macro", function()
         if WF.pickup() then setStatus("Click an action bar slot to drop it.") end
     end)
-    pick:SetPoint("TOPLEFT", 14, -498)
+    pick:SetPoint("TOPLEFT", 14, -568)
     tip(pick, "Puts the macro on your cursor for an action bar. Use a bar that does not change when you shapeshift.")
     keyBtn = makeButton(win, 150, 30, "Set key", function()
         if capturing then stopCapture() else startCapture() end
     end)
-    keyBtn:SetPoint("TOPLEFT", 168, -498)
+    keyBtn:SetPoint("TOPLEFT", 168, -568)
     tip(keyBtn, "Click, then press a key or mouse button (Shift/Ctrl/Alt allowed). The key runs your rotation in every form, no action bar needed. Esc cancels.")
     local clr = makeButton(win, 64, 30, "Clear", function() WF.clearKeys(); setStatus("Key binding cleared.") end)
-    clr:SetPoint("TOPLEFT", 322, -498)
+    clr:SetPoint("TOPLEFT", 322, -568)
     tip(clr, "Remove the key binding.")
     statusMsg = win:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    statusMsg:SetPoint("TOPLEFT", 16, -534); statusMsg:SetWidth(368); statusMsg:SetJustifyH("LEFT"); statusMsg:SetWordWrap(false)
+    statusMsg:SetPoint("TOPLEFT", 16, -604); statusMsg:SetWidth(368); statusMsg:SetJustifyH("LEFT"); statusMsg:SetWordWrap(false)
 
     -- options
-    heading("Options", -556)
+    heading("Options", -626)
     bleedBox = CreateFrame("CheckButton", nil, win, "UICheckButtonTemplate")
-    bleedBox:SetSize(24, 24); bleedBox:SetPoint("TOPLEFT", 14, -574)
+    bleedBox:SetSize(24, 24); bleedBox:SetPoint("TOPLEFT", 14, -644)
     bleedBox.text = bleedBox:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     bleedBox.text:SetPoint("LEFT", bleedBox, "RIGHT", 2, 0)
     bleedBox.text:SetText("Bleed timers on screen")
@@ -428,7 +439,7 @@ local function buildWindow()
     tip(bleedBox, "A small box showing how long your bleeds and debuffs have left on the target. Drag it to move it.")
 
     fastBox = CreateFrame("CheckButton", nil, win, "UICheckButtonTemplate")
-    fastBox:SetSize(24, 24); fastBox:SetPoint("TOPLEFT", 200, -574)
+    fastBox:SetSize(24, 24); fastBox:SetPoint("TOPLEFT", 200, -644)
     fastBox.text = fastBox:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     fastBox.text:SetPoint("LEFT", fastBox, "RIGHT", 2, 0)
     fastBox.text:SetText("Fast response")
@@ -438,7 +449,7 @@ local function buildWindow()
     tip(fastBox, "Turns on cast on key down and a 400 ms spell queue (game options, all action buttons). Untick to restore your previous settings.")
 
     engineBox = CreateFrame("CheckButton", nil, win, "UICheckButtonTemplate")
-    engineBox:SetSize(24, 24); engineBox:SetPoint("TOPLEFT", 14, -598)
+    engineBox:SetSize(24, 24); engineBox:SetPoint("TOPLEFT", 14, -668)
     engineBox.text = engineBox:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     engineBox.text:SetPoint("LEFT", engineBox, "RIGHT", 2, 0)
     engineBox.text:SetText("GSE-style sequences (untick for a plain macro)")

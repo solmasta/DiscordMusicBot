@@ -41,6 +41,18 @@ Every rotation uses only abilities from the Forever class guides.
 | **Combat Rogue** | Shank on cooldown; Sinister Strike x2, Slice and Dice, Sinister Strike x2, Eviscerate | Blade Flurry on cooldown + the single-target loop |
 | **Assassination Rogue** | Shank on cooldown; Mutilate x2, Slice and Dice, Mutilate x2, Eviscerate | none: the guide says Assassination has no AoE |
 
+How to use each rotation (the window shows the same text under **How to use** when you select one):
+
+- **Feral Cat - Single Target:** Cat Form, one target, from the front or behind. Press it every time it is ready; tapping fast is fine. Restarts at Rake when you change target or leave combat.
+- **Feral Cat - Multi-Target:** Cat Form, 2+ enemies. Each press Rakes your target and moves to the next one, so every mob bleeds. Spends no combo points: switch to Single Target to finish one off.
+- **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Primal Bite when ready, otherwise Lacerate. Press Maul yourself when Rage is high; Growl and defensives stay on their own keys.
+- **Bear Tank - AoE:** Bear Form, tanking a pack. Primal Bite when ready, then Lacerate and three Swipes. Growl or Challenging Roar yourself when a mob runs at someone else.
+- **Balance - Single Target:** Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps both DoTs up and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.
+- **Balance - AoE:** 5+ enemies or trash. Point your mouse at the pack and press: Hurricane lands there. Pressing again while it channels does nothing, so it won't cancel itself.
+- **Combat - Single Target:** One target. Press every time it is ready: Shank when ready, Sinister Strikes, Slice and Dice, Eviscerate. Kick, Cold Blood and Adrenaline Rush stay on their own keys.
+- **Combat - AoE (Blade Flurry):** 2+ enemies standing together. Same as Single Target, plus Blade Flurry whenever it is ready so your hits also strike a second enemy.
+- **Assassination - Single Target:** One target. Press every time it is ready: Shank when ready, Mutilate, Slice and Dice, Eviscerate. Press Cold Blood yourself before a 5-point Eviscerate.
+
 How they were chosen:
 
 - **Feral Cat:** the loop with the best Rake and Rip uptime in a simulation of six loops (assumed
