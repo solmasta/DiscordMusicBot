@@ -79,12 +79,13 @@ WoWForeverPresets = {
               chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"),
               "Shifting Power",
           } },
-        { name = "Feral filler (Forever)", fn = "sequential", reset = "combat/target",
+        -- Fillers build combo points, then Ferocious Bite spends them (falls back to filler).
+        { name = "Feral filler + finisher (Forever)", fn = "sequential", reset = "combat/target",
           pre = "/cast [noform:3] Cat Form", keypress = "/startattack", post = "",
-          steps = { chain("Shred", "Claw") } },
-        { name = "Feral finisher (Forever)", fn = "sequential", reset = "combat/target",
-          pre = "/cast [noform:3] Cat Form", keypress = "/startattack", post = "",
-          steps = { chain("Ferocious Bite", "Shred", "Claw") } },
+          steps = {
+              chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"),
+              chain("Ferocious Bite", "Shred", "Claw"),
+          } },
     },
     DEMONHUNTER = {
         { name = "Havoc", fn = "sequential", reset = "combat/target", pre = "", keypress = "/startattack", post = "",
