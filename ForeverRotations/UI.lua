@@ -62,7 +62,7 @@ local function refreshUI()
     if fastBox and WF.fastOn then fastBox:SetChecked(WF.fastOn() and true or false) end
     if bleedBox then bleedBox:SetChecked(not db().bleedsHidden) end
     if not selected then return end
-    hdrIcon:SetTexture(WF.iconFor(selected.icon or ""))
+    hdrIcon:SetTexture(WF.iconOrFallback(selected.icon or "", selected.group))
     hdrName:SetText(selected.title or selected.name)
     hdrDesc:SetText(selected.desc or "")
     hdrStatus:SetText(isActive(selected) and "|cff55ff55Active on your macro|r"
@@ -122,7 +122,7 @@ local function buildList(content)
                 r:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
                 local icon = r:CreateTexture(nil, "ARTWORK")
                 icon:SetSize(32, 32); icon:SetPoint("LEFT", 4, 0)
-                icon:SetTexture(WF.iconFor(p.icon or "")); icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+                icon:SetTexture(WF.iconOrFallback(p.icon or "", p.group)); icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
                 local t = r:CreateFontString(nil, "OVERLAY", "GameFontNormal")
                 t:SetPoint("TOPLEFT", icon, "TOPRIGHT", 8, -1); t:SetWidth(LIST_W - 110); t:SetJustifyH("LEFT"); t:SetWordWrap(false); t:SetText(p.title or p.name)
                 local d = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -289,7 +289,7 @@ local function buildMinimap()
     border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
     local icon = mm:CreateTexture(nil, "BACKGROUND")
     icon:SetSize(20, 20); icon:SetPoint("CENTER", 0, 1)
-    icon:SetTexture(WF.iconFor and WF.iconFor("Rake") or 134400)
+    icon:SetTexture(WF.iconOrFallback("Rake", "cat"))
     icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
 
     mm:SetScript("OnClick", function(_, button)

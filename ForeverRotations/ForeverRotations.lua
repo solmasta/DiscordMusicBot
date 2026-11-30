@@ -227,8 +227,9 @@ local PRESETS = {
 }
 
 local function build(p)
+    -- No #showtooltip line: for a spell this character has not learned it shows the "?" icon
+    -- on the action bar. The macro's own icon (set in applyPreset) is used instead.
     local body = {}
-    if p.icon and p.tooltip ~= false then body[1] = "#showtooltip " .. p.icon end
     for _, l in ipairs(p.lines) do body[#body + 1] = l end
     local text = table.concat(body, "\n")
     return text
@@ -246,6 +247,30 @@ local function iconFor(name)
     return 134400
 end
 
+-- iconFor() only finds spells this character has learned. For everything shown to the player
+-- (rotation cards, macro icon, minimap, timers) fall back to a fixed icon for the spell, then
+-- to a form icon, so nothing shows the "?" icon just because a spell is not learned yet.
+local SPELL_ICONS = {
+    ["Rake"] = "Ability_Druid_Disembowel", ["Rip"] = "Ability_GhoulFrenzy",
+    ["Shred"] = "Spell_Shadow_VampiricAura", ["Claw"] = "Ability_Druid_Rake",
+    ["Ferocious Bite"] = "Ability_Druid_FerociousBite", ["Maul"] = "Ability_Druid_Maul",
+    ["Swipe"] = "INV_Misc_MonsterClaw_03", ["Lacerate"] = "Ability_Druid_Lacerate",
+    ["Growl"] = "Ability_Physical_Taunt", ["Demoralizing Roar"] = "Ability_Druid_DemoralizingRoar",
+    ["Wrath"] = "Spell_Nature_AbolishMagic", ["Starfire"] = "Spell_Arcane_StarFire",
+    ["Moonfire"] = "Spell_Nature_StarFall", ["Insect Swarm"] = "Spell_Nature_InsectSwarm",
+    ["Hurricane"] = "Spell_Nature_Cyclone", ["Faerie Fire"] = "Spell_Nature_FaerieFire",
+}
+local GROUP_ICONS = {
+    cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
+}
+local function iconOrFallback(name, group)
+    local id = iconFor(name or "")
+    if id ~= 134400 then return id end
+    local path = SPELL_ICONS[name or ""] or GROUP_ICONS[group or ""]
+    if path then return "Interface\\Icons\\" .. path end
+    return 134400
+end
+
 -- Create or update the macro, then put it on the cursor.
 local function applyPreset(p, pickup, quiet)
     if InCombatLockdown() then say("can't edit macros in combat.") return false end
@@ -254,7 +279,7 @@ local function applyPreset(p, pickup, quiet)
         say(("|cffff5555too long:|r %d characters (limit %d). Macro not changed."):format(#text, MAX))
         return false
     end
-    local icon = iconFor(p.icon or "")
+    local icon = iconOrFallback(p.icon or "", p.group)
     local idx = GetMacroIndexByName(MACRO_NAME)
     if idx == 0 then
         local ok = pcall(CreateMacro, MACRO_NAME, icon, text, true)
@@ -289,6 +314,7 @@ end
 -- Shared with UI.lua
 WF.presets, WF.build, WF.applyPreset = PRESETS, build, applyPreset
 WF.pickup, WF.iconFor, WF.say = pickupMacro, iconFor, say
+WF.iconOrFallback = iconOrFallback
 WF.macroName = MACRO_NAME
 
 

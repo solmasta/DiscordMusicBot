@@ -95,7 +95,7 @@ function WF.setTracked(list)
         local y = -4 - (i - 1) * ROW_H
         r.spell = spell
         r.icon:ClearAllPoints(); r.icon:SetPoint("TOPLEFT", 4, y)
-        r.icon:SetTexture(WF.iconFor and WF.iconFor(spell) or 134400)
+        r.icon:SetTexture(WF.iconOrFallback and WF.iconOrFallback(spell) or 134400)
         r.back:ClearAllPoints(); r.back:SetPoint("TOPLEFT", 26, y - 2)
         r.fill:ClearAllPoints(); r.fill:SetPoint("TOPLEFT", 26, y - 2)
         r.name:ClearAllPoints(); r.name:SetPoint("TOPLEFT", 30, y - 3); r.name:SetText(spell)
