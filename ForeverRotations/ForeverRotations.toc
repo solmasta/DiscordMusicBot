@@ -2,7 +2,7 @@
 ## Title: Forever Rotations
 ## Notes: One-button Feral Druid (cat and bear) rotation macros for WoW: Forever. Plain game macros, no hidden code.
 ## Author: solmasta
-## Version: 2.2.0
+## Version: 2.2.1
 ## IconTexture: Interface\Icons\Ability_Druid_Disembowel
 ## Category: Combat
 ## SavedVariables: ForeverRotationsDB

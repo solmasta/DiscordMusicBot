@@ -22,7 +22,6 @@ local PRESETS = {
         "/use [combat] 13",
         "/use [combat] 14",
         "/castsequence reset=combat/target Rake, Claw, Claw, Rip",
-        "/cast [harm,combat] Shifting Power",
         "/cast [harm,combat] Faerie Fire",
     } },
     -- ONE BUTTON, no modifier keys, front or back (Claw works everywhere), built for
@@ -34,7 +33,7 @@ local PRESETS = {
     -- A macro can't read combo points or debuff timers, so this counts casts: a
     -- dodged Claw can leave you at 4 (resets on combat end / target change).
     -- When the next step can't be cast yet (usually low Energy) it falls through to
-    -- Shifting Power (+40 Energy), then Faerie Fire as a free filler: no idle GCDs.
+    -- Faerie Fire as a filler. (Shifting Power is removed for now: it may shift you out of form.)
     -- (No #showtooltip line, to stay under the 255-character limit.)
     { name = "Druid - Feral Cat ONE BUTTON (Rip at 5 combo, front+rear)", group = "cat", title = "Feral Cat - One Button", desc = "Rake, 4 Claw, Rip, 5 Claw, Bite. Spends at 5 combo.",
       icon = "Rake", tooltip = false, track = { "Rake", "Rip", "Faerie Fire" }, lines = {
@@ -43,7 +42,6 @@ local PRESETS = {
         "/use [combat] 13",
         "/use [combat] 14",
         "/castsequence reset=combat/target Rake, Claw, Claw, Claw, Claw, Rip, Claw, Claw, Claw, Claw, Claw, Ferocious Bite",
-        "/cast [harm,combat] Shifting Power",
         "/cast [harm,combat] Faerie Fire",
     } },
     -- Works from the front AND the back: the game itself picks Shred (behind) or Claw

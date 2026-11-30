@@ -36,7 +36,7 @@ your main action bar, so put the macro on a bar that does not change with forms.
 
 The cat rotations also target the nearest enemy, keep auto-attack on and use both trinkets
 in combat. When the next cat step cannot be cast yet (usually low Energy), rotations 1 and 2
-fall through to Shifting Power, then Faerie Fire.
+fall through to Faerie Fire. (Shifting Power is left out for now.)
 
 `/castsequence` only moves on when a cast succeeds, so the cat loops wait for Energy by
 themselves. A macro cannot read combo points, so the loops count casts: a dodged or missed
