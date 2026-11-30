@@ -74,7 +74,15 @@ cannot see it, so a miss shifts the cycle (it restarts on combat end or a new ta
 |---|---|
 | **Balance - All-in-One** | No keys: Wrath, Insect Swarm, Moonfire, Starfire x2, Wrath, Starfire x2, repeat. |
 | **Balance - Uptime** | Same loop, plus the Shift / Alt / Ctrl keys above. |
+| **Balance - AoE** | Hurricane at your mouse pointer (5+ enemies, or trash that dies before DoTs finish). Won't re-cast while channelling. |
 | **Balance - Mana Saver** | Insect Swarm, then Wrath only. The guide's answer to running low on mana (Moonfire is your most expensive spell). |
+
+**Balance AoE:** with 5 or more enemies the guide says to channel Hurricane; the AoE rotation does that
+at your cursor, so keep the pointer over the pack (`[@cursor]` placement needs a client that supports
+it). For up to four enemies the guide spreads Insect Swarm then Moonfire onto each target and attacks
+one main target. A macro cannot count enemies or track which target has your DoTs, so do that by
+hand: Tab to a target, hold Shift (Insect Swarm), then Alt (Moonfire), and run **Balance - Uptime** on
+your main target.
 
 There is no Threat or High Damage Balance rotation: the guide gives one damage cycle and a mana
 saver, and casters do not tank. Shift into Moonkin Form yourself.

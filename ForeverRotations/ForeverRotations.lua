@@ -195,6 +195,22 @@ local PRESETS = {
         "/cast [mod:ctrl] Starfire",
         "/castsequence [nomod] reset=combat/target Wrath, Insect Swarm, Moonfire, Starfire, Starfire, Wrath, Starfire, Starfire",
     } },
+    -- AOE (guide AoE tab): with five or more enemies, or on trash that dies before DoTs finish,
+    -- channel Hurricane. Plain press = Hurricane at your MOUSE POINTER ([@cursor]; keep the cursor
+    -- over the pack), and it will not re-cast while Hurricane is already channelling, so extra
+    -- presses cannot cancel it. For up to four enemies the guide spreads Insect Swarm then
+    -- Moonfire on each target and attacks one main target: use the keys for that (Tab to a target,
+    -- Shift = Insect Swarm, Alt = Moonfire) and the Balance Uptime rotation on the main target.
+    -- A macro cannot count enemies or track which target has your DoTs.
+    { name = "Druid - Balance AOE", group = "balance", profile = "AoE",
+      title = "Balance - AoE", desc = "Hurricane at your cursor. 5+ enemies or trash.",
+      icon = "Hurricane", tooltip = false, track = { "Insect Swarm", "Moonfire" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/cast [mod:shift] Insect Swarm",
+        "/cast [mod:alt] Moonfire",
+        "/cast [mod:ctrl] Starfire",
+        "/cast [nomod,nochanneling:Hurricane,@cursor] Hurricane",
+    } },
     -- MANA SAVER: the guide says Moonfire is your most expensive spell and that chain-casting
     -- Wrath is the answer to running low on mana. Insect Swarm, then Wrath only (about 14s of
     -- Wrath per Swarm); Moonfire is left to the Alt key. Use it while waiting on a rune, potion
