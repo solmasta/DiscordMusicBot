@@ -469,7 +469,9 @@ SlashCmdList.WOWFOREVER = function(input)
         end
         return
     elseif cmd == "debug" then
-        db.debug = not db.debug
+        if rest == "on" then db.debug = true
+        elseif rest == "off" then db.debug = false
+        else db.debug = not db.debug end
         say("debug " .. (db.debug and "on: each press prints its click type and step" or "off"))
         return
     elseif cmd == "refresh" or cmd == "reload" then
@@ -554,6 +556,7 @@ local function init()
         db.active = s
     end
     db.spells, db.mode, db.reset = nil, nil, nil
+    db.debug = false -- debug never persists across sessions
     fillDefaults(db.active)
     updateClicks()
     apply()
