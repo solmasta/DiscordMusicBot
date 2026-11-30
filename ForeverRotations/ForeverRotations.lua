@@ -193,6 +193,22 @@ local PRESETS = {
         "/castsequence reset=combat Summon Hawk, Summon Hawk, Arcane Shot",
         "/cast Aimed Shot",
     } },
+    -- AoE (guide AoE priority, same as Marksmanship plus Bestial Wrath): Hunter's Mark on your
+    -- target, Rapid Fire and Bestial Wrath when ready, Multi-Shot, otherwise Volley at your MOUSE
+    -- POINTER for its full duration. Every line is guarded with [nochanneling] so a press never cuts
+    -- a Volley short. Explosive Trap is left to you (only if mana allows).
+    { name = "Hunter - Beast Mastery AOE", group = "beastmastery", profile = "AoE",
+      title = "Beast Mastery - AoE", desc = "Cooldowns, Multi-Shot when ready, else Volley at your cursor.",
+      howto = "Ranged, packs, pet out. Point your mouse at the pack and press: Hunter's Mark, Rapid Fire, Bestial Wrath and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.",
+      speed = "Tap steadily, about every 0.5 seconds. While Volley channels, presses do nothing, so it always runs its full duration.",
+      icon = "Volley", track = { "Hunter's Mark" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/castsequence [nochanneling] reset=target Hunter's Mark, null",
+        "/cast [nochanneling] Rapid Fire",
+        "/cast [nochanneling] Bestial Wrath",
+        "/cast [nochanneling] Multi-Shot",
+        "/cast [nochanneling,@cursor] Volley",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
