@@ -224,6 +224,15 @@ local function iconOrFallback(name, group)
     return 134400
 end
 
+-- The macro's own icon. The macro functions want a spell icon ID or an icon *name*
+-- ("Ability_Druid_Disembowel"), not a full "Interface\\Icons\\..." path: a path gave a blank icon
+-- for any rotation whose spell this character has not learned.
+local function macroIcon(name, group)
+    local id = iconFor(name or "")
+    if id ~= 134400 then return id end
+    return SPELL_ICONS[name or ""] or GROUP_ICONS[group or ""] or 134400
+end
+
 -- Create or update the macro, then put it on the cursor.
 local function applyPreset(p, pickup, quiet)
     if InCombatLockdown() then say("can't edit macros in combat.") return false end
@@ -241,7 +250,7 @@ local function applyPreset(p, pickup, quiet)
             return false
         end
     end
-    local icon = iconOrFallback(p.icon or "", p.group)
+    local icon = macroIcon(p.icon or "", p.group)
     local idx = GetMacroIndexByName(MACRO_NAME)
     if idx == 0 then
         local ok = pcall(CreateMacro, MACRO_NAME, icon, text, true)
