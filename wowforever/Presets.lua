@@ -82,15 +82,18 @@ WoWForeverPresets = {
         -- have no live hostile target, auto-attack, and fire trinkets, Berserk and
         -- Tiger's Fury when ready in combat, and Skull Bash (interrupt) while Shift is held. Macros can't read combo points, so the
         -- finishers at 3 points (Rip) count presses (3 builders = 3 points); /forever reset
-        -- if a failed cast drifts the count.
+        -- if a failed cast drifts the count. Mangle (Cat) is a bleed-boosting builder; Rake/Mangle
+        -- also give combo points, so Rip lands on the 5th press after a Rip.
         { name = "Feral Cat - ST + AoE (Forever)", fn = "sequential", reset = "combat/target",
           pre = "/cast [noform:3] Cat Form", keypress = CAT_KEYPRESS, post = "",
           steps = {
               chain("[combat] Faerie Fire (Feral)", "Shred", "Claw"),
               chain("[mod:ctrl] Thrash", "Rake", CAT_BUILD),
-              CAT_BUILD, CAT_BUILD, CAT_BUILD,
+              chain("Mangle (Cat)", CAT_BUILD),
+              CAT_BUILD,
               chain("Rip", CAT_BUILD),
-              CAT_BUILD, CAT_BUILD, CAT_BUILD,
+              CAT_BUILD, CAT_BUILD,
+              chain("Mangle (Cat)", CAT_BUILD),
               chain("Rip", CAT_BUILD),
               chain("Shifting Power", CAT_BUILD),
           } },
