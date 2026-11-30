@@ -23,10 +23,8 @@ Feral Cat FRONT+REAR (preset 2): one macro for either position. Plain press = Sh
 from behind, Claw from the front (the game falls through automatically). Hold Shift for
 Rake, Alt for Rip, Ctrl for Ferocious Bite, so you spend combo points when you choose.
 
-Feral Cat sequence presets: use the "in front" presets (Claw) unless you are always behind the target;
-Shred only works from behind and a `/castsequence` waits on it. Hold Alt for Ferocious
-Bite. The macros never shapeshift for you. Druid forms swap your main action bar, so use
-a key bind or a bar that doesn't change with forms.
+The macros never shapeshift for you. Druid forms swap your main action bar, so use a key bind
+or a bar that doesn't change with forms.
 
 Only presets built from Forever's published ability lists are included (currently Feral
 Druid cat). More classes get added once their Forever ability list is verified. Macros are

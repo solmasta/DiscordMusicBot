@@ -10,20 +10,6 @@ local function say(msg) print("|cff33ccffWoW Forever|r: " .. msg) end
 
 -- Presets: each is a list of macro lines. castsequence advances only when the
 -- cast succeeds, so it waits for Energy by itself.
-local CAT_COMMON = {
-    "/targetenemy [noharm][dead]",
-    "/use [combat] 13",
-    "/use [combat] 14",
-    "/cast [mod:alt,harm] Ferocious Bite",
-}
-local function cat(builder, full)
-    local l = {}
-    if full then for _, x in ipairs(CAT_COMMON) do l[#l + 1] = x end end
-    l[#l + 1] = ("/castsequence reset=combat/target Rake, %s, %s, Rip, %s, %s, %s, Rip")
-        :format(builder, builder, builder, builder, builder)
-    return l
-end
-
 local PRESETS = {
     -- ONE BUTTON, no modifier keys, works from the front or the back (Claw works
     -- everywhere). Rake gives a combo point, so Rake + 4 Claws = 5, then Rip; after
@@ -54,12 +40,6 @@ local PRESETS = {
         "/cast [harm] Shred",
         "/cast [harm] Claw",
     } },
-    -- Minimal = only the spell sequence (use this to test: if you still leave cat form
-    -- with it, one of Rake/Shred/Claw/Rip is the cause; if not, an extra line is).
-    { name = "Druid - Feral Cat MINIMAL (behind target)", icon = "Rake", lines = cat("Shred", false) },
-    { name = "Druid - Feral Cat MINIMAL (in front)",      icon = "Rake", lines = cat("Claw", false) },
-    { name = "Druid - Feral Cat FULL (behind target)", icon = "Rake", lines = cat("Shred", true) },
-    { name = "Druid - Feral Cat FULL (in front)",      icon = "Rake", lines = cat("Claw", true) },
 }
 
 local function build(p)
