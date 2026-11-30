@@ -55,6 +55,68 @@ local function show()
     end
 end
 
+-- Presets ---------------------------------------------------------------
+local function presetList(all)
+    local list = {}
+    local _, class = UnitClass("player")
+    local classes = {}
+    if all then
+        for c in pairs(WoWForeverPresets) do classes[#classes + 1] = c end
+        table.sort(classes)
+    else
+        classes[1] = class
+    end
+    for _, c in ipairs(classes) do
+        for _, p in ipairs(WoWForeverPresets[c] or {}) do
+            list[#list + 1] = { class = c, preset = p, label = c:sub(1, 1) .. c:sub(2):lower() .. " " .. p.name }
+        end
+    end
+    return list
+end
+
+local function loadPreset(entry)
+    db.mode = entry.preset.mode
+    db.spells = { unpack(entry.preset.spells) }
+    apply()
+    say("loaded preset: " .. entry.label)
+    show()
+end
+
+local function findPreset(query)
+    local list = presetList(true)
+    local n = tonumber(query)
+    local mine = presetList(false)
+    if n and mine[n] then return mine[n] end
+    query = query:lower()
+    for _, e in ipairs(mine) do if e.label:lower():find(query, 1, true) then return e end end
+    for _, e in ipairs(list) do if e.label:lower():find(query, 1, true) then return e end end
+end
+
+local ui
+local function toggleUI()
+    if ui then ui:SetShown(not ui:IsShown()) return end
+    ui = CreateFrame("Frame", "WoWForeverUI", UIParent, "BasicFrameTemplateWithInset")
+    ui:SetSize(260, 60 + 28 * math.max(1, #presetList(false)))
+    ui:SetPoint("CENTER")
+    ui:SetMovable(true); ui:EnableMouse(true)
+    ui:RegisterForDrag("LeftButton")
+    ui:SetScript("OnDragStart", ui.StartMoving)
+    ui:SetScript("OnDragStop", ui.StopMovingOrSizing)
+    ui.TitleText:SetText("WoW Forever Presets")
+    local mine = presetList(false)
+    if #mine == 0 then
+        local t = ui:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+        t:SetPoint("TOP", 0, -40); t:SetText("No presets for your class.")
+    end
+    for i, e in ipairs(mine) do
+        local b = CreateFrame("Button", nil, ui, "UIPanelButtonTemplate")
+        b:SetSize(220, 24)
+        b:SetPoint("TOP", 0, -30 - (i - 1) * 28)
+        b:SetText(e.label)
+        b:SetScript("OnClick", function() loadPreset(e) end)
+    end
+end
+
 local function help()
     say("commands:")
     print("  /forever set Spell A, Spell B, [@focus] Spell C  - replace list")
@@ -63,6 +125,8 @@ local function help()
     print("  /forever clear            - empty the list")
     print("  /forever mode priority|sequence")
     print("  /forever reset <rule>     - castsequence reset (e.g. combat/target)")
+    print("  /forever ui               - pick a preset for your class")
+    print("  /forever presets [all]    - list presets; /forever preset <# or name> loads one")
     print("  /forever show             - list spells and the generated macro")
     print("  Bind with a macro:  /click " .. BUTTON_NAME)
 end
@@ -93,6 +157,15 @@ SlashCmdList.WOWFOREVER = function(input)
         db.mode = rest
     elseif cmd == "reset" and rest ~= "" then
         db.reset = rest
+    elseif cmd == "ui" then
+        toggleUI() return
+    elseif cmd == "presets" then
+        for i, e in ipairs(presetList(rest == "all")) do print(("  %d. %s"):format(i, e.label)) end
+        return
+    elseif cmd == "preset" then
+        local e = findPreset(rest)
+        if e then loadPreset(e) else say("no such preset; try /forever presets") end
+        return
     elseif cmd == "show" or cmd == "" then
         show() return
     else
