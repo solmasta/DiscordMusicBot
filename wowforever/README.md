@@ -1,25 +1,22 @@
-# WoW Forever - Rotation Macro (simple version)
+# WoW Forever - Rotation Macro
 
 Builds one normal game macro (`WFRotation`) from a preset. No hidden buttons or
 secure code: the macro is plain `/castsequence` and `/cast` lines.
 
 Install: copy this folder to `Interface/AddOns/WoWForever`.
 
-```
-/forever list            show presets
-/forever 1               set the macro to preset 1 and pick it up
-/forever feral           or by name (partial names work)
-/forever bind F          bind a key to the macro (works in every shapeshift form)
-/forever show            print the macro text
-```
+- Click the **minimap button** (drag it to move it) or type `/forever` to open the window.
+- Pick a rotation, click **Apply to macro**, then **Pick up macro** and drop it on an
+  action bar slot - or type a key in the box and click **Bind** (works in every form).
 
-The macro refreshes itself from the last preset you chose each time you log in or zone.
+Slash commands: `/forever list`, `/forever <number or name>`, `/forever macro`,
+`/forever show`, `/forever bind <key>`, `/forever try <spell>`, `/forever minimap`.
 
-Feral Cat: hold Alt to cast Ferocious Bite first. The macros never shapeshift for you (no Cat/Moonkin/Shadowform lines): change form yourself.
-`/castsequence` only advances when a cast succeeds, so it waits for Energy by itself,
-and resets on combat end / target change.
+Feral Cat: use the "in front" presets (Claw) unless you are always behind the target;
+Shred only works from behind and a `/castsequence` waits on it. Hold Alt for Ferocious
+Bite. The macros never shapeshift for you. Druid forms swap your main action bar, so use
+a key bind or a bar that doesn't change with forms.
 
-Other classes' presets use Retail spell names; edit the macro in the macro window
-if a name differs on your client. Macros are limited to 255 characters.
-
-The earlier version (sequence editor, HUD, secure button) is in the git history.
+Other classes' presets use Retail spell names; edit the macro in the macro window if a
+name differs. Macros are limited to 255 characters. The macro refreshes from your last
+preset at login.

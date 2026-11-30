@@ -6,3 +6,4 @@
 ## SavedVariables: WoWForeverDB
 
 WoWForever.lua
+UI.lua

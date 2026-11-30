@@ -2,6 +2,7 @@
 -- puts it on your cursor / a key. No hidden buttons, no secure code - the macro
 -- is plain /castsequence + /cast lines, so nothing here can get out of sync.
 
+local _, WF = ...
 local MACRO_NAME = "WFRotation"
 local MAX = 255 -- the game cuts macros at 255 characters
 
@@ -81,18 +82,18 @@ end
 
 -- Create or update the macro, then put it on the cursor.
 local function applyPreset(p, pickup)
-    if InCombatLockdown() then say("can't edit macros in combat.") return end
+    if InCombatLockdown() then say("can't edit macros in combat.") return false end
     local text = build(p)
     if #text > MAX then
         say(("|cffff5555too long:|r %d characters (limit %d). Macro not changed."):format(#text, MAX))
-        return
+        return false
     end
     local icon = iconFor(p.icon or "")
     local idx = GetMacroIndexByName(MACRO_NAME)
     if idx == 0 then
         local ok = pcall(CreateMacro, MACRO_NAME, icon, text, true)
         if not ok then ok = pcall(CreateMacro, MACRO_NAME, icon, text, false) end
-        if not ok then say("couldn't create the macro (macro slots full?).") return end
+        if not ok then say("couldn't create the macro (macro slots full?).") return false end
     else
         EditMacro(idx, nil, icon, text)
     end
@@ -102,7 +103,36 @@ local function applyPreset(p, pickup)
         PickupMacro(GetMacroIndexByName(MACRO_NAME))
         say("it's on your cursor: click an action bar slot, or use /forever bind <key>.")
     end
+    return true
 end
+
+local function pickupMacro()
+    local idx = GetMacroIndexByName(MACRO_NAME)
+    if idx == 0 then say("no macro yet: choose a preset and click Apply (or /forever list).") return false end
+    if InCombatLockdown() then say("can't pick up macros in combat.") return false end
+    PickupMacro(idx)
+    say("macro on your cursor: click a slot on an action bar that does not change with forms.")
+    return true
+end
+
+local function bindKey(key)
+    if InCombatLockdown() then say("can't change bindings in combat.") return false end
+    key = (key or ""):upper():gsub("%s+", "")
+    if key == "" then say("type a key first, e.g. F") return false end
+    if GetMacroIndexByName(MACRO_NAME) == 0 then say("choose a preset and click Apply first.") return false end
+    if SetBinding(key, "MACRO " .. MACRO_NAME) then
+        SaveBindings(GetCurrentBindingSet())
+        say(key .. " now runs the rotation (works in every form; no action bar needed).")
+        return true
+    end
+    say("couldn't bind '" .. key .. "'.")
+    return false
+end
+
+-- Shared with UI.lua
+WF.presets, WF.build, WF.applyPreset = PRESETS, build, applyPreset
+WF.pickup, WF.bindKey, WF.iconFor, WF.say = pickupMacro, bindKey, iconFor, say
+WF.macroName = MACRO_NAME
 
 local function find(q)
     local n = tonumber(q)
@@ -115,25 +145,32 @@ end
 
 local function help()
     say("commands (/forever or /wf):")
+    print("  (nothing)            - open the window")
     print("  list                 - show presets")
     print("  <number or name>     - set the macro to that preset and pick it up")
     print("  macro                - pick the macro up again")
     print("  show                 - print the macro text")
     print("  try <spell>          - make the macro a single /cast <spell> (for testing)")
     print("  bind <key>           - bind a key to the macro (e.g. /forever bind F)")
+    print("  minimap              - show/hide the minimap button")
 end
 
 SLASH_WOWFOREVER1, SLASH_WOWFOREVER2 = "/forever", "/wf"
 SlashCmdList.WOWFOREVER = function(input)
     local cmd, rest = (input or ""):match("^(%S*)%s*(.-)$")
     local lc = cmd:lower()
-    if lc == "" or lc == "help" then
+    if lc == "" or lc == "ui" then
+        if WF.toggleUI then WF.toggleUI() end
+    elseif lc == "help" then
         help()
     elseif lc == "list" then
         for i, p in ipairs(PRESETS) do print(("  %d. %s"):format(i, p.name)) end
     elseif lc == "macro" then
-        local idx = GetMacroIndexByName(MACRO_NAME)
-        if idx == 0 then say("no macro yet: choose a preset first (/forever list).") else PickupMacro(idx) end
+        pickupMacro()
+    elseif lc == "minimap" then
+        WoWForeverDB.minimapHidden = not WoWForeverDB.minimapHidden
+        if WF.updateMinimap then WF.updateMinimap() end
+        say("minimap button " .. (WoWForeverDB.minimapHidden and "hidden" or "shown") .. ".")
     elseif lc == "show" then
         local idx = GetMacroIndexByName(MACRO_NAME)
         if idx == 0 then say("no macro yet.") else
@@ -141,19 +178,10 @@ SlashCmdList.WOWFOREVER = function(input)
             print(body)
         end
     elseif lc == "try" then
-        -- one-spell test macro: /forever try Rake
         if rest == "" then say("usage: /forever try <spell name>") return end
         applyPreset({ name = "Test: " .. rest, icon = rest, lines = { "/cast " .. rest } }, true)
     elseif lc == "bind" then
-        if InCombatLockdown() then say("can't change bindings in combat.") return end
-        if rest == "" then say("usage: /forever bind F") return end
-        if GetMacroIndexByName(MACRO_NAME) == 0 then say("choose a preset first (/forever list).") return end
-        if SetBinding(rest:upper(), "MACRO " .. MACRO_NAME) then
-            SaveBindings(GetCurrentBindingSet())
-            say(rest:upper() .. " now runs the rotation (works in every form; no action bar needed).")
-        else
-            say("couldn't bind '" .. rest .. "'.")
-        end
+        bindKey(rest)
     else
         local p = find(input)
         if p then applyPreset(p, true) else say("no preset matches '" .. input .. "'; try /forever list") end
@@ -166,7 +194,8 @@ f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:SetScript("OnEvent", function(_, event, name)
     if event == "ADDON_LOADED" and name == "WoWForever" then
         WoWForeverDB = WoWForeverDB or {}
-        say("loaded. /forever list, then /forever <number>.")
+        if WF.initUI then WF.initUI() end
+        say("loaded. Click the minimap button or type /forever.")
     elseif event == "PLAYER_ENTERING_WORLD" and WoWForeverDB and WoWForeverDB.last
         and not InCombatLockdown() and GetMacroIndexByName(MACRO_NAME) ~= 0 then
         -- keep the macro text in step with the installed addon version
