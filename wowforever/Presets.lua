@@ -67,14 +67,23 @@ WoWForeverPresets = {
         { name = "Balance", fn = "sequential", reset = "combat/target", pre = "/cast [noform:5] Moonkin Form",
           keypress = "", post = "",
           steps = { chain("Starsurge", "Wrath") } },
-        -- WoW: Forever Feral (guide, patch 1.60.1). One preset for cat:
-        -- targets the closest enemy, keeps Rake up, builds with Shred (Claw from the
-        -- front) and finishes with Ferocious Bite at 3 combo points (3 fillers = 3 points;
-        -- macros can't read combo points, so this counts presses - use /forever reset
-        -- if a failed cast makes the count drift), then Shifting Power.
+        -- WoW: Forever Feral (guide, patch 1.60.1). One preset for cat.
+        -- Every press: retarget the closest enemy if you have no live hostile target,
+        -- auto-attack, then fire cooldowns whenever they are ready in combat
+        -- (trinkets, Tiger's Fury, Berserk). Loop: Faerie Fire, Rake, 3 fillers, Ferocious
+        -- Bite at 3 combo points (3 fillers = 3 points; macros can't read combo points,
+        -- so this counts presses - /forever reset if a failed cast makes it drift), 3 more
+        -- fillers, Bite, Shifting Power. Shred falls back to Claw from the front.
         { name = "Feral Cat (Forever)", fn = "sequential", reset = "combat/target",
-          pre = "/cast [noform:3] Cat Form", keypress = "/targetenemy [noharm][dead] ;; /startattack", post = "",
+          pre = "/cast [noform:3] Cat Form",
+          keypress = chain(
+              '/run if not UnitCanAttack("player","target") or UnitIsDead("target") then TargetNearestEnemy() end',
+              "/startattack",
+              "/use [combat] 13", "/use [combat] 14",
+              "/cast [combat] Berserk", "/cast [combat] Tiger's Fury"),
+          post = "",
           steps = {
+              "[combat] Faerie Fire (Feral)",
               "Rake",
               chain("Shred", "Claw"), chain("Shred", "Claw"), chain("Shred", "Claw"),
               chain("Ferocious Bite", "Shred", "Claw"),

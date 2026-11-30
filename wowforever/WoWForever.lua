@@ -314,6 +314,7 @@ local function help()
     print("  set A, B, C         - each spell becomes one step")
     print("  add <spell> / remove <n> / clear")
     print("  step sequential|priority|reverse|random")
+    print("  last                - print the macro text from the last press (debug)")
     print("  macro               - pick up an action-bar macro to drop on a bar")
     print("  reset               - restart the sequence now")
     print("  save [name] / list / load <name> / delete <name>")
@@ -328,6 +329,10 @@ SlashCmdList.WOWFOREVER = function(input)
     local s = db.active
     if cmd == "ui" then
         WF.toggleUI() return
+    elseif cmd == "last" then
+        say("macro text built on the last press:")
+        print(btn:GetAttribute("macrotext") or "(none yet - press the button once)")
+        return
     elseif cmd == "macro" then
         pickupMacro() return
     elseif cmd == "presets" then
