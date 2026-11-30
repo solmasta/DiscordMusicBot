@@ -61,6 +61,21 @@ How to use each rotation (the window shows the same text under **How to use** wh
 - **Combat - AoE (Blade Flurry):** 2+ enemies standing together. Same as Single Target, plus Blade Flurry whenever it is ready so your hits also strike a second enemy.
 - **Assassination - Single Target:** One target. Press every time it is ready: Shank when ready, Mutilate, Slice and Dice, Eviscerate. Press Cold Blood yourself before a 5-point Eviscerate.
 
+## How fast to press
+
+| Rotation | Press speed |
+|---|---|
+| Cat, Bear and Rogue rotations (Single Target, AoE, Smart) | Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts. |
+| Feral Cat - Multi-Target | About once a second. Every press moves your target, so tapping faster just cycles targets without casting. |
+| Balance - Single Target | Steadily, about every 0.25 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell. |
+| Balance - AoE | Once per Hurricane. Pressing again while it channels does nothing. |
+| Your own multi-step rotations | About once per global cooldown (1 to 1.5 seconds): each press runs the next step even if nothing casts, unless your steps are built for spamming. |
+
+Turning on **Fast response** (Options) adds a 400 ms spell queue and cast on key down, so a fast tap
+just before the global cooldown ends is queued instead of lost. The window shows the speed for the
+selected rotation under **How to use**. In the stress test, pressing every 2 seconds instead of every
+0.25 seconds lost only about 10% of casts, so a steady rhythm matters more than raw speed.
+
 How they were chosen:
 
 - **Feral Cat:** the loop with the best Rake and Rip uptime in a simulation of six loops (assumed

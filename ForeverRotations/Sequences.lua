@@ -62,7 +62,7 @@ local function toSequence(p)
     if p.versions then return p end
     if not p._seq then
         p._seq = {
-            name = p.name, title = p.title, desc = p.desc, icon = p.icon, group = p.group,
+            name = p.name, title = p.title, desc = p.desc, icon = p.icon, group = p.group, speed = p.speed,
             track = p.track, builtin = true,
             versions = { default = { fn = "sequential", keypress = "", keyrelease = "", pre = "", post = "",
                 steps = { table.concat(p.lines or {}, "\n") } } },
@@ -140,7 +140,7 @@ end
 function WF.seqCopy(p)
     local src = toSequence(p)
     local c = { name = src.name, title = src.title, desc = src.desc, icon = src.icon, group = src.group,
-        howto = src.howto or p.howto, track = src.track, custom = true, versions = {} }
+        howto = src.howto or p.howto, speed = src.speed or p.speed, track = src.track, custom = true, versions = {} }
     for k, v in pairs(src.versions) do
         local steps = {}
         for i, st in ipairs(v.steps or {}) do steps[i] = oneLine(st) end
