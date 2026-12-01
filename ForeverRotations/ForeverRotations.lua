@@ -447,6 +447,60 @@ local PRESETS = {
         "/cast Spearing Strike",
         "/cast Slam",
     } },
+    ------------------------------------------------------------------ AFFLICTION WARLOCK (Wrack build)
+    -- From the Forever Affliction Warlock guide (single target, Wrack build, priority): Bane of Agony
+    -- (with Amplify Curse whenever it is ready), Corruption, Siphon Life, then channel Wrack. Each
+    -- DoT is recast once per target and again when its assumed duration runs out (Agony 24 s,
+    -- Corruption 18 s, Siphon Life 30 s, Classic values). Your Curse is left out: it depends on your
+    -- raid assignment, lasts minutes, and the 255-character limit is reached. A due DoT stops Wrack, as the guide says; Wrack itself is
+    -- never restarted while it channels. Left to you: the pre-pull Shadow Bolt and Shadow Trance
+    -- procs (a macro cannot see the proc, and would hard-cast it), your Curse, Life Tap, cooldowns.
+    { name = "Warlock - Affliction ST", group = "affliction", profile = "Single Target",
+      title = "Affliction - Single Target", desc = "Agony, Corruption, Siphon Life; Wrack between.",
+      howto = "No demon (Wrack build), one target. Cast your assigned Curse yourself, then press steadily: Amplify Curse when ready, Bane of Agony, Corruption and Siphon Life when each is due, otherwise Wrack. Cast Shadow Bolt yourself on Shadow Trance procs, Life Tap after a full Wrack when you need mana. On trash that dies fast, skip this and just Corruption plus Wrack.",
+      speed = "Tap steadily, about every 0.5 seconds. While Wrack channels a press does nothing unless a DoT is due, which is when the guide says to stop Wrack.",
+      icon = "Corruption", track = { "Bane of Agony", "Corruption", "Siphon Life" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/cast Amplify Curse",
+        "/castsequence reset=target/24 Bane of Agony, null",
+        "/castsequence reset=target/18 Corruption, null",
+        "/castsequence reset=target/30 Siphon Life, null",
+        "/cast [nochanneling] Wrack",
+    } },
+    -- SM Ruin build (guide SM Ruin tab): demon out and sent in, Bane of Doom (recast every minute),
+    -- Corruption, Siphon Life, Immolate (15 s assumed), Shadow Bolt filler. Left to you: your Curse,
+    -- Life Tap, the switch to Amplify Curse + Bane of Agony in the last minute, Death Coil and
+    -- Searing Pain at the very end.
+    { name = "Warlock - Affliction SM Ruin", group = "affliction", profile = "Single Target",
+      title = "Affliction - SM Ruin", desc = "Pet in, Doom, Corruption, Siphon Life, Immolate; Shadow Bolt filler.",
+      howto = "SM Ruin build, demon out, one target. Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Corruption, Siphon Life and Immolate when due, otherwise Shadow Bolt. In the last minute switch to Amplify Curse + Bane of Agony yourself; Life Tap in the gaps.",
+      speed = "Tap steadily, about every 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
+      icon = "Shadow Bolt", track = { "Bane of Doom", "Corruption", "Immolate" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/petattack",
+        "/castsequence reset=target/60 Bane of Doom, null",
+        "/castsequence reset=target/18 Corruption, null",
+        "/castsequence reset=target/30 Siphon Life, null",
+        "/castsequence reset=target/15 Immolate, null",
+        "/cast Shadow Bolt",
+    } },
+    -- AoE (guide AoE tab, 3+ targets): Hellfire in the pack, or Rain of Fire from range when you
+    -- cannot stand in it. Neither is recast while it channels. For 2 targets the guide says DoT the
+    -- second one and keep the single-target rotation on the main one.
+    { name = "Warlock - Affliction HELLFIRE", group = "affliction", profile = "AoE",
+      title = "Affliction - Hellfire", desc = "Channel Hellfire in the pack.",
+      howto = "3 or more targets, standing in the pack. Press to channel Hellfire; pressing again while it channels does nothing. It damages you and can pull mobs off the tank. On packs that live longer than about 20 seconds, DoT each mob first.",
+      speed = "Once per Hellfire. Pressing again while it channels does nothing.",
+      icon = "Hellfire", track = { "Corruption" }, lines = {
+        "/cast [nochanneling] Hellfire",
+    } },
+    { name = "Warlock - Affliction RAIN", group = "affliction", profile = "AoE",
+      title = "Affliction - Rain of Fire", desc = "Rain of Fire at your mouse pointer, from range.",
+      howto = "3 or more targets when you cannot stand in the pack. Point your mouse at the pack and press: Rain of Fire there for its full duration.",
+      speed = "Once per Rain of Fire. Pressing again while it channels does nothing.",
+      icon = "Rain of Fire", track = { "Corruption" }, lines = {
+        "/cast [nochanneling,@cursor] Rain of Fire",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
@@ -537,12 +591,16 @@ local SPELL_ICONS = {
     ["Hammer of Wrath"] = "Ability_ThunderClap", ["Exorcism"] = "Spell_Holy_Excorcism_02",
     ["Holy Strike"] = "Spell_Holy_HolySmite", ["Consecration"] = "Spell_Holy_InnerFire",
     ["Holy Shock"] = "Spell_Holy_SearingLight", ["Whirlwind"] = "Ability_Whirlwind", ["Execute"] = "INV_Sword_48",
-    ["Mortal Strike"] = "Ability_Warrior_SavageBlow", ["Rend"] = "Ability_Gouge", ["Overpower"] = "Ability_MeleeDamage", ["Slam"] = "Ability_Warrior_DecisiveStrike", ["Sweeping Strikes"] = "Ability_Rogue_SliceDice", ["Seal of Righteousness"] = "Ability_ThunderBolt",
+    ["Mortal Strike"] = "Ability_Warrior_SavageBlow", ["Rend"] = "Ability_Gouge", ["Overpower"] = "Ability_MeleeDamage", ["Slam"] = "Ability_Warrior_DecisiveStrike", ["Sweeping Strikes"] = "Ability_Rogue_SliceDice",
+    ["Corruption"] = "Spell_Shadow_AbominationExplosion", ["Bane of Agony"] = "Spell_Shadow_CurseOfSargeras", ["Siphon Life"] = "Spell_Shadow_Requiem",
+    ["Curse of the Elements"] = "Spell_Shadow_ChillTouch", ["Amplify Curse"] = "Spell_Shadow_Contagion",
+    ["Shadow Bolt"] = "Spell_Shadow_ShadowBolt", ["Hellfire"] = "Spell_Fire_Incinerate", ["Rain of Fire"] = "Spell_Shadow_RainOfFire",
+    ["Bane of Doom"] = "Spell_Shadow_AuraOfDarkness", ["Immolate"] = "Spell_Fire_Immolation", ["Seal of Righteousness"] = "Ability_ThunderBolt",
 }
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
     rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes", hunter = "Ability_Marksmanship", beastmastery = "Ability_Hunter_BeastCall", survival = "Ability_Hunter_SwiftStrike",
-    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow",
+    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow", affliction = "Spell_Shadow_DeathCoil",
 }
 local function iconOrFallback(name, group)
     local id = iconFor(name or "")
@@ -618,7 +676,7 @@ end
 local SHORT = {
     { "Single Target", "ST" }, { "Multi%-Target", "Multi" }, { "AoE %(Blade Flurry%)", "AoE" },
     { "Feral Cat", "Cat" }, { "Bear Tank", "Bear" }, { "Balance", "Bal" }, { "Assassination", "Assn" },
-    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Shockadin %- All%-in%-One", "Shockadin" },
+    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Affliction", "Affl" }, { "Rain of Fire", "RoF" }, { "Shockadin %- All%-in%-One", "Shockadin" },
     { " %- ", " " },
 }
 local function slotMacroName(p)
@@ -801,12 +859,12 @@ end
 
 local _, PLAYER_CLASS = UnitClass("player")
 WF.playerClass = PLAYER_CLASS
-WF.supported = (PLAYER_CLASS == "DRUID" or PLAYER_CLASS == "ROGUE" or PLAYER_CLASS == "HUNTER" or PLAYER_CLASS == "WARRIOR" or PLAYER_CLASS == "PALADIN")
+WF.supported = (PLAYER_CLASS == "DRUID" or PLAYER_CLASS == "ROGUE" or PLAYER_CLASS == "HUNTER" or PLAYER_CLASS == "WARRIOR" or PLAYER_CLASS == "PALADIN" or PLAYER_CLASS == "WARLOCK")
 
 SLASH_FOREVERROTATIONS1, SLASH_FOREVERROTATIONS2 = "/forever", "/wf"
 SlashCmdList.FOREVERROTATIONS = function(input)
     if not WF.supported then
-        say("these rotations are for Druids, Rogues, Hunters, Warriors and Paladins only, so there is nothing to set up on this character.")
+        say("these rotations are for Druids, Rogues, Hunters, Warriors, Paladins and Warlocks only, so there is nothing to set up on this character.")
         return
     end
     local cmd, rest = (input or ""):match("^(%S*)%s*(.-)$")

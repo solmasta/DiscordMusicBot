@@ -25,11 +25,13 @@ local GROUPS = {
     { key = "protwarrior", label = "PROTECTION WARRIOR" },
     { key = "retribution", label = "RETRIBUTION PALADIN" },
     { key = "shockadin", label = "SHOCKADIN PALADIN" },
+    { key = "affliction", label = "AFFLICTION WARLOCK" },
     { key = "custom", label = "MY SEQUENCES" },
 }
 local GROUP_CLASS = { cat = "DRUID", bear = "DRUID", balance = "DRUID", rogue = "ROGUE", assassination = "ROGUE",
     hunter = "HUNTER", beastmastery = "HUNTER", survival = "HUNTER",
-    protwarrior = "WARRIOR", fury = "WARRIOR", arms = "WARRIOR", retribution = "PALADIN", shockadin = "PALADIN" }
+    protwarrior = "WARRIOR", fury = "WARRIOR", arms = "WARRIOR", retribution = "PALADIN", shockadin = "PALADIN",
+    affliction = "WARLOCK" }
 -- Your own sequences are shown under their group if it is one of yours, else under MY SEQUENCES.
 local function groupOf(p)
     if p.versions and p.custom and not GROUP_CLASS[p.group or ""] then return "custom" end
@@ -39,7 +41,7 @@ local function mine(p)
     local g = groupOf(p)
     return g == "custom" or GROUP_CLASS[g] == WF.playerClass
 end
-local CLASS_NAME = { DRUID = "Druids", ROGUE = "Rogues", HUNTER = "Hunters", WARRIOR = "Warriors", PALADIN = "Paladins" }
+local CLASS_NAME = { DRUID = "Druids", ROGUE = "Rogues", HUNTER = "Hunters", WARRIOR = "Warriors", PALADIN = "Paladins", WARLOCK = "Warlocks" }
 local function visible(p) return mine(p) or (ForeverRotationsDB and ForeverRotationsDB.showAll) end
 local ROW_H, HEAD_H, LIST_W = 44, 22, 334
 
@@ -539,6 +541,7 @@ local function buildWindow()
     elseif WF.playerClass == "ROGUE" then accent:SetColorTexture(1, 0.96, 0.41, 0.9) -- rogue yellow
     elseif WF.playerClass == "WARRIOR" then accent:SetColorTexture(0.78, 0.61, 0.43, 0.9) -- warrior tan
     elseif WF.playerClass == "PALADIN" then accent:SetColorTexture(0.96, 0.55, 0.73, 0.9) -- paladin pink
+    elseif WF.playerClass == "WARLOCK" then accent:SetColorTexture(0.53, 0.53, 0.93, 0.9) -- warlock purple
     else accent:SetColorTexture(1, 0.49, 0.04, 0.9) end -- druid orange
     accent:SetPoint("TOPLEFT", 12, -30); accent:SetSize(3, 72)
     hdrIcon = win:CreateTexture(nil, "ARTWORK")
@@ -730,6 +733,7 @@ local function buildMinimap()
     elseif WF.playerClass == "ROGUE" then icon:SetTexture(WF.iconOrFallback("Sinister Strike", "rogue"))
     elseif WF.playerClass == "WARRIOR" then icon:SetTexture(WF.iconOrFallback("Shield Block", "protwarrior"))
     elseif WF.playerClass == "PALADIN" then icon:SetTexture(WF.iconOrFallback("Seal of Command", "retribution"))
+    elseif WF.playerClass == "WARLOCK" then icon:SetTexture(WF.iconOrFallback("Corruption", "affliction"))
     else icon:SetTexture(WF.iconOrFallback("Rake", "cat")) end
     icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
 
