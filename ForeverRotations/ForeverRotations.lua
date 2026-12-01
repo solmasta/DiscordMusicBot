@@ -276,6 +276,104 @@ local PRESETS = {
         "/cast [nochanneling] Multi-Shot",
         "/cast [nochanneling,@cursor] Volley",
     } },
+    ------------------------------------------------------------------ PROTECTION WARRIOR
+    -- From the Forever Protection Warrior guide (priority). Defensive Stance; the macro never swaps
+    -- stances. Each press: Shield Block (off the global cooldown) fires alongside the first of
+    -- Revenge, Shield Slam, Bloodthirst that is usable (the talent you lack is skipped). When all are
+    -- on cooldown it falls to a maintenance loop: Thunder Clap, Sunder Armor x2, Demoralizing Shout,
+    -- Sunder Armor x2, Battle Shout, Sunder Armor (5 Sunders for the stack, restarted on a new
+    -- target). A castsequence only moves on when the spell casts, so lacking Rage just waits.
+    -- Left out because a macro cannot read Rage: Heroic Strike (>30 Rage, would starve Shield Block
+    -- and Revenge), Rend, and Execute (needs a stance swap).
+    { name = "Warrior - Protection ST", group = "protwarrior", profile = "Single Target",
+      title = "Protection - Single Target", desc = "Shield Block, Revenge, Shield Slam; Sunder, Thunder Clap, shouts.",
+      howto = "Defensive Stance, tanking one target. Press steadily: Shield Block and Revenge, Shield Slam or Bloodthirst when ready, otherwise Thunder Clap, 5 Sunder Armors, Demoralizing Shout and Battle Shout in a loop. Press Heroic Strike yourself above 30 Rage; Taunt, Shield Wall and Execute stay on their own keys.",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
+      icon = "Shield Block", track = { "Sunder Armor", "Thunder Clap", "Demoralizing Shout" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/cast Shield Block",
+        "/cast Revenge",
+        "/cast Shield Slam",
+        "/cast Bloodthirst",
+        "/castsequence reset=target Thunder Clap, Sunder Armor, Sunder Armor, Demoralizing Shout, Sunder Armor, Sunder Armor, Battle Shout, Sunder Armor",
+    } },
+    -- AoE (guide AoE priority): Thunder Clap first whenever ready, then Shield Block, Revenge,
+    -- Shield Slam, Bloodthirst; filler loop Demoralizing Shout, Sunder Armor, Battle Shout,
+    -- Sunder Armor x2 on your target (kept short for the 255-character limit). Cleave (>30 Rage) and Retaliation are left to you.
+    { name = "Warrior - Protection AOE", group = "protwarrior", profile = "AoE",
+      title = "Protection - AoE", desc = "Thunder Clap on cooldown, Shield Block, Revenge; shouts and Sunder.",
+      howto = "Defensive Stance, tanking a pack. Press steadily: Thunder Clap whenever ready, Shield Block, Revenge, Shield Slam or Bloodthirst, otherwise Demoralizing Shout, Battle Shout and Sunder Armor on your target. Press Cleave yourself above 30 Rage; Challenging Shout and Retaliation stay on their own keys.",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
+      icon = "Thunder Clap", track = { "Thunder Clap", "Demoralizing Shout", "Sunder Armor" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/cast Thunder Clap",
+        "/cast Shield Block",
+        "/cast Revenge",
+        "/cast Shield Slam",
+        "/cast Bloodthirst",
+        "/castsequence reset=target Demoralizing Shout, Sunder Armor, Battle Shout, Sunder Armor, Sunder Armor",
+    } },
+    ------------------------------------------------------------------ RETRIBUTION PALADIN
+    -- From the Forever Retribution Paladin guide (Unsealed Wrath build, single target, priority):
+    -- keep Seal of Command up, Judgement on cooldown (it no longer consumes the seal), Hammer of
+    -- Wrath below 20% (unusable above, so the press falls through), Holy Strike on cooldown,
+    -- Exorcism (only usable on Undead and Demons, skipped otherwise). The seal is cast once at the
+    -- start of combat and again every 30 seconds (assumed seal duration). Left to you: the pre-pull
+    -- Seal of the Crusader judgement, the Unsealed Wrath swap to Righteousness at 3 stacks (a macro
+    -- cannot see stacks or swing timing) and Consecration (mana).
+    { name = "Paladin - Retribution ST", group = "retribution", profile = "Single Target",
+      title = "Retribution - Single Target", desc = "Seal of Command, Judgement, Hammer of Wrath, Holy Strike, Exorcism.",
+      howto = "Melee, one target. Press steadily: Seal of Command at the start of combat and every 30 seconds, then Judgement, Hammer of Wrath (below 20%), Holy Strike and Exorcism (Undead and Demons) on cooldown. Judge Seal of the Crusader before the pull and swap to Seal of Righteousness at 3 Unsealed Wrath stacks yourself.",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
+      icon = "Seal of Command", track = { "buff:Seal of Command", "Judgement of the Crusader" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/castsequence reset=combat/30 Seal of Command, null",
+        "/cast Judgement",
+        "/cast Hammer of Wrath",
+        "/cast Holy Strike",
+        "/cast Exorcism",
+    } },
+    -- AoE (guide AoE priority, Unsealed Wrath): the same, with Consecration right after Judgement
+    -- whenever it is off cooldown. Holy Wrath is left out (hard cast, resets the swing timer).
+    { name = "Paladin - Retribution AOE", group = "retribution", profile = "AoE",
+      title = "Retribution - AoE", desc = "Seal of Command, Judgement, Consecration, Hammer of Wrath, Holy Strike.",
+      howto = "Melee, packs. Press steadily: Seal of Command at the start of combat and every 30 seconds, then Judgement, Consecration, Hammer of Wrath (below 20%), Holy Strike and Exorcism (Undead and Demons) on cooldown. If mana runs low, use the single-target rotation (no Consecration).",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
+      icon = "Consecration", track = { "buff:Seal of Command", "Judgement of the Crusader" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/castsequence reset=combat/30 Seal of Command, null",
+        "/cast Judgement",
+        "/cast Consecration",
+        "/cast Hammer of Wrath",
+        "/cast Holy Strike",
+        "/cast Exorcism",
+    } },
+    ------------------------------------------------------------------ SHOCKADIN (Holy Shock hybrid)
+    -- From the Forever Retribution guide, Shockadin tab: one priority for single target and AoE.
+    -- Seal of Righteousness (combat start, every 30 s), Divine Favor when ready (off the global
+    -- cooldown, makes the next Holy Shock crit), Judgement, Consecration, Holy Strike, Holy Shock,
+    -- Hammer of Wrath (below 20%), Exorcism (Undead and Demons). Hammer of Wrath can reset the swing
+    -- timer without 5/5 Champion of the Light; the macro cannot time swings.
+    { name = "Paladin - Shockadin", group = "shockadin", profile = "Single Target",
+      title = "Shockadin - All-in-One", desc = "Righteousness, Divine Favor, Judgement, Consecration, Holy Strike, Holy Shock.",
+      howto = "Melee (Holy Shock also reaches at range), one target or a pack: the guide uses the same priority for both. Press steadily: Seal of Righteousness at the start of combat and every 30 seconds, Divine Favor when ready, then Judgement, Consecration, Holy Strike, Holy Shock, Hammer of Wrath (below 20%) and Exorcism on cooldown. Judge Seal of the Crusader before the pull yourself.",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
+      icon = "Holy Shock", track = { "buff:Seal of Righteousness", "Judgement of the Crusader" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/castsequence reset=combat/30 Seal of Righteousness, null",
+        "/cast Divine Favor",
+        "/cast Judgement",
+        "/cast Consecration",
+        "/cast Holy Strike",
+        "/cast Holy Shock",
+        "/cast Hammer of Wrath",
+        "/cast Exorcism",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
@@ -358,10 +456,19 @@ local SPELL_ICONS = {
     ["Volley"] = "Ability_Marksmanship", ["Bestial Wrath"] = "Ability_Druid_FerociousBite",
     ["Raptor Strike"] = "Ability_MeleeDamage", ["Mongoose Bite"] = "Ability_Hunter_SwiftStrike",
     ["Immolation Trap"] = "Spell_Fire_FlameShock",
+    ["Shield Block"] = "Ability_Defend", ["Revenge"] = "Ability_Warrior_Revenge",
+    ["Shield Slam"] = "INV_Shield_05", ["Thunder Clap"] = "Spell_Nature_ThunderClap",
+    ["Sunder Armor"] = "Ability_Warrior_Sunder", ["Demoralizing Shout"] = "Ability_Warrior_WarCry",
+    ["Battle Shout"] = "Ability_Warrior_BattleShout", ["Bloodthirst"] = "Spell_Nature_BloodLust",
+    ["Seal of Command"] = "Ability_Warrior_InnerRage", ["Judgement"] = "Spell_Holy_RighteousFury",
+    ["Hammer of Wrath"] = "Ability_ThunderClap", ["Exorcism"] = "Spell_Holy_Excorcism_02",
+    ["Holy Strike"] = "Spell_Holy_HolySmite", ["Consecration"] = "Spell_Holy_InnerFire",
+    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Seal of Righteousness"] = "Ability_ThunderBolt",
 }
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
     rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes", hunter = "Ability_Marksmanship", beastmastery = "Ability_Hunter_BeastCall", survival = "Ability_Hunter_SwiftStrike",
+    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight",
 }
 local function iconOrFallback(name, group)
     local id = iconFor(name or "")
@@ -437,7 +544,8 @@ end
 local SHORT = {
     { "Single Target", "ST" }, { "Multi%-Target", "Multi" }, { "AoE %(Blade Flurry%)", "AoE" },
     { "Feral Cat", "Cat" }, { "Bear Tank", "Bear" }, { "Balance", "Bal" }, { "Assassination", "Assn" },
-    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { " %- ", " " },
+    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Shockadin %- All%-in%-One", "Shockadin" },
+    { " %- ", " " },
 }
 local function slotMacroName(p)
     local t = p.title or p.name
@@ -619,12 +727,12 @@ end
 
 local _, PLAYER_CLASS = UnitClass("player")
 WF.playerClass = PLAYER_CLASS
-WF.supported = (PLAYER_CLASS == "DRUID" or PLAYER_CLASS == "ROGUE" or PLAYER_CLASS == "HUNTER")
+WF.supported = (PLAYER_CLASS == "DRUID" or PLAYER_CLASS == "ROGUE" or PLAYER_CLASS == "HUNTER" or PLAYER_CLASS == "WARRIOR" or PLAYER_CLASS == "PALADIN")
 
 SLASH_FOREVERROTATIONS1, SLASH_FOREVERROTATIONS2 = "/forever", "/wf"
 SlashCmdList.FOREVERROTATIONS = function(input)
     if not WF.supported then
-        say("these rotations are for Druids, Rogues and Hunters only, so there is nothing to set up on this character.")
+        say("these rotations are for Druids, Rogues, Hunters, Warriors and Paladins only, so there is nothing to set up on this character.")
         return
     end
     local cmd, rest = (input or ""):match("^(%S*)%s*(.-)$")
