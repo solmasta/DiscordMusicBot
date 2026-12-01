@@ -1,8 +1,7 @@
--- Forever Rotations bleed/debuff timers: shows how long YOUR Rake, Rip, Faerie Fire and
--- Lacerate have left on the target. Display only - a macro cannot act on these.
+-- Forever Rotations debuff timers: shows how long YOUR debuffs (and some buffs) from the
+-- rotation you are using have left. Display only - a macro cannot act on these.
 local _, WF = ...
 
-local DEFAULT_TRACK = { "Rake", "Rip", "Faerie Fire", "Lacerate", "Demoralizing Roar" }
 local ROW_H, W = 22, 214
 local frame, rows = nil, {}
 
@@ -87,15 +86,41 @@ local function makeRow(i)
     return r
 end
 
--- Show rows for these debuff names (only ones this character has; all if none match).
-function WF.setTracked(list)
-    if not frame then return end
-    list = list or DEFAULT_TRACK
-    local use = {}
-    for _, spell in ipairs(list) do
-        if spell:match("^buff:") or (WF.iconFor and WF.iconFor(spell) ~= 134400) then use[#use + 1] = spell end
+-- The timers only ever show your own class's spells. Saved settings are shared by all your
+-- characters, so the last rotation used may belong to another class: then this class's first
+-- rotation is used instead.
+local function presetClass(p)
+    return WF.GROUP_CLASS and WF.GROUP_CLASS[p.group or ""]
+end
+
+local function classDefault()
+    for _, p in ipairs(WF.presets or {}) do
+        if presetClass(p) == WF.playerClass and p.track then return p.track end
     end
-    if #use == 0 then use = list end
+    return {}
+end
+
+local function known(spell)
+    return spell:match("^buff:") or (WF.iconFor and WF.iconFor(spell) ~= 134400)
+end
+
+local current, lastList, lastPreset
+
+-- Show rows for these debuff names: only ones this character knows. If it knows none of them
+-- (another class's list, or spells not loaded yet), fall back to this class's default list.
+function WF.setTracked(list, preset)
+    if not frame then return end
+    lastList, lastPreset = list, preset
+    if preset and presetClass(preset) and presetClass(preset) ~= WF.playerClass then list = nil end
+    list = list or classDefault()
+    local use = {}
+    for _, spell in ipairs(list) do if known(spell) then use[#use + 1] = spell end end
+    if #use == 0 then
+        for _, spell in ipairs(classDefault()) do if known(spell) then use[#use + 1] = spell end end
+    end
+    local key = table.concat(use, "|")
+    if key == current then return end
+    current = key
     for i, spell in ipairs(use) do
         local r = rows[i] or makeRow(i)
         local y = -4 - (i - 1) * ROW_H
@@ -113,7 +138,7 @@ function WF.setTracked(list)
         r.spell = nil
         r.icon:Hide(); r.back:Hide(); r.fill:Hide(); r.name:Hide(); r.time:Hide()
     end
-    frame:SetSize(W, 8 + #use * ROW_H)
+    frame:SetSize(W, 8 + math.max(1, #use) * ROW_H)
 end
 
 local function build()
@@ -154,11 +179,25 @@ function WF.toggleBleeds(on)
     frame:SetShown(on)
 end
 
+-- The rotation on the WFRotation macro, if it is one of this class's (or your own).
+local function activeTrack()
+    for _, p in ipairs(WF.allPresets and WF.allPresets() or WF.presets or {}) do
+        if p.name == db().last then
+            local c = presetClass(p)
+            if c == WF.playerClass or (not c and p.custom) then return p.track, p end
+        end
+    end
+end
+
 function WF.initBleeds()
     build()
-    local track
-    for _, p in ipairs(WF.allPresets and WF.allPresets() or WF.presets or {}) do
-        if p.name == db().last then track = p.track end
-    end
-    WF.setTracked(track)
+    WF.setTracked(activeTrack())
+    -- spell names are not always known at login: check again once they are
+    local ev = CreateFrame("Frame")
+    ev:RegisterEvent("PLAYER_ENTERING_WORLD")
+    ev:RegisterEvent("SPELLS_CHANGED")
+    ev:SetScript("OnEvent", function()
+        current = nil
+        if lastList or lastPreset then WF.setTracked(lastList, lastPreset) else WF.setTracked(activeTrack()) end
+    end)
 end

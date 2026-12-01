@@ -35,6 +35,7 @@ local GROUP_CLASS = { cat = "DRUID", bear = "DRUID", balance = "DRUID", rogue = 
     hunter = "HUNTER", beastmastery = "HUNTER", survival = "HUNTER",
     protwarrior = "WARRIOR", fury = "WARRIOR", arms = "WARRIOR", retribution = "PALADIN", shockadin = "PALADIN",
     affliction = "WARLOCK", demonology = "WARLOCK", destruction = "WARLOCK" }
+WF.GROUP_CLASS = GROUP_CLASS -- which class each group belongs to (used by the timers too)
 -- Your own sequences are shown under their group if it is one of yours, else under MY SEQUENCES.
 local function groupOf(p)
     if p.versions and p.custom and not GROUP_CLASS[p.group or ""] then return "custom" end

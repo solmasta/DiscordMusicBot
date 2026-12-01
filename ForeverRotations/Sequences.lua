@@ -230,6 +230,10 @@ local function newSeqButton(name)
     pcall(b.Execute, b, [=[ macros = newtable(); pre = ""; post = ""; fn = "sequential" ]=])
     pcall(SecureHandlerWrapScript, b, "OnClick", b, SNIPPET)
     b:HookScript("PostClick", function(self, mouse, down)
+        -- the timer box follows the rotation you actually press (display only)
+        if self.wfPreset and (self:GetAttribute("macrotext") or "") ~= "" and WF.setTracked then
+            WF.setTracked(self.wfPreset.track, self.wfPreset)
+        end
         if db() and db().debug then
             local m = self:GetAttribute("macrotext") or ""
             print(("|cff33ccffFR|r %s: %s click -> next step %s, %d chars"):format(self:GetName(),
@@ -281,6 +285,7 @@ local function loadButton(b, p)
     for i, t in ipairs(steps) do b:Execute("macros[" .. i .. "] = " .. esc(t)) end
     b:Execute(("pre, post = %s, %s"):format(esc(pre), esc(post)))
     b:Execute(('fn = "%s"'):format(v.fn == "priority" and "priority" or "sequential"))
+    b.wfPreset = p
     resetButton(b)
     return true, nil, ctx, #steps, longest
 end

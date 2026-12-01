@@ -39,7 +39,7 @@ Every rotation uses only abilities from the Forever class guides.
 
 | Spec | Single Target | AoE |
 |---|---|---|
-| **Feral Cat** | Rake, Claw, Claw, Rake, Claw, Rip (5-point Rip, two Rakes per loop). **Behind:** the same with Shred | **Multi-Target:** Rake, then switch to the next enemy (spreads Rake over a pack) |
+| **Feral Cat** | Shifting Power when ready, Faerie Fire kept up, Rake, Claw, Claw, Rake, Claw, Rip (5-point Rip, two Rakes per loop). **Behind:** the same with Shred | **Multi-Target:** Rake, then switch to the next enemy (spreads Rake over a pack) |
 | **Bear Tank** | Enrage before the pull, Primal Bite whenever ready, Demoralizing Roar and Faerie Fire (Feral) kept up, Lacerate stacks. **Max Threat:** the same plus Maul on every swing | Enrage, Primal Bite, Demoralizing Roar on the pack, then Lacerate + 3 Swipes |
 | **Balance** | Wrath, Insect Swarm, Moonfire, Starfire x2, Wrath, Starfire x2 | Hurricane at your mouse pointer (5+ enemies or trash) |
 | **Combat Rogue** | Shank on cooldown; Sinister Strike x2, Slice and Dice, Sinister Strike x2, Eviscerate | Blade Flurry on cooldown + the single-target loop |
@@ -64,8 +64,8 @@ plain-macro mode they use the single-target version.
 
 How to use each rotation (the window shows the same text under **How to use** when you select one):
 
-- **Feral Cat - Single Target:** Cat Form, one target, from the front or behind. Press it every time it is ready; tapping fast is fine. Keeps Rake up and Rips at 5 combo points. When you can stay behind the target, use Feral Cat - Behind instead (Shred hits harder). Ferocious Bite yourself when the target is about to die.
-- **Feral Cat - Behind:** Cat Form, one target, standing BEHIND it (bosses, mobs the tank holds). Same loop as Single Target with Shred, which hits harder. If you end up in front, Shred will not cast and the loop waits: step behind, or switch to Single Target.
+- **Feral Cat - Single Target:** Cat Form, one target, from the front or behind. Press it every time it is ready; tapping fast is fine. Keeps Rake up and Rips at 5 combo points, Shifting Power whenever ready, Faerie Fire kept up. When you can stay behind the target, use Feral Cat - Behind instead (Shred hits harder). Ferocious Bite yourself when the target is about to die.
+- **Feral Cat - Behind:** Cat Form, one target, standing BEHIND it (bosses, mobs the tank holds). Same loop as Single Target with Shred, which hits harder, plus Shifting Power and Faerie Fire. If you end up in front, Shred will not cast and the loop waits: step behind, or switch to Single Target.
 - **Feral Cat - Multi-Target:** Cat Form, 2+ enemies. Each press Rakes your target and moves to the next one, so every mob bleeds. Spends no combo points: switch to Single Target to finish one off.
 - **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar and Faerie Fire kept up, otherwise Lacerate (stacks to 5). Press Maul yourself above 35 Rage; Barkskin and Frenzied Regeneration when damage spikes.
 - **Bear Tank - Max Threat:** Bear Form, a hard-hitting boss or elite (lots of Rage coming in). Same as Single Target, plus Maul queued on every swing for the most threat. On light-hitting mobs use Single Target instead, so Maul never costs you Primal Bite.
@@ -127,7 +127,7 @@ How they were chosen:
 
 - **Feral Cat:** the guide's priorities: Rake kept up, a 5 combo point Rip, Shred from behind or Claw.
   Two Rakes per loop (each also gives a combo point) keep Rake up about twice as long as one.
-  Ferocious Bite, Shifting Power and Faerie Fire stay on your own keys.
+  Shifting Power is cast whenever ready and Faerie Fire kept up; Ferocious Bite stays on your own key.
 - **Feral Cat Multi-Target:** not from the guide (Cat Form has no AoE ability in Forever; Swipe is a
   Bear ability). Each press Rakes your target and then switches to the next enemy, so a pack ends up
   with Rake on every mob. It moves your target on every press, even when you lack Energy, and it
@@ -210,8 +210,10 @@ engine state. If a rotation misbehaves, those two outputs are what to send.
 
 ## Bleed timers
 
-A small movable box shows how long **your** debuffs for the active rotation have left on the
-target (cat: Rake, Rip; bear: Lacerate, Demoralizing Roar). Green above 5
+A small movable box shows how long **your** debuffs for the rotation you are pressing have left
+on the target (cat: Rake, Rip, Faerie Fire; bear: Lacerate, Demoralizing Roar). It follows the
+rotation you last pressed, including ones on their own action-bar macros, and only ever shows
+your own class's spells that this character knows. Green above 5
 seconds, yellow at 5 or less, red at 2 or less, DOWN when missing. Display only. Toggle it in
 the window or with `/forever bleeds`.
 
