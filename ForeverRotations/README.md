@@ -40,7 +40,7 @@ Every rotation uses only abilities from the Forever class guides.
 | Spec | Single Target | AoE |
 |---|---|---|
 | **Feral Cat** | Rake, Claw, Claw, Rip (Rip at 3 combo points) | **Multi-Target:** Rake, then switch to the next enemy (spreads Rake over a pack) |
-| **Bear Tank** | Primal Bite whenever ready, Lacerate | Primal Bite whenever ready, then Lacerate + 3 Swipes |
+| **Bear Tank** | Enrage before the pull, Primal Bite whenever ready, Demoralizing Roar and Faerie Fire (Feral) kept up, Lacerate stacks. **Max Threat:** the same plus Maul on every swing | Enrage, Primal Bite, Demoralizing Roar on the pack, then Lacerate + 3 Swipes |
 | **Balance** | Wrath, Insect Swarm, Moonfire, Starfire x2, Wrath, Starfire x2 | Hurricane at your mouse pointer (5+ enemies or trash) |
 | **Combat Rogue** | Shank on cooldown; Sinister Strike x2, Slice and Dice, Sinister Strike x2, Eviscerate | Blade Flurry on cooldown + the single-target loop |
 | **Assassination Rogue** | Shank on cooldown; Mutilate x2, Slice and Dice, Mutilate x2, Eviscerate | none: the guide says Assassination has no AoE |
@@ -66,9 +66,10 @@ How to use each rotation (the window shows the same text under **How to use** wh
 
 - **Feral Cat - Single Target:** Cat Form, one target, from the front or behind. Press it every time it is ready; tapping fast is fine. Restarts at Rake when you change target or leave combat.
 - **Feral Cat - Multi-Target:** Cat Form, 2+ enemies. Each press Rakes your target and moves to the next one, so every mob bleeds. Spends no combo points: switch to Single Target to finish one off.
-- **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Primal Bite when ready, otherwise Lacerate. Press Maul yourself when Rage is high; Growl and defensives stay on their own keys.
-- **Bear Tank - Smart:** Bear Form. Uses the AoE rotation inside dungeons and the single-target one everywhere else, switching when you zone. Primal Bite when ready; press Maul yourself when Rage is high.
-- **Bear Tank - AoE:** Bear Form, tanking a pack. Primal Bite when ready, then Lacerate and three Swipes. Growl or Challenging Roar yourself when a mob runs at someone else.
+- **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar and Faerie Fire kept up, otherwise Lacerate (stacks to 5). Press Maul yourself above 35 Rage; Barkskin and Frenzied Regeneration when damage spikes.
+- **Bear Tank - Max Threat:** Bear Form, a hard-hitting boss or elite (lots of Rage coming in). Same as Single Target, plus Maul queued on every swing for the most threat. On light-hitting mobs use Single Target instead, so Maul never costs you Primal Bite.
+- **Bear Tank - Smart:** Bear Form. Uses the AoE rotation inside dungeons and the single-target one everywhere else, switching when you zone. Enrage before the pull, Primal Bite when ready, Demoralizing Roar kept up; press Maul yourself when Rage is high.
+- **Bear Tank - AoE:** Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack every 30 seconds, then Lacerate and three Swipes. Growl or Challenging Roar yourself when a mob runs at someone else.
 - **Balance - Single Target:** Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps both DoTs up and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.
 - **Balance - AoE:** 5+ enemies or trash. Point your mouse at the pack and press: Hurricane lands there. Pressing again while it channels does nothing, so it won't cancel itself.
 - **Combat - Single Target:** One target. Press every time it is ready: Shank when ready, Sinister Strikes, Slice and Dice, Eviscerate. Kick, Cold Blood and Adrenaline Rush stay on their own keys.
@@ -129,9 +130,10 @@ How they were chosen:
   Bear ability). Each press Rakes your target and then switches to the next enemy, so a pack ends up
   with Rake on every mob. It moves your target on every press, even when you lack Energy, and it
   spends no combo points.
-- **Bear Tank:** the tank guide's priorities. **Maul is not in either bear macro**: the guide says to
-  Maul only with spare Rage (over 35 single target, over 50 AoE) so it never costs you Primal Bite,
-  and a macro cannot read Rage. Press Maul yourself when Rage is high.
+- **Bear Tank:** the tank guide's priorities, plus its debuffs (Demoralizing Roar, Faerie Fire) and
+  the Enrage opener. **Maul is only in Max Threat**: the guide says to Maul only with spare Rage
+  (over 35 single target, over 50 AoE) so it never costs you Primal Bite, and a macro cannot read
+  Rage. Use Max Threat on hard hitters; otherwise press Maul yourself when Rage is high.
 - **Balance:** the Balance guide's cycle; both DoTs are refreshed every 8 casts. A missed Wrath
   (no Eclipse charges) cannot be seen by a macro. The AoE rotation needs a client that supports
   casting at the cursor, and it will not re-cast while Hurricane is already channelling.

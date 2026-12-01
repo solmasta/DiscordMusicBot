@@ -46,29 +46,58 @@ local PRESETS = {
         "/targetenemy",
     } },
     ------------------------------------------------------------------ BEAR TANK
-    -- Tank guide single target: Primal Bite whenever available, keep Lacerate stacked, fill with
-    -- Lacerate. Maul is left out: the guide says Maul only with spare Rage (over 35) so it never
-    -- costs you Primal Bite, and a macro cannot read Rage. Press Maul yourself when Rage is high.
+    -- From the Forever Feral tank guide. Every press:
+    --   Enrage before the pull (out of combat only) for starting Rage, as the guide's opener says.
+    --   Primal Bite whenever it is ready (top priority).
+    --   Demoralizing Roar once per target and every 30 s, Faerie Fire (Feral) once per target and
+    --   every 40 s (assumed Classic durations): the guide says to keep both debuffs up.
+    --   Lacerate otherwise: stacks to 5 and keeps the stack from dropping.
+    -- Faerie Fire (Feral) is the Bear Form spell, so it cannot shift you out of form; if Forever
+    -- does not have it under that name the line simply does nothing.
+    -- Maul is left out here (the guide: only with spare Rage, never at the cost of Primal Bite; a
+    -- macro cannot read Rage). The Max Threat rotation adds it for heavy-hitting pulls.
     { name = "Druid - Bear Tank ALL-IN-ONE (no mods)", group = "bear", profile = "Single Target",
-      title = "Bear Tank - Single Target", desc = "Primal Bite on cooldown, Lacerate.",
-      howto = "Bear Form, tanking one target. Press steadily: Primal Bite when ready, otherwise Lacerate. Press Maul yourself when Rage is high; Growl and defensives stay on their own keys.",
+      title = "Bear Tank - Single Target", desc = "Primal Bite, Demoralizing Roar, Faerie Fire, Lacerate stacks.",
+      howto = "Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar and Faerie Fire kept up, otherwise Lacerate (stacks to 5). Press Maul yourself above 35 Rage; Barkskin and Frenzied Regeneration when damage spikes.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
-      icon = "Lacerate", track = { "Lacerate", "Demoralizing Roar" }, lines = {
+      icon = "Lacerate", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" }, lines = {
         "/targetenemy [noharm][dead]",
+        "/cast [nocombat] Enrage",
         "/startattack",
         "/cast Primal Bite",
+        "/castsequence reset=target/30 Demoralizing Roar, null",
+        "/castsequence reset=target/40 Faerie Fire (Feral), null",
         "/cast Lacerate",
     } },
-    -- Tank guide AoE: keep Lacerate on your target, Primal Bite whenever available, Swipe for AoE
-    -- damage and threat. Loop: Lacerate, then three Swipes. No Maul (same Rage reason).
+    -- Max Threat: the same, plus Maul queued on every press. Maul is off the global cooldown and
+    -- spends Rage on your next swing, so use this only when you are taking heavy hits (plenty of
+    -- Rage); on light-hitting mobs it can leave you short for Primal Bite.
+    { name = "Druid - Bear Tank MAX THREAT", group = "bear", profile = "Single Target",
+      title = "Bear Tank - Max Threat", desc = "Single Target plus Maul on every swing.",
+      howto = "Bear Form, a hard-hitting boss or elite (lots of Rage coming in). Same as Single Target, plus Maul queued on every swing for the most threat. On light-hitting mobs use Single Target instead, so Maul never costs you Primal Bite.",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
+      icon = "Maul", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/cast [nocombat] Enrage",
+        "/startattack",
+        "/cast Primal Bite",
+        "/castsequence reset=target/30 Demoralizing Roar, null",
+        "/castsequence reset=target/40 Faerie Fire (Feral), null",
+        "/cast Lacerate",
+        "/cast Maul",
+    } },
+    -- AoE: Enrage before the pull, Primal Bite on cooldown, Demoralizing Roar (hits the whole pack)
+    -- every 30 s, then Lacerate on your target and three Swipes for pack threat. No Maul.
     { name = "Druid - Bear Tank AOE", group = "bear", profile = "AoE",
-      title = "Bear Tank - AoE", desc = "Primal Bite on cooldown, Lacerate + 3 Swipes.",
-      howto = "Bear Form, tanking a pack. Primal Bite when ready, then Lacerate and three Swipes. Growl or Challenging Roar yourself when a mob runs at someone else.",
+      title = "Bear Tank - AoE", desc = "Primal Bite, Demoralizing Roar, Lacerate + 3 Swipes.",
+      howto = "Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack every 30 seconds, then Lacerate and three Swipes. Growl or Challenging Roar yourself when a mob runs at someone else.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Swipe", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
+        "/cast [nocombat] Enrage",
         "/startattack",
         "/cast Primal Bite",
+        "/castsequence reset=30 Demoralizing Roar, null",
         "/castsequence reset=combat/target Lacerate, Swipe, Swipe, Swipe",
     } },
     ------------------------------------------------------------------ BALANCE
@@ -618,7 +647,7 @@ do
         title = "Bear Tank - Smart", icon = "Swipe",
         desc = "Single target; switches to AoE in dungeons by itself.",
         howto = "Bear Form. Uses the AoE rotation inside dungeons and the single-target one everywhere else, "
-            .. "switching when you zone. Primal Bite when ready; press Maul yourself when Rage is high." })
+            .. "switching when you zone. Enrage before the pull, Primal Bite when ready, Demoralizing Roar kept up; press Maul yourself when Rage is high." })
     smart({ name = "Rogue - Combat SMART", st = "Rogue - Combat ALL-IN-ONE (no mods)",
         aoe = "Rogue - Combat AOE", before = "Rogue - Combat ALL-IN-ONE (no mods)",
         title = "Combat - Smart", icon = "Blade Flurry",
@@ -656,7 +685,7 @@ local SPELL_ICONS = {
     ["Shred"] = "Spell_Shadow_VampiricAura", ["Claw"] = "Ability_Druid_Rake",
     ["Ferocious Bite"] = "Ability_Druid_FerociousBite", ["Maul"] = "Ability_Druid_Maul",
     ["Swipe"] = "INV_Misc_MonsterClaw_03", ["Lacerate"] = "Ability_Druid_Lacerate",
-    ["Growl"] = "Ability_Physical_Taunt", ["Demoralizing Roar"] = "Ability_Druid_DemoralizingRoar",
+    ["Growl"] = "Ability_Physical_Taunt", ["Enrage"] = "Ability_Druid_Enrage", ["Faerie Fire (Feral)"] = "Spell_Nature_FaerieFire", ["Demoralizing Roar"] = "Ability_Druid_DemoralizingRoar",
     ["Wrath"] = "Spell_Nature_AbolishMagic", ["Starfire"] = "Spell_Arcane_StarFire",
     ["Moonfire"] = "Spell_Nature_StarFall", ["Insect Swarm"] = "Spell_Nature_InsectSwarm",
     ["Hurricane"] = "Spell_Nature_Cyclone", ["Faerie Fire"] = "Spell_Nature_FaerieFire",
@@ -765,7 +794,7 @@ end
 local SHORT = {
     { "Single Target", "ST" }, { "Multi%-Target", "Multi" }, { "AoE %(Blade Flurry%)", "AoE" },
     { "Feral Cat", "Cat" }, { "Bear Tank", "Bear" }, { "Balance", "Bal" }, { "Assassination", "Assn" },
-    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Destruction", "Destro" }, { "Rain of Fire", "RoF" }, { "Shockadin %- All%-in%-One", "Shockadin" },
+    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Destruction", "Destro" }, { "Rain of Fire", "RoF" }, { "Max Threat", "Threat" }, { "Shockadin %- All%-in%-One", "Shockadin" },
     { " %- ", " " },
 }
 local function slotMacroName(p)
