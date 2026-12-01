@@ -393,6 +393,60 @@ local PRESETS = {
         "/cast Bloodthirst",
         "/castsequence reset=120 Battle Shout, null",
     } },
+    -- AoE (guide AoE priority): Whirlwind first, Execute (only usable on your target below 20%),
+    -- Bloodthirst, Battle Shout every 2 minutes. Cleave (>60 Rage) and Overpower (Battle Stance)
+    -- are left to you.
+    { name = "Warrior - Fury AOE", group = "fury", profile = "AoE",
+      title = "Fury - AoE", desc = "Whirlwind, Execute, Bloodthirst; Battle Shout kept up.",
+      howto = "Berserker Stance, packs. Press steadily: Whirlwind on cooldown, Execute when your target is below 20%, Bloodthirst, Battle Shout every 2 minutes. Press Cleave yourself above 60 Rage; Death Wish for big pulls.",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
+      icon = "Whirlwind", track = { "buff:Battle Shout", "Sunder Armor" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/cast Whirlwind",
+        "/cast Execute",
+        "/cast Bloodthirst",
+        "/castsequence reset=120 Battle Shout, null",
+    } },
+    ------------------------------------------------------------------ ARMS WARRIOR
+    -- From the Forever Arms Warrior guide (single target, priority), Battle Stance: Rend once per
+    -- target and again after 21 seconds (assumed Rend duration), Mortal Strike, Overpower (only usable
+    -- after a dodge, skipped otherwise), Slam, Spearing Strike (after Slam: a macro cannot tell
+    -- Giants and Dragonkin apart), Execute woven in below 20% when the others are on cooldown.
+    -- Left to you: Heroic Strike (>40 Rage), Sunder Armor, Thunder Clap and Demoralizing Shout
+    -- (only if you are the lone Warrior), Recklessness.
+    { name = "Warrior - Arms ST", group = "arms", profile = "Single Target",
+      title = "Arms - Single Target", desc = "Rend kept up, Mortal Strike, Overpower, Slam, Spearing Strike, Execute.",
+      howto = "Battle Stance, one target. Press steadily: Rend on each new target and every 21 seconds, then Mortal Strike, Overpower (after a dodge), Slam, Spearing Strike, and Execute below 20% between them. Press Heroic Strike yourself above 40 Rage (not in the execute phase).",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
+      icon = "Mortal Strike", track = { "Rend", "Sunder Armor" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/castsequence reset=target/21 Rend, null",
+        "/cast Mortal Strike",
+        "/cast Overpower",
+        "/cast Slam",
+        "/cast Spearing Strike",
+        "/cast Execute",
+    } },
+    -- AoE (guide AoE priority): Rend on your target, Sweeping Strikes when ready, Mortal Strike,
+    -- Overpower (after a dodge), Whirlwind, Spearing Strike, Slam. Cleave (>45 Rage and Sweeping
+    -- Strikes more than 5 s away) needs Rage and cooldown checks a macro cannot do: press it yourself.
+    { name = "Warrior - Arms AOE", group = "arms", profile = "AoE",
+      title = "Arms - AoE", desc = "Rend, Sweeping Strikes, Mortal Strike, Overpower, Whirlwind, Slam.",
+      howto = "Battle Stance, packs. Press steadily: Rend on your target, Sweeping Strikes when ready, then Mortal Strike, Overpower (after a dodge), Whirlwind, Spearing Strike and Slam. Press Cleave yourself above 45 Rage when Sweeping Strikes is more than 5 seconds away.",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
+      icon = "Sweeping Strikes", track = { "Rend", "Sunder Armor" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/castsequence reset=target/21 Rend, null",
+        "/cast Sweeping Strikes",
+        "/cast Mortal Strike",
+        "/cast Overpower",
+        "/cast Whirlwind",
+        "/cast Spearing Strike",
+        "/cast Slam",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
@@ -482,12 +536,13 @@ local SPELL_ICONS = {
     ["Seal of Command"] = "Ability_Warrior_InnerRage", ["Judgement"] = "Spell_Holy_RighteousFury",
     ["Hammer of Wrath"] = "Ability_ThunderClap", ["Exorcism"] = "Spell_Holy_Excorcism_02",
     ["Holy Strike"] = "Spell_Holy_HolySmite", ["Consecration"] = "Spell_Holy_InnerFire",
-    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Whirlwind"] = "Ability_Whirlwind", ["Execute"] = "INV_Sword_48", ["Seal of Righteousness"] = "Ability_ThunderBolt",
+    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Whirlwind"] = "Ability_Whirlwind", ["Execute"] = "INV_Sword_48",
+    ["Mortal Strike"] = "Ability_Warrior_SavageBlow", ["Rend"] = "Ability_Gouge", ["Overpower"] = "Ability_MeleeDamage", ["Slam"] = "Ability_Warrior_DecisiveStrike", ["Sweeping Strikes"] = "Ability_Rogue_SliceDice", ["Seal of Righteousness"] = "Ability_ThunderBolt",
 }
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
     rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes", hunter = "Ability_Marksmanship", beastmastery = "Ability_Hunter_BeastCall", survival = "Ability_Hunter_SwiftStrike",
-    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", fury = "Ability_Racial_Avatar",
+    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow",
 }
 local function iconOrFallback(name, group)
     local id = iconFor(name or "")
