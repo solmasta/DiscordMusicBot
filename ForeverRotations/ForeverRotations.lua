@@ -73,24 +73,25 @@ local PRESETS = {
     -- From the Forever Feral tank guide. Every press:
     --   Enrage before the pull (out of combat only) for starting Rage, as the guide's opener says.
     --   Primal Bite whenever it is ready (top priority).
-    --   Demoralizing Roar once per target and every 30 s, Faerie Fire (Feral) once per target and
+    --   Demoralizing Roar once per target and every 30 s, Faerie Fire once per target and
     --   every 40 s (assumed Classic durations): the guide says to keep both debuffs up.
     --   Lacerate otherwise: stacks to 5 and keeps the stack from dropping.
-    -- Faerie Fire (Feral) is the Bear Form spell, so it cannot shift you out of form; if Forever
-    -- does not have it under that name the line simply does nothing.
+    -- Plain "Faerie Fire": the guide says it works in all forms in Forever. (4.22 used
+    -- "Faerie Fire (Feral)", but Classic clients read "(Feral)" as a spell rank, so that line could
+    -- fail or cast the caster spell and knock you out of Bear Form.)
     -- Maul is left out here (the guide: only with spare Rage, never at the cost of Primal Bite; a
     -- macro cannot read Rage). The Max Threat rotation adds it for heavy-hitting pulls.
     { name = "Druid - Bear Tank ALL-IN-ONE (no mods)", group = "bear", profile = "Single Target",
       title = "Bear Tank - Single Target", desc = "Primal Bite, Demoralizing Roar, Faerie Fire, Lacerate stacks.",
       howto = "Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar and Faerie Fire kept up, otherwise Lacerate (stacks to 5). Press Maul yourself above 35 Rage; Barkskin and Frenzied Regeneration when damage spikes.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
-      icon = "Lacerate", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" }, lines = {
+      icon = "Lacerate", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [nocombat] Enrage",
         "/startattack",
         "/cast Primal Bite",
         "/castsequence reset=target/30 Demoralizing Roar, null",
-        "/castsequence reset=target/40 Faerie Fire (Feral), null",
+        "/castsequence reset=target/40 Faerie Fire, null",
         "/cast Lacerate",
     } },
     -- Max Threat: the same, plus Maul queued on every press. Maul is off the global cooldown and
@@ -100,13 +101,13 @@ local PRESETS = {
       title = "Bear Tank - Max Threat", desc = "Single Target plus Maul on every swing.",
       howto = "Bear Form, a hard-hitting boss or elite (lots of Rage coming in). Same as Single Target, plus Maul queued on every swing for the most threat. On light-hitting mobs use Single Target instead, so Maul never costs you Primal Bite.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
-      icon = "Maul", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" }, lines = {
+      icon = "Maul", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [nocombat] Enrage",
         "/startattack",
         "/cast Primal Bite",
         "/castsequence reset=target/30 Demoralizing Roar, null",
-        "/castsequence reset=target/40 Faerie Fire (Feral), null",
+        "/castsequence reset=target/40 Faerie Fire, null",
         "/cast Lacerate",
         "/cast Maul",
     } },
@@ -709,7 +710,7 @@ local SPELL_ICONS = {
     ["Shred"] = "Spell_Shadow_VampiricAura", ["Claw"] = "Ability_Druid_Rake",
     ["Ferocious Bite"] = "Ability_Druid_FerociousBite", ["Maul"] = "Ability_Druid_Maul",
     ["Swipe"] = "INV_Misc_MonsterClaw_03", ["Lacerate"] = "Ability_Druid_Lacerate",
-    ["Growl"] = "Ability_Physical_Taunt", ["Enrage"] = "Ability_Druid_Enrage", ["Faerie Fire (Feral)"] = "Spell_Nature_FaerieFire", ["Demoralizing Roar"] = "Ability_Druid_DemoralizingRoar",
+    ["Growl"] = "Ability_Physical_Taunt", ["Enrage"] = "Ability_Druid_Enrage", ["Demoralizing Roar"] = "Ability_Druid_DemoralizingRoar",
     ["Wrath"] = "Spell_Nature_AbolishMagic", ["Starfire"] = "Spell_Arcane_StarFire",
     ["Moonfire"] = "Spell_Nature_StarFall", ["Insect Swarm"] = "Spell_Nature_InsectSwarm",
     ["Hurricane"] = "Spell_Nature_Cyclone", ["Faerie Fire"] = "Spell_Nature_FaerieFire", ["Shifting Power"] = "Ability_Druid_CatForm",

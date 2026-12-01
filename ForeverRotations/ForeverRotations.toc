@@ -2,7 +2,7 @@
 ## Title: Forever Rotations
 ## Notes: GSE-style one-button rotations and sequences for Druids, Rogues, Hunters, Warriors, Paladins and Warlocks in WoW: Forever.
 ## Author: solmasta
-## Version: 4.24.0
+## Version: 4.24.1
 ## IconTexture: Interface\Icons\Ability_Druid_Disembowel
 ## Category: Combat
 ## SavedVariables: ForeverRotationsDB
