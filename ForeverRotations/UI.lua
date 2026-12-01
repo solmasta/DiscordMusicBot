@@ -10,6 +10,7 @@ local capturing = false
 local rows, listObjs = {}, {}
 local selected = nil          -- preset table
 local currentText = ""
+local boxMode, boxSave, boxUndo  -- macro box editing: "simple" (plain macro lines) or "seq" (sequence text)
 
 local GROUPS = {
     { key = "cat",  label = "CAT FORM" },
@@ -127,23 +128,59 @@ local function refreshUI()
 end
 WF.refreshUI = refreshUI
 
+-- A rotation that is one plain macro (one version, one step, no every-press/first/after lines):
+-- the macro box shows and edits the macro itself. Anything bigger is shown as sequence text.
+local function isSimple(p)
+    local seq = WF.toSequence(p)
+    local vs = seq.versions or {}
+    for k in pairs(vs) do if k ~= "default" then return false end end
+    local d = vs.default
+    return d and #(d.steps or {}) == 1 and (d.keypress or "") == "" and (d.keyrelease or "") == ""
+        and (d.pre or "") == "" and (d.post or "") == "" and true or false
+end
+
+local function setMeter(len, bad)
+    local over = len > 255
+    meter:SetText(bad or ("longest press %d / 255"):format(len))
+    meter:SetTextColor((over or bad) and 1 or 0.6, (over or bad) and 0.3 or 0.6, (over or bad) and 0.3 or 0.6)
+    meterBar:SetWidth(math.max(1, math.min(len, 255) / 255 * 368))
+    meterBar:SetColorTexture(over and 0.9 or 0.25, over and 0.2 or 0.65, 0.3, 0.9)
+end
+
+local function setDirty(on)
+    if boxSave then boxSave:SetEnabled(on); boxUndo:SetEnabled(on) end
+end
+
 local function showText(p)
     local len
-    if WF.engineGSE() or p.versions then
+    if isSimple(p) then
+        boxMode = "simple"
+        currentText = WF.normBlock(WF.toSequence(p).versions.default.steps[1])
+        len = #currentText
+    else
+        boxMode = "seq"
         currentText = WF.seqSerialize(p)
         len = WF.seqLongest(p)
-    else
-        currentText = WF.build(p)
-        len = #currentText
     end
     preview:SetText(currentText)
     preview:SetCursorPosition(0)
     if previewScroll then previewScroll:SetVerticalScroll(0) end
-    local over = len > 255
-    meter:SetText(("longest press %d / 255"):format(len))
-    meter:SetTextColor(over and 1 or 0.6, over and 0.3 or 0.6, over and 0.3 or 0.6)
-    meterBar:SetWidth(math.max(1, math.min(len, 255) / 255 * 368))
-    meterBar:SetColorTexture(over and 0.9 or 0.25, over and 0.2 or 0.65, 0.3, 0.9)
+    setMeter(len)
+    setDirty(false)
+end
+
+-- Live meter while typing in the macro box.
+local function boxChanged(text)
+    setDirty(text ~= currentText)
+    if boxMode == "simple" then
+        setMeter(#WF.normBlock(text))
+    else
+        local seq, err = WF.seqParse(text)
+        if not seq then setMeter(0, "|cffff5555" .. err .. "|r") return end
+        local longest = 0
+        for _, v in pairs(seq.versions) do longest = math.max(longest, WF.seqVersionLongest(v)) end
+        setMeter(longest)
+    end
 end
 
 -- Selecting a rotation applies it to the macro immediately (out of combat).
@@ -511,6 +548,47 @@ local function blankRotation()
             keyrelease = "", pre = "", post = "", steps = {} } } }
 end
 
+-- Save what was typed in the macro box. Your own rotation is updated; a built-in one is saved as
+-- your copy ("My <name>"), so the original stays as it is.
+local function saveBox()
+    if not selected then return end
+    local text = preview:GetText()
+    local seq
+    if boxMode == "simple" then
+        local body = WF.normBlock(text)
+        if body == "" then setStatus("|cffff5555The macro is empty.|r") return end
+        if #body > 255 then setStatus(("|cffff5555Too long: %d characters (limit 255).|r"):format(#body)) return end
+        seq = WF.seqCopy(selected)
+        seq.versions = { default = { fn = "sequential", keypress = "", keyrelease = "", pre = "", post = "",
+            steps = { body } } }
+    else
+        local err
+        seq, err = WF.seqParse(text)
+        if not seq then setStatus("|cffff5555" .. err .. "|r") return end
+        for k, v in pairs(seq.versions) do
+            if WF.seqVersionLongest(v) > 255 then
+                setStatus("|cffff5555The " .. k .. " version has a press over 255 characters.|r") return
+            end
+        end
+        seq.howto = seq.howto or selected.howto
+        seq.speed = seq.speed or selected.speed
+        seq.track = seq.track or selected.track
+        seq.icon = seq.icon or selected.icon
+    end
+    if selected.custom then
+        if seq.name ~= selected.name then WF.seqDelete(selected.name) end
+    elseif seq.name == selected.name then
+        seq.name = "My " .. (selected.title or selected.name)
+        seq.title = seq.name
+    end
+    if not seq.group or not GROUP_CLASS[seq.group] then seq.group = mine(selected) and selected.group or "custom" end
+    local saved = WF.seqSave(seq)
+    rebuildList()
+    for _, r in ipairs(rows) do if r.preset.name == saved.name then r:Click() end end
+    if WF.refreshSlotMacros and not InCombatLockdown() then WF.refreshSlotMacros() end
+    setStatus("|cff55ff55Saved as " .. (saved.title or saved.name) .. ".|r")
+end
+
 ----------------------------------------------------------------------
 -- Window
 ----------------------------------------------------------------------
@@ -617,8 +695,19 @@ local function buildWindow()
     previewScroll:SetScrollChild(preview)
     preview:SetScript("OnEscapePressed", preview.ClearFocus)
     preview:SetScript("OnTextChanged", function(self, user)
-        if user then self:SetText(currentText) end -- read-only
+        if user then boxChanged(self:GetText()) end
     end)
+    tip(preview, "Click to edit the macro, then Save. Your own rotation is updated; a built-in one is "
+        .. "saved as your copy (My ...) under its spec, and the original stays. Each press: 255 characters.")
+    boxSave = makeButton(win, 54, 18, "Save", saveBox)
+    boxSave:SetPoint("TOPLEFT", 92, -450)
+    tip(boxSave, "Save your edit and use it. Built-in rotations are saved as your own copy.")
+    boxUndo = makeButton(win, 54, 18, "Undo", function()
+        if selected then showText(selected); setStatus("Edit undone.") end
+    end)
+    boxUndo:SetPoint("TOPLEFT", 150, -450)
+    tip(boxUndo, "Throw away your edit.")
+    setDirty(false)
     meterBar = win:CreateTexture(nil, "ARTWORK")
     meterBar:SetHeight(3); meterBar:SetPoint("TOPLEFT", 16, -576); meterBar:SetWidth(1)
 

@@ -149,6 +149,12 @@ trinkets, potions and Thistle Tea. The macros never change your form.
 
 ## Browse, use and customize rotations
 
+**Edit the macro right in the window:** click in the **Macro** box, change the lines, then press
+**Save** (next to the Macro heading). The meter shows the length as you type (limit 255 per press).
+Your own rotation is updated in place; a built-in one is saved as your copy, **My <name>**, under
+the same spec, and becomes active; the original stays untouched. **Undo** throws the edit away.
+One-macro rotations show the plain macro lines; multi-step sequences show the sequence text format.
+
 - **Use:** click a rotation for your class; it becomes active straight away.
 - **All classes:** tick it above the list to see every built-in rotation, including other classes'.
   Those are marked with the class they are for: you can read them, **Export** them or **Customize** a copy.

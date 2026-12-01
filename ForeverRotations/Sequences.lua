@@ -44,6 +44,8 @@ local function normBlock(text)
     return table.concat(out, "\n")
 end
 
+WF.normBlock = normBlock
+
 local function seg(t)
     local b = normBlock(t)
     return b ~= "" and (b .. "\n") or ""
