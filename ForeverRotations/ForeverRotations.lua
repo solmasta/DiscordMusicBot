@@ -550,6 +550,44 @@ local PRESETS = {
       icon = "Rain of Fire", track = { "Bane of Agony" }, lines = {
         "/cast [nochanneling,@cursor] Rain of Fire",
     } },
+    ------------------------------------------------------------------ DESTRUCTION WARLOCK
+    -- From the Forever Destruction Warlock guide (single target, priority): pet in, Bane of Doom
+    -- (every minute), Immolate (15 s), Corruption (18 s, assumed Classic durations), Conflagrate and
+    -- Shadowburn on cooldown (5/5 Shadow and Flame: Immolate stays, the shard is refunded),
+    -- Incinerate filler. Left to you: your Curse, pre-pull Soul Fire, Life Tap, the switch to
+    -- Amplify Curse + Bane of Agony in the last minute.
+    { name = "Warlock - Destruction ST", group = "destruction", profile = "Single Target",
+      title = "Destruction - Single Target", desc = "Pet in, Doom, Immolate, Corruption, Conflagrate, Shadowburn; Incinerate.",
+      howto = "One target (skip the pet step if you sacrificed it). Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Immolate and Corruption when due, Conflagrate and Shadowburn on cooldown, otherwise Incinerate. Keep 2 Soul Shards; Life Tap in the gaps yourself.",
+      speed = "Tap steadily, about every 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
+      icon = "Conflagrate", track = { "Bane of Doom", "Immolate", "Corruption" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/petattack",
+        "/castsequence reset=target/60 Bane of Doom, null",
+        "/castsequence reset=target/15 Immolate, null",
+        "/castsequence reset=target/18 Corruption, null",
+        "/cast Conflagrate",
+        "/cast Shadowburn",
+        "/cast Incinerate",
+    } },
+    -- AoE (guide AoE tab, 3+ targets): Bane of Havoc on your target once, then Hellfire in the pack
+    -- or Rain of Fire from range, never recast while channelling.
+    { name = "Warlock - Destruction HELLFIRE", group = "destruction", profile = "AoE",
+      title = "Destruction - Hellfire", desc = "Bane of Havoc on your target, then Hellfire.",
+      howto = "3 or more targets next to you. First press puts Bane of Havoc on your target, then Hellfire; pressing while it channels does nothing. Hellfire damages you and can pull mobs off the tank.",
+      speed = "Once for Havoc, then once per Hellfire. Pressing again while it channels does nothing.",
+      icon = "Hellfire", track = { "Bane of Havoc" }, lines = {
+        "/castsequence [nochanneling] reset=target Bane of Havoc, null",
+        "/cast [nochanneling] Hellfire",
+    } },
+    { name = "Warlock - Destruction RAIN", group = "destruction", profile = "AoE",
+      title = "Destruction - Rain of Fire", desc = "Bane of Havoc, then Rain of Fire at your mouse pointer.",
+      howto = "3 or more targets when you cannot stand in the pack. Target a mob, point your mouse at the pack and press: Bane of Havoc on your target, then Rain of Fire at the pointer for its full duration.",
+      speed = "Once for Havoc, then once per Rain of Fire. Pressing again while it channels does nothing.",
+      icon = "Rain of Fire", track = { "Bane of Havoc" }, lines = {
+        "/castsequence [nochanneling] reset=target Bane of Havoc, null",
+        "/cast [nochanneling,@cursor] Rain of Fire",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
@@ -645,12 +683,13 @@ local SPELL_ICONS = {
     ["Curse of the Elements"] = "Spell_Shadow_ChillTouch", ["Amplify Curse"] = "Spell_Shadow_Contagion",
     ["Shadow Bolt"] = "Spell_Shadow_ShadowBolt", ["Hellfire"] = "Spell_Fire_Incinerate", ["Rain of Fire"] = "Spell_Shadow_RainOfFire",
     ["Bane of Doom"] = "Spell_Shadow_AuraOfDarkness", ["Immolate"] = "Spell_Fire_Immolation",
-    ["Searing Pain"] = "Spell_Fire_SoulBurn", ["Soul Fire"] = "Spell_Fire_Fireball02", ["Seal of Righteousness"] = "Ability_ThunderBolt",
+    ["Searing Pain"] = "Spell_Fire_SoulBurn", ["Soul Fire"] = "Spell_Fire_Fireball02",
+    ["Conflagrate"] = "Spell_Fire_Fireball", ["Shadowburn"] = "Spell_Shadow_ScourgeBuild", ["Seal of Righteousness"] = "Ability_ThunderBolt",
 }
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
     rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes", hunter = "Ability_Marksmanship", beastmastery = "Ability_Hunter_BeastCall", survival = "Ability_Hunter_SwiftStrike",
-    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow", affliction = "Spell_Shadow_DeathCoil", demonology = "Spell_Shadow_Metamorphosis",
+    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow", affliction = "Spell_Shadow_DeathCoil", demonology = "Spell_Shadow_Metamorphosis", destruction = "Spell_Shadow_RainOfFire",
 }
 local function iconOrFallback(name, group)
     local id = iconFor(name or "")
@@ -726,7 +765,7 @@ end
 local SHORT = {
     { "Single Target", "ST" }, { "Multi%-Target", "Multi" }, { "AoE %(Blade Flurry%)", "AoE" },
     { "Feral Cat", "Cat" }, { "Bear Tank", "Bear" }, { "Balance", "Bal" }, { "Assassination", "Assn" },
-    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Rain of Fire", "RoF" }, { "Shockadin %- All%-in%-One", "Shockadin" },
+    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Destruction", "Destro" }, { "Rain of Fire", "RoF" }, { "Shockadin %- All%-in%-One", "Shockadin" },
     { " %- ", " " },
 }
 local function slotMacroName(p)
