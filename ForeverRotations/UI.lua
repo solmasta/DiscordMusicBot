@@ -20,6 +20,7 @@ local GROUPS = {
     { key = "hunter", label = "MARKSMANSHIP HUNTER" },
     { key = "beastmastery", label = "BEAST MASTERY HUNTER" },
     { key = "survival", label = "SURVIVAL HUNTER" },
+    { key = "fury", label = "FURY WARRIOR" },
     { key = "protwarrior", label = "PROTECTION WARRIOR" },
     { key = "retribution", label = "RETRIBUTION PALADIN" },
     { key = "shockadin", label = "SHOCKADIN PALADIN" },
@@ -27,7 +28,7 @@ local GROUPS = {
 }
 local GROUP_CLASS = { cat = "DRUID", bear = "DRUID", balance = "DRUID", rogue = "ROGUE", assassination = "ROGUE",
     hunter = "HUNTER", beastmastery = "HUNTER", survival = "HUNTER",
-    protwarrior = "WARRIOR", retribution = "PALADIN", shockadin = "PALADIN" }
+    protwarrior = "WARRIOR", fury = "WARRIOR", retribution = "PALADIN", shockadin = "PALADIN" }
 -- Your own sequences are shown under their group if it is one of yours, else under MY SEQUENCES.
 local function groupOf(p)
     if p.versions and p.custom and not GROUP_CLASS[p.group or ""] then return "custom" end

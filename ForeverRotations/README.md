@@ -1,6 +1,6 @@
 # Forever Rotations
 
-One-button rotation macros for **Druids (Feral cat, Feral bear, Balance), Combat and Assassination Rogues, Beast Mastery, Marksmanship and Survival Hunters, Protection Warriors and Retribution (and Shockadin) Paladins in WoW:
+One-button rotation macros for **Druids (Feral cat, Feral bear, Balance), Combat and Assassination Rogues, Beast Mastery, Marksmanship and Survival Hunters, Fury and Protection Warriors and Retribution (and Shockadin) Paladins in WoW:
 Forever**. On any other class the addon stays quiet: no minimap button, no timers, no chat messages.
 
 The addon works like GSE: your `WFRotation` macro clicks a hidden sequence button, and each press
@@ -47,6 +47,7 @@ Every rotation uses only abilities from the Forever class guides.
 | **Beast Mastery Hunter** | Hunter's Mark, Serpent Sting, Rapid Fire and Bestial Wrath when ready, Summon Hawk x2 then Arcane Shot, Aimed Shot | Rapid Fire, Bestial Wrath and Multi-Shot when ready, otherwise Volley at your mouse pointer |
 | **Survival Hunter** | Melee: pet in, Hunter's Mark, Raptor Strike queued, Rapid Fire, then Mongoose Bite, Immolation Trap, Strider Kick, Summon Hawk. Weaving: melee abilities up close, Serpent Sting / Arcane Shot / Multi-Shot at range | Multi-Shot when ready, otherwise Volley at your mouse pointer |
 | **Marksmanship Hunter** | Hunter's Mark once per target, Serpent Sting every 15 s, Rapid Fire when ready, then Arcane / Aimed / Sniper Shot | Multi-Shot when ready, otherwise Volley at your mouse pointer (never interrupts a Volley) |
+| **Fury Warrior** | Execute below 20%, Whirlwind, Bloodthirst, Battle Shout every 2 minutes | not yet: paste the guide's AoE section to add one |
 | **Protection Warrior** | Shield Block, Revenge, Shield Slam / Bloodthirst when ready, otherwise Thunder Clap, 5 Sunder Armors, Demoralizing Shout, Battle Shout | Thunder Clap on cooldown, Shield Block, Revenge, Shield Slam / Bloodthirst, otherwise Demoralizing Shout, Battle Shout, Sunder Armor |
 | **Retribution Paladin** | Seal of Command (combat start, every 30 s), Judgement, Hammer of Wrath, Holy Strike, Exorcism | Same with Consecration after Judgement |
 | **Shockadin Paladin** | One priority for both: Seal of Righteousness, Divine Favor, Judgement, Consecration, Holy Strike, Holy Shock, Hammer of Wrath, Exorcism | (same rotation) |
@@ -76,6 +77,7 @@ How to use each rotation (the window shows the same text under **How to use** wh
 - **Survival - Melee:** Melee, one target. Sends your pet in, Hunter's Mark once per target, keeps Raptor Strike queued, Rapid Fire when ready, then Mongoose Bite, Immolation Trap, Strider Kick and Summon Hawk. Run out for Serpent Sting yourself when the guide says.
 - **Marksmanship - Single Target:** Ranged, one target. Sends your pet in, then Hunter's Mark once per target, Serpent Sting every 15 seconds, Rapid Fire when ready, then the best shot off cooldown. Use traps, Viper Sting and Tranquilizing Shot yourself when needed.
 - **Marksmanship - AoE:** Ranged, packs. Point your mouse at the pack and press: sends your pet in, Hunter's Mark, Rapid Fire and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.
+- **Fury - Single Target:** Berserker Stance, one target. Press steadily: Execute below 20%, otherwise Whirlwind and Bloodthirst on cooldown, Battle Shout every 2 minutes. Press Heroic Strike yourself above 65 Rage (Hamstring above 85); Death Wish in the execute phase.
 - **Protection - Single Target:** Defensive Stance, tanking one target. Press steadily: Shield Block and Revenge, Shield Slam or Bloodthirst when ready, otherwise Thunder Clap, 5 Sunder Armors, Demoralizing Shout and Battle Shout in a loop. Press Heroic Strike yourself above 30 Rage; Taunt, Shield Wall and Execute stay on their own keys.
 - **Protection - AoE:** Defensive Stance, tanking a pack. Press steadily: Thunder Clap whenever ready, Shield Block, Revenge, Shield Slam or Bloodthirst, otherwise Demoralizing Shout, Battle Shout and Sunder Armor on your target. Press Cleave yourself above 30 Rage; Challenging Shout and Retaliation stay on their own keys.
 - **Retribution - Single Target:** Melee, one target. Press steadily: Seal of Command at the start of combat and every 30 seconds, then Judgement, Hammer of Wrath (below 20%), Holy Strike and Exorcism (Undead and Demons) on cooldown. Judge Seal of the Crusader before the pull and swap to Seal of Righteousness at 3 Unsealed Wrath stacks yourself.
@@ -87,7 +89,7 @@ How to use each rotation (the window shows the same text under **How to use** wh
 
 | Rotation | Press speed |
 |---|---|
-| Cat, Bear, Rogue, Protection Warrior, Retribution and Shockadin rotations (Single Target, AoE, Smart) | Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts. |
+| Cat, Bear, Rogue, Fury and Protection Warrior, Retribution and Shockadin rotations (Single Target, AoE, Smart) | Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts. |
 | Feral Cat - Multi-Target | About once a second. Every press moves your target, so tapping faster just cycles targets without casting. |
 | Balance - Single Target | Steadily, about every 0.25 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell. |
 | Balance - AoE | Once per Hurricane. Pressing again while it channels does nothing. |

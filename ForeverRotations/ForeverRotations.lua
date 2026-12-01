@@ -374,6 +374,25 @@ local PRESETS = {
         "/cast Hammer of Wrath",
         "/cast Exorcism",
     } },
+    ------------------------------------------------------------------ FURY WARRIOR
+    -- From the Forever Fury Warrior guide (single target, priority), Berserker Stance: Execute (only
+    -- usable below 20%, skipped otherwise), Whirlwind, Bloodthirst; Battle Shout when those are on
+    -- cooldown, then again 2 minutes later (assumed shout duration). Left to you because a macro
+    -- cannot read Rage or change stance safely: Heroic Strike (>65 Rage), Hamstring (>85 Rage),
+    -- Overpower and Rend (Battle Stance), Sunder Armor (only if your party uses it), Death Wish and
+    -- Recklessness.
+    { name = "Warrior - Fury ST", group = "fury", profile = "Single Target",
+      title = "Fury - Single Target", desc = "Execute, Whirlwind, Bloodthirst; Battle Shout kept up.",
+      howto = "Berserker Stance, one target. Press steadily: Execute below 20%, otherwise Whirlwind and Bloodthirst on cooldown, Battle Shout every 2 minutes. Press Heroic Strike yourself above 65 Rage (Hamstring above 85); Death Wish in the execute phase.",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
+      icon = "Bloodthirst", track = { "buff:Battle Shout", "Sunder Armor" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/cast Execute",
+        "/cast Whirlwind",
+        "/cast Bloodthirst",
+        "/castsequence reset=120 Battle Shout, null",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
@@ -463,12 +482,12 @@ local SPELL_ICONS = {
     ["Seal of Command"] = "Ability_Warrior_InnerRage", ["Judgement"] = "Spell_Holy_RighteousFury",
     ["Hammer of Wrath"] = "Ability_ThunderClap", ["Exorcism"] = "Spell_Holy_Excorcism_02",
     ["Holy Strike"] = "Spell_Holy_HolySmite", ["Consecration"] = "Spell_Holy_InnerFire",
-    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Seal of Righteousness"] = "Ability_ThunderBolt",
+    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Whirlwind"] = "Ability_Whirlwind", ["Execute"] = "INV_Sword_48", ["Seal of Righteousness"] = "Ability_ThunderBolt",
 }
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
     rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes", hunter = "Ability_Marksmanship", beastmastery = "Ability_Hunter_BeastCall", survival = "Ability_Hunter_SwiftStrike",
-    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight",
+    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", fury = "Ability_Racial_Avatar",
 }
 local function iconOrFallback(name, group)
     local id = iconFor(name or "")
