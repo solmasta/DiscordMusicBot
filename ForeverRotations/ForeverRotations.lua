@@ -241,13 +241,13 @@ local PRESETS = {
     -- after each ability; the button casts the right thing for where you stand. Melee abilities only
     -- work in melee range and shots only work at range, so one list covers both: Raptor Strike
     -- queued, Mongoose Bite, Strider Kick in melee; Serpent Sting (about every 15s / new target),
-    -- Arcane Shot, Multi-Shot at range; Immolation Trap last. Shots start Auto Shot and Raptor Strike
-    -- starts melee swings, so there is no /startattack (it could cancel Auto Shot at range).
-    -- Caveat: Immolation Trap lands at your feet, so at range with every shot on cooldown it can be
-    -- dropped there. A macro cannot check range or move you; you do the running.
+    -- Arcane Shot, Multi-Shot at range. Shots start Auto Shot and Raptor Strike starts melee swings,
+    -- so there is no /startattack (it could cancel Auto Shot at range). Immolation Trap is left out:
+    -- it lands at your feet, so the macro could drop it at range, and the 255-character limit is
+    -- reached; drop it yourself in melee. A macro cannot check range or move you; you do the running.
     { name = "Hunter - Survival WEAVE", group = "survival", profile = "Single Target",
       title = "Survival - Weaving", desc = "Run in and out: melee abilities up close, shots at range.",
-      howto = "One target, weaving: after each ability run in to melee or back out past 8 yards. Sends your pet in and Marks the target; in melee it casts Raptor Strike, Mongoose Bite, Strider Kick, at range Serpent Sting, Arcane Shot, Multi-Shot.",
+      howto = "One target, weaving: after each ability run in to melee or back out past 8 yards. Sends your pet in and Marks the target; in melee it casts Raptor Strike, Mongoose Bite, Strider Kick, at range Serpent Sting, Arcane Shot, Multi-Shot. Drop Immolation Trap yourself in melee.",
       speed = "Press once each time you arrive in melee or at range (and tap while you stand there); the moving is yours.",
       icon = "Mongoose Bite", track = { "Hunter's Mark", "Serpent Sting" }, lines = {
         "/targetenemy [noharm][dead]",
@@ -260,7 +260,21 @@ local PRESETS = {
         "/castsequence reset=target/15 Serpent Sting, null",
         "/cast Arcane Shot",
         "/cast Multi-Shot",
-        "/cast Immolation Trap",
+    } },
+    -- AoE (guide AoE priority, same as the other Hunter specs): pet in, Hunter's Mark, Rapid Fire,
+    -- Multi-Shot when ready, otherwise Volley at your MOUSE POINTER for its full duration; every line
+    -- guarded so a press never cuts Volley short. Explosive Trap is left to you.
+    { name = "Hunter - Survival AOE", group = "survival", profile = "AoE",
+      title = "Survival - AoE", desc = "Multi-Shot when ready, else Volley at your cursor.",
+      howto = "Ranged, packs. Point your mouse at the pack and press: sends your pet in, Hunter's Mark, Rapid Fire and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.",
+      speed = "Tap steadily, about every 0.5 seconds. While Volley channels, presses do nothing, so it always runs its full duration.",
+      icon = "Volley", track = { "Hunter's Mark" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/petattack",
+        "/castsequence [nochanneling] reset=target Hunter's Mark, null",
+        "/cast [nochanneling] Rapid Fire",
+        "/cast [nochanneling] Multi-Shot",
+        "/cast [nochanneling,@cursor] Volley",
     } },
 }
 
