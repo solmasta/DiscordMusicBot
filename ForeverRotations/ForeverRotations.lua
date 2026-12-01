@@ -501,6 +501,55 @@ local PRESETS = {
       icon = "Rain of Fire", track = { "Corruption" }, lines = {
         "/cast [nochanneling,@cursor] Rain of Fire",
     } },
+    ------------------------------------------------------------------ DEMONOLOGY WARLOCK
+    -- From the Forever Demonology Warlock guide. Fire build (Imp out): Bane of Doom (every minute),
+    -- Immolate (15 s), Corruption (18 s, assumed Classic durations), Searing Pain filler, which also
+    -- keeps Demonic Brand up. Left to you: your Curse, Soul Fire (pre-pull and under Decimation below
+    -- 35%: a macro cannot see Decimation), Life Tap (also refills the Imp), the switch to Bane of
+    -- Agony in the last minute.
+    { name = "Warlock - Demonology FIRE", group = "demonology", profile = "Single Target",
+      title = "Demonology - Fire", desc = "Pet in, Doom, Immolate, Corruption; Searing Pain filler.",
+      howto = "Fire build, Imp out, one target. Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Immolate and Corruption when due, otherwise Searing Pain. Below 35% cast Soul Fire yourself whenever Decimation is up; Life Tap when the Imp runs low.",
+      speed = "Tap steadily, about every 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
+      icon = "Searing Pain", track = { "Bane of Doom", "Immolate", "Corruption" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/petattack",
+        "/castsequence reset=target/60 Bane of Doom, null",
+        "/castsequence reset=target/15 Immolate, null",
+        "/castsequence reset=target/18 Corruption, null",
+        "/cast Searing Pain",
+    } },
+    -- Shadow build (Sayaad out): Bane of Doom, Searing Pain every 10 s for Demonic Brand, Immolate,
+    -- Corruption, Shadow Bolt filler. Soul Fire is skipped, as the guide says.
+    { name = "Warlock - Demonology SHADOW", group = "demonology", profile = "Single Target",
+      title = "Demonology - Shadow", desc = "Pet in, Doom, Searing Pain for Brand, Immolate, Corruption; Shadow Bolt.",
+      howto = "Shadow build, Sayaad out, one target. Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Searing Pain every 10 seconds to keep Demonic Brand up, Immolate and Corruption when due, otherwise Shadow Bolt. Life Tap in the gaps yourself.",
+      speed = "Tap steadily, about every 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
+      icon = "Shadow Bolt", track = { "Bane of Doom", "Immolate", "Corruption" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/petattack",
+        "/castsequence reset=target/60 Bane of Doom, null",
+        "/castsequence reset=target/10 Searing Pain, null",
+        "/castsequence reset=target/15 Immolate, null",
+        "/castsequence reset=target/18 Corruption, null",
+        "/cast Shadow Bolt",
+    } },
+    -- AoE (Demonology guide AoE tab, 3+ targets): same as Affliction, Hellfire in the pack or Rain of
+    -- Fire from range. Bane of Agony on mobs still running in is left to you.
+    { name = "Warlock - Demonology HELLFIRE", group = "demonology", profile = "AoE",
+      title = "Demonology - Hellfire", desc = "Channel Hellfire in the pack.",
+      howto = "3 or more targets next to you. Press to channel Hellfire; pressing again while it channels does nothing. Put Bane of Agony on mobs still running in yourself. Hellfire damages you and can pull mobs off the tank.",
+      speed = "Once per Hellfire. Pressing again while it channels does nothing.",
+      icon = "Hellfire", track = { "Bane of Agony" }, lines = {
+        "/cast [nochanneling] Hellfire",
+    } },
+    { name = "Warlock - Demonology RAIN", group = "demonology", profile = "AoE",
+      title = "Demonology - Rain of Fire", desc = "Rain of Fire at your mouse pointer, from range.",
+      howto = "3 or more targets when you cannot stand in the pack. Point your mouse at the pack and press: Rain of Fire there for its full duration.",
+      speed = "Once per Rain of Fire. Pressing again while it channels does nothing.",
+      icon = "Rain of Fire", track = { "Bane of Agony" }, lines = {
+        "/cast [nochanneling,@cursor] Rain of Fire",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
@@ -595,12 +644,13 @@ local SPELL_ICONS = {
     ["Corruption"] = "Spell_Shadow_AbominationExplosion", ["Bane of Agony"] = "Spell_Shadow_CurseOfSargeras", ["Siphon Life"] = "Spell_Shadow_Requiem",
     ["Curse of the Elements"] = "Spell_Shadow_ChillTouch", ["Amplify Curse"] = "Spell_Shadow_Contagion",
     ["Shadow Bolt"] = "Spell_Shadow_ShadowBolt", ["Hellfire"] = "Spell_Fire_Incinerate", ["Rain of Fire"] = "Spell_Shadow_RainOfFire",
-    ["Bane of Doom"] = "Spell_Shadow_AuraOfDarkness", ["Immolate"] = "Spell_Fire_Immolation", ["Seal of Righteousness"] = "Ability_ThunderBolt",
+    ["Bane of Doom"] = "Spell_Shadow_AuraOfDarkness", ["Immolate"] = "Spell_Fire_Immolation",
+    ["Searing Pain"] = "Spell_Fire_SoulBurn", ["Soul Fire"] = "Spell_Fire_Fireball02", ["Seal of Righteousness"] = "Ability_ThunderBolt",
 }
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
     rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes", hunter = "Ability_Marksmanship", beastmastery = "Ability_Hunter_BeastCall", survival = "Ability_Hunter_SwiftStrike",
-    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow", affliction = "Spell_Shadow_DeathCoil",
+    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow", affliction = "Spell_Shadow_DeathCoil", demonology = "Spell_Shadow_Metamorphosis",
 }
 local function iconOrFallback(name, group)
     local id = iconFor(name or "")
@@ -676,7 +726,7 @@ end
 local SHORT = {
     { "Single Target", "ST" }, { "Multi%-Target", "Multi" }, { "AoE %(Blade Flurry%)", "AoE" },
     { "Feral Cat", "Cat" }, { "Bear Tank", "Bear" }, { "Balance", "Bal" }, { "Assassination", "Assn" },
-    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Affliction", "Affl" }, { "Rain of Fire", "RoF" }, { "Shockadin %- All%-in%-One", "Shockadin" },
+    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Rain of Fire", "RoF" }, { "Shockadin %- All%-in%-One", "Shockadin" },
     { " %- ", " " },
 }
 local function slotMacroName(p)

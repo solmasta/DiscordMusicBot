@@ -1,6 +1,6 @@
 # Forever Rotations
 
-One-button rotation macros for **Druids (Feral cat, Feral bear, Balance), Combat and Assassination Rogues, Beast Mastery, Marksmanship and Survival Hunters, Arms, Fury and Protection Warriors and Retribution (and Shockadin) Paladins and Affliction Warlocks in WoW:
+One-button rotation macros for **Druids (Feral cat, Feral bear, Balance), Combat and Assassination Rogues, Beast Mastery, Marksmanship and Survival Hunters, Arms, Fury and Protection Warriors and Retribution (and Shockadin) Paladins and Affliction and Demonology Warlocks in WoW:
 Forever**. On any other class the addon stays quiet: no minimap button, no timers, no chat messages.
 
 The addon works like GSE: your `WFRotation` macro clicks a hidden sequence button, and each press
@@ -52,6 +52,7 @@ Every rotation uses only abilities from the Forever class guides.
 | **Protection Warrior** | Shield Block, Revenge, Shield Slam / Bloodthirst when ready, otherwise Thunder Clap, 5 Sunder Armors, Demoralizing Shout, Battle Shout | Thunder Clap on cooldown, Shield Block, Revenge, Shield Slam / Bloodthirst, otherwise Demoralizing Shout, Battle Shout, Sunder Armor |
 | **Retribution Paladin** | Seal of Command (combat start, every 30 s), Judgement, Hammer of Wrath, Holy Strike, Exorcism | Same with Consecration after Judgement |
 | **Affliction Warlock** | Wrack build: Amplify Curse + Bane of Agony, Corruption, Siphon Life when due, otherwise Wrack. **SM Ruin:** pet in, Bane of Doom, Corruption, Siphon Life, Immolate, Shadow Bolt | **Hellfire** in the pack, or **Rain of Fire** at your mouse pointer from range |
+| **Demonology Warlock** | **Fire:** pet in, Bane of Doom, Immolate, Corruption, Searing Pain filler. **Shadow:** pet in, Bane of Doom, Searing Pain every 10 s (Demonic Brand), Immolate, Corruption, Shadow Bolt filler | **Hellfire** in the pack, or **Rain of Fire** at your mouse pointer |
 | **Shockadin Paladin** | One priority for both: Seal of Righteousness, Divine Favor, Judgement, Consecration, Holy Strike, Holy Shock, Hammer of Wrath, Exorcism | (same rotation) |
 
 **Smart rotations (GSE-style versions):** **Bear Tank - Smart** and **Combat - Smart** are one rotation
@@ -92,6 +93,10 @@ How to use each rotation (the window shows the same text under **How to use** wh
 - **Affliction - SM Ruin:** SM Ruin build, demon out, one target. Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Corruption, Siphon Life and Immolate when due, otherwise Shadow Bolt. In the last minute switch to Amplify Curse + Bane of Agony yourself; Life Tap in the gaps.
 - **Affliction - Hellfire:** 3 or more targets, standing in the pack. Press to channel Hellfire; pressing again while it channels does nothing. It damages you and can pull mobs off the tank. On packs that live longer than about 20 seconds, DoT each mob first.
 - **Affliction - Rain of Fire:** 3 or more targets when you cannot stand in the pack. Point your mouse at the pack and press: Rain of Fire there for its full duration.
+- **Demonology - Fire:** Fire build, Imp out, one target. Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Immolate and Corruption when due, otherwise Searing Pain. Below 35% cast Soul Fire yourself whenever Decimation is up; Life Tap when the Imp runs low.
+- **Demonology - Shadow:** Shadow build, Sayaad out, one target. Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Searing Pain every 10 seconds to keep Demonic Brand up, Immolate and Corruption when due, otherwise Shadow Bolt. Life Tap in the gaps yourself.
+- **Demonology - Hellfire:** 3 or more targets next to you. Press to channel Hellfire; pressing again while it channels does nothing. Put Bane of Agony on mobs still running in yourself. Hellfire damages you and can pull mobs off the tank.
+- **Demonology - Rain of Fire:** 3 or more targets when you cannot stand in the pack. Point your mouse at the pack and press: Rain of Fire there for its full duration.
 - **Assassination - Single Target:** One target. Press every time it is ready: Shank when ready, Mutilate, Slice and Dice, Eviscerate. Press Cold Blood yourself before a 5-point Eviscerate.
 
 ## How fast to press
@@ -103,8 +108,8 @@ How to use each rotation (the window shows the same text under **How to use** wh
 | Balance - Single Target | Steadily, about every 0.25 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell. |
 | Balance - AoE | Once per Hurricane. Pressing again while it channels does nothing. |
 | Affliction - Single Target | Steadily, about every 0.5 seconds. While Wrack channels a press does nothing unless a DoT is due. |
-| Affliction - SM Ruin | Steadily, about every 0.5 seconds. Presses during a cast are ignored. |
-| Affliction - Hellfire / Rain of Fire | Once per channel. Pressing again while it channels does nothing. |
+| Affliction - SM Ruin, Demonology - Fire and Shadow | Steadily, about every 0.5 seconds. Presses during a cast are ignored. |
+| Hellfire / Rain of Fire (Affliction, Demonology) | Once per channel. Pressing again while it channels does nothing. |
 | Your own multi-step rotations | About once per global cooldown (1 to 1.5 seconds): each press runs the next step even if nothing casts, unless your steps are built for spamming. |
 
 Turning on **Fast response** (Options) adds a 400 ms spell queue and cast on key down, so a fast tap

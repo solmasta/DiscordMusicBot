@@ -26,12 +26,13 @@ local GROUPS = {
     { key = "retribution", label = "RETRIBUTION PALADIN" },
     { key = "shockadin", label = "SHOCKADIN PALADIN" },
     { key = "affliction", label = "AFFLICTION WARLOCK" },
+    { key = "demonology", label = "DEMONOLOGY WARLOCK" },
     { key = "custom", label = "MY SEQUENCES" },
 }
 local GROUP_CLASS = { cat = "DRUID", bear = "DRUID", balance = "DRUID", rogue = "ROGUE", assassination = "ROGUE",
     hunter = "HUNTER", beastmastery = "HUNTER", survival = "HUNTER",
     protwarrior = "WARRIOR", fury = "WARRIOR", arms = "WARRIOR", retribution = "PALADIN", shockadin = "PALADIN",
-    affliction = "WARLOCK" }
+    affliction = "WARLOCK", demonology = "WARLOCK" }
 -- Your own sequences are shown under their group if it is one of yours, else under MY SEQUENCES.
 local function groupOf(p)
     if p.versions and p.custom and not GROUP_CLASS[p.group or ""] then return "custom" end
