@@ -19,17 +19,34 @@ local function say(msg) print("|cff33ccffForever Rotations|r: " .. msg) end
 -- no AoE ability in Forever (Swipe is a Bear ability), so its pack rotation spreads Rake instead.
 local PRESETS = {
     ------------------------------------------------------------------ FERAL CAT
-    -- Rake, Claw, Claw, Rip (Rip at 3 combo points). Won a six-loop simulation on Rake/Rip
-    -- uptime at 10-20 energy/s. Claw works from the front or the back. Trinkets, Shifting Power
-    -- and Faerie Fire are left out (they could shift you out of Cat Form).
+    -- From the Forever Feral DPS guide: keep Rake up, keep a 5 combo point Rip up, fill with Shred
+    -- from behind (Claw when you can't). Loop: Rake, builder, builder, Rake, builder, Rip.
+    -- Two Rakes per loop keep the Rake bleed up about twice as long as one, and both Rakes give a
+    -- combo point, so Rip lands on 5 combo points as the guide says (a crit can add an extra one).
+    -- castsequence only moves on when a spell casts, so it waits for Energy by itself.
+    -- A macro cannot tell whether you are behind the target, so there are two versions:
+    -- Claw (works from anywhere) and Shred (behind only, more damage).
+    -- Left out: Shifting Power and trinkets (you asked to remove them while we chased the
+    -- popping-out-of-form problem), Faerie Fire (same reason), Ferocious Bite (the guide uses it
+    -- only when the target is about to die, which a macro cannot see).
     { name = "Druid - Feral Cat ALL-IN-ONE (no mods)", group = "cat", profile = "Single Target",
-      title = "Feral Cat - Single Target", desc = "Rake, Claw, Claw, Rip. Best bleed uptime.",
-      howto = "Cat Form, one target, from the front or behind. Press it every time it is ready; tapping fast is fine. Restarts at Rake when you change target or leave combat.",
+      title = "Feral Cat - Single Target", desc = "Rake, Claw, Claw, Rake, Claw, 5-point Rip. From anywhere.",
+      howto = "Cat Form, one target, from the front or behind. Press it every time it is ready; tapping fast is fine. Keeps Rake up and Rips at 5 combo points. When you can stay behind the target, use Feral Cat - Behind instead (Shred hits harder). Ferocious Bite yourself when the target is about to die.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Rake", track = { "Rake", "Rip" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
-        "/castsequence reset=combat/target Rake, Claw, Claw, Rip",
+        "/castsequence reset=combat/target Rake, Claw, Claw, Rake, Claw, Rip",
+    } },
+    -- Behind the target: the same loop with Shred, the guide's main builder.
+    { name = "Druid - Feral Cat BEHIND (Shred)", group = "cat", profile = "Single Target",
+      title = "Feral Cat - Behind", desc = "Rake, Shred, Shred, Rake, Shred, 5-point Rip. Behind the target.",
+      howto = "Cat Form, one target, standing BEHIND it (bosses, mobs the tank holds). Same loop as Single Target with Shred, which hits harder. If you end up in front, Shred will not cast and the loop waits: step behind, or switch to Single Target.",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
+      icon = "Shred", track = { "Rake", "Rip" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/castsequence reset=combat/target Rake, Shred, Shred, Rake, Shred, Rip",
     } },
     -- MULTI-TARGET (not from the guide; Cat Form has no AoE ability in Forever): Rake the target,
     -- then switch to the next enemy, so repeated presses put a Rake bleed on every mob in a pack.
