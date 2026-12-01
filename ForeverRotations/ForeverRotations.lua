@@ -222,7 +222,7 @@ local PRESETS = {
     -- Shot while you have the Strider Kick buff" (it needs you to move), traps for control, Viper
     -- Sting, Tranquilizing Shot, Trueshot Aura.
     { name = "Hunter - Survival ST", group = "survival", profile = "Single Target",
-      title = "Survival - Single Target", desc = "Melee: Raptor Strike queued, Mongoose Bite, trap, Strider Kick.",
+      title = "Survival - Melee", desc = "Full melee: Raptor Strike queued, Mongoose Bite, trap, Strider Kick.",
       howto = "Melee, one target. Sends your pet in, Hunter's Mark once per target, keeps Raptor Strike queued, Rapid Fire when ready, then Mongoose Bite, Immolation Trap, Strider Kick and Summon Hawk. Run out for Serpent Sting yourself when the guide says.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Raptor Strike waits for your next swing, so extra presses are harmless.",
       icon = "Raptor Strike", track = { "Hunter's Mark", "Serpent Sting" }, lines = {
@@ -236,6 +236,31 @@ local PRESETS = {
         "/cast Immolation Trap",
         "/cast Strider Kick",
         "/cast Summon Hawk",
+    } },
+    -- WEAVING (guide's weaving single target): you run between melee (0 yards) and range (8+ yards)
+    -- after each ability; the button casts the right thing for where you stand. Melee abilities only
+    -- work in melee range and shots only work at range, so one list covers both: Raptor Strike
+    -- queued, Mongoose Bite, Strider Kick in melee; Serpent Sting (about every 15s / new target),
+    -- Arcane Shot, Multi-Shot at range; Immolation Trap last. Shots start Auto Shot and Raptor Strike
+    -- starts melee swings, so there is no /startattack (it could cancel Auto Shot at range).
+    -- Caveat: Immolation Trap lands at your feet, so at range with every shot on cooldown it can be
+    -- dropped there. A macro cannot check range or move you; you do the running.
+    { name = "Hunter - Survival WEAVE", group = "survival", profile = "Single Target",
+      title = "Survival - Weaving", desc = "Run in and out: melee abilities up close, shots at range.",
+      howto = "One target, weaving: after each ability run in to melee or back out past 8 yards. Sends your pet in and Marks the target; in melee it casts Raptor Strike, Mongoose Bite, Strider Kick, at range Serpent Sting, Arcane Shot, Multi-Shot.",
+      speed = "Press once each time you arrive in melee or at range (and tap while you stand there); the moving is yours.",
+      icon = "Mongoose Bite", track = { "Hunter's Mark", "Serpent Sting" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/petattack",
+        "/castsequence reset=target Hunter's Mark, null",
+        "/cast Rapid Fire",
+        "/cast Raptor Strike",
+        "/cast Mongoose Bite",
+        "/cast Strider Kick",
+        "/castsequence reset=target/15 Serpent Sting, null",
+        "/cast Arcane Shot",
+        "/cast Multi-Shot",
+        "/cast Immolation Trap",
     } },
 }
 
