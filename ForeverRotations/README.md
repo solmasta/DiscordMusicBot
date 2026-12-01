@@ -1,6 +1,6 @@
 # Forever Rotations
 
-One-button rotation macros for **Druids (Feral cat, Feral bear, Balance), Combat and Assassination Rogues and Beast Mastery and Marksmanship Hunters in WoW:
+One-button rotation macros for **Druids (Feral cat, Feral bear, Balance), Combat and Assassination Rogues and Beast Mastery, Marksmanship and Survival Hunters in WoW:
 Forever**. On any other class the addon stays quiet: no minimap button, no timers, no chat messages.
 
 The addon works like GSE: your `WFRotation` macro clicks a hidden sequence button, and each press
@@ -45,6 +45,7 @@ Every rotation uses only abilities from the Forever class guides.
 | **Combat Rogue** | Shank on cooldown; Sinister Strike x2, Slice and Dice, Sinister Strike x2, Eviscerate | Blade Flurry on cooldown + the single-target loop |
 | **Assassination Rogue** | Shank on cooldown; Mutilate x2, Slice and Dice, Mutilate x2, Eviscerate | none: the guide says Assassination has no AoE |
 | **Beast Mastery Hunter** | Hunter's Mark, Serpent Sting, Rapid Fire and Bestial Wrath when ready, Summon Hawk x2 then Arcane Shot, Aimed Shot | Rapid Fire, Bestial Wrath and Multi-Shot when ready, otherwise Volley at your mouse pointer |
+| **Survival Hunter** (melee) | Pet in, Hunter's Mark, Raptor Strike queued, Rapid Fire, then Mongoose Bite, Immolation Trap, Strider Kick, Summon Hawk | not yet: paste the guide's AoE section to add one |
 | **Marksmanship Hunter** | Hunter's Mark once per target, Serpent Sting every 15 s, Rapid Fire when ready, then Arcane / Aimed / Sniper Shot | Multi-Shot when ready, otherwise Volley at your mouse pointer (never interrupts a Volley) |
 
 **Smart rotations (GSE-style versions):** **Bear Tank - Smart** and **Combat - Smart** are one rotation
@@ -67,6 +68,7 @@ How to use each rotation (the window shows the same text under **How to use** wh
 - **Combat - AoE (Blade Flurry):** 2+ enemies standing together. Same as Single Target, plus Blade Flurry whenever it is ready so your hits also strike a second enemy.
 - **Beast Mastery - Single Target:** Ranged, one target. Sends your pet in, then Hunter's Mark once per target, Serpent Sting every 15 seconds, Rapid Fire and Bestial Wrath when ready, Summon Hawk twice then Arcane Shot, Aimed Shot otherwise. Intimidation and traps stay on your own keys.
 - **Beast Mastery - AoE:** Ranged, packs. Point your mouse at the pack and press: sends your pet in, Hunter's Mark, Rapid Fire, Bestial Wrath and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.
+- **Survival - Single Target:** Melee, one target. Sends your pet in, Hunter's Mark once per target, keeps Raptor Strike queued, Rapid Fire when ready, then Mongoose Bite, Immolation Trap, Strider Kick and Summon Hawk. Run out for Serpent Sting yourself when the guide says.
 - **Marksmanship - Single Target:** Ranged, one target. Sends your pet in, then Hunter's Mark once per target, Serpent Sting every 15 seconds, Rapid Fire when ready, then the best shot off cooldown. Use traps, Viper Sting and Tranquilizing Shot yourself when needed.
 - **Marksmanship - AoE:** Ranged, packs. Point your mouse at the pack and press: sends your pet in, Hunter's Mark, Rapid Fire and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.
 - **Assassination - Single Target:** One target. Press every time it is ready: Shank when ready, Mutilate, Slice and Dice, Eviscerate. Press Cold Blood yourself before a 5-point Eviscerate.

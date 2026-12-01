@@ -214,6 +214,29 @@ local PRESETS = {
         "/cast [nochanneling] Multi-Shot",
         "/cast [nochanneling,@cursor] Volley",
     } },
+    ------------------------------------------------------------------ SURVIVAL HUNTER (full melee)
+    -- From the Forever Survival Hunter guide (full melee, priority): pet in, Hunter's Mark, keep
+    -- Raptor Strike queued (it rides on your next swing, off the global cooldown), then Mongoose Bite,
+    -- Immolation Trap, Strider Kick and Summon Hawk (when talented) as they come off cooldown;
+    -- Rapid Fire whenever it is up. Not in the macro: the guide's "run out for Serpent Sting + Auto
+    -- Shot while you have the Strider Kick buff" (it needs you to move), traps for control, Viper
+    -- Sting, Tranquilizing Shot, Trueshot Aura.
+    { name = "Hunter - Survival ST", group = "survival", profile = "Single Target",
+      title = "Survival - Single Target", desc = "Melee: Raptor Strike queued, Mongoose Bite, trap, Strider Kick.",
+      howto = "Melee, one target. Sends your pet in, Hunter's Mark once per target, keeps Raptor Strike queued, Rapid Fire when ready, then Mongoose Bite, Immolation Trap, Strider Kick and Summon Hawk. Run out for Serpent Sting yourself when the guide says.",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Raptor Strike waits for your next swing, so extra presses are harmless.",
+      icon = "Raptor Strike", track = { "Hunter's Mark", "Serpent Sting" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/petattack",
+        "/startattack",
+        "/castsequence reset=target Hunter's Mark, null",
+        "/cast Rapid Fire",
+        "/cast Raptor Strike",
+        "/cast Mongoose Bite",
+        "/cast Immolation Trap",
+        "/cast Strider Kick",
+        "/cast Summon Hawk",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
@@ -294,10 +317,12 @@ local SPELL_ICONS = {
     ["Serpent Sting"] = "Ability_Hunter_Quickshot", ["Hunter's Mark"] = "Ability_Hunter_SniperShot",
     ["Rapid Fire"] = "Ability_Hunter_RunningShot", ["Multi-Shot"] = "Ability_UpgradeMoonGlaive",
     ["Volley"] = "Ability_Marksmanship", ["Bestial Wrath"] = "Ability_Druid_FerociousBite",
+    ["Raptor Strike"] = "Ability_MeleeDamage", ["Mongoose Bite"] = "Ability_Hunter_SwiftStrike",
+    ["Immolation Trap"] = "Spell_Fire_FlameShock",
 }
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
-    rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes", hunter = "Ability_Marksmanship", beastmastery = "Ability_Hunter_BeastCall",
+    rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes", hunter = "Ability_Marksmanship", beastmastery = "Ability_Hunter_BeastCall", survival = "Ability_Hunter_SwiftStrike",
 }
 local function iconOrFallback(name, group)
     local id = iconFor(name or "")
