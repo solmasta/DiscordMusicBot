@@ -628,9 +628,10 @@ local PRESETS = {
     -- or Rain of Fire from range, never recast while channelling.
     { name = "Warlock - Destruction HELLFIRE", group = "destruction", profile = "AoE",
       title = "Destruction - Hellfire", desc = "Bane of Havoc on your target, then Hellfire.",
-      howto = "3 or more targets next to you. First press puts Bane of Havoc on your target, then Hellfire; pressing while it channels does nothing. Hellfire damages you and can pull mobs off the tank.",
+      howto = "3 or more targets next to you. First press targets the nearest enemy if you have none and puts Bane of Havoc on it, then Hellfire; pressing while it channels does nothing. Hellfire damages you and can pull mobs off the tank.",
       speed = "Once for Havoc, then once per Hellfire. Pressing again while it channels does nothing.",
       icon = "Hellfire", track = { "Bane of Havoc" }, lines = {
+        "/targetenemy [noharm][dead]",
         "/castsequence [nochanneling] reset=target Bane of Havoc, null",
         "/cast [nochanneling] Hellfire",
     } },
@@ -639,6 +640,7 @@ local PRESETS = {
       howto = "3 or more targets when you cannot stand in the pack. Target a mob, point your mouse at the pack and press: Bane of Havoc on your target, then Rain of Fire at the pointer for its full duration.",
       speed = "Once for Havoc, then once per Rain of Fire. Pressing again while it channels does nothing.",
       icon = "Rain of Fire", track = { "Bane of Havoc" }, lines = {
+        "/targetenemy [noharm][dead]",
         "/castsequence [nochanneling] reset=target Bane of Havoc, null",
         "/cast [nochanneling,@cursor] Rain of Fire",
     } },

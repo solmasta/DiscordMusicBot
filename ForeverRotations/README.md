@@ -226,6 +226,20 @@ buttons. While it is on, the addon re-applies both options at every login and zo
 changing them by hand won't stick; turn fast response off first. `/forever fast off` restores
 your previous settings.
 
+## Testing without the game
+
+`tools/sim/simulate.py` (in the repository, not the addon) runs every rotation through simulated
+60-second fights, pressing every 0.3 seconds, with Energy, Rage, combo points, cooldowns, the
+global cooldown, forms, stances, procs and packs modelled. It reports what each rotation casts,
+debuff uptime and problems: macros over 255 characters, unknown spell names, names the game would
+read as a rank, caster spells that would knock you out of Cat/Bear Form, and spells that never
+cast. Spell numbers are Classic approximations, so it checks behaviour, not exact damage.
+
+```
+python3 tools/sim/simulate.py
+python3 tools/sim/simulate.py --only "Bear Tank" --trace
+```
+
 ## Slash commands
 
 `/forever` (or `/wf`) opens the window. Also: `list`, `<number or name>`, `macro`, `show`,
