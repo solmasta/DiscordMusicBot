@@ -747,6 +747,23 @@ local PRESETS = {
         "/cast Earth Shock",
         "/cast Fire Nova",
     } },
+    -- AoE (guide AoE priority): Magma Totem kept down, Fire Nova on cooldown, Flame Shock on your
+    -- target (tab to the next mob to spread it: a new target gets a fresh Flame Shock), Stormstrike,
+    -- Earth Shock. Group totems every 2 minutes. Lightning Bolt at 5 stacks stays yours to press.
+    { name = "Shaman - Enhancement AOE", group = "enhancement", profile = "AoE",
+      title = "Enhancement - AoE", desc = "Magma Totem, Fire Nova on cooldown, Flame Shock, Stormstrike, Earth Shock.",
+      howto = "Melee, packs: stand where Magma Totem hits the most mobs. Press steadily: Magma Totem every 20 seconds, group totems every 2 minutes, Fire Nova on cooldown, Flame Shock (tab to another mob to spread it), Stormstrike, Earth Shock. Press Lightning Bolt yourself at Maelstrom Weapon x5.",
+      speed = "Tap steadily, about every 0.3 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
+      icon = "Fire Nova", track = { "Flame Shock", "buff:Maelstrom Weapon" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/castsequence reset=20 Magma Totem, null",
+        "/castsequence reset=120 Strength of Earth Totem, Windfury Totem, null",
+        "/cast Fire Nova",
+        "/castsequence reset=target/12 Flame Shock, null",
+        "/cast Stormstrike",
+        "/cast Earth Shock",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons

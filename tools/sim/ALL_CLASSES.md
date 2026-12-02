@@ -1,6 +1,6 @@
 # All classes: scenario sweep
 
-**41 rotations x 3 scenarios, 0 FAIL.**
+**42 rotations x 3 scenarios, 0 FAIL.**
 Every rotation in three scenarios (see tools/sim/allclasses.py). FAIL = an ERROR, or idle for 20+ seconds in a row (stuck). Notes list idle stretches of 6-20 s.
 
 ### Druid - Feral Cat ALL-IN-ONE (no mods)
@@ -214,5 +214,10 @@ Every rotation in three scenarios (see tools/sim/allclasses.py). FAIL = an ERROR
 ### Shaman - Enhancement ST
 - **max level** ok: Stormstrike 6, Flame Shock 5, Fire Nova 5, Earth Shock 4, Magma Totem 3, Strength of Earth Totem 1, Windfury Totem 1; uptime Flame Shock 85%, buff:Maelstrom Weapon 0%
 - **fresh pull** ok: Stormstrike 6, Flame Shock 5, Fire Nova 5, Earth Shock 4, Magma Totem 3, Strength of Earth Totem 1, Windfury Totem 1; uptime Flame Shock 85%, buff:Maelstrom Weapon 0%
+- **levelling** ok (missing Stormstrike, Magma Totem, Windfury Totem, Fire Nova): Flame Shock 5, Earth Shock 5, Strength of Earth Totem 1; uptime Flame Shock 96%, buff:Maelstrom Weapon 0%
+
+### Shaman - Enhancement AOE
+- **max level** ok: Fire Nova 6, Stormstrike 5, Flame Shock 4, Earth Shock 4, Magma Totem 3, Strength of Earth Totem 1, Windfury Totem 1; uptime Flame Shock 78%, buff:Maelstrom Weapon 0%
+- **fresh pull** ok: Fire Nova 6, Stormstrike 5, Flame Shock 4, Earth Shock 4, Magma Totem 3, Strength of Earth Totem 1, Windfury Totem 1; uptime Flame Shock 78%, buff:Maelstrom Weapon 0%
 - **levelling** ok (missing Stormstrike, Magma Totem, Windfury Totem, Fire Nova): Flame Shock 5, Earth Shock 5, Strength of Earth Totem 1; uptime Flame Shock 96%, buff:Maelstrom Weapon 0%
 

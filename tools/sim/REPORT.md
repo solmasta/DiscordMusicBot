@@ -1,6 +1,6 @@
 # Forever Rotations simulation
 
-41 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 7 warning(s).
+42 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 7 warning(s).
 
 Spell numbers are Classic approximations (tools/sim/spells.py), not confirmed Forever values.
 
@@ -264,4 +264,10 @@ enhancement, Single Target, 251 characters. no errors
 - casts per minute: Stormstrike 6.0, Flame Shock 5.0, Fire Nova 5.0, Earth Shock 4.0, Magma Totem 3.0, Strength of Earth Totem 1.0, Windfury Totem 1.0
 - busy (global cooldown / casting / channelling): 62%
 - uptime: Flame Shock 85%, buff:Maelstrom Weapon 0%
+
+### Shaman - Enhancement AOE
+enhancement, AoE, 251 characters. no errors
+- casts per minute: Fire Nova 6.0, Stormstrike 5.0, Flame Shock 4.0, Earth Shock 4.0, Magma Totem 3.0, Strength of Earth Totem 1.0, Windfury Totem 1.0
+- busy (global cooldown / casting / channelling): 61%
+- uptime: Flame Shock 78%, buff:Maelstrom Weapon 0%
 
