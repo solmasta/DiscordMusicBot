@@ -28,3 +28,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: simulate every rotation
         run: python3 tools/sim/simulate.py --strict --seeds 3 > /dev/null && echo "no errors"
+      - name: all classes, all scenarios (max level, fresh pull, levelling)
+        run: python3 tools/sim/allclasses.py > /dev/null && echo "no rotation gets stuck"

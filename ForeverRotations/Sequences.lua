@@ -111,6 +111,25 @@ local function fallbackLine(line)
     return trim(line:gsub("^(/%a+)%s*", "%1 "))
 end
 
+-- Alternatives: "Mutilate|Sinister Strike" uses the first spell you have learned (the game
+-- only ever sees that one name). If none are learned the first name is returned (and skipped).
+local function pickAlt(name, unknown)
+    if not name:find("|", 1, true) then return name end
+    local first, missing = nil, {}
+    for alt in (name .. "|"):gmatch("([^|]*)|") do
+        alt = trim(alt)
+        if alt ~= "" then
+            first = first or alt
+            if knows(alt) then
+                if #missing > 0 then unknown[missing[1] .. " (using " .. alt .. ")"] = true end
+                return alt
+            end
+            missing[#missing + 1] = alt
+        end
+    end
+    return first or ""
+end
+
 local function filterLine(line, unknown)
     line = fallbackLine(line)
     if not line then return nil end
@@ -121,6 +140,7 @@ local function filterLine(line, unknown)
         local keep = {}
         for clause in (rest .. ";"):gmatch("([^;]*);") do
             local cond, name = splitCond(clause)
+            name = pickAlt(name, unknown)
             if name == "" or knows(name) then keep[#keep + 1] = (cond ~= "" and (cond .. " ") or "") .. name
             else unknown[name] = true end
         end
@@ -133,7 +153,7 @@ local function filterLine(line, unknown)
         if r then reset, body = r .. " ", after end
         local list, real = {}, 0
         for item in (body .. ","):gmatch("([^,]*),") do
-            item = trim(item)
+            item = pickAlt(trim(item), unknown)
             if item ~= "" then
                 if item:lower() == "null" then list[#list + 1] = item
                 elseif knows(item) then list[#list + 1] = item; real = real + 1
@@ -163,7 +183,7 @@ function WF.filterKnown(text)
         -- spell data not loaded yet: keep the text, but never pass a fallback marker to the game
         local raw = {}
         for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
-            if not line:find("[unlearned:", 1, true) then raw[#raw + 1] = line end
+            if not line:find("[unlearned:", 1, true) then raw[#raw + 1] = (line:gsub("|[^,;]*", "")) end
         end
         return table.concat(raw, "\n"), {}
     end

@@ -61,7 +61,7 @@ local PRESETS = {
         "/startattack",
         "/cast Shifting Power",
         "/castsequence reset=target/40 Faerie Fire, null",
-        "/castsequence reset=combat/target Rake, Shred, Shred, Rake, Shred, Rip",
+        "/castsequence reset=combat/target Rake, Shred|Claw, Shred|Claw, Rake, Shred|Claw, Rip",
     } },
     -- MULTI-TARGET (not from the guide; Cat Form has no AoE ability in Forever): Rake the target,
     -- then switch to the next enemy, so repeated presses put a Rake bleed on every mob in a pack.
@@ -140,25 +140,31 @@ local PRESETS = {
     } },
     ------------------------------------------------------------------ BALANCE
     -- Balance guide: pull with Wrath, apply Insect Swarm and Moonfire, then one Wrath into two
-    -- Starfire (a Wrath that lands banks Eclipse charges for both). Both DoTs are refreshed every
-    -- 8 casts (about two Wrath/Starfire cycles). A missed Wrath cannot be seen by a macro.
+    -- Starfire (a Wrath that lands banks Eclipse charges for both). Insect Swarm and Moonfire each
+    -- have their own 12 s timer (assumed Classic duration) and are recast when due; otherwise
+    -- Wrath, Starfire, Starfire. A missed Wrath cannot be seen by a macro.
     { name = "Druid - Balance ALL-IN-ONE (no mods)", group = "balance", profile = "Single Target",
-      title = "Balance - Single Target", desc = "Wrath, both DoTs, Starfire x2, Wrath, Starfire x2.",
-      howto = "Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps both DoTs up and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.",
+      title = "Balance - Single Target", desc = "Insect Swarm and Moonfire kept up; Wrath, Starfire, Starfire.",
+      howto = "Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps Insect Swarm and Moonfire up (recast every 12 seconds) and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.",
       speed = "Tap steadily, about every 0.25 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
       icon = "Wrath", track = { "Insect Swarm", "Moonfire" }, lines = {
         "/targetenemy [noharm][dead]",
-        "/castsequence reset=combat/target Wrath, Insect Swarm, Moonfire, Starfire, Starfire, Wrath, Starfire, Starfire",
+        "/castsequence reset=target/12 Insect Swarm, null",
+        "/castsequence reset=target/12 Moonfire, null",
+        "/castsequence reset=combat/target Wrath, Starfire, Starfire",
     } },
     -- Balance guide AoE: with five or more enemies, or on trash, channel Hurricane. Cast at your
     -- MOUSE POINTER ([@cursor]); it will not re-cast while Hurricane is already channelling.
+    -- (4.29) Wrath fills while Hurricane is on cooldown or not learned yet; [nochanneling] keeps it
+    -- from cutting a Hurricane short.
     { name = "Druid - Balance AOE", group = "balance", profile = "AoE",
       title = "Balance - AoE", desc = "Hurricane at your cursor. 5+ enemies or trash.",
-      howto = "5+ enemies or trash. Point your mouse at the pack and press: Hurricane lands there. Pressing again while it channels does nothing, so it won't cancel itself.",
+      howto = "5+ enemies or trash. Point your mouse at the pack and press: Hurricane lands there, and Wrath on your target while Hurricane is on cooldown. Pressing again while it channels does nothing, so it won't cancel itself.",
       speed = "Press once per Hurricane. Pressing again while it channels does nothing.",
       icon = "Hurricane", track = { "Insect Swarm", "Moonfire" }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [nochanneling:Hurricane,@cursor] Hurricane",
+        "/cast [nochanneling] Wrath",
     } },
     ------------------------------------------------------------------ COMBAT ROGUE
     -- Combat guide: Slice and Dice up at all times, build with Sinister Strike, dump spare points
@@ -200,7 +206,7 @@ local PRESETS = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast Shank",
-        "/castsequence reset=combat/target Mutilate, Mutilate, Slice and Dice, Mutilate, Mutilate, Eviscerate",
+        "/castsequence reset=combat/target Mutilate|Sinister Strike, Mutilate|Sinister Strike, Slice and Dice, Mutilate|Sinister Strike, Mutilate|Sinister Strike, Eviscerate",
     } },
     ------------------------------------------------------------------ MARKSMANSHIP HUNTER
     -- From the Forever Marksmanship Hunter guide: a priority rotation. Keep Hunter's Mark and
@@ -241,6 +247,7 @@ local PRESETS = {
         "/cast [nochanneling] Rapid Fire",
         "/cast [nochanneling] Multi-Shot",
         "/cast [nochanneling,@cursor] Volley",
+        "/cast [unlearned:Volley] Arcane Shot",
     } },
     ------------------------------------------------------------------ BEAST MASTERY HUNTER
     -- From the Forever Beast Mastery Hunter guide (priority): keep Hunter's Mark and Serpent Sting
@@ -342,19 +349,22 @@ local PRESETS = {
         "/cast [nochanneling] Rapid Fire",
         "/cast [nochanneling] Multi-Shot",
         "/cast [nochanneling,@cursor] Volley",
+        "/cast [unlearned:Volley] Arcane Shot",
     } },
     ------------------------------------------------------------------ PROTECTION WARRIOR
     -- From the Forever Protection Warrior guide (priority). Defensive Stance; the macro never swaps
     -- stances. Each press: Shield Block (off the global cooldown) fires alongside the first of
     -- Revenge, Shield Slam, Bloodthirst that is usable (the talent you lack is skipped). When all are
-    -- on cooldown it falls to a maintenance loop: Thunder Clap, Sunder Armor x2, Demoralizing Shout,
-    -- Sunder Armor x2, Battle Shout, Sunder Armor (5 Sunders for the stack, restarted on a new
-    -- target). A castsequence only moves on when the spell casts, so lacking Rage just waits.
+    -- on cooldown: Thunder Clap and Demoralizing Shout every 30 s and Battle Shout every 2 min,
+    -- each on its own timer (one short on Rage never blocks the others), then Sunder Armor as the
+    -- filler (stacks to 5). /startattack matters: on a fresh pull with 0 Rage nothing else can cast,
+    -- and auto attack is what builds the first Rage. Bloodthirst (Fury-Prot build only) is left out
+    -- of Single Target to fit the 255-character limit; the AoE rotation still has it.
     -- Left out because a macro cannot read Rage: Heroic Strike (>30 Rage, would starve Shield Block
     -- and Revenge), Rend, and Execute (needs a stance swap).
     { name = "Warrior - Protection ST", group = "protwarrior", profile = "Single Target",
       title = "Protection - Single Target", desc = "Shield Block, Revenge, Shield Slam; Sunder, Thunder Clap, shouts.",
-      howto = "Defensive Stance, tanking one target. Press steadily: Shield Block and Revenge, Shield Slam or Bloodthirst when ready, otherwise Thunder Clap, 5 Sunder Armors, Demoralizing Shout and Battle Shout in a loop. Press Heroic Strike yourself above 30 Rage; Taunt, Shield Wall and Execute stay on their own keys.",
+      howto = "Defensive Stance, tanking one target. Press steadily: Shield Block and Revenge, Shield Slam when ready, otherwise Thunder Clap and Demoralizing Shout every 30 seconds, Battle Shout every 2 minutes, and Sunder Armor (stacks to 5). Press Heroic Strike yourself above 30 Rage; Taunt, Shield Wall and Execute stay on their own keys.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Shield Block", track = { "Sunder Armor", "Thunder Clap", "Demoralizing Shout" }, lines = {
         "/targetenemy [noharm][dead]",
@@ -362,15 +372,19 @@ local PRESETS = {
         "/cast Shield Block",
         "/cast Revenge",
         "/cast Shield Slam",
-        "/cast Bloodthirst",
-        "/castsequence reset=target Thunder Clap, Sunder Armor, Sunder Armor, Demoralizing Shout, Sunder Armor, Sunder Armor, Battle Shout, Sunder Armor",
+        "/castsequence reset=30 Thunder Clap, null",
+        "/castsequence reset=30 Demoralizing Shout, null",
+        "/castsequence reset=120 Battle Shout, null",
+        "/cast Sunder Armor",
     } },
     -- AoE (guide AoE priority): Thunder Clap first whenever ready, then Shield Block, Revenge,
-    -- Shield Slam, Bloodthirst; filler loop Demoralizing Shout, Sunder Armor, Battle Shout,
-    -- Sunder Armor x2 on your target (kept short for the 255-character limit). Cleave (>30 Rage) and Retaliation are left to you.
+    -- Demoralizing Shout every 30 s and Battle Shout every 2 min (before the cooldown spam: with
+    -- plenty of Rage, Thunder Clap, Revenge, Shield Slam and Bloodthirst fill every global cooldown
+    -- and the shouts never got a turn), then Shield Slam, Bloodthirst, Sunder Armor as filler.
+    -- Cleave (>30 Rage) and Retaliation are left to you.
     { name = "Warrior - Protection AOE", group = "protwarrior", profile = "AoE",
-      title = "Protection - AoE", desc = "Thunder Clap on cooldown, Shield Block, Revenge; shouts and Sunder.",
-      howto = "Defensive Stance, tanking a pack. Press steadily: Thunder Clap whenever ready, Shield Block, Revenge, Shield Slam or Bloodthirst, otherwise Demoralizing Shout, Battle Shout and Sunder Armor on your target. Press Cleave yourself above 30 Rage; Challenging Shout and Retaliation stay on their own keys.",
+      title = "Protection - AoE", desc = "Thunder Clap on cooldown, Shield Block, Revenge, shouts kept up, Sunder.",
+      howto = "Defensive Stance, tanking a pack. Press steadily: Thunder Clap whenever ready, Shield Block, Revenge, Demoralizing Shout every 30 seconds and Battle Shout every 2 minutes, then Shield Slam, Bloodthirst and Sunder Armor. Press Cleave yourself above 30 Rage; Challenging Shout and Retaliation stay on their own keys.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Thunder Clap", track = { "Thunder Clap", "Demoralizing Shout", "Sunder Armor" }, lines = {
         "/targetenemy [noharm][dead]",
@@ -378,9 +392,11 @@ local PRESETS = {
         "/cast Thunder Clap",
         "/cast Shield Block",
         "/cast Revenge",
+        "/castsequence reset=30 Demoralizing Shout, null",
+        "/castsequence reset=120 Battle Shout, null",
         "/cast Shield Slam",
         "/cast Bloodthirst",
-        "/castsequence reset=target Demoralizing Shout, Sunder Armor, Battle Shout, Sunder Armor, Sunder Armor",
+        "/cast Sunder Armor",
     } },
     ------------------------------------------------------------------ RETRIBUTION PALADIN
     -- From the Forever Retribution Paladin guide (Unsealed Wrath build, single target, priority):
@@ -397,7 +413,7 @@ local PRESETS = {
       icon = "Seal of Command", track = { "buff:Seal of Command", "Judgement of the Crusader" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
-        "/castsequence reset=combat/30 Seal of Command, null",
+        "/castsequence reset=combat/30 Seal of Command|Seal of Righteousness, null",
         "/cast Judgement",
         "/cast Hammer of Wrath",
         "/cast Holy Strike",
@@ -412,7 +428,7 @@ local PRESETS = {
       icon = "Consecration", track = { "buff:Seal of Command", "Judgement of the Crusader" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
-        "/castsequence reset=combat/30 Seal of Command, null",
+        "/castsequence reset=combat/30 Seal of Command|Seal of Righteousness, null",
         "/cast Judgement",
         "/cast Consecration",
         "/cast Hammer of Wrath",
@@ -459,6 +475,7 @@ local PRESETS = {
         "/cast Whirlwind",
         "/cast Bloodthirst",
         "/castsequence reset=120 Battle Shout, null",
+        "/cast [unlearned:Bloodthirst] Heroic Strike",
     } },
     -- AoE (guide AoE priority): Whirlwind first, Execute (only usable on your target below 20%),
     -- Bloodthirst, Battle Shout every 2 minutes. Cleave (>60 Rage) and Overpower (Battle Stance)
@@ -474,6 +491,7 @@ local PRESETS = {
         "/cast Execute",
         "/cast Bloodthirst",
         "/castsequence reset=120 Battle Shout, null",
+        "/cast [unlearned:Whirlwind] Cleave",
     } },
     ------------------------------------------------------------------ ARMS WARRIOR
     -- From the Forever Arms Warrior guide (single target, priority), Battle Stance: Rend once per
@@ -495,6 +513,7 @@ local PRESETS = {
         "/cast Slam",
         "/cast Spearing Strike",
         "/cast Execute",
+        "/cast [unlearned:Mortal Strike] Heroic Strike",
     } },
     -- AoE (guide AoE priority): Rend on your target, Sweeping Strikes when ready, Mortal Strike,
     -- Overpower (after a dodge), Whirlwind, Spearing Strike, Slam. Cleave (>45 Rage and Sweeping
@@ -513,6 +532,7 @@ local PRESETS = {
         "/cast Whirlwind",
         "/cast Spearing Strike",
         "/cast Slam",
+        "/cast [unlearned:Sweeping Strikes] Cleave",
     } },
     ------------------------------------------------------------------ AFFLICTION WARLOCK (Wrack build)
     -- From the Forever Affliction Warlock guide (single target, Wrack build, priority): Bane of Agony
@@ -532,7 +552,7 @@ local PRESETS = {
         "/castsequence reset=target/24 Bane of Agony, null",
         "/castsequence reset=target/18 Corruption, null",
         "/castsequence reset=target/30 Siphon Life, null",
-        "/cast [nochanneling] Wrack",
+        "/cast [nochanneling] Wrack|Shadow Bolt",
     } },
     -- SM Ruin build (guide SM Ruin tab): demon out and sent in, Bane of Doom (recast every minute),
     -- Corruption, Siphon Life, Immolate (15 s assumed), Shadow Bolt filler. Left to you: your Curse,
@@ -567,6 +587,8 @@ local PRESETS = {
       speed = "Once per Rain of Fire. Pressing again while it channels does nothing.",
       icon = "Rain of Fire", track = { "Corruption" }, lines = {
         "/cast [nochanneling,@cursor] Rain of Fire",
+        "/targetenemy [unlearned:Rain of Fire][noharm]",
+        "/cast [unlearned:Rain of Fire] Shadow Bolt",
     } },
     ------------------------------------------------------------------ DEMONOLOGY WARLOCK
     -- From the Forever Demonology Warlock guide. Fire build (Imp out): Bane of Doom (every minute),
@@ -616,6 +638,8 @@ local PRESETS = {
       speed = "Once per Rain of Fire. Pressing again while it channels does nothing.",
       icon = "Rain of Fire", track = { "Bane of Agony" }, lines = {
         "/cast [nochanneling,@cursor] Rain of Fire",
+        "/targetenemy [unlearned:Rain of Fire][noharm]",
+        "/cast [unlearned:Rain of Fire] Shadow Bolt",
     } },
     ------------------------------------------------------------------ DESTRUCTION WARLOCK
     -- From the Forever Destruction Warlock guide (single target, priority): pet in, Bane of Doom
@@ -635,7 +659,7 @@ local PRESETS = {
         "/castsequence reset=target/18 Corruption, null",
         "/cast Conflagrate",
         "/cast Shadowburn",
-        "/cast Incinerate",
+        "/cast Incinerate|Shadow Bolt",
     } },
     -- AoE (guide AoE tab, 3+ targets): Bane of Havoc on your target once, then Hellfire in the pack
     -- or Rain of Fire from range, never recast while channelling.
@@ -656,6 +680,7 @@ local PRESETS = {
         "/targetenemy [noharm][dead]",
         "/castsequence [nochanneling] reset=target Bane of Havoc, null",
         "/cast [nochanneling,@cursor] Rain of Fire",
+        "/cast [unlearned:Rain of Fire] Shadow Bolt",
     } },
 }
 

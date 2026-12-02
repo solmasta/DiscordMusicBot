@@ -41,7 +41,7 @@ Every rotation uses only abilities from the Forever class guides.
 |---|---|---|
 | **Feral Cat** | Shifting Power when ready, Faerie Fire kept up, Rake, Claw, Claw, Rake, Claw, Rip (5-point Rip, two Rakes per loop). **Behind:** the same with Shred | **Multi-Target:** Rake, then switch to the next enemy (spreads Rake over a pack) |
 | **Bear Tank** | Enrage before the pull, Primal Bite whenever ready, Demoralizing Roar and Faerie Fire kept up, Lacerate stacks. **Max Threat:** the same plus Maul on every swing | Enrage, Primal Bite, Demoralizing Roar on the pack, then Lacerate + 3 Swipes |
-| **Balance** | Wrath, Insect Swarm, Moonfire, Starfire x2, Wrath, Starfire x2 | Hurricane at your mouse pointer (5+ enemies or trash) |
+| **Balance** | Insect Swarm and Moonfire every 12 s, otherwise Wrath, Starfire, Starfire | Hurricane at your mouse pointer (5+ enemies or trash) |
 | **Combat Rogue** | Shank on cooldown; Sinister Strike x2, Slice and Dice, Sinister Strike x2, Eviscerate | Blade Flurry on cooldown + the single-target loop |
 | **Assassination Rogue** | Shank on cooldown; Mutilate x2, Slice and Dice, Mutilate x2, Eviscerate | none: the guide says Assassination has no AoE |
 | **Beast Mastery Hunter** | Hunter's Mark, Serpent Sting, Rapid Fire and Bestial Wrath when ready, Summon Hawk x2 then Arcane Shot, Aimed Shot | Rapid Fire, Bestial Wrath and Multi-Shot when ready, otherwise Volley at your mouse pointer |
@@ -49,7 +49,7 @@ Every rotation uses only abilities from the Forever class guides.
 | **Marksmanship Hunter** | Hunter's Mark once per target, Serpent Sting every 15 s, Rapid Fire when ready, then Arcane / Aimed / Sniper Shot | Multi-Shot when ready, otherwise Volley at your mouse pointer (never interrupts a Volley) |
 | **Arms Warrior** | Rend (every 21 s), Mortal Strike, Overpower, Slam, Spearing Strike, Execute below 20% | Rend, Sweeping Strikes, Mortal Strike, Overpower, Whirlwind, Spearing Strike, Slam |
 | **Fury Warrior** | Execute below 20%, Whirlwind, Bloodthirst, Battle Shout every 2 minutes | Whirlwind, Execute (target below 20%), Bloodthirst, Battle Shout |
-| **Protection Warrior** | Shield Block, Revenge, Shield Slam / Bloodthirst when ready, otherwise Thunder Clap, 5 Sunder Armors, Demoralizing Shout, Battle Shout | Thunder Clap on cooldown, Shield Block, Revenge, Shield Slam / Bloodthirst, otherwise Demoralizing Shout, Battle Shout, Sunder Armor |
+| **Protection Warrior** | Shield Block, Revenge, Shield Slam / Bloodthirst when ready, Thunder Clap and Demoralizing Shout every 30 s, Battle Shout every 2 min, Sunder Armor filler | Thunder Clap on cooldown, Shield Block, Revenge, Demoralizing Shout every 30 s, Battle Shout every 2 min, Shield Slam / Bloodthirst, Sunder Armor |
 | **Retribution Paladin** | Seal of Command (combat start, every 30 s), Judgement, Hammer of Wrath, Holy Strike, Exorcism | Same with Consecration after Judgement |
 | **Affliction Warlock** | Wrack build: Amplify Curse + Bane of Agony, Corruption, Siphon Life when due, otherwise Wrack. **SM Ruin:** pet in, Bane of Doom, Corruption, Siphon Life, Immolate, Shadow Bolt | **Hellfire** in the pack, or **Rain of Fire** at your mouse pointer from range |
 | **Demonology Warlock** | **Fire:** pet in, Bane of Doom, Immolate, Corruption, Searing Pain filler. **Shadow:** pet in, Bane of Doom, Searing Pain every 10 s (Demonic Brand), Immolate, Corruption, Shadow Bolt filler | **Hellfire** in the pack, or **Rain of Fire** at your mouse pointer |
@@ -71,7 +71,7 @@ How to use each rotation (the window shows the same text under **How to use** wh
 - **Bear Tank - Max Threat:** Bear Form, a hard-hitting boss or elite (lots of Rage coming in). Same as Single Target, plus Maul queued on every swing for the most threat. On light-hitting mobs use Single Target instead, so Maul never costs you Primal Bite.
 - **Bear Tank - Smart:** Bear Form. Uses the AoE rotation inside dungeons and the single-target one everywhere else, switching when you zone. Enrage before the pull, Primal Bite when ready, Demoralizing Roar kept up; press Maul yourself when Rage is high.
 - **Bear Tank - AoE:** Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack every 30 seconds, then Lacerate and three Swipes. Growl or Challenging Roar yourself when a mob runs at someone else.
-- **Balance - Single Target:** Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps both DoTs up and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.
+- **Balance - Single Target:** Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps Insect Swarm and Moonfire up (recast every 12 seconds) and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.
 - **Balance - AoE:** 5+ enemies or trash. Point your mouse at the pack and press: Hurricane lands there. Pressing again while it channels does nothing, so it won't cancel itself.
 - **Combat - Single Target:** One target. Press every time it is ready: Shank when ready, Sinister Strikes, Slice and Dice, Eviscerate. Kick, Cold Blood and Adrenaline Rush stay on their own keys.
 - **Combat - Smart:** Uses the Blade Flurry version inside dungeons (packs) and the single-target one in raids and the open world, switching when you zone. Press it every time it is ready.
@@ -87,8 +87,8 @@ How to use each rotation (the window shows the same text under **How to use** wh
 - **Fury - AoE:** Berserker Stance, packs. Press steadily: Whirlwind on cooldown, Execute when your target is below 20%, Bloodthirst, Battle Shout every 2 minutes. Press Cleave yourself above 60 Rage; Death Wish for big pulls.
 - **Arms - Single Target:** Battle Stance, one target. Press steadily: Rend on each new target and every 21 seconds, then Mortal Strike, Overpower (after a dodge), Slam, Spearing Strike, and Execute below 20% between them. Press Heroic Strike yourself above 40 Rage (not in the execute phase).
 - **Arms - AoE:** Battle Stance, packs. Press steadily: Rend on your target, Sweeping Strikes when ready, then Mortal Strike, Overpower (after a dodge), Whirlwind, Spearing Strike and Slam. Press Cleave yourself above 45 Rage when Sweeping Strikes is more than 5 seconds away.
-- **Protection - Single Target:** Defensive Stance, tanking one target. Press steadily: Shield Block and Revenge, Shield Slam or Bloodthirst when ready, otherwise Thunder Clap, 5 Sunder Armors, Demoralizing Shout and Battle Shout in a loop. Press Heroic Strike yourself above 30 Rage; Taunt, Shield Wall and Execute stay on their own keys.
-- **Protection - AoE:** Defensive Stance, tanking a pack. Press steadily: Thunder Clap whenever ready, Shield Block, Revenge, Shield Slam or Bloodthirst, otherwise Demoralizing Shout, Battle Shout and Sunder Armor on your target. Press Cleave yourself above 30 Rage; Challenging Shout and Retaliation stay on their own keys.
+- **Protection - Single Target:** Defensive Stance, tanking one target. Press steadily: Shield Block and Revenge, Shield Slam or Bloodthirst when ready, otherwise Thunder Clap and Demoralizing Shout every 30 seconds, Battle Shout every 2 minutes, and Sunder Armor (stacks to 5). Press Heroic Strike yourself above 30 Rage; Taunt, Shield Wall and Execute stay on their own keys.
+- **Protection - AoE:** Defensive Stance, tanking a pack. Press steadily: Thunder Clap whenever ready, Shield Block, Revenge, Demoralizing Shout every 30 seconds and Battle Shout every 2 minutes, then Shield Slam, Bloodthirst and Sunder Armor. Press Cleave yourself above 30 Rage; Challenging Shout and Retaliation stay on their own keys.
 - **Retribution - Single Target:** Melee, one target. Press steadily: Seal of Command at the start of combat and every 30 seconds, then Judgement, Hammer of Wrath (below 20%), Holy Strike and Exorcism (Undead and Demons) on cooldown. Judge Seal of the Crusader before the pull and swap to Seal of Righteousness at 3 Unsealed Wrath stacks yourself.
 - **Retribution - AoE:** Melee, packs. Press steadily: Seal of Command at the start of combat and every 30 seconds, then Judgement, Consecration, Hammer of Wrath (below 20%), Holy Strike and Exorcism (Undead and Demons) on cooldown. If mana runs low, use the single-target rotation (no Consecration).
 - **Shockadin - All-in-One:** Melee (Holy Shock also reaches at range), one target or a pack: the guide uses the same priority for both. Press steadily: Seal of Righteousness at the start of combat and every 30 seconds, Divine Favor when ready, then Judgement, Consecration, Holy Strike, Holy Shock, Hammer of Wrath (below 20%) and Exorcism on cooldown. Judge Seal of the Crusader before the pull yourself.
@@ -159,6 +159,13 @@ macro automatically, so it never stalls on it; the window lists them under **How
 "Skipped until you learn them". As soon as you learn one (level up, trainer, talents) the rotation
 is rebuilt with it, out of combat. Spells on **cooldown** need nothing: a `/cast` on cooldown just
 fails and the next line runs.
+
+**Alternatives:** `Mutilate|Sinister Strike` in a rotation means "Mutilate if learned, otherwise
+Sinister Strike" (works in `/cast` and `/castsequence`). Used by Assassination (Sinister Strike
+until Mutilate), Feral Cat - Behind (Claw until Shred), Retribution (Seal of Righteousness until
+Seal of Command), Affliction (Shadow Bolt until Wrack) and Destruction (Shadow Bolt until
+Incinerate). Fury uses Heroic Strike until Bloodthirst and Cleave until Whirlwind; Balance AoE
+uses Wrath until Hurricane.
 
 **Levelling fallbacks:** a rotation line written `/cast [unlearned:Lacerate] Maul` is used only
 while you have not learned Lacerate (the addon removes the marker before the game sees it). The
@@ -250,7 +257,12 @@ debuff uptime and problems: macros over 255 characters, unknown spell names, nam
 read as a rank, caster spells that would knock you out of Cat/Bear Form, and spells that never
 cast. Spell numbers are Classic approximations, so it checks behaviour, not exact damage.
 
+`tools/sim/allclasses.py` runs every rotation in three scenarios (level 60, a fresh pull from 0
+Rage, and a levelling character missing its talents and later spells) and fails if any rotation
+gets stuck; the result is in `tools/sim/ALL_CLASSES.md`. Both run on every change.
+
 ```
+python3 tools/sim/allclasses.py
 python3 tools/sim/simulate.py
 python3 tools/sim/simulate.py --only "Bear Tank" --trace
 python3 tools/sim/simulate.py --only "Bear Tank" --unlearned "Primal Bite"

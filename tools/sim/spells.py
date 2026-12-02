@@ -85,6 +85,8 @@ sp("Overpower", res="rage", cost=5, cd=5, range="melee", forms={BAT}, needs={"do
 sp("Slam", res="rage", cost=15, cd=6, range="melee")  # guide: "Slam on cooldown"
 sp("Spearing Strike", res="rage", cost=15, cd=10, range="melee")  # Forever ability, assumed
 sp("Rend", res="rage", cost=10, debuff=(21, 1), range="melee", forms={BAT, DEF})
+sp("Heroic Strike", res="rage", cost=15, gcd=False, range="melee", needs={"melee_swing"})
+sp("Cleave", res="rage", cost=20, gcd=False, range="melee", needs={"melee_swing"}, aoe=2)
 sp("Sweeping Strikes", res="rage", cost=30, cd=30, gcd=False, buff=10, forms={BAT})
 
 # ---------------------------------------------------------------- Paladin

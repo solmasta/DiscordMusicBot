@@ -86,6 +86,15 @@ def split_conditions(rest):
 def filter_known(lines, unlearned):
     """Mirror of WF.filterKnown in the addon: drop unlearned spells before the macro is used, and
     keep [unlearned:Spell] fallback lines only while that spell is not learned."""
+    def alt(name):
+        """'Mutilate|Sinister Strike' -> first learned alternative (as WF.filterKnown does)"""
+        if "|" not in name:
+            return name
+        opts = [x.strip() for x in name.split("|") if x.strip()]
+        for o in opts:
+            if o not in unlearned:
+                return o
+        return opts[0]
     out = []
     for line in lines:
         need = re.search(r"\[unlearned:([^\]]+)\]", line)
@@ -98,18 +107,19 @@ def filter_known(lines, unlearned):
             out.append(line)
             continue
         cmd, rest = m.group(1), m.group(2)
-        cond = re.match(r"((?:\[[^\]]*\])*)\s*(.*)$", rest)
+        cond = re.match(r"((?:\[[^\]]*\])*)\s*(.*)$", rest.strip())
         conds, body = cond.group(1), cond.group(2)
         if cmd == "cast":
-            if body.strip() in unlearned:
+            name = alt(body.strip())
+            if name in unlearned:
                 continue
-            out.append(line)
+            out.append("/cast " + (conds + " " if conds else "") + name)
         else:
             reset = ""
             mm = re.match(r"(reset=\S+)\s+(.*)$", body)
             if mm:
                 reset, body = mm.group(1) + " ", mm.group(2)
-            items = [x.strip() for x in body.split(",") if x.strip()]
+            items = [alt(x.strip()) for x in body.split(",") if x.strip()]
             keep = [x for x in items if x.lower() == "null" or x not in unlearned]
             if not [x for x in keep if x.lower() != "null"]:
                 continue
@@ -403,6 +413,8 @@ class Sim:
         t = self.t
         if self.g["res"] == "energy":
             self.energy = min(100.0, self.energy + 10 * dt)
+        if self.g.get("tank") and t >= self.next_hit and self.target is not None:
+            self.combat = True  # the mob you pulled reaches you and attacks: you are in combat
         if self.g["res"] == "rage" and self.combat:
             if self.g.get("tank"):
                 if t >= self.next_hit:
@@ -422,6 +434,13 @@ class Sim:
                 self.procs["dodge"] = t + 5
         if max(self.gcd_until, self.cast_until, self.channel_until) > t:
             self.busy += dt
+            self.gap = 0.0
+        elif self.procs.get("queued", 0) > t:
+            self.gap = 0.0  # a next-swing ability (Maul, Heroic Strike, Cleave) is queued
+        else:
+            self.gap = getattr(self, "gap", 0.0) + dt
+            if t >= 5:
+                self.max_gap = max(getattr(self, "max_gap", 0.0), self.gap)
         for tr in self.p["track"]:
             if tr.startswith("buff:"):
                 up = self.buffs.get(tr[5:], 0) > t
@@ -445,8 +464,8 @@ def macro_len(p):
     return len("\n".join(p["lines"]))
 
 
-def analyse(p, seconds, press, seeds, unlearned=()):
-    sims = [Sim(p, seconds, press, seed=s, unlearned=unlearned).run() for s in range(1, seeds + 1)]
+def analyse(p, seconds, press, seeds, unlearned=(), **kw):
+    sims = [Sim(p, seconds, press, seed=s, unlearned=unlearned, **kw).run() for s in range(1, seeds + 1)]
     first = sims[0]
     casts, fails, unc = {}, {}, {}
     for s in sims:
@@ -533,7 +552,8 @@ def main():
         print("no rotations match")
         return 1
     unl = [x.strip() for x in a.unlearned.split(",") if x.strip()]
-    results = [analyse(p, a.seconds, a.press, a.seeds, unl) for p in presets]
+    kw = dict(pull_delay=a.pull_delay, swing_rage=a.swing_rage, hit_rage=a.hit_rage)
+    results = [analyse(p, a.seconds, a.press, a.seeds, unl, **kw) for p in presets]
     total_err = sum(len(r["errors"]) for r in results)
     total_warn = sum(len(r["warnings"]) for r in results)
     lines = ["# Forever Rotations simulation", "",
