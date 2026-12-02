@@ -1,6 +1,6 @@
 # Forever Rotations simulation
 
-38 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 5 warning(s).
+40 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 7 warning(s).
 
 Spell numbers are Classic approximations (tools/sim/spells.py), not confirmed Forever values.
 
@@ -244,4 +244,18 @@ destruction, AoE, 174 characters. no errors
 - casts per minute: Rain of Fire 8.0, Bane of Havoc 1.0
 - busy (global cooldown / casting / channelling): 99%
 - uptime: Bane of Havoc 100%
+
+### Paladin - Protection ST
+protpaladin, Single Target, 236 characters. no errors
+- warning: Exorcism never cast: global cooldown
+- casts per minute: Consecration 7.0, Judgement 6.0, Holy Shock 6.0, Holy Shield 6.0, Holy Strike 5.0, Seal of Fury 2.0, Hammer of Wrath 2.0
+- busy (global cooldown / casting / channelling): 70%
+- uptime: buff:Seal of Fury 100%, buff:Holy Shield 85%
+
+### Paladin - Protection AOE
+protpaladin, AoE, 236 characters. no errors
+- warning: Exorcism never cast: global cooldown
+- casts per minute: Consecration 7.0, Judgement 6.0, Holy Shield 6.0, Holy Shock 6.0, Holy Strike 5.0, Seal of Fury 2.0, Hammer of Wrath 2.0
+- busy (global cooldown / casting / channelling): 70%
+- uptime: buff:Seal of Fury 100%, buff:Holy Shield 91%
 

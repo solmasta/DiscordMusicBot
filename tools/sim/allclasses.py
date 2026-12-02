@@ -32,6 +32,7 @@ LEVELLING = {
     "arms": ["Mortal Strike", "Sweeping Strikes", "Spearing Strike", "Slam"],
     "retribution": ["Seal of Command", "Consecration", "Hammer of Wrath"],
     "shockadin": ["Holy Shock", "Divine Favor", "Hammer of Wrath"],
+    "protpaladin": ["Seal of Fury", "Holy Shield", "Holy Shock", "Consecration", "Hammer of Wrath"],
     "affliction": ["Wrack", "Siphon Life", "Amplify Curse", "Rain of Fire"],
     "demonology": ["Bane of Doom", "Rain of Fire"],
     "destruction": ["Incinerate", "Conflagrate", "Shadowburn", "Bane of Havoc"],
@@ -68,7 +69,7 @@ def main():
                                                 (" (missing %s)" % ", ".join(unl)) if unl else "",
                                                 casts or "nothing cast", ("; uptime " + up) if up else ""))
             if gap >= 6:
-                out.append("  - longest stretch with nothing cast: %.1f s" % gap)
+                out.append("  - note: idle up to %.1f s in a row (waiting on cooldowns; auto attack keeps going)" % gap)
             for e in a["errors"]:
                 out.append("  - ERROR: " + e)
         out.append("")

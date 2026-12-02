@@ -1,6 +1,6 @@
 # Forever Rotations
 
-One-button rotation macros for **Druids (Feral cat, Feral bear, Balance), Combat and Assassination Rogues, Beast Mastery, Marksmanship and Survival Hunters, Arms, Fury and Protection Warriors and Retribution (and Shockadin) Paladins and Affliction, Demonology and Destruction Warlocks in WoW:
+One-button rotation macros for **Druids (Feral cat, Feral bear, Balance), Combat and Assassination Rogues, Beast Mastery, Marksmanship and Survival Hunters, Arms, Fury and Protection Warriors and Retribution, Shockadin and Protection Paladins and Affliction, Demonology and Destruction Warlocks in WoW:
 Forever**. On any other class the addon stays quiet: no minimap button, no timers, no chat messages.
 
 The addon works like GSE: your `WFRotation` macro clicks a hidden sequence button, and each press
@@ -54,6 +54,7 @@ Every rotation uses only abilities from the Forever class guides.
 | **Affliction Warlock** | Wrack build: Amplify Curse + Bane of Agony, Corruption, Siphon Life when due, otherwise Wrack. **SM Ruin:** pet in, Bane of Doom, Corruption, Siphon Life, Immolate, Shadow Bolt | **Hellfire** in the pack, or **Rain of Fire** at your mouse pointer from range |
 | **Demonology Warlock** | **Fire:** pet in, Bane of Doom, Immolate, Corruption, Searing Pain filler. **Shadow:** pet in, Bane of Doom, Searing Pain every 10 s (Demonic Brand), Immolate, Corruption, Shadow Bolt filler | **Hellfire** in the pack, or **Rain of Fire** at your mouse pointer |
 | **Destruction Warlock** | Pet in, Bane of Doom, Immolate, Corruption, Conflagrate and Shadowburn on cooldown, Incinerate filler | Bane of Havoc on your target, then **Hellfire** in the pack or **Rain of Fire** at your mouse pointer |
+| **Protection Paladin** | Seal of Fury kept up, Judgement, Consecration, Holy Shock, Holy Shield, Holy Strike, Exorcism, Hammer of Wrath | Same with Holy Shield before Holy Shock |
 | **Shockadin Paladin** | One priority for both: Seal of Righteousness, Divine Favor, Judgement, Consecration, Holy Strike, Holy Shock, Hammer of Wrath, Exorcism | (same rotation) |
 
 **Smart rotations (GSE-style versions):** **Bear Tank - Smart** and **Combat - Smart** are one rotation
@@ -91,6 +92,8 @@ How to use each rotation (the window shows the same text under **How to use** wh
 - **Protection - AoE:** Defensive Stance, tanking a pack. Press steadily: Thunder Clap whenever ready, Shield Block, Revenge, Demoralizing Shout every 30 seconds and Battle Shout every 2 minutes, then Shield Slam, Bloodthirst and Sunder Armor. Press Cleave yourself above 30 Rage; Challenging Shout and Retaliation stay on their own keys.
 - **Retribution - Single Target:** Melee, one target. Press steadily: Seal of Command at the start of combat and every 30 seconds, then Judgement, Hammer of Wrath (below 20%), Holy Strike and Exorcism (Undead and Demons) on cooldown. Judge Seal of the Crusader before the pull and swap to Seal of Righteousness at 3 Unsealed Wrath stacks yourself.
 - **Retribution - AoE:** Melee, packs. Press steadily: Seal of Command at the start of combat and every 30 seconds, then Judgement, Consecration, Hammer of Wrath (below 20%), Holy Strike and Exorcism (Undead and Demons) on cooldown. If mana runs low, use the single-target rotation (no Consecration).
+- **Paladin Tank - Single Target:** Righteous Fury and your aura on before the pull. Press steadily: Seal of Fury at the start of combat and every 30 seconds, Judgement, Consecration, Holy Shock, Holy Shield and Holy Strike on cooldown, Exorcism on Undead/Demons, Hammer of Wrath below 20%. Templar's Bulwark and Divine Shield stay on your own keys.
+- **Paladin Tank - AoE:** Righteous Fury and your aura on before the pull. Press steadily: Seal of Fury at the start of combat and every 30 seconds, Judgement, Consecration, Holy Shield, Holy Shock and Holy Strike on cooldown, Exorcism on Undead/Demons, Hammer of Wrath below 20%. Holy Wrath on Undead/Demon packs yourself.
 - **Shockadin - All-in-One:** Melee (Holy Shock also reaches at range), one target or a pack: the guide uses the same priority for both. Press steadily: Seal of Righteousness at the start of combat and every 30 seconds, Divine Favor when ready, then Judgement, Consecration, Holy Strike, Holy Shock, Hammer of Wrath (below 20%) and Exorcism on cooldown. Judge Seal of the Crusader before the pull yourself.
 - **Affliction - Single Target:** No demon (Wrack build), one target. Cast your assigned Curse yourself, then press steadily: Amplify Curse when ready, Bane of Agony, Corruption and Siphon Life when each is due, otherwise Wrack. Cast Shadow Bolt yourself on Shadow Trance procs, Life Tap after a full Wrack when you need mana. On trash that dies fast, skip this and just Corruption plus Wrack.
 - **Affliction - SM Ruin:** SM Ruin build, demon out, one target. Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Corruption, Siphon Life and Immolate when due, otherwise Shadow Bolt. In the last minute switch to Amplify Curse + Bane of Agony yourself; Life Tap in the gaps.
@@ -109,7 +112,7 @@ How to use each rotation (the window shows the same text under **How to use** wh
 
 | Rotation | Press speed |
 |---|---|
-| Cat, Bear, Rogue, Warrior, Retribution and Shockadin rotations (Single Target, AoE, Smart) | Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts. |
+| Cat, Bear, Rogue, Warrior, Retribution, Shockadin and Paladin Tank rotations (Single Target, AoE, Smart) | Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts. |
 | Feral Cat - Multi-Target | About once a second. Every press moves your target, so tapping faster just cycles targets without casting. |
 | Balance - Single Target | Steadily, about every 0.25 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell. |
 | Balance - AoE | Once per Hurricane. Pressing again while it channels does nothing. |

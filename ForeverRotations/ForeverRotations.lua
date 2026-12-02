@@ -682,6 +682,50 @@ local PRESETS = {
         "/cast [nochanneling,@cursor] Rain of Fire",
         "/cast [unlearned:Rain of Fire] Shadow Bolt",
     } },
+    ------------------------------------------------------------------ PROTECTION PALADIN
+    -- From the Forever Protection Paladin guide (priority). Seal of Fury kept up (cast at the start
+    -- of combat and every 30 s, assumed duration; Seal of Righteousness until you learn Seal of
+    -- Fury), Judgement on cooldown (off the global cooldown), Consecration, Holy Shock and Holy
+    -- Shield (talents: skipped if you do not have them), Holy Strike, Exorcism (Undead and Demons
+    -- only, skipped otherwise), Hammer of Wrath (below 20%). Spells you cannot use yet are skipped
+    -- by the addon. Left to you: Righteous Fury and your aura before the pull, the pre-pull seal
+    -- debuff (Crusader / Wisdom), Holy Wrath, Templar's Bulwark, Swift Judgement, Divine Shield.
+    -- Mana: the guide says to drop Consecration first when mana runs low; a macro cannot read
+    -- mana, so stop pressing for a moment or use Holy Strike yourself.
+    { name = "Paladin - Protection ST", group = "protpaladin", profile = "Single Target",
+      title = "Paladin Tank - Single Target", desc = "Seal of Fury, Judgement, Consecration, Holy Shield, Holy Strike.",
+      howto = "Righteous Fury and your aura on before the pull. Press steadily: Seal of Fury at the start of combat and every 30 seconds, Judgement, Consecration, Holy Shock, Holy Shield and Holy Strike on cooldown, Exorcism on Undead/Demons, Hammer of Wrath below 20%. Templar's Bulwark and Divine Shield stay on your own keys.",
+      speed = "Tap steadily, about every 0.3 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
+      icon = "Holy Shield", track = { "buff:Seal of Fury", "buff:Holy Shield" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/castsequence reset=combat/30 Seal of Fury|Seal of Righteousness, null",
+        "/cast Judgement",
+        "/cast Consecration",
+        "/cast Holy Shock",
+        "/cast Holy Shield",
+        "/cast Holy Strike",
+        "/cast Exorcism",
+        "/cast Hammer of Wrath",
+    } },
+    -- AoE (guide AoE priority): the same with Holy Shield before Holy Shock. Holy Wrath (Undead and
+    -- Demons, when you are not the one being hit) is left to you.
+    { name = "Paladin - Protection AOE", group = "protpaladin", profile = "AoE",
+      title = "Paladin Tank - AoE", desc = "Seal of Fury, Judgement, Consecration, Holy Shield, Holy Shock, Holy Strike.",
+      howto = "Righteous Fury and your aura on before the pull. Press steadily: Seal of Fury at the start of combat and every 30 seconds, Judgement, Consecration, Holy Shield, Holy Shock and Holy Strike on cooldown, Exorcism on Undead/Demons, Hammer of Wrath below 20%. Holy Wrath on Undead/Demon packs yourself.",
+      speed = "Tap steadily, about every 0.3 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
+      icon = "Consecration", track = { "buff:Seal of Fury", "buff:Holy Shield" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/castsequence reset=combat/30 Seal of Fury|Seal of Righteousness, null",
+        "/cast Judgement",
+        "/cast Consecration",
+        "/cast Holy Shield",
+        "/cast Holy Shock",
+        "/cast Holy Strike",
+        "/cast Exorcism",
+        "/cast Hammer of Wrath",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
@@ -773,7 +817,7 @@ local SPELL_ICONS = {
     ["Seal of Command"] = "Ability_Warrior_InnerRage", ["Judgement"] = "Spell_Holy_RighteousFury",
     ["Hammer of Wrath"] = "Ability_ThunderClap", ["Exorcism"] = "Spell_Holy_Excorcism_02",
     ["Holy Strike"] = "Spell_Holy_HolySmite", ["Consecration"] = "Spell_Holy_InnerFire",
-    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Whirlwind"] = "Ability_Whirlwind", ["Execute"] = "INV_Sword_48",
+    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Seal of Fury"] = "Spell_Holy_SealOfFury", ["Holy Shield"] = "Spell_Holy_BlessingOfProtection", ["Whirlwind"] = "Ability_Whirlwind", ["Execute"] = "INV_Sword_48",
     ["Mortal Strike"] = "Ability_Warrior_SavageBlow", ["Rend"] = "Ability_Gouge", ["Overpower"] = "Ability_MeleeDamage", ["Slam"] = "Ability_Warrior_DecisiveStrike", ["Sweeping Strikes"] = "Ability_Rogue_SliceDice",
     ["Corruption"] = "Spell_Shadow_AbominationExplosion", ["Bane of Agony"] = "Spell_Shadow_CurseOfSargeras", ["Siphon Life"] = "Spell_Shadow_Requiem",
     ["Curse of the Elements"] = "Spell_Shadow_ChillTouch", ["Amplify Curse"] = "Spell_Shadow_Contagion",
@@ -785,7 +829,7 @@ local SPELL_ICONS = {
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
     rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes", hunter = "Ability_Marksmanship", beastmastery = "Ability_Hunter_BeastCall", survival = "Ability_Hunter_SwiftStrike",
-    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow", affliction = "Spell_Shadow_DeathCoil", demonology = "Spell_Shadow_Metamorphosis", destruction = "Spell_Shadow_RainOfFire",
+    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", protpaladin = "Spell_Holy_DevotionAura", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow", affliction = "Spell_Shadow_DeathCoil", demonology = "Spell_Shadow_Metamorphosis", destruction = "Spell_Shadow_RainOfFire",
 }
 local function iconOrFallback(name, group)
     local id = iconFor(name or "")
@@ -861,7 +905,7 @@ end
 local SHORT = {
     { "Single Target", "ST" }, { "Multi%-Target", "Multi" }, { "AoE %(Blade Flurry%)", "AoE" },
     { "Feral Cat", "Cat" }, { "Bear Tank", "Bear" }, { "Balance", "Bal" }, { "Assassination", "Assn" },
-    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Destruction", "Destro" }, { "Rain of Fire", "RoF" }, { "Max Threat", "Threat" }, { "Shockadin %- All%-in%-One", "Shockadin" },
+    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Paladin Tank", "PalTank" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Destruction", "Destro" }, { "Rain of Fire", "RoF" }, { "Max Threat", "Threat" }, { "Shockadin %- All%-in%-One", "Shockadin" },
     { " %- ", " " },
 }
 local function slotMacroName(p)

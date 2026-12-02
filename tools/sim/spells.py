@@ -92,6 +92,8 @@ sp("Sweeping Strikes", res="rage", cost=30, cd=30, gcd=False, buff=10, forms={BA
 # ---------------------------------------------------------------- Paladin
 sp("Seal of Command", buff=30)
 sp("Seal of Righteousness", buff=30)
+sp("Seal of Fury", buff=30)
+sp("Holy Shield", cd=10, buff=10)
 sp("Judgement", cd=10, gcd=False, needs={"seal"})
 sp("Hammer of Wrath", cast=1.0, cd=6, needs={"below20"})
 sp("Holy Strike", cd=10, range="melee")

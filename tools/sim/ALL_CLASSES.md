@@ -1,6 +1,6 @@
 # All classes: scenario sweep
 
-**38 rotations x 3 scenarios, 0 FAIL.**
+**40 rotations x 3 scenarios, 0 FAIL.**
 Every rotation in three scenarios (see tools/sim/allclasses.py). FAIL = an ERROR, or idle for 20+ seconds in a row (stuck). Notes list idle stretches of 6-20 s.
 
 ### Druid - Feral Cat ALL-IN-ONE (no mods)
@@ -77,7 +77,7 @@ Every rotation in three scenarios (see tools/sim/allclasses.py). FAIL = an ERROR
 - **max level** ok: Volley 9, Multi-Shot 5, Hunter's Mark 1, Rapid Fire 1, Bestial Wrath 1; uptime Hunter's Mark 100%
 - **fresh pull** ok: Volley 9, Multi-Shot 5, Hunter's Mark 1, Rapid Fire 1, Bestial Wrath 1; uptime Hunter's Mark 100%
 - **levelling** ok (missing Bestial Wrath, Summon Hawk, Aimed Shot, Volley): Multi-Shot 6, Hunter's Mark 1, Rapid Fire 1; uptime Hunter's Mark 100%
-  - longest stretch with nothing cast: 8.7 s
+  - note: idle up to 8.7 s in a row (waiting on cooldowns; auto attack keeps going)
 
 ### Hunter - Survival ST
 - **max level** ok: Raptor Strike 10, Strider Kick 6, Immolation Trap 4, Summon Hawk 3, Mongoose Bite 3, Hunter's Mark 1, Rapid Fire 1; uptime Hunter's Mark 100%, Serpent Sting 0%
@@ -98,7 +98,7 @@ Every rotation in three scenarios (see tools/sim/allclasses.py). FAIL = an ERROR
 - **max level** ok: Sunder Armor 12, Shield Block 12, Revenge 11, Shield Slam 8, Demoralizing Shout 2, Thunder Clap 2, Battle Shout 1; uptime Sunder Armor 81%, Thunder Clap 83%, Demoralizing Shout 89%
 - **fresh pull** ok: Revenge 11, Shield Block 10, Sunder Armor 4, Demoralizing Shout 2, Battle Shout 1, Shield Slam 1; uptime Sunder Armor 71%, Thunder Clap 0%, Demoralizing Shout 84%
 - **levelling** ok (missing Shield Slam, Bloodthirst, Revenge): Shield Block 9, Sunder Armor 4, Demoralizing Shout 2, Battle Shout 1; uptime Sunder Armor 65%, Thunder Clap 0%, Demoralizing Shout 88%
-  - longest stretch with nothing cast: 7.2 s
+  - note: idle up to 7.2 s in a row (waiting on cooldowns; auto attack keeps going)
 
 ### Warrior - Protection AOE
 - **max level** ok: Thunder Clap 12, Shield Block 12, Revenge 10, Shield Slam 6, Bloodthirst 5, Demoralizing Shout 2, Battle Shout 1; uptime Thunder Clap 98%, Demoralizing Shout 87%, Sunder Armor 0%
@@ -107,17 +107,17 @@ Every rotation in three scenarios (see tools/sim/allclasses.py). FAIL = an ERROR
 
 ### Paladin - Retribution ST
 - **max level** ok: Judgement 6, Holy Strike 6, Seal of Command 2, Hammer of Wrath 2; uptime buff:Seal of Command 100%, Judgement of the Crusader 0%
-  - longest stretch with nothing cast: 8.7 s
+  - note: idle up to 8.7 s in a row (waiting on cooldowns; auto attack keeps going)
 - **fresh pull** ok: Judgement 6, Holy Strike 6, Seal of Command 2, Hammer of Wrath 2; uptime buff:Seal of Command 100%, Judgement of the Crusader 0%
-  - longest stretch with nothing cast: 8.7 s
+  - note: idle up to 8.7 s in a row (waiting on cooldowns; auto attack keeps going)
 - **levelling** ok (missing Seal of Command, Consecration, Hammer of Wrath): Judgement 6, Holy Strike 6, Seal of Righteousness 2; uptime buff:Seal of Command 0%, Judgement of the Crusader 0%
-  - longest stretch with nothing cast: 8.7 s
+  - note: idle up to 8.7 s in a row (waiting on cooldowns; auto attack keeps going)
 
 ### Paladin - Retribution AOE
 - **max level** ok: Consecration 8, Judgement 6, Holy Strike 6, Seal of Command 2, Hammer of Wrath 2; uptime buff:Seal of Command 100%, Judgement of the Crusader 0%
 - **fresh pull** ok: Consecration 8, Judgement 6, Holy Strike 6, Seal of Command 2, Hammer of Wrath 2; uptime buff:Seal of Command 100%, Judgement of the Crusader 0%
 - **levelling** ok (missing Seal of Command, Consecration, Hammer of Wrath): Judgement 6, Holy Strike 6, Seal of Righteousness 2; uptime buff:Seal of Command 0%, Judgement of the Crusader 0%
-  - longest stretch with nothing cast: 8.7 s
+  - note: idle up to 8.7 s in a row (waiting on cooldowns; auto attack keeps going)
 
 ### Paladin - Shockadin
 - **max level** ok: Consecration 7, Judgement 6, Holy Strike 6, Holy Shock 6, Seal of Righteousness 2, Hammer of Wrath 2, Divine Favor 1; uptime buff:Seal of Righteousness 100%, Judgement of the Crusader 0%
@@ -198,4 +198,16 @@ Every rotation in three scenarios (see tools/sim/allclasses.py). FAIL = an ERROR
 - **max level** ok: Rain of Fire 8, Bane of Havoc 1; uptime Bane of Havoc 100%
 - **fresh pull** ok: Rain of Fire 8, Bane of Havoc 1; uptime Bane of Havoc 100%
 - **levelling** ok (missing Incinerate, Conflagrate, Shadowburn, Bane of Havoc): Rain of Fire 8; uptime Bane of Havoc 0%
+
+### Paladin - Protection ST
+- **max level** ok: Consecration 7, Judgement 6, Holy Shock 6, Holy Shield 6, Holy Strike 5, Seal of Fury 2, Hammer of Wrath 2; uptime buff:Seal of Fury 100%, buff:Holy Shield 85%
+- **fresh pull** ok: Consecration 7, Judgement 6, Holy Shock 6, Holy Shield 6, Holy Strike 5, Seal of Fury 2, Hammer of Wrath 2; uptime buff:Seal of Fury 100%, buff:Holy Shield 85%
+- **levelling** ok (missing Seal of Fury, Holy Shield, Holy Shock, Consecration, Hammer of Wrath): Judgement 6, Holy Strike 6, Seal of Righteousness 2; uptime buff:Seal of Fury 0%, buff:Holy Shield 0%
+  - note: idle up to 8.7 s in a row (waiting on cooldowns; auto attack keeps going)
+
+### Paladin - Protection AOE
+- **max level** ok: Consecration 7, Judgement 6, Holy Shield 6, Holy Shock 6, Holy Strike 5, Seal of Fury 2, Hammer of Wrath 2; uptime buff:Seal of Fury 100%, buff:Holy Shield 91%
+- **fresh pull** ok: Consecration 7, Judgement 6, Holy Shield 6, Holy Shock 6, Holy Strike 5, Seal of Fury 2, Hammer of Wrath 2; uptime buff:Seal of Fury 100%, buff:Holy Shield 91%
+- **levelling** ok (missing Seal of Fury, Holy Shield, Holy Shock, Consecration, Hammer of Wrath): Judgement 6, Holy Strike 6, Seal of Righteousness 2; uptime buff:Seal of Fury 0%, buff:Holy Shield 0%
+  - note: idle up to 8.7 s in a row (waiting on cooldowns; auto attack keeps going)
 

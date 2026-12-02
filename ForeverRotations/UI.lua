@@ -25,6 +25,7 @@ local GROUPS = {
     { key = "fury", label = "FURY WARRIOR" },
     { key = "protwarrior", label = "PROTECTION WARRIOR" },
     { key = "retribution", label = "RETRIBUTION PALADIN" },
+    { key = "protpaladin", label = "PROTECTION PALADIN" },
     { key = "shockadin", label = "SHOCKADIN PALADIN" },
     { key = "affliction", label = "AFFLICTION WARLOCK" },
     { key = "demonology", label = "DEMONOLOGY WARLOCK" },
@@ -33,7 +34,7 @@ local GROUPS = {
 }
 local GROUP_CLASS = { cat = "DRUID", bear = "DRUID", balance = "DRUID", rogue = "ROGUE", assassination = "ROGUE",
     hunter = "HUNTER", beastmastery = "HUNTER", survival = "HUNTER",
-    protwarrior = "WARRIOR", fury = "WARRIOR", arms = "WARRIOR", retribution = "PALADIN", shockadin = "PALADIN",
+    protwarrior = "WARRIOR", fury = "WARRIOR", arms = "WARRIOR", retribution = "PALADIN", shockadin = "PALADIN", protpaladin = "PALADIN",
     affliction = "WARLOCK", demonology = "WARLOCK", destruction = "WARLOCK" }
 WF.GROUP_CLASS = GROUP_CLASS -- which class each group belongs to (used by the timers too)
 -- Your own sequences are shown under their group if it is one of yours, else under MY SEQUENCES.
