@@ -79,43 +79,43 @@ assassination, Single Target, 217 characters. no errors
 - Eviscerate combo points: 5 cp x5
 
 ### Hunter - Marksmanship ST
-hunter, Single Target, 205 characters. no errors
+hunter, Single Target, 209 characters. no errors
 - casts per minute: Arcane Shot 9.0, Aimed Shot 9.0, Serpent Sting 4.0, Sniper Shot 4.0, Hunter's Mark 1.0, Rapid Fire 1.0
 - busy (global cooldown / casting / channelling): 87%
 - uptime: Hunter's Mark 100%, Serpent Sting 90%
 
 ### Hunter - Marksmanship AOE
-hunter, AoE, 237 characters. no errors
+hunter, AoE, 241 characters. no errors
 - casts per minute: Volley 9.0, Multi-Shot 5.0, Hunter's Mark 1.0, Rapid Fire 1.0
 - busy (global cooldown / casting / channelling): 97%
 - uptime: Hunter's Mark 100%
 
 ### Hunter - Beast Mastery ST
-beastmastery, Single Target, 254 characters. no errors
+beastmastery, Single Target, 245 characters. no errors
 - casts per minute: Aimed Shot 9.0, Serpent Sting 4.0, Summon Hawk 3.0, Hunter's Mark 1.0, Rapid Fire 1.0, Bestial Wrath 1.0, Arcane Shot 1.0
 - busy (global cooldown / casting / channelling): 66%
 - uptime: Hunter's Mark 100%, Serpent Sting 93%
 
 ### Hunter - Beast Mastery AOE
-beastmastery, AoE, 235 characters. no errors
+beastmastery, AoE, 239 characters. no errors
 - casts per minute: Volley 9.0, Multi-Shot 5.0, Hunter's Mark 1.0, Rapid Fire 1.0, Bestial Wrath 1.0
 - busy (global cooldown / casting / channelling): 97%
 - uptime: Hunter's Mark 100%
 
 ### Hunter - Survival ST
-survival, Single Target, 214 characters. no errors
+survival, Single Target, 218 characters. no errors
 - casts per minute: Raptor Strike 10.0, Strider Kick 6.0, Immolation Trap 4.0, Summon Hawk 3.0, Mongoose Bite 2.0, Hunter's Mark 1.0, Rapid Fire 1.0
 - busy (global cooldown / casting / channelling): 41%
 - uptime: Hunter's Mark 100%, Serpent Sting 0%
 
 ### Hunter - Survival WEAVE
-survival, Single Target, 246 characters. no errors
+survival, Single Target, 250 characters. no errors
 - casts per minute: Raptor Strike 10.0, Arcane Shot 8.0, Strider Kick 5.0, Multi-Shot 4.8, Serpent Sting 4.0, Mongoose Bite 2.0, Hunter's Mark 1.0, Rapid Fire 1.0
 - busy (global cooldown / casting / channelling): 62%
 - uptime: Hunter's Mark 100%, Serpent Sting 80%
 
 ### Hunter - Survival AOE
-survival, AoE, 237 characters. no errors
+survival, AoE, 241 characters. no errors
 - casts per minute: Volley 9.0, Multi-Shot 5.0, Hunter's Mark 1.0, Rapid Fire 1.0
 - busy (global cooldown / casting / channelling): 97%
 - uptime: Hunter's Mark 100%

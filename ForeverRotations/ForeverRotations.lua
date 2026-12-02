@@ -211,20 +211,22 @@ local PRESETS = {
     ------------------------------------------------------------------ MARKSMANSHIP HUNTER
     -- From the Forever Marksmanship Hunter guide: a priority rotation. Keep Hunter's Mark and
     -- Serpent Sting up, then Arcane Shot, Aimed Shot, Sniper Shot (when talented); Rapid Fire
-    -- whenever it is ready. Hunter's Mark is cast once per target ("/castsequence ... , null").
+    -- whenever it is ready. Hunter's Mark is cast once per target and again every 2 minutes
+    -- ("/castsequence reset=target/120 ..., null").
     -- Serpent Sting is re-cast about every 15 seconds, or on a new target (reset=target/15).
     -- The shots are plain /cast lines in priority order: the first one off cooldown fires.
-    -- Every Hunter rotation first sends your pet at the target (/petattack), then Hunter's Mark.
+    -- Every Hunter rotation first sends your pet at the target (/petattack), then Hunter's Mark,
+    -- recast every 2 minutes (its duration).
     -- Not in the macro: traps, Viper Sting, Tranquilizing Shot (the guide uses them only when a
     -- fight asks for it), and Trueshot Aura (keep it up yourself).
     { name = "Hunter - Marksmanship ST", group = "hunter", profile = "Single Target",
       title = "Marksmanship - Single Target", desc = "Mark, Serpent Sting, then Arcane / Aimed / Sniper Shot.",
-      howto = "Ranged, one target. Sends your pet in, then Hunter's Mark once per target, Serpent Sting every 15 seconds, Rapid Fire when ready, then the best shot off cooldown. Use traps, Viper Sting and Tranquilizing Shot yourself when needed.",
+      howto = "Ranged, one target. Sends your pet in, then Hunter's Mark (recast every 2 minutes), Serpent Sting every 15 seconds, Rapid Fire when ready, then the best shot off cooldown. Use traps, Viper Sting and Tranquilizing Shot yourself when needed.",
       speed = "Tap steadily, about every 0.25 to 0.5 seconds. Aimed Shot has a cast time; presses during it are ignored.",
       icon = "Aimed Shot", track = { "Hunter's Mark", "Serpent Sting" }, lines = {
         "/targetenemy [noharm][dead]",
         "/petattack",
-        "/castsequence reset=target Hunter's Mark, null",
+        "/castsequence reset=target/120 Hunter's Mark, null",
         "/castsequence reset=target/15 Serpent Sting, null",
         "/cast Rapid Fire",
         "/cast Arcane Shot",
@@ -243,7 +245,7 @@ local PRESETS = {
       icon = "Volley", track = { "Hunter's Mark" }, lines = {
         "/targetenemy [noharm][dead]",
         "/petattack",
-        "/castsequence [nochanneling] reset=target Hunter's Mark, null",
+        "/castsequence [nochanneling] reset=target/120 Hunter's Mark, null",
         "/cast [nochanneling] Rapid Fire",
         "/cast [nochanneling] Multi-Shot",
         "/cast [nochanneling,@cursor] Volley",
@@ -254,21 +256,21 @@ local PRESETS = {
     -- up, use Summon Hawk, cast Arcane Shot every third time instead of Summon Hawk, then Aimed
     -- Shot; Rapid Fire and Bestial Wrath whenever they are up. "Summon Hawk, Summon Hawk, Arcane
     -- Shot" is a /castsequence: it only moves on when the cast succeeds, so while Summon Hawk is on
-    -- cooldown the press falls through to Aimed Shot. Hunter's Mark once per target; Serpent
+    -- cooldown the press falls through to Aimed Shot. Hunter's Mark every 2 minutes; Serpent
     -- Sting about every 15 seconds or on a new target. Not in the macro: Intimidation (use it when
     -- there is something to stun), traps, Viper Sting, Tranquilizing Shot, Trueshot Aura.
     { name = "Hunter - Beast Mastery ST", group = "beastmastery", profile = "Single Target",
       title = "Beast Mastery - Single Target", desc = "Mark, Sting, Hawk x2 + Arcane Shot, Aimed Shot; cooldowns.",
-      howto = "Ranged, one target. Sends your pet in, then Hunter's Mark once per target, Serpent Sting every 15 seconds, Rapid Fire and Bestial Wrath when ready, Summon Hawk twice then Arcane Shot, Aimed Shot otherwise. Intimidation and traps stay on your own keys.",
+      howto = "Ranged, one target. Sends your pet in, then Hunter's Mark (recast every 2 minutes), Serpent Sting every 15 seconds, Rapid Fire and Bestial Wrath when ready, Summon Hawk twice then Arcane Shot, Aimed Shot otherwise. Intimidation and traps stay on your own keys.",
       speed = "Tap steadily, about every 0.25 to 0.5 seconds. Aimed Shot has a cast time; presses during it are ignored.",
       icon = "Bestial Wrath", track = { "Hunter's Mark", "Serpent Sting" }, lines = {
         "/targetenemy [noharm][dead]",
         "/petattack",
-        "/castsequence reset=target Hunter's Mark, null",
+        "/castsequence reset=target/120 Hunter's Mark, null",
         "/castsequence reset=target/15 Serpent Sting, null",
         "/cast Rapid Fire",
         "/cast Bestial Wrath",
-        "/castsequence reset=combat Summon Hawk, Summon Hawk, Arcane Shot",
+        "/castsequence Summon Hawk, Summon Hawk, Arcane Shot",
         "/cast Aimed Shot",
     } },
     -- AoE (guide AoE priority, same as Marksmanship plus Bestial Wrath): Hunter's Mark on your
@@ -282,7 +284,7 @@ local PRESETS = {
       icon = "Volley", track = { "Hunter's Mark" }, lines = {
         "/targetenemy [noharm][dead]",
         "/petattack",
-        "/castsequence [nochanneling] reset=target Hunter's Mark, null",
+        "/castsequence [nochanneling] reset=target/120 Hunter's Mark, null",
         "/cast [nochanneling] Rapid Fire",
         "/cast [nochanneling] Bestial Wrath",
         "/cast [nochanneling] Multi-Shot",
@@ -297,13 +299,13 @@ local PRESETS = {
     -- Sting, Tranquilizing Shot, Trueshot Aura.
     { name = "Hunter - Survival ST", group = "survival", profile = "Single Target",
       title = "Survival - Melee", desc = "Full melee: Raptor Strike queued, Mongoose Bite, trap, Strider Kick.",
-      howto = "Melee, one target. Sends your pet in, Hunter's Mark once per target, keeps Raptor Strike queued, Rapid Fire when ready, then Mongoose Bite, Immolation Trap, Strider Kick and Summon Hawk. Run out for Serpent Sting yourself when the guide says.",
+      howto = "Melee, one target. Sends your pet in, Hunter's Mark (recast every 2 minutes), keeps Raptor Strike queued, Rapid Fire when ready, then Mongoose Bite, Immolation Trap, Strider Kick and Summon Hawk. Run out for Serpent Sting yourself when the guide says.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Raptor Strike waits for your next swing, so extra presses are harmless.",
       icon = "Raptor Strike", track = { "Hunter's Mark", "Serpent Sting" }, lines = {
         "/targetenemy [noharm][dead]",
         "/petattack",
         "/startattack",
-        "/castsequence reset=target Hunter's Mark, null",
+        "/castsequence reset=target/120 Hunter's Mark, null",
         "/cast Rapid Fire",
         "/cast Raptor Strike",
         "/cast Mongoose Bite",
@@ -321,12 +323,12 @@ local PRESETS = {
     -- reached; drop it yourself in melee. A macro cannot check range or move you; you do the running.
     { name = "Hunter - Survival WEAVE", group = "survival", profile = "Single Target",
       title = "Survival - Weaving", desc = "Run in and out: melee abilities up close, shots at range.",
-      howto = "One target, weaving: after each ability run in to melee or back out past 8 yards. Sends your pet in and Marks the target; in melee it casts Raptor Strike, Mongoose Bite, Strider Kick, at range Serpent Sting, Arcane Shot, Multi-Shot. Drop Immolation Trap yourself in melee.",
+      howto = "One target, weaving: after each ability run in to melee or back out past 8 yards. Sends your pet in and Marks the target (every 2 minutes); in melee it casts Raptor Strike, Mongoose Bite, Strider Kick, at range Serpent Sting, Arcane Shot, Multi-Shot. Drop Immolation Trap yourself in melee.",
       speed = "Press once each time you arrive in melee or at range (and tap while you stand there); the moving is yours.",
       icon = "Mongoose Bite", track = { "Hunter's Mark", "Serpent Sting" }, lines = {
         "/targetenemy [noharm][dead]",
         "/petattack",
-        "/castsequence reset=target Hunter's Mark, null",
+        "/castsequence reset=target/120 Hunter's Mark, null",
         "/cast Rapid Fire",
         "/cast Raptor Strike",
         "/cast Mongoose Bite",
@@ -345,7 +347,7 @@ local PRESETS = {
       icon = "Volley", track = { "Hunter's Mark" }, lines = {
         "/targetenemy [noharm][dead]",
         "/petattack",
-        "/castsequence [nochanneling] reset=target Hunter's Mark, null",
+        "/castsequence [nochanneling] reset=target/120 Hunter's Mark, null",
         "/cast [nochanneling] Rapid Fire",
         "/cast [nochanneling] Multi-Shot",
         "/cast [nochanneling,@cursor] Volley",
@@ -354,7 +356,7 @@ local PRESETS = {
     ------------------------------------------------------------------ PROTECTION WARRIOR
     -- From the Forever Protection Warrior guide (priority). Defensive Stance; the macro never swaps
     -- stances. Each press: Shield Block (off the global cooldown) fires alongside the first of
-    -- Revenge, Shield Slam, Bloodthirst that is usable (the talent you lack is skipped). When all are
+    -- Revenge and Shield Slam that is usable (the talent you lack is skipped). When both are
     -- on cooldown: Thunder Clap and Demoralizing Shout every 30 s and Battle Shout every 2 min,
     -- each on its own timer (one short on Rage never blocks the others), then Sunder Armor as the
     -- filler (stacks to 5). /startattack matters: on a fresh pull with 0 Rage nothing else can cast,
