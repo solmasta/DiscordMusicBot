@@ -27,6 +27,9 @@ local function say(msg) print("|cff33ccffForever Rotations|r: " .. msg) end
 -- no AoE ability in Forever (Swipe is a Bear ability), so its pack rotation spreads Rake instead.
 local PRESETS = {
     ------------------------------------------------------------------ FERAL CAT
+    -- 4.40 rebuild: openers from Prowl ([stealth] Pounce / Ravage; skipped when not in Prowl or not
+    -- learned) and a new Levelling rotation with Ferocious Bite for mobs that die fast. The Single
+    -- Target bleed loop stays: in the simulator it was already the best of six loops for longer fights.
     -- From the Forever Feral DPS guide: keep Rake up, keep a 5 combo point Rip up, fill with Shred
     -- from behind (Claw when you can't). Loop: Rake, builder, builder, Rake, builder, Rip.
     -- Two Rakes per loop keep the Rake bleed up about twice as long as one, and both Rakes give a
@@ -41,11 +44,12 @@ local PRESETS = {
     -- Left out: trinkets, Ferocious Bite (the guide uses it only when the target is about to
     -- die, which a macro cannot see).
     { name = "Druid - Feral Cat ALL-IN-ONE (no mods)", group = "cat", profile = "Single Target",
-      title = "Feral Cat - Single Target", desc = "Rake, Claw, Claw, Rake, Claw, 5-point Rip. From anywhere.",
-      howto = "Cat Form, one target, from the front or behind. Press it every time it is ready; tapping fast is fine. Keeps Rake up and Rips at 5 combo points, Shifting Power whenever ready, Faerie Fire kept up. When you can stay behind the target, use Feral Cat - Behind instead (Shred hits harder). Ferocious Bite yourself when the target is about to die.",
+      title = "Feral Cat - Single Target", desc = "Pounce from Prowl, Rake x2, Claw x3, 5-point Rip. From anywhere.",
+      howto = "Cat Form, one target (elites, bosses, anything that lives a while), from the front or behind. Opens with Pounce if you are in Prowl, then keeps Rake up and Rips at 5 combo points, Shifting Power whenever ready, Faerie Fire (Feral) kept up. Quest mobs that die fast: use Feral Cat - Levelling. Behind the target: Feral Cat - Behind.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Rake", track = { "Rake", "Rip", "Faerie Fire (Feral)" }, lines = {
         "/targetenemy [noharm][dead]",
+        "/cast [stealth] Pounce",
         "/startattack",
         "/cast Shifting Power",
         "/castsequence reset=target/40 Faerie Fire (Feral)(), null",
@@ -53,15 +57,31 @@ local PRESETS = {
     } },
     -- Behind the target: the same loop with Shred, the guide's main builder.
     { name = "Druid - Feral Cat BEHIND (Shred)", group = "cat", profile = "Single Target",
-      title = "Feral Cat - Behind", desc = "Rake, Shred, Shred, Rake, Shred, 5-point Rip. Behind the target.",
-      howto = "Cat Form, one target, standing BEHIND it (bosses, mobs the tank holds). Same loop as Single Target with Shred, which hits harder, plus Shifting Power and Faerie Fire. If you end up in front, Shred will not cast and the loop waits: step behind, or switch to Single Target.",
+      title = "Feral Cat - Behind", desc = "Ravage from Prowl, Rake x2, Shred x3, 5-point Rip. Behind the target.",
+      howto = "Cat Form, one target, standing BEHIND it. Opens with Ravage (Pounce before you learn Ravage) if you are in Prowl, then the Single Target loop with Shred (Claw until you learn Shred), Shifting Power and Faerie Fire (Feral). If you end up in front, Shred will not cast and the loop waits: step behind, or use Single Target.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Shred", track = { "Rake", "Rip", "Faerie Fire (Feral)" }, lines = {
         "/targetenemy [noharm][dead]",
+        "/cast [stealth] Ravage|Pounce",
         "/startattack",
         "/cast Shifting Power",
         "/castsequence reset=target/40 Faerie Fire (Feral)(), null",
         "/castsequence reset=combat/target Rake, Shred|Claw, Shred|Claw, Rake, Shred|Claw, Rip",
+    } },
+    -- LEVELLING (4.40): quest mobs die in ~20 s, before Rip's bleed has done its damage, so the
+    -- finisher is Ferocious Bite (Rip until you learn Bite at 32). Pounce from Prowl, Rake once per
+    -- loop, four Claws, finisher. In the simulator it beats the bleed loop on 20 s fights from 32.
+    { name = "Druid - Feral Cat LEVELLING", group = "cat", profile = "Single Target",
+      title = "Feral Cat - Levelling", desc = "Pounce, Rake, Claw x4, Ferocious Bite. For mobs that die fast.",
+      howto = "Cat Form, questing: mobs that die in about 20 seconds. Opens with Pounce if you are in Prowl, then Rake, four Claws and Ferocious Bite (Rip until you learn Bite), Shifting Power whenever ready, Faerie Fire (Feral) kept up. Elites and bosses: use Feral Cat - Single Target (bleeds).",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
+      icon = "Ferocious Bite", track = { "Rake", "Faerie Fire (Feral)" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/cast [stealth] Pounce",
+        "/startattack",
+        "/cast Shifting Power",
+        "/castsequence reset=target/40 Faerie Fire (Feral)(), null",
+        "/castsequence reset=combat/target Rake, Claw, Claw, Claw, Claw, Ferocious Bite|Rip",
     } },
     -- MULTI-TARGET (not from the guide; Cat Form has no AoE ability in Forever): Rake the target,
     -- then switch to the next enemy, so repeated presses put a Rake bleed on every mob in a pack.
@@ -78,6 +98,11 @@ local PRESETS = {
         "/targetenemy",
     } },
     ------------------------------------------------------------------ BEAR TANK
+    -- 4.40 rebuild (priority list, tuned for threat at levels 20-39 and still right at 60): Maul on
+    -- every swing is a levelling bear's best single-target threat (off the global cooldown), so it
+    -- now runs in Single Target and Max Threat; Swipe takes spare Rage. In the simulator this is
+    -- about 20% more threat than the 4.39 loop, at level 30 and at 60. AoE is unchanged (Swipe-led,
+    -- still the best AoE at 20-39). Older notes below describe earlier versions.
     -- From the Forever Feral tank guide. Every press:
     --   Enrage before the pull (out of combat only) for starting Rage, as the guide's opener says.
     --   Primal Bite whenever it is ready (top priority).
@@ -109,22 +134,26 @@ local PRESETS = {
     -- Lacerate was at 5 stacks while AoE (Lacerate + Swipe) kept going. When Lacerate can be cast it
     -- uses the global cooldown and Swipe is skipped, so nothing changes. Maul until Swipe is learned.
     { name = "Druid - Bear Tank ALL-IN-ONE (no mods)", group = "bear", profile = "Single Target",
-      title = "Bear Tank - Single Target", desc = "Primal Bite, Faerie Fire; loop: Demoralizing Roar, Lacerate, Swipe, Maul.",
-      howto = "Bear Form, tanking one target. Press steadily: Primal Bite when ready, Faerie Fire (Feral) every 40 seconds, and a loop of Demoralizing Roar, then Lacerate, Swipe, Maul three times. Spells you have not learned are skipped. Press Enrage yourself before the pull; Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture: it does not show which spell is casting.",
+      title = "Bear Tank - Single Target", desc = "Maul every swing, Primal Bite, Lacerate, Swipe, Demoralizing Roar, Faerie Fire.",
+      howto = "Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar every 30 s and Faerie Fire (Feral) every 40 s, Lacerate and Swipe in turn, Maul on every swing, Swipe with spare Rage. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Bear Form", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" }, lines = {
         "/targetenemy [noharm][dead]",
+        "/cast [nocombat] Enrage",
         "/startattack",
         "/cast Primal Bite",
-        "/castsequence reset=target/40 Faerie Fire (Feral)(), null",
-        "/castsequence reset=combat/target Demoralizing Roar, Lacerate, Swipe, Maul, Lacerate, Swipe, Maul, Lacerate, Swipe, Maul",
+        "/castsequence reset=30 Demoralizing Roar, null",
+        "/castsequence reset=40 Faerie Fire (Feral)(), null",
+        "/castsequence reset=combat/target Lacerate, Swipe",
+        "/cast Maul",
+        "/cast Swipe",
     } },
     -- Max Threat: the same, plus Maul queued on every press. Maul is off the global cooldown and
     -- spends Rage on your next swing, so use this only when you are taking heavy hits (plenty of
     -- Rage); on light-hitting mobs it can leave you short for Primal Bite.
     { name = "Druid - Bear Tank MAX THREAT", group = "bear", profile = "Single Target",
-      title = "Bear Tank - Max Threat", desc = "Single Target plus Maul on every swing.",
-      howto = "Bear Form, a hard-hitting boss or elite (lots of Rage coming in). Same as Single Target, plus Maul queued on every swing for the most threat. On light-hitting mobs use Single Target instead, so Maul never costs you Primal Bite.",
+      title = "Bear Tank - Max Threat", desc = "All Rage into Maul: highest single-target threat.",
+      howto = "Bear Form, a target you must hold (bosses, elites, a DPS pulling aggro). Same as Single Target but every spare point of Rage goes into Maul (no Swipe): the most single-target threat in the simulator. Use Single Target when you also want Swipe hitting nearby mobs.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Maul", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" }, lines = {
         "/targetenemy [noharm][dead]",
@@ -133,8 +162,7 @@ local PRESETS = {
         "/cast Primal Bite",
         "/castsequence reset=30 Demoralizing Roar, null",
         "/castsequence reset=40 Faerie Fire (Feral)(), null",
-        "/castsequence reset=combat/target Lacerate, Swipe",
-        "/cast Swipe",
+        "/castsequence reset=combat/target Lacerate, Maul",
         "/cast Maul",
     } },
     -- AoE: Enrage before the pull, Primal Bite on cooldown, Demoralizing Roar (hits the whole pack)

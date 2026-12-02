@@ -1,45 +1,59 @@
 # Forever Rotations simulation
 
-42 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 7 warning(s).
+43 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 7 warning(s).
 
 Spell numbers are Classic approximations (tools/sim/spells.py), not confirmed Forever values.
 
 ### Druid - Feral Cat ALL-IN-ONE (no mods)
-cat, Single Target, 187 characters. no errors
-- casts per minute: Claw 13.0, Rake 9.0, Shifting Power 8.0, Rip 4.0, Faerie Fire (Feral) 2.0
+cat, Single Target, 210 characters. no errors
+- casts per minute: Claw 12.0, Rake 9.0, Shifting Power 8.0, Rip 4.0, Faerie Fire (Feral) 2.0, Pounce 1.0
 - busy (global cooldown / casting / channelling): 60%
-- uptime: Rake 96%, Rip 66%, Faerie Fire (Feral) 96%
+- rough estimate (druid only, for comparing rotations): 75 damage/s, 57 threat/s
+- uptime: Rake 94%, Rip 64%, Faerie Fire (Feral) 94%
 - Rip combo points: 5 cp x20
 
 ### Druid - Feral Cat BEHIND (Shred)
-cat, Single Target, 205 characters. no errors
-- casts per minute: Shred 10.0, Shifting Power 8.0, Rake 7.0, Rip 3.0, Faerie Fire (Feral) 2.0
+cat, Single Target, 235 characters. no errors
+- casts per minute: Shred 9.0, Shifting Power 8.0, Rake 7.0, Rip 3.0, Faerie Fire (Feral) 2.0, Ravage 1.0
 - busy (global cooldown / casting / channelling): 51%
-- uptime: Rake 88%, Rip 50%, Faerie Fire (Feral) 97%
+- rough estimate (druid only, for comparing rotations): 75 damage/s, 57 threat/s
+- uptime: Rake 86%, Rip 48%, Faerie Fire (Feral) 95%
 - Rip combo points: 5 cp x15
+
+### Druid - Feral Cat LEVELLING
+cat, Single Target, 225 characters. no errors
+- casts per minute: Claw 16.0, Shifting Power 8.0, Rake 4.0, Ferocious Bite 3.0, Faerie Fire (Feral) 2.0, Pounce 1.0
+- busy (global cooldown / casting / channelling): 58%
+- rough estimate (druid only, for comparing rotations): 71 damage/s, 54 threat/s
+- uptime: Rake 60%, Faerie Fire (Feral) 95%
+- Ferocious Bite combo points: 5 cp x15
 
 ### Druid - Feral Cat MULTI (Rake spread)
 cat, Multi-Target, 64 characters. no errors
 - casts per minute: Rake 20.0
 - busy (global cooldown / casting / channelling): 33%
+- rough estimate (druid only, for comparing rotations): 42 damage/s, 29 threat/s
 - uptime: Rake 38%
 
 ### Druid - Bear Tank ALL-IN-ONE (no mods)
-bear, Single Target, 237 characters. no errors
-- casts per minute: Primal Bite 7.0, Lacerate 4.0, Swipe 3.0, Maul 3.0, Faerie Fire (Feral) 2.0, Demoralizing Roar 2.0
-- busy (global cooldown / casting / channelling): 46%
-- uptime: Lacerate 78%, Demoralizing Roar 64%, Faerie Fire (Feral) 98%
-
-### Druid - Bear Tank MAX THREAT
 bear, Single Target, 253 characters. no errors
 - casts per minute: Primal Bite 9.0, Maul 5.0, Lacerate 3.0, Faerie Fire (Feral) 2.0, Demoralizing Roar 2.0, Swipe 2.0, Enrage 1.0
 - busy (global cooldown / casting / channelling): 43%
+- rough estimate (druid only, for comparing rotations): 61 damage/s, 110 threat/s
 - uptime: Lacerate 57%, Demoralizing Roar 95%, Faerie Fire (Feral) 97%
+
+### Druid - Bear Tank MAX THREAT
+bear, Single Target, 240 characters. no errors
+- casts per minute: Primal Bite 9.0, Maul 6.0, Lacerate 5.0, Faerie Fire (Feral) 2.0, Demoralizing Roar 2.0, Enrage 1.0
+- busy (global cooldown / casting / channelling): 46%
+- rough estimate (druid only, for comparing rotations): 67 damage/s, 122 threat/s
+- uptime: Lacerate 84%, Demoralizing Roar 95%, Faerie Fire (Feral) 94%
 
 ### Druid - Bear Tank AOE
 bear, AoE, 222 characters. no errors
 - casts per minute: Swipe 18.0, Primal Bite 9.0, Lacerate 7.0, Demoralizing Roar 2.0, Enrage 1.0
 - busy (global cooldown / casting / channelling): 89%
+- rough estimate (druid only, for comparing rotations): 103 damage/s, 205 threat/s
 - uptime: Lacerate 95%, Demoralizing Roar 92%
 
 ### Druid - Balance ALL-IN-ONE (no mods)

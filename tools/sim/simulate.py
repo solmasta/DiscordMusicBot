@@ -27,7 +27,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from spells import S  # noqa: E402
+from spells import S, POT, AUTO_DPS, FORM_THREAT  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LUA = os.path.join(ROOT, "ForeverRotations", "ForeverRotations.lua")
@@ -158,6 +158,9 @@ class Sim:
         self.busy = 0.0
         self.log = []
         self.next_swing = 0.0
+        self.damage = self.threat = 0.0
+        self.dot_rate = {}   # debuff name -> damage per second per stack (primary target)
+        self.stealth = self.g.get("form") == "cat"  # cats start a pull from Prowl
         self.next_hit = 1.0 + pull_delay   # the mob reaches you and starts hitting
         self.swing_rage, self.hit_rage = swing_rage, hit_rage
         self.stack_cap_blocks = stack_cap_blocks  # model: a stacking debuff at max stacks cannot be recast
@@ -216,6 +219,10 @@ class Sim:
                     ok = ok and self.channel_until <= self.t
                 elif c == "channeling":
                     ok = ok and self.channel_until > self.t
+                elif c == "stealth":
+                    ok = ok and self.stealth
+                elif c == "nostealth":
+                    ok = ok and not self.stealth
                 elif c == "exists":
                     ok = ok and self.target is not None
                 else:
@@ -277,6 +284,8 @@ class Sim:
             return self.fail(name, "already queued for the next swing")
         if "dodge" in needs and self.procs.get("dodge", 0) <= t:
             return self.fail(name, "needs a dodge")
+        if "stealth" in needs and not self.stealth:
+            return self.fail(name, "needs stealth (Prowl)")
         if "block" in needs and self.procs.get("block", 0) <= t:
             return self.fail(name, "needs a block/dodge/parry")
         if "seal" in needs and not any(self.buffs.get(x, 0) > t for x in
@@ -317,6 +326,19 @@ class Sim:
             self.cd[name] = t + s["cd"]
             for other in s.get("shares", ()):  # shared cooldown (Shaman shocks)
                 self.cd[other] = t + s["cd"]
+        pot = POT.get(name)
+        if pot:
+            cp_now = self.cp if s.get("finisher") else 0
+            n_hit = min(self.n_targets, s.get("aoe", 1)) if s.get("aoe") and not s.get("debuff") else 1
+            dmg = (pot.get("direct", 0) + pot.get("per_cp", 0) * cp_now) * n_hit
+            mult = FORM_THREAT.get(self.g.get("form"), 1.0) * pot.get("threat", 1.0)
+            self.damage += dmg
+            self.threat += dmg * mult + pot.get("flat", 0) * (min(self.n_targets, s.get("aoe", 1)))
+            total = pot.get("dot", 0) + pot.get("dot_per_cp", 0) * cp_now
+            if total and s.get("debuff"):
+                self.dot_rate[name] = total / s["debuff"][0]
+        if self.stealth and name not in ("Prowl",):
+            self.stealth = False
         if s.get("cp"):
             self.cp = min(5, self.cp + s["cp"])
         if s.get("finisher"):
@@ -371,6 +393,7 @@ class Sim:
         if cmd == "startattack":
             if self.target is not None:
                 self.combat = True
+                self.stealth = False
             return None
         if cmd in ("petattack", "stopattack", "click"):
             return None
@@ -444,6 +467,16 @@ class Sim:
                 self.rage = min(100.0, self.rage + self.swing_rage)
             if self.rng.random() < 0.06:
                 self.procs["dodge"] = t + 5
+        if self.combat and self.target is not None:
+            aa = AUTO_DPS.get(self.p["group"], 0) * dt
+            self.damage += aa
+            self.threat += aa * FORM_THREAT.get(self.g.get("form"), 1.0)
+            for nm, rate in self.dot_rate.items():
+                d = self.debuffs[self.target].get(nm)
+                if d and d[0] > t:
+                    tick_dmg = rate * d[1] * dt
+                    self.damage += tick_dmg
+                    self.threat += tick_dmg * FORM_THREAT.get(self.g.get("form"), 1.0) * POT[nm].get("threat", 1.0)
         if max(self.gcd_until, self.cast_until, self.channel_until) > t:
             self.busy += dt
             self.gap = 0.0
@@ -515,7 +548,9 @@ def analyse(p, seconds, press, seeds, unlearned=(), **kw):
         for k, v in s.finisher_cp.items():
             fin.setdefault(k, []).extend(v)
     busy = sum(s.busy for s in sims) / seeds / seconds * 100
-    return dict(p=p, casts=casts, uptime={k: v / seconds * 100 for k, v in unc.items()}, errors=errors,
+    dps = sum(s.damage for s in sims) / seeds / seconds
+    tps = sum(s.threat for s in sims) / seeds / seconds
+    return dict(p=p, dps=dps, tps=tps, casts=casts, uptime={k: v / seconds * 100 for k, v in unc.items()}, errors=errors,
                 warnings=warnings, fin=fin, busy=busy, sim=first)
 
 
@@ -531,6 +566,9 @@ def fmt(a, seconds):
     per_min = ", ".join("%s %.1f" % (k, v * 60 / seconds) for k, v in sorted(a["casts"].items(), key=lambda kv: -kv[1]))
     out.append("- casts per minute: " + (per_min or "nothing cast"))
     out.append("- busy (global cooldown / casting / channelling): %.0f%%" % a["busy"])
+    if a.get("dps"):
+        out.append("- rough estimate (druid only, for comparing rotations): %.0f damage/s, %.0f threat/s"
+                   % (a["dps"], a["tps"]))
     if a["uptime"]:
         out.append("- uptime: " + ", ".join("%s %.0f%%" % (k, v) for k, v in a["uptime"].items()))
     for k, v in a["fin"].items():

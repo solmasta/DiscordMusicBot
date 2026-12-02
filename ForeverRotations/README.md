@@ -39,8 +39,8 @@ Every rotation uses only abilities from the Forever class guides.
 
 | Spec | Single Target | AoE |
 |---|---|---|
-| **Feral Cat** | Shifting Power when ready, Faerie Fire (Feral) kept up, Rake, Claw, Claw, Rake, Claw, Rip (5-point Rip, two Rakes per loop). **Behind:** the same with Shred | **Multi-Target:** Rake, then switch to the next enemy (spreads Rake over a pack) |
-| **Bear Tank** | Primal Bite whenever ready, Faerie Fire (Feral) every 40 s, loop: Demoralizing Roar, then Lacerate, Swipe, Maul x3 (same layout as the cat macro). **Max Threat:** Enrage before the pull, Primal Bite, debuffs, Lacerate + Swipe, Maul on every swing | Enrage, Primal Bite, Demoralizing Roar on the pack, then Lacerate + 3 Swipes |
+| **Feral Cat** | Pounce from Prowl, Shifting Power, Faerie Fire (Feral), Rake, Claw, Claw, Rake, Claw, Rip (5-point Rip). **Behind:** Ravage opener, Shred. **Levelling:** Rake, Claw x4, Ferocious Bite | **Multi-Target:** Rake, then switch to the next enemy (spreads Rake over a pack) |
+| **Bear Tank** | Enrage before the pull, Primal Bite, Demoralizing Roar and Faerie Fire (Feral) kept up, Lacerate and Swipe in turn, Maul every swing, Swipe with spare Rage. **Max Threat:** all spare Rage into Maul | Enrage, Primal Bite, Demoralizing Roar on the pack, then Lacerate + 3 Swipes |
 | **Balance** | Insect Swarm and Moonfire every 12 s, otherwise Wrath, Starfire, Starfire | Hurricane at your mouse pointer (5+ enemies or trash) |
 | **Combat Rogue** | Shank on cooldown; Sinister Strike x2, Slice and Dice, Sinister Strike x2, Eviscerate | Blade Flurry on cooldown + the single-target loop |
 | **Assassination Rogue** | Shank on cooldown; Mutilate x2, Slice and Dice, Mutilate x2, Eviscerate | none: the guide says Assassination has no AoE |
@@ -66,11 +66,12 @@ plain-macro mode they use the single-target version.
 
 How to use each rotation (the window shows the same text under **How to use** when you select one):
 
-- **Feral Cat - Single Target:** Cat Form, one target, from the front or behind. Press it every time it is ready; tapping fast is fine. Keeps Rake up and Rips at 5 combo points, Shifting Power whenever ready, Faerie Fire kept up. When you can stay behind the target, use Feral Cat - Behind instead (Shred hits harder). Ferocious Bite yourself when the target is about to die.
-- **Feral Cat - Behind:** Cat Form, one target, standing BEHIND it (bosses, mobs the tank holds). Same loop as Single Target with Shred, which hits harder, plus Shifting Power and Faerie Fire. If you end up in front, Shred will not cast and the loop waits: step behind, or switch to Single Target.
+- **Feral Cat - Single Target:** Cat Form, one target (elites, bosses, anything that lives a while), from the front or behind. Opens with Pounce if you are in Prowl, then keeps Rake up and Rips at 5 combo points, Shifting Power whenever ready, Faerie Fire (Feral) kept up. Quest mobs that die fast: use Feral Cat - Levelling. Behind the target: Feral Cat - Behind.
+- **Feral Cat - Behind:** Cat Form, one target, standing BEHIND it. Opens with Ravage (Pounce before you learn Ravage) if you are in Prowl, then the Single Target loop with Shred (Claw until you learn Shred), Shifting Power and Faerie Fire (Feral). If you end up in front, Shred will not cast and the loop waits: step behind, or use Single Target.
+- **Feral Cat - Levelling:** Cat Form, questing: mobs that die in about 20 seconds. Opens with Pounce if you are in Prowl, then Rake, four Claws and Ferocious Bite (Rip until you learn Bite), Shifting Power whenever ready, Faerie Fire (Feral) kept up. Elites and bosses: use Feral Cat - Single Target (bleeds).
 - **Feral Cat - Multi-Target:** Cat Form, 2+ enemies. Each press Rakes your target and moves to the next one, so every mob bleeds. Spends no combo points: switch to Single Target to finish one off.
-- **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Primal Bite when ready, Faerie Fire (Feral) every 40 seconds, and a loop of Demoralizing Roar, then Lacerate, Swipe, Maul three times. Spells you have not learned are skipped. Press Enrage yourself before the pull; Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture: it does not show which spell is casting.
-- **Bear Tank - Max Threat:** Bear Form, a hard-hitting boss or elite (lots of Rage coming in). Same as Single Target, plus Maul queued on every swing for the most threat. On light-hitting mobs use Single Target instead, so Maul never costs you Primal Bite.
+- **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar every 30 s and Faerie Fire (Feral) every 40 s, Lacerate and Swipe in turn, Maul on every swing, Swipe with spare Rage. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.
+- **Bear Tank - Max Threat:** Bear Form, a target you must hold (bosses, elites, a DPS pulling aggro). Same as Single Target but every spare point of Rage goes into Maul (no Swipe): the most single-target threat in the simulator. Use Single Target when you also want Swipe hitting nearby mobs.
 - **Bear Tank - Smart:** Bear Form. Uses the AoE rotation inside dungeons and the single-target one everywhere else, switching when you zone. Enrage before the pull, Primal Bite when ready, Demoralizing Roar kept up; press Maul yourself when Rage is high.
 - **Bear Tank - AoE:** Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack every 30 seconds, then Lacerate and three Swipes. Growl or Challenging Roar yourself when a mob runs at someone else.
 - **Balance - Single Target:** Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps Insect Swarm and Moonfire up (recast every 12 seconds) and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.
@@ -261,7 +262,8 @@ your previous settings.
 global cooldown, forms, stances, procs and packs modelled. It reports what each rotation casts,
 debuff uptime and problems: macros over 255 characters, unknown spell names, names the game would
 read as a rank, caster spells that would knock you out of Cat/Bear Form, and spells that never
-cast. Spell numbers are Classic approximations, so it checks behaviour, not exact damage.
+cast. Spell numbers are Classic approximations, so it checks behaviour, not exact damage. For druid
+rotations it also gives a rough damage/threat estimate, used only to compare rotations.
 
 `tools/sim/allclasses.py` runs every rotation in four scenarios (level 60, a fresh pull from 0
 Rage, a levelling character missing its talents and later spells, and a client that will not

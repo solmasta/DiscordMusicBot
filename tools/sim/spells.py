@@ -30,6 +30,8 @@ sp("Claw", res="energy", cost=40, cp=1, range="melee", forms={CAT})
 sp("Shred", res="energy", cost=60, cp=1, range="melee", forms={CAT}, needs={"behind"})
 sp("Rip", res="energy", cost=30, finisher=True, debuff=(12, 1), range="melee", forms={CAT})
 sp("Ferocious Bite", res="energy", cost=35, finisher=True, range="melee", forms={CAT})
+sp("Pounce", res="energy", cost=50, cp=1, debuff=(18, 1), range="melee", forms={CAT}, needs={"stealth"})
+sp("Ravage", res="energy", cost=60, cp=1, range="melee", forms={CAT}, needs={"stealth", "behind"})
 sp("Shifting Power", cd=8, energy_gain=40, forms={CAT})
 sp("Faerie Fire", debuff=(40, 1), caster=True)  # caster version: shifts you out of Cat/Bear Form
 sp("Faerie Fire (Feral)", debuff=(40, 1), forms={CAT, BEAR})  # written "Faerie Fire (Feral)()" in macros
@@ -129,3 +131,21 @@ sp("Earth Shock", cd=6, shares={"Flame Shock"})
 sp("Stormstrike", cd=10, range="melee")
 sp("Fire Nova", cd=10, aoe=99)
 sp("Lightning Bolt", cast=2.5)
+
+
+# ---------------------------------------------------------------- rough damage / threat (druid)
+# Level ~30-40 Classic-ish values, only to COMPARE rotations with each other. Not real numbers.
+#   direct: damage on cast; per_cp: extra per combo point (finishers); dot: total over the debuff
+#   (per stack for stacking debuffs); threat: multiplier on damage; flat: flat threat.
+POT = {
+    "Claw": dict(direct=55), "Shred": dict(direct=105), "Rake": dict(direct=25, dot=75),
+    "Rip": dict(dot=0, dot_per_cp=75), "Ferocious Bite": dict(direct=40, per_cp=60),
+    "Pounce": dict(dot=150), "Ravage": dict(direct=220),
+    "Maul": dict(direct=70, threat=1.75), "Swipe": dict(direct=40, threat=1.75),
+    "Lacerate": dict(direct=30, dot=60, threat=1.75), "Primal Bite": dict(direct=150, threat=1.5),
+    "Demoralizing Roar": dict(flat=40), "Faerie Fire (Feral)": dict(flat=110),
+}
+# auto attack damage per second while in combat, by spec group
+AUTO_DPS = {"cat": 30, "bear": 28}
+# form threat multiplier on all damage
+FORM_THREAT = {"cat": 0.71, "bear": 1.3}

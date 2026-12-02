@@ -1,19 +1,25 @@
 # All classes: scenario sweep
 
-**42 rotations x 4 scenarios, 0 FAIL.**
+**43 rotations x 4 scenarios, 0 FAIL.**
 Every rotation in four scenarios (see tools/sim/allclasses.py). FAIL = an ERROR, or idle for 20+ seconds in a row (stuck). Notes list idle stretches of 6-20 s.
 
 ### Druid - Feral Cat ALL-IN-ONE (no mods)
-- **max level** ok: Claw 13, Rake 9, Shifting Power 8, Rip 4, Faerie Fire (Feral) 2; uptime Rake 96%, Rip 66%, Faerie Fire (Feral) 96%
-- **fresh pull** ok: Claw 13, Rake 9, Shifting Power 8, Rip 4, Faerie Fire (Feral) 2; uptime Rake 96%, Rip 66%, Faerie Fire (Feral) 96%
-- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Claw 11, Rake 7; uptime Rake 91%, Rip 0%, Faerie Fire (Feral) 0%
-- **no refresh at max stacks** ok: Claw 13, Rake 9, Shifting Power 8, Rip 4, Faerie Fire (Feral) 2; uptime Rake 96%, Rip 66%, Faerie Fire (Feral) 96%
+- **max level** ok: Claw 12, Rake 9, Shifting Power 8, Rip 4, Faerie Fire (Feral) 2, Pounce 1; uptime Rake 94%, Rip 64%, Faerie Fire (Feral) 94%
+- **fresh pull** ok: Claw 12, Rake 9, Shifting Power 8, Rip 4, Faerie Fire (Feral) 2, Pounce 1; uptime Rake 94%, Rip 64%, Faerie Fire (Feral) 94%
+- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Claw 10, Rake 7, Pounce 1; uptime Rake 90%, Rip 0%, Faerie Fire (Feral) 0%
+- **no refresh at max stacks** ok: Claw 12, Rake 9, Shifting Power 8, Rip 4, Faerie Fire (Feral) 2, Pounce 1; uptime Rake 94%, Rip 64%, Faerie Fire (Feral) 94%
 
 ### Druid - Feral Cat BEHIND (Shred)
-- **max level** ok: Shred 10, Shifting Power 8, Rake 7, Rip 3, Faerie Fire (Feral) 2; uptime Rake 88%, Rip 50%, Faerie Fire (Feral) 97%
-- **fresh pull** ok: Shred 10, Shifting Power 8, Rake 7, Rip 3, Faerie Fire (Feral) 2; uptime Rake 88%, Rip 50%, Faerie Fire (Feral) 97%
-- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Claw 11, Rake 7; uptime Rake 91%, Rip 0%, Faerie Fire (Feral) 0%
-- **no refresh at max stacks** ok: Shred 10, Shifting Power 8, Rake 7, Rip 3, Faerie Fire (Feral) 2; uptime Rake 88%, Rip 50%, Faerie Fire (Feral) 97%
+- **max level** ok: Shred 9, Shifting Power 8, Rake 7, Rip 3, Faerie Fire (Feral) 2, Ravage 1; uptime Rake 86%, Rip 48%, Faerie Fire (Feral) 95%
+- **fresh pull** ok: Shred 9, Shifting Power 8, Rake 7, Rip 3, Faerie Fire (Feral) 2, Ravage 1; uptime Rake 86%, Rip 48%, Faerie Fire (Feral) 95%
+- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Claw 9, Rake 7, Ravage 1; uptime Rake 88%, Rip 0%, Faerie Fire (Feral) 0%
+- **no refresh at max stacks** ok: Shred 9, Shifting Power 8, Rake 7, Rip 3, Faerie Fire (Feral) 2, Ravage 1; uptime Rake 86%, Rip 48%, Faerie Fire (Feral) 95%
+
+### Druid - Feral Cat LEVELLING
+- **max level** ok: Claw 16, Shifting Power 8, Rake 4, Ferocious Bite 3, Faerie Fire (Feral) 2, Pounce 1; uptime Rake 60%, Faerie Fire (Feral) 95%
+- **fresh pull** ok: Claw 16, Shifting Power 8, Rake 4, Ferocious Bite 3, Faerie Fire (Feral) 2, Pounce 1; uptime Rake 60%, Faerie Fire (Feral) 95%
+- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Claw 11, Rake 3, Ferocious Bite 2, Pounce 1; uptime Rake 45%, Faerie Fire (Feral) 0%
+- **no refresh at max stacks** ok: Claw 16, Shifting Power 8, Rake 4, Ferocious Bite 3, Faerie Fire (Feral) 2, Pounce 1; uptime Rake 60%, Faerie Fire (Feral) 95%
 
 ### Druid - Feral Cat MULTI (Rake spread)
 - **max level** ok: Rake 20; uptime Rake 38%
@@ -22,16 +28,16 @@ Every rotation in four scenarios (see tools/sim/allclasses.py). FAIL = an ERROR,
 - **no refresh at max stacks** ok: Rake 20; uptime Rake 38%
 
 ### Druid - Bear Tank ALL-IN-ONE (no mods)
-- **max level** ok: Primal Bite 9, Lacerate 9, Swipe 9, Maul 9, Demoralizing Roar 4, Faerie Fire (Feral) 2; uptime Lacerate 92%, Demoralizing Roar 95%, Faerie Fire (Feral) 98%
-- **fresh pull** ok: Primal Bite 8, Lacerate 3, Swipe 3, Faerie Fire (Feral) 2, Maul 2, Demoralizing Roar 1; uptime Lacerate 70%, Demoralizing Roar 50%, Faerie Fire (Feral) 100%
-- **levelling** ok (missing Primal Bite, Lacerate, Enrage, Faerie Fire (Feral)()): Swipe 5, Maul 4, Demoralizing Roar 2; uptime Lacerate 0%, Demoralizing Roar 83%, Faerie Fire (Feral) 0%
-- **no refresh at max stacks** ok: Primal Bite 9, Lacerate 9, Swipe 8, Maul 8, Demoralizing Roar 3, Faerie Fire (Feral) 2; uptime Lacerate 89%, Demoralizing Roar 95%, Faerie Fire (Feral) 100%
-
-### Druid - Bear Tank MAX THREAT
 - **max level** ok: Maul 13, Primal Bite 10, Lacerate 9, Swipe 8, Demoralizing Roar 2, Faerie Fire (Feral) 2, Enrage 1; uptime Lacerate 91%, Demoralizing Roar 95%, Faerie Fire (Feral) 94%
 - **fresh pull** ok: Primal Bite 9, Maul 4, Faerie Fire (Feral) 2, Demoralizing Roar 2, Lacerate 2, Swipe 2, Enrage 1; uptime Lacerate 50%, Demoralizing Roar 91%, Faerie Fire (Feral) 97%
 - **levelling** ok (missing Primal Bite, Lacerate, Enrage, Faerie Fire (Feral)()): Maul 9, Demoralizing Roar 2, Swipe 1; uptime Lacerate 0%, Demoralizing Roar 91%, Faerie Fire (Feral) 0%
 - **no refresh at max stacks** ok: Maul 14, Primal Bite 10, Lacerate 8, Swipe 8, Demoralizing Roar 2, Faerie Fire (Feral) 2, Enrage 1; uptime Lacerate 86%, Demoralizing Roar 95%, Faerie Fire (Feral) 94%
+
+### Druid - Bear Tank MAX THREAT
+- **max level** ok: Maul 21, Lacerate 12, Primal Bite 9, Demoralizing Roar 2, Faerie Fire (Feral) 2, Enrage 1; uptime Lacerate 91%, Demoralizing Roar 95%, Faerie Fire (Feral) 94%
+- **fresh pull** ok: Primal Bite 8, Lacerate 5, Maul 5, Faerie Fire (Feral) 2, Demoralizing Roar 2, Enrage 1; uptime Lacerate 91%, Demoralizing Roar 95%, Faerie Fire (Feral) 97%
+- **levelling** ok (missing Primal Bite, Lacerate, Enrage, Faerie Fire (Feral)()): Maul 11, Demoralizing Roar 2; uptime Lacerate 0%, Demoralizing Roar 91%, Faerie Fire (Feral) 0%
+- **no refresh at max stacks** ok: Maul 23, Lacerate 10, Primal Bite 9, Demoralizing Roar 2, Faerie Fire (Feral) 2, Enrage 1; uptime Lacerate 89%, Demoralizing Roar 95%, Faerie Fire (Feral) 94%
 
 ### Druid - Bear Tank AOE
 - **max level** ok: Swipe 18, Primal Bite 10, Lacerate 7, Demoralizing Roar 2, Enrage 1; uptime Lacerate 95%, Demoralizing Roar 96%
