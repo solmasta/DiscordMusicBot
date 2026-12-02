@@ -1,6 +1,6 @@
 # All classes: scenario sweep
 
-**40 rotations x 3 scenarios, 0 FAIL.**
+**41 rotations x 3 scenarios, 0 FAIL.**
 Every rotation in three scenarios (see tools/sim/allclasses.py). FAIL = an ERROR, or idle for 20+ seconds in a row (stuck). Notes list idle stretches of 6-20 s.
 
 ### Druid - Feral Cat ALL-IN-ONE (no mods)
@@ -210,4 +210,9 @@ Every rotation in three scenarios (see tools/sim/allclasses.py). FAIL = an ERROR
 - **fresh pull** ok: Consecration 7, Judgement 6, Holy Shield 6, Holy Shock 6, Holy Strike 5, Seal of Fury 2, Hammer of Wrath 2; uptime buff:Seal of Fury 100%, buff:Holy Shield 91%
 - **levelling** ok (missing Seal of Fury, Holy Shield, Holy Shock, Consecration, Hammer of Wrath): Judgement 6, Holy Strike 6, Seal of Righteousness 2; uptime buff:Seal of Fury 0%, buff:Holy Shield 0%
   - note: idle up to 8.7 s in a row (waiting on cooldowns; auto attack keeps going)
+
+### Shaman - Enhancement ST
+- **max level** ok: Stormstrike 6, Flame Shock 5, Fire Nova 5, Earth Shock 4, Magma Totem 3, Strength of Earth Totem 1, Windfury Totem 1; uptime Flame Shock 85%, buff:Maelstrom Weapon 0%
+- **fresh pull** ok: Stormstrike 6, Flame Shock 5, Fire Nova 5, Earth Shock 4, Magma Totem 3, Strength of Earth Totem 1, Windfury Totem 1; uptime Flame Shock 85%, buff:Maelstrom Weapon 0%
+- **levelling** ok (missing Stormstrike, Magma Totem, Windfury Totem, Fire Nova): Flame Shock 5, Earth Shock 5, Strength of Earth Totem 1; uptime Flame Shock 96%, buff:Maelstrom Weapon 0%
 

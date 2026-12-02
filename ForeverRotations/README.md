@@ -1,6 +1,6 @@
 # Forever Rotations
 
-One-button rotation macros for **Druids (Feral cat, Feral bear, Balance), Combat and Assassination Rogues, Beast Mastery, Marksmanship and Survival Hunters, Arms, Fury and Protection Warriors and Retribution, Shockadin and Protection Paladins and Affliction, Demonology and Destruction Warlocks in WoW:
+One-button rotation macros for **Druids (Feral cat, Feral bear, Balance), Combat and Assassination Rogues, Beast Mastery, Marksmanship and Survival Hunters, Arms, Fury and Protection Warriors and Retribution, Shockadin and Protection Paladins and Affliction, Demonology and Destruction Warlocks and Enhancement Shamans in WoW:
 Forever**. On any other class the addon stays quiet: no minimap button, no timers, no chat messages.
 
 The addon works like GSE: your `WFRotation` macro clicks a hidden sequence button, and each press
@@ -54,6 +54,7 @@ Every rotation uses only abilities from the Forever class guides.
 | **Affliction Warlock** | Wrack build: Amplify Curse + Bane of Agony, Corruption, Siphon Life when due, otherwise Wrack. **SM Ruin:** pet in, Bane of Doom, Corruption, Siphon Life, Immolate, Shadow Bolt | **Hellfire** in the pack, or **Rain of Fire** at your mouse pointer from range |
 | **Demonology Warlock** | **Fire:** pet in, Bane of Doom, Immolate, Corruption, Searing Pain filler. **Shadow:** pet in, Bane of Doom, Searing Pain every 10 s (Demonic Brand), Immolate, Corruption, Shadow Bolt filler | **Hellfire** in the pack, or **Rain of Fire** at your mouse pointer |
 | **Destruction Warlock** | Pet in, Bane of Doom, Immolate, Corruption, Conflagrate and Shadowburn on cooldown, Incinerate filler | Bane of Havoc on your target, then **Hellfire** in the pack or **Rain of Fire** at your mouse pointer |
+| **Enhancement Shaman** | Magma Totem every 20 s, Strength of Earth + Windfury Totem every 2 min, Flame Shock kept up, Stormstrike, Earth Shock, Fire Nova (Lightning Bolt at 5 Maelstrom stacks is yours to press) | not yet: paste the guide's AoE section to add one |
 | **Protection Paladin** | Seal of Fury kept up, Judgement, Consecration, Holy Shock, Holy Shield, Holy Strike, Exorcism, Hammer of Wrath | Same with Holy Shield before Holy Shock |
 | **Shockadin Paladin** | One priority for both: Seal of Righteousness, Divine Favor, Judgement, Consecration, Holy Strike, Holy Shock, Hammer of Wrath, Exorcism | (same rotation) |
 
@@ -106,13 +107,14 @@ How to use each rotation (the window shows the same text under **How to use** wh
 - **Destruction - Single Target:** One target (skip the pet step if you sacrificed it). Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Immolate and Corruption when due, Conflagrate and Shadowburn on cooldown, otherwise Incinerate. Keep 2 Soul Shards; Life Tap in the gaps yourself.
 - **Destruction - Hellfire:** 3 or more targets next to you. First press puts Bane of Havoc on your target, then Hellfire; pressing while it channels does nothing. Hellfire damages you and can pull mobs off the tank.
 - **Destruction - Rain of Fire:** 3 or more targets when you cannot stand in the pack. Target a mob, point your mouse at the pack and press: Bane of Havoc on your target, then Rain of Fire at the pointer for its full duration.
+- **Enhancement - Single Target:** Melee, one target. Press steadily: Magma Totem every 20 seconds, Strength of Earth and Windfury Totem every 2 minutes, Flame Shock kept up, Stormstrike on cooldown, then Earth Shock and Fire Nova. Press Lightning Bolt yourself when the timer box shows Maelstrom Weapon x5. Rage of the Farseer stays on its own key.
 - **Assassination - Single Target:** One target. Press every time it is ready: Shank when ready, Mutilate, Slice and Dice, Eviscerate. Press Cold Blood yourself before a 5-point Eviscerate.
 
 ## How fast to press
 
 | Rotation | Press speed |
 |---|---|
-| Cat, Bear, Rogue, Warrior, Retribution, Shockadin and Paladin Tank rotations (Single Target, AoE, Smart) | Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts. |
+| Cat, Bear, Rogue, Warrior, Retribution, Shockadin and Paladin Tank and Enhancement rotations (Single Target, AoE, Smart) | Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts. |
 | Feral Cat - Multi-Target | About once a second. Every press moves your target, so tapping faster just cycles targets without casting. |
 | Balance - Single Target | Steadily, about every 0.25 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell. |
 | Balance - AoE | Once per Hurricane. Pressing again while it channels does nothing. |

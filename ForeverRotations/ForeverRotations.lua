@@ -726,6 +726,27 @@ local PRESETS = {
         "/cast Exorcism",
         "/cast Hammer of Wrath",
     } },
+    ------------------------------------------------------------------ ENHANCEMENT SHAMAN
+    -- From the Forever Enhancement Shaman guide (single target, priority): keep Magma Totem down
+    -- (recast every 20 s, assumed duration), keep Flame Shock up (12 s, assumed), Stormstrike on
+    -- cooldown, Earth Shock, Fire Nova as filler. Strength of Earth and Windfury Totem are kept up
+    -- for the group (every 2 minutes). Lightning Bolt at 5 Maelstrom Weapon stacks is NOT in the
+    -- macro: a macro cannot see the stacks, and below 5 it would hard-cast. The timer box shows your
+    -- Maelstrom Weapon stacks (x5 = press Lightning Bolt). Rage of the Farseer is left to you.
+    { name = "Shaman - Enhancement ST", group = "enhancement", profile = "Single Target",
+      title = "Enhancement - Single Target", desc = "Totems kept up, Flame Shock, Stormstrike, Earth Shock, Fire Nova.",
+      howto = "Melee, one target. Press steadily: Magma Totem every 20 seconds, Strength of Earth and Windfury Totem every 2 minutes, Flame Shock kept up, Stormstrike on cooldown, then Earth Shock and Fire Nova. Press Lightning Bolt yourself when the timer box shows Maelstrom Weapon x5. Rage of the Farseer stays on its own key.",
+      speed = "Tap steadily, about every 0.3 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
+      icon = "Stormstrike", track = { "Flame Shock", "buff:Maelstrom Weapon" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/castsequence reset=20 Magma Totem, null",
+        "/castsequence reset=120 Strength of Earth Totem, Windfury Totem, null",
+        "/castsequence reset=target/12 Flame Shock, null",
+        "/cast Stormstrike",
+        "/cast Earth Shock",
+        "/cast Fire Nova",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
@@ -817,7 +838,7 @@ local SPELL_ICONS = {
     ["Seal of Command"] = "Ability_Warrior_InnerRage", ["Judgement"] = "Spell_Holy_RighteousFury",
     ["Hammer of Wrath"] = "Ability_ThunderClap", ["Exorcism"] = "Spell_Holy_Excorcism_02",
     ["Holy Strike"] = "Spell_Holy_HolySmite", ["Consecration"] = "Spell_Holy_InnerFire",
-    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Seal of Fury"] = "Spell_Holy_SealOfFury", ["Holy Shield"] = "Spell_Holy_BlessingOfProtection", ["Whirlwind"] = "Ability_Whirlwind", ["Execute"] = "INV_Sword_48",
+    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Stormstrike"] = "Ability_Shaman_Stormstrike", ["Magma Totem"] = "Spell_Fire_SelfDestruct", ["Flame Shock"] = "Spell_Fire_FlameShock", ["Earth Shock"] = "Spell_Nature_EarthShock", ["Fire Nova"] = "Spell_Fire_SealOfFire", ["Strength of Earth Totem"] = "Spell_Nature_EarthBindTotem", ["Windfury Totem"] = "Spell_Nature_Windfury", ["Lightning Bolt"] = "Spell_Nature_Lightning", ["Maelstrom Weapon"] = "Spell_Shaman_MaelstromWeapon", ["Seal of Fury"] = "Spell_Holy_SealOfFury", ["Holy Shield"] = "Spell_Holy_BlessingOfProtection", ["Whirlwind"] = "Ability_Whirlwind", ["Execute"] = "INV_Sword_48",
     ["Mortal Strike"] = "Ability_Warrior_SavageBlow", ["Rend"] = "Ability_Gouge", ["Overpower"] = "Ability_MeleeDamage", ["Slam"] = "Ability_Warrior_DecisiveStrike", ["Sweeping Strikes"] = "Ability_Rogue_SliceDice",
     ["Corruption"] = "Spell_Shadow_AbominationExplosion", ["Bane of Agony"] = "Spell_Shadow_CurseOfSargeras", ["Siphon Life"] = "Spell_Shadow_Requiem",
     ["Curse of the Elements"] = "Spell_Shadow_ChillTouch", ["Amplify Curse"] = "Spell_Shadow_Contagion",
@@ -829,7 +850,7 @@ local SPELL_ICONS = {
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
     rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes", hunter = "Ability_Marksmanship", beastmastery = "Ability_Hunter_BeastCall", survival = "Ability_Hunter_SwiftStrike",
-    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", protpaladin = "Spell_Holy_DevotionAura", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow", affliction = "Spell_Shadow_DeathCoil", demonology = "Spell_Shadow_Metamorphosis", destruction = "Spell_Shadow_RainOfFire",
+    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", protpaladin = "Spell_Holy_DevotionAura", enhancement = "Spell_Nature_LightningShield", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow", affliction = "Spell_Shadow_DeathCoil", demonology = "Spell_Shadow_Metamorphosis", destruction = "Spell_Shadow_RainOfFire",
 }
 local function iconOrFallback(name, group)
     local id = iconFor(name or "")
@@ -905,7 +926,7 @@ end
 local SHORT = {
     { "Single Target", "ST" }, { "Multi%-Target", "Multi" }, { "AoE %(Blade Flurry%)", "AoE" },
     { "Feral Cat", "Cat" }, { "Bear Tank", "Bear" }, { "Balance", "Bal" }, { "Assassination", "Assn" },
-    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Paladin Tank", "PalTank" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Destruction", "Destro" }, { "Rain of Fire", "RoF" }, { "Max Threat", "Threat" }, { "Shockadin %- All%-in%-One", "Shockadin" },
+    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Paladin Tank", "PalTank" }, { "Enhancement", "Enh" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Destruction", "Destro" }, { "Rain of Fire", "RoF" }, { "Max Threat", "Threat" }, { "Shockadin %- All%-in%-One", "Shockadin" },
     { " %- ", " " },
 }
 local function slotMacroName(p)
@@ -1089,12 +1110,12 @@ end
 
 local _, PLAYER_CLASS = UnitClass("player")
 WF.playerClass = PLAYER_CLASS
-WF.supported = (PLAYER_CLASS == "DRUID" or PLAYER_CLASS == "ROGUE" or PLAYER_CLASS == "HUNTER" or PLAYER_CLASS == "WARRIOR" or PLAYER_CLASS == "PALADIN" or PLAYER_CLASS == "WARLOCK")
+WF.supported = (PLAYER_CLASS == "DRUID" or PLAYER_CLASS == "ROGUE" or PLAYER_CLASS == "HUNTER" or PLAYER_CLASS == "WARRIOR" or PLAYER_CLASS == "PALADIN" or PLAYER_CLASS == "WARLOCK" or PLAYER_CLASS == "SHAMAN")
 
 SLASH_FOREVERROTATIONS1, SLASH_FOREVERROTATIONS2 = "/forever", "/wf"
 SlashCmdList.FOREVERROTATIONS = function(input)
     if not WF.supported then
-        say("these rotations are for Druids, Rogues, Hunters, Warriors, Paladins and Warlocks only, so there is nothing to set up on this character.")
+        say("these rotations are for Druids, Rogues, Hunters, Warriors, Paladins, Warlocks and Shamans only, so there is nothing to set up on this character.")
         return
     end
     local cmd, rest = (input or ""):match("^(%S*)%s*(.-)$")

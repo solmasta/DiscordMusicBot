@@ -118,3 +118,13 @@ sp("Wrack", channel=5)
 sp("Hellfire", channel=15, aoe=99)
 sp("Rain of Fire", channel=8, aoe=99)
 sp("Amplify Curse", cd=180, gcd=False)
+
+# ---------------------------------------------------------------- Shaman
+sp("Magma Totem", buff=20)
+sp("Strength of Earth Totem", buff=120)
+sp("Windfury Totem", buff=120)
+sp("Flame Shock", cd=6, debuff=(12, 1), shares={"Earth Shock"})
+sp("Earth Shock", cd=6, shares={"Flame Shock"})
+sp("Stormstrike", cd=10, range="melee")
+sp("Fire Nova", cd=10, aoe=99)
+sp("Lightning Bolt", cast=2.5)

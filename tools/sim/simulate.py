@@ -48,6 +48,7 @@ GROUPS = {
     "retribution":   dict(cls="PALADIN", form=None, res="mana", dist="melee"),
     "shockadin":     dict(cls="PALADIN", form=None, res="mana", dist="melee"),
     "protpaladin":   dict(cls="PALADIN", form=None, res="mana", dist="melee"),
+    "enhancement":   dict(cls="SHAMAN", form=None, res="mana", dist="melee"),
     "affliction":    dict(cls="WARLOCK", form=None, res="mana", dist="ranged"),
     "demonology":    dict(cls="WARLOCK", form=None, res="mana", dist="ranged"),
     "destruction":   dict(cls="WARLOCK", form=None, res="mana", dist="ranged"),
@@ -252,7 +253,8 @@ class Sim:
             return self.fail(name, "wrong form/stance")
         needs = s.get("needs", set())
         harmful = name not in ("Battle Shout", "Shield Block", "Rapid Fire", "Bestial Wrath", "Blade Flurry",
-                               "Seal of Command", "Seal of Righteousness", "Seal of Fury", "Holy Shield", "Divine Favor", "Amplify Curse",
+                               "Seal of Command", "Seal of Righteousness", "Seal of Fury", "Holy Shield", "Divine Favor",
+                               "Magma Totem", "Strength of Earth Totem", "Windfury Totem", "Fire Nova", "Amplify Curse",
                                "Enrage", "Sweeping Strikes", "Shifting Power", "Summon Hawk", "Slice and Dice",
                                "Hellfire", "Consecration", "Demoralizing Roar", "Demoralizing Shout",
                                "Thunder Clap", "Whirlwind", "Immolation Trap",
@@ -306,6 +308,8 @@ class Sim:
             self.gcd_until = max(self.gcd_until, t + 1.5)
         if s.get("cd"):
             self.cd[name] = t + s["cd"]
+            for other in s.get("shares", ()):  # shared cooldown (Shaman shocks)
+                self.cd[other] = t + s["cd"]
         if s.get("cp"):
             self.cp = min(5, self.cp + s["cp"])
         if s.get("finisher"):

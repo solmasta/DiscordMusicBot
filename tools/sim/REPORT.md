@@ -1,6 +1,6 @@
 # Forever Rotations simulation
 
-40 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 7 warning(s).
+41 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 7 warning(s).
 
 Spell numbers are Classic approximations (tools/sim/spells.py), not confirmed Forever values.
 
@@ -258,4 +258,10 @@ protpaladin, AoE, 236 characters. no errors
 - casts per minute: Consecration 7.0, Judgement 6.0, Holy Shield 6.0, Holy Shock 6.0, Holy Strike 5.0, Seal of Fury 2.0, Hammer of Wrath 2.0
 - busy (global cooldown / casting / channelling): 70%
 - uptime: buff:Seal of Fury 100%, buff:Holy Shield 91%
+
+### Shaman - Enhancement ST
+enhancement, Single Target, 251 characters. no errors
+- casts per minute: Stormstrike 6.0, Flame Shock 5.0, Fire Nova 5.0, Earth Shock 4.0, Magma Totem 3.0, Strength of Earth Totem 1.0, Windfury Totem 1.0
+- busy (global cooldown / casting / channelling): 62%
+- uptime: Flame Shock 85%, buff:Maelstrom Weapon 0%
 
