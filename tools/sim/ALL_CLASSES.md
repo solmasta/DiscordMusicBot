@@ -4,34 +4,34 @@
 Every rotation in three scenarios (see tools/sim/allclasses.py). FAIL = an ERROR, or idle for 20+ seconds in a row (stuck). Notes list idle stretches of 6-20 s.
 
 ### Druid - Feral Cat ALL-IN-ONE (no mods)
-- **max level** ok: Claw 13, Rake 9, Shifting Power 8, Rip 4, Faerie Fire 2; uptime Rake 96%, Rip 66%, Faerie Fire 96%
-- **fresh pull** ok: Claw 13, Rake 9, Shifting Power 8, Rip 4, Faerie Fire 2; uptime Rake 96%, Rip 66%, Faerie Fire 96%
-- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire): Claw 11, Rake 7; uptime Rake 91%, Rip 0%, Faerie Fire 0%
+- **max level** ok: Claw 13, Rake 9, Shifting Power 8, Rip 4, Faerie Fire (Feral) 2; uptime Rake 96%, Rip 66%, Faerie Fire (Feral) 96%
+- **fresh pull** ok: Claw 13, Rake 9, Shifting Power 8, Rip 4, Faerie Fire (Feral) 2; uptime Rake 96%, Rip 66%, Faerie Fire (Feral) 96%
+- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Claw 11, Rake 7; uptime Rake 91%, Rip 0%, Faerie Fire (Feral) 0%
 
 ### Druid - Feral Cat BEHIND (Shred)
-- **max level** ok: Shred 10, Shifting Power 8, Rake 7, Rip 3, Faerie Fire 2; uptime Rake 88%, Rip 50%, Faerie Fire 97%
-- **fresh pull** ok: Shred 10, Shifting Power 8, Rake 7, Rip 3, Faerie Fire 2; uptime Rake 88%, Rip 50%, Faerie Fire 97%
-- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire): Claw 11, Rake 7; uptime Rake 91%, Rip 0%, Faerie Fire 0%
+- **max level** ok: Shred 10, Shifting Power 8, Rake 7, Rip 3, Faerie Fire (Feral) 2; uptime Rake 88%, Rip 50%, Faerie Fire (Feral) 97%
+- **fresh pull** ok: Shred 10, Shifting Power 8, Rake 7, Rip 3, Faerie Fire (Feral) 2; uptime Rake 88%, Rip 50%, Faerie Fire (Feral) 97%
+- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Claw 11, Rake 7; uptime Rake 91%, Rip 0%, Faerie Fire (Feral) 0%
 
 ### Druid - Feral Cat MULTI (Rake spread)
 - **max level** ok: Rake 20; uptime Rake 38%
 - **fresh pull** ok: Rake 20; uptime Rake 38%
-- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire): Rake 20; uptime Rake 38%
+- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Rake 20; uptime Rake 38%
 
 ### Druid - Bear Tank ALL-IN-ONE (no mods)
-- **max level** ok: Lacerate 23, Primal Bite 10, Demoralizing Roar 2, Faerie Fire 2, Enrage 1; uptime Lacerate 92%, Demoralizing Roar 96%, Faerie Fire 94%
-- **fresh pull** ok: Primal Bite 9, Lacerate 9, Faerie Fire 2, Demoralizing Roar 2, Enrage 1; uptime Lacerate 91%, Demoralizing Roar 95%, Faerie Fire 96%
-- **levelling** ok (missing Primal Bite, Lacerate, Enrage, Faerie Fire): Maul 11, Demoralizing Roar 2; uptime Lacerate 0%, Demoralizing Roar 91%, Faerie Fire 0%
+- **max level** ok: Lacerate 23, Primal Bite 10, Demoralizing Roar 2, Faerie Fire (Feral) 2, Enrage 1; uptime Lacerate 92%, Demoralizing Roar 96%, Faerie Fire (Feral) 94%
+- **fresh pull** ok: Primal Bite 9, Lacerate 9, Faerie Fire (Feral) 2, Demoralizing Roar 2, Enrage 1; uptime Lacerate 91%, Demoralizing Roar 95%, Faerie Fire (Feral) 96%
+- **levelling** ok (missing Primal Bite, Lacerate, Enrage, Faerie Fire (Feral)()): Maul 11, Demoralizing Roar 2; uptime Lacerate 0%, Demoralizing Roar 91%, Faerie Fire (Feral) 0%
 
 ### Druid - Bear Tank MAX THREAT
-- **max level** ok: Lacerate 17, Maul 15, Primal Bite 10, Demoralizing Roar 2, Faerie Fire 2, Enrage 1; uptime Lacerate 91%, Demoralizing Roar 95%, Faerie Fire 94%
-- **fresh pull** ok: Lacerate 9, Primal Bite 8, Faerie Fire 2, Demoralizing Roar 2, Enrage 1, Maul 1; uptime Lacerate 91%, Demoralizing Roar 95%, Faerie Fire 96%
-- **levelling** ok (missing Primal Bite, Lacerate, Enrage, Faerie Fire): Maul 11, Demoralizing Roar 2; uptime Lacerate 0%, Demoralizing Roar 91%, Faerie Fire 0%
+- **max level** ok: Lacerate 17, Maul 15, Primal Bite 10, Demoralizing Roar 2, Faerie Fire (Feral) 2, Enrage 1; uptime Lacerate 91%, Demoralizing Roar 95%, Faerie Fire (Feral) 94%
+- **fresh pull** ok: Lacerate 9, Primal Bite 8, Faerie Fire (Feral) 2, Demoralizing Roar 2, Enrage 1, Maul 1; uptime Lacerate 91%, Demoralizing Roar 95%, Faerie Fire (Feral) 96%
+- **levelling** ok (missing Primal Bite, Lacerate, Enrage, Faerie Fire (Feral)()): Maul 11, Demoralizing Roar 2; uptime Lacerate 0%, Demoralizing Roar 91%, Faerie Fire (Feral) 0%
 
 ### Druid - Bear Tank AOE
 - **max level** ok: Swipe 18, Primal Bite 10, Lacerate 7, Demoralizing Roar 2, Enrage 1; uptime Lacerate 95%, Demoralizing Roar 96%
 - **fresh pull** ok: Swipe 17, Primal Bite 9, Lacerate 6, Demoralizing Roar 2, Enrage 1; uptime Lacerate 93%, Demoralizing Roar 96%
-- **levelling** ok (missing Primal Bite, Lacerate, Enrage, Faerie Fire): Swipe 19, Demoralizing Roar 2; uptime Lacerate 0%, Demoralizing Roar 93%
+- **levelling** ok (missing Primal Bite, Lacerate, Enrage, Faerie Fire (Feral)()): Swipe 19, Demoralizing Roar 2; uptime Lacerate 0%, Demoralizing Roar 93%
 
 ### Druid - Balance ALL-IN-ONE (no mods)
 - **max level** ok: Starfire 10, Wrath 6, Insect Swarm 5, Moonfire 5; uptime Insect Swarm 88%, Moonfire 85%

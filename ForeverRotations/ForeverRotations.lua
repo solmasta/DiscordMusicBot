@@ -35,8 +35,8 @@ local PRESETS = {
     -- A macro cannot tell whether you are behind the target, so there are two versions:
     -- Claw (works from anywhere) and Shred (behind only, more damage).
     -- Shifting Power (8 s cooldown, mana into Energy) is cast whenever it is ready, and Faerie Fire
-    -- once per target and every 40 s (assumed duration); the guide says Faerie Fire works in all
-    -- forms in Forever. Both were taken out once while we chased the popping-out-of-form problem
+    -- (Feral) once per target and every 40 s (assumed duration); only the Cat/Bear version is ever
+    -- cast (see the bear notes), so the caster Faerie Fire cannot knock you out of Cat Form. Both were taken out once while we chased the popping-out-of-form problem
     -- (the real cause was the action bar changing with the form) and are back on request.
     -- Left out: trinkets, Ferocious Bite (the guide uses it only when the target is about to
     -- die, which a macro cannot see).
@@ -44,11 +44,11 @@ local PRESETS = {
       title = "Feral Cat - Single Target", desc = "Rake, Claw, Claw, Rake, Claw, 5-point Rip. From anywhere.",
       howto = "Cat Form, one target, from the front or behind. Press it every time it is ready; tapping fast is fine. Keeps Rake up and Rips at 5 combo points, Shifting Power whenever ready, Faerie Fire kept up. When you can stay behind the target, use Feral Cat - Behind instead (Shred hits harder). Ferocious Bite yourself when the target is about to die.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
-      icon = "Rake", track = { "Rake", "Rip", "Faerie Fire" }, lines = {
+      icon = "Rake", track = { "Rake", "Rip", "Faerie Fire (Feral)" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast Shifting Power",
-        "/castsequence reset=target/40 Faerie Fire, null",
+        "/castsequence reset=target/40 Faerie Fire (Feral)(), null",
         "/castsequence reset=combat/target Rake, Claw, Claw, Rake, Claw, Rip",
     } },
     -- Behind the target: the same loop with Shred, the guide's main builder.
@@ -56,11 +56,11 @@ local PRESETS = {
       title = "Feral Cat - Behind", desc = "Rake, Shred, Shred, Rake, Shred, 5-point Rip. Behind the target.",
       howto = "Cat Form, one target, standing BEHIND it (bosses, mobs the tank holds). Same loop as Single Target with Shred, which hits harder, plus Shifting Power and Faerie Fire. If you end up in front, Shred will not cast and the loop waits: step behind, or switch to Single Target.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
-      icon = "Shred", track = { "Rake", "Rip", "Faerie Fire" }, lines = {
+      icon = "Shred", track = { "Rake", "Rip", "Faerie Fire (Feral)" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
         "/cast Shifting Power",
-        "/castsequence reset=target/40 Faerie Fire, null",
+        "/castsequence reset=target/40 Faerie Fire (Feral)(), null",
         "/castsequence reset=combat/target Rake, Shred|Claw, Shred|Claw, Rake, Shred|Claw, Rip",
     } },
     -- MULTI-TARGET (not from the guide; Cat Form has no AoE ability in Forever): Rake the target,
@@ -84,9 +84,11 @@ local PRESETS = {
     --   Demoralizing Roar once per target and every 30 s, Faerie Fire once per target and
     --   every 40 s (assumed Classic durations): the guide says to keep both debuffs up.
     --   Lacerate otherwise: stacks to 5 and keeps the stack from dropping.
-    -- Plain "Faerie Fire": the guide says it works in all forms in Forever. (4.22 used
-    -- "Faerie Fire (Feral)", but Classic clients read "(Feral)" as a spell rank, so that line could
-    -- fail or cast the caster spell and knock you out of Bear Form.)
+    -- Faerie Fire: only the Bear/Cat version, written "Faerie Fire (Feral)()" (the trailing () is
+    -- how Classic macros spell a name with brackets; without it "(Feral)" is read as a rank). If
+    -- this character does not have Faerie Fire (Feral) the addon drops the line, so the caster
+    -- Faerie Fire is never cast in a form. (4.24-4.33 used plain "Faerie Fire", which in Bear Form
+    -- broke the Single Target rotation while the AoE one, without Faerie Fire, kept working.)
     -- Maul is left out here (the guide: only with spare Rage, never at the cost of Primal Bite; a
     -- macro cannot read Rage). The Max Threat rotation adds it for heavy-hitting pulls.
     -- Levelling: until you learn Lacerate the rotation has no filler, so Maul fills instead
@@ -96,13 +98,13 @@ local PRESETS = {
       title = "Bear Tank - Single Target", desc = "Primal Bite, Demoralizing Roar, Faerie Fire, Lacerate stacks.",
       howto = "Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar and Faerie Fire kept up, otherwise Lacerate (stacks to 5). Levelling without Lacerate? It uses Maul until you learn it. Press Maul yourself above 35 Rage; Barkskin and Frenzied Regeneration when damage spikes.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
-      icon = "Lacerate", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire" }, lines = {
+      icon = "Lacerate", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [nocombat] Enrage",
         "/startattack",
         "/cast Primal Bite",
         "/castsequence reset=target/30 Demoralizing Roar, null",
-        "/castsequence reset=target/40 Faerie Fire, null",
+        "/castsequence reset=target/40 Faerie Fire (Feral)(), null",
         "/cast Lacerate",
         "/cast [unlearned:Lacerate] Maul",
     } },
@@ -113,13 +115,13 @@ local PRESETS = {
       title = "Bear Tank - Max Threat", desc = "Single Target plus Maul on every swing.",
       howto = "Bear Form, a hard-hitting boss or elite (lots of Rage coming in). Same as Single Target, plus Maul queued on every swing for the most threat. On light-hitting mobs use Single Target instead, so Maul never costs you Primal Bite.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
-      icon = "Maul", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire" }, lines = {
+      icon = "Maul", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [nocombat] Enrage",
         "/startattack",
         "/cast Primal Bite",
         "/castsequence reset=target/30 Demoralizing Roar, null",
-        "/castsequence reset=target/40 Faerie Fire, null",
+        "/castsequence reset=target/40 Faerie Fire (Feral)(), null",
         "/cast Lacerate",
         "/cast Maul",
     } },
@@ -839,7 +841,7 @@ local SPELL_ICONS = {
     ["Growl"] = "Ability_Physical_Taunt", ["Enrage"] = "Ability_Druid_Enrage", ["Demoralizing Roar"] = "Ability_Druid_DemoralizingRoar",
     ["Wrath"] = "Spell_Nature_AbolishMagic", ["Starfire"] = "Spell_Arcane_StarFire",
     ["Moonfire"] = "Spell_Nature_StarFall", ["Insect Swarm"] = "Spell_Nature_InsectSwarm",
-    ["Hurricane"] = "Spell_Nature_Cyclone", ["Faerie Fire"] = "Spell_Nature_FaerieFire", ["Shifting Power"] = "Ability_Druid_CatForm",
+    ["Hurricane"] = "Spell_Nature_Cyclone", ["Faerie Fire"] = "Spell_Nature_FaerieFire", ["Faerie Fire (Feral)"] = "Spell_Nature_FaerieFire", ["Shifting Power"] = "Ability_Druid_CatForm",
     ["Sinister Strike"] = "Spell_Shadow_RitualOfSacrifice", ["Slice and Dice"] = "Ability_Rogue_SliceDice",
     ["Eviscerate"] = "Ability_Rogue_Eviscerate", ["Blade Flurry"] = "Ability_Warrior_PunishingBlow",
     ["Adrenaline Rush"] = "Spell_Shadow_ShadowWordDominate",

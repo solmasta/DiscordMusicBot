@@ -5,17 +5,17 @@
 Spell numbers are Classic approximations (tools/sim/spells.py), not confirmed Forever values.
 
 ### Druid - Feral Cat ALL-IN-ONE (no mods)
-cat, Single Target, 177 characters. no errors
-- casts per minute: Claw 13.0, Rake 9.0, Shifting Power 8.0, Rip 4.0, Faerie Fire 2.0
+cat, Single Target, 187 characters. no errors
+- casts per minute: Claw 13.0, Rake 9.0, Shifting Power 8.0, Rip 4.0, Faerie Fire (Feral) 2.0
 - busy (global cooldown / casting / channelling): 60%
-- uptime: Rake 96%, Rip 66%, Faerie Fire 96%
+- uptime: Rake 96%, Rip 66%, Faerie Fire (Feral) 96%
 - Rip combo points: 5 cp x20
 
 ### Druid - Feral Cat BEHIND (Shred)
-cat, Single Target, 195 characters. no errors
-- casts per minute: Shred 10.0, Shifting Power 8.0, Rake 7.0, Rip 3.0, Faerie Fire 2.0
+cat, Single Target, 205 characters. no errors
+- casts per minute: Shred 10.0, Shifting Power 8.0, Rake 7.0, Rip 3.0, Faerie Fire (Feral) 2.0
 - busy (global cooldown / casting / channelling): 51%
-- uptime: Rake 88%, Rip 50%, Faerie Fire 97%
+- uptime: Rake 88%, Rip 50%, Faerie Fire (Feral) 97%
 - Rip combo points: 5 cp x15
 
 ### Druid - Feral Cat MULTI (Rake spread)
@@ -25,16 +25,16 @@ cat, Multi-Target, 64 characters. no errors
 - uptime: Rake 38%
 
 ### Druid - Bear Tank ALL-IN-ONE (no mods)
-bear, Single Target, 231 characters. no errors
-- casts per minute: Lacerate 11.0, Primal Bite 9.0, Demoralizing Roar 2.0, Faerie Fire 2.0, Enrage 1.0
+bear, Single Target, 241 characters. no errors
+- casts per minute: Lacerate 11.0, Primal Bite 9.0, Demoralizing Roar 2.0, Faerie Fire (Feral) 2.0, Enrage 1.0
 - busy (global cooldown / casting / channelling): 59%
-- uptime: Lacerate 92%, Demoralizing Roar 95%, Faerie Fire 94%
+- uptime: Lacerate 92%, Demoralizing Roar 95%, Faerie Fire (Feral) 94%
 
 ### Druid - Bear Tank MAX THREAT
-bear, Single Target, 210 characters. no errors
-- casts per minute: Lacerate 10.0, Primal Bite 9.0, Faerie Fire 2.0, Demoralizing Roar 2.0, Enrage 1.0, Maul 1.0
+bear, Single Target, 220 characters. no errors
+- casts per minute: Lacerate 10.0, Primal Bite 9.0, Faerie Fire (Feral) 2.0, Demoralizing Roar 2.0, Enrage 1.0, Maul 1.0
 - busy (global cooldown / casting / channelling): 56%
-- uptime: Lacerate 85%, Demoralizing Roar 95%, Faerie Fire 94%
+- uptime: Lacerate 85%, Demoralizing Roar 95%, Faerie Fire (Feral) 94%
 
 ### Druid - Bear Tank AOE
 bear, AoE, 222 characters. no errors

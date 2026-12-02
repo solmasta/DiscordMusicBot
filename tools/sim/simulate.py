@@ -227,7 +227,9 @@ class Sim:
     def attempt(self, name, from_seq=False):
         if name.lower() == "null":
             return False
-        if "(" in name:
+        if name.endswith("()"):
+            name = name[:-2]  # Classic spelling for a name with brackets: "Faerie Fire (Feral)()"
+        elif "(" in name:
             self.error("'%s': Classic clients read '(...)' as a spell rank, so this does not cast %s"
                        % (name, name))
             return self.fail(name, "read as a rank")
@@ -486,7 +488,7 @@ def analyse(p, seconds, press, seeds, unlearned=(), **kw):
     if macro_len(p) > 255:
         errors.insert(0, "macro is %d characters (limit 255)" % macro_len(p))
     used = set()
-    for line in first.p["lines"]:
+    for line in [ln.replace("()", "") for ln in first.p["lines"]]:
         m = re.match(r"/(castsequence|cast)\b\s*(.*)$", line.strip())
         if not m:
             continue
@@ -498,7 +500,7 @@ def analyse(p, seconds, press, seeds, unlearned=(), **kw):
                 used.add(x)
     warnings = []
     for name in sorted(used):
-        if casts.get(name, 0) == 0 and name in S and "(" not in name:
+        if casts.get(name, 0) == 0 and name in S:
             why = fails.get(name, {})
             top = max(why, key=why.get) if why else "never reached (an earlier line always used the press)"
             permanent = top in PERMANENT

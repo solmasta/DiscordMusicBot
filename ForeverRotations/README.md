@@ -39,8 +39,8 @@ Every rotation uses only abilities from the Forever class guides.
 
 | Spec | Single Target | AoE |
 |---|---|---|
-| **Feral Cat** | Shifting Power when ready, Faerie Fire kept up, Rake, Claw, Claw, Rake, Claw, Rip (5-point Rip, two Rakes per loop). **Behind:** the same with Shred | **Multi-Target:** Rake, then switch to the next enemy (spreads Rake over a pack) |
-| **Bear Tank** | Enrage before the pull, Primal Bite whenever ready, Demoralizing Roar and Faerie Fire kept up, Lacerate stacks. **Max Threat:** the same plus Maul on every swing | Enrage, Primal Bite, Demoralizing Roar on the pack, then Lacerate + 3 Swipes |
+| **Feral Cat** | Shifting Power when ready, Faerie Fire (Feral) kept up, Rake, Claw, Claw, Rake, Claw, Rip (5-point Rip, two Rakes per loop). **Behind:** the same with Shred | **Multi-Target:** Rake, then switch to the next enemy (spreads Rake over a pack) |
+| **Bear Tank** | Enrage before the pull, Primal Bite whenever ready, Demoralizing Roar and Faerie Fire (Feral) kept up, Lacerate stacks. **Max Threat:** the same plus Maul on every swing | Enrage, Primal Bite, Demoralizing Roar on the pack, then Lacerate + 3 Swipes |
 | **Balance** | Insect Swarm and Moonfire every 12 s, otherwise Wrath, Starfire, Starfire | Hurricane at your mouse pointer (5+ enemies or trash) |
 | **Combat Rogue** | Shank on cooldown; Sinister Strike x2, Slice and Dice, Sinister Strike x2, Eviscerate | Blade Flurry on cooldown + the single-target loop |
 | **Assassination Rogue** | Shank on cooldown; Mutilate x2, Slice and Dice, Mutilate x2, Eviscerate | none: the guide says Assassination has no AoE |
@@ -273,6 +273,13 @@ python3 tools/sim/simulate.py
 python3 tools/sim/simulate.py --only "Bear Tank" --trace
 python3 tools/sim/simulate.py --only "Bear Tank" --unlearned "Primal Bite"
 ```
+
+## Faerie Fire in forms
+
+Cat and Bear rotations only cast **Faerie Fire (Feral)**, the form version, written
+`Faerie Fire (Feral)()` (Classic macros need the trailing `()` for a name with brackets). If your
+character does not have it, the line is left out. The caster Faerie Fire is never cast in a form,
+because it knocks you out of Cat/Bear Form.
 
 ## Version
 

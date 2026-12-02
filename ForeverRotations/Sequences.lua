@@ -61,6 +61,9 @@ end
 local function knows(name)
     name = trim(name)
     if name == "" or name:lower() == "null" then return true end
+    -- "Faerie Fire (Feral)()": the trailing () is how Classic macros spell a name that contains
+    -- brackets (otherwise "(Feral)" is read as a rank). Look the spell up without it.
+    name = name:gsub("%(%)$", "")
     local id
     if C_Spell and C_Spell.GetSpellInfo then
         local ok, info = pcall(C_Spell.GetSpellInfo, name)
@@ -142,7 +145,7 @@ local function filterLine(line, unknown)
             local cond, name = splitCond(clause)
             name = pickAlt(name, unknown)
             if name == "" or knows(name) then keep[#keep + 1] = (cond ~= "" and (cond .. " ") or "") .. name
-            else unknown[name] = true end
+            else unknown[(name:gsub("%(%)$", ""))] = true end
         end
         if #keep == 0 then return nil end
         return "/cast " .. table.concat(keep, "; ")
@@ -157,7 +160,7 @@ local function filterLine(line, unknown)
             if item ~= "" then
                 if item:lower() == "null" then list[#list + 1] = item
                 elseif knows(item) then list[#list + 1] = item; real = real + 1
-                else unknown[item] = true end
+                else unknown[(item:gsub("%(%)$", ""))] = true end
             end
         end
         if real == 0 then return nil end
