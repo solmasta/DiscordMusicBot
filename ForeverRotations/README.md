@@ -40,7 +40,7 @@ Every rotation uses only abilities from the Forever class guides.
 | Spec | Single Target | AoE |
 |---|---|---|
 | **Feral Cat** | Shifting Power when ready, Faerie Fire (Feral) kept up, Rake, Claw, Claw, Rake, Claw, Rip (5-point Rip, two Rakes per loop). **Behind:** the same with Shred | **Multi-Target:** Rake, then switch to the next enemy (spreads Rake over a pack) |
-| **Bear Tank** | Enrage before the pull, Primal Bite whenever ready, Demoralizing Roar and Faerie Fire (Feral) kept up, Lacerate stacks. **Max Threat:** the same plus Maul on every swing | Enrage, Primal Bite, Demoralizing Roar on the pack, then Lacerate + 3 Swipes |
+| **Bear Tank** | Enrage before the pull, Primal Bite whenever ready, Demoralizing Roar and Faerie Fire (Feral) kept up, Lacerate stacks, Swipe whenever Lacerate cannot be cast. **Max Threat:** the same plus Maul on every swing | Enrage, Primal Bite, Demoralizing Roar on the pack, then Lacerate + 3 Swipes |
 | **Balance** | Insect Swarm and Moonfire every 12 s, otherwise Wrath, Starfire, Starfire | Hurricane at your mouse pointer (5+ enemies or trash) |
 | **Combat Rogue** | Shank on cooldown; Sinister Strike x2, Slice and Dice, Sinister Strike x2, Eviscerate | Blade Flurry on cooldown + the single-target loop |
 | **Assassination Rogue** | Shank on cooldown; Mutilate x2, Slice and Dice, Mutilate x2, Eviscerate | none: the guide says Assassination has no AoE |
@@ -69,7 +69,7 @@ How to use each rotation (the window shows the same text under **How to use** wh
 - **Feral Cat - Single Target:** Cat Form, one target, from the front or behind. Press it every time it is ready; tapping fast is fine. Keeps Rake up and Rips at 5 combo points, Shifting Power whenever ready, Faerie Fire kept up. When you can stay behind the target, use Feral Cat - Behind instead (Shred hits harder). Ferocious Bite yourself when the target is about to die.
 - **Feral Cat - Behind:** Cat Form, one target, standing BEHIND it (bosses, mobs the tank holds). Same loop as Single Target with Shred, which hits harder, plus Shifting Power and Faerie Fire. If you end up in front, Shred will not cast and the loop waits: step behind, or switch to Single Target.
 - **Feral Cat - Multi-Target:** Cat Form, 2+ enemies. Each press Rakes your target and moves to the next one, so every mob bleeds. Spends no combo points: switch to Single Target to finish one off.
-- **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar and Faerie Fire kept up, otherwise Lacerate (stacks to 5). Press Maul yourself above 35 Rage; Barkskin and Frenzied Regeneration when damage spikes.
+- **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar and Faerie Fire kept up, otherwise Lacerate (stacks to 5), and Swipe whenever Lacerate cannot be cast (Maul before you learn Swipe). Press Maul yourself above 35 Rage; Barkskin and Frenzied Regeneration when damage spikes.
 - **Bear Tank - Max Threat:** Bear Form, a hard-hitting boss or elite (lots of Rage coming in). Same as Single Target, plus Maul queued on every swing for the most threat. On light-hitting mobs use Single Target instead, so Maul never costs you Primal Bite.
 - **Bear Tank - Smart:** Bear Form. Uses the AoE rotation inside dungeons and the single-target one everywhere else, switching when you zone. Enrage before the pull, Primal Bite when ready, Demoralizing Roar kept up; press Maul yourself when Rage is high.
 - **Bear Tank - AoE:** Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack every 30 seconds, then Lacerate and three Swipes. Growl or Challenging Roar yourself when a mob runs at someone else.
@@ -263,8 +263,9 @@ debuff uptime and problems: macros over 255 characters, unknown spell names, nam
 read as a rank, caster spells that would knock you out of Cat/Bear Form, and spells that never
 cast. Spell numbers are Classic approximations, so it checks behaviour, not exact damage.
 
-`tools/sim/allclasses.py` runs every rotation in three scenarios (level 60, a fresh pull from 0
-Rage, and a levelling character missing its talents and later spells) and fails if any rotation
+`tools/sim/allclasses.py` runs every rotation in four scenarios (level 60, a fresh pull from 0
+Rage, a levelling character missing its talents and later spells, and a client that will not
+recast a stacking debuff at 5 stacks) and fails if any rotation
 gets stuck; the result is in `tools/sim/ALL_CLASSES.md`. Both run on every change.
 
 ```

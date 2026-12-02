@@ -5,6 +5,7 @@ Scenarios:
   max level    everything learned, mob already on you, tanks get boss-sized Rage per hit
   fresh pull   0 Rage, the mob reaches you after 2 s, smaller hits (a normal pull)
   levelling    the class's talents and later spells not learned yet (see LEVELLING below)
+  no refresh at max stacks   a stacking debuff (Lacerate, Sunder Armor) cannot be recast at 5 stacks
 
 A rotation FAILS a scenario if it is idle (no global cooldown, cast or channel running) for 20
 seconds or more in a row after the first 5 seconds (stuck), or if the simulator reports an ERROR.
@@ -42,6 +43,8 @@ SCENARIOS = [
     ("max level", dict(pull_delay=0, swing_rage=8, hit_rage=15), False),
     ("fresh pull", dict(pull_delay=2, swing_rage=4, hit_rage=6), False),
     ("levelling", dict(pull_delay=2, swing_rage=3, hit_rage=4), True),
+    # some clients refuse to recast a stacking debuff (Lacerate, Sunder Armor) at its max stacks
+    ("no refresh at max stacks", dict(pull_delay=0, swing_rage=8, hit_rage=15, stack_cap_blocks=True), False),
 ]
 
 
@@ -53,7 +56,7 @@ def longest_gap(preset, kw, unlearned):
 def main():
     presets = sim.load_presets()
     out = ["# All classes: scenario sweep", "",
-           "Every rotation in three scenarios (see tools/sim/allclasses.py). FAIL = an ERROR, or idle "
+           "Every rotation in four scenarios (see tools/sim/allclasses.py). FAIL = an ERROR, or idle "
            "for 20+ seconds in a row (stuck). Notes list idle stretches of 6-20 s.", ""]
     fails = 0
     for p in presets:

@@ -131,7 +131,7 @@ def filter_known(lines, unlearned):
 
 class Sim:
     def __init__(self, preset, seconds=60.0, press=0.3, seed=1, trace=False, unlearned=(),
-                 pull_delay=0.0, swing_rage=5, hit_rage=6):
+                 pull_delay=0.0, swing_rage=5, hit_rage=6, stack_cap_blocks=False):
         self.p = dict(preset, lines=filter_known(preset["lines"], set(unlearned)))
         self.g = GROUPS.get(preset["group"], dict(cls="?", form=None, res="mana", dist="melee"))
         self.T, self.press, self.trace = seconds, press, trace
@@ -160,6 +160,7 @@ class Sim:
         self.next_swing = 0.0
         self.next_hit = 1.0 + pull_delay   # the mob reaches you and starts hitting
         self.swing_rage, self.hit_rage = swing_rage, hit_rage
+        self.stack_cap_blocks = stack_cap_blocks  # model: a stacking debuff at max stacks cannot be recast
         self.form_pops = 0
 
     # -- state helpers
@@ -285,6 +286,10 @@ class Sim:
             return self.fail(name, "needs Immolate on target")
         if "undead" in needs:
             return self.fail(name, "target is not Undead/Demon")
+        if self.stack_cap_blocks and s.get("debuff") and s["debuff"][1] > 1 and self.target is not None:
+            cur = self.debuffs[self.target].get(name)
+            if cur and cur[0] > t and cur[1] >= s["debuff"][1]:
+                return self.fail(name, "already at max stacks")
         res, cost = s.get("res"), s.get("cost", 0)
         if res == "energy" and self.energy < cost:
             return self.fail(name, "not enough Energy")
@@ -549,6 +554,8 @@ def main():
     ap.add_argument("--pull-delay", type=float, default=0.0, help="seconds before the mob starts hitting you")
     ap.add_argument("--swing-rage", type=float, default=5, help="Rage from each of your own swings (tanks)")
     ap.add_argument("--hit-rage", type=float, default=6, help="Rage from each hit you take (tanks)")
+    ap.add_argument("--stack-cap-blocks", action="store_true",
+                    help="model a client where a stacking debuff (Lacerate, Sunder) cannot be recast at max stacks")
     ap.add_argument("--strict", action="store_true", help="exit 1 if any rotation has an ERROR")
     ap.add_argument("--report", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "REPORT.md"))
     a = ap.parse_args()
@@ -559,7 +566,8 @@ def main():
         print("no rotations match")
         return 1
     unl = [x.strip() for x in a.unlearned.split(",") if x.strip()]
-    kw = dict(pull_delay=a.pull_delay, swing_rage=a.swing_rage, hit_rage=a.hit_rage)
+    kw = dict(pull_delay=a.pull_delay, swing_rage=a.swing_rage, hit_rage=a.hit_rage,
+              stack_cap_blocks=a.stack_cap_blocks)
     results = [analyse(p, a.seconds, a.press, a.seeds, unl, **kw) for p in presets]
     total_err = sum(len(r["errors"]) for r in results)
     total_warn = sum(len(r["warnings"]) for r in results)
@@ -571,7 +579,7 @@ def main():
         lines += [fmt(r, a.seconds), ""]
         if a.trace:
             s = Sim(r["p"], a.seconds, a.press, seed=1, trace=True, unlearned=unl, pull_delay=a.pull_delay,
-                    swing_rage=a.swing_rage, hit_rage=a.hit_rage).run()
+                    swing_rage=a.swing_rage, hit_rage=a.hit_rage, stack_cap_blocks=a.stack_cap_blocks).run()
             lines += ["```"] + s.log + ["```", ""]
     text = "\n".join(lines)
     if not a.only and not unl:

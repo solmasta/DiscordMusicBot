@@ -1,6 +1,6 @@
 # Forever Rotations simulation
 
-42 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 7 warning(s).
+42 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 9 warning(s).
 
 Spell numbers are Classic approximations (tools/sim/spells.py), not confirmed Forever values.
 
@@ -25,13 +25,15 @@ cat, Multi-Target, 64 characters. no errors
 - uptime: Rake 38%
 
 ### Druid - Bear Tank ALL-IN-ONE (no mods)
-bear, Single Target, 241 characters. no errors
+bear, Single Target, 226 characters. no errors
+- warning: Swipe never cast: global cooldown
 - casts per minute: Lacerate 11.0, Primal Bite 9.0, Demoralizing Roar 2.0, Faerie Fire (Feral) 2.0, Enrage 1.0
 - busy (global cooldown / casting / channelling): 59%
 - uptime: Lacerate 92%, Demoralizing Roar 95%, Faerie Fire (Feral) 94%
 
 ### Druid - Bear Tank MAX THREAT
-bear, Single Target, 220 characters. no errors
+bear, Single Target, 232 characters. no errors
+- warning: Swipe never cast: global cooldown
 - casts per minute: Lacerate 10.0, Primal Bite 9.0, Faerie Fire (Feral) 2.0, Demoralizing Roar 2.0, Enrage 1.0, Maul 1.0
 - busy (global cooldown / casting / channelling): 56%
 - uptime: Lacerate 85%, Demoralizing Roar 95%, Faerie Fire (Feral) 94%
