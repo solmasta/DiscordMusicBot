@@ -25,5 +25,5 @@ read_globals = {
     "SetBinding", "SetCVar", "UIParent", "UISpecialFrames", "UnitCanAttack", "UnitClass",
     "UnitBuff", "UnitDebuff", "UnitExists", "UnitIsDead", "tinsert",
     "IsInInstance", "GetCVarBool", "SecureHandlerWrapScript", "StaticPopup_Show", "YES", "NO",
-    "C_AddOns", "GetAddOnMetadata",
+    "C_AddOns", "GetAddOnMetadata", "IsPlayerSpell", "IsSpellKnown", "C_SpellBook",
 }

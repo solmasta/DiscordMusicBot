@@ -89,9 +89,12 @@ local PRESETS = {
     -- fail or cast the caster spell and knock you out of Bear Form.)
     -- Maul is left out here (the guide: only with spare Rage, never at the cost of Primal Bite; a
     -- macro cannot read Rage). The Max Threat rotation adds it for heavy-hitting pulls.
+    -- Levelling: until you learn Lacerate the rotation has no filler, so Maul fills instead
+    -- ([unlearned:Lacerate] keeps that line only while Lacerate is missing; the addon removes it
+    -- once you learn Lacerate). The AoE rotation does the same with Swipe.
     { name = "Druid - Bear Tank ALL-IN-ONE (no mods)", group = "bear", profile = "Single Target",
       title = "Bear Tank - Single Target", desc = "Primal Bite, Demoralizing Roar, Faerie Fire, Lacerate stacks.",
-      howto = "Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar and Faerie Fire kept up, otherwise Lacerate (stacks to 5). Press Maul yourself above 35 Rage; Barkskin and Frenzied Regeneration when damage spikes.",
+      howto = "Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar and Faerie Fire kept up, otherwise Lacerate (stacks to 5). Levelling without Lacerate? It uses Maul until you learn it. Press Maul yourself above 35 Rage; Barkskin and Frenzied Regeneration when damage spikes.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Lacerate", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
@@ -101,6 +104,7 @@ local PRESETS = {
         "/castsequence reset=target/30 Demoralizing Roar, null",
         "/castsequence reset=target/40 Faerie Fire, null",
         "/cast Lacerate",
+        "/cast [unlearned:Lacerate] Maul",
     } },
     -- Max Threat: the same, plus Maul queued on every press. Maul is off the global cooldown and
     -- spends Rage on your next swing, so use this only when you are taking heavy hits (plenty of
@@ -132,6 +136,7 @@ local PRESETS = {
         "/cast Primal Bite",
         "/castsequence reset=30 Demoralizing Roar, null",
         "/castsequence reset=combat/target Lacerate, Swipe, Swipe, Swipe",
+        "/cast [unlearned:Swipe] Maul",
     } },
     ------------------------------------------------------------------ BALANCE
     -- Balance guide: pull with Wrath, apply Insect Swarm and Moonfire, then one Wrath into two

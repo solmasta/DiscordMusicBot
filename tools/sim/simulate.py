@@ -84,11 +84,15 @@ def split_conditions(rest):
 
 
 def filter_known(lines, unlearned):
-    """Mirror of WF.filterKnown in the addon: drop unlearned spells before the macro is used."""
-    if not unlearned:
-        return lines
+    """Mirror of WF.filterKnown in the addon: drop unlearned spells before the macro is used, and
+    keep [unlearned:Spell] fallback lines only while that spell is not learned."""
     out = []
     for line in lines:
+        need = re.search(r"\[unlearned:([^\]]+)\]", line)
+        if need:
+            if need.group(1) not in unlearned:
+                continue
+            line = re.sub(r"\s+", " ", re.sub(r"\[unlearned:[^\]]+\]", "", line)).strip()
         m = re.match(r"/(castsequence|cast)\b\s*(.*)$", line.strip())
         if not m:
             out.append(line)
@@ -114,7 +118,8 @@ def filter_known(lines, unlearned):
 
 
 class Sim:
-    def __init__(self, preset, seconds=60.0, press=0.3, seed=1, trace=False, unlearned=()):
+    def __init__(self, preset, seconds=60.0, press=0.3, seed=1, trace=False, unlearned=(),
+                 pull_delay=0.0, swing_rage=5, hit_rage=6):
         self.p = dict(preset, lines=filter_known(preset["lines"], set(unlearned)))
         self.g = GROUPS.get(preset["group"], dict(cls="?", form=None, res="mana", dist="melee"))
         self.T, self.press, self.trace = seconds, press, trace
@@ -141,7 +146,8 @@ class Sim:
         self.busy = 0.0
         self.log = []
         self.next_swing = 0.0
-        self.next_hit = 1.0
+        self.next_hit = 1.0 + pull_delay   # the mob reaches you and starts hitting
+        self.swing_rage, self.hit_rage = swing_rage, hit_rage
         self.form_pops = 0
 
     # -- state helpers
@@ -251,6 +257,8 @@ class Sim:
             return self.fail(name, "must be behind")
         if "below20" in needs and self.hp() >= 0.2:
             return self.fail(name, "target above 20%")
+        if "melee_swing" in needs and self.procs.get("queued", 0) > t:
+            return self.fail(name, "already queued for the next swing")
         if "dodge" in needs and self.procs.get("dodge", 0) <= t:
             return self.fail(name, "needs a dodge")
         if "block" in needs and self.procs.get("block", 0) <= t:
@@ -310,6 +318,8 @@ class Sim:
             self.energy = min(100, self.energy + s["energy_gain"])
         if s.get("rage_gain"):
             self.rage = min(100, self.rage + s["rage_gain"])
+        if "melee_swing" in needs:
+            self.procs["queued"] = max(self.next_swing, t + 0.1)  # one per swing
         if "dodge" in needs:
             self.procs["dodge"] = 0
         if "block" in needs:
@@ -374,14 +384,20 @@ class Sim:
         return None
 
     def press_once(self):
-        did = []
+        did, tried = [], []
+        self._why = {}
         for i, line in enumerate(self.p["lines"]):
+            before = {k: dict(v) for k, v in self.fails.items()}
             r = self.run_line(i, line)
             if r and r[1]:
                 did.append(r[0])
+            elif r:
+                why = [w for w, n in self.fails.get(r[0], {}).items() if n > before.get(r[0], {}).get(w, 0)]
+                tried.append("%s (%s)" % (r[0], why[0] if why else "null step"))
         if self.trace:
             res = {"energy": "E%3d" % self.energy, "rage": "R%3d" % self.rage}.get(self.g["res"], "")
-            self.log.append("%5.1fs %s cp%d  %s" % (self.t, res, self.cp, ", ".join(did) or "-"))
+            self.log.append("%5.1fs %s cp%d  CAST: %-28s skipped: %s" % (self.t, res, self.cp, ", ".join(did) or "-",
+                                                                   "; ".join(tried)))
 
     def tick(self, dt):
         t = self.t
@@ -392,7 +408,7 @@ class Sim:
                 if t >= self.next_hit:
                     attackers = min(self.n_targets, 3)
                     self.next_hit = t + 2.0 / attackers
-                    self.rage = min(100.0, self.rage + 6)
+                    self.rage = min(100.0, self.rage + self.hit_rage)
                     blk = 0.8 if self.buffs.get("Shield Block", 0) > t else 0.35
                     if self.rng.random() < blk:
                         self.procs["block"] = t + 5
@@ -401,7 +417,7 @@ class Sim:
         if self.combat and t >= self.next_swing:
             self.next_swing = t + 2.5
             if self.g["res"] == "rage" and self.g.get("tank"):
-                self.rage = min(100.0, self.rage + 5)
+                self.rage = min(100.0, self.rage + self.swing_rage)
             if self.rng.random() < 0.06:
                 self.procs["dodge"] = t + 5
         if max(self.gcd_until, self.cast_until, self.channel_until) > t:
@@ -504,6 +520,9 @@ def main():
     ap.add_argument("--trace", action="store_true", help="print a press-by-press log")
     ap.add_argument("--unlearned", default="", help='comma-separated spells this character has not learned, '
                     'e.g. "Primal Bite,Enrage" (the addon leaves them out, and so does the simulation)')
+    ap.add_argument("--pull-delay", type=float, default=0.0, help="seconds before the mob starts hitting you")
+    ap.add_argument("--swing-rage", type=float, default=5, help="Rage from each of your own swings (tanks)")
+    ap.add_argument("--hit-rage", type=float, default=6, help="Rage from each hit you take (tanks)")
     ap.add_argument("--strict", action="store_true", help="exit 1 if any rotation has an ERROR")
     ap.add_argument("--report", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "REPORT.md"))
     a = ap.parse_args()
@@ -524,7 +543,8 @@ def main():
     for r in results:
         lines += [fmt(r, a.seconds), ""]
         if a.trace:
-            s = Sim(r["p"], a.seconds, a.press, seed=1, trace=True, unlearned=unl).run()
+            s = Sim(r["p"], a.seconds, a.press, seed=1, trace=True, unlearned=unl, pull_delay=a.pull_delay,
+                    swing_rage=a.swing_rage, hit_rage=a.hit_rage).run()
             lines += ["```"] + s.log + ["```", ""]
     text = "\n".join(lines)
     if not a.only and not unl:

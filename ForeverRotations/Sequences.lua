@@ -61,13 +61,28 @@ end
 local function knows(name)
     name = trim(name)
     if name == "" or name:lower() == "null" then return true end
+    local id
     if C_Spell and C_Spell.GetSpellInfo then
         local ok, info = pcall(C_Spell.GetSpellInfo, name)
-        if ok and info then return true end
+        if ok and info then id = info.spellID or true else return false end
+    elseif GetSpellInfo then
+        local ok, n, _, _, _, _, _, sid = pcall(GetSpellInfo, name)
+        if ok and n then id = sid or true else return false end
+    else
+        return true
     end
-    if GetSpellInfo then
-        local ok, n = pcall(GetSpellInfo, name)
-        return ok and n ~= nil
+    -- some clients answer a name lookup for spells you do not have: check the ID too
+    if type(id) == "number" then
+        local checks = { IsPlayerSpell, IsSpellKnown, C_SpellBook and C_SpellBook.IsSpellKnown }
+        local any = false
+        for _, fn in ipairs(checks) do
+            if type(fn) == "function" then
+                any = true
+                local ok, yes = pcall(fn, id)
+                if ok and yes then return true end
+            end
+        end
+        if any then return false end
     end
     return true
 end
@@ -85,7 +100,20 @@ local function splitCond(text)
     return cond, text
 end
 
+-- Levelling fallbacks: a line with [unlearned:Spell] is kept only while you have NOT learned
+-- that spell, and the marker is removed (the game would not understand it). Example:
+-- "/cast [unlearned:Lacerate] Maul" fills with Maul until Lacerate is learned.
+local function fallbackLine(line)
+    local need = line:match("%[unlearned:([^%]]+)%]")
+    if not need then return line end
+    if knows(need) then return nil end
+    line = line:gsub("%[unlearned:[^%]]+%]", ""):gsub("%s+", " ")
+    return trim(line:gsub("^(/%a+)%s*", "%1 "))
+end
+
 local function filterLine(line, unknown)
+    line = fallbackLine(line)
+    if not line then return nil end
     local cmd, rest = line:match("^(/%a+)%s*(.*)$")
     if not cmd then return line end
     cmd = cmd:lower()
@@ -131,7 +159,14 @@ function WF.filterKnown(text)
             if f:match("^/cast") then anyKnown = true end
         end
     end
-    if anySpell and not anyKnown then return text, {} end
+    if anySpell and not anyKnown then
+        -- spell data not loaded yet: keep the text, but never pass a fallback marker to the game
+        local raw = {}
+        for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+            if not line:find("[unlearned:", 1, true) then raw[#raw + 1] = line end
+        end
+        return table.concat(raw, "\n"), {}
+    end
     return table.concat(out, "\n"), unknown
 end
 
@@ -389,6 +424,7 @@ local function loadButton(b, p)
     b:Execute(("pre, post = %s, %s"):format(esc(pre), esc(post)))
     b:Execute(('fn = "%s"'):format(v.fn == "priority" and "priority" or "sequential"))
     b.wfPreset = p
+    b.wfSteps = steps
     resetButton(b)
     return true, nil, ctx, #steps, longest
 end
@@ -613,6 +649,13 @@ function WF.seqDiag()
     print(("  button: step=%s started=%s keydown=%s pendingup=%s"):format(tostring(btn:GetAttribute("step")),
         tostring(btn:GetAttribute("started")), tostring(btn:GetAttribute("kd")), tostring(btn:GetAttribute("pendingup"))))
     print("  last press macro text: " .. (btn:GetAttribute("macrotext") or "(none yet)"))
+    if btn.wfPreset then
+        local skipped = WF.unlearnedSpells(btn.wfPreset)
+        print("  skipped (not learned): " .. (#skipped > 0 and table.concat(skipped, ", ") or "none"))
+        for i, st in ipairs(btn.wfSteps or {}) do
+            print(("  loaded step %d: %s"):format(i, (st:gsub("\n", " | "))))
+        end
+    end
     for name, mname in pairs(db().slots or {}) do
         print(("  own macro '%s' -> %s, loaded version: %s"):format(mname, name, tostring(slotContext[name] or "not loaded")))
     end

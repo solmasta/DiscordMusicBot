@@ -160,6 +160,12 @@ macro automatically, so it never stalls on it; the window lists them under **How
 is rebuilt with it, out of combat. Spells on **cooldown** need nothing: a `/cast` on cooldown just
 fails and the next line runs.
 
+**Levelling fallbacks:** a rotation line written `/cast [unlearned:Lacerate] Maul` is used only
+while you have not learned Lacerate (the addon removes the marker before the game sees it). The
+bear tank rotations use this: Maul fills until you learn Lacerate, and the AoE rotation uses Maul
+until you learn Swipe, so a low-level bear never runs out of buttons. `/forever diag` prints the
+loaded macro and which spells are being skipped.
+
 ## Browse, use and customize rotations
 
 **Edit the macro right in the window:** click in the **Macro** box, change the lines, then press
