@@ -57,6 +57,111 @@ local function oneLine(t)
 end
 
 ----------------------------------------------------------------------
+-- Skip spells this character has not learned
+----------------------------------------------------------------------
+-- A line for a spell you have not learned yet (Primal Bite at a low level, a talent you did not
+-- take) can stall the whole macro, so unlearned spells are taken out of a rotation before it is
+-- loaded, and it is rebuilt as soon as you learn something. Spells on cooldown need nothing:
+-- a /cast on cooldown just fails and the next line runs.
+local function knows(name)
+    name = trim(name)
+    if name == "" or name:lower() == "null" then return true end
+    if C_Spell and C_Spell.GetSpellInfo then
+        local ok, info = pcall(C_Spell.GetSpellInfo, name)
+        if ok and info then return true end
+    end
+    if GetSpellInfo then
+        local ok, n = pcall(GetSpellInfo, name)
+        return ok and n ~= nil
+    end
+    return true
+end
+
+-- "[a][b] Name" -> "[a][b] ", "Name"
+local function splitCond(text)
+    local cond = ""
+    text = trim(text)
+    while text:sub(1, 1) == "[" do
+        local e = text:find("]", 1, true)
+        if not e then break end
+        cond = cond .. text:sub(1, e)
+        text = trim(text:sub(e + 1))
+    end
+    return cond, text
+end
+
+local function filterLine(line, unknown)
+    local cmd, rest = line:match("^(/%a+)%s*(.*)$")
+    if not cmd then return line end
+    cmd = cmd:lower()
+    if cmd == "/cast" then
+        local keep = {}
+        for clause in (rest .. ";"):gmatch("([^;]*);") do
+            local cond, name = splitCond(clause)
+            if name == "" or knows(name) then keep[#keep + 1] = (cond ~= "" and (cond .. " ") or "") .. name
+            else unknown[name] = true end
+        end
+        if #keep == 0 then return nil end
+        return "/cast " .. table.concat(keep, "; ")
+    elseif cmd == "/castsequence" then
+        local cond, body = splitCond(rest)
+        local reset = ""
+        local r, after = body:match("^(reset=%S+)%s+(.*)$")
+        if r then reset, body = r .. " ", after end
+        local list, real = {}, 0
+        for item in (body .. ","):gmatch("([^,]*),") do
+            item = trim(item)
+            if item ~= "" then
+                if item:lower() == "null" then list[#list + 1] = item
+                elseif knows(item) then list[#list + 1] = item; real = real + 1
+                else unknown[item] = true end
+            end
+        end
+        if real == 0 then return nil end
+        return "/castsequence " .. (cond ~= "" and (cond .. " ") or "") .. reset .. table.concat(list, ", ")
+    end
+    return line
+end
+
+-- Returns the text without unlearned spells, and a table of the names taken out. If none of
+-- the spells are known (spell data not loaded yet at login) the text is left as it is.
+function WF.filterKnown(text)
+    local unknown, out, anyKnown, anySpell = {}, {}, false, false
+    for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
+        local cmd = line:match("^%s*(/%a+)")
+        if cmd and (cmd:lower() == "/cast" or cmd:lower() == "/castsequence") then anySpell = true end
+        local f = filterLine(trim(line), unknown)
+        if f then
+            out[#out + 1] = f
+            if f:match("^/cast") then anyKnown = true end
+        end
+    end
+    if anySpell and not anyKnown then return text, {} end
+    return table.concat(out, "\n"), unknown
+end
+
+-- Names of the spells in a rotation this character has not learned (for the window).
+function WF.unlearnedSpells(p)
+    local names, seen = {}, {}
+    local seq = p.versions and p or nil
+    local texts = {}
+    if seq then
+        for _, v in pairs(seq.versions) do
+            for _, k in ipairs({ "keypress", "keyrelease", "pre", "post" }) do texts[#texts + 1] = normBlock(v[k]) end
+            for _, st in ipairs(v.steps or {}) do texts[#texts + 1] = normBlock(st) end
+        end
+    else
+        texts[1] = table.concat(p.lines or {}, "\n")
+    end
+    for _, t in ipairs(texts) do
+        local _, unk = WF.filterKnown(t)
+        for n in pairs(unk) do if not seen[n] then seen[n] = true; names[#names + 1] = n end end
+    end
+    table.sort(names)
+    return names
+end
+
+----------------------------------------------------------------------
 -- Sequences from built-in rotations and from the player's own
 ----------------------------------------------------------------------
 -- A built-in rotation is one macro, so it becomes a one-step sequence: same behaviour as before.
@@ -109,12 +214,14 @@ local function pickVersion(seq)
     end
 end
 
-local function compile(v)
-    local kp, kr = seg(v.keypress), seg(v.keyrelease)
-    local pre, post = seg(v.pre), seg(v.post)
+local function compile(v, onlyKnown)
+    local function f(t) return onlyKnown and (WF.filterKnown(t)) or t end
+    local function fseg(t) local b = f(normBlock(t)); return b ~= "" and (b .. "\n") or "" end
+    local kp, kr = fseg(v.keypress), fseg(v.keyrelease)
+    local pre, post = fseg(v.pre), fseg(v.post)
     local steps, longest = {}, 0
     for _, s in ipairs(v.steps or {}) do
-        local body = normBlock(s)
+        local body = f(normBlock(s))
         if body ~= "" then
             local text = kp .. body .. "\n" .. kr
             steps[#steps + 1] = text
@@ -277,7 +384,8 @@ local function loadButton(b, p)
     local seq = toSequence(p)
     local ctx, v = pickVersion(seq)
     if not v or not v.steps or #v.steps == 0 then return false, "this sequence has no steps." end
-    local steps, pre, post, longest = compile(v)
+    local steps, pre, post, longest = compile(v, true)
+    if #steps == 0 then steps, pre, post, longest = compile(v) end -- nothing learned: load it as written
     if longest > MAX then
         return false, ("a press can build %d characters; the limit is %d. Shorten the longest step."):format(longest, MAX)
     end

@@ -151,6 +151,15 @@ Not in any macro (press them yourself): Maul, Barkskin, Frenzied Regeneration, G
 Demoralizing Roar, Faerie Fire, Kick, Kidney Shot, Gouge, Vanish, Garrote, Cold Blood, Adrenaline Rush,
 trinkets, potions and Thistle Tea. The macros never change your form.
 
+## Spells you have not learned yet
+
+Rotations are built for level 60, but you can use them while levelling. Any spell your character
+has not learned yet (Primal Bite at a low level, a talent you did not take) is **left out** of the
+macro automatically, so it never stalls on it; the window lists them under **How to use** as
+"Skipped until you learn them". As soon as you learn one (level up, trainer, talents) the rotation
+is rebuilt with it, out of combat. Spells on **cooldown** need nothing: a `/cast` on cooldown just
+fails and the next line runs.
+
 ## Browse, use and customize rotations
 
 **Edit the macro right in the window:** click in the **Macro** box, change the lines, then press
@@ -238,6 +247,7 @@ cast. Spell numbers are Classic approximations, so it checks behaviour, not exac
 ```
 python3 tools/sim/simulate.py
 python3 tools/sim/simulate.py --only "Bear Tank" --trace
+python3 tools/sim/simulate.py --only "Bear Tank" --unlearned "Primal Bite"
 ```
 
 ## Slash commands

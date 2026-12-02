@@ -83,9 +83,39 @@ def split_conditions(rest):
     return groups, rest
 
 
+def filter_known(lines, unlearned):
+    """Mirror of WF.filterKnown in the addon: drop unlearned spells before the macro is used."""
+    if not unlearned:
+        return lines
+    out = []
+    for line in lines:
+        m = re.match(r"/(castsequence|cast)\b\s*(.*)$", line.strip())
+        if not m:
+            out.append(line)
+            continue
+        cmd, rest = m.group(1), m.group(2)
+        cond = re.match(r"((?:\[[^\]]*\])*)\s*(.*)$", rest)
+        conds, body = cond.group(1), cond.group(2)
+        if cmd == "cast":
+            if body.strip() in unlearned:
+                continue
+            out.append(line)
+        else:
+            reset = ""
+            mm = re.match(r"(reset=\S+)\s+(.*)$", body)
+            if mm:
+                reset, body = mm.group(1) + " ", mm.group(2)
+            items = [x.strip() for x in body.split(",") if x.strip()]
+            keep = [x for x in items if x.lower() == "null" or x not in unlearned]
+            if not [x for x in keep if x.lower() != "null"]:
+                continue
+            out.append("/castsequence " + (conds + " " if conds else "") + reset + ", ".join(keep))
+    return out
+
+
 class Sim:
-    def __init__(self, preset, seconds=60.0, press=0.3, seed=1, trace=False):
-        self.p = preset
+    def __init__(self, preset, seconds=60.0, press=0.3, seed=1, trace=False, unlearned=()):
+        self.p = dict(preset, lines=filter_known(preset["lines"], set(unlearned)))
         self.g = GROUPS.get(preset["group"], dict(cls="?", form=None, res="mana", dist="melee"))
         self.T, self.press, self.trace = seconds, press, trace
         self.rng = random.Random(seed)
@@ -399,8 +429,8 @@ def macro_len(p):
     return len("\n".join(p["lines"]))
 
 
-def analyse(p, seconds, press, seeds):
-    sims = [Sim(p, seconds, press, seed=s).run() for s in range(1, seeds + 1)]
+def analyse(p, seconds, press, seeds, unlearned=()):
+    sims = [Sim(p, seconds, press, seed=s, unlearned=unlearned).run() for s in range(1, seeds + 1)]
     first = sims[0]
     casts, fails, unc = {}, {}, {}
     for s in sims:
@@ -416,7 +446,7 @@ def analyse(p, seconds, press, seeds):
     if macro_len(p) > 255:
         errors.insert(0, "macro is %d characters (limit 255)" % macro_len(p))
     used = set()
-    for line in p["lines"]:
+    for line in first.p["lines"]:
         m = re.match(r"/(castsequence|cast)\b\s*(.*)$", line.strip())
         if not m:
             continue
@@ -472,6 +502,8 @@ def main():
     ap.add_argument("--press", type=float, default=0.3, help="seconds between presses (default 0.3)")
     ap.add_argument("--seeds", type=int, default=5, help="fights per rotation (random dodges/blocks)")
     ap.add_argument("--trace", action="store_true", help="print a press-by-press log")
+    ap.add_argument("--unlearned", default="", help='comma-separated spells this character has not learned, '
+                    'e.g. "Primal Bite,Enrage" (the addon leaves them out, and so does the simulation)')
     ap.add_argument("--strict", action="store_true", help="exit 1 if any rotation has an ERROR")
     ap.add_argument("--report", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "REPORT.md"))
     a = ap.parse_args()
@@ -481,7 +513,8 @@ def main():
     if not presets:
         print("no rotations match")
         return 1
-    results = [analyse(p, a.seconds, a.press, a.seeds) for p in presets]
+    unl = [x.strip() for x in a.unlearned.split(",") if x.strip()]
+    results = [analyse(p, a.seconds, a.press, a.seeds, unl) for p in presets]
     total_err = sum(len(r["errors"]) for r in results)
     total_warn = sum(len(r["warnings"]) for r in results)
     lines = ["# Forever Rotations simulation", "",
@@ -491,10 +524,10 @@ def main():
     for r in results:
         lines += [fmt(r, a.seconds), ""]
         if a.trace:
-            s = Sim(r["p"], a.seconds, a.press, seed=1, trace=True).run()
+            s = Sim(r["p"], a.seconds, a.press, seed=1, trace=True, unlearned=unl).run()
             lines += ["```"] + s.log + ["```", ""]
     text = "\n".join(lines)
-    if not a.only:
+    if not a.only and not unl:
         with open(a.report, "w", encoding="utf-8") as f:
             f.write(text + "\n")
     print(text)

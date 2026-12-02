@@ -109,7 +109,9 @@ local function refreshUI()
                 "Each press runs the next step even if nothing casts: press about once per global cooldown (1 to 1.5 seconds)."
                 or "Tap fast, about every 0.25 to 0.5 seconds."
         end
-        howText:SetText((selected.howto or (selected.custom and
+        local skipped = (mine(selected) and WF.unlearnedSpells) and WF.unlearnedSpells(selected) or {}
+        howText:SetText((#skipped > 0 and ("|cffff9933Skipped until you learn them:|r " .. table.concat(skipped, ", ") .. "\n") or "")
+            .. (selected.howto or (selected.custom and
             "Your own rotation: each press runs the next step. Change it with Customize."
             or "Press it every time it is ready.")) .. "\n|cffffd100Speed:|r " .. (speed or "Tap fast, about every 0.25 to 0.5 seconds."))
     end

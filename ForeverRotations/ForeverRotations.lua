@@ -686,9 +686,11 @@ end
 local function build(p)
     -- No #showtooltip line: for a spell this character has not learned it shows the "?" icon
     -- on the action bar. The macro's own icon (set in applyPreset) is used instead.
+    -- Spells this character has not learned are left out (WF.filterKnown, Sequences.lua).
     local body = {}
     for _, l in ipairs(p.lines) do body[#body + 1] = l end
     local text = table.concat(body, "\n")
+    if WF.filterKnown then text = (WF.filterKnown(text)) end
     return text
 end
 
@@ -1060,6 +1062,57 @@ SlashCmdList.FOREVERROTATIONS = function(input)
         if p then applyPreset(p, true) else say("no preset matches '" .. input .. "'; try /forever list") end
     end
 end
+
+-- When you learn a spell (level up, trainer, talents), rebuild the rotations so the new spell is
+-- used; spells you do not have are left out. Shapeshifting also fires SPELLS_CHANGED, so this only
+-- rebuilds when the set of learned spells in your rotations actually changed.
+local knownSig, knownPending
+local function knownSignature()
+    local parts = {}
+    for _, p in ipairs(WF.allPresets and WF.allPresets() or PRESETS) do
+        if p.name == ForeverRotationsDB.last or (ForeverRotationsDB.slots and ForeverRotationsDB.slots[p.name]) then
+            parts[#parts + 1] = p.name .. "=" .. table.concat(WF.unlearnedSpells and WF.unlearnedSpells(p) or {}, ",")
+        end
+    end
+    table.sort(parts)
+    return table.concat(parts, ";")
+end
+
+function WF.refreshKnown(force)
+    if not WF.supported or not ForeverRotationsDB then return end
+    if InCombatLockdown() then knownPending = true return end
+    knownPending = nil
+    local sig = knownSignature()
+    if not force and sig == knownSig then return end
+    local first = knownSig == nil
+    knownSig = sig
+    if first and not force then return end -- login: the normal login load already uses what you know
+    if WF.engineGSE and WF.engineGSE() then
+        if WF.seqEnsureLoaded then WF.seqEnsureLoaded(true) end
+    else
+        local idx = GetMacroIndexByName(MACRO_NAME)
+        if idx ~= 0 then
+            local _, _, body = GetMacroInfo(idx)
+            for _, p in ipairs(WF.allPresets()) do
+                if p.name == ForeverRotationsDB.last and not p.versions and body == ForeverRotationsDB.lastText
+                    and build(p) ~= body then
+                    applyPreset(p, false, true)
+                end
+            end
+        end
+    end
+    if WF.refreshSlotMacros then WF.refreshSlotMacros() end
+    if WF.refreshUI then WF.refreshUI() end
+end
+
+local kf = CreateFrame("Frame")
+kf:RegisterEvent("SPELLS_CHANGED")
+kf:RegisterEvent("LEARNED_SPELL_IN_TAB")
+kf:RegisterEvent("PLAYER_REGEN_ENABLED")
+kf:SetScript("OnEvent", function(_, event)
+    if event == "PLAYER_REGEN_ENABLED" and not knownPending then return end
+    WF.refreshKnown()
+end)
 
 local f = CreateFrame("Frame")
 f:RegisterEvent("ADDON_LOADED")
