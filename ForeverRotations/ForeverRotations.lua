@@ -91,23 +91,27 @@ local PRESETS = {
     -- broke the Single Target rotation while the AoE one, without Faerie Fire, kept working.)
     -- Maul is left out here (the guide: only with spare Rage, never at the cost of Primal Bite; a
     -- macro cannot read Rage). The Max Threat rotation adds it for heavy-hitting pulls.
+    -- 4.37: Lacerate is now pressed inside a sequence (Lacerate, Swipe), the same way the
+    -- AoE rotation does it, which works in game where the plain "/cast Lacerate" line did not.
+    -- The macro icon is Bear Form: an action-bar icon for these macros is fixed, it never shows
+    -- which spell is being cast (the old Lacerate icon looked "stuck").
     -- Swipe after Lacerate (4.35): if Lacerate cannot be cast (at 5 stacks, if Forever does not
     -- allow refreshing a full stack; not enough Rage; not learned yet) the press falls through to
     -- Swipe instead of doing nothing. Before the 4.35 fix the Single Target rotation stopped once
     -- Lacerate was at 5 stacks while AoE (Lacerate + Swipe) kept going. When Lacerate can be cast it
     -- uses the global cooldown and Swipe is skipped, so nothing changes. Maul until Swipe is learned.
     { name = "Druid - Bear Tank ALL-IN-ONE (no mods)", group = "bear", profile = "Single Target",
-      title = "Bear Tank - Single Target", desc = "Primal Bite, Demoralizing Roar, Faerie Fire, Lacerate stacks.",
-      howto = "Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar and Faerie Fire kept up, otherwise Lacerate (stacks to 5), and Swipe whenever Lacerate cannot be cast (Maul before you learn Swipe). Press Maul yourself above 35 Rage; Barkskin and Frenzied Regeneration when damage spikes.",
+      title = "Bear Tank - Single Target", desc = "Primal Bite, Demoralizing Roar, Faerie Fire, Lacerate + Swipe.",
+      howto = "Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar and Faerie Fire kept up, otherwise Lacerate and Swipe in turn, and Swipe whenever Lacerate cannot be cast or is not learned (Maul before you learn Swipe). The bar icon is a fixed picture: it does not show which spell is casting. Press Maul yourself above 35 Rage; Barkskin and Frenzied Regeneration when damage spikes.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
-      icon = "Lacerate", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" }, lines = {
+      icon = "Bear Form", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [nocombat] Enrage",
         "/startattack",
         "/cast Primal Bite",
-        "/castsequence reset=target/30 Demoralizing Roar, null",
-        "/castsequence reset=target/40 Faerie Fire (Feral)(), null",
-        "/cast Lacerate",
+        "/castsequence reset=30 Demoralizing Roar, null",
+        "/castsequence reset=40 Faerie Fire (Feral)(), null",
+        "/castsequence reset=combat/target Lacerate, Swipe|Maul",
         "/cast Swipe|Maul",
     } },
     -- Max Threat: the same, plus Maul queued on every press. Maul is off the global cooldown and
@@ -122,9 +126,9 @@ local PRESETS = {
         "/cast [nocombat] Enrage",
         "/startattack",
         "/cast Primal Bite",
-        "/castsequence reset=target/30 Demoralizing Roar, null",
-        "/castsequence reset=target/40 Faerie Fire (Feral)(), null",
-        "/cast Lacerate",
+        "/castsequence reset=30 Demoralizing Roar, null",
+        "/castsequence reset=40 Faerie Fire (Feral)(), null",
+        "/castsequence reset=combat/target Lacerate, Swipe",
         "/cast Swipe",
         "/cast Maul",
     } },
@@ -841,7 +845,7 @@ local SPELL_ICONS = {
     ["Shred"] = "Spell_Shadow_VampiricAura", ["Claw"] = "Ability_Druid_Rake",
     ["Ferocious Bite"] = "Ability_Druid_FerociousBite", ["Maul"] = "Ability_Druid_Maul",
     ["Swipe"] = "INV_Misc_MonsterClaw_03", ["Lacerate"] = "Ability_Druid_Lacerate",
-    ["Growl"] = "Ability_Physical_Taunt", ["Enrage"] = "Ability_Druid_Enrage", ["Demoralizing Roar"] = "Ability_Druid_DemoralizingRoar",
+    ["Growl"] = "Ability_Physical_Taunt", ["Enrage"] = "Ability_Druid_Enrage", ["Bear Form"] = "Ability_Racial_BearForm", ["Demoralizing Roar"] = "Ability_Druid_DemoralizingRoar",
     ["Wrath"] = "Spell_Nature_AbolishMagic", ["Starfire"] = "Spell_Arcane_StarFire",
     ["Moonfire"] = "Spell_Nature_StarFall", ["Insect Swarm"] = "Spell_Nature_InsectSwarm",
     ["Hurricane"] = "Spell_Nature_Cyclone", ["Faerie Fire"] = "Spell_Nature_FaerieFire", ["Faerie Fire (Feral)"] = "Spell_Nature_FaerieFire", ["Shifting Power"] = "Ability_Druid_CatForm",
