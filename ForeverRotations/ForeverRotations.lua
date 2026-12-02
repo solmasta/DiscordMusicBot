@@ -1210,13 +1210,14 @@ end
 
 function WF.refreshKnown(force)
     if not WF.supported or not ForeverRotationsDB then return end
+    if WF.invalidateSpellbook then WF.invalidateSpellbook() end -- re-read what you have learned
     if InCombatLockdown() then knownPending = true return end
     knownPending = nil
     local sig = knownSignature()
     if not force and sig == knownSig then return end
-    local first = knownSig == nil
     knownSig = sig
-    if first and not force then return end -- login: the normal login load already uses what you know
+    -- also on the first check after login: the login load may have run before the spellbook could
+    -- be read, so rebuild once with what you really know
     if WF.engineGSE and WF.engineGSE() then
         if WF.seqEnsureLoaded then WF.seqEnsureLoaded(true) end
     else

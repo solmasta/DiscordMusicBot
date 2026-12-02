@@ -159,8 +159,8 @@ trinkets, potions and Thistle Tea. The macros never change your form.
 
 ## Spells you have not learned yet
 
-Rotations are built for level 60, but you can use them while levelling. Any spell your character
-has not learned yet (Primal Bite at a low level, a talent you did not take) is **left out** of the
+Rotations are built for level 60, but you can use them while levelling. Any spell that is not in
+your **spellbook** yet (read from the spellbook itself, so spells you have not learned never count) (Primal Bite at a low level, a talent you did not take) is **left out** of the
 macro automatically, so it never stalls on it; the window lists them under **How to use** as
 "Skipped until you learn them". As soon as you learn one (level up, trainer, talents) the rotation
 is rebuilt with it, out of combat. Spells on **cooldown** need nothing: a `/cast` on cooldown just

@@ -58,12 +58,88 @@ end
 -- take) can stall the whole macro, so unlearned spells are taken out of a rotation before it is
 -- loaded, and it is rebuilt as soon as you learn something. Spells on cooldown need nothing:
 -- a /cast on cooldown just fails and the next line runs.
+-- What this character has learned, read from the spellbook itself. Asking the game about a spell
+-- by name is not enough: some clients answer for spells you have not learned yet (4.35: Lacerate
+-- at a low level), so the rotation kept a spell you did not have and stopped on it. Spells the
+-- spellbook lists as "not learned yet" (future spells) do not count.
+local book, bookCount -- name -> true; nil = not read yet / needs re-reading
+
+local function readBook()
+    local names, n = {}, 0
+    local function add(name, isFuture)
+        if name and not isFuture then
+            if not names[name] then n = n + 1 end
+            names[name] = true
+        end
+    end
+    -- newer clients
+    if C_SpellBook and C_SpellBook.GetNumSpellBookSkillLines and C_SpellBook.GetSpellBookItemInfo then
+        local okN, lines = pcall(C_SpellBook.GetNumSpellBookSkillLines)
+        local bank = Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Player
+        local future = Enum and Enum.SpellBookItemType and Enum.SpellBookItemType.FutureSpell
+        if okN and lines and bank then
+            for i = 1, lines do
+                local okL, info = pcall(C_SpellBook.GetSpellBookSkillLineInfo, i)
+                if okL and info then
+                    local first = (info.itemIndexOffset or 0) + 1
+                    for idx = first, first + (info.numSpellBookItems or 0) - 1 do
+                        local okI, item = pcall(C_SpellBook.GetSpellBookItemInfo, idx, bank)
+                        if okI and item then add(item.name, future and item.itemType == future) end
+                    end
+                end
+            end
+        end
+    end
+    -- classic clients
+    if n == 0 and GetNumSpellTabs and GetSpellTabInfo then
+        local okT, tabs = pcall(GetNumSpellTabs)
+        local bookType = BOOKTYPE_SPELL or "spell"
+        for t = 1, (okT and tabs) or 0 do
+            local okI, _, _, offset, count = pcall(GetSpellTabInfo, t)
+            if okI and offset and count then
+                for idx = offset + 1, offset + count do
+                    local name
+                    if GetSpellBookItemName then
+                        local okN, nm = pcall(GetSpellBookItemName, idx, bookType)
+                        if okN then name = nm end
+                    end
+                    if not name and GetSpellName then
+                        local okN, nm = pcall(GetSpellName, idx, bookType)
+                        if okN then name = nm end
+                    end
+                    local isFuture = false
+                    if GetSpellBookItemInfo then
+                        local okS, kind = pcall(GetSpellBookItemInfo, idx, bookType)
+                        isFuture = okS and kind == "FUTURESPELL"
+                    end
+                    add(name, isFuture)
+                end
+            end
+        end
+    end
+    return names, n
+end
+
+-- Forget the cached spellbook (learning a spell, talents, login); read again on the next check.
+function WF.invalidateSpellbook() book, bookCount = nil, nil end
+
+-- Number of spells read from the spellbook (for /forever diag); 0 = could not read it.
+function WF.spellbookCount()
+    if not book then book, bookCount = readBook() end
+    return bookCount or 0
+end
+
 local function knows(name)
     name = trim(name)
     if name == "" or name:lower() == "null" then return true end
     -- "Faerie Fire (Feral)()": the trailing () is how Classic macros spell a name that contains
     -- brackets (otherwise "(Feral)" is read as a rank). Look the spell up without it.
     name = name:gsub("%(%)$", "")
+    if not book then book, bookCount = readBook() end
+    if bookCount and bookCount > 0 then
+        return book[name] == true
+    end
+    book = nil -- spellbook not readable yet (very early at login): ask the game by name instead
     local id
     if C_Spell and C_Spell.GetSpellInfo then
         local ok, info = pcall(C_Spell.GetSpellInfo, name)
@@ -74,7 +150,6 @@ local function knows(name)
     else
         return true
     end
-    -- some clients answer a name lookup for spells you do not have: check the ID too
     if type(id) == "number" then
         local checks = { IsPlayerSpell, IsSpellKnown, C_SpellBook and C_SpellBook.IsSpellKnown }
         local any = false
@@ -675,6 +750,7 @@ function WF.seqDiag()
     if btn.wfPreset then
         local skipped = WF.unlearnedSpells(btn.wfPreset)
         print("  skipped (not learned): " .. (#skipped > 0 and table.concat(skipped, ", ") or "none"))
+        print("  spells read from your spellbook: " .. WF.spellbookCount())
         for i, st in ipairs(btn.wfSteps or {}) do
             print(("  loaded step %d: %s"):format(i, (st:gsub("\n", " | "))))
         end
