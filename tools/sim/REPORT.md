@@ -25,10 +25,10 @@ cat, Multi-Target, 64 characters. no errors
 - uptime: Rake 38%
 
 ### Druid - Bear Tank ALL-IN-ONE (no mods)
-bear, Single Target, 251 characters. no errors
-- casts per minute: Primal Bite 8.0, Lacerate 5.0, Swipe 4.0, Faerie Fire (Feral) 2.0, Demoralizing Roar 2.0
-- busy (global cooldown / casting / channelling): 51%
-- uptime: Lacerate 87%, Demoralizing Roar 95%, Faerie Fire (Feral) 98%
+bear, Single Target, 237 characters. no errors
+- casts per minute: Primal Bite 7.0, Lacerate 4.0, Swipe 3.0, Maul 3.0, Faerie Fire (Feral) 2.0, Demoralizing Roar 2.0
+- busy (global cooldown / casting / channelling): 46%
+- uptime: Lacerate 78%, Demoralizing Roar 64%, Faerie Fire (Feral) 98%
 
 ### Druid - Bear Tank MAX THREAT
 bear, Single Target, 253 characters. no errors
