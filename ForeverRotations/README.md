@@ -250,6 +250,11 @@ python3 tools/sim/simulate.py --only "Bear Tank" --trace
 python3 tools/sim/simulate.py --only "Bear Tank" --unlearned "Primal Bite"
 ```
 
+## Version
+
+The installed version shows in the window title and footer, the minimap button tooltip, the chat
+line when you log in, and with `/forever version`.
+
 ## Slash commands
 
 `/forever` (or `/wf`) opens the window. Also: `list`, `<number or name>`, `macro`, `show`,

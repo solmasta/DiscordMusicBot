@@ -6,6 +6,14 @@ local _, WF = ...
 local MACRO_NAME = "WFRotation"
 local MAX = 255 -- the game cuts macros at 255 characters
 
+-- Version from the .toc file, so it is only ever written in one place.
+local function getVersion()
+    local fn = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+    local ok, v = pcall(fn, "ForeverRotations", "Version")
+    return (ok and v) or "?"
+end
+WF.version = getVersion()
+
 local function say(msg) print("|cff33ccffForever Rotations|r: " .. msg) end
 
 -- Presets: each is a list of macro lines. castsequence advances only when the
@@ -999,6 +1007,7 @@ local function help()
     print("  minimap              - show/hide the minimap button")
     print("  fast [off]           - quicker cycles: cast on key down + 400 ms spell queue")
     print("  bleeds [on|off]      - show/hide the debuff / Slice and Dice timers")
+    print("  version              - show the installed version")
     print("  bind <key> / unbind  - bind a key to the rotation (works in every form)")
     print("  engine gse|macro     - GSE-style sequences (default) or a plain macro")
     print("  debug / diag         - print each press / print the engine state")
@@ -1030,6 +1039,8 @@ SlashCmdList.FOREVERROTATIONS = function(input)
         say("minimap button " .. (ForeverRotationsDB.minimapHidden and "hidden" or "shown") .. ".")
     elseif lc == "fast" then
         setFast(rest ~= "off")
+    elseif lc == "version" then
+        say("version " .. WF.version .. ".")
     elseif lc == "bleeds" then
         if WF.toggleBleeds then WF.toggleBleeds(rest == "on" and true or (rest == "off" and false or nil)) end
         say("bleed timers " .. ((WF.bleedsShown and WF.bleedsShown()) and "shown (drag to move)" or "hidden") .. ".")
@@ -1123,7 +1134,7 @@ f:SetScript("OnEvent", function(_, event, name)
         if not WF.supported then return end -- Druid / Rogue only: no minimap button, timers or chat line
         if WF.initUI then WF.initUI() end
         if WF.initBleeds then WF.initBleeds() end
-        say("loaded. Click the minimap button or type /forever.")
+        say("v" .. WF.version .. " loaded. Click the minimap button or type /forever.")
     elseif not WF.supported then
         return
     elseif event == "PLAYER_ENTERING_WORLD" and ForeverRotationsDB and ForeverRotationsDB.fast

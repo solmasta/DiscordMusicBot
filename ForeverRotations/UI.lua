@@ -613,7 +613,7 @@ local function buildWindow()
     win:SetScript("OnMouseDown", onMouseDown)
     win:SetScript("OnHide", function() if capturing then stopCapture() end end)
     tinsert(UISpecialFrames, "ForeverRotationsUI")
-    win.TitleText:SetText("Forever Rotations")
+    win.TitleText:SetText("Forever Rotations  |cffaaaaaav" .. (WF.version or "?") .. "|r")
 
     -- header card
     local card = win:CreateTexture(nil, "BACKGROUND")
@@ -772,7 +772,7 @@ local function buildWindow()
 
     local foot = win:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     foot:SetPoint("BOTTOMLEFT", 16, 10); foot:SetWidth(368); foot:SetJustifyH("LEFT"); foot:SetWordWrap(false)
-    foot:SetText("Shift into your form yourself; the macro never changes form.")
+    foot:SetText("v" .. (WF.version or "?") .. "  -  Shift into your form yourself; the macro never changes form.")
 
     win:Hide()
     -- start on the rotation already on the macro, else the first (Uptime) - without re-applying
@@ -836,7 +836,7 @@ local function buildMinimap()
     end)
     mm:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-        GameTooltip:AddLine("Forever Rotations")
+        GameTooltip:AddLine("Forever Rotations |cffaaaaaav" .. (WF.version or "?") .. "|r")
         local name = "none chosen"
         for _, p in ipairs(WF.presets) do if p.name == db().last then name = p.title or p.name end end
         GameTooltip:AddLine("Rotation: " .. name, 1, 1, 1)
