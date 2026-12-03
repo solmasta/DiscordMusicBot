@@ -832,7 +832,8 @@ end
 function WF.minimapInfo()
     if not mm then WF.say("minimap button was not created.") return end
     local x, y = mm:GetCenter()
-    local mx, my = Minimap and Minimap:GetCenter()
+    local mx, my
+    if Minimap then mx, my = Minimap:GetCenter() end
     WF.say(("button: shown=%s visible=%s alpha=%.2f center=%s,%s size=%dx%d strata=%s level=%d free=%s"):format(
         tostring(mm:IsShown()), tostring(mm:IsVisible()), mm:GetEffectiveAlpha() or -1, tostring(x and math.floor(x)),
         tostring(y and math.floor(y)), mm:GetWidth(), mm:GetHeight(), mm:GetFrameStrata(), mm:GetFrameLevel(),
