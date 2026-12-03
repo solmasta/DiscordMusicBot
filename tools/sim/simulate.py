@@ -136,9 +136,11 @@ class Sim:
         self.g = GROUPS.get(preset["group"], dict(cls="?", form=None, res="mana", dist="melee"))
         self.T, self.press, self.trace = seconds, press, trace
         self.rng = random.Random(seed)
+        self.seed_n = seed
         aoe = preset["profile"].lower() in ("aoe", "multi-target")
         self.n_targets = 4 if aoe else 1
         self.behind = "BEHIND" in preset["name"].upper()
+        self.anywhere = "ANYWHERE" in preset["name"].upper()  # moves behind / in front every 10 s
         self.weave = "WEAVE" in preset["name"].upper()
         self.t = 0.0
         self.form = self.g["form"]
@@ -160,7 +162,8 @@ class Sim:
         self.next_swing = 0.0
         self.damage = self.threat = 0.0
         self.dot_rate = {}   # debuff name -> damage per second per stack (primary target)
-        self.stealth = self.g.get("form") == "cat"  # cats start a pull from Prowl
+        self.stealth = self.g.get("form") == "cat" and not self.anywhere  # cats start from Prowl
+        # (Front or Behind starts out of Prowl: the macro casts Prowl itself)
         self.next_hit = 1.0 + pull_delay   # the mob reaches you and starts hitting
         self.swing_rage, self.hit_rage = swing_rage, hit_rage
         self.stack_cap_blocks = stack_cap_blocks  # model: a stacking debuff at max stacks cannot be recast
@@ -264,7 +267,7 @@ class Sim:
         needs = s.get("needs", set())
         harmful = name not in ("Battle Shout", "Shield Block", "Rapid Fire", "Bestial Wrath", "Blade Flurry",
                                "Seal of Command", "Seal of Righteousness", "Seal of Fury", "Holy Shield", "Divine Favor",
-                               "Magma Totem", "Strength of Earth Totem", "Windfury Totem", "Fire Nova", "Amplify Curse",
+                               "Magma Totem", "Strength of Earth Totem", "Windfury Totem", "Fire Nova", "Prowl", "Amplify Curse",
                                "Enrage", "Sweeping Strikes", "Shifting Power", "Summon Hawk", "Slice and Dice",
                                "Hellfire", "Consecration", "Demoralizing Roar", "Demoralizing Shout",
                                "Thunder Clap", "Whirlwind", "Immolation Trap",
@@ -276,6 +279,9 @@ class Sim:
             return self.fail(name, "out of range")
         if rng == "ranged" and self.dist() == "melee" and self.g["cls"] == "HUNTER":
             return self.fail(name, "too close")
+        if self.anywhere:
+            # alternate every 10 s; odd fights start behind, even fights start in front
+            self.behind = (int(t / 10) + self.seed_n) % 2 == 1
         if "behind" in needs and not self.behind:
             return self.fail(name, "must be behind")
         if "below20" in needs and self.hp() >= 0.2:
@@ -337,7 +343,9 @@ class Sim:
             total = pot.get("dot", 0) + pot.get("dot_per_cp", 0) * cp_now
             if total and s.get("debuff"):
                 self.dot_rate[name] = total / s["debuff"][0]
-        if self.stealth and name not in ("Prowl",):
+        if s.get("stealth"):
+            self.stealth = True
+        elif self.stealth:
             self.stealth = False
         if s.get("cp"):
             self.cp = min(5, self.cp + s["cp"])

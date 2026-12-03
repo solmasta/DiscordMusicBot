@@ -1,6 +1,6 @@
 # All classes: scenario sweep
 
-**43 rotations x 4 scenarios, 0 FAIL.**
+**44 rotations x 4 scenarios, 0 FAIL.**
 Every rotation in four scenarios (see tools/sim/allclasses.py). FAIL = an ERROR, or idle for 20+ seconds in a row (stuck). Notes list idle stretches of 6-20 s.
 
 ### Druid - Feral Cat ALL-IN-ONE (no mods)
@@ -14,6 +14,12 @@ Every rotation in four scenarios (see tools/sim/allclasses.py). FAIL = an ERROR,
 - **fresh pull** ok: Shred 9, Shifting Power 8, Rake 7, Rip 3, Faerie Fire (Feral) 2, Ravage 1; uptime Rake 86%, Rip 48%, Faerie Fire (Feral) 95%
 - **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Claw 9, Rake 7, Ravage 1; uptime Rake 88%, Rip 0%, Faerie Fire (Feral) 0%
 - **no refresh at max stacks** ok: Shred 9, Shifting Power 8, Rake 7, Rip 3, Faerie Fire (Feral) 2, Ravage 1; uptime Rake 86%, Rip 48%, Faerie Fire (Feral) 95%
+
+### Druid - Feral Cat ANYWHERE
+- **max level** ok: Claw 11, Shifting Power 7, Rake 5, Shred 4, Rip 3, Prowl 1, Ravage 1; uptime Rake 71%, Rip 46%
+- **fresh pull** ok: Claw 11, Shifting Power 7, Rake 5, Shred 4, Rip 3, Prowl 1, Ravage 1; uptime Rake 71%, Rip 46%
+- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Rake 19, Prowl 1, Ravage 1; uptime Rake 99%, Rip 0%
+- **no refresh at max stacks** ok: Claw 11, Shifting Power 7, Rake 5, Shred 4, Rip 3, Prowl 1, Ravage 1; uptime Rake 71%, Rip 46%
 
 ### Druid - Feral Cat LEVELLING
 - **max level** ok: Claw 16, Shifting Power 8, Rake 4, Ferocious Bite 3, Faerie Fire (Feral) 2, Pounce 1; uptime Rake 60%, Faerie Fire (Feral) 95%

@@ -31,6 +31,7 @@ sp("Shred", res="energy", cost=60, cp=1, range="melee", forms={CAT}, needs={"beh
 sp("Rip", res="energy", cost=30, finisher=True, debuff=(12, 1), range="melee", forms={CAT})
 sp("Ferocious Bite", res="energy", cost=35, finisher=True, range="melee", forms={CAT})
 sp("Pounce", res="energy", cost=50, cp=1, debuff=(18, 1), range="melee", forms={CAT}, needs={"stealth"})
+sp("Prowl", gcd=False, cd=10, forms={CAT}, stealth=True)
 sp("Ravage", res="energy", cost=60, cp=1, range="melee", forms={CAT}, needs={"stealth", "behind"})
 sp("Shifting Power", cd=8, energy_gain=40, forms={CAT})
 sp("Faerie Fire", debuff=(40, 1), caster=True)  # caster version: shifts you out of Cat/Bear Form

@@ -68,6 +68,29 @@ local PRESETS = {
         "/castsequence reset=target/40 Faerie Fire (Feral)(), null",
         "/castsequence reset=combat/target Rake, Shred|Claw, Shred|Claw, Rake, Shred|Claw, Rip",
     } },
+    -- FRONT OR BEHIND (4.41, on request): one button for wherever you stand. Prowl when out of
+    -- combat and not already prowling ([nostealth] so it never toggles Prowl off), Ravage from
+    -- Prowl when behind (from the front it cannot cast and the loops open with Rake), /startattack
+    -- only once out of stealth. Then two loops side by side: the Shred loop only casts when you are
+    -- behind (Shred needs it); when it cannot, the press falls through to the Claw loop (which
+    -- starts with Claw, so Rake is not cast twice). Each loop ends in Rip after five combo points
+    -- of its own builders. Shifting Power is last: it fires when neither loop can cast, i.e. when
+    -- you are short on Energy (the guide: use it when no Energy is wasted), and never in Prowl
+    -- before the opener. Faerie
+    -- Fire (Feral) and Pounce are left out to fit the 255-character limit.
+    { name = "Druid - Feral Cat ANYWHERE", group = "cat", profile = "Single Target",
+      title = "Feral Cat - Front or Behind", desc = "Prowl, Ravage, then Shred from behind or Claw from the front, Rip.",
+      howto = "Cat Form, one target, any position. Out of combat it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, otherwise it opens with Rake. Then Shred whenever you are behind and Claw when you are not, Rake kept up and Rip at 5 combo points, Shifting Power when you are short on Energy. Faerie Fire (Feral) is not in this one.",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loops only move on when a spell actually casts.",
+      icon = "Prowl", track = { "Rake", "Rip" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/cast [nocombat,nostealth] Prowl",
+        "/cast [stealth] Ravage",
+        "/startattack [nostealth]",
+        "/castsequence reset=target Rake, Shred, Shred, Rake, Shred, Rip",
+        "/castsequence reset=target Claw, Claw, Rake, Claw, Claw, Rip",
+        "/cast Shifting Power",
+    } },
     -- LEVELLING (4.40): quest mobs die in ~20 s, before Rip's bleed has done its damage, so the
     -- finisher is Ferocious Bite (Rip until you learn Bite at 32). Pounce from Prowl, Rake once per
     -- loop, four Claws, finisher. In the simulator it beats the bleed loop on 20 s fights from 32.
@@ -876,7 +899,7 @@ end
 local SPELL_ICONS = {
     ["Rake"] = "Ability_Druid_Disembowel", ["Rip"] = "Ability_GhoulFrenzy",
     ["Shred"] = "Spell_Shadow_VampiricAura", ["Claw"] = "Ability_Druid_Rake",
-    ["Ferocious Bite"] = "Ability_Druid_FerociousBite", ["Maul"] = "Ability_Druid_Maul",
+    ["Ferocious Bite"] = "Ability_Druid_FerociousBite", ["Prowl"] = "Ability_Ambush", ["Ravage"] = "Ability_Druid_Ravage", ["Pounce"] = "Ability_Druid_SupriseAttack", ["Maul"] = "Ability_Druid_Maul",
     ["Swipe"] = "INV_Misc_MonsterClaw_03", ["Lacerate"] = "Ability_Druid_Lacerate",
     ["Growl"] = "Ability_Physical_Taunt", ["Enrage"] = "Ability_Druid_Enrage", ["Bear Form"] = "Ability_Racial_BearForm", ["Demoralizing Roar"] = "Ability_Druid_DemoralizingRoar",
     ["Wrath"] = "Spell_Nature_AbolishMagic", ["Starfire"] = "Spell_Arcane_StarFire",
@@ -987,7 +1010,7 @@ end
 local SHORT = {
     { "Single Target", "ST" }, { "Multi%-Target", "Multi" }, { "AoE %(Blade Flurry%)", "AoE" },
     { "Feral Cat", "Cat" }, { "Bear Tank", "Bear" }, { "Balance", "Bal" }, { "Assassination", "Assn" },
-    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Paladin Tank", "PalTank" }, { "Enhancement", "Enh" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Destruction", "Destro" }, { "Rain of Fire", "RoF" }, { "Max Threat", "Threat" }, { "Shockadin %- All%-in%-One", "Shockadin" },
+    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Paladin Tank", "PalTank" }, { "Enhancement", "Enh" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Destruction", "Destro" }, { "Rain of Fire", "RoF" }, { "Max Threat", "Threat" }, { "Front or Behind", "Any" }, { "Shockadin %- All%-in%-One", "Shockadin" },
     { " %- ", " " },
 }
 local function slotMacroName(p)

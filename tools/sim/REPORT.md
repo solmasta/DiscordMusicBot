@@ -1,6 +1,6 @@
 # Forever Rotations simulation
 
-43 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 7 warning(s).
+44 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 7 warning(s).
 
 Spell numbers are Classic approximations (tools/sim/spells.py), not confirmed Forever values.
 
@@ -19,6 +19,14 @@ cat, Single Target, 235 characters. no errors
 - rough estimate (druid only, for comparing rotations): 75 damage/s, 57 threat/s
 - uptime: Rake 86%, Rip 48%, Faerie Fire (Feral) 95%
 - Rip combo points: 5 cp x15
+
+### Druid - Feral Cat ANYWHERE
+cat, Single Target, 254 characters. no errors
+- casts per minute: Claw 10.8, Shifting Power 7.0, Rake 5.4, Shred 3.6, Rip 3.0, Prowl 1.0, Ravage 0.6
+- busy (global cooldown / casting / channelling): 52%
+- rough estimate (druid only, for comparing rotations): 69 damage/s, 49 threat/s
+- uptime: Rake 70%, Rip 46%
+- Rip combo points: 2 cp x3, 5 cp x12
 
 ### Druid - Feral Cat LEVELLING
 cat, Single Target, 225 characters. no errors
