@@ -270,7 +270,10 @@ end
 
 local function stopCapture(msg)
     capturing = false
-    if win then win:EnableKeyboard(false) end
+    if win then
+        win:EnableKeyboard(false)
+        if win.SetPropagateKeyboardInput then win:SetPropagateKeyboardInput(true) end
+    end
     setStatus(msg or "")
     refreshUI()
 end
@@ -731,10 +734,10 @@ local function buildWindow()
         if capturing then stopCapture() else startCapture() end
     end)
     keyBtn:SetPoint("TOPLEFT", 168, -586)
-    tip(keyBtn, "Click, then press a key or mouse button (Shift/Ctrl/Alt allowed). The key runs your rotation in every form, no action bar needed. Esc cancels.")
+    tip(keyBtn, "Click, then press a key or mouse button (Shift/Ctrl/Alt allowed). The key runs your rotation in every form, no action bar needed. Esc cancels. Pick a key you do not use for anything else: a key like 1 stops working for your action bar while it runs the rotation (Clear gives it back).")
     local clr = makeButton(win, 64, 30, "Clear", function() WF.clearKeys(); setStatus("Key binding cleared.") end)
     clr:SetPoint("TOPLEFT", 322, -586)
-    tip(clr, "Remove the key binding.")
+    tip(clr, "Stop the key running the rotation and give it back what it did before (for example 1 back to Action Button 1).")
     statusMsg = win:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     statusMsg:SetPoint("TOPLEFT", 16, -622); statusMsg:SetWidth(368); statusMsg:SetJustifyH("LEFT"); statusMsg:SetWordWrap(false)
 

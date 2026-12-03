@@ -301,6 +301,12 @@ in its default spot. `/forever minimap free` lets you drag it anywhere on the sc
 (not inside it), so a minimap that hides its children cannot hide it. On clients with the minimap
 Addons menu, Forever Rotations is listed there too.
 
+**Key binding and your action bar:** a key bound with **Set key** runs the rotation instead of what
+it did before. If you pick a key like **1**, it stops working for Action Button 1 while it runs the
+rotation. Chat tells you what the key did before; **Clear** (or `/forever unbind`) gives it back,
+and number keys always go back to their action bar button. `/forever keys` shows which keys run the
+rotation. Best is a key you do not use for anything else (a mouse side button, F, a Shift key).
+
 ## Version
 
 The installed version shows in the window title and footer, the minimap button tooltip, the chat
@@ -309,7 +315,7 @@ line when you log in, and with `/forever version`.
 ## Slash commands
 
 `/forever` (or `/wf`) opens the window. Also: `list`, `<number or name>`, `macro`, `show`,
-`try <spell>`, `bind <key>`, `unbind`, `minimap [reset|free|info]`, `bleeds [on|off]`, `fast [off]`,
+`try <spell>`, `bind <key>`, `unbind`, `minimap [reset|free|info]`, `bleeds [on|off]`, `fast [off]`, `keys`,
 `debug`, `diag`, `help`.
 
 ## Notes

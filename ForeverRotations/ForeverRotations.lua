@@ -1182,6 +1182,28 @@ local function boundKeys()
     return { GetBindingKey(bindTarget()) }
 end
 
+-- What a key does in the game's default layout: 1-0, - and = are the main action bar buttons.
+local DEFAULT_ACTION = { ["1"] = "ACTIONBUTTON1", ["2"] = "ACTIONBUTTON2", ["3"] = "ACTIONBUTTON3",
+    ["4"] = "ACTIONBUTTON4", ["5"] = "ACTIONBUTTON5", ["6"] = "ACTIONBUTTON6", ["7"] = "ACTIONBUTTON7",
+    ["8"] = "ACTIONBUTTON8", ["9"] = "ACTIONBUTTON9", ["0"] = "ACTIONBUTTON10", ["-"] = "ACTIONBUTTON11",
+    ["="] = "ACTIONBUTTON12" }
+
+local function niceAction(action)
+    local n = action and action:match("^ACTIONBUTTON(%d+)$")
+    if n then return "Action Button " .. n end
+    return action
+end
+
+-- Give a key back what it did before we bound it (4.46): Clear used to leave the key with no
+-- action at all, so e.g. "1" stopped working on the action bar until the bindings were reset.
+local function restoreKey(k)
+    local prev = ForeverRotationsDB.keyPrev and ForeverRotationsDB.keyPrev[k]
+    if prev == nil then prev = DEFAULT_ACTION[k] end
+    if prev and prev ~= "" then SetBinding(k, prev) else SetBinding(k) end
+    if ForeverRotationsDB.keyPrev then ForeverRotationsDB.keyPrev[k] = nil end
+    return prev
+end
+
 local function bindKey(key)
     if InCombatLockdown() then say("can't change key bindings in combat.") return false end
     key = (key or ""):upper():gsub("%s+", "")
@@ -1189,9 +1211,22 @@ local function bindKey(key)
     if not WF.engineGSE() and GetMacroIndexByName(MACRO_NAME) == 0 then
         say("pick a rotation first, so the macro exists.") return false
     end
-    if SetBinding(key, bindTarget()) then
+    local target = bindTarget()
+    local before = GetBindingAction and GetBindingAction(key) or nil
+    ForeverRotationsDB.keyPrev = ForeverRotationsDB.keyPrev or {}
+    -- one rotation key at a time: give the old key back first
+    for _, old in ipairs(boundKeys()) do
+        if old ~= key then restoreKey(old) end
+    end
+    if before ~= target then ForeverRotationsDB.keyPrev[key] = before or "" end
+    if SetBinding(key, target) then
         SaveBindings(GetCurrentBindingSet())
-        say(key .. " now runs your rotation (works in every form, no action bar slot needed).")
+        if before and before ~= "" and before ~= target then
+            say(key .. " now runs your rotation. It was " .. niceAction(before)
+                .. "; Clear (or /forever unbind) gives it back.")
+        else
+            say(key .. " now runs your rotation (works in every form, no action bar slot needed).")
+        end
         if WF.refreshUI then WF.refreshUI() end
         return true
     end
@@ -1201,11 +1236,27 @@ end
 
 local function clearKeys()
     if InCombatLockdown() then say("can't change key bindings in combat.") return false end
-    for _, k in ipairs(boundKeys()) do SetBinding(k) end
+    local msgs = {}
+    for _, k in ipairs(boundKeys()) do
+        local prev = restoreKey(k)
+        msgs[#msgs + 1] = k .. (prev and prev ~= "" and (" -> " .. niceAction(prev)) or " (no action)")
+    end
     SaveBindings(GetCurrentBindingSet())
-    say("key binding cleared.")
+    say(#msgs > 0 and ("key binding cleared: " .. table.concat(msgs, ", ")) or "no key was bound to the rotation.")
     if WF.refreshUI then WF.refreshUI() end
     return true
+end
+
+-- /forever keys: which keys run the rotation, and what each did before.
+function WF.listKeys()
+    local keys = boundKeys()
+    if #keys == 0 then say("no key runs the rotation. Use Set key in the window, or /forever bind <key>.") return end
+    for _, k in ipairs(keys) do
+        local prev = ForeverRotationsDB.keyPrev and ForeverRotationsDB.keyPrev[k]
+        if prev == nil then prev = DEFAULT_ACTION[k] end
+        say(k .. " runs your rotation" .. ((prev and prev ~= "") and ("; before that it was " .. niceAction(prev)
+            .. " (Clear gives it back)") or "."))
+    end
 end
 
 -- When the engine changes, move any keys from the old target to the new one.
@@ -1278,6 +1329,7 @@ local function help()
     print("  fast [off]           - quicker cycles: cast on key down + 400 ms spell queue")
     print("  bleeds [on|off]      - show/hide the debuff / Slice and Dice timers")
     print("  version              - show the installed version")
+    print("  keys                 - which keys run the rotation, and what they did before")
     print("  bind <key> / unbind  - bind a key to the rotation (works in every form)")
     print("  debug / diag         - print each press / print the engine state")
 end
@@ -1320,6 +1372,8 @@ SlashCmdList.FOREVERROTATIONS = function(input)
         end
     elseif lc == "fast" then
         setFast(rest ~= "off")
+    elseif lc == "keys" then
+        WF.listKeys()
     elseif lc == "version" then
         say("version " .. WF.version .. ".")
     elseif lc == "bleeds" then

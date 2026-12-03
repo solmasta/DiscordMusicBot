@@ -27,5 +27,5 @@ read_globals = {
     "IsInInstance", "GetCVarBool", "SecureHandlerWrapScript", "StaticPopup_Show", "YES", "NO",
     "C_AddOns", "GetAddOnMetadata", "IsPlayerSpell", "IsSpellKnown", "C_SpellBook",
     "Enum", "GetNumSpellTabs", "GetSpellTabInfo", "GetSpellBookItemName", "GetSpellName",
-    "GetSpellBookItemInfo", "BOOKTYPE_SPELL", "AddonCompartmentFrame",
+    "GetSpellBookItemInfo", "BOOKTYPE_SPELL", "AddonCompartmentFrame", "GetBindingAction",
 }
