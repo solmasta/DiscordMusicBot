@@ -723,12 +723,8 @@ end
 WF.seqEnsureLoaded = reloadIfContextChanged
 
 local f = CreateFrame("Frame")
-f:RegisterEvent("PLAYER_REGEN_ENABLED")
-f:RegisterEvent("PLAYER_TARGET_CHANGED")
-f:RegisterEvent("PLAYER_ENTERING_WORLD")
-f:RegisterEvent("ZONE_CHANGED_NEW_AREA")
-f:RegisterEvent("GROUP_ROSTER_UPDATE")
-f:RegisterEvent("CVAR_UPDATE")
+WF.listen(f, "PLAYER_REGEN_ENABLED", "PLAYER_TARGET_CHANGED", "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA",
+    "GROUP_ROSTER_UPDATE", "CVAR_UPDATE")
 f:SetScript("OnEvent", function(_, event, arg1)
     if event == "CVAR_UPDATE" then
         if tostring(arg1):lower() == "actionbuttonusekeydown" then updateKeyDown() end

@@ -28,5 +28,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: simulate every rotation
         run: python3 tools/sim/simulate.py --strict --seeds 3 > /dev/null && echo "no errors"
+      - name: events are registered safely (an unknown event must not break loading)
+        run: |
+          if grep -n 'RegisterEvent(' ForeverRotations/*.lua | grep -v 'pcall(frame.RegisterEvent'; then
+            echo "Use WF.listen(frame, ...) instead of frame:RegisterEvent(...)"; exit 1
+          fi
       - name: all classes, all scenarios (max level, fresh pull, levelling)
         run: python3 tools/sim/allclasses.py > /dev/null && echo "no rotation gets stuck"

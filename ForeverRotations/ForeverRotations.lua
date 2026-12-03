@@ -16,6 +16,16 @@ WF.version = getVersion()
 
 local function say(msg) print("|cff33ccffForever Rotations|r: " .. msg) end
 
+-- Register game events safely: an event this client does not have (4.45: LEARNED_SPELL_IN_TAB)
+-- must never raise an error, because an error while the addon loads stops the rest of the file
+-- (that is what hid the minimap button and broke the rotations). Returns the frame.
+function WF.listen(frame, ...)
+    for i = 1, select("#", ...) do
+        pcall(frame.RegisterEvent, frame, (select(i, ...)))
+    end
+    return frame
+end
+
 -- Presets: each is a list of macro lines. castsequence advances only when the
 -- cast succeeds, so it waits for Energy by itself.
 -- ONE BUTTON, NO MODIFIER KEYS: every spec has a Single Target rotation and, where its Forever
@@ -1385,17 +1395,14 @@ function WF.refreshKnown(force)
 end
 
 local kf = CreateFrame("Frame")
-kf:RegisterEvent("SPELLS_CHANGED")
-kf:RegisterEvent("LEARNED_SPELL_IN_TAB")
-kf:RegisterEvent("PLAYER_REGEN_ENABLED")
+WF.listen(kf, "SPELLS_CHANGED", "LEARNED_SPELL_IN_TAB", "PLAYER_REGEN_ENABLED")
 kf:SetScript("OnEvent", function(_, event)
     if event == "PLAYER_REGEN_ENABLED" and not knownPending then return end
     WF.refreshKnown()
 end)
 
 local f = CreateFrame("Frame")
-f:RegisterEvent("ADDON_LOADED")
-f:RegisterEvent("PLAYER_ENTERING_WORLD")
+WF.listen(f, "ADDON_LOADED", "PLAYER_ENTERING_WORLD")
 f:SetScript("OnEvent", function(_, event, name)
     if event == "ADDON_LOADED" and name == "ForeverRotations" then
         ForeverRotationsDB = ForeverRotationsDB or {}

@@ -929,10 +929,9 @@ local function buildMinimap()
 
     -- the minimap is sometimes laid out (or resized) after addons load: place the button again
     local ev = CreateFrame("Frame")
-    ev:RegisterEvent("PLAYER_ENTERING_WORLD")
-    ev:RegisterEvent("UI_SCALE_CHANGED")
+    WF.listen(ev, "PLAYER_ENTERING_WORLD", "UI_SCALE_CHANGED")
     ev:SetScript("OnEvent", function() WF.updateMinimap() end)
-    if Minimap.HookScript then Minimap:HookScript("OnSizeChanged", function() WF.updateMinimap() end) end
+    if Minimap and Minimap.HookScript then pcall(Minimap.HookScript, Minimap, "OnSizeChanged", function() WF.updateMinimap() end) end
 
     -- newer clients: also list the addon in the minimap "Addons" menu (works even if the button is hidden)
     if AddonCompartmentFrame and AddonCompartmentFrame.RegisterAddon then

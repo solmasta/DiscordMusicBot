@@ -194,8 +194,7 @@ function WF.initBleeds()
     WF.setTracked(activeTrack())
     -- spell names are not always known at login: check again once they are
     local ev = CreateFrame("Frame")
-    ev:RegisterEvent("PLAYER_ENTERING_WORLD")
-    ev:RegisterEvent("SPELLS_CHANGED")
+    WF.listen(ev, "PLAYER_ENTERING_WORLD", "SPELLS_CHANGED")
     ev:SetScript("OnEvent", function()
         current = nil
         if lastList or lastPreset then WF.setTracked(lastList, lastPreset) else WF.setTracked(activeTrack()) end
