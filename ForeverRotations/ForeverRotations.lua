@@ -1264,7 +1264,7 @@ local function help()
     print("  macro                - pick the macro up again")
     print("  show                 - print the macro text")
     print("  try <spell>          - make the macro a single /cast <spell> (for testing)")
-    print("  minimap [reset]      - show/hide the minimap button (reset: show it in its default spot)")
+    print("  minimap [reset|free|info] - show/hide the button; reset: default spot; free: drag it anywhere; info: where it is")
     print("  fast [off]           - quicker cycles: cast on key down + 400 ms spell queue")
     print("  bleeds [on|off]      - show/hide the debuff / Slice and Dice timers")
     print("  version              - show the installed version")
@@ -1296,6 +1296,12 @@ SlashCmdList.FOREVERROTATIONS = function(input)
         if rest == "reset" then
             if WF.resetMinimap then WF.resetMinimap() end
             say("minimap button shown and moved back to its default spot.")
+        elseif rest == "info" then
+            if WF.minimapInfo then WF.minimapInfo() end
+        elseif rest == "free" then
+            local on = WF.toggleMinimapFree and WF.toggleMinimapFree()
+            say(on and "button can now be dragged anywhere on the screen (/forever minimap free again to put it back on the minimap)."
+                or "button is back on the minimap edge.")
         else
             ForeverRotationsDB.minimapHidden = not ForeverRotationsDB.minimapHidden
             if WF.updateMinimap then WF.updateMinimap() end

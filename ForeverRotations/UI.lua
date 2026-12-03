@@ -800,13 +800,25 @@ end
 ----------------------------------------------------------------------
 local mm
 
+-- The button is a child of UIParent (not of the minimap), so a minimap that hides, masks or covers
+-- its children (newer clients, minimap addons) cannot hide it. It sits on the minimap's edge, or
+-- wherever you dragged it in free mode, or at the top right of the screen if there is no minimap.
 local function placeMinimap()
     if not mm then return end
+    mm:ClearAllPoints()
+    local free = db().minimapFree
+    if free then
+        mm:SetPoint("CENTER", UIParent, "BOTTOMLEFT", free[1], free[2])
+        return
+    end
+    if not Minimap or not Minimap:IsVisible() then
+        mm:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -40, -40)
+        return
+    end
     local angle = math.rad(db().minimapAngle or 215)
     local w = Minimap:GetWidth()
     if not w or w < 50 then w = 140 end -- minimap not laid out yet: use the classic size for now
     local r = (w / 2) + 5
-    mm:ClearAllPoints()
     mm:SetPoint("CENTER", Minimap, "CENTER", math.cos(angle) * r, math.sin(angle) * r)
 end
 
@@ -816,18 +828,47 @@ function WF.updateMinimap()
     mm:SetShown(not db().minimapHidden)
 end
 
+-- /forever minimap info: where the button is, to find it if it still cannot be seen.
+function WF.minimapInfo()
+    if not mm then WF.say("minimap button was not created.") return end
+    local x, y = mm:GetCenter()
+    local mx, my = Minimap and Minimap:GetCenter()
+    WF.say(("button: shown=%s visible=%s alpha=%.2f center=%s,%s size=%dx%d strata=%s level=%d free=%s"):format(
+        tostring(mm:IsShown()), tostring(mm:IsVisible()), mm:GetEffectiveAlpha() or -1, tostring(x and math.floor(x)),
+        tostring(y and math.floor(y)), mm:GetWidth(), mm:GetHeight(), mm:GetFrameStrata(), mm:GetFrameLevel(),
+        tostring(db().minimapFree ~= nil)))
+    WF.say(("minimap: visible=%s center=%s,%s width=%s | screen %dx%d"):format(tostring(Minimap and Minimap:IsVisible()),
+        tostring(mx and math.floor(mx)), tostring(my and math.floor(my)), tostring(Minimap and math.floor(Minimap:GetWidth())),
+        UIParent:GetWidth(), UIParent:GetHeight()))
+end
+
+-- /forever minimap free: drag the button anywhere on the screen (again to put it back on the minimap).
+function WF.toggleMinimapFree()
+    if db().minimapFree then db().minimapFree = nil
+    else
+        local x, y = mm:GetCenter()
+        db().minimapFree = { x or 200, y or 200 }
+    end
+    WF.updateMinimap()
+    return db().minimapFree ~= nil
+end
+
 -- Put the button back in its default spot and show it (/forever minimap reset).
 function WF.resetMinimap()
-    db().minimapAngle, db().minimapHidden = nil, nil
+    db().minimapAngle, db().minimapHidden, db().minimapFree = nil, nil, nil
     WF.updateMinimap()
     if WF.refreshUI then WF.refreshUI() end
 end
 
 local function buildMinimap()
-    mm = CreateFrame("Button", "ForeverRotationsMinimapButton", Minimap)
+    mm = CreateFrame("Button", "ForeverRotationsMinimapButton", UIParent)
     mm:SetSize(31, 31)
-    mm:SetFrameStrata("MEDIUM"); mm:SetFrameLevel((Minimap:GetFrameLevel() or 0) + 8)
+    mm:SetFrameStrata("HIGH"); mm:SetFrameLevel(20)
     mm:SetClampedToScreen(true)
+    mm:SetMovable(true)
+    local bg = mm:CreateTexture(nil, "BACKGROUND", nil, -1)
+    bg:SetSize(24, 24); bg:SetPoint("CENTER", 0, 1)
+    bg:SetColorTexture(0, 0, 0, 0.6) -- dark disc behind the icon, visible even without the border art
     mm:RegisterForClicks("AnyUp")
     mm:RegisterForDrag("LeftButton")
     mm:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
@@ -835,7 +876,7 @@ local function buildMinimap()
     local border = mm:CreateTexture(nil, "OVERLAY")
     border:SetSize(53, 53); border:SetPoint("TOPLEFT")
     border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
-    local icon = mm:CreateTexture(nil, "BACKGROUND")
+    local icon = mm:CreateTexture(nil, "ARTWORK")
     icon:SetSize(20, 20); icon:SetPoint("CENTER", 0, 1)
     if WF.playerClass == "HUNTER" then icon:SetTexture(WF.iconOrFallback("Aimed Shot", "hunter"))
     elseif WF.playerClass == "ROGUE" then icon:SetTexture(WF.iconOrFallback("Sinister Strike", "rogue"))
@@ -865,8 +906,14 @@ local function buildMinimap()
 
     mm:SetScript("OnDragStart", function(self)
         self:SetScript("OnUpdate", function()
-            local mx, my = Minimap:GetCenter()
             local cx, cy = GetCursorPosition()
+            if db().minimapFree then
+                local s = UIParent:GetEffectiveScale()
+                db().minimapFree = { cx / s, cy / s }
+                placeMinimap()
+                return
+            end
+            local mx, my = Minimap:GetCenter()
             local s = Minimap:GetEffectiveScale()
             cx, cy = cx / s, cy / s
             local atan = math.atan2 or math.atan

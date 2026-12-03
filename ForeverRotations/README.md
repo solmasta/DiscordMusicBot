@@ -296,7 +296,10 @@ because it knocks you out of Cat/Bear Form.
 
 Left-click opens the window, right-click picks up the active macro, drag moves it. If you cannot
 see it: tick **Minimap button** in the window's Options, or type `/forever minimap reset` to show it
-in its default spot. On clients with the minimap Addons menu, Forever Rotations is listed there too.
+in its default spot. `/forever minimap free` lets you drag it anywhere on the screen, and
+`/forever minimap info` prints where it is. The button sits on top of the screen next to the minimap
+(not inside it), so a minimap that hides its children cannot hide it. On clients with the minimap
+Addons menu, Forever Rotations is listed there too.
 
 ## Version
 
@@ -306,7 +309,7 @@ line when you log in, and with `/forever version`.
 ## Slash commands
 
 `/forever` (or `/wf`) opens the window. Also: `list`, `<number or name>`, `macro`, `show`,
-`try <spell>`, `bind <key>`, `unbind`, `minimap [reset]`, `bleeds [on|off]`, `fast [off]`,
+`try <spell>`, `bind <key>`, `unbind`, `minimap [reset|free|info]`, `bleeds [on|off]`, `fast [off]`,
 `debug`, `diag`, `help`.
 
 ## Notes
