@@ -307,6 +307,13 @@ rotation. Chat tells you what the key did before; **Clear** (or `/forever unbind
 and number keys always go back to their action bar button. `/forever keys` shows which keys run the
 rotation. Best is a key you do not use for anything else (a mouse side button, F, a Shift key).
 
+## Cast on key down
+
+The rotation macros press a hidden button with `/click`. With the game's **cast on key down**
+option on (the default, and what Fast response sets) the line must be `/click Button LeftButton 1`;
+a plain `/click Button` is ignored in that mode and the macro does nothing. The addon writes the
+right form and rewrites its macros by itself whenever that option changes.
+
 ## Version
 
 The installed version shows in the window title and footer, the minimap button tooltip, the chat

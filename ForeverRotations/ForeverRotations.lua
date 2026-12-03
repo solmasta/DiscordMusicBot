@@ -16,6 +16,16 @@ WF.version = getVersion()
 
 local function say(msg) print("|cff33ccffForever Rotations|r: " .. msg) end
 
+-- The macro line that presses a rotation button. With "cast on key down" on (the game default,
+-- and what Fast response sets), /click must send a key-DOWN click ("LeftButton 1"): a plain
+-- "/click Button" is a key-up click, which the button ignores in that mode, so the macro did
+-- nothing at all (4.46: pressing the bear macro on action slot 1 neither targeted nor cast).
+function WF.clickLine(buttonName)
+    local ok, down = pcall(GetCVarBool, "ActionButtonUseKeyDown")
+    if ok and down then return "/click " .. buttonName .. " LeftButton 1" end
+    return "/click " .. buttonName
+end
+
 -- Register game events safely: an event this client does not have (4.45: LEARNED_SPELL_IN_TAB)
 -- must never raise an error, because an error while the addon loads stops the rest of the file
 -- (that is what hid the minimap button and broke the rotations). Returns the frame.
@@ -1052,7 +1062,7 @@ local function applyPreset(p, pickup, quiet)
         -- GSE-style engine: the macro clicks the sequence button; the button holds the steps.
         local ok, err = WF.seqLoad(p)
         if not ok then say("|cffff5555" .. err .. "|r") return false end
-        text = "/click " .. WF.seqButtonName
+        text = WF.clickLine(WF.seqButtonName)
     else
         if p.versions and not p.lines then say("your own sequences need the GSE-style engine (window Options).") return false end
         text = build(p)
@@ -1119,7 +1129,7 @@ local function slotMacroText(p)
     if WF.engineGSE() then
         local ok, err = WF.slotLoad(p)
         if not ok then return nil, err end
-        return "/click " .. WF.slotButtonName(p)
+        return WF.clickLine(WF.slotButtonName(p))
     end
     if p.versions and not p.lines then return nil, "your own rotations need the GSE-style engine (window Options)." end
     return build(p)
@@ -1162,6 +1172,32 @@ local function refreshSlotMacros()
 end
 
 WF.pickupRotation, WF.refreshSlotMacros = pickupRotation, refreshSlotMacros
+
+-- Rewrite the addon's /click macros (WFRotation and each rotation's own macro) for the current
+-- "cast on key down" setting. Out of combat only; called again when combat ends.
+local clickPending
+function WF.refreshClickMacros()
+    if InCombatLockdown() then clickPending = true return end
+    clickPending = nil
+    local idx = GetMacroIndexByName(MACRO_NAME)
+    if idx ~= 0 then
+        local _, icon, body = GetMacroInfo(idx)
+        local want = WF.clickLine(WF.seqButtonName)
+        if (body or ""):find("^/click " .. WF.seqButtonName) and body ~= want then
+            EditMacro(idx, MACRO_NAME, icon, want)
+            ForeverRotationsDB.lastText = want
+        end
+    end
+    refreshSlotMacros()
+end
+local cm = CreateFrame("Frame")
+WF.listen(cm, "CVAR_UPDATE", "PLAYER_REGEN_ENABLED", "PLAYER_ENTERING_WORLD")
+cm:SetScript("OnEvent", function(_, event, arg1)
+    if not WF.supported or not ForeverRotationsDB then return end
+    if event == "CVAR_UPDATE" and tostring(arg1):lower() ~= "actionbuttonusekeydown" then return end
+    if event == "PLAYER_REGEN_ENABLED" and not clickPending then return end
+    WF.refreshClickMacros()
+end)
 
 -- Key binding. With the GSE-style engine the key is bound straight to the sequence button
 -- ("CLICK ForeverRotationsSeq:LeftButton"), so it works in every form and needs no action bar
@@ -1492,10 +1528,12 @@ f:SetScript("OnEvent", function(_, event, name)
             local _, _, body = GetMacroInfo(idx)
             for _, p in ipairs(WF.allPresets()) do
                 if p.name == ForeverRotationsDB.last then
-                    local want = WF.engineGSE() and ("/click " .. WF.seqButtonName) or (not p.versions and build(p))
-                    if body == ForeverRotationsDB.lastText and want and want ~= body then
+                    local want = WF.clickLine(WF.seqButtonName)
+                    local ours = body == ForeverRotationsDB.lastText
+                        or (body or ""):find("^/click " .. WF.seqButtonName) ~= nil
+                    if ours and want ~= body then
                         applyPreset(p, false, true)          -- macro is ours and out of date
-                    elseif WF.engineGSE() and body == "/click " .. WF.seqButtonName then
+                    elseif body == want then
                         WF.seqLoad(p)                         -- load the steps into the button
                     end
                 end
