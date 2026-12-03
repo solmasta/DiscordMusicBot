@@ -329,8 +329,10 @@ function WF.allPresets()
     return list
 end
 
+-- The step (GSE-style) engine is always used. The old plain-macro option is gone (4.45): it only
+-- rewrote your rotation macros and dropped the steps of the step rotations.
 function WF.engineGSE()
-    return not (db() and db().engine == "macro")
+    return true
 end
 
 ----------------------------------------------------------------------

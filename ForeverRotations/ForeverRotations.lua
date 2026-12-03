@@ -225,7 +225,7 @@ local PRESETS = {
     -- Bear Tank - Single Target macro is used.
     { name = "Druid - Bear Tank STEPS", group = "bear", profile = "Single Target",
       title = "Bear Tank - GSE Steps", desc = "GSE steps: Primal Bite + Maul every press, Roar, Lacerate, Swipe, Faerie Fire.",
-      howto = "Bear Form, tanking. A GSE-style step sequence: every press targets the nearest enemy, attacks, casts Primal Bite when ready and queues Maul (nothing happens outside Bear Form; Enrage before the pull). Then the next of five steps: Demoralizing Roar every 30 seconds and Faerie Fire, Lacerate, Swipe and Faerie Fire, Lacerate, Swipe and Faerie Fire. Spells you have not learned are skipped (Swipe instead of Lacerate). Needs the GSE-style engine (Options); without it the plain Single Target macro is used.",
+      howto = "Bear Form, tanking. A GSE-style step sequence: every press targets the nearest enemy, attacks, casts Primal Bite when ready and queues Maul (nothing happens outside Bear Form; Enrage before the pull). Then the next of five steps: Demoralizing Roar every 30 seconds and Faerie Fire, Lacerate, Swipe and Faerie Fire, Lacerate, Swipe and Faerie Fire. Spells you have not learned are skipped (Swipe instead of Lacerate).",
       speed = "Press steadily, about every 0.3 to 0.5 seconds: every press moves to the next step, like GSE.",
       icon = "Bear Form", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" },
       gse = {
@@ -1264,12 +1264,11 @@ local function help()
     print("  macro                - pick the macro up again")
     print("  show                 - print the macro text")
     print("  try <spell>          - make the macro a single /cast <spell> (for testing)")
-    print("  minimap              - show/hide the minimap button")
+    print("  minimap [reset]      - show/hide the minimap button (reset: show it in its default spot)")
     print("  fast [off]           - quicker cycles: cast on key down + 400 ms spell queue")
     print("  bleeds [on|off]      - show/hide the debuff / Slice and Dice timers")
     print("  version              - show the installed version")
     print("  bind <key> / unbind  - bind a key to the rotation (works in every form)")
-    print("  engine gse|macro     - GSE-style sequences (default) or a plain macro")
     print("  debug / diag         - print each press / print the engine state")
 end
 
@@ -1294,9 +1293,15 @@ SlashCmdList.FOREVERROTATIONS = function(input)
     elseif lc == "macro" then
         pickupMacro()
     elseif lc == "minimap" then
-        ForeverRotationsDB.minimapHidden = not ForeverRotationsDB.minimapHidden
-        if WF.updateMinimap then WF.updateMinimap() end
-        say("minimap button " .. (ForeverRotationsDB.minimapHidden and "hidden" or "shown") .. ".")
+        if rest == "reset" then
+            if WF.resetMinimap then WF.resetMinimap() end
+            say("minimap button shown and moved back to its default spot.")
+        else
+            ForeverRotationsDB.minimapHidden = not ForeverRotationsDB.minimapHidden
+            if WF.updateMinimap then WF.updateMinimap() end
+            if WF.refreshUI then WF.refreshUI() end
+            say("minimap button " .. (ForeverRotationsDB.minimapHidden and "hidden" or "shown") .. ". (/forever minimap reset puts it back in place)")
+        end
     elseif lc == "fast" then
         setFast(rest ~= "off")
     elseif lc == "version" then
@@ -1320,11 +1325,7 @@ SlashCmdList.FOREVERROTATIONS = function(input)
     elseif lc == "unbind" then
         clearKeys()
     elseif lc == "engine" then
-        ForeverRotationsDB.engine = (rest == "macro") and "macro" or "gse"
-        moveBindings(ForeverRotationsDB.engine ~= "macro")
-        refreshSlotMacros()
-        say("engine: " .. (WF.engineGSE() and "GSE-style sequences" or "plain macro") .. ". Click your rotation again to apply.")
-        if WF.refreshUI then WF.refreshUI() end
+        say("the step engine is always used now; the plain-macro option was removed.")
     elseif lc == "try" then
         if rest == "" then say("usage: /forever try <spell name>") return end
         applyPreset({ name = "Test: " .. rest, icon = rest, lines = { "/cast " .. rest } }, true)
@@ -1393,6 +1394,11 @@ f:SetScript("OnEvent", function(_, event, name)
     if event == "ADDON_LOADED" and name == "ForeverRotations" then
         ForeverRotationsDB = ForeverRotationsDB or {}
         if not WF.supported then return end -- Druid / Rogue only: no minimap button, timers or chat line
+        if ForeverRotationsDB.engine == "macro" then
+            -- the plain-macro option was removed: switch back once, restore macros and key binding
+            ForeverRotationsDB.engine = nil
+            WF.migrateEngine = true
+        end
         if WF.initUI then WF.initUI() end
         if WF.initBleeds then WF.initBleeds() end
         say("v" .. WF.version .. " loaded. Click the minimap button or type /forever.")
@@ -1403,6 +1409,12 @@ f:SetScript("OnEvent", function(_, event, name)
         -- keep the fast-response game options in place (the game can reset them)
         if GetCVar("SpellQueueWindow") ~= "400" then pcall(SetCVar, "SpellQueueWindow", 400) end
         if GetCVar("ActionButtonUseKeyDown") ~= "1" then pcall(SetCVar, "ActionButtonUseKeyDown", 1) end
+    end
+    if WF.supported and event == "PLAYER_ENTERING_WORLD" and WF.migrateEngine and not InCombatLockdown() then
+        WF.migrateEngine = nil
+        moveBindings(true)
+        refreshSlotMacros()
+        say("the 'GSE-style sequences' option was removed; your rotation macros and key are back on the step engine.")
     end
     if WF.supported and event == "PLAYER_ENTERING_WORLD" and ForeverRotationsDB and ForeverRotationsDB.last
         and not InCombatLockdown() then

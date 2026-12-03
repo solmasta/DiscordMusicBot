@@ -130,7 +130,7 @@ local function refreshUI()
     hdrStatus:SetText((isActive(selected) and ("|cff55ff55Active|r" .. state)
         or "|cffffcc00Click it in the list to use it|r") .. "   Key: |cffffffff" .. (keys ~= "" and keys or "none") .. "|r")
     if keyBtn then keyBtn:SetText(capturing and "Press a key..." or (keys ~= "" and ("Key: " .. keys) or "Set key")) end
-    if engineBox then engineBox:SetChecked(WF.engineGSE() and true or false) end
+    if engineBox then engineBox:SetChecked(not db().minimapHidden) end
 end
 WF.refreshUI = refreshUI
 
@@ -760,19 +760,17 @@ local function buildWindow()
     end)
     tip(fastBox, "Turns on cast on key down and a 400 ms spell queue (game options, all action buttons), so fast tapping never loses a press near the end of the global cooldown. Untick to restore your previous settings.")
 
+    -- (the old "GSE-style sequences" tick box is gone: the step engine is always used)
     engineBox = CreateFrame("CheckButton", nil, win, "UICheckButtonTemplate")
     engineBox:SetSize(24, 24); engineBox:SetPoint("TOPLEFT", 14, -686)
     engineBox.text = engineBox:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     engineBox.text:SetPoint("LEFT", engineBox, "RIGHT", 2, 0)
-    engineBox.text:SetText("GSE-style sequences (untick for a plain macro)")
+    engineBox.text:SetText("Minimap button")
     engineBox:SetScript("OnClick", function(self)
-        db().engine = self:GetChecked() and "gse" or "macro"
-        WF.moveBindings(db().engine ~= "macro")
-        WF.refreshSlotMacros()
-        if selected and not InCombatLockdown() then choose(selected) else refreshUI() end
+        db().minimapHidden = not self:GetChecked()
+        WF.updateMinimap()
     end)
-    tip(engineBox, "On: the macro clicks a hidden button that steps through the sequence, like GSE (multi-step, "
-        .. "keypress/pre/post, versions per zone type). Off: the rotation is written straight into the macro.")
+    tip(engineBox, "Show the Forever Rotations button on the minimap (drag it to move it). /forever minimap reset puts it back in its default spot.")
 
     local foot = win:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     foot:SetPoint("BOTTOMLEFT", 16, 10); foot:SetWidth(368); foot:SetJustifyH("LEFT"); foot:SetWordWrap(false)
@@ -803,21 +801,33 @@ end
 local mm
 
 local function placeMinimap()
+    if not mm then return end
     local angle = math.rad(db().minimapAngle or 215)
-    local r = (Minimap:GetWidth() / 2) + 5
+    local w = Minimap:GetWidth()
+    if not w or w < 50 then w = 140 end -- minimap not laid out yet: use the classic size for now
+    local r = (w / 2) + 5
     mm:ClearAllPoints()
     mm:SetPoint("CENTER", Minimap, "CENTER", math.cos(angle) * r, math.sin(angle) * r)
 end
 
 function WF.updateMinimap()
     if not mm then return end
+    placeMinimap()
     mm:SetShown(not db().minimapHidden)
+end
+
+-- Put the button back in its default spot and show it (/forever minimap reset).
+function WF.resetMinimap()
+    db().minimapAngle, db().minimapHidden = nil, nil
+    WF.updateMinimap()
+    if WF.refreshUI then WF.refreshUI() end
 end
 
 local function buildMinimap()
     mm = CreateFrame("Button", "ForeverRotationsMinimapButton", Minimap)
     mm:SetSize(31, 31)
-    mm:SetFrameStrata("MEDIUM"); mm:SetFrameLevel(8)
+    mm:SetFrameStrata("MEDIUM"); mm:SetFrameLevel((Minimap:GetFrameLevel() or 0) + 8)
+    mm:SetClampedToScreen(true)
     mm:RegisterForClicks("AnyUp")
     mm:RegisterForDrag("LeftButton")
     mm:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
@@ -868,6 +878,21 @@ local function buildMinimap()
 
     placeMinimap()
     WF.updateMinimap()
+
+    -- the minimap is sometimes laid out (or resized) after addons load: place the button again
+    local ev = CreateFrame("Frame")
+    ev:RegisterEvent("PLAYER_ENTERING_WORLD")
+    ev:RegisterEvent("UI_SCALE_CHANGED")
+    ev:SetScript("OnEvent", function() WF.updateMinimap() end)
+    if Minimap.HookScript then Minimap:HookScript("OnSizeChanged", function() WF.updateMinimap() end) end
+
+    -- newer clients: also list the addon in the minimap "Addons" menu (works even if the button is hidden)
+    if AddonCompartmentFrame and AddonCompartmentFrame.RegisterAddon then
+        pcall(AddonCompartmentFrame.RegisterAddon, AddonCompartmentFrame, {
+            text = "Forever Rotations", icon = "Interface\\Icons\\Ability_Druid_Disembowel",
+            notCheckable = true, func = function() WF.toggleUI() end,
+        })
+    end
 end
 
 function WF.initUI()

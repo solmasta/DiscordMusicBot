@@ -8,8 +8,7 @@ runs the next step of the rotation you picked. Sequences can have many steps (ea
 game's 255-character macro limit), lines that run on every press, once at the start or after each
 loop, sequential or priority stepping, and separate versions for open world, dungeons, raids and PvP
 that switch automatically when you zone. You can write your own in the window and share them as
-text. Untick **GSE-style sequences** in Options to go back to writing the rotation straight into a
-plain macro. Every built-in rotation uses only abilities listed in the Forever class guides on Wowhead.
+text. Every built-in rotation uses only abilities listed in the Forever class guides on Wowhead.
 
 ## Install
 
@@ -61,8 +60,7 @@ Every rotation uses only abilities from the Forever class guides.
 **Smart rotations (GSE-style versions):** **Bear Tank - Smart** and **Combat - Smart** are one rotation
 with two versions: the AoE version inside dungeons and the single-target version everywhere else (open
 world, raids, PvP). The addon switches by itself when you zone or join a group, and the window header
-shows which version is active. Each version is exactly the matching Single Target / AoE rotation. In
-plain-macro mode they use the single-target version.
+shows which version is active. Each version is exactly the matching Single Target / AoE rotation.
 
 How to use each rotation (the window shows the same text under **How to use** when you select one):
 
@@ -165,8 +163,7 @@ trinkets, potions and Thistle Tea. The macros never change your form.
 With the GSE-style engine on (the default), **Feral Cat - Front or Behind** and **Bear Tank - GSE
 Steps** are real step sequences: some lines run on every press (targeting, the Prowl / Ravage / Pounce opener) and each
 press then runs the next of three steps. Each press is its own macro, so the 255-character limit
-applies per press and the whole sequence can hold more. With the engine off, its plain one-macro
-version is used.
+applies per press and the whole sequence can hold more.
 
 ## Spells you have not learned yet
 
@@ -295,6 +292,12 @@ Cat and Bear rotations only cast **Faerie Fire (Feral)**, the form version, writ
 character does not have it, the line is left out. The caster Faerie Fire is never cast in a form,
 because it knocks you out of Cat/Bear Form.
 
+## Minimap button
+
+Left-click opens the window, right-click picks up the active macro, drag moves it. If you cannot
+see it: tick **Minimap button** in the window's Options, or type `/forever minimap reset` to show it
+in its default spot. On clients with the minimap Addons menu, Forever Rotations is listed there too.
+
 ## Version
 
 The installed version shows in the window title and footer, the minimap button tooltip, the chat
@@ -303,7 +306,7 @@ line when you log in, and with `/forever version`.
 ## Slash commands
 
 `/forever` (or `/wf`) opens the window. Also: `list`, `<number or name>`, `macro`, `show`,
-`try <spell>`, `bind <key>`, `unbind`, `minimap`, `bleeds [on|off]`, `fast [off]`, `engine gse|macro`,
+`try <spell>`, `bind <key>`, `unbind`, `minimap [reset]`, `bleeds [on|off]`, `fast [off]`,
 `debug`, `diag`, `help`.
 
 ## Notes
