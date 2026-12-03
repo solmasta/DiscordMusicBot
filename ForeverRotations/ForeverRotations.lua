@@ -224,7 +224,7 @@ local PRESETS = {
     -- the best Demoralizing Roar uptime (93% vs 50%). With the GSE-style engine off, the plain
     -- Bear Tank - Single Target macro is used.
     { name = "Druid - Bear Tank STEPS", group = "bear", profile = "Single Target",
-      title = "Bear Tank - GSE Steps", desc = "GSE steps: Primal Bite + Maul every press, Roar, Lacerate, Swipe, Faerie Fire."",
+      title = "Bear Tank - GSE Steps", desc = "GSE steps: Primal Bite + Maul every press, Roar, Lacerate, Swipe, Faerie Fire.",
       howto = "Bear Form, tanking. A GSE-style step sequence: every press targets the nearest enemy, attacks, casts Primal Bite when ready and queues Maul (nothing happens outside Bear Form; Enrage before the pull). Then the next of five steps: Demoralizing Roar every 30 seconds and Faerie Fire, Lacerate, Swipe and Faerie Fire, Lacerate, Swipe and Faerie Fire. Spells you have not learned are skipped (Swipe instead of Lacerate). Needs the GSE-style engine (Options); without it the plain Single Target macro is used.",
       speed = "Press steadily, about every 0.3 to 0.5 seconds: every press moves to the next step, like GSE.",
       icon = "Bear Form", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" },
