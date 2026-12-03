@@ -213,6 +213,46 @@ local PRESETS = {
         "/castsequence reset=combat/target Lacerate, Maul",
         "/cast Maul",
     } },
+    -- GSE STEPS (4.43): the user's own GSE / Zappa Macro Engine bear sequence (ZME_BEAR_TANK),
+    -- rebuilt on this addon's step engine. Every press: target the nearest enemy, stop unless in
+    -- Bear Form ([noform:1]) and with a live hostile target, start attacking; then the next of six
+    -- steps: Faerie Fire / Demoralizing Roar sequence, Primal Bite, Lacerate, Swipe, Lacerate, Swipe.
+    -- Changes from the original: /targetenemy comes before the /stopmacro (in the original it came
+    -- after "/stopmacro [noharm][dead]" and so could never pick a target), Maul stands in for Primal
+    -- Bite / Lacerate / Swipe until they are learned (otherwise those steps do nothing while
+    -- levelling), and Faerie Fire uses the form version when you have it. With the GSE-style engine
+    -- off, the plain Bear Tank - Single Target macro is used.
+    { name = "Druid - Bear Tank STEPS", group = "bear", profile = "Single Target",
+      title = "Bear Tank - GSE Steps", desc = "Your GSE bear: Faerie Fire/Roar, Primal Bite, Lacerate, Swipe, Lacerate, Swipe.",
+      howto = "Bear Form, tanking. Your GSE / Zappa sequence: every press targets the nearest enemy and attacks (it does nothing outside Bear Form), then runs the next of six steps: Faerie Fire and Demoralizing Roar, Primal Bite, Lacerate, Swipe, Lacerate, Swipe. Spells you have not learned use Maul instead. Needs the GSE-style engine (Options); without it the plain Single Target macro is used.",
+      speed = "Press steadily, about every 0.3 to 0.5 seconds: every press moves to the next step, like GSE.",
+      icon = "Bear Form", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" },
+      gse = {
+        keypress = {
+            "/targetenemy [noharm][dead]",
+            "/stopmacro [noform:1]",
+            "/stopmacro [noharm][dead]",
+            "/startattack",
+        },
+        steps = {
+            { "/castsequence reset=combat Faerie Fire (Feral)()|Faerie Fire, Demoralizing Roar, Faerie Fire (Feral)()|Faerie Fire, Faerie Fire (Feral)()|Faerie Fire, Faerie Fire (Feral)()|Faerie Fire" },
+            { "/cast Primal Bite|Maul" },
+            { "/cast Lacerate|Maul" },
+            { "/cast Swipe|Maul" },
+            { "/cast Lacerate|Maul" },
+            { "/cast Swipe|Maul" },
+        },
+      }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/cast [nocombat] Enrage",
+        "/startattack",
+        "/cast Primal Bite",
+        "/castsequence reset=30 Demoralizing Roar, null",
+        "/castsequence reset=40 Faerie Fire (Feral)(), null",
+        "/castsequence reset=combat/target Lacerate, Swipe",
+        "/cast Maul",
+        "/cast Swipe",
+    } },
     -- AoE: Enrage before the pull, Primal Bite on cooldown, Demoralizing Roar (hits the whole pack)
     -- every 30 s, then Lacerate on your target and three Swipes for pack threat. No Maul.
     { name = "Druid - Bear Tank AOE", group = "bear", profile = "AoE",
@@ -1045,7 +1085,7 @@ end
 local SHORT = {
     { "Single Target", "ST" }, { "Multi%-Target", "Multi" }, { "AoE %(Blade Flurry%)", "AoE" },
     { "Feral Cat", "Cat" }, { "Bear Tank", "Bear" }, { "Balance", "Bal" }, { "Assassination", "Assn" },
-    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Paladin Tank", "PalTank" }, { "Enhancement", "Enh" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Destruction", "Destro" }, { "Rain of Fire", "RoF" }, { "Max Threat", "Threat" }, { "Front or Behind", "Any" }, { "Shockadin %- All%-in%-One", "Shockadin" },
+    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Paladin Tank", "PalTank" }, { "Enhancement", "Enh" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Destruction", "Destro" }, { "Rain of Fire", "RoF" }, { "Max Threat", "Threat" }, { "Front or Behind", "Any" }, { "GSE Steps", "Steps" }, { "Shockadin %- All%-in%-One", "Shockadin" },
     { " %- ", " " },
 }
 local function slotMacroName(p)

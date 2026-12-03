@@ -245,6 +245,11 @@ class Sim:
                     ok = ok and self.channel_until <= self.t
                 elif c == "channeling":
                     ok = ok and self.channel_until > self.t
+                elif c.startswith("form") or c.startswith("noform") or c.startswith("stance") or c.startswith("nostance"):
+                    want = c.split(":", 1)[1] if ":" in c else None
+                    idx = {"bear": "1", "cat": "3", "moonkin": "5"}.get(self.form, "0" if self.form is None else "1")
+                    has = (idx != "0") if want is None else (idx in want.split("/"))
+                    ok = ok and (has if not c.startswith("no") else not has)
                 elif c == "stealth":
                     ok = ok and self.stealth
                 elif c == "nostealth":
@@ -434,6 +439,8 @@ class Sim:
             return None
         if cmd in ("petattack", "stopattack", "click"):
             return None
+        if cmd == "stopmacro":
+            return ("__stop__", True)
         if cmd == "cast":
             # "/cast [a] X; [b] Y": the first clause whose conditions are true is cast
             for k, clause in enumerate(rest.split(";")):
@@ -483,6 +490,8 @@ class Sim:
         for i, line in enumerate(lines):
             before = {k: dict(v) for k, v in self.fails.items()}
             r = self.run_line(i, line)
+            if r and r[0] == "__stop__":
+                break
             if r and r[1]:
                 did.append(r[0])
             elif r:
@@ -602,7 +611,8 @@ def analyse(p, seconds, press, seeds, unlearned=(), **kw):
     if macro_len(p) > 255:
         errors.insert(0, "macro is %d characters (limit 255)" % macro_len(p))
     used = set()
-    for line in [ln.replace("()", "") for ln in first.p["lines"]]:
+    used_lines = first.p["lines"] if not first.steps else first.keypress + [l for st in first.steps for l in st]
+    for line in [ln.replace("()", "") for ln in used_lines]:
         m = re.match(r"/(castsequence|cast)\b\s*(.*)$", line.strip())
         if not m:
             continue

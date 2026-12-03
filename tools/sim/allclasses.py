@@ -21,7 +21,7 @@ import simulate as sim  # noqa: E402
 # Spells a levelling character typically does not have yet, per spec group.
 LEVELLING = {
     "cat": ["Shred", "Shifting Power", "Rip", "Faerie Fire (Feral)()"],
-    "bear": ["Primal Bite", "Lacerate", "Enrage", "Faerie Fire (Feral)()"],
+    "bear": ["Primal Bite", "Lacerate", "Enrage", "Faerie Fire (Feral)()", "Faerie Fire (Feral)"],
     "balance": ["Insect Swarm", "Starfire", "Hurricane"],
     "rogue": ["Shank", "Blade Flurry"],
     "assassination": ["Mutilate", "Shank"],
