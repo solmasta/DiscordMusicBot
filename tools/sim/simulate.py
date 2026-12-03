@@ -67,9 +67,16 @@ def load_presets(path=LUA):
         pr = re.search(r'profile = "([^"]+)"', head)
         tr = re.search(r'track = \{([^}]*)\}', head)
         lines = re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(3))
+        gse = None
+        gm = re.search(r"gse = \{(.*?)\n      \}, ", head, re.S)
+        if gm:
+            kp = re.search(r"keypress = \{(.*?)\}", gm.group(1), re.S)
+            st = re.search(r"steps = \{(.*)\}", gm.group(1), re.S)
+            steps = [re.findall(r'"((?:[^"\\]|\\.)*)"', b) for b in re.findall(r"\{([^{}]*)\}", st.group(1))]
+            gse = dict(keypress=re.findall(r'"((?:[^"\\]|\\.)*)"', kp.group(1)), steps=steps)
         out.append(dict(name=m.group(1), group=g.group(1) if g else "", profile=pr.group(1) if pr else "",
                         track=re.findall(r'"([^"]+)"', tr.group(1)) if tr else [],
-                        lines=[ln.replace("\\'", "'") for ln in lines]))
+                        lines=[ln.replace("\\'", "'") for ln in lines], gse=gse))
     return out
 
 
@@ -117,10 +124,16 @@ def filter_known(lines, unlearned):
         cond = re.match(r"((?:\[[^\]]*\])*)\s*(.*)$", rest.strip())
         conds, body = cond.group(1), cond.group(2)
         if cmd == "cast":
-            name = alt(body.strip())
-            if name in unlearned:
+            keep = []
+            for k, clause in enumerate(rest.split(";")):
+                cm = re.match(r"\s*((?:\[[^\]]*\])*)\s*(.*)$", clause)
+                cc, nm = cm.group(1), alt(cm.group(2).strip())
+                if nm.lstrip("!") in unlearned:
+                    continue
+                keep.append((cc + " " if cc else "") + nm)
+            if not keep:
                 continue
-            out.append("/cast " + (conds + " " if conds else "") + name)
+            out.append("/cast " + "; ".join(keep))
         else:
             reset = ""
             mm = re.match(r"(reset=\S+)\s+(.*)$", body)
@@ -136,8 +149,13 @@ def filter_known(lines, unlearned):
 
 class Sim:
     def __init__(self, preset, seconds=60.0, press=0.3, seed=1, trace=False, unlearned=(),
-                 pull_delay=0.0, swing_rage=5, hit_rage=6, stack_cap_blocks=False):
+                 pull_delay=0.0, swing_rage=5, hit_rage=6, stack_cap_blocks=False, plain=False):
         self.p = dict(preset, lines=filter_known(preset["lines"], set(unlearned)))
+        # GSE-style step sequence (the default engine): keypress lines + the next step each press
+        g = preset.get("gse") if not plain else None
+        self.keypress = filter_known(g["keypress"], set(unlearned)) if g else None
+        self.steps = [filter_known(st, set(unlearned)) for st in g["steps"]] if g else None
+        self.step_i = 0
         self.g = GROUPS.get(preset["group"], dict(cls="?", form=None, res="mana", dist="melee"))
         self.T, self.press, self.trace = seconds, press, trace
         self.rng = random.Random(seed)
@@ -243,6 +261,7 @@ class Sim:
     def attempt(self, name, from_seq=False):
         if name.lower() == "null":
             return False
+        name = name.lstrip("!")  # "!Prowl" = do not toggle off
         if name.endswith("()"):
             name = name[:-2]  # Classic spelling for a name with brackets: "Faerie Fire (Feral)()"
         elif "(" in name:
@@ -395,6 +414,11 @@ class Sim:
         cmd, rest = m.group(1).lower(), m.group(2)
         groups, body = split_conditions(rest)
         if not self.cond_ok(groups):
+            if cmd == "cast" and ";" in rest:
+                for clause in rest.split(";")[1:]:
+                    cg, name = split_conditions(clause)
+                    if self.cond_ok(cg) and name.strip():
+                        return (name.strip(), self.attempt(name.strip()))
             return None
         if cmd == "targetenemy":
             alive = list(range(self.n_targets))
@@ -411,16 +435,24 @@ class Sim:
         if cmd in ("petattack", "stopattack", "click"):
             return None
         if cmd == "cast":
-            for name in [b.strip() for b in body.split(";")][:1]:
-                ok = self.attempt(name)
-                return (name, ok)
+            # "/cast [a] X; [b] Y": the first clause whose conditions are true is cast
+            for k, clause in enumerate(rest.split(";")):
+                cg, name = split_conditions(clause)
+                if k == 0:
+                    cg = groups  # already checked above for the first clause
+                elif not self.cond_ok(cg):
+                    continue
+                name = name.strip()
+                if name:
+                    return (name, self.attempt(name))
+            return None
         if cmd == "castsequence":
             reset = None
             mm = re.match(r"reset=(\S+)\s+(.*)$", body)
             if mm:
                 reset, body = mm.group(1), mm.group(2)
             spells = [x.strip() for x in body.split(",") if x.strip()]
-            st = self.seq.setdefault(i, dict(idx=0, last=0.0, target=self.target))
+            st = self.seq.setdefault(body, dict(idx=0, last=0.0, target=self.target))
             if reset:
                 parts = reset.split("/")
                 if "target" in parts and st["target"] != self.target:
@@ -444,7 +476,11 @@ class Sim:
     def press_once(self):
         did, tried = [], []
         self._why = {}
-        for i, line in enumerate(self.p["lines"]):
+        lines = self.p["lines"]
+        if self.steps:
+            lines = self.keypress + self.steps[self.step_i]
+            self.step_i = (self.step_i + 1) % len(self.steps)
+        for i, line in enumerate(lines):
             before = {k: dict(v) for k, v in self.fails.items()}
             r = self.run_line(i, line)
             if r and r[1]:
@@ -518,8 +554,35 @@ class Sim:
 
 
 # ---------------------------------------------------------------- report
+def _plain_len(lines):
+    out = []
+    for ln in lines:
+        ln = re.sub(r"\[(un)?learned:[^\]]+\]\s*", "", ln)
+        ln = re.sub(r"([^,;|\]]+)((?:\|[^,;|]+)+)",
+                    lambda m: max([m.group(1)] + m.group(2).split("|")[1:], key=len), ln)
+        out.append(ln)
+    return len("\n".join(out))
+
+
 def macro_len(p):
-    return len("\n".join(p["lines"]))
+    """Longest press the game gets: the plain macro, and for a GSE-style sequence every
+    keypress + step (each press is its own 255-character macro)."""
+    n = _plain_len(p["lines"])
+    if p.get("gse"):
+        n = max([n] + [_plain_len(p["gse"]["keypress"] + st) for st in p["gse"]["steps"]])
+    return n
+
+
+def _old_macro_len(p):
+    """Length of the macro the game gets: [learned:]/[unlearned:] markers removed, the longest
+    alternative of "A|B" counted, lines that only exist while a spell is unlearned included."""
+    out = []
+    for ln in p["lines"]:
+        ln = re.sub(r"\[(un)?learned:[^\]]+\]\s*", "", ln)
+        ln = re.sub(r"([^,;|\]]+)((?:\|[^,;|]+)+)",
+                    lambda m: max([m.group(1)] + m.group(2).split("|")[1:], key=len), ln)
+        out.append(ln)
+    return len("\n".join(out))
 
 
 def analyse(p, seconds, press, seeds, unlearned=(), **kw):

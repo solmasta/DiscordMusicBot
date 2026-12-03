@@ -134,7 +134,7 @@ local function knows(name)
     if name == "" or name:lower() == "null" then return true end
     -- "Faerie Fire (Feral)()": the trailing () is how Classic macros spell a name that contains
     -- brackets (otherwise "(Feral)" is read as a rank). Look the spell up without it.
-    name = name:gsub("%(%)$", "")
+    name = name:gsub("%(%)$", ""):gsub("^!", "") -- "!Prowl": the ! only means "do not toggle off"
     if not book then book, bookCount = readBook() end
     if bookCount and bookCount > 0 then
         return book[name] == true
@@ -374,13 +374,13 @@ end
 function WF.seqLongest(p)
     local _, v = pickVersion(toSequence(p))
     if not v then return 0 end
-    local _, _, _, longest = compile(v)
+    local _, _, _, longest = compile(v, true)
     return longest
 end
 
 -- Longest press for a single version table (used by the form editor's live meter).
 function WF.seqVersionLongest(v)
-    local _, _, _, longest = compile(v)
+    local _, _, _, longest = compile(v, true)
     return longest
 end
 

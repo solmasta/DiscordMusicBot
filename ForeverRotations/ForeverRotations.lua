@@ -68,29 +68,53 @@ local PRESETS = {
         "/castsequence reset=target/40 Faerie Fire (Feral)(), null",
         "/castsequence reset=combat/target Rake, Shred|Claw, Shred|Claw, Rake, Shred|Claw, Rip",
     } },
-    -- FRONT OR BEHIND (4.41, on request): one button for wherever you stand. Prowl when out of
-    -- combat and not already prowling ([nostealth] so it never toggles Prowl off), Ravage from
-    -- Prowl when behind (from the front it cannot cast and the loops open with Rake). No
+    -- 4.42: also a GSE-style step sequence (gse field below): every press targets and does the
+    -- Prowl / Ravage / Pounce opener line, then runs the next of three steps. Each step has both
+    -- loops plus one extra (Shifting Power, Faerie Fire, Shifting Power), so each press stays under
+    -- 255 characters while the whole sequence holds more (Pounce fits again). With the GSE-style
+    -- engine off, the plain one-macro "lines" version is used.
+    -- FRONT OR BEHIND (4.41, on request): one button for wherever you stand. One line does
+    -- "/cast [stealth] Ravage; [nocombat] !Prowl": Ravage while prowling, otherwise Prowl when out of
+    -- combat (! = never toggle it off), nothing in combat (no error spam). Ravage from Prowl when
+    -- behind (from the front it cannot cast and the loops open with Rake). No
     -- /startattack: Rake, Claw and Shred start your auto attack themselves (and /startattack would
     -- break Prowl too early). Then two loops side by side: the Shred loop only casts when you are
     -- behind (Shred needs it); when it cannot, the press falls through to the Claw loop (which
     -- starts with Claw, so Rake is not cast twice). Each loop ends in Rip after five combo points
-    -- of its own builders. [learned:Shred] keeps the Shred loop out until you learn Shred (level
+    -- of its own builders. 4.42: Faerie Fire (Feral) is back as the last line, [combat] only (it
+    -- would break Prowl and pull from 30 yards on the way in); it costs no Energy, so it fills the
+    -- global cooldowns where you are waiting for Energy. [learned:Shred] keeps the Shred loop out until you learn Shred (level
     -- 22): without it that loop would shrink to Rake, Rake and spam Rake. Shifting Power is last: it fires when neither loop can cast, i.e. when
     -- you are short on Energy (the guide: use it when no Energy is wasted), and never in Prowl
-    -- before the opener. Faerie
-    -- Fire (Feral) and Pounce are left out to fit the 255-character limit.
+    -- before the opener. Pounce is left out to fit the 255-character limit.
     { name = "Druid - Feral Cat ANYWHERE", group = "cat", profile = "Single Target",
-      title = "Feral Cat - Front or Behind", desc = "Prowl, Ravage, then Shred from behind or Claw from the front, Rip.",
-      howto = "Cat Form, one target, any position. Out of combat it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, otherwise it opens with Rake. Then Shred whenever you are behind and Claw when you are not, Rake kept up and Rip at 5 combo points, Shifting Power when you are short on Energy. Faerie Fire (Feral) is not in this one.",
+      title = "Feral Cat - Front or Behind", desc = "Prowl, Ravage, then Shred from behind or Claw from the front, Rip, Faerie Fire.",
+      howto = "Cat Form, one target, any position. Out of combat it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, otherwise it opens with Rake. With the GSE-style engine (default) it is a 3-step sequence: every press does the opener line (Ravage behind, Pounce in front, from Prowl), then the next step: both loops plus Shifting Power or Faerie Fire. Then Shred whenever you are behind and Claw when you are not, Rake kept up and Rip at 5 combo points, Shifting Power and Faerie Fire (Feral) when you are short on Energy.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loops only move on when a spell actually casts.",
-      icon = "Prowl", track = { "Rake", "Rip" }, lines = {
+      icon = "Prowl", track = { "Rake", "Rip", "Faerie Fire (Feral)" }, gse = {
+        -- GSE-style (used when the GSE-style engine is on): these lines run on every press...
+        keypress = {
+            "/targetenemy [noharm][dead]",
+            "/cast [stealth] Ravage; [nocombat] !Prowl",
+            "/cast [stealth] Pounce",
+        },
+        -- ...then each press runs the next step (1, 2, 3, 1, ...). Both loops are in every step;
+        -- each step adds one extra: Shifting Power, Faerie Fire (Feral), Shifting Power again.
+        steps = {
+            { "/castsequence [learned:Shred] reset=target Rake, Shred, Shred, Rake, Shred, Rip",
+              "/castsequence reset=target Claw, Claw, Rake, Claw, Claw, Rip", "/cast Shifting Power" },
+            { "/castsequence [learned:Shred] reset=target Rake, Shred, Shred, Rake, Shred, Rip",
+              "/castsequence reset=target Claw, Claw, Rake, Claw, Claw, Rip", "/cast [combat] Faerie Fire (Feral)()" },
+            { "/castsequence [learned:Shred] reset=target Rake, Shred, Shred, Rake, Shred, Rip",
+              "/castsequence reset=target Claw, Claw, Rake, Claw, Claw, Rip", "/cast Shifting Power" },
+        },
+      }, lines = {
         "/targetenemy [noharm][dead]",
-        "/cast [nocombat,nostealth] Prowl",
-        "/cast [stealth] Ravage",
+        "/cast [stealth] Ravage; [nocombat] !Prowl",
         "/castsequence [learned:Shred] reset=target Rake, Shred, Shred, Rake, Shred, Rip",
         "/castsequence reset=target Claw, Claw, Rake, Claw, Claw, Rip",
         "/cast Shifting Power",
+        "/cast [combat] Faerie Fire (Feral)()",
     } },
     -- LEVELLING (4.40): quest mobs die in ~20 s, before Rip's bleed has done its damage, so the
     -- finisher is Ferocious Bite (Rip until you learn Bite at 32). Pounce from Prowl, Rake once per
@@ -845,6 +869,16 @@ do
     local function oneStep(p)
         return { fn = "sequential", keypress = "", keyrelease = "", pre = "", post = "",
             steps = { table.concat(p.lines, "\n") } }
+    end
+    -- Built-in GSE-style step sequences: { keypress = {...}, steps = { {...}, ... } } becomes a
+    -- one-version sequence (sequential steps); "lines" stays as the plain-macro fallback.
+    for _, p in ipairs(PRESETS) do
+        if p.gse then
+            local steps = {}
+            for k, st in ipairs(p.gse.steps) do steps[k] = table.concat(st, "\n") end
+            p.versions = { default = { fn = "sequential", keypress = table.concat(p.gse.keypress, "\n"),
+                keyrelease = "", pre = "", post = "", steps = steps } }
+        end
     end
     local function smart(def)
         local st = byName(def.st)

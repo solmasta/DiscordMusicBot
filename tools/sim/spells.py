@@ -35,7 +35,7 @@ sp("Prowl", gcd=False, cd=10, forms={CAT}, stealth=True)
 sp("Ravage", res="energy", cost=60, cp=1, range="melee", forms={CAT}, needs={"stealth", "behind"})
 sp("Shifting Power", cd=8, energy_gain=40, forms={CAT})
 sp("Faerie Fire", debuff=(40, 1), caster=True)  # caster version: shifts you out of Cat/Bear Form
-sp("Faerie Fire (Feral)", debuff=(40, 1), forms={CAT, BEAR})  # written "Faerie Fire (Feral)()" in macros
+sp("Faerie Fire (Feral)", cd=6, debuff=(40, 1), forms={CAT, BEAR})  # written "Faerie Fire (Feral)()" in macros
 sp("Primal Bite", res="rage", cost=15, cd=6, range="melee", forms={BEAR})
 sp("Lacerate", res="rage", cost=15, debuff=(15, 5), range="melee", forms={BEAR})
 sp("Swipe", res="rage", cost=20, range="melee", forms={BEAR}, aoe=3)
