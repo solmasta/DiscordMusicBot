@@ -982,6 +982,31 @@ local function build(p)
     return text
 end
 
+-- 4.47: a rotation that is ONE macro is put on your bar as that macro's own text (like a macro
+-- you write yourself), not as "/click <hidden button>". The hidden-button path kept breaking on
+-- this client (key-down /click, load order); plain macros are what work there. Spells you have not
+-- learned are left out, and the macro is rewritten when you learn one. Only real step sequences
+-- (GSE steps, zone versions like the Smart rotations, your own multi-step sequences) still use the
+-- button. Returns the macro text, or nil if the rotation needs the button.
+local function plainMacro(p)
+    local text
+    if p.versions then
+        local vs, n = p.versions, 0
+        for _ in pairs(vs) do n = n + 1 end
+        local d = vs.default
+        if n ~= 1 or not d or #(d.steps or {}) ~= 1 or (d.keypress or "") ~= "" or (d.keyrelease or "") ~= ""
+            or (d.pre or "") ~= "" or (d.post or "") ~= "" then return nil end
+        text = WF.normBlock and WF.normBlock(d.steps[1]) or d.steps[1]
+    elseif p.lines then
+        text = table.concat(p.lines, "\n")
+    else
+        return nil
+    end
+    if WF.filterKnown then text = (WF.filterKnown(text)) end
+    return text
+end
+WF.plainMacro = plainMacro
+
 local function iconFor(name)
     if C_Spell and C_Spell.GetSpellInfo then
         local i = C_Spell.GetSpellInfo(name)
@@ -1057,19 +1082,17 @@ end
 -- Create or update the macro, then put it on the cursor.
 local function applyPreset(p, pickup, quiet)
     if InCombatLockdown() then say("can't edit macros in combat.") return false end
-    local text
-    if WF.engineGSE and WF.engineGSE() then
-        -- GSE-style engine: the macro clicks the sequence button; the button holds the steps.
-        local ok, err = WF.seqLoad(p)
-        if not ok then say("|cffff5555" .. err .. "|r") return false end
-        text = WF.clickLine(WF.seqButtonName)
-    else
-        if p.versions and not p.lines then say("your own sequences need the GSE-style engine (window Options).") return false end
-        text = build(p)
+    local text = plainMacro(p)
+    if text then
         if #text > MAX then
             say(("|cffff5555too long:|r %d characters (limit %d). Macro not changed."):format(#text, MAX))
             return false
         end
+    else
+        -- a real step sequence: the macro clicks the sequence button, which holds the steps
+        local ok, err = WF.seqLoad(p)
+        if not ok then say("|cffff5555" .. err .. "|r") return false end
+        text = WF.clickLine(WF.seqButtonName)
     end
     local icon = macroIcon(p.icon or "", p.group)
     local idx = GetMacroIndexByName(MACRO_NAME)
@@ -1082,6 +1105,7 @@ local function applyPreset(p, pickup, quiet)
     end
     ForeverRotationsDB.last = p.name
     ForeverRotationsDB.lastText = text -- what we wrote, to tell later if you edited the macro yourself
+    if WF.syncBinding then WF.syncBinding() end -- the key follows: macro or button
     if not quiet then
         say(("macro '%s' set to: %s (%d chars)"):format(MACRO_NAME, p.name, #text))
     end
@@ -1126,13 +1150,14 @@ local function slotMacroName(p)
 end
 
 local function slotMacroText(p)
-    if WF.engineGSE() then
-        local ok, err = WF.slotLoad(p)
-        if not ok then return nil, err end
-        return WF.clickLine(WF.slotButtonName(p))
+    local text = plainMacro(p)
+    if text then
+        if #text > MAX then return nil, ("too long: %d characters (limit %d)."):format(#text, MAX) end
+        return text
     end
-    if p.versions and not p.lines then return nil, "your own rotations need the GSE-style engine (window Options)." end
-    return build(p)
+    local ok, err = WF.slotLoad(p)
+    if not ok then return nil, err end
+    return WF.clickLine(WF.slotButtonName(p))
 end
 
 local function pickupRotation(p)
@@ -1199,9 +1224,9 @@ cm:SetScript("OnEvent", function(_, event, arg1)
     WF.refreshClickMacros()
 end)
 
--- Key binding. With the GSE-style engine the key is bound straight to the sequence button
--- ("CLICK ForeverRotationsSeq:LeftButton"), so it works in every form and needs no action bar
--- slot. With the plain-macro engine it is bound to the WFRotation macro. The binding also shows
+-- Key binding. For a rotation that is one plain macro the key runs the WFRotation macro; for a
+-- step sequence it is bound straight to the sequence button ("CLICK ForeverRotationsSeq:LeftButton").
+-- Switching rotations moves the key to what the new one needs. The binding also shows
 -- in Esc > Options > Key Bindings > AddOns > Forever Rotations.
 BINDING_HEADER_FOREVERROTATIONS = "Forever Rotations"
 _G["BINDING_NAME_CLICK ForeverRotationsSeq:LeftButton"] = "Run rotation (sequence button)"
@@ -1209,9 +1234,20 @@ _G["BINDING_NAME_CLICK ForeverRotationsSeq:LeftButton"] = "Run rotation (sequenc
 local SEQ_BINDING = "CLICK ForeverRotationsSeq:LeftButton"
 local MACRO_BINDING = "MACRO " .. MACRO_NAME
 
-local function bindTarget(gse)
-    if gse == nil then gse = WF.engineGSE() end
-    return gse and SEQ_BINDING or MACRO_BINDING
+local function activePreset()
+    for _, q in ipairs(WF.allPresets and WF.allPresets() or PRESETS) do
+        if q.name == ForeverRotationsDB.last then return q end
+    end
+end
+
+-- A key runs the WFRotation macro when the active rotation is a plain macro, or the sequence
+-- button directly when it is a step sequence.
+local function bindTarget(useButton)
+    if useButton == nil then
+        local p = activePreset()
+        useButton = not (p and plainMacro(p))
+    end
+    return useButton and SEQ_BINDING or MACRO_BINDING
 end
 
 local function boundKeys()
@@ -1244,7 +1280,7 @@ local function bindKey(key)
     if InCombatLockdown() then say("can't change key bindings in combat.") return false end
     key = (key or ""):upper():gsub("%s+", "")
     if key == "" then say("usage: /forever bind F") return false end
-    if not WF.engineGSE() and GetMacroIndexByName(MACRO_NAME) == 0 then
+    if bindTarget() == MACRO_BINDING and GetMacroIndexByName(MACRO_NAME) == 0 then
         say("pick a rotation first, so the macro exists.") return false
     end
     local target = bindTarget()
@@ -1303,6 +1339,17 @@ local function moveBindings(toGSE)
     for _, k in ipairs({ GetBindingKey(from) }) do SetBinding(k, to); moved = true end
     if moved then SaveBindings(GetCurrentBindingSet()) end
 end
+
+-- After switching rotations: move any rotation key to what the new rotation needs.
+local function syncBinding()
+    if InCombatLockdown() then return end
+    local want = bindTarget()
+    local other = (want == SEQ_BINDING) and MACRO_BINDING or SEQ_BINDING
+    local moved = false
+    for _, k in ipairs({ GetBindingKey(other) }) do SetBinding(k, want); moved = true end
+    if moved then SaveBindings(GetCurrentBindingSet()) end
+end
+WF.syncBinding = syncBinding
 
 WF.bindKey, WF.clearKeys, WF.boundKeys, WF.moveBindings = bindKey, clearKeys, boundKeys, moveBindings
 
@@ -1466,17 +1513,14 @@ function WF.refreshKnown(force)
     knownSig = sig
     -- also on the first check after login: the login load may have run before the spellbook could
     -- be read, so rebuild once with what you really know
-    if WF.engineGSE and WF.engineGSE() then
-        if WF.seqEnsureLoaded then WF.seqEnsureLoaded(true) end
-    else
-        local idx = GetMacroIndexByName(MACRO_NAME)
-        if idx ~= 0 then
-            local _, _, body = GetMacroInfo(idx)
-            for _, p in ipairs(WF.allPresets()) do
-                if p.name == ForeverRotationsDB.last and not p.versions and body == ForeverRotationsDB.lastText
-                    and build(p) ~= body then
-                    applyPreset(p, false, true)
-                end
+    if WF.seqEnsureLoaded then WF.seqEnsureLoaded(true) end
+    local idx = GetMacroIndexByName(MACRO_NAME)
+    if idx ~= 0 then
+        local _, _, body = GetMacroInfo(idx)
+        for _, p in ipairs(WF.allPresets()) do
+            if p.name == ForeverRotationsDB.last and body == ForeverRotationsDB.lastText then
+                local want = plainMacro(p)
+                if want and want ~= body then applyPreset(p, false, true) end
             end
         end
     end
@@ -1528,12 +1572,12 @@ f:SetScript("OnEvent", function(_, event, name)
             local _, _, body = GetMacroInfo(idx)
             for _, p in ipairs(WF.allPresets()) do
                 if p.name == ForeverRotationsDB.last then
-                    local want = WF.clickLine(WF.seqButtonName)
+                    local want = plainMacro(p) or WF.clickLine(WF.seqButtonName)
                     local ours = body == ForeverRotationsDB.lastText
                         or (body or ""):find("^/click " .. WF.seqButtonName) ~= nil
                     if ours and want ~= body then
                         applyPreset(p, false, true)          -- macro is ours and out of date
-                    elseif body == want then
+                    elseif body == want and not plainMacro(p) then
                         WF.seqLoad(p)                         -- load the steps into the button
                     end
                 end

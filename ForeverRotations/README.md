@@ -307,9 +307,18 @@ rotation. Chat tells you what the key did before; **Clear** (or `/forever unbind
 and number keys always go back to their action bar button. `/forever keys` shows which keys run the
 rotation. Best is a key you do not use for anything else (a mouse side button, F, a Shift key).
 
+## Plain macros on your bar
+
+A rotation that fits in one macro (almost all of them) is put on your bar as its **actual macro
+text**, like a macro you write yourself, with spells you have not learned left out; it is rewritten
+when you learn one. Only real step sequences (Feral Cat - Front or Behind, Bear Tank - GSE Steps,
+the zone-switching Smart rotations and your own multi-step sequences) use the hidden step button
+(`/click ForeverRotations...`). A key set with **Set key** runs the macro, or the step button for
+step sequences, and follows when you switch rotations.
+
 ## Cast on key down
 
-The rotation macros press a hidden button with `/click`. With the game's **cast on key down**
+Step-sequence macros press a hidden button with `/click`. With the game's **cast on key down**
 option on (the default, and what Fast response sets) the line must be `/click Button LeftButton 1`;
 a plain `/click Button` is ignored in that mode and the macro does nothing. The addon writes the
 right form and rewrites its macros by itself whenever that option changes.

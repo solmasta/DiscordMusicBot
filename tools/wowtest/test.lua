@@ -126,7 +126,8 @@ for _, r in ipairs(rows) do
         local i = GetMacroIndexByName(WF.macroName or "WFRotation")
         if check(i ~= 0, p.name .. ": WFRotation macro not created") then
             local _, _, body = GetMacroInfo(i)
-            check(body == WF.clickLine(WF.seqButtonName), p.name .. ": WFRotation is '" .. tostring(body) .. "', expected '" .. WF.clickLine(WF.seqButtonName) .. "'")
+            local want = WF.plainMacro(p) or WF.clickLine(WF.seqButtonName)
+            check(body == want, p.name .. ": WFRotation is '" .. tostring(body) .. "', expected '" .. want .. "'")
         end
         local before = #MOCK.executed
         for _ = 1, 12 do MOCK.pressMacro(WF.macroName or "WFRotation") end
@@ -135,18 +136,14 @@ for _, r in ipairs(rows) do
         -- its own macro on another slot
         local nmac = #MOCK.macros
         try(p.name .. " pick up", WF.pickupRotation, p)
-        local slot
-        for _, m in ipairs(MOCK.macros) do
-            if m.body and m.body:find("^/click ForeverRotationsSlot") and m.name:find("^FR ") then
-                local b = m.body:match("^/click (%S+)")
-                local btn = _G[b]
-                if btn and btn.wfPreset and btn.wfPreset.name == p.name then slot = m end
-            end
-        end
-        if check(slot ~= nil, p.name .. ": no FR macro clicking its own rotation button") then
-            check(slot.body == WF.clickLine(slot.body:match("^/click (%S+)")), p.name .. ": FR macro '" .. slot.body .. "' has the wrong /click form")
+        local mname = ForeverRotationsDB.slots and ForeverRotationsDB.slots[p.name]
+        local si = mname and GetMacroIndexByName(mname) or 0
+        if check(si ~= 0, p.name .. ": its own FR macro was not created") then
+            local _, _, sbody = GetMacroInfo(si)
+            local swant = WF.plainMacro(p) or WF.clickLine(WF.slotButtonName(p))
+            check(sbody == swant, p.name .. ": FR macro is '" .. tostring(sbody) .. "', expected '" .. swant .. "'")
             local b2 = #MOCK.executed
-            for _ = 1, 6 do MOCK.pressMacro(slot.name) end
+            for _ = 1, 6 do MOCK.pressMacro(mname) end
             check(checkRan(p.name .. " (own macro)", b2, hasTarget(p)) >= 3, p.name .. ": its own macro ran nothing")
         end
     end
@@ -156,7 +153,8 @@ note(("clicked %d rotations, %d presses ran"):format(clicked, #MOCK.executed))
 
 -- 4. key binding: 1 runs the rotation, Clear gives it back to Action Button 1
 try("bind 1", WF.bindKey, "1")
-check(GetBindingAction("1") == "CLICK ForeverRotationsSeq:LeftButton", "1 was not bound to the rotation: " .. GetBindingAction("1"))
+local act = GetBindingAction("1")
+check(act == "CLICK ForeverRotationsSeq:LeftButton" or act == "MACRO WFRotation", "1 was not bound to the rotation: " .. act)
 local b3 = #MOCK.executed
 MOCK.pressKey("1")
 check(checkRan("key 1", b3, false) >= 1, "pressing the bound key ran nothing")
@@ -166,22 +164,33 @@ try("bind F", WF.bindKey, "F"); try("bind G", WF.bindKey, "G")
 check(GetBindingAction("F") == "", "rebinding to G did not give F back (F is '" .. GetBindingAction("F") .. "')")
 try("clear keys 2", WF.clearKeys)
 
--- 5. cast-on-key-down off and on again: macros rewritten, presses still work
-SetCVar("ActionButtonUseKeyDown", "0")
-local _, _, body0 = GetMacroInfo(GetMacroIndexByName("WFRotation"))
-check(body0 == "/click ForeverRotationsSeq", "with key-down off WFRotation is '" .. tostring(body0) .. "'")
-local b4 = #MOCK.executed; MOCK.pressMacro("WFRotation")
-check(checkRan("key-up mode", b4, false) >= 1, "with key-down off the macro ran nothing")
-SetCVar("ActionButtonUseKeyDown", "1")
-local _, _, body1 = GetMacroInfo(GetMacroIndexByName("WFRotation"))
-check(body1 == "/click ForeverRotationsSeq LeftButton 1", "with key-down on WFRotation is '" .. tostring(body1) .. "'")
--- the 4.46 bug: an old plain /click macro is fixed at the next login
+-- 5. cast-on-key-down off and on again: /click macros rewritten, presses still work
+local stepRow
+for _, r in ipairs(rows) do if GC[r.preset.group] == CLASS and not WF.plainMacro(r.preset) then stepRow = r end end
+if stepRow then
+    stepRow:Click()
+    SetCVar("ActionButtonUseKeyDown", "0")
+    local _, _, body0 = GetMacroInfo(GetMacroIndexByName("WFRotation"))
+    check(body0 == "/click ForeverRotationsSeq", "with key-down off WFRotation is '" .. tostring(body0) .. "'")
+    local b4 = #MOCK.executed; MOCK.pressMacro("WFRotation")
+    check(checkRan("key-up mode", b4, false) >= 1, "with key-down off the macro ran nothing")
+    SetCVar("ActionButtonUseKeyDown", "1")
+    local _, _, body1 = GetMacroInfo(GetMacroIndexByName("WFRotation"))
+    check(body1 == "/click ForeverRotationsSeq LeftButton 1", "with key-down on WFRotation is '" .. tostring(body1) .. "'")
+    note("step-sequence rotation tested with key-down off/on: " .. stepRow.preset.name)
+end
+-- an old plain "/click ForeverRotationsSeq" macro (the 4.46 bug) is replaced at the next login
 EditMacro(GetMacroIndexByName("WFRotation"), "WFRotation", nil, "/click ForeverRotationsSeq")
 local b5 = #MOCK.executed; MOCK.pressMacro("WFRotation")
 check(#MOCK.executed == b5 or MOCK.executed[#MOCK.executed].text == "", "test stand-in: a key-up /click should do nothing in key-down mode")
 MOCK.fire("PLAYER_ENTERING_WORLD", false, true)
 local _, _, body2 = GetMacroInfo(GetMacroIndexByName("WFRotation"))
-check(body2 == "/click ForeverRotationsSeq LeftButton 1", "an old '/click ForeverRotationsSeq' macro was not fixed at login: " .. tostring(body2))
+local act2
+for _, q in ipairs(WF.allPresets()) do if q.name == ForeverRotationsDB.last then act2 = q end end
+local want2 = act2 and (WF.plainMacro(act2) or WF.clickLine(WF.seqButtonName)) or "?"
+check(body2 == want2, "an old '/click ForeverRotationsSeq' macro was not fixed at login: " .. tostring(body2))
+local b7 = #MOCK.executed; MOCK.pressMacro("WFRotation")
+check(checkRan("after login fix", b7, false) >= 1, "after the login fix the macro still runs nothing")
 
 -- 6. learning a spell rebuilds the rotations (druid levelling: learn Lacerate, Bear uses it)
 if CLASS == "DRUID" and PROFILE == "levelling" then

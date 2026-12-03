@@ -274,8 +274,14 @@ function PickupMacro(i) MOCK.cursor = i end
 function MOCK.pressMacro(name)
     local i = GetMacroIndexByName(name)
     if i == 0 then err("no macro named " .. name) return end
-    -- an action button holding the macro runs it on the click that matches cast-on-key-down
-    runMacro(MOCK.macros[i].body, 1)
+    local body = MOCK.macros[i].body or ""
+    if not body:find("/click") then
+        -- a plain macro: the game runs its lines directly
+        MOCK.executed[#MOCK.executed + 1] = { button = "macro:" .. name, text = body }
+        if #body > 255 then err(name .. ": macro body over 255 characters") end
+        return
+    end
+    runMacro(body, 1)
 end
 
 -- key bindings (default layout: 1-0 - = are action buttons 1-12)
@@ -292,6 +298,8 @@ function SaveBindings() end
 function GetCurrentBindingSet() return 1 end
 function MOCK.pressKey(key)
     local a = MOCK.bindings[key] or ""
+    local mname = a:match("^MACRO (.+)$")
+    if mname then MOCK.pressMacro(mname) return "macro" end
     local bname, mb = a:match("^CLICK ([^:]+):(%S+)$")
     if bname then
         local b = _G[bname]
