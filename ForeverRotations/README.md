@@ -319,6 +319,23 @@ right form and rewrites its macros by itself whenever that option changes.
 The installed version shows in the window title and footer, the minimap button tooltip, the chat
 line when you log in, and with `/forever version`.
 
+## Testing the addon code like the game does
+
+`tools/wowtest/run.py` loads the **real addon files** into a stand-in for the WoW API
+(`tools/wowtest/wowmock.lua`, Lua 5.1 through the `lupa` package) and plays every class at level 60
+and while levelling: login events, the minimap button, the window and every rotation row, pressing
+each rotation's macro on an action slot and on its own slot through the real step code, key binding
+and Clear, cast on key down off and on, learning a spell, every slash command, window buttons and
+combat. The stand-in copies the client behaviours that broke the addon in game (unknown events
+raise an error, spell lookups by name answer for unlearned spells, a key-up `/click` does nothing in
+key-down mode, macros over 255 characters), and it catches each of those past bugs.
+
+```
+pip install lupa
+python3 tools/wowtest/run.py
+python3 tools/wowtest/run.py DRUID -v
+```
+
 ## Slash commands
 
 `/forever` (or `/wf`) opens the window. Also: `list`, `<number or name>`, `macro`, `show`,

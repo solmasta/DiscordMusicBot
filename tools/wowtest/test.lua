@@ -1,0 +1,229 @@
+-- Drives the real addon (loaded into the WoW stand-in, wowmock.lua) like a player would and
+-- records every Lua error and every failed check. Run through tools/wowtest/run.py.
+local RESULT = { fails = {}, notes = {} }
+local function fail(msg) RESULT.fails[#RESULT.fails + 1] = msg end
+local function note(msg) RESULT.notes[#RESULT.notes + 1] = msg end
+local function check(cond, msg) if not cond then fail(msg) end; return cond end
+local function try(label, fn, ...)
+    local args, n = { ... }, select("#", ...)
+    local ok, e = xpcall(function() return fn(unpack(args, 1, n)) end, debug.traceback) -- Lua 5.1 xpcall takes no args
+    if not ok then fail(label .. ": " .. tostring(e)) end
+    return ok
+end
+
+local ROOT, CLASS, PROFILE, LEVELLING = ARGS.root, ARGS.class, ARGS.profile, ARGS.levelling
+MOCK.class = CLASS
+MOCK.version = ARGS.version
+local WF = {}
+
+-- spells named in a line of macro text (without conditions, reset=, ! and the () spelling)
+local function spellsIn(line, out)
+    local cmd, rest = line:match("^%s*/(%a+)%s*(.*)$")
+    if not cmd then return out end
+    cmd = cmd:lower()
+    if cmd ~= "cast" and cmd ~= "castsequence" then return out end
+    for clause in (rest .. ";"):gmatch("([^;]*);") do
+        clause = clause:gsub("%[[^%]]*%]", ""):gsub("^%s*reset=%S+", "")
+        for item in (clause .. ","):gmatch("([^,]*),") do
+            for alt in (item .. "|"):gmatch("([^|]*)|") do
+                local n = alt:gsub("^%s+", ""):gsub("%s+$", ""):gsub("^!", ""):gsub("%(%)$", "")
+                if n ~= "" and n:lower() ~= "null" then out[#out + 1] = n end
+            end
+        end
+    end
+    return out
+end
+
+-- 1. load the four files in .toc order
+for _, f in ipairs({ "ForeverRotations.lua", "Sequences.lua", "UI.lua", "Bleeds.lua" }) do
+    MOCK.loadFile(ROOT .. "/ForeverRotations/" .. f, WF)
+end
+if #MOCK.errors > 0 then return RESULT end
+
+local GC = WF.GROUP_CLASS or {}
+local mine = {}
+for _, p in ipairs(WF.presets or {}) do if GC[p.group] == CLASS then mine[#mine + 1] = p end end
+note(("%d rotations for %s"):format(#mine, CLASS))
+
+-- the spellbook: everything the class's rotations use (max) or that minus later spells (levelling)
+local all, seen = {}, {}
+local function addLines(lines)
+    for _, l in ipairs(lines or {}) do
+        for _, n in ipairs(spellsIn(l, {})) do if not seen[n] then seen[n] = true; all[#all + 1] = n end end
+    end
+end
+for _, p in ipairs(mine) do
+    addLines(p.lines)
+    if p.gse then addLines(p.gse.keypress); for _, st in ipairs(p.gse.steps) do addLines(st) end end
+end
+local skip = {}
+if PROFILE == "levelling" then for _, n in ipairs(LEVELLING or {}) do skip[n] = true end end
+local learned, learnedSet = {}, {}
+for _, n in ipairs(all) do if not skip[n] then learned[#learned + 1] = n; learnedSet[n] = true end end
+MOCK.learned = learned
+
+-- a class the addon does not support: it must stay completely silent
+if not WF.supported then
+    MOCK.fire("ADDON_LOADED", "ForeverRotations")
+    MOCK.fire("PLAYER_ENTERING_WORLD", true, false)
+    MOCK.fire("SPELLS_CHANGED")
+    check(_G.ForeverRotationsMinimapButton == nil, "unsupported class: a minimap button was created")
+    check(#MOCK.macros == 0, "unsupported class: a macro was created")
+    for _, c in ipairs({ "", "help", "ui", "list" }) do try("/forever " .. c, SlashCmdList.FOREVERROTATIONS, c) end
+    note("unsupported class: stays silent")
+    return RESULT
+end
+
+-- 2. login
+MOCK.fire("ADDON_LOADED", "ForeverRotations")
+MOCK.fire("PLAYER_LOGIN")
+MOCK.fire("PLAYER_ENTERING_WORLD", true, false)
+MOCK.fire("SPELLS_CHANGED")
+local mm = _G.ForeverRotationsMinimapButton
+check(mm ~= nil, "minimap button was not created")
+if mm then check(mm:IsShown(), "minimap button is hidden") end
+check(_G.ForeverRotationsSeq ~= nil, "rotation button ForeverRotationsSeq missing")
+
+-- checks on what a press actually ran
+local function checkRan(label, from, presetHasTarget)
+    local ran, target = 0, false
+    for i = from + 1, #MOCK.executed do
+        local t = MOCK.executed[i].text or ""
+        if t ~= "" then ran = ran + 1 end
+        if t:find("/targetenemy") then target = true end
+        check(not t:find("%[learned:") and not t:find("%[unlearned:"), label .. ": a [learned:]/[unlearned:] marker reached the game: " .. t)
+        for line in (t .. "\n"):gmatch("(.-)\n") do
+            check(not line:find("|", 1, true) or line:find("^%s*%-%-"), label .. ": an A|B alternative reached the game: " .. line)
+            for _, n in ipairs(spellsIn(line, {})) do
+                if PROFILE == "levelling" and not learnedSet[n] and skip[n] then
+                    fail(label .. ": cast line for unlearned spell " .. n .. " reached the game")
+                end
+            end
+        end
+    end
+    if presetHasTarget then check(target, label .. ": no /targetenemy ran (the macro would not pick a target)") end
+    return ran
+end
+local function hasTarget(p)
+    -- a /targetenemy that only exists while a spell is unlearned does not count at max level
+    local function t(l) return l:find("/targetenemy") and not l:find("%[unlearned:") end
+    for _, l in ipairs(p.lines or {}) do if t(l) then return true end end
+    if p.gse then for _, l in ipairs(p.gse.keypress) do if t(l) then return true end end end
+    return false
+end
+
+-- 3. the window: click every rotation row of this class, press its macro
+try("open window", WF.toggleUI)
+local rows = {}
+for _, f in ipairs(MOCK.frames) do if f.preset and f.__scripts.OnClick then rows[#rows + 1] = f end end
+local clicked = 0
+MOCK.target = "mob"
+for _, r in ipairs(rows) do
+    local p = r.preset
+    if GC[p.group] == CLASS then
+        clicked = clicked + 1
+        r:Click("LeftButton", false)
+        local i = GetMacroIndexByName(WF.macroName or "WFRotation")
+        if check(i ~= 0, p.name .. ": WFRotation macro not created") then
+            local _, _, body = GetMacroInfo(i)
+            check(body == WF.clickLine(WF.seqButtonName), p.name .. ": WFRotation is '" .. tostring(body) .. "', expected '" .. WF.clickLine(WF.seqButtonName) .. "'")
+        end
+        local before = #MOCK.executed
+        for _ = 1, 12 do MOCK.pressMacro(WF.macroName or "WFRotation") end
+        local ran = checkRan(p.name .. " (action slot)", before, hasTarget(p))
+        check(ran >= 6, ("%s: only %d of 12 presses ran anything"):format(p.name, ran))
+        -- its own macro on another slot
+        local nmac = #MOCK.macros
+        try(p.name .. " pick up", WF.pickupRotation, p)
+        local slot
+        for _, m in ipairs(MOCK.macros) do
+            if m.body and m.body:find("^/click ForeverRotationsSlot") and m.name:find("^FR ") then
+                local b = m.body:match("^/click (%S+)")
+                local btn = _G[b]
+                if btn and btn.wfPreset and btn.wfPreset.name == p.name then slot = m end
+            end
+        end
+        if check(slot ~= nil, p.name .. ": no FR macro clicking its own rotation button") then
+            check(slot.body == WF.clickLine(slot.body:match("^/click (%S+)")), p.name .. ": FR macro '" .. slot.body .. "' has the wrong /click form")
+            local b2 = #MOCK.executed
+            for _ = 1, 6 do MOCK.pressMacro(slot.name) end
+            check(checkRan(p.name .. " (own macro)", b2, hasTarget(p)) >= 3, p.name .. ": its own macro ran nothing")
+        end
+    end
+end
+check(clicked == #mine, ("window lists %d of %d %s rotations"):format(clicked, #mine, CLASS))
+note(("clicked %d rotations, %d presses ran"):format(clicked, #MOCK.executed))
+
+-- 4. key binding: 1 runs the rotation, Clear gives it back to Action Button 1
+try("bind 1", WF.bindKey, "1")
+check(GetBindingAction("1") == "CLICK ForeverRotationsSeq:LeftButton", "1 was not bound to the rotation: " .. GetBindingAction("1"))
+local b3 = #MOCK.executed
+MOCK.pressKey("1")
+check(checkRan("key 1", b3, false) >= 1, "pressing the bound key ran nothing")
+try("clear keys", WF.clearKeys)
+check(GetBindingAction("1") == "ACTIONBUTTON1", "Clear left 1 as '" .. GetBindingAction("1") .. "', expected ACTIONBUTTON1")
+try("bind F", WF.bindKey, "F"); try("bind G", WF.bindKey, "G")
+check(GetBindingAction("F") == "", "rebinding to G did not give F back (F is '" .. GetBindingAction("F") .. "')")
+try("clear keys 2", WF.clearKeys)
+
+-- 5. cast-on-key-down off and on again: macros rewritten, presses still work
+SetCVar("ActionButtonUseKeyDown", "0")
+local _, _, body0 = GetMacroInfo(GetMacroIndexByName("WFRotation"))
+check(body0 == "/click ForeverRotationsSeq", "with key-down off WFRotation is '" .. tostring(body0) .. "'")
+local b4 = #MOCK.executed; MOCK.pressMacro("WFRotation")
+check(checkRan("key-up mode", b4, false) >= 1, "with key-down off the macro ran nothing")
+SetCVar("ActionButtonUseKeyDown", "1")
+local _, _, body1 = GetMacroInfo(GetMacroIndexByName("WFRotation"))
+check(body1 == "/click ForeverRotationsSeq LeftButton 1", "with key-down on WFRotation is '" .. tostring(body1) .. "'")
+-- the 4.46 bug: an old plain /click macro is fixed at the next login
+EditMacro(GetMacroIndexByName("WFRotation"), "WFRotation", nil, "/click ForeverRotationsSeq")
+local b5 = #MOCK.executed; MOCK.pressMacro("WFRotation")
+check(#MOCK.executed == b5 or MOCK.executed[#MOCK.executed].text == "", "test stand-in: a key-up /click should do nothing in key-down mode")
+MOCK.fire("PLAYER_ENTERING_WORLD", false, true)
+local _, _, body2 = GetMacroInfo(GetMacroIndexByName("WFRotation"))
+check(body2 == "/click ForeverRotationsSeq LeftButton 1", "an old '/click ForeverRotationsSeq' macro was not fixed at login: " .. tostring(body2))
+
+-- 6. learning a spell rebuilds the rotations (druid levelling: learn Lacerate, Bear uses it)
+if CLASS == "DRUID" and PROFILE == "levelling" then
+    table.insert(MOCK.learned, "Lacerate")
+    MOCK.fire("SPELLS_CHANGED")
+    for _, r in ipairs(rows) do if r.preset.name == "Druid - Bear Tank ALL-IN-ONE (no mods)" then r:Click() end end
+    local b6 = #MOCK.executed
+    for _ = 1, 30 do MOCK.pressMacro("WFRotation") end
+    local sawLac = false
+    for i = b6 + 1, #MOCK.executed do if (MOCK.executed[i].text or ""):find("Lacerate") then sawLac = true end end
+    check(sawLac, "after learning Lacerate, Bear Tank - Single Target still has no Lacerate")
+end
+
+-- 7. every slash command
+for _, c in ipairs({ "", "help", "ui", "ui", "list", "macro", "show", "debug", "debug", "diag", "keys", "version",
+    "minimap", "minimap", "minimap reset", "minimap info", "minimap free", "minimap free", "bleeds", "bleeds",
+    "fast", "fast off", "engine", "bind H", "keys", "unbind", "try Wrath", "1" }) do
+    try("/forever " .. c, SlashCmdList.FOREVERROTATIONS, c)
+end
+check(mm == nil or mm:IsShown(), "minimap button hidden after the minimap commands")
+
+-- 8. window buttons
+local function clickText(t)
+    for _, f in ipairs(MOCK.frames) do
+        if f.__text == t and f.__scripts.OnClick and f.__kind == "Button" then f:Click("LeftButton", false); return true end
+    end
+    return false
+end
+if not WF.toggleUI then fail("no window") else
+    for _, t in ipairs({ "Customize", "Cancel", "Export", "Close", "New", "Cancel", "Import", "Close", "Pick up macro",
+        "Clear", "Undo" }) do
+        try("window button " .. t, clickText, t)
+    end
+end
+
+-- 9. combat: picking a rotation in combat waits, combat end loads it
+MOCK.combat = true
+if rows[1] then try("click in combat", function() rows[1]:Click() end) end
+MOCK.combat = false
+MOCK.fire("PLAYER_REGEN_ENABLED")
+
+-- 10. the timer box exists
+check(_G.ForeverRotationsBleeds ~= nil, "timer box (ForeverRotationsBleeds) missing")
+
+return RESULT
