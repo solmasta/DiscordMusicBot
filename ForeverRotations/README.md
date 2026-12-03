@@ -73,7 +73,7 @@ How to use each rotation (the window shows the same text under **How to use** wh
 - **Feral Cat - Multi-Target:** Cat Form, 2+ enemies. Each press Rakes your target and moves to the next one, so every mob bleeds. Spends no combo points: switch to Single Target to finish one off.
 - **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar every 30 s and Faerie Fire (Feral) every 40 s, Lacerate and Swipe in turn, Maul on every swing, Swipe with spare Rage. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.
 - **Bear Tank - Max Threat:** Bear Form, a target you must hold (bosses, elites, a DPS pulling aggro). Same as Single Target but every spare point of Rage goes into Maul (no Swipe): the most single-target threat in the simulator. Use Single Target when you also want Swipe hitting nearby mobs.
-- **Bear Tank - GSE Steps:** Bear Form, tanking. Your GSE / Zappa sequence: every press targets the nearest enemy and attacks (it does nothing outside Bear Form), then runs the next of six steps: Faerie Fire and Demoralizing Roar, Primal Bite, Lacerate, Swipe, Lacerate, Swipe. Spells you have not learned use Maul instead. Needs the GSE-style engine (Options); without it the plain Single Target macro is used.
+- **Bear Tank - GSE Steps:** Bear Form, tanking. A GSE-style step sequence: every press targets the nearest enemy, attacks, casts Primal Bite when ready and queues Maul (nothing happens outside Bear Form; Enrage before the pull). Then the next of five steps: Demoralizing Roar every 30 seconds and Faerie Fire, Lacerate, Swipe and Faerie Fire, Lacerate, Swipe and Faerie Fire. Spells you have not learned are skipped (Swipe instead of Lacerate). Needs the GSE-style engine (Options); without it the plain Single Target macro is used.
 - **Bear Tank - Smart:** Bear Form. Uses the AoE rotation inside dungeons and the single-target one everywhere else, switching when you zone. Enrage before the pull, Primal Bite when ready, Demoralizing Roar kept up; press Maul yourself when Rage is high.
 - **Bear Tank - AoE:** Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack every 30 seconds, then Lacerate and three Swipes. Growl or Challenging Roar yourself when a mob runs at someone else.
 - **Balance - Single Target:** Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps Insect Swarm and Moonfire up (recast every 12 seconds) and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.
@@ -163,7 +163,7 @@ trinkets, potions and Thistle Tea. The macros never change your form.
 ## Built-in step sequences
 
 With the GSE-style engine on (the default), **Feral Cat - Front or Behind** and **Bear Tank - GSE
-Steps** (your own GSE / Zappa bear sequence) are real step sequences: some lines run on every press (targeting, the Prowl / Ravage / Pounce opener) and each
+Steps** are real step sequences: some lines run on every press (targeting, the Prowl / Ravage / Pounce opener) and each
 press then runs the next of three steps. Each press is its own macro, so the 255-character limit
 applies per press and the whole sequence can hold more. With the engine off, its plain one-macro
 version is used.
