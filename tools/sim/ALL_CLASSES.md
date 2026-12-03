@@ -18,7 +18,7 @@ Every rotation in four scenarios (see tools/sim/allclasses.py). FAIL = an ERROR,
 ### Druid - Feral Cat ANYWHERE
 - **max level** ok: Claw 11, Shifting Power 7, Rake 5, Shred 4, Rip 3, Prowl 1, Ravage 1; uptime Rake 71%, Rip 46%
 - **fresh pull** ok: Claw 11, Shifting Power 7, Rake 5, Shred 4, Rip 3, Prowl 1, Ravage 1; uptime Rake 71%, Rip 46%
-- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Rake 19, Prowl 1, Ravage 1; uptime Rake 99%, Rip 0%
+- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Claw 13, Rake 3, Prowl 1, Ravage 1; uptime Rake 45%, Rip 0%
 - **no refresh at max stacks** ok: Claw 11, Shifting Power 7, Rake 5, Shred 4, Rip 3, Prowl 1, Ravage 1; uptime Rake 71%, Rip 46%
 
 ### Druid - Feral Cat LEVELLING

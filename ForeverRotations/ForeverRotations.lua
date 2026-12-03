@@ -70,11 +70,13 @@ local PRESETS = {
     } },
     -- FRONT OR BEHIND (4.41, on request): one button for wherever you stand. Prowl when out of
     -- combat and not already prowling ([nostealth] so it never toggles Prowl off), Ravage from
-    -- Prowl when behind (from the front it cannot cast and the loops open with Rake), /startattack
-    -- only once out of stealth. Then two loops side by side: the Shred loop only casts when you are
+    -- Prowl when behind (from the front it cannot cast and the loops open with Rake). No
+    -- /startattack: Rake, Claw and Shred start your auto attack themselves (and /startattack would
+    -- break Prowl too early). Then two loops side by side: the Shred loop only casts when you are
     -- behind (Shred needs it); when it cannot, the press falls through to the Claw loop (which
     -- starts with Claw, so Rake is not cast twice). Each loop ends in Rip after five combo points
-    -- of its own builders. Shifting Power is last: it fires when neither loop can cast, i.e. when
+    -- of its own builders. [learned:Shred] keeps the Shred loop out until you learn Shred (level
+    -- 22): without it that loop would shrink to Rake, Rake and spam Rake. Shifting Power is last: it fires when neither loop can cast, i.e. when
     -- you are short on Energy (the guide: use it when no Energy is wasted), and never in Prowl
     -- before the opener. Faerie
     -- Fire (Feral) and Pounce are left out to fit the 255-character limit.
@@ -86,8 +88,7 @@ local PRESETS = {
         "/targetenemy [noharm][dead]",
         "/cast [nocombat,nostealth] Prowl",
         "/cast [stealth] Ravage",
-        "/startattack [nostealth]",
-        "/castsequence reset=target Rake, Shred, Shred, Rake, Shred, Rip",
+        "/castsequence [learned:Shred] reset=target Rake, Shred, Shred, Rake, Shred, Rip",
         "/castsequence reset=target Claw, Claw, Rake, Claw, Claw, Rip",
         "/cast Shifting Power",
     } },

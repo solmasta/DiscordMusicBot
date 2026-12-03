@@ -181,11 +181,20 @@ end
 -- Levelling fallbacks: a line with [unlearned:Spell] is kept only while you have NOT learned
 -- that spell, and the marker is removed (the game would not understand it). Example:
 -- "/cast [unlearned:Lacerate] Maul" fills with Maul until Lacerate is learned.
+-- [learned:Spell] is the opposite: the line is kept only once you HAVE learned that spell.
 local function fallbackLine(line)
     local need = line:match("%[unlearned:([^%]]+)%]")
-    if not need then return line end
-    if knows(need) then return nil end
-    line = line:gsub("%[unlearned:[^%]]+%]", ""):gsub("%s+", " ")
+    if need then
+        if knows(need) then return nil end
+        line = line:gsub("%[unlearned:[^%]]+%]", "")
+    end
+    local have = line:match("%[learned:([^%]]+)%]")
+    if have then
+        if not knows(have) then return nil end
+        line = line:gsub("%[learned:[^%]]+%]", "")
+    end
+    if not need and not have then return line end
+    line = line:gsub("%s+", " ")
     return trim(line:gsub("^(/%a+)%s*", "%1 "))
 end
 
@@ -261,7 +270,9 @@ function WF.filterKnown(text)
         -- spell data not loaded yet: keep the text, but never pass a fallback marker to the game
         local raw = {}
         for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
-            if not line:find("[unlearned:", 1, true) then raw[#raw + 1] = (line:gsub("|[^,;]*", "")) end
+            if not line:find("[unlearned:", 1, true) then
+                raw[#raw + 1] = (line:gsub("%[learned:[^%]]+%]%s*", ""):gsub("|[^,;]*", ""))
+            end
         end
         return table.concat(raw, "\n"), {}
     end

@@ -104,6 +104,11 @@ def filter_known(lines, unlearned):
             if need.group(1) not in unlearned:
                 continue
             line = re.sub(r"\s+", " ", re.sub(r"\[unlearned:[^\]]+\]", "", line)).strip()
+        have = re.search(r"\[learned:([^\]]+)\]", line)
+        if have:
+            if have.group(1) in unlearned:
+                continue
+            line = re.sub(r"\s+", " ", re.sub(r"\[learned:[^\]]+\]", "", line)).strip()
         m = re.match(r"/(castsequence|cast)\b\s*(.*)$", line.strip())
         if not m:
             out.append(line)

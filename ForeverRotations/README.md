@@ -176,7 +176,8 @@ Incinerate). Fury uses Heroic Strike until Bloodthirst and Cleave until Whirlwin
 uses Wrath until Hurricane.
 
 **Levelling fallbacks:** a rotation line written `/cast [unlearned:Lacerate] Maul` is used only
-while you have not learned Lacerate (the addon removes the marker before the game sees it). The
+while you have not learned Lacerate, and a line marked `[learned:Shred]` only once you have learned
+Shred (the addon removes the marker before the game sees it). The
 bear tank rotations use this: Maul fills until you learn Lacerate, and the AoE rotation uses Maul
 until you learn Swipe, so a low-level bear never runs out of buttons. `/forever diag` prints the
 loaded macro and which spells are being skipped.
