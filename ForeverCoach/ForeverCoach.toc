@@ -7,3 +7,5 @@
 Advice.lua
 Core.lua
 UI.lua
+Character.lua
+MinimapButton.lua

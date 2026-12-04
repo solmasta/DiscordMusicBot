@@ -390,12 +390,13 @@ SlashCmdList["FOREVERCOACH"] = function(msg)
   msg = string.lower(msg or "")
   if msg == "advice" then FC.ShowAdvice(true)
   elseif msg == "stats" then FC.Stats()
+  elseif msg == "build" or msg == "gear" then FC.ShowBuild()
   elseif msg == "hints on" then FC.opts.hints = true; ForeverCoachDB.hints = true; FC.Print("Live hints on.")
   elseif msg == "hints off" then FC.opts.hints = false; ForeverCoachDB.hints = false; FC.Print("Live hints off.")
   elseif msg == "reset" then
     ForeverCoachDB.baselines = {}; ForeverCoachDB.export = {}; ForeverCoachDB.exportBaselines = {}
     FC.Print("Learning data cleared.")
   else
-    FC.Print("/fc advice | stats | hints on|off | reset   (use /reload after a session so the companion can read your data)")
+    FC.Print("/fc advice | build | stats | hints on|off | reset   (use /reload after a session so the companion can read your data)")
   end
 end

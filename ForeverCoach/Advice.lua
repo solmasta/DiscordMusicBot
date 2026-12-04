@@ -4,4 +4,6 @@ ForeverCoachAdvice = {
   focus = "",
   tips = {},
   watch = {},
+  build = {},
+  statpriority = "",
 }

@@ -7,7 +7,7 @@ A learning combat coach.
 - Learns a baseline per class + spec from *your own* history (moving average).
 - Live hints: idle too long, a spell you normally use is ready but unused, low health.
 - After each fight, flags drift from your baseline (DPS drop, idle time, dropped spells).
-- `/fc advice` shows the AI coaching; `/fc stats`, `/fc hints on|off`, `/fc reset`.
+- `/fc advice` shows the AI coaching; `/fc build` runs a gear/talent check plus AI build advice; a draggable minimap button gives click shortcuts (left: advice, ctrl: build, shift: stats, right: hints toggle); `/fc stats`, `/fc hints on|off`, `/fc reset`.
 
 **AI (the companion, `../forevercoach-companion/forevercoach.py`):**
 WoW 1.12 addons can't make network calls, so the companion bridges it. It reads the addon's

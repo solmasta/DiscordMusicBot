@@ -62,13 +62,15 @@ def lua_str(s):
 def write_advice(path, advice):
     tips = ",\n    ".join(lua_str(t) for t in advice.get("tips", [])[:6])
     watch = ", ".join(lua_str(w) for w in advice.get("watch", [])[:8])
+    build = ",\n    ".join(lua_str(t) for t in advice.get("build", [])[:6])
     with open(path, "w") as f:
         f.write("-- Written by forevercoach-companion. /reload in game to load.\n")
-        f.write("ForeverCoachAdvice = {\n  generated = %s,\n  focus = %s,\n  tips = {\n    %s\n  },\n  watch = { %s },\n}\n"
-                % (lua_str(time.strftime("%Y-%m-%d %H:%M")), lua_str(advice.get("focus", "")), tips, watch))
+        f.write("ForeverCoachAdvice = {\n  generated = %s,\n  focus = %s,\n  tips = {\n    %s\n  },\n  watch = { %s },\n  build = {\n    %s\n  },\n  statpriority = %s,\n}\n"
+                % (lua_str(time.strftime("%Y-%m-%d %H:%M")), lua_str(advice.get("focus", "")), tips, watch,
+                   build, lua_str(advice.get("statpriority", ""))))
 
 
-def build_prompt(fights, baselines, state):
+def build_prompt(fights, baselines, state, char=None):
     prev = state.get("last")
     parts = [
         "Recent fights (newest last), per-fight spell cast counts / damage / healing:",
@@ -76,13 +78,18 @@ def build_prompt(fights, baselines, state):
         "Learned per-spec baselines (EMA of this player's own history; spell share = % of casts, iv = avg seconds between casts):",
         json.dumps(baselines),
     ]
+    if char:
+        parts += ["Character snapshot (gear with enchant ids, talents, stats, free talent points):", json.dumps(char)]
     if prev:
         parts += ["Previous advice you gave: " + json.dumps(prev["advice"]),
                   "Player metrics then: " + json.dumps(prev["metrics"]) +
                   ". Judge whether they improved and adapt: drop tips that worked, sharpen ones that did not."]
     parts.append(
         'Return JSON: {"focus": "<=6 words, the single biggest lever", "tips": [up to 5 short, actionable tips], '
-        '"watch": [up to 5 exact spell names from the data that the addon should nag about when ready but unused]}. '
+        '"watch": [up to 5 exact spell names from the data that the addon should nag about when ready but unused], '
+        '"build": [up to 6 character optimization tips: talent changes (exact talent names and ranks), gear upgrades or enchants by slot, '
+        'and stat priority for this spec at this level; reference only slots/items/talents in the character snapshot, '
+        'or say the snapshot is missing], "statpriority": "e.g. Str > Agi > Sta"}. '
         "Only name spells that appear in the data and exist in Vanilla 1.12.")
     return "\n".join(parts)
 
@@ -99,6 +106,8 @@ def run_once(sv, addon_dir, state_path, force):
     text = open(sv, encoding="utf-8", errors="replace").read()
     fights = read_list(text, "export")
     baselines = read_list(text, "exportBaselines")
+    chars = read_list(text, "exportCharacter")
+    char = chars[0] if chars else None
     state = json.load(open(state_path)) if os.path.exists(state_path) else {}
     if not fights:
         print("No fights exported yet. Fight for 15s+, then /reload and run again.")
@@ -107,7 +116,7 @@ def run_once(sv, addon_dir, state_path, force):
     if not force and state.get("seen") == newest:
         print("Nothing new since last run.")
         return
-    raw = call_claude(build_prompt(fights, baselines, state))
+    raw = call_claude(build_prompt(fights, baselines, state, char))
     try:
         advice = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
     except ValueError:
@@ -116,6 +125,9 @@ def run_once(sv, addon_dir, state_path, force):
     json.dump({"seen": newest, "last": {"advice": advice, "metrics": metrics(fights)}}, open(state_path, "w"))
     print("Focus:", advice.get("focus"))
     for t in advice.get("tips", []):
+        print(" -", t)
+    print("Build (%s):" % advice.get("statpriority", ""))
+    for t in advice.get("build", []):
         print(" -", t)
     print("Wrote Advice.lua. Type /reload in game.")
 
