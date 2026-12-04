@@ -241,7 +241,7 @@ end
 -- 7. every slash command
 for _, c in ipairs({ "", "help", "ui", "ui", "list", "macro", "show", "debug", "debug", "diag", "keys", "version",
     "minimap", "minimap", "minimap reset", "minimap info", "minimap free", "minimap free", "bleeds", "bleeds",
-    "fast", "fast off", "engine", "bind H", "keys", "unbind", "try Wrath", "1" }) do
+    "fast", "fast off", "engine", "bind H", "keys", "unbind", "try Wrath", "bars", "1" }) do
     try("/forever " .. c, SlashCmdList.FOREVERROTATIONS, c)
 end
 check(mm == nil or mm:IsShown(), "minimap button hidden after the minimap commands")
@@ -313,7 +313,16 @@ if CLASS == "DRUID" then
     MOCK.combat = false
     MOCK.fire("PLAYER_REGEN_ENABLED")
     check(MOCK.actions[89] and MOCK.actions[89][2] == wf, "Prowl bar copy did not happen after combat")
+    -- going into Prowl (the bar switches) also checks, in case the slot event was missed
+    local own2 = ForeverRotationsDB.slots and next(ForeverRotationsDB.slots) and
+        GetMacroIndexByName(select(2, next(ForeverRotationsDB.slots))) or 0
+    if own2 ~= 0 then
+        MOCK.actions[78] = { "macro", own2 }
+        MOCK.fire("UPDATE_BONUS_ACTIONBAR")
+        check(MOCK.actions[90] and MOCK.actions[90][2] == own2, "a rotation's own FR macro was not copied to the Prowl bar")
+    end
     MOCK.actions[75], MOCK.actions[76], MOCK.actions[77], MOCK.actions[87], MOCK.actions[89] = nil, nil, nil, nil, nil
+    MOCK.actions[78], MOCK.actions[90] = nil, nil
 end
 
 -- 9. combat: picking a rotation in combat waits, combat end loads it

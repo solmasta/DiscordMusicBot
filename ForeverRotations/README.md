@@ -155,7 +155,10 @@ How they were chosen:
 Going into Prowl switches your main action bar from the Cat bar to the Prowl bar. When one of the
 addon's macros is on the Cat bar, the addon copies it to the same button of the Prowl bar (out of
 combat; it says so in chat and names what it replaced), so the same button and its key keep running
-the rotation in Prowl, and after the opener you are back on the Cat bar with the same button.
+the rotation in Prowl, and after the opener you are back on the Cat bar with the same button. It
+looks again whenever the bar switches. `/forever bars` lists what is on each button of both bars.
+If the copy cannot be made the addon says so: a key from **Set key** runs the rotation in every
+form and in Prowl, whatever bar is showing.
 - **Feral Cat AoE:** not from the guide (Cat Form has no AoE ability in Forever; Swipe is a
   Bear ability). You press Tab; the first press on each new target Rakes it (the loop restarts on a
   target change), so a pack ends up with Rake on every mob. It never changes target by itself.
@@ -373,7 +376,7 @@ python3 tools/wowtest/render.py --all render-out
 
 `/forever` (or `/wf`) opens the window. Also: `list`, `<number or name>`, `macro`, `show`,
 `try <spell>`, `bind <key>`, `unbind`, `minimap [reset|free|info]`, `bleeds [on|off]`, `fast [off]`, `keys`,
-`debug`, `diag`, `help`.
+`debug`, `diag`, `bars` (Druid: Cat and Prowl bar buttons), `help`.
 
 ## Notes
 

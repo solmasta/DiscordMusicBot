@@ -1160,21 +1160,32 @@ function WF.refreshClickMacros()
     end
     refreshSlotMacros()
 end
--- 4.57 Druid Prowl bar: going into Prowl switches the main action bar from the Cat bar (slots
+-- 4.57/4.58 Druid Prowl bar: going into Prowl switches the main action bar from the Cat bar (slots
 -- 73-84) to the Prowl bar (85-96). A rotation macro on the Cat bar was gone the moment it put you
 -- in Prowl, so the next press hit whatever was on the Prowl bar. Each of the addon's macros on the
 -- Cat bar is copied to the same button of the Prowl bar (out of combat, with nothing on the cursor),
 -- so the same button and key keep running it in Prowl, and it is the Cat bar again after the opener.
+-- 4.58: the macro on a button is read by NAME (GetActionText), not from GetActionInfo: on newer
+-- clients GetActionInfo gives a macro's current spell instead of the macro, so 4.57 never found
+-- the macro and nothing was copied (in Prowl the button was the Prowl bar's own, e.g. Attack).
 local CAT_BAR, PROWL_BAR = 73, 85
-local function ourMacro(idx)
-    if not idx or idx == 0 then return nil end
-    local name = GetMacroInfo(idx)
-    if not name then return nil end
+local function ourMacroAt(slot)
+    if not GetActionText or not GetActionInfo then return nil end
+    if GetActionInfo(slot) ~= "macro" then return nil end
+    local name = GetActionText(slot)
+    if not name or name == "" then return nil end
     if name == MACRO_NAME then return name end
     for _, m in pairs(ForeverRotationsDB.slots or {}) do if m == name then return name end end
     return nil
 end
-local mirrorPending, mirrorRetry
+local function slotLabel(slot)
+    local kind, id = GetActionInfo(slot)
+    if not kind then return "empty" end
+    if kind == "macro" then return "macro " .. tostring(GetActionText(slot) or "?") end
+    if kind == "spell" then return tostring((GetSpellInfo(id)) or ("spell " .. tostring(id))) end
+    return kind .. " " .. tostring(id)
+end
+local mirrorPending, mirrorRetry, mirrorWarned
 function WF.mirrorProwlBar()
     if WF.playerClass ~= "DRUID" or not ForeverRotationsDB or not GetActionInfo or not PlaceAction then return end
     if InCombatLockdown() then mirrorPending = true return end -- again when combat ends
@@ -1188,27 +1199,39 @@ function WF.mirrorProwlBar()
     end
     mirrorPending = nil
     for i = 0, 11 do
-        local kind, id = GetActionInfo(CAT_BAR + i)
-        local name = kind == "macro" and ourMacro(id)
-        if name then
-            local pk, pid = GetActionInfo(PROWL_BAR + i)
-            if not (pk == "macro" and pid == id) then
-                local old = (pk == "macro" and GetMacroInfo(pid)) or (pk == "spell" and GetSpellInfo(pid)) or pk
-                PickupMacro(id)
-                PlaceAction(PROWL_BAR + i)
-                ClearCursor() -- PlaceAction puts what was on that button on the cursor
+        local name = ourMacroAt(CAT_BAR + i)
+        local idx = name and GetMacroIndexByName(name) or 0
+        if name and idx ~= 0 and ourMacroAt(PROWL_BAR + i) ~= name then
+            local old = GetActionInfo(PROWL_BAR + i) and slotLabel(PROWL_BAR + i)
+            PickupMacro(idx)
+            PlaceAction(PROWL_BAR + i)
+            ClearCursor() -- PlaceAction puts what was on that button on the cursor
+            if ourMacroAt(PROWL_BAR + i) == name then
                 WF.say(("macro %s also put on button %d of your Prowl bar, so it still works in Prowl%s."):format(
-                    name, i + 1, old and (" (it replaced " .. tostring(old) .. ")") or ""))
+                    name, i + 1, old and (" (it replaced " .. old .. ")") or ""))
+            elseif not mirrorWarned then
+                mirrorWarned = true
+                WF.say(("could not put macro %s on your Prowl bar (button %d). Use Set key in the window: a key "
+                    .. "runs the rotation in every form and in Prowl. /forever bars shows both bars."):format(name, i + 1))
             end
         end
     end
 end
+-- /forever bars: what is on each button of the Cat bar and the Prowl bar.
+function WF.barsInfo()
+    if not GetActionInfo then WF.say("this client has no action bar API.") return end
+    for i = 0, 11 do
+        WF.say(("button %d: Cat bar %s | Prowl bar %s"):format(i + 1, slotLabel(CAT_BAR + i), slotLabel(PROWL_BAR + i)))
+    end
+end
 local mf = CreateFrame("Frame")
-WF.listen(mf, "ACTIONBAR_SLOT_CHANGED", "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_ENABLED")
+WF.listen(mf, "ACTIONBAR_SLOT_CHANGED", "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_ENABLED", "UPDATE_BONUS_ACTIONBAR")
 mf:SetScript("OnEvent", function(_, event)
     if not WF.supported or not ForeverRotationsDB then return end
     if event == "PLAYER_REGEN_ENABLED" and not mirrorPending then return end
     WF.mirrorProwlBar()
+    -- bars can still be loading right after login: look again a little later
+    if event == "PLAYER_ENTERING_WORLD" and C_Timer and C_Timer.After then C_Timer.After(3, WF.mirrorProwlBar) end
 end)
 
 local cm = CreateFrame("Frame")
@@ -1411,6 +1434,7 @@ local function help()
     print("  keys                 - which keys run the rotation, and what they did before")
     print("  bind <key> / unbind  - bind a key to the rotation (works in every form)")
     print("  debug / diag         - print each press / print the engine state")
+    print("  bars                 - Druid: what is on each button of the Cat bar and the Prowl bar")
 end
 
 local _, PLAYER_CLASS = UnitClass("player")
@@ -1469,6 +1493,8 @@ SlashCmdList.FOREVERROTATIONS = function(input)
         say("debug " .. (ForeverRotationsDB.debug and "on: every press prints its step" or "off") .. ".")
     elseif lc == "diag" then
         if WF.seqDiag then WF.seqDiag() end
+    elseif lc == "bars" then
+        WF.barsInfo()
     elseif lc == "bind" then
         bindKey(rest)
     elseif lc == "unbind" then

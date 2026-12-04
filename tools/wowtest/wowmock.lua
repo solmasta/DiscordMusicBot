@@ -16,7 +16,7 @@ for _, e in ipairs({ "ADDON_LOADED", "PLAYER_LOGIN", "PLAYER_ENTERING_WORLD", "P
     "PLAYER_REGEN_DISABLED", "PLAYER_TARGET_CHANGED", "ZONE_CHANGED_NEW_AREA", "GROUP_ROSTER_UPDATE",
     "CVAR_UPDATE", "SPELLS_CHANGED", "UI_SCALE_CHANGED", "UNIT_AURA", "UNIT_HEALTH", "BAG_UPDATE",
     "PLAYER_TALENT_UPDATE", "CHARACTER_POINTS_CHANGED", "UPDATE_BINDINGS", "UPDATE_MACROS",
-    "ACTIONBAR_SLOT_CHANGED" }) do
+    "ACTIONBAR_SLOT_CHANGED", "UPDATE_BONUS_ACTIONBAR" }) do
     KNOWN_EVENTS[e] = true
 end
 
@@ -292,7 +292,18 @@ end
 function PickupMacro(i) MOCK.cursor = i end
 -- action slots hold { "macro", index } (or { "spell", id }); the cursor holds a macro index
 MOCK.actions = {}
-function GetActionInfo(slot) local a = MOCK.actions[slot]; if a then return a[1], a[2] end end
+-- like newer clients: for a macro, GetActionInfo gives the macro's current spell (not the macro);
+-- GetActionText gives the macro's name
+function GetActionInfo(slot)
+    local a = MOCK.actions[slot]
+    if not a then return nil end
+    if a[1] == "macro" then return "macro", 90000 + a[2], "spell" end
+    return a[1], a[2]
+end
+function GetActionText(slot)
+    local a = MOCK.actions[slot]
+    if a and a[1] == "macro" and MOCK.macros[a[2]] then return MOCK.macros[a[2]].name end
+end
 function GetCursorInfo() if MOCK.cursor then return "macro", MOCK.cursor end end
 function ClearCursor() MOCK.cursor = nil end
 function PlaceAction(slot)
