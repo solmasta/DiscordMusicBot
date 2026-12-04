@@ -44,6 +44,11 @@ local GC = WF.GROUP_CLASS or {}
 local mine = {}
 for _, p in ipairs(WF.presets or {}) do if GC[p.group] == CLASS then mine[#mine + 1] = p end end
 note(("%d rotations for %s"):format(#mine, CLASS))
+-- every built-in rotation goes on the bar as plain macro text: the hidden /click step button does
+-- not work on the Forever client (4.47), so no built-in may need it
+for _, p in ipairs(mine) do
+    check(WF.plainMacro(p) ~= nil, p.name .. ": needs the /click step button (not a plain macro)")
+end
 
 -- the spellbook: everything the class's rotations use (max) or that minus later spells (levelling)
 local all, seen = {}, {}

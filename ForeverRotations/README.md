@@ -3,8 +3,9 @@
 One-button rotation macros for **Druids (Feral cat, Feral bear, Balance); Combat and Assassination Rogues; Beast Mastery, Marksmanship and Survival Hunters; Arms, Fury and Protection Warriors; Retribution, Shockadin and Protection Paladins; Affliction, Demonology and Destruction Warlocks; Enhancement Shamans; Arcane, Fire and Frost Mages; and Shadow Priests in WoW:
 Forever**. On any other class the addon stays quiet: no minimap button, no timers, no chat messages.
 
-The addon works like GSE: your `WFRotation` macro clicks a hidden sequence button, and each press
-runs the next step of the rotation you picked. Sequences can have many steps (each press up to the
+Every built-in rotation is one plain macro, put on your bar as its own macro text. Your own
+rotations can also be GSE-style sequences, run through a hidden sequence button where each press
+runs the next step. Sequences can have many steps (each press up to the
 game's 255-character macro limit), lines that run on every press, once at the start or after each
 loop, sequential or priority stepping, and separate versions for open world, dungeons, raids and PvP
 that switch automatically when you zone. You can write your own in the window and share them as
@@ -66,7 +67,7 @@ Every rotation uses only abilities from the Forever class guides.
 
 How to use each rotation (the window shows the same text under **How to use** when you select one):
 
-- **Feral Cat - Single Target:** Cat Form, one target, any position. Out of combat it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, otherwise it opens with Rake. With the GSE-style engine (default) it is a 3-step sequence: every press does the opener line (Ravage behind, Pounce in front, from Prowl), then the next step: both loops plus Shifting Power or Faerie Fire. Then Shred whenever you are behind and Claw when you are not, Rake kept up and Rip at 5 combo points, Shifting Power and Faerie Fire (Feral) when you are short on Energy.
+- **Feral Cat - Single Target:** Cat Form, one target, any position. Out of combat it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, otherwise it opens with Rake. Then Shred whenever you are behind and Claw when you are not, Rake kept up and Rip at 5 combo points, Shifting Power and Faerie Fire (Feral) when you are short on Energy.
 - **Feral Cat - AoE:** Cat Form, 2+ enemies. Each press Rakes your target and moves to the next one, so every mob bleeds. Spends no combo points: switch to Single Target to finish one off.
 - **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar every 30 s and Faerie Fire (Feral) every 40 s, Lacerate and Swipe in turn, Maul on every swing, Swipe with spare Rage. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.
 - **Bear Tank - AoE:** Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack every 30 seconds, then Lacerate and three Swipes. Growl or Challenging Roar yourself when a mob runs at someone else.
@@ -170,13 +171,6 @@ count casts and restart when combat ends or you change target.
 
 Not in any macro (press them yourself): Barkskin, Frenzied Regeneration, Growl, Challenging Roar, Kick, Kidney Shot, Gouge, Vanish, Garrote, Cold Blood, Adrenaline Rush,
 trinkets, potions and Thistle Tea. The macros never change your form.
-
-## Built-in step sequences
-
-**Feral Cat - Single Target** (Front or Behind) is a real step sequence: some lines run on every
-press (targeting, the Prowl / Ravage / Pounce opener) and each press then runs the next of three
-steps. Each press is its own macro, so the 255-character limit
-applies per press and the whole sequence can hold more.
 
 ## Spells you have not learned yet
 
@@ -322,10 +316,9 @@ rotation. Best is a key you do not use for anything else (a mouse side button, F
 
 ## Plain macros on your bar
 
-A rotation that fits in one macro (almost all of them) is put on your bar as its **actual macro
+A rotation that fits in one macro (every built-in one) is put on your bar as its **actual macro
 text**, like a macro you write yourself, with spells you have not learned left out; it is rewritten
-when you learn one. Only real step sequences (Feral Cat - Single Target and your own multi-step
-sequences) use the hidden step button
+when you learn one. Only your own multi-step sequences use the hidden step button
 (`/click ForeverRotations...`). A key set with **Set key** runs the macro, or the step button for
 step sequences, and follows when you switch rotations.
 

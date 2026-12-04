@@ -73,26 +73,11 @@ local PRESETS = {
     -- before the opener. Pounce is left out to fit the 255-character limit.
     { name = "Druid - Feral Cat ANYWHERE", group = "cat", profile = "Single Target",
       title = "Feral Cat - Single Target", desc = "Prowl, Ravage, then Shred from behind or Claw from the front, Rip, Faerie Fire.",
-      howto = "Cat Form, one target, any position. Out of combat it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, otherwise it opens with Rake. With the GSE-style engine (default) it is a 3-step sequence: every press does the opener line (Ravage behind, Pounce in front, from Prowl), then the next step: both loops plus Shifting Power or Faerie Fire. Then Shred whenever you are behind and Claw when you are not, Rake kept up and Rip at 5 combo points, Shifting Power and Faerie Fire (Feral) when you are short on Energy.",
+      howto = "Cat Form, one target, any position. Out of combat it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, otherwise it opens with Rake. Then Shred whenever you are behind and Claw when you are not, Rake kept up and Rip at 5 combo points, Shifting Power and Faerie Fire (Feral) when you are short on Energy.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loops only move on when a spell actually casts.",
-      icon = "Prowl", track = { "Rake", "Rip", "Faerie Fire (Feral)" }, gse = {
-        -- GSE-style (used when the GSE-style engine is on): these lines run on every press...
-        keypress = {
-            "/targetenemy [noharm][dead]",
-            "/cast [stealth] Ravage; [nocombat] !Prowl",
-            "/cast [stealth] Pounce",
-        },
-        -- ...then each press runs the next step (1, 2, 3, 1, ...). Both loops are in every step;
-        -- each step adds one extra: Shifting Power, Faerie Fire (Feral), Shifting Power again.
-        steps = {
-            { "/castsequence [learned:Shred] reset=target Rake, Shred, Shred, Rake, Shred, Rip",
-              "/castsequence reset=target Claw, Claw, Rake, Claw, Claw, Rip", "/cast Shifting Power" },
-            { "/castsequence [learned:Shred] reset=target Rake, Shred, Shred, Rake, Shred, Rip",
-              "/castsequence reset=target Claw, Claw, Rake, Claw, Claw, Rip", "/cast [combat] Faerie Fire (Feral)()" },
-            { "/castsequence [learned:Shred] reset=target Rake, Shred, Shred, Rake, Shred, Rip",
-              "/castsequence reset=target Claw, Claw, Rake, Claw, Claw, Rip", "/cast Shifting Power" },
-        },
-      }, lines = {
+      -- 4.55: a plain macro again (no GSE steps). It was the only built-in rotation left on the
+      -- hidden /click step button, which does not work on this client (see plainMacro).
+      icon = "Prowl", track = { "Rake", "Rip", "Faerie Fire (Feral)" }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [stealth] Ravage; [nocombat] !Prowl",
         "/castsequence [learned:Shred] reset=target Rake, Shred, Shred, Rake, Shred, Rip",
