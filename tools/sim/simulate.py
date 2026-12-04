@@ -307,7 +307,7 @@ class Sim:
                                "Enrage", "Sweeping Strikes", "Shifting Power", "Summon Hawk", "Slice and Dice",
                                "Hellfire", "Consecration", "Demoralizing Roar", "Demoralizing Shout",
                                "Thunder Clap", "Whirlwind", "Immolation Trap",
-                               "Volley", "Hurricane", "Rain of Fire", "Flamestrike", "Arcane Explosion", "Ice Barrier", "Cone of Cold", "Blast Wave")  # ground-targeted: no target needed
+                               "Volley", "Hurricane", "Rain of Fire", "Flamestrike", "Arcane Explosion", "Ice Barrier", "Cone of Cold", "Blast Wave", "Blizzard")  # ground-targeted: no target needed
         if harmful and self.target is None:
             return self.fail(name, "no target")
         rng = s.get("range")
@@ -739,7 +739,7 @@ RARE_OK = {
     ("Warrior - Protection ST", "Shield Slam"), ("Warrior - Protection ST", "Thunder Clap"),
     # Exorcism is the last filler (guide: "fill in gaps ... against Demon or Undead").
     ("Paladin - Shockadin", "Exorcism"), ("Paladin - Protection ST", "Exorcism"),
-    ("Paladin - Protection AOE", "Exorcism"),
+    ("Paladin - Protection AOE", "Exorcism"), ("Paladin - Shockadin AOE", "Exorcism"),
 }
 
 

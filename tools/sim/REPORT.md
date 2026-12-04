@@ -1,24 +1,8 @@
 # Forever Rotations simulation
 
-54 rotations, 60 s fights, a press every 0.30 s, 3 fights each. 0 error(s), 8 warning(s).
+44 rotations, 60 s fights, a press every 0.30 s, 3 fights each. 0 error(s), 9 warning(s).
 
 Spell numbers are Classic approximations (tools/sim/spells.py), not confirmed Forever values.
-
-### Druid - Feral Cat ALL-IN-ONE (no mods)
-cat, Single Target, 210 characters. no errors
-- casts per minute: Claw 12.0, Rake 9.0, Shifting Power 8.0, Rip 4.0, Faerie Fire (Feral) 2.0, Pounce 1.0
-- busy (global cooldown / casting / channelling): 60%
-- rough estimate (druid only, for comparing rotations): 75 damage/s, 57 threat/s
-- uptime: Rake 94%, Rip 64%, Faerie Fire (Feral) 94%
-- Rip combo points: 5 cp x12
-
-### Druid - Feral Cat BEHIND (Shred)
-cat, Single Target, 213 characters. no errors
-- casts per minute: Shred 9.0, Shifting Power 8.0, Rake 7.0, Rip 3.0, Faerie Fire (Feral) 2.0, Ravage 1.0
-- busy (global cooldown / casting / channelling): 51%
-- rough estimate (druid only, for comparing rotations): 75 damage/s, 57 threat/s
-- uptime: Rake 86%, Rip 48%, Faerie Fire (Feral) 95%
-- Rip combo points: 5 cp x9
 
 ### Druid - Feral Cat ANYWHERE
 cat, Single Target, 254 characters. no errors
@@ -28,16 +12,8 @@ cat, Single Target, 254 characters. no errors
 - uptime: Rake 70%, Rip 48%, Faerie Fire (Feral) 89%
 - Rip combo points: 3 cp x2, 5 cp x7
 
-### Druid - Feral Cat LEVELLING
-cat, Single Target, 221 characters. no errors
-- casts per minute: Claw 16.0, Shifting Power 8.0, Rake 4.0, Ferocious Bite 3.0, Faerie Fire (Feral) 2.0, Pounce 1.0
-- busy (global cooldown / casting / channelling): 58%
-- rough estimate (druid only, for comparing rotations): 71 damage/s, 54 threat/s
-- uptime: Rake 60%, Faerie Fire (Feral) 95%
-- Ferocious Bite combo points: 5 cp x9
-
 ### Druid - Feral Cat MULTI (Rake spread)
-cat, Multi-Target, 64 characters. no errors
+cat, AoE, 64 characters. no errors
 - casts per minute: Rake 20.0
 - busy (global cooldown / casting / channelling): 33%
 - rough estimate (druid only, for comparing rotations): 42 damage/s, 29 threat/s
@@ -49,20 +25,6 @@ bear, Single Target, 253 characters. no errors
 - busy (global cooldown / casting / channelling): 43%
 - rough estimate (druid only, for comparing rotations): 61 damage/s, 110 threat/s
 - uptime: Lacerate 57%, Demoralizing Roar 95%, Faerie Fire (Feral) 97%
-
-### Druid - Bear Tank MAX THREAT
-bear, Single Target, 240 characters. no errors
-- casts per minute: Primal Bite 9.0, Maul 6.0, Lacerate 5.0, Faerie Fire (Feral) 2.0, Demoralizing Roar 2.0, Enrage 1.0
-- busy (global cooldown / casting / channelling): 46%
-- rough estimate (druid only, for comparing rotations): 67 damage/s, 122 threat/s
-- uptime: Lacerate 84%, Demoralizing Roar 95%, Faerie Fire (Feral) 94%
-
-### Druid - Bear Tank STEPS
-bear, Single Target, 253 characters. no errors
-- casts per minute: Faerie Fire (Feral) 9.0, Primal Bite 7.0, Maul 7.0, Lacerate 4.0, Demoralizing Roar 2.0, Enrage 1.0, Swipe 1.0
-- busy (global cooldown / casting / channelling): 59%
-- rough estimate (druid only, for comparing rotations): 59 damage/s, 119 threat/s
-- uptime: Lacerate 64%, Demoralizing Roar 90%, Faerie Fire (Feral) 98%
 
 ### Druid - Bear Tank AOE
 bear, AoE, 204 characters. no errors
@@ -107,6 +69,14 @@ assassination, Single Target, 171 characters. no errors
 - Slice and Dice combo points: 5 cp x6
 - Eviscerate combo points: 5 cp x3
 
+### Rogue - Assassination AOE
+assassination, AoE, 191 characters. no errors
+- casts per minute: Shank 6.0, Mutilate 4.0, Fan of Knives 3.0, Slice and Dice 1.0, Eviscerate 1.0
+- busy (global cooldown / casting / channelling): 26%
+- uptime: buff:Slice and Dice 40%
+- Slice and Dice combo points: 5 cp x3
+- Eviscerate combo points: 5 cp x3
+
 ### Hunter - Marksmanship ST
 hunter, Single Target, 209 characters. no errors
 - casts per minute: Arcane Shot 9.0, Aimed Shot 9.0, Serpent Sting 4.0, Sniper Shot 4.0, Hunter's Mark 1.0, Rapid Fire 1.0
@@ -136,12 +106,6 @@ survival, Single Target, 218 characters. no errors
 - casts per minute: Raptor Strike 10.0, Strider Kick 6.0, Immolation Trap 4.0, Summon Hawk 3.0, Mongoose Bite 2.7, Hunter's Mark 1.0, Rapid Fire 1.0
 - busy (global cooldown / casting / channelling): 43%
 - uptime: Hunter's Mark 100%, Serpent Sting 0%
-
-### Hunter - Survival WEAVE
-survival, Single Target, 250 characters. no errors
-- casts per minute: Raptor Strike 10.0, Arcane Shot 8.0, Strider Kick 5.0, Multi-Shot 4.7, Serpent Sting 4.0, Mongoose Bite 2.7, Hunter's Mark 1.0, Rapid Fire 1.0
-- busy (global cooldown / casting / channelling): 63%
-- uptime: Hunter's Mark 100%, Serpent Sting 79%
 
 ### Hunter - Survival AOE
 survival, AoE, 222 characters. no errors
@@ -184,6 +148,13 @@ shockadin, Single Target, 224 characters. no errors
 - busy (global cooldown / casting / channelling): 57%
 - uptime: buff:Seal of Righteousness 100%, Judgement of the Crusader 0%
 
+### Paladin - Shockadin AOE
+shockadin, AoE, 224 characters. no errors
+- warning: Exorcism never cast: global cooldown
+- casts per minute: Consecration 8.0, Judgement 6.0, Holy Strike 6.0, Holy Shock 5.0, Seal of Righteousness 2.0, Hammer of Wrath 2.0, Divine Favor 1.0
+- busy (global cooldown / casting / channelling): 58%
+- uptime: buff:Seal of Righteousness 98%, Judgement of the Crusader 0%
+
 ### Warrior - Fury ST
 fury, Single Target, 151 characters. no errors
 - casts per minute: Bloodthirst 7.0, Execute 7.0, Whirlwind 5.0, Battle Shout 1.0
@@ -215,22 +186,10 @@ affliction, Single Target, 224 characters. no errors
 - busy (global cooldown / casting / channelling): 97%
 - uptime: Bane of Agony 100%, Corruption 95%, Siphon Life 95%
 
-### Warlock - Affliction SM Ruin
-affliction, Single Target, 245 characters. no errors
-- casts per minute: Shadow Bolt 16.0, Corruption 4.0, Immolate 4.0, Siphon Life 2.0, Bane of Doom 1.0
-- busy (global cooldown / casting / channelling): 92%
-- uptime: Bane of Doom 100%, Corruption 94%, Immolate 82%
-
 ### Warlock - Affliction HELLFIRE
 affliction, AoE, 29 characters. no errors
 - casts per minute: Hellfire 4.0
 - busy (global cooldown / casting / channelling): 100%
-- uptime: Corruption 0%
-
-### Warlock - Affliction RAIN
-affliction, AoE, 81 characters. no errors
-- casts per minute: Rain of Fire 8.0
-- busy (global cooldown / casting / channelling): 99%
 - uptime: Corruption 0%
 
 ### Warlock - Demonology FIRE
@@ -239,22 +198,10 @@ demonology, Single Target, 198 characters. no errors
 - busy (global cooldown / casting / channelling): 92%
 - uptime: Bane of Doom 100%, Immolate 94%, Corruption 90%
 
-### Warlock - Demonology SHADOW
-demonology, Single Target, 246 characters. no errors
-- casts per minute: Shadow Bolt 14.0, Searing Pain 6.0, Immolate 4.0, Corruption 3.0, Bane of Doom 1.0
-- busy (global cooldown / casting / channelling): 92%
-- uptime: Bane of Doom 100%, Immolate 88%, Corruption 88%
-
 ### Warlock - Demonology HELLFIRE
 demonology, AoE, 29 characters. no errors
 - casts per minute: Hellfire 4.0
 - busy (global cooldown / casting / channelling): 100%
-- uptime: Bane of Agony 0%
-
-### Warlock - Demonology RAIN
-demonology, AoE, 81 characters. no errors
-- casts per minute: Rain of Fire 8.0
-- busy (global cooldown / casting / channelling): 99%
 - uptime: Bane of Agony 0%
 
 ### Warlock - Destruction ST
@@ -267,12 +214,6 @@ destruction, Single Target, 231 characters. no errors
 destruction, AoE, 119 characters. no errors
 - casts per minute: Hellfire 4.0, Bane of Havoc 1.0
 - busy (global cooldown / casting / channelling): 100%
-- uptime: Bane of Havoc 100%
-
-### Warlock - Destruction RAIN
-destruction, AoE, 149 characters. no errors
-- casts per minute: Rain of Fire 8.0, Bane of Havoc 1.0
-- busy (global cooldown / casting / channelling): 99%
 - uptime: Bane of Havoc 100%
 
 ### Paladin - Protection ST
@@ -313,29 +254,23 @@ arcane, AoE, 77 characters. no errors
 - busy (global cooldown / casting / channelling): 92%
 - uptime: buff:Arcane Blast 0%
 
-### Mage - Full Arcane ST
-arcane, Single Target, 65 characters. no errors
-- casts per minute: Arcane Blast 25.0, Arcane Wrath 5.0
-- busy (global cooldown / casting / channelling): 96%
-- uptime: buff:Missile Barrage 0%, buff:Arcane Blast 0%
-
 ### Mage - Frost ST
 frost, Single Target, 156 characters. no errors
 - casts per minute: Frostbolt 20.0, Cone of Cold 3.0, Ice Barrier 2.0
 - busy (global cooldown / casting / channelling): 94%
 - uptime: buff:Fingers of Frost 0%, buff:Winter's Chill 0%, buff:Frigid Power 0%
 
+### Mage - Frost AOE
+frost, AoE, 136 characters. no errors
+- casts per minute: Blizzard 7.0, Cone of Cold 4.0, Ice Barrier 2.0
+- busy (global cooldown / casting / channelling): 98%
+- uptime: buff:Frigid Power 0%, buff:Fingers of Frost 0%
+
 ### Mage - Fire ST
 fire, Single Target, 223 characters. no errors
 - casts per minute: Fireball 10.0, Scorch 7.0, Fire Blast 6.0, Pyroblast 5.0
 - busy (global cooldown / casting / channelling): 94%
 - uptime: buff:Heating Up 0%, buff:Missile Barrage 0%, Scorch 0%
-
-### Mage - Frostfire ST
-fire, Single Target, 235 characters. no errors
-- casts per minute: Frostfire Bolt 10.0, Scorch 7.0, Fire Blast 6.0, Pyroblast 5.0
-- busy (global cooldown / casting / channelling): 94%
-- uptime: buff:Heating Up 0%, buff:Fingers of Frost 0%, Scorch 0%
 
 ### Mage - Fire AOE
 fire, AoE, 94 characters. no errors

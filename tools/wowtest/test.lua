@@ -74,11 +74,40 @@ if not WF.supported then
     return RESULT
 end
 
--- 2. login
+-- 2. login. Druid: log in with saved data from before 4.53, when Bear Tank STEPS was selected and
+-- two rotations that were later removed had their own macros on the bars.
+local MIGRATE = CLASS == "DRUID" and PROFILE == "max"
+if MIGRATE then
+    _G.ForeverRotationsDB = { last = "Druid - Bear Tank STEPS", lastText = "/old steps",
+        slots = { ["Druid - Bear Tank STEPS"] = "FR Bear Steps", ["Druid - Feral Cat BEHIND (Shred)"] = "FR Cat Behind" } }
+    table.insert(MOCK.macros, { name = "WFRotation", icon = 1, body = "/old steps" })
+    table.insert(MOCK.macros, { name = "FR Bear Steps", icon = 1, body = "/old a" })
+    table.insert(MOCK.macros, { name = "FR Cat Behind", icon = 1, body = "/old b" })
+end
 MOCK.fire("ADDON_LOADED", "ForeverRotations")
 MOCK.fire("PLAYER_LOGIN")
 MOCK.fire("PLAYER_ENTERING_WORLD", true, false)
 MOCK.fire("SPELLS_CHANGED")
+if MIGRATE then
+    local db = _G.ForeverRotationsDB
+    check(db.last == "Druid - Bear Tank ALL-IN-ONE (no mods)", "migration: selected rotation not moved: " .. tostring(db.last))
+    check(db.slots["Druid - Bear Tank STEPS"] == nil and db.slots["Druid - Feral Cat BEHIND (Shred)"] == nil,
+        "migration: a removed rotation is still tracked")
+    for _, n in ipairs({ "Druid - Bear Tank ALL-IN-ONE (no mods)", "Druid - Feral Cat ANYWHERE" }) do
+        local m = db.slots[n]
+        local i = m and GetMacroIndexByName(m) or 0
+        check(i ~= 0, "migration: no bar macro for " .. n)
+        if i ~= 0 then
+            local _, _, body = GetMacroInfo(i)
+            check(body ~= "/old a" and body ~= "/old b" and body ~= "", "migration: bar macro for " .. n .. " not rewritten")
+        end
+    end
+    check(GetMacroIndexByName("FR Bear Steps") == 0 and GetMacroIndexByName("FR Cat Behind") == 0,
+        "migration: an old macro name is still there (should be renamed in its bar spot)")
+    local i = GetMacroIndexByName("WFRotation")
+    check(i ~= 0 and select(3, GetMacroInfo(i)) ~= "/old steps", "migration: the main macro was not rewritten")
+    note("migration from removed rotations: selection, main macro and 2 bar macros moved")
+end
 local mm = _G.ForeverRotationsMinimapButton
 check(mm ~= nil, "minimap button was not created")
 if mm then check(mm:IsShown(), "minimap button is hidden") end

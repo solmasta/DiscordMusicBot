@@ -32,110 +32,107 @@ Shapeshift into your form yourself: the macros never change form.
 
 ## Rotations
 
-Every rotation is **one button with no modifier keys**: just press it. Each spec has a
-**Single Target** rotation and, where its Forever kit has an AoE ability, an **AoE** rotation.
+Every rotation is **one button with no modifier keys**: just press it. Each spec has exactly two:
+one **Single Target** rotation and one **AoE** rotation. (4.53 removed the extra variants: Cat
+Behind / Levelling, Bear Max Threat / GSE Steps, the Smart rotations, Survival Weaving, Affliction SM
+Ruin, Demonology Shadow, the Rain of Fire versions, Full Arcane and Frostfire. If one of them was
+selected or on your bars, it becomes the spec's matching rotation at login, in the same bar spot.)
 Every rotation uses only abilities from the Forever class guides.
 
 | Spec | Single Target | AoE |
 |---|---|---|
-| **Feral Cat** | Pounce from Prowl, Shifting Power, Faerie Fire (Feral), Rake, Claw, Claw, Rake, Claw, Rip (5-point Rip). **Behind:** Ravage opener, Shred. **Levelling:** Rake, Claw x4, Ferocious Bite. **Front or Behind:** Prowl, Ravage / Pounce, Shred when behind / Claw in front, Rip, Faerie Fire (3-step GSE sequence) | **Multi-Target:** Rake, then switch to the next enemy (spreads Rake over a pack) |
-| **Bear Tank** | Enrage before the pull, Primal Bite, Demoralizing Roar and Faerie Fire (Feral) kept up, Lacerate and Swipe in turn, Maul every swing, Swipe with spare Rage. **Max Threat:** all spare Rage into Maul | Enrage, Primal Bite, Demoralizing Roar on the pack, then Lacerate + 3 Swipes |
-| **Balance** | Insect Swarm and Moonfire every 12 s, otherwise Wrath, Starfire, Starfire | Hurricane at your mouse pointer (5+ enemies or trash) |
-| **Combat Rogue** | Shank on cooldown; Sinister Strike x2, Slice and Dice, Sinister Strike x2, Eviscerate | Blade Flurry on cooldown + the single-target loop |
-| **Assassination Rogue** | Shank on cooldown; Mutilate x2, Slice and Dice, Mutilate x2, Eviscerate | none: the guide says Assassination has no AoE |
-| **Beast Mastery Hunter** | Hunter's Mark, Serpent Sting, Rapid Fire and Bestial Wrath when ready, Summon Hawk x2 then Arcane Shot, Aimed Shot | Rapid Fire, Bestial Wrath and Multi-Shot when ready, otherwise Volley at your mouse pointer |
-| **Survival Hunter** | Melee: pet in, Hunter's Mark, Raptor Strike queued, Rapid Fire, then Mongoose Bite, Immolation Trap, Strider Kick, Summon Hawk. Weaving: melee abilities up close, Serpent Sting / Arcane Shot / Multi-Shot at range | Multi-Shot when ready, otherwise Volley at your mouse pointer |
-| **Marksmanship Hunter** | Hunter's Mark every 2 minutes, Serpent Sting every 15 s, Rapid Fire when ready, then Arcane / Aimed / Sniper Shot | Multi-Shot when ready, otherwise Volley at your mouse pointer (never interrupts a Volley) |
-| **Arms Warrior** | Rend (every 21 s), Mortal Strike, Overpower, Slam, Spearing Strike, Execute below 20% | Rend, Sweeping Strikes, Mortal Strike, Overpower, Whirlwind, Spearing Strike, Slam |
-| **Fury Warrior** | Execute below 20%, Whirlwind, Bloodthirst, Battle Shout every 2 minutes | Whirlwind, Execute (target below 20%), Bloodthirst, Battle Shout |
-| **Protection Warrior** | Shield Block, Revenge, Shield Slam when ready, Thunder Clap and Demoralizing Shout every 30 s, Battle Shout every 2 min, Sunder Armor filler | Thunder Clap on cooldown, Shield Block, Revenge, Demoralizing Shout every 30 s, Battle Shout every 2 min, Shield Slam / Bloodthirst, Sunder Armor |
-| **Retribution Paladin** | Seal of Command (combat start, every 30 s), Judgement, Hammer of Wrath, Holy Strike, Exorcism | Same with Consecration after Judgement |
-| **Affliction Warlock** | Wrack build: Amplify Curse + Bane of Agony, Corruption, Siphon Life when due, otherwise Wrack. **SM Ruin:** pet in, Bane of Doom, Corruption, Siphon Life, Immolate, Shadow Bolt | **Hellfire** in the pack, or **Rain of Fire** at your mouse pointer from range |
-| **Demonology Warlock** | **Fire:** pet in, Bane of Doom, Immolate, Corruption, Searing Pain filler. **Shadow:** pet in, Bane of Doom, Searing Pain every 10 s (Demonic Brand), Immolate, Corruption, Shadow Bolt filler | **Hellfire** in the pack, or **Rain of Fire** at your mouse pointer |
-| **Destruction Warlock** | Pet in, Bane of Doom, Immolate, Corruption, Conflagrate and Shadowburn on cooldown, Incinerate filler | Bane of Havoc on your target, then **Hellfire** in the pack or **Rain of Fire** at your mouse pointer |
-| **Enhancement Shaman** | Magma Totem every 20 s, Strength of Earth + Windfury Totem every 2 min, Flame Shock kept up, Stormstrike, Earth Shock, Fire Nova (Lightning Bolt at 5 Maelstrom stacks is yours to press) | Magma Totem, Fire Nova on cooldown, Flame Shock, Stormstrike, Earth Shock |
-| **Arcane Mage** | **Arcane Fire:** Fire Blast x3 into Pyroblast, Arcane Blast to 4 stacks, Arcane Wrath, Scorch. **Full Arcane:** Arcane Wrath, Arcane Blast (Arcane Missiles on Missile Barrage is yours to press) | Flamestrike at your cursor once, then Arcane Explosion |
-| **Fire Mage** | Deep Fire: Pyroblast pre-cast, Scorch to 5 and kept up, Fire Blast on cooldown, Fireball x2 into Pyroblast (3 Heating Up). Frostfire: the same with Frostfire Bolt (Arcane Missiles on Missile Barrage and the Fingers of Frost choices are yours) | Flamestrike at the pointer once, Blast Wave, Arcane Explosion |
-| **Frost Mage** | Ice Barrier on cooldown, Frostbolt x5 into Cone of Cold at 5 Winter's Chill, Frostbolt filler (Ice Lance on Fingers of Frost is yours to press) | not yet: paste the guide's AoE section to add one |
-| **Shadow Priest** | Mind Blast pre-cast, SW: Pain and Devouring Plague kept up, Mind Blast and SW: Death on cooldown, Vampiric Embrace kept up, Mind Flay never cut short | Same, with SW: Pain on every enemy you Tab to |
-| **Protection Paladin** | Seal of Fury kept up, Judgement, Consecration, Holy Shock, Holy Shield, Holy Strike, Exorcism, Hammer of Wrath | Same with Holy Shield before Holy Shock |
-| **Shockadin Paladin** | One priority for both: Seal of Righteousness, Divine Favor, Judgement, Consecration, Holy Strike, Holy Shock, Hammer of Wrath, Exorcism | (same rotation) |
-
-**Smart rotations (GSE-style versions):** **Bear Tank - Smart** and **Combat - Smart** are one rotation
-with two versions: the AoE version inside dungeons and the single-target version everywhere else (open
-world, raids, PvP). The addon switches by itself when you zone or join a group, and the window header
-shows which version is active. Each version is exactly the matching Single Target / AoE rotation.
+| **Feral Cat (Druid)** | Prowl, Ravage, then Shred from behind or Claw from the front, Rip, Faerie Fire. | Rakes each enemy in turn; switches target every press. |
+| **Bear Tank (Druid)** | Maul every swing, Primal Bite, Lacerate, Swipe, Demoralizing Roar, Faerie Fire. | Primal Bite, Demoralizing Roar, Lacerate + 3 Swipes. |
+| **Balance (Druid)** | Insect Swarm and Moonfire kept up; Wrath, Starfire, Starfire. | Hurricane at your cursor. 5+ enemies or trash. |
+| **Combat Rogue** | Shank on cooldown; Sinister Strike, SnD, Eviscerate. | Blade Flurry on cooldown + the single-target loop. |
+| **Assassination Rogue** | Shank on cooldown; Mutilate, SnD, Eviscerate. | The single-target loop + Fan of Knives with spare Energy. |
+| **Marksmanship Hunter** | Mark, Serpent Sting, then Arcane / Aimed / Sniper Shot. | Multi-Shot when ready, else Volley at your cursor. |
+| **Beast Mastery Hunter** | Mark, Sting, Hawk x2 + Arcane Shot, Aimed Shot; cooldowns. | Cooldowns, Multi-Shot when ready, else Volley at your cursor. |
+| **Survival Hunter** | Full melee: Raptor Strike queued, Mongoose Bite, trap, Strider Kick. | Multi-Shot when ready, else Volley at your cursor. |
+| **Arms Warrior** | Rend kept up, Mortal Strike, Overpower, Slam, Spearing Strike, Execute. | Rend, Sweeping Strikes, Mortal Strike, Overpower, Whirlwind, Slam. |
+| **Fury Warrior** | Execute, Whirlwind, Bloodthirst; Battle Shout kept up. | Whirlwind, Execute, Bloodthirst; Battle Shout kept up. |
+| **Protection Warrior** | Shield Block, Revenge, Shield Slam; Sunder, Thunder Clap, shouts. | Thunder Clap on cooldown, Shield Block, Revenge, shouts kept up, Sunder. |
+| **Retribution Paladin** | Seal of Command, Judgement, Hammer of Wrath, Holy Strike, Exorcism. | Seal of Command, Judgement, Consecration, Hammer of Wrath, Holy Strike. |
+| **Protection Paladin** | Seal of Fury, Judgement, Consecration, Holy Shield, Holy Strike. | Seal of Fury, Judgement, Consecration, Holy Shield, Holy Shock, Holy Strike. |
+| **Shockadin Paladin** | Righteousness, Divine Favor, Judgement, Consecration, Holy Strike, Holy Shock. | Consecration first, then Righteousness, Divine Favor, Judgement, Holy Strike, Holy Shock. |
+| **Affliction Warlock** | Agony, Corruption, Siphon Life; Wrack between. | Channel Hellfire in the pack. |
+| **Demonology Warlock** | Pet in, Doom, Immolate, Corruption; Searing Pain filler. | Channel Hellfire in the pack. |
+| **Destruction Warlock** | Pet in, Doom, Immolate, Corruption, Conflagrate, Shadowburn; Incinerate. | Bane of Havoc on your target, then Hellfire. |
+| **Enhancement Shaman** | Totems kept up, Flame Shock, Stormstrike, Earth Shock, Fire Nova. | Magma Totem, Fire Nova on cooldown, Flame Shock, Stormstrike, Earth Shock. |
+| **Arcane Mage** | Fire Blast x3 into Pyroblast, Arcane Blast to 4, Arcane Wrath, Scorch. | Flamestrike at your cursor once, then Arcane Explosion. |
+| **Fire Mage** | Pyroblast pre-cast, Scorch to 5, Fire Blast, Fireball x2 into Pyroblast. | Flamestrike at the pointer once, Blast Wave, then Arcane Explosion. |
+| **Frost Mage** | Ice Barrier, Frostbolt x5 into Cone of Cold at 5 Winter's Chill. | Ice Barrier, Cone of Cold, Blizzard at the pointer. |
+| **Shadow Priest** | Mind Blast pre-cast, SW: Pain, Devouring Plague, Mind Blast, SW: Death, Vampiric Embrace, Mind Flay. | SW: Pain on every target you Tab to, Devouring Plague, Mind Blast, SW: Death, Mind Flay. |
 
 How to use each rotation (the window shows the same text under **How to use** when you select one):
 
-- **Feral Cat - Single Target:** Cat Form, one target (elites, bosses, anything that lives a while), from the front or behind. Opens with Pounce if you are in Prowl, then keeps Rake up and Rips at 5 combo points, Shifting Power whenever ready, Faerie Fire (Feral) kept up. Quest mobs that die fast: use Feral Cat - Levelling. Behind the target: Feral Cat - Behind.
-- **Feral Cat - Behind:** Cat Form, one target, standing BEHIND it. Opens with Ravage (Pounce before you learn Ravage) if you are in Prowl, then the Single Target loop with Shred (Claw until you learn Shred), Shifting Power and Faerie Fire (Feral). If you end up in front, Shred will not cast and the loop waits: step behind, or use Single Target.
-- **Feral Cat - Front or Behind:** Cat Form, one target, any position. Out of combat it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, otherwise it opens with Rake. With the GSE-style engine (default) it is a 3-step sequence: every press does the opener line (Ravage behind, Pounce in front, from Prowl), then the next step: both loops plus Shifting Power or Faerie Fire. Then Shred whenever you are behind and Claw when you are not, Rake kept up and Rip at 5 combo points, Shifting Power and Faerie Fire (Feral) when you are short on Energy.
-- **Feral Cat - Levelling:** Cat Form, questing: mobs that die in about 20 seconds. Opens with Pounce if you are in Prowl, then Rake, four Claws and Ferocious Bite (Rip until you learn Bite), Shifting Power whenever ready, Faerie Fire (Feral) kept up. Elites and bosses: use Feral Cat - Single Target (bleeds).
-- **Feral Cat - Multi-Target:** Cat Form, 2+ enemies. Each press Rakes your target and moves to the next one, so every mob bleeds. Spends no combo points: switch to Single Target to finish one off.
+- **Feral Cat - Single Target:** Cat Form, one target, any position. Out of combat it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, otherwise it opens with Rake. With the GSE-style engine (default) it is a 3-step sequence: every press does the opener line (Ravage behind, Pounce in front, from Prowl), then the next step: both loops plus Shifting Power or Faerie Fire. Then Shred whenever you are behind and Claw when you are not, Rake kept up and Rip at 5 combo points, Shifting Power and Faerie Fire (Feral) when you are short on Energy.
+- **Feral Cat - AoE:** Cat Form, 2+ enemies. Each press Rakes your target and moves to the next one, so every mob bleeds. Spends no combo points: switch to Single Target to finish one off.
 - **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar every 30 s and Faerie Fire (Feral) every 40 s, Lacerate and Swipe in turn, Maul on every swing, Swipe with spare Rage. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.
-- **Bear Tank - Max Threat:** Bear Form, a target you must hold (bosses, elites, a DPS pulling aggro). Same as Single Target but every spare point of Rage goes into Maul (no Swipe): the most single-target threat in the simulator. Use Single Target when you also want Swipe hitting nearby mobs.
-- **Bear Tank - GSE Steps:** Bear Form, tanking. A GSE-style step sequence: every press targets the nearest enemy, attacks and casts Primal Bite when ready (nothing happens outside Bear Form; Enrage before the pull). Then the next of five steps: Demoralizing Roar every 30 seconds and Faerie Fire, Lacerate, Swipe and Faerie Fire, Lacerate, Swipe and Faerie Fire. Last, Maul is queued with the Rage left over. Spells you have not learned are skipped (Swipe instead of Lacerate).
-- **Bear Tank - Smart:** Bear Form. Uses the AoE rotation inside dungeons and the single-target one everywhere else, switching when you zone. Enrage before the pull, Primal Bite when ready, Demoralizing Roar kept up; press Maul yourself when Rage is high.
 - **Bear Tank - AoE:** Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack every 30 seconds, then Lacerate and three Swipes. Growl or Challenging Roar yourself when a mob runs at someone else.
 - **Balance - Single Target:** Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps Insect Swarm and Moonfire up (recast every 12 seconds) and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.
-- **Balance - AoE:** 5+ enemies or trash. Point your mouse at the pack and press: Hurricane lands there. Pressing again while it channels does nothing, so it won't cancel itself.
+- **Balance - AoE:** 5+ enemies or trash. Point your mouse at the pack and press: Hurricane lands there, and Wrath on your target while Hurricane is on cooldown. Pressing again while it channels does nothing, so it won't cancel itself.
 - **Combat - Single Target:** One target. Press every time it is ready: Shank when ready, Sinister Strikes, Slice and Dice, Eviscerate. Kick, Cold Blood and Adrenaline Rush stay on their own keys.
-- **Combat - Smart:** Uses the Blade Flurry version inside dungeons (packs) and the single-target one in raids and the open world, switching when you zone. Press it every time it is ready.
-- **Combat - AoE (Blade Flurry):** 2+ enemies standing together. Same as Single Target, plus Blade Flurry whenever it is ready so your hits also strike a second enemy.
-- **Beast Mastery - Single Target:** Ranged, one target. Sends your pet in, then Hunter's Mark (recast every 2 minutes), Serpent Sting every 15 seconds, Rapid Fire and Bestial Wrath when ready, Summon Hawk twice then Arcane Shot, Aimed Shot otherwise. Intimidation and traps stay on your own keys.
-- **Beast Mastery - AoE:** Ranged, packs. Point your mouse at the pack and press: sends your pet in, Hunter's Mark, Rapid Fire, Bestial Wrath and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.
-- **Survival - Weaving:** One target, weaving: after each ability run in to melee or back out past 8 yards. Sends your pet in and Marks the target (every 2 minutes); in melee it casts Raptor Strike, Mongoose Bite, Strider Kick, at range Serpent Sting, Arcane Shot, Multi-Shot. Drop Immolation Trap yourself in melee.
-- **Survival - AoE:** Ranged, packs. Point your mouse at the pack and press: sends your pet in, Hunter's Mark, Rapid Fire and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.
-- **Survival - Melee:** Melee, one target. Sends your pet in, Hunter's Mark (recast every 2 minutes), keeps Raptor Strike queued, Rapid Fire when ready, then Mongoose Bite, Immolation Trap, Strider Kick and Summon Hawk. Run out for Serpent Sting yourself when the guide says.
+- **Combat - AoE:** 2+ enemies standing together. Same as Single Target, plus Blade Flurry whenever it is ready so your hits also strike a second enemy.
+- **Assassination - Single Target:** One target. Press every time it is ready: Shank when ready, Mutilate, Slice and Dice, Eviscerate. Press Cold Blood yourself before a 5-point Eviscerate.
+- **Assassination - AoE:** 2+ enemies. Same as Single Target, plus Fan of Knives with Energy the loop cannot use yet (only if you have it; otherwise this is the single-target rotation). Not from the guide: it has no AoE section.
 - **Marksmanship - Single Target:** Ranged, one target. Sends your pet in, then Hunter's Mark (recast every 2 minutes), Serpent Sting every 15 seconds, Rapid Fire when ready, then the best shot off cooldown. Use traps, Viper Sting and Tranquilizing Shot yourself when needed.
 - **Marksmanship - AoE:** Ranged, packs. Point your mouse at the pack and press: sends your pet in, Hunter's Mark, Rapid Fire and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.
-- **Fury - Single Target:** Berserker Stance, one target. Press steadily: Execute below 20%, otherwise Whirlwind and Bloodthirst on cooldown, Battle Shout every 2 minutes. Press Heroic Strike yourself above 65 Rage (Hamstring above 85); Death Wish in the execute phase.
-- **Fury - AoE:** Berserker Stance, packs. Press steadily: Whirlwind on cooldown, Execute when your target is below 20%, Bloodthirst, Battle Shout every 2 minutes. Press Cleave yourself above 60 Rage; Death Wish for big pulls.
+- **Beast Mastery - Single Target:** Ranged, one target. Sends your pet in, then Hunter's Mark (recast every 2 minutes), Serpent Sting every 15 seconds, Rapid Fire and Bestial Wrath when ready, Summon Hawk twice then Arcane Shot, Aimed Shot otherwise. Intimidation and traps stay on your own keys.
+- **Beast Mastery - AoE:** Ranged, packs. Point your mouse at the pack and press: sends your pet in, Hunter's Mark, Rapid Fire, Bestial Wrath and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.
+- **Survival - Single Target:** Melee, one target. Sends your pet in, Hunter's Mark (recast every 2 minutes), keeps Raptor Strike queued, Rapid Fire when ready, then Mongoose Bite, Immolation Trap, Strider Kick and Summon Hawk. Run out for Serpent Sting yourself when the guide says.
+- **Survival - AoE:** Ranged, packs. Point your mouse at the pack and press: sends your pet in, Hunter's Mark, Rapid Fire and Multi-Shot when ready, otherwise Volley at the cursor for its full duration. Drop Explosive Trap yourself.
 - **Arms - Single Target:** Battle Stance, one target. Press steadily: Rend on each new target and every 21 seconds, then Mortal Strike, Overpower (after a dodge), Slam, Spearing Strike, and Execute below 20% between them. Press Heroic Strike yourself above 40 Rage (not in the execute phase).
 - **Arms - AoE:** Battle Stance, packs. Press steadily: Rend on your target, Sweeping Strikes when ready, then Mortal Strike, Overpower (after a dodge), Whirlwind, Spearing Strike and Slam. Press Cleave yourself above 45 Rage when Sweeping Strikes is more than 5 seconds away.
-- **Protection - Single Target:** Defensive Stance, tanking one target. Press steadily: Shield Block and Revenge, Shield Slam or Bloodthirst when ready, otherwise Thunder Clap and Demoralizing Shout every 30 seconds, Battle Shout every 2 minutes, and Sunder Armor (stacks to 5). Press Heroic Strike yourself above 30 Rage; Taunt, Shield Wall and Execute stay on their own keys.
+- **Fury - Single Target:** Berserker Stance, one target. Press steadily: Execute below 20%, otherwise Whirlwind and Bloodthirst on cooldown, Battle Shout every 2 minutes. Press Heroic Strike yourself above 65 Rage (Hamstring above 85); Death Wish in the execute phase.
+- **Fury - AoE:** Berserker Stance, packs. Press steadily: Whirlwind on cooldown, Execute when your target is below 20%, Bloodthirst, Battle Shout every 2 minutes. Press Cleave yourself above 60 Rage; Death Wish for big pulls.
+- **Protection - Single Target:** Defensive Stance, tanking one target. Press steadily: Shield Block and Revenge, Shield Slam when ready, otherwise Thunder Clap and Demoralizing Shout every 30 seconds, Battle Shout every 2 minutes, and Sunder Armor (stacks to 5). Press Heroic Strike yourself above 30 Rage; Taunt, Shield Wall and Execute stay on their own keys.
 - **Protection - AoE:** Defensive Stance, tanking a pack. Press steadily: Thunder Clap whenever ready, Shield Block, Revenge, Demoralizing Shout every 30 seconds and Battle Shout every 2 minutes, then Shield Slam, Bloodthirst and Sunder Armor. Press Cleave yourself above 30 Rage; Challenging Shout and Retaliation stay on their own keys.
 - **Retribution - Single Target:** Melee, one target. Press steadily: Seal of Command at the start of combat and every 30 seconds, then Judgement, Hammer of Wrath (below 20%), Holy Strike and Exorcism (Undead and Demons) on cooldown. Judge Seal of the Crusader before the pull and swap to Seal of Righteousness at 3 Unsealed Wrath stacks yourself.
 - **Retribution - AoE:** Melee, packs. Press steadily: Seal of Command at the start of combat and every 30 seconds, then Judgement, Consecration, Hammer of Wrath (below 20%), Holy Strike and Exorcism (Undead and Demons) on cooldown. If mana runs low, use the single-target rotation (no Consecration).
 - **Paladin Tank - Single Target:** Righteous Fury and your aura on before the pull. Press steadily: Seal of Fury at the start of combat and every 30 seconds, Judgement, Consecration, Holy Shock, Holy Shield and Holy Strike on cooldown, Exorcism on Undead/Demons, Hammer of Wrath below 20%. Templar's Bulwark and Divine Shield stay on your own keys.
 - **Paladin Tank - AoE:** Righteous Fury and your aura on before the pull. Press steadily: Seal of Fury at the start of combat and every 30 seconds, Judgement, Consecration, Holy Shield, Holy Shock and Holy Strike on cooldown, Exorcism on Undead/Demons, Hammer of Wrath below 20%. Holy Wrath on Undead/Demon packs yourself.
-- **Shockadin - All-in-One:** Melee (Holy Shock also reaches at range), one target or a pack: the guide uses the same priority for both. Press steadily: Seal of Righteousness at the start of combat and every 30 seconds, Divine Favor when ready, then Judgement, Consecration, Holy Strike, Holy Shock, Hammer of Wrath (below 20%) and Exorcism on cooldown. Judge Seal of the Crusader before the pull yourself.
+- **Shockadin - Single Target:** Melee (Holy Shock also reaches at range), one target or a pack: the guide uses the same priority for both. Press steadily: Seal of Righteousness at the start of combat and every 30 seconds, Divine Favor when ready, then Judgement, Consecration, Holy Strike, Holy Shock, Hammer of Wrath (below 20%) and Exorcism on cooldown. Judge Seal of the Crusader before the pull yourself.
+- **Shockadin - AoE:** Melee, a pack. Same priority as Single Target with Consecration first: Consecration whenever ready, Seal of Righteousness at the start of combat and every 30 seconds, Divine Favor, Judgement, Holy Strike, Holy Shock, Hammer of Wrath (below 20%) and Exorcism.
 - **Affliction - Single Target:** No demon (Wrack build), one target. Cast your assigned Curse yourself, then press steadily: Amplify Curse when ready, Bane of Agony, Corruption and Siphon Life when each is due, otherwise Wrack. Cast Shadow Bolt yourself on Shadow Trance procs, Life Tap after a full Wrack when you need mana. On trash that dies fast, skip this and just Corruption plus Wrack.
-- **Affliction - SM Ruin:** SM Ruin build, demon out, one target. Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Corruption, Siphon Life and Immolate when due, otherwise Shadow Bolt. In the last minute switch to Amplify Curse + Bane of Agony yourself; Life Tap in the gaps.
-- **Affliction - Hellfire:** 3 or more targets, standing in the pack. Press to channel Hellfire; pressing again while it channels does nothing. It damages you and can pull mobs off the tank. On packs that live longer than about 20 seconds, DoT each mob first.
-- **Affliction - Rain of Fire:** 3 or more targets when you cannot stand in the pack. Point your mouse at the pack and press: Rain of Fire there for its full duration.
-- **Demonology - Fire:** Fire build, Imp out, one target. Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Immolate and Corruption when due, otherwise Searing Pain. Below 35% cast Soul Fire yourself whenever Decimation is up; Life Tap when the Imp runs low.
-- **Demonology - Shadow:** Shadow build, Sayaad out, one target. Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Searing Pain every 10 seconds to keep Demonic Brand up, Immolate and Corruption when due, otherwise Shadow Bolt. Life Tap in the gaps yourself.
-- **Demonology - Hellfire:** 3 or more targets next to you. Press to channel Hellfire; pressing again while it channels does nothing. Put Bane of Agony on mobs still running in yourself. Hellfire damages you and can pull mobs off the tank.
-- **Demonology - Rain of Fire:** 3 or more targets when you cannot stand in the pack. Point your mouse at the pack and press: Rain of Fire there for its full duration.
+- **Affliction - AoE:** 3 or more targets, standing in the pack. Press to channel Hellfire; pressing again while it channels does nothing. It damages you and can pull mobs off the tank. On packs that live longer than about 20 seconds, DoT each mob first.
+- **Demonology - Single Target:** Fire build, Imp out, one target. Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Immolate and Corruption when due, otherwise Searing Pain. Below 35% cast Soul Fire yourself whenever Decimation is up; Life Tap when the Imp runs low.
+- **Demonology - AoE:** 3 or more targets next to you. Press to channel Hellfire; pressing again while it channels does nothing. Put Bane of Agony on mobs still running in yourself. Hellfire damages you and can pull mobs off the tank.
 - **Destruction - Single Target:** One target (skip the pet step if you sacrificed it). Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Immolate and Corruption when due, Conflagrate and Shadowburn on cooldown, otherwise Incinerate. Keep 2 Soul Shards; Life Tap in the gaps yourself.
-- **Destruction - Hellfire:** 3 or more targets next to you. First press puts Bane of Havoc on your target, then Hellfire; pressing while it channels does nothing. Hellfire damages you and can pull mobs off the tank.
-- **Destruction - Rain of Fire:** 3 or more targets when you cannot stand in the pack. Target a mob, point your mouse at the pack and press: Bane of Havoc on your target, then Rain of Fire at the pointer for its full duration.
+- **Destruction - AoE:** 3 or more targets next to you. First press targets the nearest enemy if you have none and puts Bane of Havoc on it, then Hellfire; pressing while it channels does nothing. Hellfire damages you and can pull mobs off the tank.
 - **Enhancement - Single Target:** Melee, one target. Press steadily: Magma Totem every 20 seconds, Strength of Earth and Windfury Totem every 2 minutes, Flame Shock kept up, Stormstrike on cooldown, then Earth Shock and Fire Nova. Press Lightning Bolt yourself when the timer box shows Maelstrom Weapon x5. Rage of the Farseer stays on its own key.
 - **Enhancement - AoE:** Melee, packs: stand where Magma Totem hits the most mobs. Press steadily: Magma Totem every 20 seconds, group totems every 2 minutes, Fire Nova on cooldown, Flame Shock (tab to another mob to spread it), Stormstrike, Earth Shock. Press Lightning Bolt yourself at Maelstrom Weapon x5.
-- **Arcane - Arcane Fire:** Arcane Fire build, one target. Press steadily: Fire Blast on cooldown and Pyroblast after every third one (3 Heating Up stacks), Arcane Blast up to 4 stacks then let them run out, Arcane Wrath when ready, Scorch to fill. Press Arcane Missiles yourself when the timer box shows Missile Barrage; Arcane Power, Presence of Mind and Evocation stay on your own keys.
-- **Arcane - Full Arcane:** Full Arcane build or a fire-immune boss, one target. Press steadily: Arcane Wrath when ready, Arcane Blast otherwise. Press Arcane Missiles yourself on Missile Barrage. Opener from the guide: pre-cast Arcane Wrath, Arcane Blast to 4, then Arcane Power. Uses a lot of mana: Evocation when you run low.
+- **Arcane - Single Target:** Arcane Fire build, one target. Press steadily: Fire Blast on cooldown and Pyroblast after every third one (3 Heating Up stacks), Arcane Blast up to 4 stacks then let them run out, Arcane Wrath when ready, Scorch to fill. Press Arcane Missiles yourself when the timer box shows Missile Barrage; Arcane Power, Presence of Mind and Evocation stay on your own keys.
 - **Arcane - AoE:** Packs. Point your mouse where the mobs will gather and press: Flamestrike lands there (the guide pre-casts it while mobs are being grouped), then every press is Arcane Explosion around you, so stand in the pack. Mind your threat and mana.
-- **Fire - Deep Fire:** Deep Fire, one target. First press out of combat pre-casts Pyroblast. Then press steadily: Scorch to 5 stacks on each new target and once every 25 s after, Fire Blast on cooldown, Fireball, Fireball, Pyroblast (3 Heating Up stacks). Press Arcane Missiles yourself when the timer box shows Missile Barrage; Combustion and Evocation stay on your own keys.
-- **Fire - Frostfire:** Frostfire build, one target. First press out of combat pre-casts Pyroblast. Then press steadily: Scorch to 5 stacks on each new target and once every 25 s after, Fire Blast on cooldown, Frostfire Bolt, Frostfire Bolt, Pyroblast (3 Heating Up stacks). Fingers of Frost choices (Pyroblast or Frostfire Bolt on a proc, Ice Lance queued into the second) stay with you, as do Combustion and Evocation.
+- **Fire - Single Target:** Deep Fire, one target. First press out of combat pre-casts Pyroblast. Then press steadily: Scorch to 5 stacks on each new target and once every 25 s after, Fire Blast on cooldown, Fireball, Fireball, Pyroblast (3 Heating Up stacks). Press Arcane Missiles yourself when the timer box shows Missile Barrage; Combustion and Evocation stay on your own keys.
 - **Fire - AoE:** Fire, a group of enemies. Point the mouse at the pack: the first press drops Flamestrike there, then press steadily in melee range: Blast Wave when ready (if talented), Arcane Explosion otherwise. Flamestrike comes back after the fight ends.
 - **Frost - Single Target:** Frost, one target. Stand close enough for Cone of Cold. Press steadily: Ice Barrier when ready, five Frostbolts then Cone of Cold (5 Winter's Chill stacks), Frostbolt whenever Cone of Cold cannot be cast. Press Ice Lance yourself when the timer box shows Fingers of Frost; Cold Snap, Mana Ruby and Evocation stay on your own keys. Pre-pull: Ice Barrier, then Frostbolt.
+- **Frost - AoE:** Frost, a pack. Point the mouse at the pack: Ice Barrier when ready, Cone of Cold when ready (face the pack, short range), Blizzard at the pointer otherwise; presses during Blizzard do nothing so it is never cut short. Arcane Explosion until you learn Blizzard. Not from the guide: it has no AoE section.
 - **Shadow - Single Target:** Shadow, one target. First press out of combat pre-casts Mind Blast. Then press steadily: Shadow Word: Pain and Devouring Plague kept up, Mind Blast and Shadow Word: Death on cooldown, Vampiric Embrace kept up, Mind Flay to fill (never cut short). A new target gets Shadow Word: Pain straight away. Fade before the pull is optional and on your own key; watch your health with Shadow Word: Death.
 - **Shadow - AoE:** Shadow, several enemies. Same as single target, but press Tab to move to the next enemy: the next press puts Shadow Word: Pain on it. Devouring Plague and Vampiric Embrace go out on cooldown, so start on the main target. SW: Pain on many targets costs a lot of mana: only Tab to the ones that live long enough.
-- **Assassination - Single Target:** One target. Press every time it is ready: Shank when ready, Mutilate, Slice and Dice, Eviscerate. Press Cold Blood yourself before a 5-point Eviscerate.
 
 ## How fast to press
 
 | Rotation | Press speed |
 |---|---|
-| Cat, Bear, Rogue, Warrior, Retribution, Shockadin and Paladin Tank and Enhancement rotations (Single Target, AoE, Smart) | Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts. |
-| Feral Cat - Multi-Target | About once a second. Every press moves your target, so tapping faster just cycles targets without casting. |
-| Balance - Single Target | Steadily, about every 0.25 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell. |
-| Balance - AoE | Once per Hurricane. Pressing again while it channels does nothing. |
-| Affliction - Single Target | Steadily, about every 0.5 seconds. While Wrack channels a press does nothing unless a DoT is due. |
-| Affliction - SM Ruin, Demonology - Fire and Shadow, Destruction - Single Target | Steadily, about every 0.5 seconds. Presses during a cast are ignored. |
-| Hellfire / Rain of Fire (all Warlock specs) | Once per channel. Pressing again while it channels does nothing. |
+| Feral Cat - Single Target | Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loops only move on when a spell actually casts. |
+| Feral Cat - AoE | Tap about once a second. Every press moves your target, so tapping faster just cycles targets without casting. |
+| Bear Tank - Single Target, Bear Tank - AoE, Combat - Single Target, Combat - AoE, Assassination - Single Target, Assassination - AoE, Protection - Single Target, Protection - AoE | Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts. |
+| Balance - Single Target | Tap steadily, about every 0.25 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell. |
+| Balance - AoE | Press once per Hurricane. Pressing again while it channels does nothing. |
+| Marksmanship - Single Target, Beast Mastery - Single Target | Tap steadily, about every 0.25 to 0.5 seconds. Aimed Shot has a cast time; presses during it are ignored. |
+| Marksmanship - AoE, Beast Mastery - AoE, Survival - AoE | Tap steadily, about every 0.5 seconds. While Volley channels, presses do nothing, so it always runs its full duration. |
+| Survival - Single Target | Tap fast, about every 0.25 to 0.5 seconds. Raptor Strike waits for your next swing, so extra presses are harmless. |
+| Arms - Single Target, Arms - AoE, Fury - Single Target, Fury - AoE, Retribution - Single Target, Retribution - AoE, Shockadin - Single Target, Shockadin - AoE | Tap fast, about every 0.25 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing. |
+| Paladin Tank - Single Target, Paladin Tank - AoE, Enhancement - Single Target, Enhancement - AoE | Tap steadily, about every 0.3 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing. |
+| Affliction - Single Target | Tap steadily, about every 0.5 seconds. While Wrack channels a press does nothing unless a DoT is due, which is when the guide says to stop Wrack. |
+| Affliction - AoE, Demonology - AoE | Once per Hellfire. Pressing again while it channels does nothing. |
+| Demonology - Single Target, Destruction - Single Target | Tap steadily, about every 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell. |
+| Destruction - AoE | Once for Havoc, then once per Hellfire. Pressing again while it channels does nothing. |
+| Arcane - Single Target, Fire - Single Target, Fire - AoE, Frost - Single Target | Tap steadily, about every 0.3 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell. |
+| Arcane - AoE | Tap steadily, about every 0.3 to 0.5 seconds. Arcane Explosion is instant, so it casts on every global cooldown. |
+| Frost - AoE | Tap steadily, about every 0.3 to 0.5 seconds. Presses while Blizzard channels do nothing. |
+| Shadow - Single Target, Shadow - AoE | Tap steadily, about every 0.3 to 0.5 seconds. Presses while Mind Flay channels do nothing (it is never cut short); one near the end of a cast queues the next spell. |
 | Your own multi-step rotations | About once per global cooldown (1 to 1.5 seconds): each press runs the next step even if nothing casts, unless your steps are built for spamming. |
 
 Turning on **Fast response** (Options) adds a 400 ms spell queue and cast on key down, so a fast tap
@@ -148,17 +145,21 @@ How they were chosen:
 - **Feral Cat:** the guide's priorities: Rake kept up, a 5 combo point Rip, Shred from behind or Claw.
   Two Rakes per loop (each also gives a combo point) keep Rake up about twice as long as one.
   Shifting Power is cast whenever ready and Faerie Fire kept up; Ferocious Bite stays on your own key.
-- **Feral Cat Multi-Target:** not from the guide (Cat Form has no AoE ability in Forever; Swipe is a
+- **Feral Cat AoE:** not from the guide (Cat Form has no AoE ability in Forever; Swipe is a
   Bear ability). Each press Rakes your target and then switches to the next enemy, so a pack ends up
   with Rake on every mob. It moves your target on every press, even when you lack Energy, and it
   spends no combo points.
 - **Bear Tank:** the tank guide's priorities, plus its debuffs (Demoralizing Roar, Faerie Fire) and
   the Enrage opener. Maul is always the last thing a press tries, so Primal Bite, Lacerate, Swipe
   and Demoralizing Roar get the Rage first and Maul takes what is left (a macro cannot read Rage).
-  Max Threat puts every spare point into Maul instead of Swipe. The AoE rotation has no Maul.
+  The AoE rotation has no Maul.
 - **Balance:** the Balance guide's cycle; both DoTs are refreshed every 8 casts. A missed Wrath
   (no Eclipse charges) cannot be seen by a macro. The AoE rotation needs a client that supports
   casting at the cursor, and it will not re-cast while Hurricane is already channelling.
+- **Not from a guide (no AoE section in the pasted guides), built from Classic basics on request:**
+  Assassination AoE (the single-target loop plus Fan of Knives with spare Energy, if your client has
+  it), Frost AoE (Ice Barrier, Cone of Cold, Blizzard at the pointer) and Shockadin AoE (the
+  Shockadin priority with Consecration first; the guide uses one priority for both).
 - **Rogues:** Slice and Dice uptime comes first in both guides, so the loops were picked by
   simulation (assumed Slice and Dice 9s +3s per extra combo point; Mutilate +2 points). Slice and Dice
   stays up about 48 / 73 / 94% (Combat) and 58 / 85 / 95% (Assassination) of the time at 10 / 15 /
@@ -172,9 +173,9 @@ trinkets, potions and Thistle Tea. The macros never change your form.
 
 ## Built-in step sequences
 
-With the GSE-style engine on (the default), **Feral Cat - Front or Behind** and **Bear Tank - GSE
-Steps** are real step sequences: some lines run on every press (targeting, the Prowl / Ravage / Pounce opener) and each
-press then runs the next of three steps. Each press is its own macro, so the 255-character limit
+**Feral Cat - Single Target** (Front or Behind) is a real step sequence: some lines run on every
+press (targeting, the Prowl / Ravage / Pounce opener) and each press then runs the next of three
+steps. Each press is its own macro, so the 255-character limit
 applies per press and the whole sequence can hold more.
 
 ## Spells you have not learned yet
@@ -188,7 +189,7 @@ fails and the next line runs.
 
 **Alternatives:** `Mutilate|Sinister Strike` in a rotation means "Mutilate if learned, otherwise
 Sinister Strike" (works in `/cast` and `/castsequence`). Used by Assassination (Sinister Strike
-until Mutilate), Feral Cat - Behind (Claw until Shred), Retribution (Seal of Righteousness until
+until Mutilate), Feral Cat - Single Target (Claw until Shred), Retribution (Seal of Righteousness until
 Seal of Command), Affliction (Shadow Bolt until Wrack) and Destruction (Shadow Bolt until
 Incinerate). Fury uses Heroic Strike until Bloodthirst and Cleave until Whirlwind; Balance AoE
 uses Wrath until Hurricane.
@@ -323,8 +324,8 @@ rotation. Best is a key you do not use for anything else (a mouse side button, F
 
 A rotation that fits in one macro (almost all of them) is put on your bar as its **actual macro
 text**, like a macro you write yourself, with spells you have not learned left out; it is rewritten
-when you learn one. Only real step sequences (Feral Cat - Front or Behind, Bear Tank - GSE Steps,
-the zone-switching Smart rotations and your own multi-step sequences) use the hidden step button
+when you learn one. Only real step sequences (Feral Cat - Single Target and your own multi-step
+sequences) use the hidden step button
 (`/click ForeverRotations...`). A key set with **Set key** runs the macro, or the step button for
 step sequences, and follows when you switch rotations.
 

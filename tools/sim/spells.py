@@ -157,6 +157,8 @@ sp("Shadow Word: Death", cd=12)
 sp("Vampiric Embrace", cd=10, debuff=(60, 1))
 sp("Mind Flay", channel=3)
 sp("Smite", cast=2.5)
+sp("Blizzard", channel=8, aoe=99)
+sp("Fan of Knives", res="energy", cost=50, cd=10, range="melee", aoe=99)
 
 # ---------------------------------------------------------------- rough damage / threat (druid)
 # Level ~30-40 Classic-ish values, only to COMPARE rotations with each other. Not real numbers.

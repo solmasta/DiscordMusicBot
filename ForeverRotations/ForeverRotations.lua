@@ -47,47 +47,11 @@ end
 -- no AoE ability in Forever (Swipe is a Bear ability), so its pack rotation spreads Rake instead.
 local PRESETS = {
     ------------------------------------------------------------------ FERAL CAT
-    -- 4.40 rebuild: openers from Prowl ([stealth] Pounce / Ravage; skipped when not in Prowl or not
-    -- learned) and a new Levelling rotation with Ferocious Bite for mobs that die fast. The Single
-    -- Target bleed loop stays: in the simulator it was already the best of six loops for longer fights.
     -- From the Forever Feral DPS guide: keep Rake up, keep a 5 combo point Rip up, fill with Shred
-    -- from behind (Claw when you can't). Loop: Rake, builder, builder, Rake, builder, Rip.
-    -- Two Rakes per loop keep the Rake bleed up about twice as long as one, and both Rakes give a
-    -- combo point, so Rip lands on 5 combo points as the guide says (a crit can add an extra one).
-    -- castsequence only moves on when a spell casts, so it waits for Energy by itself.
-    -- A macro cannot tell whether you are behind the target, so there are two versions:
-    -- Claw (works from anywhere) and Shred (behind only, more damage).
-    -- Shifting Power (8 s cooldown, mana into Energy) is cast whenever it is ready, and Faerie Fire
-    -- (Feral) once per target and every 40 s (assumed duration); only the Cat/Bear version is ever
-    -- cast (see the bear notes), so the caster Faerie Fire cannot knock you out of Cat Form. Both were taken out once while we chased the popping-out-of-form problem
-    -- (the real cause was the action bar changing with the form) and are back on request.
-    -- Left out: trinkets, Ferocious Bite (the guide uses it only when the target is about to
-    -- die, which a macro cannot see).
-    { name = "Druid - Feral Cat ALL-IN-ONE (no mods)", group = "cat", profile = "Single Target",
-      title = "Feral Cat - Single Target", desc = "Pounce from Prowl, Rake x2, Claw x3, 5-point Rip. From anywhere.",
-      howto = "Cat Form, one target (elites, bosses, anything that lives a while), from the front or behind. Opens with Pounce if you are in Prowl, then keeps Rake up and Rips at 5 combo points, Shifting Power whenever ready, Faerie Fire (Feral) kept up. Quest mobs that die fast: use Feral Cat - Levelling. Behind the target: Feral Cat - Behind.",
-      speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
-      icon = "Rake", track = { "Rake", "Rip", "Faerie Fire (Feral)" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/cast [stealth] Pounce",
-        "/startattack",
-        "/cast Shifting Power",
-        "/castsequence reset=target/40 Faerie Fire (Feral)(), null",
-        "/castsequence reset=combat/target Rake, Claw, Claw, Rake, Claw, Rip",
-    } },
-    -- Behind the target: the same loop with Shred, the guide's main builder.
-    { name = "Druid - Feral Cat BEHIND (Shred)", group = "cat", profile = "Single Target",
-      title = "Feral Cat - Behind", desc = "Ravage from Prowl, Rake x2, Shred x3, 5-point Rip. Behind the target.",
-      howto = "Cat Form, one target, standing BEHIND it. Opens with Ravage (Pounce before you learn Ravage) if you are in Prowl, then the Single Target loop with Shred (Claw until you learn Shred), Shifting Power and Faerie Fire (Feral). If you end up in front, Shred will not cast and the loop waits: step behind, or use Single Target.",
-      speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
-      icon = "Shred", track = { "Rake", "Rip", "Faerie Fire (Feral)" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/cast [stealth] Ravage|Pounce",
-        "/startattack",
-        "/cast Shifting Power",
-        "/castsequence reset=target/40 Faerie Fire (Feral)(), null",
-        "/castsequence reset=combat/target Rake, Shred|Claw, Shred|Claw, Rake, Shred|Claw, Rip",
-    } },
+    -- from behind (Claw when you can't). Loop: Rake, builder, builder, Rake, builder, Rip: two Rakes
+    -- per loop keep the bleed up and give combo points, so Rip lands on 5. castsequence only moves on
+    -- when a spell casts, so it waits for Energy by itself. Faerie Fire (Feral) is the Cat/Bear
+    -- version only, so it cannot knock you out of Cat Form. Ferocious Bite is left to you.
     -- 4.42: also a GSE-style step sequence (gse field below): every press targets and does the
     -- Prowl / Ravage / Pounce opener line, then runs the next of three steps. Each step has both
     -- loops plus one extra (Shifting Power, Faerie Fire, Shifting Power), so each press stays under
@@ -108,7 +72,7 @@ local PRESETS = {
     -- you are short on Energy (the guide: use it when no Energy is wasted), and never in Prowl
     -- before the opener. Pounce is left out to fit the 255-character limit.
     { name = "Druid - Feral Cat ANYWHERE", group = "cat", profile = "Single Target",
-      title = "Feral Cat - Front or Behind", desc = "Prowl, Ravage, then Shred from behind or Claw from the front, Rip, Faerie Fire.",
+      title = "Feral Cat - Single Target", desc = "Prowl, Ravage, then Shred from behind or Claw from the front, Rip, Faerie Fire.",
       howto = "Cat Form, one target, any position. Out of combat it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, otherwise it opens with Rake. With the GSE-style engine (default) it is a 3-step sequence: every press does the opener line (Ravage behind, Pounce in front, from Prowl), then the next step: both loops plus Shifting Power or Faerie Fire. Then Shred whenever you are behind and Claw when you are not, Rake kept up and Rip at 5 combo points, Shifting Power and Faerie Fire (Feral) when you are short on Energy.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loops only move on when a spell actually casts.",
       icon = "Prowl", track = { "Rake", "Rip", "Faerie Fire (Feral)" }, gse = {
@@ -136,27 +100,12 @@ local PRESETS = {
         "/cast Shifting Power",
         "/cast [combat] Faerie Fire (Feral)()",
     } },
-    -- LEVELLING (4.40): quest mobs die in ~20 s, before Rip's bleed has done its damage, so the
-    -- finisher is Ferocious Bite (Rip until you learn Bite at 32). Pounce from Prowl, Rake once per
-    -- loop, four Claws, finisher. In the simulator it beats the bleed loop on 20 s fights from 32.
-    { name = "Druid - Feral Cat LEVELLING", group = "cat", profile = "Single Target",
-      title = "Feral Cat - Levelling", desc = "Pounce, Rake, Claw x4, Ferocious Bite. For mobs that die fast.",
-      howto = "Cat Form, questing: mobs that die in about 20 seconds. Opens with Pounce if you are in Prowl, then Rake, four Claws and Ferocious Bite (Rip until you learn Bite), Shifting Power whenever ready, Faerie Fire (Feral) kept up. Elites and bosses: use Feral Cat - Single Target (bleeds).",
-      speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
-      icon = "Ferocious Bite", track = { "Rake", "Faerie Fire (Feral)" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/cast [stealth] Pounce",
-        "/startattack",
-        "/cast Shifting Power",
-        "/castsequence reset=target/40 Faerie Fire (Feral)(), null",
-        "/castsequence reset=combat/target Rake, Claw, Claw, Claw, Claw, Ferocious Bite|Rip",
-    } },
     -- MULTI-TARGET (not from the guide; Cat Form has no AoE ability in Forever): Rake the target,
     -- then switch to the next enemy, so repeated presses put a Rake bleed on every mob in a pack.
     -- Each press moves your target, even when there is not enough Energy to Rake, and combo points
     -- stay on the mob you left, so this spends nothing: it only spreads bleeds.
-    { name = "Druid - Feral Cat MULTI (Rake spread)", group = "cat", profile = "Multi-Target",
-      title = "Feral Cat - Multi-Target", desc = "Rakes each enemy in turn; switches target every press.",
+    { name = "Druid - Feral Cat MULTI (Rake spread)", group = "cat", profile = "AoE",
+      title = "Feral Cat - AoE", desc = "Rakes each enemy in turn; switches target every press.",
       howto = "Cat Form, 2+ enemies. Each press Rakes your target and moves to the next one, so every mob bleeds. Spends no combo points: switch to Single Target to finish one off.",
       speed = "Tap about once a second. Every press moves your target, so tapping faster just cycles targets without casting.",
       icon = "Rake", track = { "Rake" }, lines = {
@@ -206,71 +155,6 @@ local PRESETS = {
       howto = "Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar every 30 s and Faerie Fire (Feral) every 40 s, Lacerate and Swipe in turn, Maul on every swing, Swipe with spare Rage. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Bear Form", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/cast [nocombat] Enrage",
-        "/startattack",
-        "/cast Primal Bite",
-        "/castsequence reset=30 Demoralizing Roar, null",
-        "/castsequence reset=40 Faerie Fire (Feral)(), null",
-        "/castsequence reset=combat/target Lacerate, Swipe",
-        "/cast Maul",
-        "/cast Swipe",
-    } },
-    -- Max Threat: the same, plus Maul queued on every press. Maul is off the global cooldown and
-    -- spends Rage on your next swing, so use this only when you are taking heavy hits (plenty of
-    -- Rage); on light-hitting mobs it can leave you short for Primal Bite.
-    { name = "Druid - Bear Tank MAX THREAT", group = "bear", profile = "Single Target",
-      title = "Bear Tank - Max Threat", desc = "All Rage into Maul: highest single-target threat.",
-      howto = "Bear Form, a target you must hold (bosses, elites, a DPS pulling aggro). Same as Single Target but every spare point of Rage goes into Maul (no Swipe): the most single-target threat in the simulator. Use Single Target when you also want Swipe hitting nearby mobs.",
-      speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
-      icon = "Maul", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/cast [nocombat] Enrage",
-        "/startattack",
-        "/cast Primal Bite",
-        "/castsequence reset=30 Demoralizing Roar, null",
-        "/castsequence reset=40 Faerie Fire (Feral)(), null",
-        "/castsequence reset=combat/target Lacerate, Maul",
-        "/cast Maul",
-    } },
-    -- GSE STEPS (4.44): a GSE-style step sequence designed for threat, after the user's example
-    -- (ZME_BEAR_TANK). Every press (keypress): target the nearest enemy, stop unless in Bear Form
-    -- with a live hostile target, Enrage before the pull, attack, Primal Bite whenever ready. Then
-    -- the step, then Maul (keyrelease) with the Rage left over. Steps 1-5: Demoralizing Roar every 30 s + Faerie Fire; Lacerate; Swipe + Faerie
-    -- Fire; Lacerate; Swipe + Faerie Fire. Faerie Fire is free and builds threat, so it fills presses
-    -- where nothing else can cast (it prefers the form version). Unlearned spells fall back
-    -- (Lacerate -> Swipe). Six layouts were compared in the simulator; this one had the most threat
-    -- at level ~30 (104/s vs 97 for the example, 89 Max Threat, 83 Single Target), 170/s at 60, and
-    -- the best Demoralizing Roar uptime (93% vs 50%). With the GSE-style engine off, the plain
-    -- Bear Tank - Single Target macro is used.
-    { name = "Druid - Bear Tank STEPS", group = "bear", profile = "Single Target",
-      title = "Bear Tank - GSE Steps", desc = "GSE steps: Primal Bite every press, Roar, Lacerate, Swipe, Faerie Fire, then Maul.",
-      howto = "Bear Form, tanking. A GSE-style step sequence: every press targets the nearest enemy, attacks and casts Primal Bite when ready (nothing happens outside Bear Form; Enrage before the pull). Then the next of five steps: Demoralizing Roar every 30 seconds and Faerie Fire, Lacerate, Swipe and Faerie Fire, Lacerate, Swipe and Faerie Fire. Last, Maul is queued with the Rage left over. Spells you have not learned are skipped (Swipe instead of Lacerate).",
-      speed = "Press steadily, about every 0.3 to 0.5 seconds: every press moves to the next step, like GSE.",
-      icon = "Bear Form", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" },
-      gse = {
-        -- every press: target, only in Bear Form with a live hostile target, Enrage before the pull,
-        -- attack, Primal Bite whenever ready, Maul queued on every swing
-        keypress = {
-            "/targetenemy [noharm][dead]",
-            "/stopmacro [noform:1]",
-            "/stopmacro [noharm][dead]",
-            "/cast [nocombat] Enrage",
-            "/startattack",
-            "/cast Primal Bite",
-        },
-        -- then the next step (1-5): debuffs, then Lacerate / Swipe with Faerie Fire as the free filler
-        steps = {
-            { "/castsequence reset=30 Demoralizing Roar, null", "/cast Faerie Fire (Feral)()|Faerie Fire" },
-            { "/cast Lacerate|Swipe" },
-            { "/cast Swipe", "/cast Faerie Fire (Feral)()|Faerie Fire" },
-            { "/cast Lacerate|Swipe" },
-            { "/cast Swipe", "/cast Faerie Fire (Feral)()|Faerie Fire" },
-        },
-        -- after the step (4.52 audit): Maul queued last, so the step's Lacerate / Swipe / Roar get the
-        -- Rage first. Queued before the step, Maul took the Rage of every swing and the steps never cast.
-        keyrelease = { "/cast Maul" },
-      }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [nocombat] Enrage",
         "/startattack",
@@ -341,7 +225,7 @@ local PRESETS = {
     -- Combat guide AoE: no true AoE; Blade Flurry gives cleave, and you carry on the single-target
     -- rotation. Blade Flurry is used as soon as it is ready in combat (off the global cooldown).
     { name = "Rogue - Combat AOE", group = "rogue", profile = "AoE",
-      title = "Combat - AoE (Blade Flurry)", desc = "Blade Flurry on cooldown + the single-target loop.",
+      title = "Combat - AoE", desc = "Blade Flurry on cooldown + the single-target loop.",
       howto = "2+ enemies standing together. Same as Single Target, plus Blade Flurry whenever it is ready so your hits also strike a second enemy.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Blade Flurry", track = { "buff:Slice and Dice" }, lines = {
@@ -365,6 +249,21 @@ local PRESETS = {
         "/startattack",
         "/cast Shank",
         "/castsequence reset=combat/target Mutilate|Sinister Strike, Mutilate|Sinister Strike, Slice and Dice, Mutilate|Sinister Strike, Mutilate|Sinister Strike, Eviscerate",
+    } },
+    -- AoE (4.53, not from a guide: the Assassination guide has no AoE section; Classic basics, on
+    -- request): the single-target loop on your target, and Fan of Knives (skipped if your client has
+    -- no such spell or you have not learned it) with Energy the loop cannot use yet. First in the
+    -- macro it took the Energy every 10 s and Eviscerate never cast (simulator, strict check).
+    { name = "Rogue - Assassination AOE", group = "assassination", profile = "AoE",
+      title = "Assassination - AoE", desc = "The single-target loop + Fan of Knives with spare Energy.",
+      howto = "2+ enemies. Same as Single Target, plus Fan of Knives with Energy the loop cannot use yet (only if you have it; otherwise this is the single-target rotation). Not from the guide: it has no AoE section.",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
+      icon = "Mutilate", track = { "buff:Slice and Dice" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/cast Shank",
+        "/castsequence reset=combat/target Mutilate|Sinister Strike, Mutilate|Sinister Strike, Slice and Dice, Mutilate|Sinister Strike, Mutilate|Sinister Strike, Eviscerate",
+        "/cast Fan of Knives",
     } },
     ------------------------------------------------------------------ MARKSMANSHIP HUNTER
     -- From the Forever Marksmanship Hunter guide: a priority rotation. Keep Hunter's Mark and
@@ -456,7 +355,7 @@ local PRESETS = {
     -- Shot while you have the Strider Kick buff" (it needs you to move), traps for control, Viper
     -- Sting, Tranquilizing Shot, Trueshot Aura.
     { name = "Hunter - Survival ST", group = "survival", profile = "Single Target",
-      title = "Survival - Melee", desc = "Full melee: Raptor Strike queued, Mongoose Bite, trap, Strider Kick.",
+      title = "Survival - Single Target", desc = "Full melee: Raptor Strike queued, Mongoose Bite, trap, Strider Kick.",
       howto = "Melee, one target. Sends your pet in, Hunter's Mark (recast every 2 minutes), keeps Raptor Strike queued, Rapid Fire when ready, then Mongoose Bite, Immolation Trap, Strider Kick and Summon Hawk. Run out for Serpent Sting yourself when the guide says.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Raptor Strike waits for your next swing, so extra presses are harmless.",
       icon = "Raptor Strike", track = { "Hunter's Mark", "Serpent Sting" }, lines = {
@@ -470,30 +369,6 @@ local PRESETS = {
         "/cast Immolation Trap",
         "/cast Strider Kick",
         "/cast Summon Hawk",
-    } },
-    -- WEAVING (guide's weaving single target): you run between melee (0 yards) and range (8+ yards)
-    -- after each ability; the button casts the right thing for where you stand. Melee abilities only
-    -- work in melee range and shots only work at range, so one list covers both: Raptor Strike
-    -- queued, Mongoose Bite, Strider Kick in melee; Serpent Sting (about every 15s / new target),
-    -- Arcane Shot, Multi-Shot at range. Shots start Auto Shot and Raptor Strike starts melee swings,
-    -- so there is no /startattack (it could cancel Auto Shot at range). Immolation Trap is left out:
-    -- it lands at your feet, so the macro could drop it at range, and the 255-character limit is
-    -- reached; drop it yourself in melee. A macro cannot check range or move you; you do the running.
-    { name = "Hunter - Survival WEAVE", group = "survival", profile = "Single Target",
-      title = "Survival - Weaving", desc = "Run in and out: melee abilities up close, shots at range.",
-      howto = "One target, weaving: after each ability run in to melee or back out past 8 yards. Sends your pet in and Marks the target (every 2 minutes); in melee it casts Raptor Strike, Mongoose Bite, Strider Kick, at range Serpent Sting, Arcane Shot, Multi-Shot. Drop Immolation Trap yourself in melee.",
-      speed = "Press once each time you arrive in melee or at range (and tap while you stand there); the moving is yours.",
-      icon = "Mongoose Bite", track = { "Hunter's Mark", "Serpent Sting" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/petattack",
-        "/castsequence reset=target/120 Hunter's Mark, null",
-        "/cast Rapid Fire",
-        "/cast Raptor Strike",
-        "/cast Mongoose Bite",
-        "/cast Strider Kick",
-        "/castsequence reset=target/15 Serpent Sting, null",
-        "/cast Arcane Shot",
-        "/cast Multi-Shot",
     } },
     -- AoE (guide AoE priority, same as the other Hunter specs): pet in, Hunter's Mark, Rapid Fire,
     -- Multi-Shot when ready, otherwise Volley at your MOUSE POINTER for its full duration; every line
@@ -602,7 +477,7 @@ local PRESETS = {
     -- Hammer of Wrath (below 20%), Exorcism (Undead and Demons). Hammer of Wrath can reset the swing
     -- timer without 5/5 Champion of the Light; the macro cannot time swings.
     { name = "Paladin - Shockadin", group = "shockadin", profile = "Single Target",
-      title = "Shockadin - All-in-One", desc = "Righteousness, Divine Favor, Judgement, Consecration, Holy Strike, Holy Shock.",
+      title = "Shockadin - Single Target", desc = "Righteousness, Divine Favor, Judgement, Consecration, Holy Strike, Holy Shock.",
       howto = "Melee (Holy Shock also reaches at range), one target or a pack: the guide uses the same priority for both. Press steadily: Seal of Righteousness at the start of combat and every 30 seconds, Divine Favor when ready, then Judgement, Consecration, Holy Strike, Holy Shock, Hammer of Wrath (below 20%) and Exorcism on cooldown. Judge Seal of the Crusader before the pull yourself.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
       icon = "Holy Shock", track = { "buff:Seal of Righteousness", "Judgement of the Crusader" }, lines = {
@@ -612,6 +487,24 @@ local PRESETS = {
         "/cast Divine Favor",
         "/cast Judgement",
         "/cast Consecration",
+        "/cast Holy Strike",
+        "/cast Holy Shock",
+        "/cast Hammer of Wrath",
+        "/cast Exorcism",
+    } },
+    -- AoE (4.53): the guide uses one priority for both; for packs Consecration moves to the top so
+    -- it is down first on every pull and every time it is ready.
+    { name = "Paladin - Shockadin AOE", group = "shockadin", profile = "AoE",
+      title = "Shockadin - AoE", desc = "Consecration first, then Righteousness, Divine Favor, Judgement, Holy Strike, Holy Shock.",
+      howto = "Melee, a pack. Same priority as Single Target with Consecration first: Consecration whenever ready, Seal of Righteousness at the start of combat and every 30 seconds, Divine Favor, Judgement, Holy Strike, Holy Shock, Hammer of Wrath (below 20%) and Exorcism.",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
+      icon = "Consecration", track = { "buff:Seal of Righteousness", "Judgement of the Crusader" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/startattack",
+        "/cast Consecration",
+        "/castsequence reset=combat/30 Seal of Righteousness, null",
+        "/cast Divine Favor",
+        "/cast Judgement",
         "/cast Holy Strike",
         "/cast Holy Shock",
         "/cast Hammer of Wrath",
@@ -714,41 +607,15 @@ local PRESETS = {
         "/castsequence reset=target/30 Siphon Life, null",
         "/cast [nochanneling] Wrack|Shadow Bolt",
     } },
-    -- SM Ruin build (guide SM Ruin tab): demon out and sent in, Bane of Doom (recast every minute),
-    -- Corruption, Siphon Life, Immolate (15 s assumed), Shadow Bolt filler. Left to you: your Curse,
-    -- Life Tap, the switch to Amplify Curse + Bane of Agony in the last minute, Death Coil and
-    -- Searing Pain at the very end.
-    { name = "Warlock - Affliction SM Ruin", group = "affliction", profile = "Single Target",
-      title = "Affliction - SM Ruin", desc = "Pet in, Doom, Corruption, Siphon Life, Immolate; Shadow Bolt filler.",
-      howto = "SM Ruin build, demon out, one target. Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Corruption, Siphon Life and Immolate when due, otherwise Shadow Bolt. In the last minute switch to Amplify Curse + Bane of Agony yourself; Life Tap in the gaps.",
-      speed = "Tap steadily, about every 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
-      icon = "Shadow Bolt", track = { "Bane of Doom", "Corruption", "Immolate" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/petattack",
-        "/castsequence reset=target/60 Bane of Doom, null",
-        "/castsequence reset=target/18 Corruption, null",
-        "/castsequence reset=target/30 Siphon Life, null",
-        "/castsequence reset=target/15 Immolate, null",
-        "/cast Shadow Bolt",
-    } },
     -- AoE (guide AoE tab, 3+ targets): Hellfire in the pack, or Rain of Fire from range when you
     -- cannot stand in it. Neither is recast while it channels. For 2 targets the guide says DoT the
     -- second one and keep the single-target rotation on the main one.
     { name = "Warlock - Affliction HELLFIRE", group = "affliction", profile = "AoE",
-      title = "Affliction - Hellfire", desc = "Channel Hellfire in the pack.",
+      title = "Affliction - AoE", desc = "Channel Hellfire in the pack.",
       howto = "3 or more targets, standing in the pack. Press to channel Hellfire; pressing again while it channels does nothing. It damages you and can pull mobs off the tank. On packs that live longer than about 20 seconds, DoT each mob first.",
       speed = "Once per Hellfire. Pressing again while it channels does nothing.",
       icon = "Hellfire", track = { "Corruption" }, lines = {
         "/cast [nochanneling] Hellfire",
-    } },
-    { name = "Warlock - Affliction RAIN", group = "affliction", profile = "AoE",
-      title = "Affliction - Rain of Fire", desc = "Rain of Fire at your mouse pointer, from range.",
-      howto = "3 or more targets when you cannot stand in the pack. Point your mouse at the pack and press: Rain of Fire there for its full duration.",
-      speed = "Once per Rain of Fire. Pressing again while it channels does nothing.",
-      icon = "Rain of Fire", track = { "Corruption" }, lines = {
-        "/cast [nochanneling,@cursor] Rain of Fire",
-        "/targetenemy [unlearned:Rain of Fire][noharm]",
-        "/cast [unlearned:Rain of Fire] Shadow Bolt",
     } },
     ------------------------------------------------------------------ DEMONOLOGY WARLOCK
     -- From the Forever Demonology Warlock guide. Fire build (Imp out): Bane of Doom (every minute),
@@ -757,7 +624,7 @@ local PRESETS = {
     -- 35%: a macro cannot see Decimation), Life Tap (also refills the Imp), the switch to Bane of
     -- Agony in the last minute.
     { name = "Warlock - Demonology FIRE", group = "demonology", profile = "Single Target",
-      title = "Demonology - Fire", desc = "Pet in, Doom, Immolate, Corruption; Searing Pain filler.",
+      title = "Demonology - Single Target", desc = "Pet in, Doom, Immolate, Corruption; Searing Pain filler.",
       howto = "Fire build, Imp out, one target. Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Immolate and Corruption when due, otherwise Searing Pain. Below 35% cast Soul Fire yourself whenever Decimation is up; Life Tap when the Imp runs low.",
       speed = "Tap steadily, about every 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
       icon = "Searing Pain", track = { "Bane of Doom", "Immolate", "Corruption" }, lines = {
@@ -768,38 +635,14 @@ local PRESETS = {
         "/castsequence reset=target/18 Corruption, null",
         "/cast Searing Pain",
     } },
-    -- Shadow build (Sayaad out): Bane of Doom, Searing Pain every 10 s for Demonic Brand, Immolate,
-    -- Corruption, Shadow Bolt filler. Soul Fire is skipped, as the guide says.
-    { name = "Warlock - Demonology SHADOW", group = "demonology", profile = "Single Target",
-      title = "Demonology - Shadow", desc = "Pet in, Doom, Searing Pain for Brand, Immolate, Corruption; Shadow Bolt.",
-      howto = "Shadow build, Sayaad out, one target. Cast your Curse yourself, then press steadily: sends your pet in, Bane of Doom every minute, Searing Pain every 10 seconds to keep Demonic Brand up, Immolate and Corruption when due, otherwise Shadow Bolt. Life Tap in the gaps yourself.",
-      speed = "Tap steadily, about every 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
-      icon = "Shadow Bolt", track = { "Bane of Doom", "Immolate", "Corruption" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/petattack",
-        "/castsequence reset=target/60 Bane of Doom, null",
-        "/castsequence reset=target/10 Searing Pain, null",
-        "/castsequence reset=target/15 Immolate, null",
-        "/castsequence reset=target/18 Corruption, null",
-        "/cast Shadow Bolt",
-    } },
     -- AoE (Demonology guide AoE tab, 3+ targets): same as Affliction, Hellfire in the pack or Rain of
     -- Fire from range. Bane of Agony on mobs still running in is left to you.
     { name = "Warlock - Demonology HELLFIRE", group = "demonology", profile = "AoE",
-      title = "Demonology - Hellfire", desc = "Channel Hellfire in the pack.",
+      title = "Demonology - AoE", desc = "Channel Hellfire in the pack.",
       howto = "3 or more targets next to you. Press to channel Hellfire; pressing again while it channels does nothing. Put Bane of Agony on mobs still running in yourself. Hellfire damages you and can pull mobs off the tank.",
       speed = "Once per Hellfire. Pressing again while it channels does nothing.",
       icon = "Hellfire", track = { "Bane of Agony" }, lines = {
         "/cast [nochanneling] Hellfire",
-    } },
-    { name = "Warlock - Demonology RAIN", group = "demonology", profile = "AoE",
-      title = "Demonology - Rain of Fire", desc = "Rain of Fire at your mouse pointer, from range.",
-      howto = "3 or more targets when you cannot stand in the pack. Point your mouse at the pack and press: Rain of Fire there for its full duration.",
-      speed = "Once per Rain of Fire. Pressing again while it channels does nothing.",
-      icon = "Rain of Fire", track = { "Bane of Agony" }, lines = {
-        "/cast [nochanneling,@cursor] Rain of Fire",
-        "/targetenemy [unlearned:Rain of Fire][noharm]",
-        "/cast [unlearned:Rain of Fire] Shadow Bolt",
     } },
     ------------------------------------------------------------------ DESTRUCTION WARLOCK
     -- From the Forever Destruction Warlock guide (single target, priority): pet in, Bane of Doom
@@ -824,23 +667,13 @@ local PRESETS = {
     -- AoE (guide AoE tab, 3+ targets): Bane of Havoc on your target once, then Hellfire in the pack
     -- or Rain of Fire from range, never recast while channelling.
     { name = "Warlock - Destruction HELLFIRE", group = "destruction", profile = "AoE",
-      title = "Destruction - Hellfire", desc = "Bane of Havoc on your target, then Hellfire.",
+      title = "Destruction - AoE", desc = "Bane of Havoc on your target, then Hellfire.",
       howto = "3 or more targets next to you. First press targets the nearest enemy if you have none and puts Bane of Havoc on it, then Hellfire; pressing while it channels does nothing. Hellfire damages you and can pull mobs off the tank.",
       speed = "Once for Havoc, then once per Hellfire. Pressing again while it channels does nothing.",
       icon = "Hellfire", track = { "Bane of Havoc" }, lines = {
         "/targetenemy [noharm][dead]",
         "/castsequence [nochanneling] reset=target Bane of Havoc, null",
         "/cast [nochanneling] Hellfire",
-    } },
-    { name = "Warlock - Destruction RAIN", group = "destruction", profile = "AoE",
-      title = "Destruction - Rain of Fire", desc = "Bane of Havoc, then Rain of Fire at your mouse pointer.",
-      howto = "3 or more targets when you cannot stand in the pack. Target a mob, point your mouse at the pack and press: Bane of Havoc on your target, then Rain of Fire at the pointer for its full duration.",
-      speed = "Once for Havoc, then once per Rain of Fire. Pressing again while it channels does nothing.",
-      icon = "Rain of Fire", track = { "Bane of Havoc" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/castsequence [nochanneling] reset=target Bane of Havoc, null",
-        "/cast [nochanneling,@cursor] Rain of Fire",
-        "/cast [unlearned:Rain of Fire] Shadow Bolt",
     } },
     ------------------------------------------------------------------ PROTECTION PALADIN
     -- From the Forever Protection Paladin guide (priority). Seal of Fury kept up (cast at the start
@@ -935,7 +768,7 @@ local PRESETS = {
     -- on a Missile Barrage proc is left to you: without the proc it is a slow channel (the timer box
     -- shows Missile Barrage). Arcane Power, Presence of Mind and Evocation stay on your own keys.
     { name = "Mage - Arcane Fire ST", group = "arcane", profile = "Single Target",
-      title = "Arcane - Arcane Fire", desc = "Fire Blast x3 into Pyroblast, Arcane Blast to 4, Arcane Wrath, Scorch.",
+      title = "Arcane - Single Target", desc = "Fire Blast x3 into Pyroblast, Arcane Blast to 4, Arcane Wrath, Scorch.",
       howto = "Arcane Fire build, one target. Press steadily: Fire Blast on cooldown and Pyroblast after every third one (3 Heating Up stacks), Arcane Blast up to 4 stacks then let them run out, Arcane Wrath when ready, Scorch to fill. Press Arcane Missiles yourself when the timer box shows Missile Barrage; Arcane Power, Presence of Mind and Evocation stay on your own keys.",
       speed = "Tap steadily, about every 0.3 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
       icon = "Arcane Blast", track = { "buff:Missile Barrage", "buff:Heating Up", "buff:Arcane Blast" }, lines = {
@@ -956,17 +789,6 @@ local PRESETS = {
         "/castsequence [@cursor] reset=combat Flamestrike, null",
         "/cast Arcane Explosion",
     } },
-    -- Full Arcane (fire-immune bosses): Arcane Wrath when ready, Arcane Blast otherwise (the guide
-    -- does not cap the stacks here). Arcane Missiles on Missile Barrage is left to you.
-    { name = "Mage - Full Arcane ST", group = "arcane", profile = "Single Target",
-      title = "Arcane - Full Arcane", desc = "Arcane Wrath when ready, Arcane Blast otherwise. For fire-immune bosses.",
-      howto = "Full Arcane build or a fire-immune boss, one target. Press steadily: Arcane Wrath when ready, Arcane Blast otherwise. Press Arcane Missiles yourself on Missile Barrage. Opener from the guide: pre-cast Arcane Wrath, Arcane Blast to 4, then Arcane Power. Uses a lot of mana: Evocation when you run low.",
-      speed = "Tap steadily, about every 0.3 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
-      icon = "Arcane Missiles", track = { "buff:Missile Barrage", "buff:Arcane Blast" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/cast Arcane Wrath",
-        "/cast Arcane Blast|Fireball",
-    } },
     ------------------------------------------------------------------ FROST MAGE
     -- From the Forever Frost Mage guide (single target, priority). Ice Barrier on cooldown (keeps
     -- Frigid Power up; the guide's simplest option), then five Frostbolts into Cone of Cold: each
@@ -985,6 +807,20 @@ local PRESETS = {
         "/castsequence reset=target Frostbolt, Frostbolt, Frostbolt, Frostbolt, Frostbolt, Cone of Cold",
         "/cast Frostbolt",
     } },
+    -- AoE (4.53, not from a guide: the Frost guide pages pasted have no AoE section; Classic basics,
+    -- on request): Ice Barrier for Frigid Power, Cone of Cold when ready, Blizzard at your mouse
+    -- pointer. Nothing is cast while Blizzard channels, so it is never cut short. Arcane Explosion
+    -- until Blizzard is learned.
+    { name = "Mage - Frost AOE", group = "frost", profile = "AoE",
+      title = "Frost - AoE", desc = "Ice Barrier, Cone of Cold, Blizzard at the pointer.",
+      howto = "Frost, a pack. Point the mouse at the pack: Ice Barrier when ready, Cone of Cold when ready (face the pack, short range), Blizzard at the pointer otherwise; presses during Blizzard do nothing so it is never cut short. Arcane Explosion until you learn Blizzard. Not from the guide: it has no AoE section.",
+      speed = "Tap steadily, about every 0.3 to 0.5 seconds. Presses while Blizzard channels do nothing.",
+      icon = "Blizzard", track = { "buff:Frigid Power", "buff:Fingers of Frost" }, lines = {
+        "/cast [nochanneling] Ice Barrier",
+        "/cast [nochanneling] Cone of Cold",
+        "/cast [nochanneling:Blizzard,@cursor] Blizzard",
+        "/cast [unlearned:Blizzard] Arcane Explosion",
+    } },
     ------------------------------------------------------------------ FIRE MAGE
     -- From the Forever Fire Mage guide (single target, priority). A macro cannot see Scorch or
     -- Heating Up stacks, so casts are counted:
@@ -996,7 +832,7 @@ local PRESETS = {
     --   cooldown. Pyroblast drops out until learned (Fireball only).
     -- Left to you: Arcane Missiles on Missile Barrage (timer box), Combustion, Evocation.
     { name = "Mage - Fire ST", group = "fire", profile = "Single Target",
-      title = "Fire - Deep Fire", desc = "Pyroblast pre-cast, Scorch to 5, Fire Blast, Fireball x2 into Pyroblast.",
+      title = "Fire - Single Target", desc = "Pyroblast pre-cast, Scorch to 5, Fire Blast, Fireball x2 into Pyroblast.",
       howto = "Deep Fire, one target. First press out of combat pre-casts Pyroblast. Then press steadily: Scorch to 5 stacks on each new target and once every 25 s after, Fire Blast on cooldown, Fireball, Fireball, Pyroblast (3 Heating Up stacks). Press Arcane Missiles yourself when the timer box shows Missile Barrage; Combustion and Evocation stay on your own keys.",
       speed = "Tap steadily, about every 0.3 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
       icon = "Pyroblast", track = { "buff:Heating Up", "buff:Missile Barrage", "Scorch" }, lines = {
@@ -1006,21 +842,6 @@ local PRESETS = {
         "/castsequence reset=25 Scorch, null",
         "/cast Fire Blast",
         "/castsequence Fireball, Fireball, Pyroblast",
-    } },
-    -- Frostfire build: same frame with Frostfire Bolt as the main spell (Fireball until learned).
-    -- Left to you: the Fingers of Frost choices (Pyroblast or Frostfire Bolt on the procs, Fire Blast
-    -- or Ice Lance queued into the second), Combustion, Evocation.
-    { name = "Mage - Frostfire ST", group = "fire", profile = "Single Target",
-      title = "Fire - Frostfire", desc = "Pyroblast pre-cast, Scorch to 5, Fire Blast, Frostfire Bolt x2 into Pyroblast.",
-      howto = "Frostfire build, one target. First press out of combat pre-casts Pyroblast. Then press steadily: Scorch to 5 stacks on each new target and once every 25 s after, Fire Blast on cooldown, Frostfire Bolt, Frostfire Bolt, Pyroblast (3 Heating Up stacks). Fingers of Frost choices (Pyroblast or Frostfire Bolt on a proc, Ice Lance queued into the second) stay with you, as do Combustion and Evocation.",
-      speed = "Tap steadily, about every 0.3 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
-      icon = "Frostfire Bolt", track = { "buff:Heating Up", "buff:Fingers of Frost", "Scorch" }, lines = {
-        "/targetenemy [noharm][dead]",
-        "/cast [nocombat] Pyroblast",
-        "/castsequence reset=target Scorch, Scorch, Scorch, Scorch, Scorch, null",
-        "/castsequence reset=25 Scorch, null",
-        "/cast Fire Blast",
-        "/castsequence Frostfire Bolt|Fireball, Frostfire Bolt|Fireball, Pyroblast",
     } },
     -- AoE (guide AoE section): pre-cast Flamestrike at your mouse pointer once per fight, Blast
     -- Wave when ready (talent; skipped if you do not have it), then Arcane Explosion.
@@ -1075,18 +896,7 @@ local PRESETS = {
     } },
 }
 
--- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
--- and its single-target version everywhere else (open world, raids, PvP), switching by itself when
--- you zone or join a group. Built from the single-target and AoE rotations above, so each version
--- behaves exactly like those. In plain-macro mode they use the single-target version.
 do
-    local function byName(n)
-        for i, p in ipairs(PRESETS) do if p.name == n then return p, i end end
-    end
-    local function oneStep(p)
-        return { fn = "sequential", keypress = "", keyrelease = "", pre = "", post = "",
-            steps = { table.concat(p.lines, "\n") } }
-    end
     -- Built-in GSE-style step sequences: { keypress = {...}, steps = { {...}, ... } } becomes a
     -- one-version sequence (sequential steps); "lines" stays as the plain-macro fallback.
     for _, p in ipairs(PRESETS) do
@@ -1097,30 +907,28 @@ do
                 keyrelease = table.concat(p.gse.keyrelease or {}, "\n"), pre = "", post = "", steps = steps } }
         end
     end
-    local function smart(def)
-        local st = byName(def.st)
-        local aoe = byName(def.aoe)
-        if not st or not aoe then return end
-        local _, first = byName(def.before)
-        table.insert(PRESETS, first, {
-            name = def.name, group = st.group, profile = "Smart", title = def.title, desc = def.desc,
-            howto = def.howto, speed = st.speed, icon = def.icon, track = st.track, lines = st.lines,
-            versions = { default = oneStep(st), dungeon = oneStep(aoe) },
-        })
-    end
-    smart({ name = "Druid - Bear Tank SMART", st = "Druid - Bear Tank ALL-IN-ONE (no mods)",
-        aoe = "Druid - Bear Tank AOE", before = "Druid - Bear Tank ALL-IN-ONE (no mods)",
-        title = "Bear Tank - Smart", icon = "Swipe",
-        desc = "Single target; switches to AoE in dungeons by itself.",
-        howto = "Bear Form. Uses the AoE rotation inside dungeons and the single-target one everywhere else, "
-            .. "switching when you zone. Enrage before the pull, Primal Bite when ready, Demoralizing Roar kept up; press Maul yourself when Rage is high." })
-    smart({ name = "Rogue - Combat SMART", st = "Rogue - Combat ALL-IN-ONE (no mods)",
-        aoe = "Rogue - Combat AOE", before = "Rogue - Combat ALL-IN-ONE (no mods)",
-        title = "Combat - Smart", icon = "Blade Flurry",
-        desc = "Single target; adds Blade Flurry in dungeons by itself.",
-        howto = "Uses the Blade Flurry version inside dungeons (packs) and the single-target one in raids and the "
-            .. "open world, switching when you zone. Press it every time it is ready." })
 end
+
+-- Rotations removed in 4.53 (one Single Target + one AoE per spec) and what replaces them: your
+-- selected rotation and any of their macros on your bars move to the replacement at login.
+local RETIRED = {
+    ["Druid - Feral Cat ALL-IN-ONE (no mods)"] = "Druid - Feral Cat ANYWHERE",
+    ["Druid - Feral Cat BEHIND (Shred)"] = "Druid - Feral Cat ANYWHERE",
+    ["Druid - Feral Cat LEVELLING"] = "Druid - Feral Cat ANYWHERE",
+    ["Druid - Bear Tank MAX THREAT"] = "Druid - Bear Tank ALL-IN-ONE (no mods)",
+    ["Druid - Bear Tank STEPS"] = "Druid - Bear Tank ALL-IN-ONE (no mods)",
+    ["Druid - Bear Tank SMART"] = "Druid - Bear Tank ALL-IN-ONE (no mods)",
+    ["Rogue - Combat SMART"] = "Rogue - Combat ALL-IN-ONE (no mods)",
+    ["Hunter - Survival WEAVE"] = "Hunter - Survival ST",
+    ["Warlock - Affliction SM Ruin"] = "Warlock - Affliction ST",
+    ["Warlock - Affliction RAIN"] = "Warlock - Affliction HELLFIRE",
+    ["Warlock - Demonology SHADOW"] = "Warlock - Demonology FIRE",
+    ["Warlock - Demonology RAIN"] = "Warlock - Demonology HELLFIRE",
+    ["Warlock - Destruction RAIN"] = "Warlock - Destruction HELLFIRE",
+    ["Mage - Full Arcane ST"] = "Mage - Arcane Fire ST",
+    ["Mage - Frostfire ST"] = "Mage - Fire ST",
+}
+WF.RETIRED = RETIRED
 
 local function build(p)
     -- No #showtooltip line: for a spell this character has not learned it shows the "?" icon
@@ -1199,7 +1007,7 @@ local SPELL_ICONS = {
     ["Seal of Command"] = "Ability_Warrior_InnerRage", ["Judgement"] = "Spell_Holy_RighteousFury",
     ["Hammer of Wrath"] = "Ability_ThunderClap", ["Exorcism"] = "Spell_Holy_Excorcism_02",
     ["Holy Strike"] = "Spell_Holy_HolySmite", ["Consecration"] = "Spell_Holy_InnerFire",
-    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Arcane Blast"] = "Spell_Arcane_Blast", ["Arcane Missiles"] = "Spell_Nature_StarFall", ["Fire Blast"] = "Spell_Fire_Fireball", ["Pyroblast"] = "Spell_Fire_Fireball02", ["Scorch"] = "Spell_Fire_SoulBurn", ["Fireball"] = "Spell_Fire_FlameBolt", ["Arcane Wrath"] = "Spell_Arcane_StarFire", ["Flamestrike"] = "Spell_Fire_SelfDestruct", ["Arcane Explosion"] = "Spell_Nature_WispSplode", ["Frostbolt"] = "Spell_Frost_FrostBolt02", ["Cone of Cold"] = "Spell_Frost_Glacier", ["Ice Barrier"] = "Spell_Ice_Lament", ["Ice Lance"] = "Spell_Frost_FrostBlast", ["Frostfire Bolt"] = "Ability_Mage_FrostFireBolt", ["Blast Wave"] = "Spell_Holy_Excorcism_02", ["Mind Blast"] = "Spell_Shadow_UnholyFrenzy", ["Shadow Word: Pain"] = "Spell_Shadow_ShadowWordPain", ["Devouring Plague"] = "Spell_Shadow_BlackPlague", ["Shadow Word: Death"] = "Spell_Shadow_DemonicFortitude", ["Vampiric Embrace"] = "Spell_Shadow_UnsummonBuilding", ["Mind Flay"] = "Spell_Shadow_SiphonMana", ["Smite"] = "Spell_Holy_HolySmite", ["Stormstrike"] = "Ability_Shaman_Stormstrike", ["Magma Totem"] = "Spell_Fire_SelfDestruct", ["Flame Shock"] = "Spell_Fire_FlameShock", ["Earth Shock"] = "Spell_Nature_EarthShock", ["Fire Nova"] = "Spell_Fire_SealOfFire", ["Strength of Earth Totem"] = "Spell_Nature_EarthBindTotem", ["Windfury Totem"] = "Spell_Nature_Windfury", ["Lightning Bolt"] = "Spell_Nature_Lightning", ["Maelstrom Weapon"] = "Spell_Shaman_MaelstromWeapon", ["Seal of Fury"] = "Spell_Holy_SealOfFury", ["Holy Shield"] = "Spell_Holy_BlessingOfProtection", ["Whirlwind"] = "Ability_Whirlwind", ["Execute"] = "INV_Sword_48",
+    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Arcane Blast"] = "Spell_Arcane_Blast", ["Arcane Missiles"] = "Spell_Nature_StarFall", ["Fire Blast"] = "Spell_Fire_Fireball", ["Pyroblast"] = "Spell_Fire_Fireball02", ["Scorch"] = "Spell_Fire_SoulBurn", ["Fireball"] = "Spell_Fire_FlameBolt", ["Arcane Wrath"] = "Spell_Arcane_StarFire", ["Flamestrike"] = "Spell_Fire_SelfDestruct", ["Arcane Explosion"] = "Spell_Nature_WispSplode", ["Frostbolt"] = "Spell_Frost_FrostBolt02", ["Cone of Cold"] = "Spell_Frost_Glacier", ["Ice Barrier"] = "Spell_Ice_Lament", ["Ice Lance"] = "Spell_Frost_FrostBlast", ["Blizzard"] = "Spell_Frost_IceStorm", ["Fan of Knives"] = "Ability_Rogue_FanOfKnives", ["Consecration"] = "Spell_Holy_InnerFire", ["Frostfire Bolt"] = "Ability_Mage_FrostFireBolt", ["Blast Wave"] = "Spell_Holy_Excorcism_02", ["Mind Blast"] = "Spell_Shadow_UnholyFrenzy", ["Shadow Word: Pain"] = "Spell_Shadow_ShadowWordPain", ["Devouring Plague"] = "Spell_Shadow_BlackPlague", ["Shadow Word: Death"] = "Spell_Shadow_DemonicFortitude", ["Vampiric Embrace"] = "Spell_Shadow_UnsummonBuilding", ["Mind Flay"] = "Spell_Shadow_SiphonMana", ["Smite"] = "Spell_Holy_HolySmite", ["Stormstrike"] = "Ability_Shaman_Stormstrike", ["Magma Totem"] = "Spell_Fire_SelfDestruct", ["Flame Shock"] = "Spell_Fire_FlameShock", ["Earth Shock"] = "Spell_Nature_EarthShock", ["Fire Nova"] = "Spell_Fire_SealOfFire", ["Strength of Earth Totem"] = "Spell_Nature_EarthBindTotem", ["Windfury Totem"] = "Spell_Nature_Windfury", ["Lightning Bolt"] = "Spell_Nature_Lightning", ["Maelstrom Weapon"] = "Spell_Shaman_MaelstromWeapon", ["Seal of Fury"] = "Spell_Holy_SealOfFury", ["Holy Shield"] = "Spell_Holy_BlessingOfProtection", ["Whirlwind"] = "Ability_Whirlwind", ["Execute"] = "INV_Sword_48",
     ["Mortal Strike"] = "Ability_Warrior_SavageBlow", ["Rend"] = "Ability_Gouge", ["Overpower"] = "Ability_MeleeDamage", ["Slam"] = "Ability_Warrior_DecisiveStrike", ["Sweeping Strikes"] = "Ability_Rogue_SliceDice",
     ["Corruption"] = "Spell_Shadow_AbominationExplosion", ["Bane of Agony"] = "Spell_Shadow_CurseOfSargeras", ["Siphon Life"] = "Spell_Shadow_Requiem",
     ["Curse of the Elements"] = "Spell_Shadow_ChillTouch", ["Amplify Curse"] = "Spell_Shadow_Contagion",
@@ -1692,6 +1500,18 @@ f:SetScript("OnEvent", function(_, event, name)
     if event == "ADDON_LOADED" and name == "ForeverRotations" then
         ForeverRotationsDB = ForeverRotationsDB or {}
         if not WF.supported then return end -- Druid / Rogue only: no minimap button, timers or chat line
+        -- 4.53: rotations removed (one Single Target + one AoE per spec) move to their replacement
+        local db = ForeverRotationsDB
+        if db.last and RETIRED[db.last] then db.last = RETIRED[db.last] end
+        for old, mname in pairs(db.slots or {}) do
+            if RETIRED[old] then
+                WF.retiredSlots = WF.retiredSlots or {}
+                table.insert(WF.retiredSlots, { new = RETIRED[old], macro = mname })
+            end
+        end
+        for _, m in ipairs(WF.retiredSlots or {}) do
+            for old, mname in pairs(db.slots) do if mname == m.macro and RETIRED[old] then db.slots[old] = nil end end
+        end
         if ForeverRotationsDB.engine == "macro" then
             -- the plain-macro option was removed: switch back once, restore macros and key binding
             ForeverRotationsDB.engine = nil
@@ -1707,6 +1527,28 @@ f:SetScript("OnEvent", function(_, event, name)
         -- keep the fast-response game options in place (the game can reset them)
         if GetCVar("SpellQueueWindow") ~= "400" then pcall(SetCVar, "SpellQueueWindow", 400) end
         if GetCVar("ActionButtonUseKeyDown") ~= "1" then pcall(SetCVar, "ActionButtonUseKeyDown", 1) end
+    end
+    if WF.supported and event == "PLAYER_ENTERING_WORLD" and WF.retiredSlots and not InCombatLockdown() then
+        -- 4.53: macros of removed rotations on your bars become the replacement (same bar spot)
+        local moves = WF.retiredSlots
+        WF.retiredSlots = nil
+        ForeverRotationsDB.slots = ForeverRotationsDB.slots or {}
+        for _, m in ipairs(moves) do
+            local idx = GetMacroIndexByName(m.macro)
+            local rot
+            for _, q in ipairs(WF.allPresets()) do if q.name == m.new then rot = q end end
+            if idx ~= 0 and rot then
+                local text = slotMacroText(rot)
+                if ForeverRotationsDB.slots[m.new] then
+                    if text then EditMacro(idx, m.macro, macroIcon(rot.icon or "", rot.group), text) end
+                else
+                    local nm = slotMacroName(rot)
+                    if text then EditMacro(idx, nm, macroIcon(rot.icon or "", rot.group), text) end
+                    ForeverRotationsDB.slots[m.new] = nm
+                end
+            end
+        end
+        refreshSlotMacros()
     end
     if WF.supported and event == "PLAYER_ENTERING_WORLD" and WF.migrateEngine and not InCombatLockdown() then
         WF.migrateEngine = nil
