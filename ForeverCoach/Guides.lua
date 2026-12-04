@@ -19,6 +19,21 @@ FC.Guides = {
     },
   },
 
+  ["HUNTER|Survival"] = {
+    src = "Forever Survival Hunter (full melee) rotation guide (patch 1.60.1)",
+    prebuff = { { "Trueshot Aura" } },
+    ready = { "Rapid Fire", "Immolation Trap", "Strider Kick", "Summon Hawk" },
+    -- The guide gives no durations for these, so only "apply if missing" hints (no refresh timers).
+    dots = { { spell = "Hunter's Mark" }, { spell = "Serpent Sting" } },
+    tips = {
+      "Full melee priority: keep Hunter's Mark up, keep Raptor Strike queued, use Mongoose Bite, Immolation Trap, Strider Kick, and Summon Hawk when talented.",
+      "If Serpent Sting has dropped and you have the Strider Kick buff: run out, cast Serpent Sting plus Auto Shot, then run back in.",
+      "Rapid Fire is your only DPS cooldown: use it whenever it's up, ideally with an on-use trinket or racial.",
+      "Utility only when a fight needs it: Freezing or Frost Trap on adds, Viper Sting for mana drain, Tranquilizing Shot to dispel an enrage (if you have it).",
+      "Hunter's Mark and Trueshot Aura mainly help you and other Hunters, but keep both up.",
+    },
+  },
+
   ["HUNTER|Beast Mastery"] = {
     src = "Forever Beast Mastery Hunter rotation guide (patch 1.60.1)",
     needPet = true,
