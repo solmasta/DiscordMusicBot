@@ -367,6 +367,7 @@ frame:SetScript("OnEvent", function()
     if ForeverCoachDB.hints ~= nil then FC.opts.hints = ForeverCoachDB.hints end
   elseif event == "PLAYER_ENTERING_WORLD" then
     FC.ScanSpellbook()
+    if not FC.announced then FC.announced = true; FC.Print("loaded. Type /fc for commands; /fc minimap if the button is missing.") end
     FC.ShowAdvice()
   elseif event == "SPELLS_CHANGED" or event == "CHARACTER_POINTS_CHANGED" then
     FC.ScanSpellbook()
@@ -418,7 +419,7 @@ function FC.Stats()
   if not b then FC.Print("No data for " .. key .. " yet. Fight something for 15s+.") return end
   FC.Print(string.format("%s: %d fights, avg DPS %.0f (best %.0f), HPS %.0f, idle %.0f%%", key, b.n, b.dps, b.bestDps, b.hps, b.idle))
   local list = {}
-  for name, bs in pairs(b.spells) do table.insert(list, { name, bs.share }) end
+  for name, bs in pairs(b.spells) do if bs.share >= 1 then table.insert(list, { name, bs.share }) end end
   table.sort(list, function(x, y) return x[2] > y[2] end)
   for i = 1, math.min(6, table.getn(list)) do FC.Print(string.format("  %s %.0f%%", list[i][1], list[i][2])) end
 end
@@ -432,10 +433,12 @@ SlashCmdList["FOREVERCOACH"] = function(msg)
   elseif msg == "build" or msg == "gear" then FC.ShowBuild()
   elseif msg == "hints on" then FC.opts.hints = true; ForeverCoachDB.hints = true; FC.Print("Live hints on.")
   elseif msg == "hints off" then FC.opts.hints = false; ForeverCoachDB.hints = false; FC.Print("Live hints off.")
+  elseif msg == "minimap" then
+    if FC.MinimapReset then FC.MinimapReset() end
   elseif msg == "reset" then
     ForeverCoachDB.baselines = {}; ForeverCoachDB.export = {}; ForeverCoachDB.exportBaselines = {}
     FC.Print("Learning data cleared.")
   else
-    FC.Print("/fc advice | build | stats | hints on|off | reset   (use /reload after a session so the companion can read your data)")
+    FC.Print("/fc advice | build | stats | minimap | hints on|off | reset   (use /reload after a session so the companion can read your data)")
   end
 end

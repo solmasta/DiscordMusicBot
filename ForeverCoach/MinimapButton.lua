@@ -20,7 +20,7 @@ border:SetWidth(53); border:SetHeight(53)
 border:SetPoint("TOPLEFT", b, "TOPLEFT", 0, 0)
 
 local function place(angle)
-  local r = 80
+  local r = Minimap:GetWidth() / 2 + 10
   b:ClearAllPoints()
   b:SetPoint("CENTER", Minimap, "CENTER", r * math.cos(angle), r * math.sin(angle))
 end
@@ -72,3 +72,14 @@ local init = CreateFrame("Frame")
 init:RegisterEvent("VARIABLES_LOADED")
 init:SetScript("OnEvent", function() place(angleDB()) end)
 place(math.rad(200))
+
+-- /fc minimap: bring the button back (also resets its position)
+function FC.MinimapReset()
+  ForeverCoachDB = ForeverCoachDB or {}
+  ForeverCoachDB.minimapAngle = math.rad(200)
+  place(ForeverCoachDB.minimapAngle)
+  b:SetParent(Minimap)
+  b:SetFrameStrata("HIGH")
+  b:Show()
+  FC.Print("Minimap button reset (bottom-left of the minimap). Drag it where you want it.")
+end
