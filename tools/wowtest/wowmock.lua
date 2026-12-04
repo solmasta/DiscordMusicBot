@@ -45,10 +45,11 @@ local function newObj(kind, name, parent, template)
     if name and name ~= "" then _G[name] = o end
     local tpl = template or ""
     if tpl:find("BasicFrameTemplate") then
-        o.TitleText = newObj("FontString"); o.CloseButton = newObj("Button", nil, o)
+        o.TitleText = newObj("FontString", nil, o); o.TitleText.__font = "GameFontNormal"; o.TitleText.__role = "title"
+        o.CloseButton = newObj("Button", nil, o); o.CloseButton.__role = "close"
     end
     if tpl:find("ScrollFrameTemplate") then o.ScrollBar = newObj("Slider", nil, o) end
-    if tpl:find("CheckButton") then o.Text = newObj("FontString") end
+    if tpl:find("CheckButton") then o.Text = newObj("FontString", nil, o) end
     return o
 end
 MOCK.newObj = newObj
@@ -95,11 +96,28 @@ function Methods:GetEffectiveScale() return 1 end
 function Methods:GetScale() return 1 end
 function Methods:GetEffectiveAlpha() return 1 end
 function Methods:GetAlpha() return 1 end
-function Methods:SetPoint(...) self.__point = { ... } end
+-- layout is recorded (every anchor point, sizes, fonts, colours) so tools/wowtest/render.py can draw
+-- the real window from the addon's own code
+function Methods:SetPoint(...)
+    self.__point = self.__point or { ... }
+    self.__points = self.__points or {}
+    table.insert(self.__points, { ... })
+end
+function Methods:ClearAllPoints() self.__point, self.__points = nil, nil end
+function Methods:SetAllPoints(rel) self.__points = { { "ALLPOINTS", rel or self.__parent } } end
 function Methods:GetPoint() local p = self.__point or {}; return p[1], p[2], p[3], p[4], p[5] end
-function Methods:GetNumPoints() return self.__point and 1 or 0 end
-function Methods:CreateTexture(name) return newObj("Texture", name, self) end
-function Methods:CreateFontString(name) return newObj("FontString", name, self) end
+function Methods:GetNumPoints() return self.__points and #self.__points or 0 end
+function Methods:CreateTexture(name, layer) local o = newObj("Texture", name, self); o.__layer = layer; return o end
+function Methods:CreateFontString(name, layer, font) local o = newObj("FontString", name, self); o.__font = font; return o end
+function Methods:SetFontObject(f) self.__fontObj = f end
+function Methods:SetColorTexture(r, g, b, a) self.__color = { r, g, b, a or 1 } end
+function Methods:SetTexture(t) self.__tex = t end
+function Methods:SetTextColor(r, g, b) self.__textColor = { r, g, b } end
+function Methods:SetWordWrap(v) self.__wordwrap = v end
+function Methods:SetJustifyH(v) self.__justifyH = v end
+function Methods:SetJustifyV(v) self.__justifyV = v end
+function Methods:SetSpacing(v) self.__spacing = v end
+function Methods:SetScrollChild(c) self.__scrollChild = c; c.__scrollParent = self end
 function Methods:CreateAnimationGroup() return newObj("AnimationGroup", nil, self) end
 function Methods:RegisterEvent(e)
     if not KNOWN_EVENTS[e] then

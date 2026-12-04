@@ -135,7 +135,7 @@ How to use each rotation (the window shows the same text under **How to use** wh
 | Shadow - Single Target, Shadow - AoE | Tap steadily, about every 0.3 to 0.5 seconds. Presses while Mind Flay channels do nothing (it is never cut short); one near the end of a cast queues the next spell. |
 | Your own multi-step rotations | About once per global cooldown (1 to 1.5 seconds): each press runs the next step even if nothing casts, unless your steps are built for spamming. |
 
-Turning on **Fast response** (Options) adds a 400 ms spell queue and cast on key down, so a fast tap
+Turning on **Fast response** (bottom of the window) adds a 400 ms spell queue and cast on key down, so a fast tap
 just before the global cooldown ends is queued instead of lost. The window shows the speed for the
 selected rotation under **How to use**. In the stress test, pressing every 2 seconds instead of every
 0.25 seconds lost only about 10% of casts, so a steady rhythm matters more than raw speed.
@@ -258,14 +258,14 @@ steps:
 `/forever debug` prints every press (click type, next step, characters); `/forever diag` prints the
 engine state. If a rotation misbehaves, those two outputs are what to send.
 
-## Bleed timers
+## Debuff timers
 
 A small movable box shows how long **your** debuffs for the rotation you are pressing have left
 on the target (cat: Rake, Rip, Faerie Fire; bear: Lacerate, Demoralizing Roar). It follows the
 rotation you last pressed, including ones on their own action-bar macros, and only ever shows
 your own class's spells that this character knows. Green above 5
-seconds, yellow at 5 or less, red at 2 or less, DOWN when missing. Display only. Toggle it in
-the window or with `/forever bleeds`.
+seconds, yellow at 5 or less, red at 2 or less, DOWN when missing. Display only. Toggle it with
+**Debuff timers** in the window or with `/forever bleeds`.
 
 ## Fast response (optional, off by default)
 
@@ -308,7 +308,7 @@ because it knocks you out of Cat/Bear Form.
 ## Minimap button
 
 Left-click opens the window, right-click picks up the active macro, drag moves it. If you cannot
-see it: tick **Minimap button** in the window's Options, or type `/forever minimap reset` to show it
+see it: tick **Minimap button** at the bottom of the window, or type `/forever minimap reset` to show it
 in its default spot. `/forever minimap free` lets you drag it anywhere on the screen, and
 `/forever minimap info` prints where it is. The button sits on top of the screen next to the minimap
 (not inside it), so a minimap that hides its children cannot hide it. On clients with the minimap
@@ -338,7 +338,7 @@ right form and rewrites its macros by itself whenever that option changes.
 
 ## Version
 
-The installed version shows in the window title and footer, the minimap button tooltip, the chat
+The installed version shows in the window title, the minimap button tooltip, the chat
 line when you log in, and with `/forever version`.
 
 ## Testing the addon code like the game does
@@ -356,6 +356,15 @@ key-down mode, macros over 255 characters), and it catches each of those past bu
 pip install lupa
 python3 tools/wowtest/run.py
 python3 tools/wowtest/run.py DRUID -v
+```
+
+`tools/wowtest/render.py` draws the real window from the same addon code (anchors, sizes, word
+wrap, scroll boxes; fonts close to the game's) and screenshots it with the pre-installed Chromium,
+marking any text that does not fit its box. `--all` checks the window with every rotation selected:
+
+```
+python3 tools/wowtest/render.py DRUID "Druid - Bear Tank ALL-IN-ONE (no mods)" window.png
+python3 tools/wowtest/render.py --all render-out
 ```
 
 ## Slash commands

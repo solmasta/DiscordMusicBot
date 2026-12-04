@@ -1,16 +1,16 @@
 # Forever Rotations simulation
 
-44 rotations, 60 s fights, a press every 0.30 s, 3 fights each. 0 error(s), 9 warning(s).
+44 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 8 warning(s).
 
 Spell numbers are Classic approximations (tools/sim/spells.py), not confirmed Forever values.
 
 ### Druid - Feral Cat ANYWHERE
 cat, Single Target, 254 characters. no errors
-- casts per minute: Claw 10.3, Shifting Power 7.7, Faerie Fire (Feral) 7.0, Rake 5.3, Shred 3.7, Rip 3.0, Prowl 1.0, Pounce 1.0
+- casts per minute: Claw 10.4, Shifting Power 7.6, Faerie Fire (Feral) 7.0, Rake 5.4, Shred 3.6, Rip 3.0, Prowl 1.0, Pounce 1.0
 - busy (global cooldown / casting / channelling): 64%
 - rough estimate (druid only, for comparing rotations): 70 damage/s, 62 threat/s
-- uptime: Rake 70%, Rip 48%, Faerie Fire (Feral) 89%
-- Rip combo points: 3 cp x2, 5 cp x7
+- uptime: Rake 70%, Rip 48%, Faerie Fire (Feral) 88%
+- Rip combo points: 3 cp x3, 5 cp x12
 
 ### Druid - Feral Cat MULTI (Rake spread)
 cat, AoE, 64 characters. no errors
@@ -50,32 +50,32 @@ rogue, Single Target, 181 characters. no errors
 - casts per minute: Sinister Strike 9.0, Shank 5.0, Slice and Dice 2.0, Eviscerate 2.0
 - busy (global cooldown / casting / channelling): 31%
 - uptime: buff:Slice and Dice 60%
-- Slice and Dice combo points: 3 cp x6
-- Eviscerate combo points: 3 cp x6
+- Slice and Dice combo points: 3 cp x10
+- Eviscerate combo points: 3 cp x10
 
 ### Rogue - Combat AOE
 rogue, AoE, 209 characters. no errors
 - casts per minute: Sinister Strike 8.0, Shank 5.0, Slice and Dice 2.0, Eviscerate 2.0, Blade Flurry 1.0
 - busy (global cooldown / casting / channelling): 29%
 - uptime: buff:Slice and Dice 60%
-- Slice and Dice combo points: 3 cp x6
-- Eviscerate combo points: 3 cp x6
+- Slice and Dice combo points: 3 cp x10
+- Eviscerate combo points: 3 cp x10
 
 ### Rogue - Assassination ALL-IN-ONE (no mods)
 assassination, Single Target, 171 characters. no errors
 - casts per minute: Shank 6.0, Mutilate 6.0, Slice and Dice 2.0, Eviscerate 1.0
 - busy (global cooldown / casting / channelling): 26%
 - uptime: buff:Slice and Dice 49%
-- Slice and Dice combo points: 5 cp x6
-- Eviscerate combo points: 5 cp x3
+- Slice and Dice combo points: 5 cp x10
+- Eviscerate combo points: 5 cp x5
 
 ### Rogue - Assassination AOE
 assassination, AoE, 191 characters. no errors
 - casts per minute: Shank 6.0, Mutilate 4.0, Fan of Knives 3.0, Slice and Dice 1.0, Eviscerate 1.0
 - busy (global cooldown / casting / channelling): 26%
 - uptime: buff:Slice and Dice 40%
-- Slice and Dice combo points: 5 cp x3
-- Eviscerate combo points: 5 cp x3
+- Slice and Dice combo points: 5 cp x5
+- Eviscerate combo points: 5 cp x5
 
 ### Hunter - Marksmanship ST
 hunter, Single Target, 209 characters. no errors
@@ -103,8 +103,8 @@ beastmastery, AoE, 239 characters. no errors
 
 ### Hunter - Survival ST
 survival, Single Target, 218 characters. no errors
-- casts per minute: Raptor Strike 10.0, Strider Kick 6.0, Immolation Trap 4.0, Summon Hawk 3.0, Mongoose Bite 2.7, Hunter's Mark 1.0, Rapid Fire 1.0
-- busy (global cooldown / casting / channelling): 43%
+- casts per minute: Raptor Strike 10.0, Strider Kick 6.0, Immolation Trap 4.0, Summon Hawk 3.0, Mongoose Bite 2.0, Hunter's Mark 1.0, Rapid Fire 1.0
+- busy (global cooldown / casting / channelling): 41%
 - uptime: Hunter's Mark 100%, Serpent Sting 0%
 
 ### Hunter - Survival AOE
@@ -115,11 +115,10 @@ survival, AoE, 222 characters. no errors
 
 ### Warrior - Protection ST
 protwarrior, Single Target, 243 characters. no errors
-- warning: Shield Slam never cast: global cooldown
 - warning: Thunder Clap never cast: global cooldown
-- casts per minute: Shield Block 11.0, Revenge 11.0, Sunder Armor 7.0, Demoralizing Shout 2.0, Battle Shout 1.0
+- casts per minute: Shield Block 10.8, Revenge 10.8, Sunder Armor 6.4, Demoralizing Shout 2.0, Battle Shout 1.0, Shield Slam 0.6
 - busy (global cooldown / casting / channelling): 51%
-- uptime: Sunder Armor 74%, Thunder Clap 0%, Demoralizing Shout 84%
+- uptime: Sunder Armor 72%, Thunder Clap 0%, Demoralizing Shout 85%
 
 ### Warrior - Protection AOE
 protwarrior, AoE, 238 characters. no errors
@@ -169,15 +168,15 @@ fury, AoE, 144 characters. no errors
 
 ### Warrior - Arms ST
 arms, Single Target, 184 characters. no errors
-- casts per minute: Slam 8.3, Spearing Strike 4.0, Rend 3.0, Mortal Strike 3.0, Overpower 2.7, Execute 2.3
-- busy (global cooldown / casting / channelling): 59%
+- casts per minute: Slam 8.4, Spearing Strike 4.4, Rend 3.0, Mortal Strike 3.0, Execute 2.2, Overpower 2.0
+- busy (global cooldown / casting / channelling): 57%
 - uptime: Rend 96%, Sunder Armor 0%
 
 ### Warrior - Arms AOE
 arms, AoE, 202 characters. no errors
 - warning: Whirlwind never cast: wrong form/stance (can never work in this setup)
-- casts per minute: Slam 5.7, Spearing Strike 5.3, Rend 3.0, Mortal Strike 2.7, Overpower 2.7, Sweeping Strikes 2.0
-- busy (global cooldown / casting / channelling): 48%
+- casts per minute: Slam 5.8, Spearing Strike 5.4, Rend 3.0, Mortal Strike 2.8, Sweeping Strikes 2.0, Overpower 2.0
+- busy (global cooldown / casting / channelling): 47%
 - uptime: Rend 94%, Sunder Armor 0%
 
 ### Warlock - Affliction ST

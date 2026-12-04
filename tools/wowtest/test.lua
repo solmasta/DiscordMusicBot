@@ -255,6 +255,37 @@ if not WF.toggleUI then fail("no window") else
     end
 end
 
+-- 8b. window details: fits a 768-high screen, Delete only for your own rotations, the minimap
+-- tooltip names your own sequence too
+do
+    local win = _G.ForeverRotationsUI
+    check(win and win.__h <= 700, "window is taller than 700 (does not fit a 768-high screen)")
+    local del
+    for _, f in ipairs(MOCK.frames) do if f.__text == "Delete" and f.__kind == "Button" then del = f end end
+    if rows[1] then rows[1]:Click() end
+    check(del and del.__enabled == false, "Delete is enabled with a built-in rotation selected")
+    local copy = WF.seqCopy(mine[1]); copy.name = "My Test Seq"; copy.title = "My Test Seq"
+    try("save own sequence", WF.seqSave, copy)
+    try("rebuild list", WF.rebuildList)
+    local own
+    for _, f in ipairs(MOCK.frames) do if f.preset and f.preset.name == "My Test Seq" and f.__shown then own = f end end
+    if check(own, "own sequence is not in the list") then
+        own:Click()
+        check(del and del.__enabled == true, "Delete is disabled with your own rotation selected")
+        local lines, mm = {}, _G.ForeverRotationsMinimapButton
+        local add = GameTooltip.AddLine
+        GameTooltip.AddLine = function(_, t) lines[#lines + 1] = t end
+        if mm and mm.__scripts.OnEnter then mm.__scripts.OnEnter(mm) end
+        GameTooltip.AddLine = add
+        check(table.concat(lines, "\n"):find("Rotation: My Test Seq", 1, true),
+            "minimap tooltip does not name your own sequence: " .. table.concat(lines, " | "))
+    end
+    WF.seqDelete("My Test Seq")
+    if ForeverRotationsDB.slots then ForeverRotationsDB.slots["My Test Seq"] = nil end
+    try("rebuild list", WF.rebuildList)
+    if rows[1] then rows[1]:Click() end
+end
+
 -- 9. combat: picking a rotation in combat waits, combat end loads it
 MOCK.combat = true
 if rows[1] then try("click in combat", function() rows[1]:Click() end) end

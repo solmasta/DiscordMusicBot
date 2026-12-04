@@ -1,11 +1,11 @@
 -- Forever Rotations window + minimap button. The window only edits the normal game macro
 -- (WFRotation) through the functions exported by ForeverRotations.lua.
--- Clicking a rotation applies it to the macro straight away; there is no separate
--- "Apply" step and no key-binding panel: you drop the macro on an action bar.
+-- Clicking a rotation applies it to the macro straight away; there is no separate "Apply" step.
+-- Use it from an action bar (Pick up macro) or a key (Set key).
 local _, WF = ...
 
 local win, previewScroll, preview, meter, meterBar, hdrIcon, hdrName, hdrDesc, hdrStatus, statusMsg, fastBox, bleedBox
-local engineBox, listContent, keyBtn, howText, showAllBox
+local minimapBox, listContent, keyBtn, howText, howScroll, howChild, showAllBox, delBtn
 local capturing = false
 local rows, listObjs = {}, {}
 local selected = nil          -- preset table
@@ -54,7 +54,7 @@ local function mine(p)
 end
 local CLASS_NAME = { DRUID = "Druids", ROGUE = "Rogues", HUNTER = "Hunters", WARRIOR = "Warriors", PALADIN = "Paladins", WARLOCK = "Warlocks", SHAMAN = "Shamans", MAGE = "Mages", PRIEST = "Priests" }
 local function visible(p) return mine(p) or (ForeverRotationsDB and ForeverRotationsDB.showAll) end
-local ROW_H, HEAD_H, LIST_W = 44, 22, 334
+local ROW_H, HEAD_H, LIST_W = 24, 18, 334
 
 local function db() return ForeverRotationsDB end
 
@@ -73,15 +73,27 @@ local function makeButton(parent, w, h, text, onClick)
     return b
 end
 
-local function heading(text, y)
+-- A section heading with a thin line after it. rightPad leaves room at the right end of the row
+-- for buttons or a tick box, so the line never runs behind them.
+local function heading(text, y, rightPad)
     local h = win:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     h:SetPoint("TOPLEFT", 16, y); h:SetText(text)
     local line = win:CreateTexture(nil, "ARTWORK")
     line:SetColorTexture(1, 0.82, 0, 0.25)
     line:SetHeight(1)
     line:SetPoint("LEFT", h, "RIGHT", 8, 0)
-    line:SetPoint("RIGHT", win, "RIGHT", -16, 0)
-    return h
+    line:SetPoint("RIGHT", win, "RIGHT", -(rightPad or 16), 0)
+    return h, line
+end
+
+-- The class's own icon (window accent, minimap button, Addons menu).
+local CLASS_ICON = { HUNTER = { "Aimed Shot", "hunter" }, ROGUE = { "Sinister Strike", "rogue" },
+    WARRIOR = { "Shield Block", "protwarrior" }, PALADIN = { "Seal of Command", "retribution" },
+    WARLOCK = { "Corruption", "affliction" }, SHAMAN = { "Stormstrike", "enhancement" },
+    MAGE = { "Arcane Blast", "arcane" }, PRIEST = { "Mind Flay", "shadow" }, DRUID = { "Rake", "cat" } }
+local function classIcon()
+    local c = CLASS_ICON[WF.playerClass or ""] or CLASS_ICON.DRUID
+    return WF.iconOrFallback(c[1], c[2])
 end
 
 local function setStatus(text) if statusMsg then statusMsg:SetText(text or "") end end
@@ -118,10 +130,14 @@ local function refreshUI()
         end
         local skipped = (mine(selected) and WF.unlearnedSpells) and WF.unlearnedSpells(selected) or {}
         howText:SetText((#skipped > 0 and ("|cffff9933Skipped until you learn them:|r " .. table.concat(skipped, ", ") .. "\n") or "")
+            .. "|cffffd100Speed:|r " .. (speed or "Tap fast, about every 0.25 to 0.5 seconds.") .. "\n"
             .. (selected.howto or (selected.custom and
             "Your own rotation: each press runs the next step. Change it with Customize."
-            or "Press it every time it is ready.")) .. "\n|cffffd100Speed:|r " .. (speed or "Tap fast, about every 0.25 to 0.5 seconds."))
+            or "Press it every time it is ready.")))
+        -- the box scrolls (mouse wheel) when the text is longer than it
+        if howChild then howChild:SetHeight(math.max(1, (howText:GetStringHeight() or 0) + 4)) end
     end
+    if delBtn then delBtn:SetEnabled(selected.custom and true or false) end
     hdrIcon:SetTexture(WF.iconOrFallback(selected.icon or "", selected.group))
     hdrName:SetText(selected.title or selected.name)
     hdrDesc:SetText(selected.desc or "")
@@ -134,7 +150,7 @@ local function refreshUI()
     hdrStatus:SetText((isActive(selected) and ("|cff55ff55Active|r" .. state)
         or "|cffffcc00Click it in the list to use it|r") .. "   Key: |cffffffff" .. (keys ~= "" and keys or "none") .. "|r")
     if keyBtn then keyBtn:SetText(capturing and "Press a key..." or (keys ~= "" and ("Key: " .. keys) or "Set key")) end
-    if engineBox then engineBox:SetChecked(not db().minimapHidden) end
+    if minimapBox then minimapBox:SetChecked(not db().minimapHidden) end
 end
 WF.refreshUI = refreshUI
 
@@ -175,6 +191,7 @@ local function showText(p)
     preview:SetText(currentText)
     preview:SetCursorPosition(0)
     if previewScroll then previewScroll:SetVerticalScroll(0) end
+    if howScroll then howScroll:SetVerticalScroll(0) end
     setMeter(len)
     setDirty(false)
 end
@@ -226,12 +243,12 @@ local function buildList(content)
         for _, p in ipairs(WF.allPresets()) do if groupOf(p) == g.key and visible(p) then list[#list + 1] = p end end
         if #list > 0 then
             local h = content:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-            h:SetPoint("TOPLEFT", 6, -y - 6); h:SetText(g.label)
+            h:SetPoint("TOPLEFT", 6, -y - 5); h:SetText(g.label)
             listObjs[#listObjs + 1] = h
             y = y + HEAD_H
             for _, p in ipairs(list) do
                 local r = CreateFrame("Button", nil, content)
-                r:SetSize(LIST_W, ROW_H - 4)
+                r:SetSize(LIST_W, ROW_H - 2)
                 r:SetPoint("TOPLEFT", 0, -y)
                 r.preset = p
                 local bg = r:CreateTexture(nil, "BACKGROUND")
@@ -240,16 +257,20 @@ local function buildList(content)
                 r.sel:SetAllPoints(); r.sel:SetColorTexture(0.2, 0.5, 1, 0.28); r.sel:Hide()
                 r:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
                 local icon = r:CreateTexture(nil, "ARTWORK")
-                icon:SetSize(32, 32); icon:SetPoint("LEFT", 4, 0)
+                icon:SetSize(18, 18); icon:SetPoint("LEFT", 3, 0)
                 icon:SetTexture(WF.iconOrFallback(p.icon or "", p.group)); icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+                -- under its spec heading a built-in rotation only needs "Single Target" / "AoE"
+                local title = p.title or p.name
+                if not p.custom then title = title:match(" %- (.+)$") or title end
                 local t = r:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-                t:SetPoint("TOPLEFT", icon, "TOPRIGHT", 8, -1); t:SetWidth(LIST_W - 110); t:SetJustifyH("LEFT"); t:SetWordWrap(false); t:SetText(p.title or p.name)
-                local d = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-                d:SetPoint("TOPLEFT", t, "BOTTOMLEFT", 0, -3)
-                d:SetWidth(LIST_W - 110); d:SetJustifyH("LEFT"); d:SetWordWrap(false)
-                d:SetText(p.desc or ""); d:SetTextColor(0.75, 0.75, 0.75)
+                t:SetPoint("LEFT", icon, "RIGHT", 6, 0); t:SetJustifyH("LEFT"); t:SetWordWrap(false); t:SetText(title)
+                if p.custom then t:SetWidth(150) end
                 r.badge = r:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-                r.badge:SetPoint("RIGHT", -8, 0); r.badge:SetText("|cff55ff55ACTIVE|r"); r.badge:Hide()
+                r.badge:SetPoint("RIGHT", -6, 0); r.badge:SetText("|cff55ff55ACTIVE|r"); r.badge:Hide()
+                local d = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+                d:SetPoint("LEFT", t, "RIGHT", 8, 0); d:SetPoint("RIGHT", r, "RIGHT", -56, 0)
+                d:SetJustifyH("LEFT"); d:SetWordWrap(false)
+                d:SetText(p.desc or ""); d:SetTextColor(0.6, 0.6, 0.6)
                 r:SetScript("OnClick", function(self) choose(self.preset) end)
                 tip(r, (p.title or p.name) .. "\n" .. (p.desc or "") .. (p.howto and ("\n\n" .. p.howto) or "")
                     .. (mine(p) and "\n\nClick to make it active. Customize to edit a copy." or "\n\nFor another class: Customize or Export it."))
@@ -319,6 +340,7 @@ local function rebuildList()
     if listContent then buildList(listContent) end
     refreshUI()
 end
+WF.rebuildList = rebuildList -- after your own sequences change
 
 local function openEditor(text, mode, original)
     editMode, editOriginal = mode, original
@@ -607,7 +629,7 @@ end
 ----------------------------------------------------------------------
 local function buildWindow()
     win = CreateFrame("Frame", "ForeverRotationsUI", UIParent, "BasicFrameTemplateWithInset")
-    win:SetSize(400, 750)
+    win:SetSize(400, 668)
     local pos = db().winPos
     if pos then win:SetPoint(pos[1], UIParent, pos[2], pos[3], pos[4]) else win:SetPoint("CENTER") end
     win:SetMovable(true); win:EnableMouse(true); win:SetClampedToScreen(true)
@@ -641,19 +663,21 @@ local function buildWindow()
     else accent:SetColorTexture(1, 0.49, 0.04, 0.9) end -- druid orange
     accent:SetPoint("TOPLEFT", 12, -30); accent:SetSize(3, 72)
     hdrIcon = win:CreateTexture(nil, "ARTWORK")
-    hdrIcon:SetSize(52, 52); hdrIcon:SetPoint("TOPLEFT", 24, -40)
+    hdrIcon:SetSize(52, 52); hdrIcon:SetPoint("TOPLEFT", 24, -38)
     hdrIcon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
     hdrName = win:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     hdrName:SetPoint("TOPLEFT", hdrIcon, "TOPRIGHT", 10, -1); hdrName:SetWidth(300); hdrName:SetJustifyH("LEFT"); hdrName:SetWordWrap(false)
     hdrDesc = win:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    hdrDesc:SetPoint("TOPLEFT", hdrName, "BOTTOMLEFT", 0, -4); hdrDesc:SetWidth(300); hdrDesc:SetJustifyH("LEFT"); hdrDesc:SetWordWrap(false)
+    hdrDesc:SetPoint("TOPLEFT", hdrName, "BOTTOMLEFT", 0, -3); hdrDesc:SetWidth(300); hdrDesc:SetHeight(26)
+    hdrDesc:SetJustifyH("LEFT"); hdrDesc:SetJustifyV("TOP")
+    if hdrDesc.SetMaxLines then hdrDesc:SetMaxLines(2) end
     hdrStatus = win:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    hdrStatus:SetPoint("TOPLEFT", hdrDesc, "BOTTOMLEFT", 0, -5); hdrStatus:SetWidth(300); hdrStatus:SetJustifyH("LEFT"); hdrStatus:SetWordWrap(false)
+    hdrStatus:SetPoint("BOTTOMLEFT", hdrIcon, "BOTTOMRIGHT", 10, -6); hdrStatus:SetWidth(300); hdrStatus:SetJustifyH("LEFT"); hdrStatus:SetWordWrap(false)
 
     -- rotations
-    heading("Rotations", -112)
+    heading("Rotations", -110, 104)
     showAllBox = CreateFrame("CheckButton", nil, win, "UICheckButtonTemplate")
-    showAllBox:SetSize(20, 20); showAllBox:SetPoint("TOPRIGHT", -96, -108)
+    showAllBox:SetSize(20, 20); showAllBox:SetPoint("TOPRIGHT", -78, -106)
     showAllBox:SetFrameLevel(win:GetFrameLevel() + 5)
     showAllBox.text = showAllBox:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     showAllBox.text:SetPoint("LEFT", showAllBox, "RIGHT", 1, 0); showAllBox.text:SetText("All classes")
@@ -661,7 +685,7 @@ local function buildWindow()
     showAllBox:SetScript("OnClick", function(self) db().showAll = self:GetChecked() and true or false; rebuildList() end)
     tip(showAllBox, "Show every built-in rotation, including other classes', to read, export or customize.")
     local scroll = CreateFrame("ScrollFrame", "ForeverRotationsList", win, "UIPanelScrollFrameTemplate")
-    scroll:SetPoint("TOPLEFT", 14, -132); scroll:SetSize(LIST_W, 190)
+    scroll:SetPoint("TOPLEFT", 14, -128); scroll:SetSize(LIST_W, 200) -- three specs fit without scrolling
     local content = CreateFrame("Frame", nil, scroll)
     content:SetSize(LIST_W, ROW_H)
     scroll:SetScrollChild(content)
@@ -674,7 +698,7 @@ local function buildWindow()
             openForm(blankRotation(), false); fName:SetText("New rotation") end },
         { "Customize", "Edit your own rotation, or customize a copy of a built-in one (any class).", function()
             if selected then openForm(selected, selected.custom and true or false) end end },
-        { "Delete", "Delete your own rotation.", function()
+        { "Delete", "Delete your own rotation (built-in ones cannot be deleted).", function()
             if selected and selected.custom then StaticPopup_Show("FOREVERROTATIONS_DELETE", selected.name, nil, selected.name)
             else setStatus("Only your own rotations can be deleted.") end
         end },
@@ -682,27 +706,38 @@ local function buildWindow()
         { "Export", "Copy the selected rotation as text to share it.", function()
             if selected then openEditor(WF.seqSerialize(selected), "export") end end },
     }
+    local x = 14
     for i, a in ipairs(actions) do
-        local b = makeButton(win, i == 2 and 84 or 70, 22, a[1], a[3])
-        b:SetPoint("TOPLEFT", 14 + (i - 1) * 73 + (i > 2 and 14 or 0), -328)
+        local w = (i == 2) and 84 or 66
+        local b = makeButton(win, w, 22, a[1], a[3])
+        b:SetPoint("TOPLEFT", x, -334)
+        x = x + w + 6
         tip(b, a[2])
+        if i == 3 then delBtn = b end
     end
 
-    -- how to use the selected rotation
-    heading("How to use", -362)
-    howText = win:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    howText:SetPoint("TOPLEFT", 16, -382); howText:SetWidth(368); howText:SetJustifyH("LEFT")
-    howText:SetJustifyV("TOP"); howText:SetHeight(66); howText:SetSpacing(2)
+    -- how to use the selected rotation (scrolls with the mouse wheel when it is long)
+    heading("How to use", -364)
+    howScroll = CreateFrame("ScrollFrame", "ForeverRotationsHowTo", win, "UIPanelScrollFrameTemplate")
+    howScroll:SetPoint("TOPLEFT", 16, -382); howScroll:SetSize(346, 74)
+    howScroll:SetClipsChildren(true)
+    howChild = CreateFrame("Frame", nil, howScroll)
+    howChild:SetSize(346, 1)
+    howScroll:SetScrollChild(howChild)
+    howText = howChild:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    howText:SetPoint("TOPLEFT", 0, 0); howText:SetWidth(342); howText:SetJustifyH("LEFT")
+    howText:SetJustifyV("TOP"); howText:SetSpacing(2)
 
-    -- macro text
-    heading("Macro", -452)
+    -- macro text: "Macro  253 / 255" on the heading row, Save / Undo at its right end
+    local _, macroLine = heading("Macro", -464, 132)
     meter = win:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    meter:SetPoint("TOPRIGHT", -18, -454)
+    meter:SetPoint("LEFT", win, "TOPLEFT", 66, -471)
+    macroLine:SetPoint("LEFT", meter, "RIGHT", 8, 0)
     local bg = win:CreateTexture(nil, "BACKGROUND")
     bg:SetColorTexture(0, 0, 0, 0.55)
-    bg:SetPoint("TOPLEFT", 14, -470); bg:SetSize(372, 104)
+    bg:SetPoint("TOPLEFT", 14, -480); bg:SetSize(372, 92)
     previewScroll = CreateFrame("ScrollFrame", "ForeverRotationsPreview", win, "UIPanelScrollFrameTemplate")
-    previewScroll:SetPoint("TOPLEFT", 18, -474); previewScroll:SetSize(340, 94)
+    previewScroll:SetPoint("TOPLEFT", 18, -484); previewScroll:SetSize(340, 84)
     previewScroll:SetClipsChildren(true)
     preview = CreateFrame("EditBox", nil, previewScroll)
     preview:SetMultiLine(true); preview:SetAutoFocus(false)
@@ -716,77 +751,59 @@ local function buildWindow()
     tip(preview, "Click to edit the macro, then Save. Your own rotation is updated; a built-in one is "
         .. "saved as your copy (My ...) under its spec, and the original stays. Each press: 255 characters.")
     boxSave = makeButton(win, 54, 18, "Save", saveBox)
-    boxSave:SetPoint("TOPLEFT", 92, -450)
+    boxSave:SetPoint("TOPRIGHT", -74, -462)
     tip(boxSave, "Save your edit and use it. Built-in rotations are saved as your own copy.")
     boxUndo = makeButton(win, 54, 18, "Undo", function()
         if selected then showText(selected); setStatus("Edit undone.") end
     end)
-    boxUndo:SetPoint("TOPLEFT", 150, -450)
+    boxUndo:SetPoint("TOPRIGHT", -16, -462)
     tip(boxUndo, "Throw away your edit.")
     setDirty(false)
     meterBar = win:CreateTexture(nil, "ARTWORK")
-    meterBar:SetHeight(3); meterBar:SetPoint("TOPLEFT", 16, -576); meterBar:SetWidth(1)
+    meterBar:SetHeight(3); meterBar:SetPoint("TOPLEFT", 16, -574); meterBar:SetWidth(1)
 
-    local pick = makeButton(win, 150, 30, "Pick up macro", function()
+    local pick = makeButton(win, 150, 26, "Pick up macro", function()
         if not selected then return end
         if not mine(selected) then setStatus("That rotation is for another class.") return end
         if WF.pickupRotation(selected) then
             setStatus("Drop it on any slot. It always runs " .. (selected.title or selected.name) .. ".")
         end
     end)
-    pick:SetPoint("TOPLEFT", 14, -586)
+    pick:SetPoint("TOPLEFT", 14, -584)
     tip(pick, "Puts THIS rotation's own macro on your cursor. Pick up several (for example Single Target and AoE) and put them on different slots: each one always runs its own rotation. Use a bar that does not change when you shapeshift.")
-    keyBtn = makeButton(win, 150, 30, "Set key", function()
+    keyBtn = makeButton(win, 150, 26, "Set key", function()
         if capturing then stopCapture() else startCapture() end
     end)
-    keyBtn:SetPoint("TOPLEFT", 168, -586)
+    keyBtn:SetPoint("TOPLEFT", 168, -584)
     tip(keyBtn, "Click, then press a key or mouse button (Shift/Ctrl/Alt allowed). The key runs your rotation in every form, no action bar needed. Esc cancels. Pick a key you do not use for anything else: a key like 1 stops working for your action bar while it runs the rotation (Clear gives it back).")
-    local clr = makeButton(win, 64, 30, "Clear", function() WF.clearKeys(); setStatus("Key binding cleared.") end)
-    clr:SetPoint("TOPLEFT", 322, -586)
+    local clr = makeButton(win, 64, 26, "Clear", function() WF.clearKeys(); setStatus("Key binding cleared.") end)
+    clr:SetPoint("TOPLEFT", 322, -584)
     tip(clr, "Stop the key running the rotation and give it back what it did before (for example 1 back to Action Button 1).")
     statusMsg = win:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    statusMsg:SetPoint("TOPLEFT", 16, -622); statusMsg:SetWidth(368); statusMsg:SetJustifyH("LEFT"); statusMsg:SetWordWrap(false)
+    statusMsg:SetPoint("TOPLEFT", 16, -616); statusMsg:SetWidth(368); statusMsg:SetJustifyH("LEFT"); statusMsg:SetWordWrap(false)
 
-    -- options
-    heading("Options", -644)
-    bleedBox = CreateFrame("CheckButton", nil, win, "UICheckButtonTemplate")
-    bleedBox:SetSize(24, 24); bleedBox:SetPoint("TOPLEFT", 14, -662)
-    bleedBox.text = bleedBox:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    bleedBox.text:SetPoint("LEFT", bleedBox, "RIGHT", 2, 0)
-    bleedBox.text:SetText("Bleed timers on screen")
-    bleedBox:SetScript("OnClick", function(self)
-        if WF.toggleBleeds then WF.toggleBleeds(self:GetChecked() and true or false) end
-    end)
-    tip(bleedBox, "A small box showing how long your bleeds and debuffs have left on the target. Drag it to move it.")
-
-    fastBox = CreateFrame("CheckButton", nil, win, "UICheckButtonTemplate")
-    fastBox:SetSize(24, 24); fastBox:SetPoint("TOPLEFT", 200, -662)
-    fastBox.text = fastBox:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    fastBox.text:SetPoint("LEFT", fastBox, "RIGHT", 2, 0)
-    fastBox.text:SetText("Fast response")
-    fastBox:SetScript("OnClick", function(self)
-        if not WF.setFast(self:GetChecked() and true or false) then self:SetChecked(not self:GetChecked()) end
-    end)
-    tip(fastBox, "Turns on cast on key down and a 400 ms spell queue (game options, all action buttons), so fast tapping never loses a press near the end of the global cooldown. Untick to restore your previous settings.")
-
-    -- (the old "GSE-style sequences" tick box is gone: the step engine is always used)
-    engineBox = CreateFrame("CheckButton", nil, win, "UICheckButtonTemplate")
-    engineBox:SetSize(24, 24); engineBox:SetPoint("TOPLEFT", 14, -686)
-    engineBox.text = engineBox:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    engineBox.text:SetPoint("LEFT", engineBox, "RIGHT", 2, 0)
-    engineBox.text:SetText("Minimap button")
-    engineBox:SetScript("OnClick", function(self)
-        db().minimapHidden = not self:GetChecked()
-        WF.updateMinimap()
-    end)
-    tip(engineBox, "Show the Forever Rotations button on the minimap (drag it to move it). /forever minimap reset puts it back in its default spot.")
-
-    local foot = win:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    foot:SetPoint("BOTTOMLEFT", 16, 10); foot:SetWidth(368); foot:SetJustifyH("LEFT"); foot:SetWordWrap(false)
-    foot:SetText("v" .. (WF.version or "?") .. "  -  Shift into your form yourself; the macro never changes form.")
+    -- options: one row of tick boxes
+    local function option(label, x, tipText, onClick)
+        local b = CreateFrame("CheckButton", nil, win, "UICheckButtonTemplate")
+        b:SetSize(24, 24); b:SetPoint("TOPLEFT", x, -634)
+        b.text = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        b.text:SetPoint("LEFT", b, "RIGHT", 1, 0); b.text:SetText(label)
+        b:SetScript("OnClick", onClick)
+        tip(b, tipText)
+        return b
+    end
+    bleedBox = option("Debuff timers", 12,
+        "A small box showing how long your bleeds, DoTs and debuffs have left on the target. Drag it to move it.",
+        function(self) if WF.toggleBleeds then WF.toggleBleeds(self:GetChecked() and true or false) end end)
+    fastBox = option("Fast response", 136,
+        "Turns on cast on key down and a 400 ms spell queue (game options, all action buttons), so fast tapping never loses a press near the end of the global cooldown. Untick to restore your previous settings.",
+        function(self) if not WF.setFast(self:GetChecked() and true or false) then self:SetChecked(not self:GetChecked()) end end)
+    minimapBox = option("Minimap button", 262,
+        "Show the Forever Rotations button on the minimap (drag it to move it). /forever minimap reset puts it back in its default spot.",
+        function(self) db().minimapHidden = not self:GetChecked(); WF.updateMinimap() end)
 
     win:Hide()
-    -- start on the rotation already on the macro, else the first (Uptime) - without re-applying
+    -- start on the rotation already on the macro, else your class's first one - without re-applying
     for _, p in ipairs(WF.allPresets()) do if p.name == db().last then selected = p end end
     if not selected then
         for _, p in ipairs(WF.allPresets()) do if mine(p) then selected = p break end end
@@ -888,15 +905,7 @@ local function buildMinimap()
     border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
     local icon = mm:CreateTexture(nil, "ARTWORK")
     icon:SetSize(20, 20); icon:SetPoint("CENTER", 0, 1)
-    if WF.playerClass == "HUNTER" then icon:SetTexture(WF.iconOrFallback("Aimed Shot", "hunter"))
-    elseif WF.playerClass == "ROGUE" then icon:SetTexture(WF.iconOrFallback("Sinister Strike", "rogue"))
-    elseif WF.playerClass == "WARRIOR" then icon:SetTexture(WF.iconOrFallback("Shield Block", "protwarrior"))
-    elseif WF.playerClass == "PALADIN" then icon:SetTexture(WF.iconOrFallback("Seal of Command", "retribution"))
-    elseif WF.playerClass == "WARLOCK" then icon:SetTexture(WF.iconOrFallback("Corruption", "affliction"))
-    elseif WF.playerClass == "SHAMAN" then icon:SetTexture(WF.iconOrFallback("Stormstrike", "enhancement"))
-    elseif WF.playerClass == "MAGE" then icon:SetTexture(WF.iconOrFallback("Arcane Blast", "arcane"))
-    elseif WF.playerClass == "PRIEST" then icon:SetTexture(WF.iconOrFallback("Mind Flay", "shadow"))
-    else icon:SetTexture(WF.iconOrFallback("Rake", "cat")) end
+    icon:SetTexture(classIcon())
     icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
 
     mm:SetScript("OnClick", function(_, button)
@@ -906,7 +915,7 @@ local function buildMinimap()
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         GameTooltip:AddLine("Forever Rotations |cffaaaaaav" .. (WF.version or "?") .. "|r")
         local name = "none chosen"
-        for _, p in ipairs(WF.presets) do if p.name == db().last then name = p.title or p.name end end
+        for _, p in ipairs(WF.allPresets()) do if p.name == db().last then name = p.title or p.name end end
         GameTooltip:AddLine("Rotation: " .. name, 1, 1, 1)
         GameTooltip:AddLine(" ")
         GameTooltip:AddLine("Left-click: open window", 0.7, 0.7, 0.7)
@@ -947,7 +956,7 @@ local function buildMinimap()
     -- newer clients: also list the addon in the minimap "Addons" menu (works even if the button is hidden)
     if AddonCompartmentFrame and AddonCompartmentFrame.RegisterAddon then
         pcall(AddonCompartmentFrame.RegisterAddon, AddonCompartmentFrame, {
-            text = "Forever Rotations", icon = "Interface\\Icons\\Ability_Druid_Disembowel",
+            text = "Forever Rotations", icon = classIcon(),
             notCheckable = true, func = function() WF.toggleUI() end,
         })
     end
