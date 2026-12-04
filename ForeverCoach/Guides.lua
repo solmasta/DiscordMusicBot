@@ -19,6 +19,20 @@ FC.Guides = {
     },
   },
 
+  ["DRUID|Feral Combat|Cat Form"] = {
+    src = "Forever Feral Druid DPS rotation guide (patch 1.60.1)",
+    ready = { "Shifting Power" },
+    overcap = { at = 90, msg = "Energy near cap: spend it (Shred/Claw, or Rake/Rip if due)." },
+    tips = {
+      "Keep Rake up if the target lives 6+ seconds, and a 5-combo-point Rip up on the same terms.",
+      "Shred when Clearcasting is active (Claw if you can't Shred, e.g. in front of the target). Otherwise Shred as your filler to build combo points.",
+      "Cast Shifting Power on cooldown, but only if no Energy will be wasted.",
+      "Pool Energy so you can refresh Rake and Rip instantly. Spend it only to avoid overcapping before Shifting Power is ready or the target dies.",
+      "Under 3 seconds of life left with over 3 combo points: Ferocious Bite.",
+      "Group utility (Innervate, Rebirth, Abolish Poison, Remove Curse) is worth more than the last 1% of damage. Faerie Fire isn't in this rotation list, but a commenter says the abilities page wants it always up.",
+    },
+  },
+
   ["DRUID|Balance"] = {
     src = "Forever Balance Druid rotation guide (patch 1.60.1)",
     stance = "Moonkin Form",
@@ -154,6 +168,9 @@ function FC.GuideTick()
   end
   if g.dump and known(g.dump.spell) and UnitMana("player") >= g.dump.at then
     FC.Hint("dump", "Rage is high: " .. g.dump.spell .. " to dump (keep enough for " .. (g.dump.keep or "your key ability") .. ").", 8)
+  end
+  if g.overcap and UnitMana("player") >= g.overcap.at then
+    FC.Hint("overcap", g.overcap.msg, 4)
   end
   if g.lowmana and UnitPowerType("player") == 0 and UnitManaMax("player") > 0
      and 100 * UnitMana("player") / UnitManaMax("player") < g.lowmana then
