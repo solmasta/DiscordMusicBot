@@ -9,7 +9,7 @@ local BLURB = {
   Coach = "What to do, step by step, plus what the coach learned from your fights.",
   Stats = "How your recent fights compare with your usual numbers.",
   Gear = "Upgrades found in your bags, scored by your stat weights.",
-  Build = "Talents, enchants and gear problems worth fixing.",
+  Build = "Recommended talent build, how yours compares, and gear problems.",
 }
 local current = "Coach"
 local clearArmed = 0

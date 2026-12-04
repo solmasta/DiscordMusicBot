@@ -81,3 +81,7 @@ Cat Form stat weights and the Build tab's stat priority now follow the Forever F
 - The banner shows the spell icon when one is known.
 - If you stop attacking, the hint names a spell that is ready to cast.
 - The Coach tab lists the live hints you saw recently.
+
+## 0.4.1: talents and builds
+
+The Build tab now starts with your talents: points per tree, the guide build that fits your level and role, and a comparison with it (missing talents, talents outside the build, next points to take). Only Feral Druid has builds so far. Its leveling build has a full talent list; the level 60 builds are point splits only, because the guide gave no list.

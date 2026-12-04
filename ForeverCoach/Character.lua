@@ -106,6 +106,7 @@ end
 
 function FC.ShowBuild()
   if not pcall(FC.ScanCharacter) then FC.Print("Couldn't read your character right now (try again out of combat).") end
+  if FC.ShowTalents then pcall(FC.ShowTalents) end
   local iss = FC.Char.issues
   if #iss == 0 then FC.Print("Gear check: nothing obvious to fix.") else
     FC.Print("Gear check:")
