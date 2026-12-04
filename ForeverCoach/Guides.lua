@@ -76,6 +76,10 @@ FC.Guides = {
       "Pool Energy so you can refresh Rake and Rip instantly. Spend it only to avoid overcapping before Shifting Power is ready or the target dies.",
       "Under 3 seconds of life left with over 3 combo points: Ferocious Bite.",
       "Group utility (Innervate, Rebirth, Abolish Poison, Remove Curse) is worth more than the last 1% of damage. Faerie Fire isn't in this rotation list, but a commenter says the abilities page wants it always up.",
+      "Shifting Power turns mana (the cost of Cat Form) into 40 Energy on an 8 second cooldown, so you need a little spare mana for it.",
+      "Your auto-attack damage in Cat and Bear Form now scales with your equipped weapon's DPS (per a guide commenter, not the guide itself), so weapon DPS matters. The Gear tab doesn't score weapons, so compare them yourself.",
+      "Rend and Tear boosts your melee abilities against bleeding targets, which is another reason to keep Rake and Rip rolling.",
+      "If the tank dies, switch to Bear Form and pick up the enemies. Night Elf: Elune's Light gives +10% crit for 15 seconds, so line it up with your burst.",
     },
   },
 
