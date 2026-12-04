@@ -965,6 +965,72 @@ local PRESETS = {
         "/cast Arcane Wrath",
         "/cast Arcane Blast|Fireball",
     } },
+    ------------------------------------------------------------------ FROST MAGE
+    -- From the Forever Frost Mage guide (single target, priority). Ice Barrier on cooldown (keeps
+    -- Frigid Power up; the guide's simplest option), then five Frostbolts into Cone of Cold: each
+    -- Frostbolt adds a Winter's Chill stack, so Cone of Cold lands on 5 stacks, and five Frostbolt
+    -- casts roughly match Cone of Cold's cooldown. Cone of Cold is a short cone: if you are too far
+    -- or it is on cooldown the sequence waits there and the plain Frostbolt line keeps you casting.
+    -- Left to you (a macro cannot see procs or cooldown timers): Ice Lance on Fingers of Frost (the
+    -- timer box shows it), Cold Snap when Cone of Cold has more than 7 s left, Mana Ruby, Evocation.
+    { name = "Mage - Frost ST", group = "frost", profile = "Single Target",
+      title = "Frost - Single Target", desc = "Ice Barrier, Frostbolt x5 into Cone of Cold at 5 Winter's Chill.",
+      howto = "Frost, one target. Stand close enough for Cone of Cold. Press steadily: Ice Barrier when ready, five Frostbolts then Cone of Cold (5 Winter's Chill stacks), Frostbolt whenever Cone of Cold cannot be cast. Press Ice Lance yourself when the timer box shows Fingers of Frost; Cold Snap, Mana Ruby and Evocation stay on your own keys. Pre-pull: Ice Barrier, then Frostbolt.",
+      speed = "Tap steadily, about every 0.3 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
+      icon = "Frostbolt", track = { "buff:Fingers of Frost", "buff:Winter's Chill", "buff:Frigid Power" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/cast Ice Barrier",
+        "/castsequence reset=target Frostbolt, Frostbolt, Frostbolt, Frostbolt, Frostbolt, Cone of Cold",
+        "/cast Frostbolt",
+    } },
+    ------------------------------------------------------------------ FIRE MAGE
+    -- From the Forever Fire Mage guide (single target, priority). A macro cannot see Scorch or
+    -- Heating Up stacks, so casts are counted:
+    --   Pyroblast out of combat is the guide's pre-cast (the pull).
+    --   Scorch x5 once per target builds the 5 stacks; then one Scorch every 25 s keeps them up
+    --   (the second line casts once after the build, then waits 25 s; one spare Scorch per target).
+    --   Fire Blast on cooldown, then Fireball, Fireball, Pyroblast: two Fireballs plus the Fire Blast
+    --   cast in that time are the 3 Heating Up stacks, and the loop is about as long as Fire Blast's
+    --   cooldown. Pyroblast drops out until learned (Fireball only).
+    -- Left to you: Arcane Missiles on Missile Barrage (timer box), Combustion, Evocation.
+    { name = "Mage - Fire ST", group = "fire", profile = "Single Target",
+      title = "Fire - Deep Fire", desc = "Pyroblast pre-cast, Scorch to 5, Fire Blast, Fireball x2 into Pyroblast.",
+      howto = "Deep Fire, one target. First press out of combat pre-casts Pyroblast. Then press steadily: Scorch to 5 stacks on each new target and once every 25 s after, Fire Blast on cooldown, Fireball, Fireball, Pyroblast (3 Heating Up stacks). Press Arcane Missiles yourself when the timer box shows Missile Barrage; Combustion and Evocation stay on your own keys.",
+      speed = "Tap steadily, about every 0.3 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
+      icon = "Pyroblast", track = { "buff:Heating Up", "buff:Missile Barrage", "Scorch" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/cast [nocombat] Pyroblast",
+        "/castsequence reset=target Scorch, Scorch, Scorch, Scorch, Scorch, null",
+        "/castsequence reset=25 Scorch, null",
+        "/cast Fire Blast",
+        "/castsequence Fireball, Fireball, Pyroblast",
+    } },
+    -- Frostfire build: same frame with Frostfire Bolt as the main spell (Fireball until learned).
+    -- Left to you: the Fingers of Frost choices (Pyroblast or Frostfire Bolt on the procs, Fire Blast
+    -- or Ice Lance queued into the second), Combustion, Evocation.
+    { name = "Mage - Frostfire ST", group = "fire", profile = "Single Target",
+      title = "Fire - Frostfire", desc = "Pyroblast pre-cast, Scorch to 5, Fire Blast, Frostfire Bolt x2 into Pyroblast.",
+      howto = "Frostfire build, one target. First press out of combat pre-casts Pyroblast. Then press steadily: Scorch to 5 stacks on each new target and once every 25 s after, Fire Blast on cooldown, Frostfire Bolt, Frostfire Bolt, Pyroblast (3 Heating Up stacks). Fingers of Frost choices (Pyroblast or Frostfire Bolt on a proc, Ice Lance queued into the second) stay with you, as do Combustion and Evocation.",
+      speed = "Tap steadily, about every 0.3 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
+      icon = "Frostfire Bolt", track = { "buff:Heating Up", "buff:Fingers of Frost", "Scorch" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/cast [nocombat] Pyroblast",
+        "/castsequence reset=target Scorch, Scorch, Scorch, Scorch, Scorch, null",
+        "/castsequence reset=25 Scorch, null",
+        "/cast Fire Blast",
+        "/castsequence Frostfire Bolt|Fireball, Frostfire Bolt|Fireball, Pyroblast",
+    } },
+    -- AoE (guide AoE section): pre-cast Flamestrike at your mouse pointer once per fight, Blast
+    -- Wave when ready (talent; skipped if you do not have it), then Arcane Explosion.
+    { name = "Mage - Fire AOE", group = "fire", profile = "AoE",
+      title = "Fire - AoE", desc = "Flamestrike at the pointer once, Blast Wave, then Arcane Explosion.",
+      howto = "Fire, a group of enemies. Point the mouse at the pack: the first press drops Flamestrike there, then press steadily in melee range: Blast Wave when ready (if talented), Arcane Explosion otherwise. Flamestrike comes back after the fight ends.",
+      speed = "Tap steadily, about every 0.3 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
+      icon = "Flamestrike", track = {}, lines = {
+        "/castsequence [@cursor] reset=combat Flamestrike, null",
+        "/cast Blast Wave",
+        "/cast Arcane Explosion",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
@@ -1091,7 +1157,7 @@ local SPELL_ICONS = {
     ["Seal of Command"] = "Ability_Warrior_InnerRage", ["Judgement"] = "Spell_Holy_RighteousFury",
     ["Hammer of Wrath"] = "Ability_ThunderClap", ["Exorcism"] = "Spell_Holy_Excorcism_02",
     ["Holy Strike"] = "Spell_Holy_HolySmite", ["Consecration"] = "Spell_Holy_InnerFire",
-    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Arcane Blast"] = "Spell_Arcane_Blast", ["Arcane Missiles"] = "Spell_Nature_StarFall", ["Fire Blast"] = "Spell_Fire_Fireball", ["Pyroblast"] = "Spell_Fire_Fireball02", ["Scorch"] = "Spell_Fire_SoulBurn", ["Fireball"] = "Spell_Fire_FlameBolt", ["Arcane Wrath"] = "Spell_Arcane_StarFire", ["Flamestrike"] = "Spell_Fire_SelfDestruct", ["Arcane Explosion"] = "Spell_Nature_WispSplode", ["Stormstrike"] = "Ability_Shaman_Stormstrike", ["Magma Totem"] = "Spell_Fire_SelfDestruct", ["Flame Shock"] = "Spell_Fire_FlameShock", ["Earth Shock"] = "Spell_Nature_EarthShock", ["Fire Nova"] = "Spell_Fire_SealOfFire", ["Strength of Earth Totem"] = "Spell_Nature_EarthBindTotem", ["Windfury Totem"] = "Spell_Nature_Windfury", ["Lightning Bolt"] = "Spell_Nature_Lightning", ["Maelstrom Weapon"] = "Spell_Shaman_MaelstromWeapon", ["Seal of Fury"] = "Spell_Holy_SealOfFury", ["Holy Shield"] = "Spell_Holy_BlessingOfProtection", ["Whirlwind"] = "Ability_Whirlwind", ["Execute"] = "INV_Sword_48",
+    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Arcane Blast"] = "Spell_Arcane_Blast", ["Arcane Missiles"] = "Spell_Nature_StarFall", ["Fire Blast"] = "Spell_Fire_Fireball", ["Pyroblast"] = "Spell_Fire_Fireball02", ["Scorch"] = "Spell_Fire_SoulBurn", ["Fireball"] = "Spell_Fire_FlameBolt", ["Arcane Wrath"] = "Spell_Arcane_StarFire", ["Flamestrike"] = "Spell_Fire_SelfDestruct", ["Arcane Explosion"] = "Spell_Nature_WispSplode", ["Frostbolt"] = "Spell_Frost_FrostBolt02", ["Cone of Cold"] = "Spell_Frost_Glacier", ["Ice Barrier"] = "Spell_Ice_Lament", ["Ice Lance"] = "Spell_Frost_FrostBlast", ["Frostfire Bolt"] = "Ability_Mage_FrostFireBolt", ["Blast Wave"] = "Spell_Holy_Excorcism_02", ["Stormstrike"] = "Ability_Shaman_Stormstrike", ["Magma Totem"] = "Spell_Fire_SelfDestruct", ["Flame Shock"] = "Spell_Fire_FlameShock", ["Earth Shock"] = "Spell_Nature_EarthShock", ["Fire Nova"] = "Spell_Fire_SealOfFire", ["Strength of Earth Totem"] = "Spell_Nature_EarthBindTotem", ["Windfury Totem"] = "Spell_Nature_Windfury", ["Lightning Bolt"] = "Spell_Nature_Lightning", ["Maelstrom Weapon"] = "Spell_Shaman_MaelstromWeapon", ["Seal of Fury"] = "Spell_Holy_SealOfFury", ["Holy Shield"] = "Spell_Holy_BlessingOfProtection", ["Whirlwind"] = "Ability_Whirlwind", ["Execute"] = "INV_Sword_48",
     ["Mortal Strike"] = "Ability_Warrior_SavageBlow", ["Rend"] = "Ability_Gouge", ["Overpower"] = "Ability_MeleeDamage", ["Slam"] = "Ability_Warrior_DecisiveStrike", ["Sweeping Strikes"] = "Ability_Rogue_SliceDice",
     ["Corruption"] = "Spell_Shadow_AbominationExplosion", ["Bane of Agony"] = "Spell_Shadow_CurseOfSargeras", ["Siphon Life"] = "Spell_Shadow_Requiem",
     ["Curse of the Elements"] = "Spell_Shadow_ChillTouch", ["Amplify Curse"] = "Spell_Shadow_Contagion",
@@ -1103,7 +1169,7 @@ local SPELL_ICONS = {
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
     rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes", hunter = "Ability_Marksmanship", beastmastery = "Ability_Hunter_BeastCall", survival = "Ability_Hunter_SwiftStrike",
-    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", protpaladin = "Spell_Holy_DevotionAura", enhancement = "Spell_Nature_LightningShield", arcane = "Spell_Holy_MagicalSentry", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow", affliction = "Spell_Shadow_DeathCoil", demonology = "Spell_Shadow_Metamorphosis", destruction = "Spell_Shadow_RainOfFire",
+    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", protpaladin = "Spell_Holy_DevotionAura", enhancement = "Spell_Nature_LightningShield", arcane = "Spell_Holy_MagicalSentry", frost = "Spell_Frost_FrostBolt02", fire = "Spell_Fire_FlameBolt", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow", affliction = "Spell_Shadow_DeathCoil", demonology = "Spell_Shadow_Metamorphosis", destruction = "Spell_Shadow_RainOfFire",
 }
 local function iconOrFallback(name, group)
     local id = iconFor(name or "")

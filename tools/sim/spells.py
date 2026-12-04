@@ -144,6 +144,12 @@ sp("Fireball", cast=3.0)
 sp("Arcane Missiles", channel=5)
 sp("Flamestrike", cast=3.0, aoe=99)
 sp("Arcane Explosion", aoe=99)
+sp("Frostbolt", cast=2.5)
+sp("Cone of Cold", cd=10, aoe=99)  # short cone: assumed in range
+sp("Ice Barrier", cd=30, buff=60)
+sp("Ice Lance", cd=8)
+sp("Frostfire Bolt", cast=3.0)
+sp("Blast Wave", cd=45, aoe=99)
 
 # ---------------------------------------------------------------- rough damage / threat (druid)
 # Level ~30-40 Classic-ish values, only to COMPARE rotations with each other. Not real numbers.

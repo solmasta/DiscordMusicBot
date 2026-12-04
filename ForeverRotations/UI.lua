@@ -32,13 +32,15 @@ local GROUPS = {
     { key = "destruction", label = "DESTRUCTION WARLOCK" },
     { key = "enhancement", label = "ENHANCEMENT SHAMAN" },
     { key = "arcane", label = "ARCANE MAGE" },
+    { key = "fire", label = "FIRE MAGE" },
+    { key = "frost", label = "FROST MAGE" },
     { key = "custom", label = "MY SEQUENCES" },
 }
 local GROUP_CLASS = { cat = "DRUID", bear = "DRUID", balance = "DRUID", rogue = "ROGUE", assassination = "ROGUE",
     hunter = "HUNTER", beastmastery = "HUNTER", survival = "HUNTER",
     protwarrior = "WARRIOR", fury = "WARRIOR", arms = "WARRIOR", retribution = "PALADIN", shockadin = "PALADIN", protpaladin = "PALADIN",
     affliction = "WARLOCK", demonology = "WARLOCK", destruction = "WARLOCK",
-    enhancement = "SHAMAN", arcane = "MAGE" }
+    enhancement = "SHAMAN", arcane = "MAGE", frost = "MAGE", fire = "MAGE" }
 WF.GROUP_CLASS = GROUP_CLASS -- which class each group belongs to (used by the timers too)
 -- Your own sequences are shown under their group if it is one of yours, else under MY SEQUENCES.
 local function groupOf(p)

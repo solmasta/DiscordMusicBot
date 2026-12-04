@@ -24,7 +24,7 @@ GROUP_CLASS = {"cat": "DRUID", "bear": "DRUID", "balance": "DRUID", "rogue": "RO
                "hunter": "HUNTER", "beastmastery": "HUNTER", "survival": "HUNTER", "protwarrior": "WARRIOR",
                "fury": "WARRIOR", "arms": "WARRIOR", "retribution": "PALADIN", "shockadin": "PALADIN",
                "protpaladin": "PALADIN", "affliction": "WARLOCK", "demonology": "WARLOCK",
-               "destruction": "WARLOCK", "enhancement": "SHAMAN", "arcane": "MAGE"}
+               "destruction": "WARLOCK", "enhancement": "SHAMAN", "arcane": "MAGE", "frost": "MAGE", "fire": "MAGE"}
 
 
 def version():

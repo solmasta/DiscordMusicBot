@@ -1,6 +1,6 @@
 # All classes: scenario sweep
 
-**48 rotations x 4 scenarios, 0 FAIL.**
+**52 rotations x 4 scenarios, 0 FAIL.**
 Every rotation in four scenarios (see tools/sim/allclasses.py). FAIL = an ERROR, or idle for 20+ seconds in a row (stuck). Notes list idle stretches of 6-20 s.
 
 ### Druid - Feral Cat ALL-IN-ONE (no mods)
@@ -299,4 +299,28 @@ Every rotation in four scenarios (see tools/sim/allclasses.py). FAIL = an ERROR,
 - **fresh pull** ok: Arcane Blast 25, Arcane Wrath 5; uptime buff:Missile Barrage 0%, buff:Arcane Blast 0%
 - **levelling** ok (missing Arcane Wrath, Arcane Blast, Pyroblast, Scorch, Flamestrike): Fireball 19; uptime buff:Missile Barrage 0%, buff:Arcane Blast 0%
 - **no refresh at max stacks** ok: Arcane Blast 25, Arcane Wrath 5; uptime buff:Missile Barrage 0%, buff:Arcane Blast 0%
+
+### Mage - Frost ST
+- **max level** ok: Frostbolt 20, Cone of Cold 3, Ice Barrier 2; uptime buff:Fingers of Frost 0%, buff:Winter's Chill 0%, buff:Frigid Power 0%
+- **fresh pull** ok: Frostbolt 20, Cone of Cold 3, Ice Barrier 2; uptime buff:Fingers of Frost 0%, buff:Winter's Chill 0%, buff:Frigid Power 0%
+- **levelling** ok (missing Ice Barrier, Cone of Cold): Frostbolt 23; uptime buff:Fingers of Frost 0%, buff:Winter's Chill 0%, buff:Frigid Power 0%
+- **no refresh at max stacks** ok: Frostbolt 20, Cone of Cold 3, Ice Barrier 2; uptime buff:Fingers of Frost 0%, buff:Winter's Chill 0%, buff:Frigid Power 0%
+
+### Mage - Fire ST
+- **max level** ok: Fireball 10, Scorch 7, Fire Blast 6, Pyroblast 5; uptime buff:Heating Up 0%, buff:Missile Barrage 0%, Scorch 0%
+- **fresh pull** ok: Fireball 10, Scorch 7, Fire Blast 6, Pyroblast 5; uptime buff:Heating Up 0%, buff:Missile Barrage 0%, Scorch 0%
+- **levelling** ok (missing Pyroblast, Frostfire Bolt, Blast Wave, Flamestrike): Fireball 13, Scorch 7, Fire Blast 6; uptime buff:Heating Up 0%, buff:Missile Barrage 0%, Scorch 0%
+- **no refresh at max stacks** ok: Fireball 10, Scorch 7, Fire Blast 6, Pyroblast 5; uptime buff:Heating Up 0%, buff:Missile Barrage 0%, Scorch 0%
+
+### Mage - Frostfire ST
+- **max level** ok: Frostfire Bolt 10, Scorch 7, Fire Blast 6, Pyroblast 5; uptime buff:Heating Up 0%, buff:Fingers of Frost 0%, Scorch 0%
+- **fresh pull** ok: Frostfire Bolt 10, Scorch 7, Fire Blast 6, Pyroblast 5; uptime buff:Heating Up 0%, buff:Fingers of Frost 0%, Scorch 0%
+- **levelling** ok (missing Pyroblast, Frostfire Bolt, Blast Wave, Flamestrike): Fireball 13, Scorch 7, Fire Blast 6; uptime buff:Heating Up 0%, buff:Fingers of Frost 0%, Scorch 0%
+- **no refresh at max stacks** ok: Frostfire Bolt 10, Scorch 7, Fire Blast 6, Pyroblast 5; uptime buff:Heating Up 0%, buff:Fingers of Frost 0%, Scorch 0%
+
+### Mage - Fire AOE
+- **max level** ok: Arcane Explosion 33, Blast Wave 2, Flamestrike 1
+- **fresh pull** ok: Arcane Explosion 33, Blast Wave 2, Flamestrike 1
+- **levelling** ok (missing Pyroblast, Frostfire Bolt, Blast Wave, Flamestrike): Arcane Explosion 37
+- **no refresh at max stacks** ok: Arcane Explosion 33, Blast Wave 2, Flamestrike 1
 
