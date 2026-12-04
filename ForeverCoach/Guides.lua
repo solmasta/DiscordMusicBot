@@ -19,6 +19,22 @@ FC.Guides = {
     },
   },
 
+  ["HUNTER|Beast Mastery"] = {
+    src = "Forever Beast Mastery Hunter rotation guide (patch 1.60.1)",
+    needPet = true,
+    prebuff = { { "Trueshot Aura" } },
+    ready = { "Bestial Wrath", "Rapid Fire", "Summon Hawk", "Arcane Shot", "Aimed Shot" },
+    -- The guide gives no durations for these, so only "apply if missing" hints (no refresh timers).
+    dots = { { spell = "Hunter's Mark" }, { spell = "Serpent Sting" } },
+    tips = {
+      "Priority: keep Hunter's Mark and Serpent Sting up, use Summon Hawk, cast Arcane Shot every third rotation instead of Summon Hawk, and use Aimed Shot.",
+      "Rapid Fire and Bestial Wrath are your two DPS cooldowns: use them whenever they're up, ideally with an on-use trinket or racial.",
+      "Intimidation: use it whenever there's a target to stun, otherwise it's only a tiny DPS gain.",
+      "Utility only when a fight needs it: Freezing or Frost Trap on adds, Viper Sting for mana drain, Tranquilizing Shot to dispel an enrage (if you have it).",
+      "Hunter's Mark and Trueshot Aura mainly help you and other Hunters, but keep both up.",
+    },
+  },
+
   ["HUNTER|Marksmanship"] = {
     src = "Forever Marksmanship Hunter rotation guide (patch 1.60.1)",
     prebuff = { { "Trueshot Aura" } },
@@ -153,6 +169,9 @@ function FC.GuideStart()
   if not g then return end
   if g.stance and known(g.stance) and activeForm() ~= g.stance then
     FC.Hint("stance", "Not in " .. g.stance .. ".", 30)
+  end
+  if g.needPet and not UnitExists("pet") then
+    FC.Hint("pet", "No pet out - summon your pet.", 30)
   end
   if not g.prebuff then return end
   for i = 1, table.getn(g.prebuff) do
