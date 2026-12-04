@@ -75,9 +75,11 @@ def load_presets(path=LUA):
         gm = re.search(r"gse = \{(.*?)\n      \}, ", head, re.S)
         if gm:
             kp = re.search(r"keypress = \{(.*?)\}", gm.group(1), re.S)
-            st = re.search(r"steps = \{(.*)\}", gm.group(1), re.S)
+            st = re.search(r"steps = \{(.*)\n        \},", gm.group(1), re.S)
             steps = [re.findall(r'"((?:[^"\\]|\\.)*)"', b) for b in re.findall(r"\{([^{}]*)\}", st.group(1))]
-            gse = dict(keypress=re.findall(r'"((?:[^"\\]|\\.)*)"', kp.group(1)), steps=steps)
+            kr = re.search(r"keyrelease = \{(.*?)\}", gm.group(1), re.S)
+            gse = dict(keypress=re.findall(r'"((?:[^"\\]|\\.)*)"', kp.group(1)), steps=steps,
+                       keyrelease=re.findall(r'"((?:[^"\\]|\\.)*)"', kr.group(1)) if kr else [])
         out.append(dict(name=m.group(1), group=g.group(1) if g else "", profile=pr.group(1) if pr else "",
                         track=re.findall(r'"([^"]+)"', tr.group(1)) if tr else [],
                         lines=[ln.replace("\\'", "'") for ln in lines], gse=gse))
@@ -159,6 +161,7 @@ class Sim:
         g = preset.get("gse") if not plain else None
         self.keypress = filter_known(g["keypress"], set(unlearned)) if g else None
         self.steps = [filter_known(st, set(unlearned)) for st in g["steps"]] if g else None
+        self.keyrelease = filter_known(g.get("keyrelease") or [], set(unlearned)) if g else None
         self.step_i = 0
         self.g = GROUPS.get(preset["group"], dict(cls="?", form=None, res="mana", dist="melee"))
         self.T, self.press, self.trace = seconds, press, trace
@@ -489,7 +492,7 @@ class Sim:
         self._why = {}
         lines = self.p["lines"]
         if self.steps:
-            lines = self.keypress + self.steps[self.step_i]
+            lines = self.keypress + self.steps[self.step_i] + self.keyrelease
             self.step_i = (self.step_i + 1) % len(self.steps)
         for i, line in enumerate(lines):
             before = {k: dict(v) for k, v in self.fails.items()}
@@ -582,7 +585,8 @@ def macro_len(p):
     keypress + step (each press is its own 255-character macro)."""
     n = _plain_len(p["lines"])
     if p.get("gse"):
-        n = max([n] + [_plain_len(p["gse"]["keypress"] + st) for st in p["gse"]["steps"]])
+        n = max([n] + [_plain_len(p["gse"]["keypress"] + st + p["gse"].get("keyrelease", []))
+                       for st in p["gse"]["steps"]])
     return n
 
 
@@ -684,7 +688,7 @@ def main():
     ap.add_argument("--hit-rage", type=float, default=6, help="Rage from each hit you take (tanks)")
     ap.add_argument("--stack-cap-blocks", action="store_true",
                     help="model a client where a stacking debuff (Lacerate, Sunder) cannot be recast at max stacks")
-    ap.add_argument("--strict", action="store_true", help="exit 1 if any rotation has an ERROR")
+    ap.add_argument("--strict", action="store_true", help="exit 1 if any rotation has an ERROR or a spell that never casts")
     ap.add_argument("--report", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "REPORT.md"))
     a = ap.parse_args()
     presets = load_presets()
@@ -714,7 +718,29 @@ def main():
         with open(a.report, "w", encoding="utf-8") as f:
             f.write(text + "\n")
     print(text)
-    return 1 if (a.strict and total_err) else 0
+    # --strict also fails on a spell that never casts (a dead line), unless it can never work in
+    # this test setup or is listed in RARE_OK with the reason. This would have caught the 4.51 Bear
+    # STEPS bug (Maul before the step spent all the Rage: Lacerate / Swipe never cast).
+    dead = [(r["p"]["name"], w) for r in results for w in r["warnings"]
+            if "never cast" in w and "can never work in this setup" not in w
+            and (r["p"]["name"], w.split(" never cast")[0]) not in RARE_OK]
+    if a.strict and dead and not unl:
+        print("\nSTRICT: spells that never cast (dead lines):")
+        for n, w in dead:
+            print("  %s: %s" % (n, w))
+    return 1 if (a.strict and (total_err or (dead and not unl))) else 0
+
+
+# Spells that are last in a long priority list and only cast in situations the 60 s test fight
+# does not have. Reviewed in the 4.52 audit.
+RARE_OK = {
+    # Rage arrives in chunks from hits in the game; the test fight gives a steady trickle, and
+    # Sunder (15) spends it before Thunder Clap / Shield Slam (20) can be afforded. Guide order kept.
+    ("Warrior - Protection ST", "Shield Slam"), ("Warrior - Protection ST", "Thunder Clap"),
+    # Exorcism is the last filler (guide: "fill in gaps ... against Demon or Undead").
+    ("Paladin - Shockadin", "Exorcism"), ("Paladin - Protection ST", "Exorcism"),
+    ("Paladin - Protection AOE", "Exorcism"),
+}
 
 
 if __name__ == "__main__":

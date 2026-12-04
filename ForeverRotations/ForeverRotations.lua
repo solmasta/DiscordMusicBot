@@ -235,8 +235,8 @@ local PRESETS = {
     } },
     -- GSE STEPS (4.44): a GSE-style step sequence designed for threat, after the user's example
     -- (ZME_BEAR_TANK). Every press (keypress): target the nearest enemy, stop unless in Bear Form
-    -- with a live hostile target, Enrage before the pull, attack, Primal Bite whenever ready, Maul on
-    -- every swing. Steps 1-5: Demoralizing Roar every 30 s + Faerie Fire; Lacerate; Swipe + Faerie
+    -- with a live hostile target, Enrage before the pull, attack, Primal Bite whenever ready. Then
+    -- the step, then Maul (keyrelease) with the Rage left over. Steps 1-5: Demoralizing Roar every 30 s + Faerie Fire; Lacerate; Swipe + Faerie
     -- Fire; Lacerate; Swipe + Faerie Fire. Faerie Fire is free and builds threat, so it fills presses
     -- where nothing else can cast (it prefers the form version). Unlearned spells fall back
     -- (Lacerate -> Swipe). Six layouts were compared in the simulator; this one had the most threat
@@ -244,8 +244,8 @@ local PRESETS = {
     -- the best Demoralizing Roar uptime (93% vs 50%). With the GSE-style engine off, the plain
     -- Bear Tank - Single Target macro is used.
     { name = "Druid - Bear Tank STEPS", group = "bear", profile = "Single Target",
-      title = "Bear Tank - GSE Steps", desc = "GSE steps: Primal Bite + Maul every press, Roar, Lacerate, Swipe, Faerie Fire.",
-      howto = "Bear Form, tanking. A GSE-style step sequence: every press targets the nearest enemy, attacks, casts Primal Bite when ready and queues Maul (nothing happens outside Bear Form; Enrage before the pull). Then the next of five steps: Demoralizing Roar every 30 seconds and Faerie Fire, Lacerate, Swipe and Faerie Fire, Lacerate, Swipe and Faerie Fire. Spells you have not learned are skipped (Swipe instead of Lacerate).",
+      title = "Bear Tank - GSE Steps", desc = "GSE steps: Primal Bite every press, Roar, Lacerate, Swipe, Faerie Fire, then Maul.",
+      howto = "Bear Form, tanking. A GSE-style step sequence: every press targets the nearest enemy, attacks and casts Primal Bite when ready (nothing happens outside Bear Form; Enrage before the pull). Then the next of five steps: Demoralizing Roar every 30 seconds and Faerie Fire, Lacerate, Swipe and Faerie Fire, Lacerate, Swipe and Faerie Fire. Last, Maul is queued with the Rage left over. Spells you have not learned are skipped (Swipe instead of Lacerate).",
       speed = "Press steadily, about every 0.3 to 0.5 seconds: every press moves to the next step, like GSE.",
       icon = "Bear Form", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" },
       gse = {
@@ -258,7 +258,6 @@ local PRESETS = {
             "/cast [nocombat] Enrage",
             "/startattack",
             "/cast Primal Bite",
-            "/cast Maul",
         },
         -- then the next step (1-5): debuffs, then Lacerate / Swipe with Faerie Fire as the free filler
         steps = {
@@ -268,6 +267,9 @@ local PRESETS = {
             { "/cast Lacerate|Swipe" },
             { "/cast Swipe", "/cast Faerie Fire (Feral)()|Faerie Fire" },
         },
+        -- after the step (4.52 audit): Maul queued last, so the step's Lacerate / Swipe / Roar get the
+        -- Rage first. Queued before the step, Maul took the Rage of every swing and the steps never cast.
+        keyrelease = { "/cast Maul" },
       }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [nocombat] Enrage",
@@ -1092,7 +1094,7 @@ do
             local steps = {}
             for k, st in ipairs(p.gse.steps) do steps[k] = table.concat(st, "\n") end
             p.versions = { default = { fn = "sequential", keypress = table.concat(p.gse.keypress, "\n"),
-                keyrelease = "", pre = "", post = "", steps = steps } }
+                keyrelease = table.concat(p.gse.keyrelease or {}, "\n"), pre = "", post = "", steps = steps } }
         end
     end
     local function smart(def)
@@ -1284,7 +1286,7 @@ end
 local SHORT = {
     { "Single Target", "ST" }, { "Multi%-Target", "Multi" }, { "AoE %(Blade Flurry%)", "AoE" },
     { "Feral Cat", "Cat" }, { "Bear Tank", "Bear" }, { "Balance", "Bal" }, { "Assassination", "Assn" },
-    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Paladin Tank", "PalTank" }, { "Enhancement", "Enh" }, { "Arcane Fire", "ArcFire" }, { "Full Arcane", "FullArc" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Destruction", "Destro" }, { "Rain of Fire", "RoF" }, { "Max Threat", "Threat" }, { "Front or Behind", "Any" }, { "GSE Steps", "Steps" }, { "Shockadin %- All%-in%-One", "Shockadin" },
+    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Paladin Tank", "PalTank" }, { "Enhancement", "Enh" }, { "Arcane Fire", "ArcFire" }, { "Full Arcane", "FullArc" }, { "Frostfire", "FFB" }, { "Deep Fire", "Deep" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Destruction", "Destro" }, { "Rain of Fire", "RoF" }, { "Max Threat", "Threat" }, { "Front or Behind", "Any" }, { "GSE Steps", "Steps" }, { "Shockadin %- All%-in%-One", "Shockadin" },
     { " %- ", " " },
 }
 local function slotMacroName(p)

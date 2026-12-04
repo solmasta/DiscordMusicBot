@@ -54,7 +54,7 @@ local function addLines(lines)
 end
 for _, p in ipairs(mine) do
     addLines(p.lines)
-    if p.gse then addLines(p.gse.keypress); for _, st in ipairs(p.gse.steps) do addLines(st) end end
+    if p.gse then addLines(p.gse.keypress); addLines(p.gse.keyrelease or {}); for _, st in ipairs(p.gse.steps) do addLines(st) end end
 end
 local skip = {}
 if PROFILE == "levelling" then for _, n in ipairs(LEVELLING or {}) do skip[n] = true end end

@@ -255,7 +255,10 @@ end
 
 -- Returns the text without unlearned spells, and a table of the names taken out. If none of
 -- the spells are known (spell data not loaded yet at login) the text is left as it is.
-function WF.filterKnown(text)
+-- strict: always filter, even if no spell in this text is known. Used for one block of a step
+-- sequence once the whole sequence has shown that spell data is loaded (a block can hold only
+-- spells you have not learned yet, e.g. Enrage + Primal Bite while levelling).
+function WF.filterKnown(text, strict)
     local unknown, out, anyKnown, anySpell = {}, {}, false, false
     for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
         local cmd = line:match("^%s*(/%a+)")
@@ -266,7 +269,7 @@ function WF.filterKnown(text)
             if f:match("^/cast") then anyKnown = true end
         end
     end
-    if anySpell and not anyKnown then
+    if anySpell and not anyKnown and not strict then
         -- spell data not loaded yet: keep the text, but never pass a fallback marker to the game
         local raw = {}
         for line in ((text or "") .. "\n"):gmatch("(.-)\n") do
@@ -356,7 +359,17 @@ local function pickVersion(seq)
 end
 
 local function compile(v, onlyKnown)
-    local function f(t) return onlyKnown and (WF.filterKnown(t)) or t end
+    -- Decide "spell data loaded" once for the whole sequence, then filter every block strictly:
+    -- deciding it per block let a block of only unlearned spells through (4.52 audit).
+    local strict = false
+    if onlyKnown then
+        local all = { normBlock(v.keypress), normBlock(v.keyrelease), normBlock(v.pre), normBlock(v.post) }
+        for _, s in ipairs(v.steps or {}) do all[#all + 1] = normBlock(s) end
+        local whole = table.concat(all, "\n")
+        local kept = WF.filterKnown(whole, true)
+        strict = kept:find("/cast", 1, true) ~= nil or not whole:find("/cast", 1, true)
+    end
+    local function f(t) return onlyKnown and (WF.filterKnown(t, strict)) or t end
     local function fseg(t) local b = f(normBlock(t)); return b ~= "" and (b .. "\n") or "" end
     local kp, kr = fseg(v.keypress), fseg(v.keyrelease)
     local pre, post = fseg(v.pre), fseg(v.post)

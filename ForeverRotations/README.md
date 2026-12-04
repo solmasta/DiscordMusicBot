@@ -75,7 +75,7 @@ How to use each rotation (the window shows the same text under **How to use** wh
 - **Feral Cat - Multi-Target:** Cat Form, 2+ enemies. Each press Rakes your target and moves to the next one, so every mob bleeds. Spends no combo points: switch to Single Target to finish one off.
 - **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar every 30 s and Faerie Fire (Feral) every 40 s, Lacerate and Swipe in turn, Maul on every swing, Swipe with spare Rage. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.
 - **Bear Tank - Max Threat:** Bear Form, a target you must hold (bosses, elites, a DPS pulling aggro). Same as Single Target but every spare point of Rage goes into Maul (no Swipe): the most single-target threat in the simulator. Use Single Target when you also want Swipe hitting nearby mobs.
-- **Bear Tank - GSE Steps:** Bear Form, tanking. A GSE-style step sequence: every press targets the nearest enemy, attacks, casts Primal Bite when ready and queues Maul (nothing happens outside Bear Form; Enrage before the pull). Then the next of five steps: Demoralizing Roar every 30 seconds and Faerie Fire, Lacerate, Swipe and Faerie Fire, Lacerate, Swipe and Faerie Fire. Spells you have not learned are skipped (Swipe instead of Lacerate). Needs the GSE-style engine (Options); without it the plain Single Target macro is used.
+- **Bear Tank - GSE Steps:** Bear Form, tanking. A GSE-style step sequence: every press targets the nearest enemy, attacks and casts Primal Bite when ready (nothing happens outside Bear Form; Enrage before the pull). Then the next of five steps: Demoralizing Roar every 30 seconds and Faerie Fire, Lacerate, Swipe and Faerie Fire, Lacerate, Swipe and Faerie Fire. Last, Maul is queued with the Rage left over. Spells you have not learned are skipped (Swipe instead of Lacerate).
 - **Bear Tank - Smart:** Bear Form. Uses the AoE rotation inside dungeons and the single-target one everywhere else, switching when you zone. Enrage before the pull, Primal Bite when ready, Demoralizing Roar kept up; press Maul yourself when Rage is high.
 - **Bear Tank - AoE:** Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack every 30 seconds, then Lacerate and three Swipes. Growl or Challenging Roar yourself when a mob runs at someone else.
 - **Balance - Single Target:** Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps Insect Swarm and Moonfire up (recast every 12 seconds) and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.
@@ -153,9 +153,9 @@ How they were chosen:
   with Rake on every mob. It moves your target on every press, even when you lack Energy, and it
   spends no combo points.
 - **Bear Tank:** the tank guide's priorities, plus its debuffs (Demoralizing Roar, Faerie Fire) and
-  the Enrage opener. **Maul is only in Max Threat**: the guide says to Maul only with spare Rage
-  (over 35 single target, over 50 AoE) so it never costs you Primal Bite, and a macro cannot read
-  Rage. Use Max Threat on hard hitters; otherwise press Maul yourself when Rage is high.
+  the Enrage opener. Maul is always the last thing a press tries, so Primal Bite, Lacerate, Swipe
+  and Demoralizing Roar get the Rage first and Maul takes what is left (a macro cannot read Rage).
+  Max Threat puts every spare point into Maul instead of Swipe. The AoE rotation has no Maul.
 - **Balance:** the Balance guide's cycle; both DoTs are refreshed every 8 casts. A missed Wrath
   (no Eclipse charges) cannot be seen by a macro. The AoE rotation needs a client that supports
   casting at the cursor, and it will not re-cast while Hurricane is already channelling.
@@ -167,8 +167,7 @@ How they were chosen:
 A macro cannot read combo points, Rage, buff timers or how many enemies are nearby, so the loops
 count casts and restart when combat ends or you change target.
 
-Not in any macro (press them yourself): Maul, Barkskin, Frenzied Regeneration, Growl, Challenging Roar,
-Demoralizing Roar, Faerie Fire, Kick, Kidney Shot, Gouge, Vanish, Garrote, Cold Blood, Adrenaline Rush,
+Not in any macro (press them yourself): Barkskin, Frenzied Regeneration, Growl, Challenging Roar, Kick, Kidney Shot, Gouge, Vanish, Garrote, Cold Blood, Adrenaline Rush,
 trinkets, potions and Thistle Tea. The macros never change your form.
 
 ## Built-in step sequences
