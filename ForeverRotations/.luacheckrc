@@ -17,6 +17,7 @@ globals = {
 
 -- WoW API this addon reads. Anything else is reported, which catches typos.
 read_globals = {
+    "GetActionInfo", "PlaceAction", "GetCursorInfo", "ClearCursor", "C_Timer",
     "AuraUtil", "C_Spell", "C_UnitAuras", "ChatFontNormal", "CreateFrame", "CreateMacro",
     "EditMacro", "GameTooltip", "GameTooltip_Hide", "GetBindingKey", "GetCVar",
     "GetCurrentBindingSet", "GetCursorPosition", "GetMacroIndexByName", "GetMacroInfo",
