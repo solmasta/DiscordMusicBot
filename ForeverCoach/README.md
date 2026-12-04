@@ -73,3 +73,11 @@ Below level 60, the Coach tab adds a "Leveling help" section for Feral Druid (fr
 ## 0.3.6: Feral Druid stats
 
 Cat Form stat weights and the Build tab's stat priority now follow the Forever Feral DPS stat guide (crit, then hit to the 8% cap, then Agility = Strength, Attack Power, Intellect, Spirit, Stamina). Haste and weapon DPS can't be scored by the Gear tab. The Cat guide notes gain the stat priority and a note on Shifting Power and mana regeneration.
+
+## 0.4.0: more meaningful live advice
+
+- Hints now say what is wrong, why it matters and what to press, e.g. "Rake is not on your target. Apply it (bleed damage)."
+- Priority: red Urgent (survival), orange Keep up (bleeds, stacks, buffs, mana), blue Coach (ready cooldowns, info). A lower-priority hint never covers an urgent one.
+- The banner shows the spell icon when one is known.
+- If you stop attacking, the hint names a spell that is ready to cast.
+- The Coach tab lists the live hints you saw recently.

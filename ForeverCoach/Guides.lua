@@ -166,6 +166,37 @@ end
 
 local function known(name) return FC.spellIndex and FC.spellIndex[name] end
 
+-- Why a spell matters, in a few words (shown in live hints).
+local WHY = {
+  Rake = "bleed damage", Rip = "your strongest bleed (use at 5 combo points)", Lacerate = "bleed damage and threat",
+  ["Demoralizing Roar"] = "enemies hit you for less", ["Demoralizing Shout"] = "enemies hit you for less",
+  ["Thunder Clap"] = "slows enemy attacks and adds threat", ["Sunder Armor"] = "lowers armor and builds threat",
+  ["Hunter's Mark"] = "extra ranged damage on the target", ["Serpent Sting"] = "damage over time",
+  Moonfire = "damage over time", ["Insect Swarm"] = "damage over time",
+  ["Primal Bite"] = "your main bear damage and threat", ["Shifting Power"] = "restores 40 Energy",
+  ["Rapid Fire"] = "a big burst of damage", ["Bestial Wrath"] = "a big burst of damage",
+  Judgement = "damage and seal effects", Consecration = "area damage and threat",
+  ["Holy Shield"] = "blocks more attacks and builds threat",
+}
+
+-- Best thing to press right now: a ready guide spell, else your most-used spell that is ready.
+function FC.SuggestNext()
+  local g = FC.GetGuide()
+  if g and g.ready then
+    for _, n in ipairs(g.ready) do
+      if known(n) and FC.SpellReady(n) then return n end
+    end
+  end
+  local b = ForeverCoachDB and ForeverCoachDB.baselines and ForeverCoachDB.baselines[FC.GetKey()]
+  if b and b.n >= 3 then
+    local best, share = nil, 0
+    for n, bs in pairs(b.spells) do
+      if bs.share > share and FC.spellIndex[n] and FC.SpellReady(n) then best, share = n, bs.share end
+    end
+    return best
+  end
+end
+
 local function targetValid()
   local ok, res = pcall(function()
     return UnitExists("target") and UnitCanAttack("player", "target") and not UnitIsDead("target")
@@ -178,10 +209,10 @@ function FC.GuideStart()
   local g = FC.GetGuide()
   if not g then return end
   if g.stance and known(g.stance) and activeForm() ~= g.stance then
-    FC.Hint("stance", "Not in " .. g.stance .. ".", 30)
+    FC.Hint("stance", "You are not in " .. g.stance .. ". Switch before the fight gets going.", 30, 1, g.stance)
   end
   if g.needPet and not UnitExists("pet") then
-    FC.Hint("pet", "No pet out - summon your pet.", 30)
+    FC.Hint("pet", "Your pet is not out. It is a big part of your damage, so summon it.", 30, 1)
   end
   if not g.prebuff then return end
   for i = 1, #g.prebuff do
@@ -190,7 +221,7 @@ function FC.GuideStart()
     for j = 1, #names do if known(names[j]) then anyKnown = true end end
     if anyKnown and not FC.FindAura("player", names, "HELPFUL") then
       local label = (#names > 1) and "a Seal" or names[1]
-      FC.Hint("pre" .. names[1], "Missing buff: " .. label, 30)
+      FC.Hint("pre" .. names[1], "Buff missing: " .. label .. ". Cast it when you can.", 30, 2, (#names > 1) and nil or names[1])
     end
   end
 end
@@ -208,22 +239,22 @@ function FC.GuideTickRaw()
       local n = g.ready[i]
       local gate = g.manaGate and g.manaGate[n]
       if FC.SpellReady(n) and (not gate or not manaPct or manaPct >= gate) then
-        FC.Hint("g" .. n, n .. " is ready (use it on cooldown if you have the resource).", 8)
+        FC.Hint("g" .. n, n .. " is ready" .. (WHY[n] and (": " .. WHY[n] .. ". Use it now.") or ". Use it on cooldown."), 8, 3, n)
       end
     end
   end
 
   if g.dump and known(g.dump.spell) and cur and cur >= g.dump.at and ptype == 1 then
-    FC.Hint("dump", "Rage is high: " .. g.dump.spell .. " to dump (keep enough for " .. (g.dump.keep or "your key ability") .. ").", 8)
+    FC.Hint("dump", "Rage is piling up. Spend the extra with " .. g.dump.spell .. ", but keep enough for " .. (g.dump.keep or "your key ability") .. ".", 8, 3, g.dump.spell)
   end
   if g.overcap and cur and cur >= g.overcap.at then
-    FC.Hint("overcap", g.overcap.msg, 4)
+    FC.Hint("overcap", g.overcap.msg, 4, 2)
   end
   if g.lowmana and manaPct and manaPct < g.lowmana then
-    FC.Hint("lowmana", "Low mana: ease off and drink before the next pull.", 20)
+    FC.Hint("lowmana", "Mana is running low. Use cheaper spells now and drink after the fight.", 20, 2)
   end
   if g.manaSpell and manaPct and manaPct <= g.manaSpell.at and FC.SpellReady(g.manaSpell.spell) then
-    FC.Hint("manaSpell", "Mana is low - use " .. g.manaSpell.spell .. ".", 15)
+    FC.Hint("manaSpell", "Mana is low. Use " .. g.manaSpell.spell .. " now.", 15, 2, g.manaSpell.spell)
   end
 
   -- Debuffs and stacks read straight off your target.
@@ -234,9 +265,9 @@ function FC.GuideTickRaw()
         if known(d.spell) then
           local c, rem = FC.FindAura("target", d.spell, d.any and "HARMFUL" or "HARMFUL|PLAYER")
           if not c then
-            FC.Hint("dot" .. d.spell, "Apply " .. d.spell .. ".", 8)
+            FC.Hint("dot" .. d.spell, d.spell .. " is not on your target. Apply it" .. (WHY[d.spell] and (" (" .. WHY[d.spell] .. ")") or "") .. ".", 8, 2, d.spell)
           elseif rem < (d.refresh or 2.5) then
-            FC.Hint("dot" .. d.spell, "Refresh " .. d.spell .. ".", 5)
+            FC.Hint("dot" .. d.spell, d.spell .. " is about to run out. Refresh it" .. (WHY[d.spell] and (" (" .. WHY[d.spell] .. ")") or "") .. ".", 5, 2, d.spell)
           end
         end
       end
@@ -248,7 +279,7 @@ function FC.GuideTickRaw()
         if known(st.spell) and inGroup then
           local c = FC.FindAura("target", st.spell, st.any and "HARMFUL" or "HARMFUL|PLAYER")
           if (c or 0) < st.n then
-            FC.Hint("stk" .. st.spell, st.spell .. " stacks: " .. (c or 0) .. "/" .. st.n .. ".", 6)
+            FC.Hint("stk" .. st.spell, st.spell .. " is at " .. (c or 0) .. " of " .. st.n .. " stacks. Keep casting it" .. (WHY[st.spell] and (" (" .. WHY[st.spell] .. ")") or "") .. ".", 6, 2, st.spell)
           end
         end
       end
@@ -259,7 +290,7 @@ function FC.GuideTickRaw()
   if g.defensives and hp and hp < 0.4 then
     for i = 1, #g.defensives do
       local n = g.defensives[i]
-      if FC.SpellReady(n) then FC.Hint("def" .. n, "Low health - " .. n .. " is ready!", 6) end
+      if FC.SpellReady(n) then FC.Hint("def" .. n, "Health is low. Press " .. n .. " now.", 6, 1, n) end
     end
   end
 end

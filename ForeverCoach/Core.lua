@@ -470,12 +470,18 @@ function FC.EndFight()
 end
 
 -- ------------------------------------------------------------ live hints
-function FC.Hint(key, msg, cooldown)
+-- prio: 1 = urgent (survival), 2 = keep-up (bleeds, stacks, buffs), 3 = ready / info.
+-- A less urgent hint never replaces a more urgent one that is still on screen.
+FC.hintLog = FC.hintLog or {}
+function FC.Hint(key, msg, cooldown, prio, spell)
   if not FC.opts.hints then return end
   local t = now()
   if FC.hintAt[key] and t - FC.hintAt[key] < (cooldown or 8) then return end
   FC.hintAt[key] = t
-  if FC.UI then FC.UI.Show(msg) end
+  local last = FC.hintLog[#FC.hintLog]
+  if last and last.msg == msg then last.at = t else table.insert(FC.hintLog, { at = t, msg = msg }) end
+  while #FC.hintLog > 8 do table.remove(FC.hintLog, 1) end
+  if FC.UI then FC.UI.Show(msg, prio or 3, spell) end
 end
 
 local function watched(name)
@@ -498,11 +504,12 @@ function FC.Tick()
   end)
   if casting then FC.lastActivity = t end
   if t - FC.lastActivity > 3 and UnitAffectingCombat("player") then
-    FC.Hint("idle", "Idle - keep your rotation going!", 6)
+    local sug = FC.SuggestNext and FC.SuggestNext()
+    FC.Hint("idle", sug and ("You stopped attacking. Try " .. sug .. ".") or "You stopped attacking. Keep your rotation going.", 6, 3, sug)
   end
   if FC.GuideTick then FC.GuideTick() end
   local hp = FC.HealthFrac()
-  if hp and hp < 0.25 then FC.Hint("lowhp", "Low health!", 5) end
+  if hp and hp < 0.25 then FC.Hint("lowhp", "Health is low. Use a defensive, drink a potion, or back off.", 5, 1) end
   local b = ForeverCoachDB.baselines and ForeverCoachDB.baselines[FC.GetKey()]
   if not b or b.n < 3 then return end
   for name, bs in pairs(b.spells) do
@@ -510,7 +517,7 @@ function FC.Tick()
     if bs.seen >= 3 and bs.iv and bs.iv >= minIv and (bs.share >= 3 or watched(name)) then
       local last = FC.lastCast[name] or f.start
       if FC.spellIndex[name] and t - last > bs.iv * 1.5 and FC.SpellReady(name) then
-        FC.Hint("cd" .. name, name .. " is ready - use it!", 10)
+        FC.Hint("cd" .. name, name .. " is ready. You normally use it about every " .. math.floor(bs.iv + 0.5) .. "s.", 10, 3, name)
       end
     end
   end

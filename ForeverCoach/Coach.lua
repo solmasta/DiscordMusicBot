@@ -255,6 +255,14 @@ function FC.CoachPage()
 
   if FC.ShowLeveling then FC.ShowLeveling() end
 
+  if FC.hintLog and #FC.hintLog > 0 then
+    FC.Print("Live hints you saw recently:")
+    for i = #FC.hintLog, math.max(1, #FC.hintLog - 5), -1 do
+      local h = FC.hintLog[i]
+      FC.Print(string.format("- %ds ago: %s", math.max(0, math.floor(GetTime() - h.at)), h.msg))
+    end
+  end
+
   -- What the coach learned from your fights
   local db = ForeverCoachDB or {}
   local key = FC.GetKey()
