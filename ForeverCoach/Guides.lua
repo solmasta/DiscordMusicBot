@@ -150,6 +150,8 @@ local function activeForm()
   return ""
 end
 
+FC.ActiveForm = activeForm
+
 function FC.GetGuide()
   local _, class = UnitClass("player")
   local base = class .. "|" .. FC.GetSpec()

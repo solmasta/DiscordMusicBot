@@ -92,11 +92,12 @@ function FC.ScanCharacter()
   end
   local _, armor = UnitArmor("player")
   local json = string.format(
-    '{"class":"%s","race":"%s","level":%d,"hp":%d,"str":%d,"agi":%d,"sta":%d,"int":%d,"spi":%d,"ap":%d,"armor":%d,"free_points":%d,"trees":[%s],"talents":[%s],"spells":[%s],"items":[%s]}',
+    '{"class":"%s","race":"%s","level":%d,"hp":%d,"str":%d,"agi":%d,"sta":%d,"int":%d,"spi":%d,"ap":%d,"armor":%d,"free_points":%d,"trees":[%s],"talents":[%s],"spells":[%s],"items":[%s],"weights":%s,"bags":[%s]}',
     class or "?", q(UnitRace("player")), level, UnitHealthMax("player"),
     (UnitStat("player", 1)), (UnitStat("player", 2)), (UnitStat("player", 3)),
     (UnitStat("player", 4)), (UnitStat("player", 5)), ap, armor or 0, free,
-    table.concat(trees, ","), table.concat(talents, ","), table.concat(spells, ","), table.concat(items, ","))
+    table.concat(trees, ","), table.concat(talents, ","), table.concat(spells, ","), table.concat(items, ","),
+    (FC.WeightsJson and FC.WeightsJson() or "{}"), (FC.BagJson and FC.BagJson() or ""))
   ForeverCoachDB = ForeverCoachDB or {}
   ForeverCoachDB.exportCharacter = { json }
   FC.Char.issues = issues

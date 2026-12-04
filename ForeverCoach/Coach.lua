@@ -104,6 +104,37 @@ function FC.LocalAdvice()
       if change >= 10 then table.insert(tips, string.format("Nice: DPS is up %.0f%% over your earlier fights.", change)) end
     end
   end
+  -- Cooldown usage: compare casts this fight with how often the spell could have been used.
+  if b.n >= 2 then
+    local missed = {}
+    for name, bs in pairs(b.spells) do
+      if bs.seen >= 2 and FC.spellIndex[name] then
+        local cd = FC.BaseCooldown(name)
+        if cd and cd >= 10 and s.dur >= cd then
+          local possible = math.floor(s.dur / cd) + 1
+          local used = s.spells[name] and s.spells[name].c or 0
+          if possible - used >= 2 then table.insert(missed, { name, used, possible }) end
+        end
+      end
+    end
+    table.sort(missed, function(x, y) return (x[3] - x[2]) > (y[3] - y[2]) end)
+    for i = 1, math.min(2, #missed) do
+      local m = missed[i]
+      table.insert(tips, string.format("%s: cast %d time(s) last fight but was available about %d. Use it on cooldown.", m[1], m[2], m[3]))
+      if focus == "" then focus = "Cooldown usage" end
+    end
+  end
+  -- Where the damage comes from
+  local totalD, topN, topD = 0, nil, 0
+  for n, r in pairs(s.spells) do
+    totalD = totalD + (r.d or 0)
+    if (r.d or 0) > topD then topN, topD = n, r.d end
+  end
+  if totalD > 0 and topN and topD / totalD > 0.6 and b.n >= 3 then
+    table.insert(tips, string.format("%.0f%% of your damage came from %s. A second strong source would make you less dependent on it.", 100 * topD / totalD, topN))
+  end
+  while #tips > 7 do table.remove(tips) end
+
   if #tips == 0 then
     table.insert(tips, "No weak spots found in your recent fights. Keep stacking clean fights to sharpen the baseline.")
     focus = "Keep it up"

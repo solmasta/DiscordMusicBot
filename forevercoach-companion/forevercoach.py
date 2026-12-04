@@ -75,11 +75,15 @@ def write_advice(path, advice):
     tips = ",\n    ".join(lua_str(t) for t in advice.get("tips", [])[:6])
     watch = ", ".join(lua_str(w) for w in advice.get("watch", [])[:8])
     build = ",\n    ".join(lua_str(t) for t in advice.get("build", [])[:6])
+    wts = advice.get("weights") or {}
+    allowed = {"str", "agi", "sta", "int", "spi", "ap", "sp", "heal", "hit", "crit", "mp5", "armor", "def", "block", "avoid"}
+    weights = ", ".join("%s = %s" % (k, float(v)) for k, v in wts.items()
+                        if k in allowed and isinstance(v, (int, float)) and 0 <= v <= 20)
     with open(path, "w") as f:
         f.write("-- Written by forevercoach-companion. /reload in game to load.\n")
-        f.write("ForeverCoachAdvice = {\n  generated = %s,\n  focus = %s,\n  tips = {\n    %s\n  },\n  watch = { %s },\n  build = {\n    %s\n  },\n  statpriority = %s,\n}\n"
+        f.write("ForeverCoachAdvice = {\n  generated = %s,\n  focus = %s,\n  tips = {\n    %s\n  },\n  watch = { %s },\n  build = {\n    %s\n  },\n  statpriority = %s,\n  weights = { %s },\n}\n"
                 % (lua_str(time.strftime("%Y-%m-%d %H:%M")), lua_str(advice.get("focus", "")), tips, watch,
-                   build, lua_str(advice.get("statpriority", ""))))
+                   build, lua_str(advice.get("statpriority", "")), weights))
 
 
 def build_prompt(fights, baselines, state, char=None):
@@ -101,7 +105,11 @@ def build_prompt(fights, baselines, state, char=None):
         '"watch": [up to 5 exact spell names from the data that the addon should nag about when ready but unused], '
         '"build": [up to 6 character optimization tips: talent changes (exact talent names and ranks), gear upgrades or enchants by slot, '
         'and stat priority for this spec at this level; reference only slots/items/talents in the character snapshot, '
-        'or say the snapshot is missing], "statpriority": "e.g. Str > Agi > Sta"}. '
+        'or say the snapshot is missing], "statpriority": "e.g. Str > Agi > Sta", '
+        '"weights": {"<stat>": number}}. For weights use only these stat keys: str agi sta int spi ap sp heal hit crit mp5 armor def block avoid, '
+        'tuned for this class/spec and what the guides for it say matters; they replace the addon\'s generic weights. '
+        'The character snapshot also lists bag items ("bags": stats mapped to those keys, known=false means the item\'s stats are undiscovered) '
+        'and the addon\'s current "weights": name concrete bag upgrades by item name and slot in "build", and say when stats are undiscovered. '
         "Only name spells that appear in the fight data or the snapshot spellbook.")
     return "\n".join(parts)
 

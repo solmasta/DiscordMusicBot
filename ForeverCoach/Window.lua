@@ -2,7 +2,7 @@
 -- Reuses the chat-printing functions by capturing their output into the window.
 local FC = ForeverCoach
 
-local TABS = { "Coach", "Stats", "Build", "Settings" }
+local TABS = { "Coach", "Stats", "Gear", "Build", "Settings" }
 local current = "Coach"
 local clearArmed = 0
 
@@ -17,7 +17,7 @@ local function capture(fn)
 end
 
 local f = CreateFrame("Frame", "ForeverCoachWindow", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-f:SetWidth(430); f:SetHeight(380)
+f:SetWidth(480); f:SetHeight(400)
 f:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
 f:SetFrameStrata("DIALOG")
 f:SetMovable(true)
@@ -59,20 +59,20 @@ sf:SetScript("OnMouseWheel", function(self, delta)
   self:SetVerticalScroll(n)
 end)
 sf:SetPoint("TOPLEFT", f, "TOPLEFT", 22, -88)
-sf:SetWidth(360); sf:SetHeight(250)
+sf:SetWidth(410); sf:SetHeight(270)
 local child = CreateFrame("Frame", "ForeverCoachScrollChild", sf)
-child:SetWidth(350); child:SetHeight(250)
+child:SetWidth(400); child:SetHeight(270)
 sf:SetScrollChild(child)
 local body = child:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 body:SetPoint("TOPLEFT", child, "TOPLEFT", 0, 0)
-body:SetWidth(345)
+body:SetWidth(395)
 body:SetJustifyH("LEFT")
 body:SetJustifyV("TOP")
 
 -- Settings controls
 local settings = CreateFrame("Frame", "ForeverCoachSettings", f)
 settings:SetPoint("TOPLEFT", f, "TOPLEFT", 26, -92)
-settings:SetWidth(370); settings:SetHeight(240)
+settings:SetWidth(420); settings:SetHeight(260)
 settings:Hide()
 
 local function checkbox(name, y, label, getter, setter)
@@ -123,7 +123,7 @@ info:SetPoint("TOPLEFT", settings, "TOPLEFT", 4, -150)
 info:SetWidth(350)
 info:SetJustifyH("LEFT")
 info:SetText("Hints and tips come from your own fight history plus the built-in guide for your spec. "
-  .. "Drag the window to move it; Escape closes it.\n\nChat commands: /fc advice, /fc build, /fc stats, /fc minimap, /fc hints on|off")
+  .. "Drag the window to move it; Escape closes it.\n\nChat commands: /fc advice, /fc gear, /fc build, /fc weights, /fc weight <stat> <n>, /fc stats, /fc minimap, /fc hints on|off")
 
 -- Tabs
 local tabButtons = {}
@@ -134,8 +134,8 @@ end
 for i = 1, #TABS do
   local tname = TABS[i]
   local b = CreateFrame("Button", "ForeverCoachTab" .. tname, f, "UIPanelButtonTemplate")
-  b:SetWidth(88); b:SetHeight(22)
-  b:SetPoint("TOPLEFT", f, "TOPLEFT", 22 + (i - 1) * 92, -58)
+  b:SetWidth(84); b:SetHeight(22)
+  b:SetPoint("TOPLEFT", f, "TOPLEFT", 22 + (i - 1) * 88, -58)
   b:SetText(tname)
   b:SetScript("OnClick", function(self, arg1, arg2) showTab(tname) end)
   tabButtons[tname] = b
@@ -152,6 +152,8 @@ local function pageText(name)
         s.dur, s.dps, s.hps, s.dtps, s.idle, s.deaths)
     end
     return text
+  elseif name == "Gear" then
+    return capture(function() FC.ShowGear() end)
   elseif name == "Build" then
     return capture(function() FC.ShowBuild() end)
   end

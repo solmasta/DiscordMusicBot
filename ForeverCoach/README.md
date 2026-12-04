@@ -42,3 +42,12 @@ enchants and item names rather than stat totals.
 
 ## Technical notes
 Rewritten for the modern client (Interface 16001): uses `CombatLogGetCurrentEventInfo`, reads real debuffs and stacks off your target (Rake, Rip, Lacerate, Sunder Armor, Hunter's Mark...), and has fallbacks for both the `C_SpellBook`/`C_Spell` APIs and the older spellbook functions. Totems (not your own GUID) are not counted in damage.
+
+
+## 0.3.0: gear advice and stat weights
+
+- **Gear tab** / `/fc gear` (out of combat only): scans your bags and compares each equippable item to what you wear in that slot, scored by stat weights. Upgrades of 8% or more are listed. Items above your level, or the wrong armor type, are listed separately. Items whose stats Forever hasn't revealed yet are listed but never guessed at.
+- **Stat weights**: `/fc weights` shows the weights for your spec. `/fc weight <stat> <value>` changes one, and `/fc weight reset` restores the defaults. Stats are `str agi sta int spi ap sp heal hit crit mp5 armor def block avoid`. Defaults are generic starting points, not simulated for Forever. If you run the companion, the AI can supply weights too. Yours override the AI's.
+- Trinkets and weapons are not scored.
+- **Better coaching**: the local coach now checks how many times you could have used each cooldown last fight and flags ones you missed twice or more. It also flags when most of your damage taken came from one source.
+- Ctrl-click the minimap button to open the Gear tab.

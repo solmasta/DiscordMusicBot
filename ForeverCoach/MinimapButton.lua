@@ -50,7 +50,7 @@ b:SetScript("OnClick", function(self, arg1, arg2)
   elseif IsShiftKeyDown() then
     FC.UI.Open("Stats")
   elseif IsControlKeyDown() then
-    FC.UI.Open("Build")
+    FC.UI.Open("Gear")
   else
     FC.UI.Toggle()
   end
@@ -60,7 +60,7 @@ b:SetScript("OnEnter", function(self, arg1, arg2)
   GameTooltip:SetOwner(self, "ANCHOR_LEFT")
   GameTooltip:AddLine("ForeverCoach", 0.4, 0.8, 1)
   GameTooltip:AddLine("Left-click: open window", 1, 1, 1)
-  GameTooltip:AddLine("Ctrl-click: build / gear check", 1, 1, 1)
+  GameTooltip:AddLine("Ctrl-click: gear advice", 1, 1, 1)
   GameTooltip:AddLine("Shift-click: stats", 1, 1, 1)
   GameTooltip:AddLine("Right-click: hints " .. (FC.opts.hints and "(on)" or "(off)"), 1, 1, 1)
   GameTooltip:AddLine("Drag to move", 0.6, 0.6, 0.6)

@@ -6,4 +6,5 @@ ForeverCoachAdvice = {
   watch = {},
   build = {},
   statpriority = "",
+  weights = {},
 }

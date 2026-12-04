@@ -122,6 +122,33 @@ function FC.ScanSpellbook()
   if next(idx) then FC.spellIndex = idx end
 end
 
+function FC.SpellID(name)
+  local info = FC.spellIndex[name]
+  if info and info.id then return info.id end
+  if C_Spell and C_Spell.GetSpellInfo then
+    local ok, t = pcall(C_Spell.GetSpellInfo, name)
+    if ok and type(t) == "table" then return t.spellID end
+  end
+  if GetSpellInfo then
+    local ok, _, _, _, _, _, _, id = pcall(GetSpellInfo, name)
+    if ok then return id end
+  end
+end
+
+-- Base cooldown in seconds (nil when unknown or hidden).
+function FC.BaseCooldown(name)
+  local id = FC.SpellID(name)
+  if not id then return nil end
+  local ms
+  pcall(function()
+    if GetSpellBaseCooldown then ms = GetSpellBaseCooldown(id)
+    elseif C_Spell and C_Spell.GetSpellBaseCooldown then ms = C_Spell.GetSpellBaseCooldown(id) end
+  end)
+  ms = clean(ms)
+  if type(ms) == "number" and ms > 0 then return ms / 1000 end
+  return nil
+end
+
 -- True when the spell is off cooldown (a running global cooldown counts as ready).
 function FC.SpellReady(name)
   local info = FC.spellIndex[name]
@@ -516,10 +543,15 @@ SlashCmdList["FOREVERCOACH"] = function(msg)
   msg = string.lower(msg or "")
   if msg == "" or msg == "ui" or msg == "window" then FC.UI.Toggle()
   elseif msg == "help" then
-    FC.Print("/fc (window) | advice | build | stats | minimap | hints on|off | reset")
+    FC.Print("/fc (window) | advice | gear | build | weights | weight <stat> <n> | stats | minimap | hints on|off | reset")
   elseif msg == "advice" then FC.ShowAdvice(true)
   elseif msg == "stats" then FC.Stats()
-  elseif msg == "build" or msg == "gear" then FC.ShowBuild()
+  elseif msg == "build" then FC.ShowBuild()
+  elseif msg == "gear" then FC.ShowGear()
+  elseif msg == "weights" then FC.ShowWeights()
+  elseif string.sub(msg, 1, 7) == "weight " then
+    local stat, val = string.match(msg, "^weight%s+(%S+)%s*(%S*)")
+    FC.SetWeight(stat, val)
   elseif msg == "hints on" then FC.opts.hints = true; ForeverCoachDB.hints = true; FC.Print("Live hints on.")
   elseif msg == "hints off" then FC.opts.hints = false; ForeverCoachDB.hints = false; FC.Print("Live hints off.")
   elseif msg == "minimap" then
