@@ -18,6 +18,25 @@ FC.Guides = {
       "Innervate and Rebirth drop you out of Bear Form: use them on tank swaps, not mid-tank.",
     },
   },
+
+  ["PALADIN|Protection"] = {
+    src = "Forever Protection Paladin guide (patch 1.60.1); numbers in it are disputed in comments, so none are used here",
+    prebuff = {
+      { "Righteous Fury" },
+      { "Seal of Fury", "Seal of Righteousness", "Seal of Wisdom", "Seal of Light", "Seal of the Crusader", "Seal of Justice", "Seal of Command" },
+    },
+    ready = { "Holy Shield", "Holy Strike" },
+    defensives = { "Templar's Bulwark", "Divine Protection" },
+    lowmana = 15,
+    tips = {
+      "Keep Righteous Fury up and a Seal active before pulling. Seal of Fury's Judgement is your taunt (it taunts for a few seconds), so keep it ready for loose mobs.",
+      "Use Holy Strike and Holy Shield on cooldown; Consecration is your AoE threat on up to 4 targets.",
+      "Mana is your limit. Players report you can't sustain Consecration on cooldown: use it when mana allows and drink before pulling.",
+      "Pick Seals to match what the group needs: Wisdom for mana, Light for healing, Crusader for extra Holy damage taken, Fury for threat and absorb.",
+      "Templar's Bulwark is a big 8-second absorb with a Forbearance lockout. Save it for predictable burst, since you have no percent damage reduction cooldown.",
+      "Your snap threat is weak unless you take Holy talents, so let the tank-to-DPS threat gap build before heavy AoE.",
+    },
+  },
 }
 
 local function activeForm()
@@ -65,8 +84,11 @@ function FC.GuideStart()
   if not g or not g.prebuff then return end
   for i = 1, table.getn(g.prebuff) do
     local names = g.prebuff[i]
-    if known(names[1]) or (names[2] and known(names[2])) then
-      if not hasBuff(names) then FC.Hint("pre" .. names[1], "Missing buff: " .. names[1], 30) end
+    local anyKnown = false
+    for j = 1, table.getn(names) do if known(names[j]) then anyKnown = true end end
+    if anyKnown and not hasBuff(names) then
+      local label = table.getn(names) > 1 and "a Seal" or names[1]
+      FC.Hint("pre" .. names[1], "Missing buff: " .. label, 30)
     end
   end
 end
@@ -83,6 +105,10 @@ function FC.GuideTick()
   end
   if g.dump and known(g.dump.spell) and UnitMana("player") >= g.dump.at then
     FC.Hint("dump", "Rage is high: " .. g.dump.spell .. " to dump (keep enough for " .. (g.dump.keep or "your key ability") .. ").", 8)
+  end
+  if g.lowmana and UnitPowerType("player") == 0 and UnitManaMax("player") > 0
+     and 100 * UnitMana("player") / UnitManaMax("player") < g.lowmana then
+    FC.Hint("lowmana", "Low mana: skip Consecration and drink before the next pull.", 20)
   end
   if g.defensives and UnitHealth("player") / math.max(1, UnitHealthMax("player")) < 0.4 then
     for i = 1, table.getn(g.defensives) do
