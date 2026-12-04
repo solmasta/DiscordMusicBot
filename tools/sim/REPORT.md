@@ -13,11 +13,11 @@ cat, Single Target, 252 characters. no errors
 - Rip combo points: 2 cp x3, 5 cp x12
 
 ### Druid - Feral Cat MULTI (Rake spread)
-cat, AoE, 118 characters. no errors
-- casts per minute: Claw 17.0, Shifting Power 7.0, Rake 5.0, Rip 4.0
-- busy (global cooldown / casting / channelling): 55%
-- rough estimate (druid only, for comparing rotations): 75 damage/s, 53 threat/s
-- uptime: Rake 67%, Rip 69%
+cat, AoE, 155 characters. no errors
+- casts per minute: Claw 17.0, Shifting Power 7.0, Faerie Fire (Feral) 7.0, Rake 5.0, Rip 4.0
+- busy (global cooldown / casting / channelling): 67%
+- rough estimate (druid only, for comparing rotations): 75 damage/s, 66 threat/s
+- uptime: Rake 67%, Rip 69%, Faerie Fire (Feral) 88%
 - Rip combo points: 5 cp x20
 
 ### Druid - Bear Tank ALL-IN-ONE (no mods)

@@ -94,15 +94,17 @@ local PRESETS = {
     -- YOU press Tab to move to the next enemy; the first press on each new target Rakes it
     -- (reset=target), so every mob bleeds. Staying on one target, it Claws to 5 points and Rips.
     -- It never changes target by itself: the 4.40-4.55 version tabbed on every press, also when
-    -- Rake could not cast (no Energy), so it raced through the targets.
+    -- Rake could not cast (no Energy), so it raced through the targets. 4.60: Faerie Fire (Feral)
+    -- last, [combat] only, as in Single Target (no Energy cost: fills the waits for Energy).
     { name = "Druid - Feral Cat MULTI (Rake spread)", group = "cat", profile = "AoE",
-      title = "Feral Cat - AoE", desc = "Rakes each new target you Tab to, then Claw and Rip. Never changes target itself.",
-      howto = "Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips. It never changes your target by itself (it only picks one when you have none or yours died).",
+      title = "Feral Cat - AoE", desc = "Rakes each new target you Tab to, then Claw and Rip, Faerie Fire. Never changes target itself.",
+      howto = "Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips. Faerie Fire (Feral) and Shifting Power in combat when you are short on Energy. It never changes your target by itself (it only picks one when you have none or yours died).",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
-      icon = "Rake", track = { "Rake", "Rip" }, lines = {
+      icon = "Rake", track = { "Rake", "Rip", "Faerie Fire (Feral)" }, lines = {
         "/targetenemy [noharm][dead]",
         "/castsequence reset=target Rake, Claw, Claw, Claw, Claw, Rip",
         "/cast [combat] Shifting Power",
+        "/cast [combat] Faerie Fire (Feral)()",
     } },
     ------------------------------------------------------------------ BEAR TANK
     -- 4.40 rebuild (priority list, tuned for threat at levels 20-39 and still right at 60): Maul on
