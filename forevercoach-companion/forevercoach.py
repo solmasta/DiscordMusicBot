@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""ForeverCoach companion: reads the addon's SavedVariables, asks Claude for coaching,
+and writes Advice.lua back into the addon folder (picked up on the next /reload).
+
+The WoW 1.12 addon sandbox has no network access, so this is the bridge.
+Only stdlib is used. Set ANTHROPIC_API_KEY (and optionally FC_MODEL).
+"""
+import argparse, glob, json, os, re, sys, time, urllib.request, urllib.error
+
+API = "https://api.anthropic.com/v1/messages"
+MODEL = os.environ.get("FC_MODEL", "claude-sonnet-5-5")
+STATE_NAME = "state.json"
+
+STR = re.compile(r'"((?:[^"\\]|\\.)*)"')
+
+
+def read_list(lua_text, field):
+    """Extract a list of JSON strings stored as ["field"] = { "...", "..." }."""
+    m = re.search(r'\["%s"\]\s*=\s*\{(.*?)\n\t\}' % field, lua_text, re.S)
+    if not m:
+        return []
+    out = []
+    for s in STR.findall(m.group(1)):
+        try:
+            out.append(json.loads(json.loads('"' + s + '"')))
+        except Exception:
+            pass
+    return out
+
+
+def find_sv(wow):
+    hits = glob.glob(os.path.join(wow, "WTF", "Account", "*", "SavedVariables", "ForeverCoach.lua"))
+    return sorted(hits, key=os.path.getmtime)[-1] if hits else None
+
+
+def call_claude(prompt):
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if not key:
+        sys.exit("Set ANTHROPIC_API_KEY first.")
+    body = json.dumps({
+        "model": MODEL, "max_tokens": 1200,
+        "system": ("You are a World of Warcraft Vanilla 1.12 combat coach for the Forever WoW server. "
+                   "Use only 1.12 mechanics: no talents/spells/abilities from later expansions, no GCD "
+                   "haste, rank-based spells, mana/rage/energy rules as in Vanilla. Be concrete and short. "
+                   "Reply with JSON only."),
+        "messages": [{"role": "user", "content": prompt}],
+    }).encode()
+    req = urllib.request.Request(API, body, {
+        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            data = json.load(r)
+    except urllib.error.HTTPError as e:
+        sys.exit("API error %s: %s" % (e.code, e.read().decode()[:300]))
+    return "".join(b.get("text", "") for b in data["content"] if b["type"] == "text")
+
+
+def lua_str(s):
+    return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ") + '"'
+
+
+def write_advice(path, advice):
+    tips = ",\n    ".join(lua_str(t) for t in advice.get("tips", [])[:6])
+    watch = ", ".join(lua_str(w) for w in advice.get("watch", [])[:8])
+    with open(path, "w") as f:
+        f.write("-- Written by forevercoach-companion. /reload in game to load.\n")
+        f.write("ForeverCoachAdvice = {\n  generated = %s,\n  focus = %s,\n  tips = {\n    %s\n  },\n  watch = { %s },\n}\n"
+                % (lua_str(time.strftime("%Y-%m-%d %H:%M")), lua_str(advice.get("focus", "")), tips, watch))
+
+
+def build_prompt(fights, baselines, state):
+    prev = state.get("last")
+    parts = [
+        "Recent fights (newest last), per-fight spell cast counts / damage / healing:",
+        json.dumps(fights[-8:]),
+        "Learned per-spec baselines (EMA of this player's own history; spell share = % of casts, iv = avg seconds between casts):",
+        json.dumps(baselines),
+    ]
+    if prev:
+        parts += ["Previous advice you gave: " + json.dumps(prev["advice"]),
+                  "Player metrics then: " + json.dumps(prev["metrics"]) +
+                  ". Judge whether they improved and adapt: drop tips that worked, sharpen ones that did not."]
+    parts.append(
+        'Return JSON: {"focus": "<=6 words, the single biggest lever", "tips": [up to 5 short, actionable tips], '
+        '"watch": [up to 5 exact spell names from the data that the addon should nag about when ready but unused]}. '
+        "Only name spells that appear in the data and exist in Vanilla 1.12.")
+    return "\n".join(parts)
+
+
+def metrics(fights):
+    last = fights[-5:]
+    n = max(1, len(last))
+    return {"dps": round(sum(f["dps"] for f in last) / n, 1),
+            "idle": round(sum(f["idle"] for f in last) / n, 1),
+            "deaths": sum(f["deaths"] for f in last)}
+
+
+def run_once(sv, addon_dir, state_path, force):
+    text = open(sv, encoding="utf-8", errors="replace").read()
+    fights = read_list(text, "export")
+    baselines = read_list(text, "exportBaselines")
+    state = json.load(open(state_path)) if os.path.exists(state_path) else {}
+    if not fights:
+        print("No fights exported yet. Fight for 15s+, then /reload and run again.")
+        return
+    newest = fights[-1]["id"]
+    if not force and state.get("seen") == newest:
+        print("Nothing new since last run.")
+        return
+    raw = call_claude(build_prompt(fights, baselines, state))
+    try:
+        advice = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
+    except ValueError:
+        sys.exit("Model did not return JSON:\n" + raw[:400])
+    write_advice(os.path.join(addon_dir, "Advice.lua"), advice)
+    json.dump({"seen": newest, "last": {"advice": advice, "metrics": metrics(fights)}}, open(state_path, "w"))
+    print("Focus:", advice.get("focus"))
+    for t in advice.get("tips", []):
+        print(" -", t)
+    print("Wrote Advice.lua. Type /reload in game.")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--wow", required=True, help="Forever WoW install folder (contains WTF and Interface)")
+    ap.add_argument("--watch", action="store_true", help="keep running; re-coach whenever the addon saves new fights")
+    ap.add_argument("--force", action="store_true")
+    a = ap.parse_args()
+    addon_dir = os.path.join(a.wow, "Interface", "AddOns", "ForeverCoach")
+    state_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), STATE_NAME)
+    if not os.path.isdir(addon_dir):
+        sys.exit("Addon not installed at " + addon_dir)
+    last_m = 0
+    while True:
+        sv = find_sv(a.wow)
+        if sv and os.path.getmtime(sv) != last_m:
+            last_m = os.path.getmtime(sv)
+            run_once(sv, addon_dir, state_path, a.force)
+        elif not sv and not a.watch:
+            sys.exit("No ForeverCoach SavedVariables yet: log in with the addon, then /reload.")
+        if not a.watch:
+            break
+        time.sleep(5)
+
+
+if __name__ == "__main__":
+    main()

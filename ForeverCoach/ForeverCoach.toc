@@ -1,0 +1,9 @@
+## Interface: 11200
+## Title: ForeverCoach
+## Notes: Learns how you play, gives live hints, and takes AI-written coaching from the companion app.
+## Author: solmasta
+## Version: 0.1.0
+## SavedVariables: ForeverCoachDB
+Advice.lua
+Core.lua
+UI.lua

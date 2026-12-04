@@ -1,0 +1,27 @@
+# ForeverCoach (Forever WoW, Vanilla 1.12)
+
+A learning combat coach.
+
+**In game (the addon, Lua 5.0):**
+- Parses your combat log lines and tracks every fight (DPS/HPS, damage taken, idle time, per-spell casts).
+- Learns a baseline per class + spec from *your own* history (moving average).
+- Live hints: idle too long, a spell you normally use is ready but unused, low health.
+- After each fight, flags drift from your baseline (DPS drop, idle time, dropped spells).
+- `/fc advice` shows the AI coaching; `/fc stats`, `/fc hints on|off`, `/fc reset`.
+
+**AI (the companion, `../forevercoach-companion/forevercoach.py`):**
+WoW 1.12 addons can't make network calls, so the companion bridges it. It reads the addon's
+SavedVariables (written on `/reload` or logout), sends your fights and baselines to Claude, and writes
+`Advice.lua` (tips, a focus, and a `watch` list of spells the addon should nag about). It remembers its
+previous advice and your metrics from then, so it adapts to whether you improved.
+
+Because of the sandbox, AI advice lands on `/reload`, not mid-pull. The live hints during a fight come from the local learner.
+
+## Install
+1. Copy the `ForeverCoach` folder to `<Forever WoW>/Interface/AddOns/`.
+2. Play, fight things for 15s+ (the learner needs ~3 fights per spec before hints kick in), `/reload`.
+3. `export ANTHROPIC_API_KEY=...` then `python3 forevercoach-companion/forevercoach.py --wow "<Forever WoW>"`
+   (add `--watch` to keep it running), then `/reload` in game and `/fc advice`.
+
+Notes: combat log parsing assumes an English client. Untested in-game; if a message pattern misses,
+check the strings in `ParseOutgoing`/`ParseHeal`/`ParseIncoming` in `Core.lua`.
