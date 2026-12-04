@@ -43,6 +43,7 @@ end
 
 function FC.ScanSpellbook()
   FC.spellIndex = {}
+  if not GetSpellName then return end  -- newer clients: spellbook API differs
   for i = 1, 300 do
     local name = GetSpellName(i, BOOKTYPE_SPELL)
     if not name then break end
@@ -356,18 +357,23 @@ local events = {
 for i = 1, table.getn(events) do frame:RegisterEvent(events[i]) end
 
 local elapsed = 0
-frame:SetScript("OnUpdate", function()
+frame:SetScript("OnUpdate", function(self_, p1_) local this = self_ or this; local arg1 = p1_ or arg1
   elapsed = elapsed + arg1
   if elapsed >= 1 then elapsed = 0; FC.Tick() end
 end)
 
-frame:SetScript("OnEvent", function()
+frame:SetScript("OnEvent", function(self_, p1_, p2_) local this = self_ or this; local event = p1_ or event; local arg1 = p2_ or arg1
   if event == "VARIABLES_LOADED" then
     ForeverCoachDB = ForeverCoachDB or {}
     if ForeverCoachDB.hints ~= nil then FC.opts.hints = ForeverCoachDB.hints end
   elseif event == "PLAYER_ENTERING_WORLD" then
+    if not FC.announced then
+      FC.announced = true
+      local ver, build, _, toc = GetBuildInfo()
+      FC.Print("loaded (client " .. tostring(ver) .. ", build " .. tostring(build) .. (toc and (", interface " .. tostring(toc)) or "") .. "). Type /fc for commands.")
+      if not GetSpellName then FC.Print("This client looks newer than 1.12, so fight tracking is limited. Please tell me the version shown above.") end
+    end
     FC.ScanSpellbook()
-    if not FC.announced then FC.announced = true; FC.Print("loaded. Type /fc for commands; /fc minimap if the button is missing.") end
     FC.ShowAdvice()
   elseif event == "SPELLS_CHANGED" or event == "CHARACTER_POINTS_CHANGED" then
     FC.ScanSpellbook()
@@ -391,9 +397,13 @@ end)
 
 -- Count button presses as activity so channeling / long casts don't read as idle.
 local function wrap(name)
-  local orig = getglobal(name)
+  local orig = _G[name]
   if not orig then return end
-  setglobal(name, function(a, b, c)
+  if hooksecurefunc then
+    hooksecurefunc(name, function() FC.Activity() end)
+    return
+  end
+  _G[name] = (function(a, b, c)
     FC.Activity()
     return orig(a, b, c)
   end)

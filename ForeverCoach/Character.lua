@@ -113,12 +113,12 @@ f:RegisterEvent("CHARACTER_POINTS_CHANGED")
 f:RegisterEvent("UNIT_INVENTORY_CHANGED")
 f:RegisterEvent("PLAYER_LEAVING_WORLD")
 local t = 0
-f:SetScript("OnEvent", function()
+f:SetScript("OnEvent", function(self_, p1_, p2_) local this = self_ or this; local event = p1_ or event; local arg1 = p2_ or arg1
   if event == "UNIT_INVENTORY_CHANGED" and arg1 ~= "player" then return end
   if event == "PLAYER_LEAVING_WORLD" then FC.ScanCharacter() return end
   dirty = true
 end)
-f:SetScript("OnUpdate", function()
+f:SetScript("OnUpdate", function(self_, p1_) local this = self_ or this; local arg1 = p1_ or arg1
   t = t + arg1
   if t < 2 then return end
   t = 0

@@ -23,14 +23,14 @@ f:SetFrameStrata("DIALOG")
 f:SetMovable(true)
 f:EnableMouse(true)
 f:RegisterForDrag("LeftButton")
-f:SetScript("OnDragStart", function() this:StartMoving() end)
-f:SetScript("OnDragStop", function() this:StopMovingOrSizing() end)
-f:SetBackdrop({
+f:SetScript("OnDragStart", function(self_) local this = self_ or this this:StartMoving() end)
+f:SetScript("OnDragStop", function(self_) local this = self_ or this this:StopMovingOrSizing() end)
+if f.SetBackdrop then f:SetBackdrop({
   bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
   edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
   tile = true, tileSize = 32, edgeSize = 32,
   insets = { left = 11, right = 12, top = 12, bottom = 11 },
-})
+}) end
 f:Hide()
 if UISpecialFrames then table.insert(UISpecialFrames, "ForeverCoachWindow") end
 
@@ -66,9 +66,9 @@ settings:Hide()
 local function checkbox(name, y, label, getter, setter)
   local cb = CreateFrame("CheckButton", name, settings, "UICheckButtonTemplate")
   cb:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, y)
-  local txt = getglobal(name .. "Text")
+  local txt = _G[name .. "Text"]
   if txt then txt:SetText(label) end
-  cb:SetScript("OnClick", function() setter(this:GetChecked() and true or false) end)
+  cb:SetScript("OnClick", function(self_, p1_) local this = self_ or this; local arg1 = p1_ or arg1 setter(this:GetChecked() and true or false) end)
   cb.refresh = function() cb:SetChecked(getter()) end
   return cb
 end
@@ -125,7 +125,7 @@ for i = 1, table.getn(TABS) do
   b:SetWidth(88); b:SetHeight(22)
   b:SetPoint("TOPLEFT", f, "TOPLEFT", 22 + (i - 1) * 92, -58)
   b:SetText(tname)
-  b:SetScript("OnClick", function() showTab(tname) end)
+  b:SetScript("OnClick", function(self_, p1_) local this = self_ or this; local arg1 = p1_ or arg1 showTab(tname) end)
   tabButtons[tname] = b
 end
 
