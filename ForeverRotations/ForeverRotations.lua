@@ -57,47 +57,45 @@ local PRESETS = {
     -- loops plus one extra (Shifting Power, Faerie Fire, Shifting Power), so each press stays under
     -- 255 characters while the whole sequence holds more (Pounce fits again). With the GSE-style
     -- engine off, the plain one-macro "lines" version is used.
-    -- FRONT OR BEHIND (4.41, on request): one button for wherever you stand. One line does
-    -- "/cast [stealth] Ravage; [nocombat] !Prowl": Ravage while prowling, otherwise Prowl when out of
-    -- combat (! = never toggle it off), nothing in combat (no error spam). Ravage from Prowl when
-    -- behind (from the front it cannot cast and the loops open with Rake). No
-    -- /startattack: Rake, Claw and Shred start your auto attack themselves (and /startattack would
-    -- break Prowl too early). Then two loops side by side: the Shred loop only casts when you are
-    -- behind (Shred needs it); when it cannot, the press falls through to the Claw loop (which
-    -- starts with Claw, so Rake is not cast twice). Each loop ends in Rip after five combo points
-    -- of its own builders. 4.42: Faerie Fire (Feral) is back as the last line, [combat] only (it
-    -- would break Prowl and pull from 30 yards on the way in); it costs no Energy, so it fills the
-    -- global cooldowns where you are waiting for Energy. [learned:Shred] keeps the Shred loop out until you learn Shred (level
-    -- 22): without it that loop would shrink to Rake, Rake and spam Rake. Shifting Power is last: it fires when neither loop can cast, i.e. when
-    -- you are short on Energy (the guide: use it when no Energy is wasted), and never in Prowl
-    -- before the opener. Pounce is left out to fit the 255-character limit.
+    -- SINGLE TARGET (4.56). Front or behind, one plain macro:
+    --   Ravage from Prowl when behind; Pounce from Prowl in front (Rake before Pounce is learned).
+    --   Two loops side by side: the Shred loop only casts when you are behind (Shred needs it);
+    --   when it cannot, the press falls through to the Claw loop. Each ends in Rip at 5 combo
+    --   points. [learned:Shred] keeps the Shred loop out until Shred is learned.
+    --   Prowl comes AFTER the attacks: it is only cast when nothing else could (you are not in
+    --   melee range yet), so a press in range opens straight away and a press on the way in puts
+    --   you in Prowl. Prowl is off the global cooldown, so with Prowl first (4.41-4.55) a press in
+    --   range went into Prowl and Raked in the same press. "!" never toggles Prowl off.
+    --   Shifting Power is [combat] only and last (the guide: when no Energy is wasted). Before,
+    --   it fired in Prowl on the way in, which took you out of Prowl.
+    --   Faerie Fire (Feral) is left out to fit the 255-character limit; no /startattack (it
+    --   would break Prowl; Rake, Claw and Shred start auto attack themselves).
     { name = "Druid - Feral Cat ANYWHERE", group = "cat", profile = "Single Target",
-      title = "Feral Cat - Single Target", desc = "Prowl, Ravage, then Shred from behind or Claw from the front, Rip, Faerie Fire.",
-      howto = "Cat Form, one target, any position. Out of combat it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, otherwise it opens with Rake. Then Shred whenever you are behind and Claw when you are not, Rake kept up and Rip at 5 combo points, Shifting Power and Faerie Fire (Feral) when you are short on Energy.",
+      title = "Feral Cat - Single Target", desc = "Prowl, Ravage or Pounce, then Shred from behind or Claw from the front, Rake, Rip, Shifting Power.",
+      howto = "Cat Form, one target, any position. Start pressing before you reach the target and it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, Pounce from the front (Rake until you learn Pounce). Then Shred whenever you are behind and Claw when you are not, Rake kept up, Rip at 5 combo points and Shifting Power in combat when you are short on Energy. Nothing in it breaks Prowl before the opener. Faerie Fire (Feral) is not in it: cast it yourself if you want it.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loops only move on when a spell actually casts.",
-      -- 4.55: a plain macro again (no GSE steps). It was the only built-in rotation left on the
-      -- hidden /click step button, which does not work on this client (see plainMacro).
-      icon = "Prowl", track = { "Rake", "Rip", "Faerie Fire (Feral)" }, lines = {
+      icon = "Prowl", track = { "Rake", "Rip", "Pounce" }, lines = {
         "/targetenemy [noharm][dead]",
-        "/cast [stealth] Ravage; [nocombat] !Prowl",
+        "/cast [stealth] Ravage",
+        "/cast [stealth] Pounce",
         "/castsequence [learned:Shred] reset=target Rake, Shred, Shred, Rake, Shred, Rip",
         "/castsequence reset=target Claw, Claw, Rake, Claw, Claw, Rip",
-        "/cast Shifting Power",
-        "/cast [combat] Faerie Fire (Feral)()",
+        "/cast [nocombat] !Prowl",
+        "/cast [combat] Shifting Power",
     } },
-    -- MULTI-TARGET (not from the guide; Cat Form has no AoE ability in Forever): Rake the target,
-    -- then switch to the next enemy, so repeated presses put a Rake bleed on every mob in a pack.
-    -- Each press moves your target, even when there is not enough Energy to Rake, and combo points
-    -- stay on the mob you left, so this spends nothing: it only spreads bleeds.
+    -- AOE (4.56; not from the guide: Cat Form has no AoE ability in Forever, Swipe is Bear only).
+    -- YOU press Tab to move to the next enemy; the first press on each new target Rakes it
+    -- (reset=target), so every mob bleeds. Staying on one target, it Claws to 5 points and Rips.
+    -- It never changes target by itself: the 4.40-4.55 version tabbed on every press, also when
+    -- Rake could not cast (no Energy), so it raced through the targets.
     { name = "Druid - Feral Cat MULTI (Rake spread)", group = "cat", profile = "AoE",
-      title = "Feral Cat - AoE", desc = "Rakes each enemy in turn; switches target every press.",
-      howto = "Cat Form, 2+ enemies. Each press Rakes your target and moves to the next one, so every mob bleeds. Spends no combo points: switch to Single Target to finish one off.",
-      speed = "Tap about once a second. Every press moves your target, so tapping faster just cycles targets without casting.",
-      icon = "Rake", track = { "Rake" }, lines = {
+      title = "Feral Cat - AoE", desc = "Rakes each new target you Tab to, then Claw and Rip. Never changes target itself.",
+      howto = "Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips. It never changes your target by itself (it only picks one when you have none or yours died).",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
+      icon = "Rake", track = { "Rake", "Rip" }, lines = {
         "/targetenemy [noharm][dead]",
-        "/startattack",
-        "/cast Rake",
-        "/targetenemy",
+        "/castsequence reset=target Rake, Claw, Claw, Claw, Claw, Rip",
+        "/cast [combat] Shifting Power",
     } },
     ------------------------------------------------------------------ BEAR TANK
     -- 4.40 rebuild (priority list, tuned for threat at levels 20-39 and still right at 60): Maul on

@@ -193,7 +193,7 @@ class Sim:
         self.damage = self.threat = 0.0
         self.dot_rate = {}   # debuff name -> damage per second per stack (primary target)
         self.stealth = self.g.get("form") == "cat" and not self.anywhere  # cats start from Prowl
-        # (Front or Behind starts out of Prowl: the macro casts Prowl itself)
+        # (Cat Single Target starts out of Prowl, walking up: the macro casts Prowl itself)
         self.next_hit = 1.0 + pull_delay   # the mob reaches you and starts hitting
         self.swing_rage, self.hit_rage = swing_rage, hit_rage
         self.stack_cap_blocks = stack_cap_blocks  # model: a stacking debuff at max stacks cannot be recast
@@ -208,6 +208,8 @@ class Sim:
             return "ranged"  # Survival AoE is played at range (Multi-Shot, Volley)
         if self.weave:
             return "melee" if int(self.t / 3) % 2 == 0 else "ranged"
+        if self.anywhere and self.g.get("form") == "cat" and self.t < 3.0:
+            return "ranged"  # Cat Single Target: the fight starts 3 s away, walking up (Prowl on the way)
         return self.g["dist"]
 
     def has_debuff(self, name, ti=None):

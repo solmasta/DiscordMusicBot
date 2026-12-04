@@ -6,18 +6,19 @@ Spell numbers are Classic approximations (tools/sim/spells.py), not confirmed Fo
 
 ### Druid - Feral Cat ANYWHERE
 cat, Single Target, 252 characters. no errors
-- casts per minute: Claw 10.8, Shifting Power 7.6, Faerie Fire (Feral) 7.0, Rake 6.0, Shred 3.6, Rip 3.0, Prowl 1.0
-- busy (global cooldown / casting / channelling): 65%
-- rough estimate (druid only, for comparing rotations): 68 damage/s, 61 threat/s
-- uptime: Rake 67%, Rip 51%, Faerie Fire (Feral) 90%
-- Rip combo points: 2 cp x3, 5 cp x12
+- casts per minute: Claw 10.4, Shifting Power 7.0, Rake 5.6, Shred 3.0, Rip 3.0, Prowl 1.0, Ravage 0.6, Pounce 0.4
+- busy (global cooldown / casting / channelling): 51%
+- rough estimate (druid only, for comparing rotations): 66 damage/s, 47 threat/s
+- uptime: Rake 68%, Rip 45%, Pounce 12%
+- Rip combo points: 1 cp x3, 5 cp x12
 
 ### Druid - Feral Cat MULTI (Rake spread)
-cat, AoE, 64 characters. no errors
-- casts per minute: Rake 20.0
-- busy (global cooldown / casting / channelling): 33%
-- rough estimate (druid only, for comparing rotations): 42 damage/s, 29 threat/s
-- uptime: Rake 38%
+cat, AoE, 118 characters. no errors
+- casts per minute: Claw 17.0, Shifting Power 7.0, Rake 5.0, Rip 4.0
+- busy (global cooldown / casting / channelling): 55%
+- rough estimate (druid only, for comparing rotations): 75 damage/s, 53 threat/s
+- uptime: Rake 67%, Rip 69%
+- Rip combo points: 5 cp x20
 
 ### Druid - Bear Tank ALL-IN-ONE (no mods)
 bear, Single Target, 253 characters. no errors

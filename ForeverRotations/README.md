@@ -42,7 +42,7 @@ Every rotation uses only abilities from the Forever class guides.
 
 | Spec | Single Target | AoE |
 |---|---|---|
-| **Feral Cat (Druid)** | Prowl, Ravage, then Shred from behind or Claw from the front, Rip, Faerie Fire. | Rakes each enemy in turn; switches target every press. |
+| **Feral Cat (Druid)** | Prowl, Ravage or Pounce, then Shred from behind or Claw from the front, Rake, Rip, Shifting Power. | Rakes each new target you Tab to, then Claw and Rip. Never changes target itself. |
 | **Bear Tank (Druid)** | Maul every swing, Primal Bite, Lacerate, Swipe, Demoralizing Roar, Faerie Fire. | Primal Bite, Demoralizing Roar, Lacerate + 3 Swipes. |
 | **Balance (Druid)** | Insect Swarm and Moonfire kept up; Wrath, Starfire, Starfire. | Hurricane at your cursor. 5+ enemies or trash. |
 | **Combat Rogue** | Shank on cooldown; Sinister Strike, SnD, Eviscerate. | Blade Flurry on cooldown + the single-target loop. |
@@ -67,8 +67,8 @@ Every rotation uses only abilities from the Forever class guides.
 
 How to use each rotation (the window shows the same text under **How to use** when you select one):
 
-- **Feral Cat - Single Target:** Cat Form, one target, any position. Out of combat it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, otherwise it opens with Rake. Then Shred whenever you are behind and Claw when you are not, Rake kept up and Rip at 5 combo points, Shifting Power and Faerie Fire (Feral) when you are short on Energy.
-- **Feral Cat - AoE:** Cat Form, 2+ enemies. Each press Rakes your target and moves to the next one, so every mob bleeds. Spends no combo points: switch to Single Target to finish one off.
+- **Feral Cat - Single Target:** Cat Form, one target, any position. Start pressing before you reach the target and it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, Pounce from the front (Rake until you learn Pounce). Then Shred whenever you are behind and Claw when you are not, Rake kept up, Rip at 5 combo points and Shifting Power in combat when you are short on Energy. Nothing in it breaks Prowl before the opener. Faerie Fire (Feral) is not in it: cast it yourself if you want it.
+- **Feral Cat - AoE:** Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips. It never changes your target by itself (it only picks one when you have none or yours died).
 - **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar every 30 s and Faerie Fire (Feral) every 40 s, Lacerate and Swipe in turn, Maul on every swing, Swipe with spare Rage. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.
 - **Bear Tank - AoE:** Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack every 30 seconds, then Lacerate and three Swipes. Growl or Challenging Roar yourself when a mob runs at someone else.
 - **Balance - Single Target:** Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps Insect Swarm and Moonfire up (recast every 12 seconds) and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.
@@ -117,7 +117,7 @@ How to use each rotation (the window shows the same text under **How to use** wh
 | Rotation | Press speed |
 |---|---|
 | Feral Cat - Single Target | Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loops only move on when a spell actually casts. |
-| Feral Cat - AoE | Tap about once a second. Every press moves your target, so tapping faster just cycles targets without casting. |
+| Feral Cat - AoE | Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts. |
 | Bear Tank - Single Target, Bear Tank - AoE, Combat - Single Target, Combat - AoE, Assassination - Single Target, Assassination - AoE, Protection - Single Target, Protection - AoE | Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts. |
 | Balance - Single Target | Tap steadily, about every 0.25 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell. |
 | Balance - AoE | Press once per Hurricane. Pressing again while it channels does nothing. |
@@ -145,11 +145,13 @@ How they were chosen:
 
 - **Feral Cat:** the guide's priorities: Rake kept up, a 5 combo point Rip, Shred from behind or Claw.
   Two Rakes per loop (each also gives a combo point) keep Rake up about twice as long as one.
-  Shifting Power is cast whenever ready and Faerie Fire kept up; Ferocious Bite stays on your own key.
+  Shifting Power in combat when the builders are short on Energy (never in Prowl: it would take
+  you out of it). Prowl is cast only when nothing else can be (on the way in), so a press in range
+  never goes into Prowl and attacks in the same press. Faerie Fire (Feral) does not fit with the
+  opener; Ferocious Bite and Faerie Fire stay on your own keys.
 - **Feral Cat AoE:** not from the guide (Cat Form has no AoE ability in Forever; Swipe is a
-  Bear ability). Each press Rakes your target and then switches to the next enemy, so a pack ends up
-  with Rake on every mob. It moves your target on every press, even when you lack Energy, and it
-  spends no combo points.
+  Bear ability). You press Tab; the first press on each new target Rakes it (the loop restarts on a
+  target change), so a pack ends up with Rake on every mob. It never changes target by itself.
 - **Bear Tank:** the tank guide's priorities, plus its debuffs (Demoralizing Roar, Faerie Fire) and
   the Enrage opener. Maul is always the last thing a press tries, so Primal Bite, Lacerate, Swipe
   and Demoralizing Roar get the Rage first and Maul takes what is left (a macro cannot read Rage).
