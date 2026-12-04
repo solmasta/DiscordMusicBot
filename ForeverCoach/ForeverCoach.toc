@@ -6,6 +6,7 @@
 ## SavedVariables: ForeverCoachDB
 Advice.lua
 Core.lua
+Coach.lua
 UI.lua
 Character.lua
 MinimapButton.lua

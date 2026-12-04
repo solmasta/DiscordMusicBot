@@ -103,7 +103,7 @@ function FC.ShowBuild()
     FC.Print("AI build advice" .. ((a.statpriority and a.statpriority ~= "") and (" (stats: " .. a.statpriority .. ")") or "") .. ":")
     for i = 1, table.getn(a.build) do FC.Print(i .. ". " .. a.build[i]) end
   else
-    FC.Print("No AI build advice yet. Run the companion, then /reload.")
+    FC.ShowLocalBuild()
   end
 end
 

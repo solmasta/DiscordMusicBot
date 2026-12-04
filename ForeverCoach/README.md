@@ -9,13 +9,18 @@ A learning combat coach.
 - After each fight, flags drift from your baseline (DPS drop, idle time, dropped spells).
 - `/fc advice` shows the AI coaching; `/fc build` runs a gear/talent check plus AI build advice; a draggable minimap button gives click shortcuts (left: advice, ctrl: build, shift: stats, right: hints toggle); `/fc stats`, `/fc hints on|off`, `/fc reset`.
 
-**AI (the companion, `../forevercoach-companion/forevercoach.py`):**
+**AI (optional; the addon already works without a key via a built-in local coach. Companion, `../forevercoach-companion/forevercoach.py`):**
 WoW 1.12 addons can't make network calls, so the companion bridges it. It reads the addon's
 SavedVariables (written on `/reload` or logout), sends your fights and baselines to Claude, and writes
 `Advice.lua` (tips, a focus, and a `watch` list of spells the addon should nag about). It remembers its
 previous advice and your metrics from then, so it adapts to whether you improved.
 
 Because of the sandbox, AI advice lands on `/reload`, not mid-pull. The live hints during a fight come from the local learner.
+
+## No API key needed
+The addon includes a local coach (`Coach.lua`): `/fc advice` and `/fc build` give tips from your own fight history
+(idle time, DPS drops, unused abilities, mana, deaths, damage taken, trends) plus a general stat priority for your spec.
+The companion + API key only adds Claude's deeper, talent/gear-aware advice.
 
 ## Install
 1. Copy the `ForeverCoach` folder to `<Forever WoW>/Interface/AddOns/`.

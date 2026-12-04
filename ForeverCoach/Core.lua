@@ -210,6 +210,7 @@ function FC.Learn(key, s)
   b.dps = ema(b.dps, s.dps, b.n)
   b.hps = ema(b.hps, s.hps, b.n)
   b.idle = ema(b.idle, s.idle, b.n)
+  if s.mana then b.mana = ema(b.mana, s.mana, b.n) end
   if s.dps > b.bestDps then b.bestDps = s.dps end
   for name, r in pairs(s.spells) do
     local bs = b.spells[name]
@@ -280,6 +281,12 @@ function FC.EndFight()
   if dur < MIN_FIGHT then return end
   local key = FC.GetKey()
   local s = FC.Summarize(f, dur)
+  if UnitPowerType("player") == 0 and UnitManaMax("player") > 0 then
+    s.mana = 100 * UnitMana("player") / UnitManaMax("player")
+  end
+  ForeverCoachDB.hist = ForeverCoachDB.hist or {}
+  table.insert(ForeverCoachDB.hist, { k = key, dps = s.dps, idle = s.idle, d = s.deaths, m = s.mana })
+  while table.getn(ForeverCoachDB.hist) > 30 do table.remove(ForeverCoachDB.hist, 1) end
   FC.fight = f -- Export reads stamp
   local notes = FC.Compare(key, s)
   FC.Learn(key, s)
@@ -396,7 +403,7 @@ wrap("UseAction")
 function FC.ShowAdvice(always)
   local a = ForeverCoachAdvice
   if not a or not a.tips or table.getn(a.tips) == 0 then
-    if always then FC.Print("No AI advice yet. Run the companion app, then /reload.") end
+    if always then FC.ShowLocalAdvice() end
     return
   end
   FC.Print("AI coach (" .. (a.generated or "?") .. ")" .. ((a.focus and a.focus ~= "") and (" - focus: " .. a.focus) or ""))
