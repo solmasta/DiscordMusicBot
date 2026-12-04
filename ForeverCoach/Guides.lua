@@ -20,21 +20,24 @@ FC.Guides = {
   },
 
   ["PALADIN|Protection"] = {
-    src = "Forever Protection Paladin guide (patch 1.60.1); numbers in it are disputed in comments, so none are used here",
+    src = "Forever Protection Paladin rotation guide (patch 1.60.1)",
     prebuff = {
       { "Righteous Fury" },
+      { "Retribution Aura" },
       { "Seal of Fury", "Seal of Righteousness", "Seal of Wisdom", "Seal of Light", "Seal of the Crusader", "Seal of Justice", "Seal of Command" },
     },
-    ready = { "Holy Shield", "Holy Strike" },
-    defensives = { "Templar's Bulwark", "Divine Protection" },
+    ready = { "Judgement", "Consecration", "Holy Shock", "Holy Shield", "Holy Strike" },
+    manaGate = { Consecration = 30 },   -- only nag about Consecration when mana is above this %
+    defensives = { "Templar's Bulwark", "Lay on Hands" },
     lowmana = 15,
     tips = {
-      "Keep Righteous Fury up and a Seal active before pulling. Seal of Fury's Judgement is your taunt (it taunts for a few seconds), so keep it ready for loose mobs.",
-      "Use Holy Strike and Holy Shield on cooldown; Consecration is your AoE threat on up to 4 targets.",
-      "Mana is your limit. Players report you can't sustain Consecration on cooldown: use it when mana allows and drink before pulling.",
-      "Pick Seals to match what the group needs: Wisdom for mana, Light for healing, Crusader for extra Holy damage taken, Fury for threat and absorb.",
-      "Templar's Bulwark is a big 8-second absorb with a Forbearance lockout. Save it for predictable burst, since you have no percent damage reduction cooldown.",
-      "Your snap threat is weak unless you take Holy talents, so let the tank-to-DPS threat gap build before heavy AoE.",
+      "Single target: keep Seal of Fury up, Judgement (off the GCD), Consecration if mana allows, Holy Shock (if talented), Holy Shield, Holy Strike. Exorcism on Undead/Demons, Hammer of Wrath when tanking 0-1 targets.",
+      "AoE: Seal of Fury, Judgement, Consecration (mana permitting), Holy Wrath on Undead/Demons if you're not tanking, Holy Shield, Holy Shock, Holy Strike, Exorcism, Hammer of Wrath on 0-1 targets.",
+      "Try to land 2 Holy Strikes inside each Holy Shield window; don't burn Holy Strike if Holy Shield is about to come off cooldown.",
+      "Open with your assigned seal debuff: Seal of the Crusader or Seal of Wisdom on the first Judgement, but skip it if the target won't live 20-30 seconds. Swift Judgement resets Judgement for extra opening threat.",
+      "Consecration is the first thing to drop when mana is tight. Keep Righteous Fury and Retribution Aura up before pulling.",
+      "Save Templar's Bulwark (a flat absorb) for heavy incoming damage. Divine Shield plus Seal of Fury's taunt, or plus Swift Judgement, forces a mob to hit you while you're immune.",
+      "Spare globals are for utility: Cleanse, Blessing of Protection or Freedom on allies (reapply your blessing after), and a 1-hour Blessing of Kings.",
     },
   },
 
@@ -119,9 +122,14 @@ function FC.GuideTick()
   local g = FC.GetGuide()
   if not g then return end
   if g.ready then
+    local manaPct = 100
+    if UnitPowerType("player") == 0 and UnitManaMax("player") > 0 then
+      manaPct = 100 * UnitMana("player") / UnitManaMax("player")
+    end
     for i = 1, table.getn(g.ready) do
       local n = g.ready[i]
-      if ready(n) then FC.Hint("g" .. n, n .. " is ready (use it on cooldown if you have the Rage).", 8) end
+      local gate = g.manaGate and g.manaGate[n]
+      if ready(n) and (not gate or manaPct >= gate) then FC.Hint("g" .. n, n .. " is ready (use it on cooldown if you have the Rage).", 8) end
     end
   end
   if g.dump and known(g.dump.spell) and UnitMana("player") >= g.dump.at then
