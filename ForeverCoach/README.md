@@ -57,3 +57,7 @@ Rewritten for the modern client (Interface 16001): uses `CombatLogGetCurrentEven
 - The window, hint banner and buttons are now plain frames and textures. No Blizzard UI templates are used, so nothing touches Blizzard's protected UI.
 - On clients that provide `C_DamageMeter`, the addon no longer registers for the combat log (the client restricts it to Blizzard's UI). Damage, healing and damage taken come from the built-in damage meter, and casts are counted from your own cast events.
 - New look: dark flat theme, tab underline, slim scrollbar, coloured headings and bullets, a one-line description under each tab.
+
+## 0.3.2: easier-to-read gear tab
+
+Each upgrade now shows its slot, a size label (Small, Solid or Big upgrade), the item it replaces, and the stat changes in green and red. Sections are labelled: Your gear, Upgrades, Save for later, and Can't score yet.

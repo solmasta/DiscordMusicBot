@@ -223,10 +223,42 @@ function FC.SetWeight(stat, value)
   FC.Print("Weight for " .. STAT_NAMES[stat] .. " set to " .. v .. " (" .. base .. ").")
 end
 
+local SLOT_NAMES = { [1] = "Head", [2] = "Neck", [3] = "Shoulders", [5] = "Chest", [6] = "Waist", [7] = "Legs",
+  [8] = "Feet", [9] = "Wrists", [10] = "Hands", [11] = "Ring", [12] = "Ring", [15] = "Back", [17] = "Shield" }
+
+local function green(t) return "|cff40ff40" .. t .. "|r" end
+local function red(t) return "|cffff6060" .. t .. "|r" end
+
+-- "+14 Agility, -3 Stamina" for new vs old, biggest weighted changes first
+local function diffLine(new, old, w)
+  local rows = {}
+  local seen = {}
+  for s in pairs(new) do seen[s] = true end
+  for s in pairs(old) do seen[s] = true end
+  for s in pairs(seen) do
+    if s ~= "dps" then
+      local d = (new[s] or 0) - (old[s] or 0)
+      if d ~= 0 then table.insert(rows, { s = s, d = d, mag = math.abs(d) * (w[s] or 0.05) }) end
+    end
+  end
+  table.sort(rows, function(a, b) return a.mag > b.mag end)
+  local parts = {}
+  for i = 1, math.min(5, #rows) do
+    local r = rows[i]
+    local label = (r.d > 0 and "+" or "") .. r.d .. " " .. (STAT_NAMES[r.s] or r.s)
+    parts[i] = r.d > 0 and green(label) or red(label)
+  end
+  return table.concat(parts, "  ")
+end
+
+local function rating(gain)
+  if gain >= 50 then return "Big upgrade" elseif gain >= 20 then return "Solid upgrade" end
+  return "Small upgrade"
+end
+
 function FC.ShowGear()
   if safeInCombat() then FC.Print("Gear scanning only runs out of combat.") return end
   local w, base = FC.GetWeights()
-  FC.Print("Gear advice for " .. base .. ":")
 
   -- Totals from what you're wearing
   local totals = {}
@@ -240,12 +272,13 @@ function FC.ShowGear()
     end
   end
   local tl = {}
-  for s, v in pairs(totals) do if s ~= "armor" then table.insert(tl, { s, v * (w[s] or 0.01) , v }) end end
+  for s, v in pairs(totals) do if s ~= "armor" then table.insert(tl, { s, v * (w[s] or 0.01), v }) end end
   table.sort(tl, function(a, b) return a[2] > b[2] end)
   local parts = {}
   for i = 1, math.min(6, #tl) do parts[i] = (STAT_NAMES[tl[i][1]] or tl[i][1]) .. " " .. tl[i][3] end
-  if #parts > 0 then FC.Print("Worn gear gives (by weight): " .. table.concat(parts, ", ")) end
-  if unknownEquipped > 0 then FC.Print(unknownEquipped .. " worn item(s) have undiscovered stats, so totals are partial.") end
+  FC.Print("Your gear (" .. base .. "):")
+  if #parts > 0 then FC.Print("- Main stats: " .. table.concat(parts, ", ")) end
+  if unknownEquipped > 0 then FC.Print("- " .. unknownEquipped .. " worn item(s) have undiscovered stats, so these totals are partial.") end
 
   -- Upgrades from bags
   local bags, loading = FC.ScanBags()
@@ -268,17 +301,21 @@ function FC.ShowGear()
         table.insert(unknown, it)
       else
         local candScore = score(it.stats, w)
-        local curScore, curKnown
+        local cmpSlot = slot
+        local curScore, curKnown, curLink
         if slot == 11 then
-          local a, ak = equippedScore(11, w); local b, bk = equippedScore(12, w)
-          curScore, curKnown = math.min(a, b), ak and bk
+          local a, ak, al = equippedScore(11, w); local b2, bk, bl = equippedScore(12, w)
+          if b2 < a then cmpSlot = 12; curScore, curKnown, curLink = b2, bk, bl
+          else curScore, curKnown, curLink = a, ak, al end
+          curKnown = ak and bk
         else
-          curScore, curKnown = equippedScore(slot, w)
+          curScore, curKnown, curLink = equippedScore(slot, w)
         end
         if curKnown ~= false or curScore == 0 then
           local gain = (candScore - curScore) / math.max(curScore, 1) * 100
           if candScore > curScore and gain >= 8 then
-            table.insert(ups, { it = it, gain = gain, slot = slot })
+            local oldStats = curLink and itemStats(curLink) or {}
+            table.insert(ups, { it = it, gain = gain, slot = slot, curLink = curLink, oldStats = oldStats })
           end
         end
       end
@@ -286,24 +323,38 @@ function FC.ShowGear()
   end
   table.sort(ups, function(a, b) return a.gain > b.gain end)
   if #ups == 0 then
-    FC.Print("No clear upgrades in your bags (needs 8%+ better by your weights).")
+    FC.Print("Upgrades:")
+    FC.Print("- Nothing in your bags is clearly better than what you wear (needs 8%+ by your weights).")
   else
-    FC.Print("Upgrades in your bags:")
+    FC.Print("Upgrades (" .. #ups .. "):")
     for i = 1, math.min(8, #ups) do
       local u = ups[i]
-      FC.Print(string.format("- %s: +%d%% (%s)", u.it.link, math.floor(u.gain), statLine(u.it.stats)))
+      local slotName = SLOT_NAMES[u.slot] or "Item"
+      local head = string.format("- %s: %s  (%s)", slotName, u.it.link, rating(u.gain))
+      FC.Print(head)
+      if u.curLink then
+        FC.Print("    replaces " .. u.curLink)
+      else
+        FC.Print("    fills your empty " .. slotName .. " slot")
+      end
+      local d = diffLine(u.it.stats, u.oldStats, w)
+      if d ~= "" then FC.Print("    " .. d) end
     end
+    if #ups > 8 then FC.Print("- ...and " .. (#ups - 8) .. " smaller upgrades.") end
   end
   if #later > 0 then
-    FC.Print("Not usable yet (level):")
-    for i = 1, math.min(4, #later) do FC.Print(string.format("- %s (needs level %d)", later[i].link, later[i].minLevel)) end
+    FC.Print("Save for later (level too low):")
+    for i = 1, math.min(4, #later) do
+      FC.Print(string.format("- %s  (level %d)", later[i].link, later[i].minLevel))
+    end
   end
   if #unknown > 0 then
-    FC.Print(#unknown .. " bag item(s) have undiscovered stats on Forever, so I can't score them. Equip or inspect them to reveal stats:")
-    for i = 1, math.min(5, #unknown) do FC.Print("- " .. unknown[i].link) end
+    FC.Print("Can't score yet (" .. #unknown .. "):")
+    FC.Print("- Forever hides these items' stats until you discover them. Equip or inspect them to find out.")
+    for i = 1, math.min(5, #unknown) do FC.Print("    " .. unknown[i].link) end
   end
-  if loading > 0 then FC.Print(loading .. " item(s) were still loading; run this again in a moment.") end
-  FC.Print("Weights are generic starting points. /fc weights to see them, /fc weight <stat> <value> to tune. Trinkets and weapons are not scored.")
+  if loading > 0 then FC.Print(loading .. " item(s) were still loading; open this tab again in a moment.") end
+  FC.Print("Weights are generic starting points. Type /fc weights to see them and /fc weight <stat> <value> to tune. Trinkets and weapons are not scored.")
 end
 
 -- JSON for the optional AI companion (bag items with mapped stats)
