@@ -389,12 +389,69 @@ function FC.Export(key, s, stamp)
   end
 end
 
+-- On clients that restrict the combat log to Blizzard's own UI, C_DamageMeter is the
+-- allowed source of damage and healing totals. Everything is pcall'd and secret-guarded.
+local USE_METER = (C_DamageMeter ~= nil)
+function FC.UsingMeter() return USE_METER end
+
+local function spellNameById(id)
+  id = clean(id)
+  if not id then return nil end
+  if C_Spell and C_Spell.GetSpellName then
+    local ok, n = pcall(C_Spell.GetSpellName, id)
+    if ok and n then return clean(n) end
+  end
+  if GetSpellInfo then
+    local ok, n = pcall(GetSpellInfo, id)
+    if ok then return clean(n) end
+  end
+  return nil
+end
+
+local function meterFill(f)
+  local DMT = Enum and Enum.DamageMeterType
+  local ST = Enum and Enum.DamageMeterSessionType
+  if not (DMT and ST and C_DamageMeter) then return end
+  local function total(mtype, perSpell, target)
+    local sess = C_DamageMeter.GetCombatSessionFromType and C_DamageMeter.GetCombatSessionFromType(ST.Current, mtype)
+    if not sess or not sess.combatSources then return 0 end
+    for _, src in ipairs(sess.combatSources) do
+      local guid = clean(src.sourceGUID)
+      if clean(src.isLocalPlayer) or (guid and guid == FC.guid) then
+        local amt = clean(src.totalAmount)
+        if perSpell and guid and C_DamageMeter.GetCombatSessionSourceFromType then
+          local ok, det = pcall(C_DamageMeter.GetCombatSessionSourceFromType, ST.Current, mtype, guid)
+          if ok and det and det.combatSpells then
+            for _, sp in ipairs(det.combatSpells) do
+              local name = spellNameById(sp.spellID)
+              local v = clean(sp.totalAmount)
+              if name and type(v) == "number" then
+                if not f.spells[name] then f.spells[name] = { c = 0, d = 0, h = 0 } end
+                f.spells[name][target] = f.spells[name][target] + v
+              end
+            end
+          end
+        end
+        return type(amt) == "number" and amt or 0
+      end
+    end
+    return 0
+  end
+  local ok, d = pcall(total, DMT.DamageDone, true, "d")
+  if ok then f.dmg = d end
+  local ok2, h = pcall(total, DMT.HealingDone, true, "h")
+  if ok2 then f.heal = h end
+  local ok3, t = pcall(total, DMT.DamageTaken, false, "d")
+  if ok3 then f.taken = t end
+end
+
 function FC.EndFight()
   local f = FC.fight
   if not f then return end
   local dur = now() - f.start
   FC.fight = nil
   if dur < MIN_FIGHT then return end
+  if USE_METER then pcall(meterFill, f) end
   local key = FC.GetKey()
   local s = FC.Summarize(f, dur)
   s.mana = FC.ManaPct()
@@ -468,7 +525,12 @@ frame:RegisterEvent("PLAYER_REGEN_ENABLED")
 frame:RegisterEvent("SPELLS_CHANGED")
 frame:RegisterEvent("CHARACTER_POINTS_CHANGED")
 frame:RegisterEvent("UNIT_PET")
-frame:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
+if USE_METER then
+  -- No combat log on this client: count our own casts from the player's cast events instead.
+  frame:RegisterEvent("UNIT_SPELLCAST_SUCCEEDED")
+else
+  frame:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
+end
 
 local elapsed = 0
 local tickErrors = 0
@@ -484,9 +546,14 @@ frame:SetScript("OnUpdate", function(self, e)
   end
 end)
 
-frame:SetScript("OnEvent", function(self, event, arg1)
+frame:SetScript("OnEvent", function(self, event, arg1, arg2, arg3)
   if event == "COMBAT_LOG_EVENT_UNFILTERED" then
     onCombatLog()
+  elseif event == "UNIT_SPELLCAST_SUCCEEDED" then
+    if arg1 == "player" and FC.fight then
+      local n = spellNameById(arg3)
+      if n then noteCast(n) end
+    end
   elseif event == "ADDON_LOADED" then
     if arg1 == "ForeverCoach" then
       ForeverCoachDB = ForeverCoachDB or {}

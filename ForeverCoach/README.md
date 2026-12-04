@@ -51,3 +51,9 @@ Rewritten for the modern client (Interface 16001): uses `CombatLogGetCurrentEven
 - Trinkets and weapons are not scored.
 - **Better coaching**: the local coach now checks how many times you could have used each cooldown last fight and flags ones you missed twice or more. It also flags when most of your damage taken came from one source.
 - Ctrl-click the minimap button to open the Gear tab.
+
+## 0.3.1: no more "blocked" messages, cleaner window
+
+- The window, hint banner and buttons are now plain frames and textures. No Blizzard UI templates are used, so nothing touches Blizzard's protected UI.
+- On clients that provide `C_DamageMeter`, the addon no longer registers for the combat log (the client restricts it to Blizzard's UI). Damage, healing and damage taken come from the built-in damage meter, and casts are counted from your own cast events.
+- New look: dark flat theme, tab underline, slim scrollbar, coloured headings and bullets, a one-line description under each tab.

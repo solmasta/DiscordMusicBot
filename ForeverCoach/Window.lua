@@ -1,161 +1,267 @@
--- Main window (Vanilla 1.12): Coach / Stats / Build / Settings tabs.
--- Reuses the chat-printing functions by capturing their output into the window.
+-- Main window: Coach / Stats / Gear / Build / Settings.
+-- Built from plain frames and textures only (no Blizzard UI templates), so nothing here
+-- can touch Blizzard's protected UI. Pages reuse the chat printers by capturing their output.
 local FC = ForeverCoach
+local S = FC.UI.Solid
 
 local TABS = { "Coach", "Stats", "Gear", "Build", "Settings" }
+local BLURB = {
+  Coach = "Advice from your own fights plus the built-in guide for your spec.",
+  Stats = "How your recent fights compare with your usual numbers.",
+  Gear = "Upgrades found in your bags, scored by your stat weights.",
+  Build = "Talents, enchants and gear problems worth fixing.",
+}
 local current = "Coach"
 local clearArmed = 0
 
+local ACCENT = { 0.4, 0.8, 1 }
+local GOLD = "|cffffd100"
+local GREY = "|cff9aa0a6"
+local BLUE = "|cff66ccff"
+
+-- ------------------------------------------------------------ text formatting
 local function capture(fn)
   local buf = {}
   local old = FC.Print
   FC.Print = function(m) table.insert(buf, m) end
   local ok = pcall(fn)
   FC.Print = old
-  if not ok then table.insert(buf, "(could not build this page)") end
-  return table.concat(buf, "\n")
+  if not ok then table.insert(buf, "Couldn't build this page right now. Try again out of combat.") end
+  return buf
 end
 
-local f = CreateFrame("Frame", "ForeverCoachWindow", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-f:SetWidth(480); f:SetHeight(400)
+local function pretty(lines)
+  local out = {}
+  for _, l in ipairs(lines) do
+    local num, rest = string.match(l, "^(%d+)%. (.*)$")
+    if string.sub(l, 1, 2) == "- " then
+      table.insert(out, "  " .. BLUE .. "-|r " .. string.sub(l, 3))
+    elseif num then
+      table.insert(out, GOLD .. num .. ".|r " .. rest)
+    elseif string.find(l, "^Change one with") or string.find(l, "^Weights are generic") or string.find(l, "^Forever's") then
+      table.insert(out, GREY .. l .. "|r")
+    elseif string.sub(l, -1) == ":" then
+      table.insert(out, "\n" .. GOLD .. l .. "|r")
+    elseif string.find(l, "^Local coach %- focus:") or string.find(l, "^AI coach") then
+      table.insert(out, GOLD .. l .. "|r")
+    else
+      table.insert(out, l)
+    end
+  end
+  return table.concat(out, "\n")
+end
+
+-- ------------------------------------------------------------ frame
+local f = CreateFrame("Frame", "ForeverCoachWindow", UIParent)
+f:SetWidth(500); f:SetHeight(440)
 f:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
 f:SetFrameStrata("DIALOG")
 f:SetMovable(true)
+f:SetClampedToScreen(true)
 f:EnableMouse(true)
-f:RegisterForDrag("LeftButton")
-f:SetScript("OnDragStart", function(self, arg1, arg2) self:StartMoving() end)
-f:SetScript("OnDragStop", function(self, arg1, arg2) self:StopMovingOrSizing() end)
-if f.SetBackdrop then f:SetBackdrop({
-  bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-  edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-  tile = true, tileSize = 32, edgeSize = 32,
-  insets = { left = 11, right = 12, top = 12, bottom = 11 },
-}) end
 f:Hide()
-if UISpecialFrames then table.insert(UISpecialFrames, "ForeverCoachWindow") end
+S(f, "BACKGROUND", 0.06, 0.07, 0.09, 0.96):SetAllPoints(f)
+FC.UI.Border(f, 0.25, 0.30, 0.38, 1)
 
-local title = f:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-title:SetPoint("TOP", f, "TOP", 0, -18)
+-- header (drag handle)
+local header = CreateFrame("Frame", nil, f)
+header:SetPoint("TOPLEFT", f, "TOPLEFT", 0, 0)
+header:SetPoint("TOPRIGHT", f, "TOPRIGHT", 0, 0)
+header:SetHeight(46)
+header:EnableMouse(true)
+header:RegisterForDrag("LeftButton")
+header:SetScript("OnDragStart", function() f:StartMoving() end)
+header:SetScript("OnDragStop", function() f:StopMovingOrSizing() end)
+S(header, "BACKGROUND", 0.10, 0.12, 0.16, 1):SetAllPoints(header)
+local stripe = S(header, "ARTWORK", ACCENT[1], ACCENT[2], ACCENT[3], 1)
+stripe:SetPoint("BOTTOMLEFT", header, "BOTTOMLEFT", 0, 0)
+stripe:SetPoint("BOTTOMRIGHT", header, "BOTTOMRIGHT", 0, 0)
+stripe:SetHeight(2)
+
+local title = header:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+title:SetPoint("TOPLEFT", header, "TOPLEFT", 16, -9)
 title:SetText("ForeverCoach")
+local sub = header:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+sub:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -2)
+sub:SetTextColor(0.6, 0.65, 0.7)
 
-local sub = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-sub:SetPoint("TOP", title, "BOTTOM", 0, -4)
-
-local close = CreateFrame("Button", "ForeverCoachWindowClose", f, "UIPanelCloseButton")
-close:SetPoint("TOPRIGHT", f, "TOPRIGHT", -8, -8)
-
--- Scrolling text area
-local sf
-do
-  local ok, res = pcall(CreateFrame, "ScrollFrame", "ForeverCoachScroll", f, "UIPanelScrollFrameTemplate")
-  sf = (ok and res) or CreateFrame("ScrollFrame", "ForeverCoachScroll", f)
-end
-sf:EnableMouseWheel(true)
-sf:SetScript("OnMouseWheel", function(self, delta)
-  local cur, max = self:GetVerticalScroll(), self:GetVerticalScrollRange()
-  local n = cur - delta * 30
-  if n < 0 then n = 0 end
-  if n > max then n = max end
-  self:SetVerticalScroll(n)
-end)
-sf:SetPoint("TOPLEFT", f, "TOPLEFT", 22, -88)
-sf:SetWidth(410); sf:SetHeight(270)
-local child = CreateFrame("Frame", "ForeverCoachScrollChild", sf)
-child:SetWidth(400); child:SetHeight(270)
-sf:SetScrollChild(child)
-local body = child:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-body:SetPoint("TOPLEFT", child, "TOPLEFT", 0, 0)
-body:SetWidth(395)
-body:SetJustifyH("LEFT")
-body:SetJustifyV("TOP")
-
--- Settings controls
-local settings = CreateFrame("Frame", "ForeverCoachSettings", f)
-settings:SetPoint("TOPLEFT", f, "TOPLEFT", 26, -92)
-settings:SetWidth(420); settings:SetHeight(260)
-settings:Hide()
-
-local function checkbox(name, y, label, getter, setter)
-  local cb = CreateFrame("CheckButton", name, settings, "UICheckButtonTemplate")
-  cb:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, y)
-  local txt = cb.Text or _G[name .. "Text"]
-  if txt then txt:SetText(label) end
-  cb:SetScript("OnClick", function(self, arg1, arg2) setter(self:GetChecked() and true or false) end)
-  cb.refresh = function() cb:SetChecked(getter()) end
-  return cb
-end
-
-local cbHints = checkbox("ForeverCoachCheckHints", 0, "Live hints during fights",
-  function() return FC.opts.hints end,
-  function(v) FC.opts.hints = v; ForeverCoachDB.hints = v end)
-local cbMini = checkbox("ForeverCoachCheckMinimap", -30, "Show minimap button",
-  function() return not ForeverCoachDB.hideMinimap end,
-  function(v) ForeverCoachDB.hideMinimap = not v; if FC.ApplyMinimapVisibility then FC.ApplyMinimapVisibility() end end)
-
-local function button(name, y, label, onclick)
-  local b = CreateFrame("Button", name, settings, "UIPanelButtonTemplate")
-  b:SetWidth(200); b:SetHeight(24)
-  b:SetPoint("TOPLEFT", settings, "TOPLEFT", 4, y)
-  b:SetText(label)
-  b:SetScript("OnClick", onclick)
+-- generic flat button
+local function flatButton(parent, w, h, label)
+  local b = CreateFrame("Button", nil, parent)
+  b:SetWidth(w); b:SetHeight(h)
+  b.bg = S(b, "BACKGROUND", 0.14, 0.17, 0.22, 1); b.bg:SetAllPoints(b)
+  b.text = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+  b.text:SetPoint("CENTER", b, "CENTER", 0, 0)
+  b.text:SetText(label)
+  b:SetScript("OnEnter", function(self) if not self.active then self.bg:SetAlpha(1); self.text:SetTextColor(ACCENT[1], ACCENT[2], ACCENT[3]) end end)
+  b:SetScript("OnLeave", function(self) if not self.active then self.text:SetTextColor(1, 1, 1) end end)
+  b.SetLabel = function(self, t) self.text:SetText(t) end
   return b
 end
 
-button("ForeverCoachBtnMinimap", -75, "Reset minimap button", function()
-  if FC.MinimapReset then FC.MinimapReset() end
+local close = flatButton(header, 26, 26, "x")
+close:SetPoint("TOPRIGHT", header, "TOPRIGHT", -10, -10)
+close:SetScript("OnClick", function() f:Hide() end)
+
+-- ------------------------------------------------------------ tabs
+local tabButtons = {}
+local tabBar = CreateFrame("Frame", nil, f)
+tabBar:SetPoint("TOPLEFT", f, "TOPLEFT", 14, -54)
+tabBar:SetWidth(472); tabBar:SetHeight(26)
+local TW = 90
+for i = 1, #TABS do
+  local tname = TABS[i]
+  local b = flatButton(tabBar, TW, 26, tname)
+  b:SetPoint("TOPLEFT", tabBar, "TOPLEFT", (i - 1) * (TW + 4), 0)
+  b.under = S(b, "ARTWORK", ACCENT[1], ACCENT[2], ACCENT[3], 1)
+  b.under:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 0, 0)
+  b.under:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", 0, 0)
+  b.under:SetHeight(2); b.under:Hide()
+  b:SetScript("OnClick", function() current = tname; FC.UI.Refresh() end)
+  tabButtons[tname] = b
+end
+
+-- blurb under the tabs
+local blurb = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+blurb:SetPoint("TOPLEFT", f, "TOPLEFT", 18, -90)
+blurb:SetWidth(460); blurb:SetJustifyH("LEFT")
+blurb:SetTextColor(0.6, 0.65, 0.7)
+
+-- ------------------------------------------------------------ scrolling page
+local view = CreateFrame("ScrollFrame", nil, f)
+view:SetPoint("TOPLEFT", f, "TOPLEFT", 18, -112)
+view:SetWidth(452); view:SetHeight(310)
+view:EnableMouseWheel(true)
+local child = CreateFrame("Frame", nil, view)
+child:SetWidth(446); child:SetHeight(310)
+view:SetScrollChild(child)
+local body = child:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+body:SetPoint("TOPLEFT", child, "TOPLEFT", 0, 0)
+body:SetWidth(440)
+body:SetJustifyH("LEFT"); body:SetJustifyV("TOP")
+if body.SetSpacing then body:SetSpacing(3) end
+
+-- slim scrollbar
+local track = CreateFrame("Frame", nil, f)
+track:SetPoint("TOPLEFT", f, "TOPLEFT", 476, -112)
+track:SetWidth(6); track:SetHeight(310)
+S(track, "BACKGROUND", 0.12, 0.14, 0.18, 1):SetAllPoints(track)
+local thumb = CreateFrame("Button", nil, track)
+thumb:SetWidth(6); thumb:SetHeight(40)
+thumb:SetPoint("TOPLEFT", track, "TOPLEFT", 0, 0)
+S(thumb, "ARTWORK", 0.35, 0.45, 0.55, 1):SetAllPoints(thumb)
+track:Hide()
+
+local function scrollRange()
+  local r = view:GetVerticalScrollRange()
+  return (type(r) == "number" and r > 0) and r or 0
+end
+local function syncThumb()
+  local range = scrollRange()
+  if range <= 0 then track:Hide(); return end
+  track:Show()
+  local viewH, total = 310, 310 + range
+  local th = math.max(24, 310 * viewH / total)
+  thumb:SetHeight(th)
+  local frac = view:GetVerticalScroll() / range
+  thumb:ClearAllPoints()
+  thumb:SetPoint("TOPLEFT", track, "TOPLEFT", 0, -frac * (310 - th))
+end
+local function setScroll(v)
+  local range = scrollRange()
+  if v < 0 then v = 0 end
+  if v > range then v = range end
+  view:SetVerticalScroll(v)
+  syncThumb()
+end
+view:SetScript("OnMouseWheel", function(self, delta) setScroll(view:GetVerticalScroll() - delta * 36) end)
+thumb:RegisterForDrag("LeftButton")
+thumb:SetScript("OnDragStart", function(self) self.drag = true end)
+thumb:SetScript("OnDragStop", function(self) self.drag = false end)
+thumb:SetScript("OnUpdate", function(self)
+  if not self.drag then return end
+  local _, cy = GetCursorPosition()
+  local top = track:GetTop()
+  if type(top) ~= "number" or type(cy) ~= "number" then return end
+  local y = top - cy / track:GetEffectiveScale()
+  local th = self:GetHeight()
+  local frac = (y - th / 2) / math.max(1, 310 - th)
+  setScroll(frac * scrollRange())
 end)
-local clearBtn = button("ForeverCoachBtnClear", -110, "Clear learned data", function()
+
+-- ------------------------------------------------------------ settings page
+local settings = CreateFrame("Frame", nil, f)
+settings:SetPoint("TOPLEFT", f, "TOPLEFT", 18, -112)
+settings:SetWidth(460); settings:SetHeight(310)
+settings:Hide()
+
+local function checkbox(y, label, hint, getter, setter)
+  local b = CreateFrame("Button", nil, settings)
+  b:SetWidth(440); b:SetHeight(40)
+  b:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, y)
+  local box = S(b, "BACKGROUND", 0.14, 0.17, 0.22, 1)
+  box:SetPoint("TOPLEFT", b, "TOPLEFT", 0, -2); box:SetWidth(18); box:SetHeight(18)
+  local tick = S(b, "ARTWORK", ACCENT[1], ACCENT[2], ACCENT[3], 1)
+  tick:SetPoint("TOPLEFT", b, "TOPLEFT", 4, -6); tick:SetWidth(10); tick:SetHeight(10)
+  local t = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+  t:SetPoint("TOPLEFT", b, "TOPLEFT", 28, -2); t:SetText(label)
+  local h = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  h:SetPoint("TOPLEFT", b, "TOPLEFT", 28, -20); h:SetText(hint); h:SetTextColor(0.6, 0.65, 0.7)
+  b.refresh = function() if getter() then tick:Show() else tick:Hide() end end
+  b:SetScript("OnClick", function() setter(not getter()); b.refresh() end)
+  return b
+end
+
+local cbHints = checkbox(0, "Live hints during fights", "Short on-screen prompts like \"Rake is ready\".",
+  function() return FC.opts.hints end,
+  function(v) FC.opts.hints = v; ForeverCoachDB.hints = v end)
+local cbMini = checkbox(-46, "Show minimap button", "Left-click opens this window. Right-click toggles hints.",
+  function() return not ForeverCoachDB.hideMinimap end,
+  function(v) ForeverCoachDB.hideMinimap = not v; if FC.ApplyMinimapVisibility then FC.ApplyMinimapVisibility() end end)
+
+local resetBtn = flatButton(settings, 200, 28, "Reset minimap button position")
+resetBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -102)
+resetBtn:SetScript("OnClick", function() if FC.MinimapReset then FC.MinimapReset() end end)
+
+local clearBtn = flatButton(settings, 200, 28, "Clear learned data")
+clearBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -140)
+clearBtn:SetScript("OnClick", function(self)
   if GetTime() - clearArmed < 5 then
     ForeverCoachDB.baselines = {}; ForeverCoachDB.export = {}; ForeverCoachDB.exportBaselines = {}
     ForeverCoachDB.hist = {}; ForeverCoachDB.last = nil
     clearArmed = 0
-    self:SetText("Clear learned data")
+    self:SetLabel("Clear learned data")
     FC.Print("Learning data cleared.")
     FC.UI.Refresh()
   else
     clearArmed = GetTime()
-    self:SetText("Click again to confirm")
+    self:SetLabel("Click again to confirm")
   end
 end)
 
 local info = settings:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-info:SetPoint("TOPLEFT", settings, "TOPLEFT", 4, -150)
-info:SetWidth(350)
-info:SetJustifyH("LEFT")
-info:SetText("Hints and tips come from your own fight history plus the built-in guide for your spec. "
-  .. "Drag the window to move it; Escape closes it.\n\nChat commands: /fc advice, /fc gear, /fc build, /fc weights, /fc weight <stat> <n>, /fc stats, /fc minimap, /fc hints on|off")
+info:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -188)
+info:SetWidth(440); info:SetJustifyH("LEFT")
+info:SetTextColor(0.6, 0.65, 0.7)
+info:SetText("Drag the title bar to move the window. Escape does not close it; use the x or the minimap button.\n\n"
+  .. "Chat commands: /fc advice, /fc gear, /fc build, /fc weights, /fc weight <stat> <n>, /fc stats, /fc minimap, /fc hints on|off")
 
--- Tabs
-local tabButtons = {}
-local function showTab(name)
-  current = name
-  FC.UI.Refresh()
-end
-for i = 1, #TABS do
-  local tname = TABS[i]
-  local b = CreateFrame("Button", "ForeverCoachTab" .. tname, f, "UIPanelButtonTemplate")
-  b:SetWidth(84); b:SetHeight(22)
-  b:SetPoint("TOPLEFT", f, "TOPLEFT", 22 + (i - 1) * 88, -58)
-  b:SetText(tname)
-  b:SetScript("OnClick", function(self, arg1, arg2) showTab(tname) end)
-  tabButtons[tname] = b
-end
-
+-- ------------------------------------------------------------ pages
 local function pageText(name)
   if name == "Coach" then
-    return capture(function() FC.ShowAdvice(true) end)
+    return pretty(capture(function() FC.ShowAdvice(true) end))
   elseif name == "Stats" then
-    local text = capture(function() FC.Stats() end)
+    local text = pretty(capture(function() FC.Stats() end))
     local s = ForeverCoachDB and ForeverCoachDB.last
     if s then
-      text = text .. string.format("\n\nLast fight: %.0fs, DPS %.0f, HPS %.0f, damage taken/s %.0f, idle %.0f%%, deaths %d",
+      text = text .. string.format("\n\n" .. GOLD .. "Last fight|r\n  %.0fs  -  DPS %.0f  -  HPS %.0f  -  damage taken/s %.0f  -  idle %.0f%%  -  deaths %d",
         s.dur, s.dps, s.hps, s.dtps, s.idle, s.deaths)
     end
     return text
   elseif name == "Gear" then
-    return capture(function() FC.ShowGear() end)
+    return pretty(capture(function() FC.ShowGear() end))
   elseif name == "Build" then
-    return capture(function() FC.ShowBuild() end)
+    return pretty(capture(function() FC.ShowBuild() end))
   end
   return ""
 end
@@ -164,32 +270,40 @@ function FC.UI.Refresh()
   ForeverCoachDB = ForeverCoachDB or {}
   sub:SetText(FC.GetKey())
   for tname, b in pairs(tabButtons) do
-    if tname == current then b:Disable() else b:Enable() end
+    if tname == current then
+      b.active = true; b.bg:SetAlpha(1); b.under:Show(); b.text:SetTextColor(ACCENT[1], ACCENT[2], ACCENT[3])
+    else
+      b.active = false; b.bg:SetAlpha(0.6); b.under:Hide(); b.text:SetTextColor(1, 1, 1)
+    end
   end
   if current == "Settings" then
-    sf:Hide(); settings:Show()
+    blurb:SetText("Options")
+    view:Hide(); track:Hide(); settings:Show()
     cbHints.refresh(); cbMini.refresh()
-    clearBtn:SetText("Clear learned data")
+    clearBtn:SetLabel("Clear learned data")
     return
   end
-  settings:Hide(); sf:Show()
+  settings:Hide(); view:Show()
+  blurb:SetText(BLURB[current] or "")
   local text = pageText(current)
-  if text == "" then text = "Nothing here yet." end
+  if text == "" then text = GREY .. "Nothing here yet. Fight something for 15 seconds or more and check back.|r" end
   body:SetText(text)
-  local lines = 1
-  string.gsub(text, "\n", function() lines = lines + 1 end)
-  local h = body.GetStringHeight and body:GetStringHeight() or body:GetHeight()
-  if not h or h < lines * 14 then h = lines * 14 + math.floor(string.len(text) / 55) * 14 end
-  child:SetHeight(h + 10)
-  sf:UpdateScrollChildRect()
+  local h = body:GetStringHeight()
+  if type(h) ~= "number" or h < 20 then
+    local lines = 1
+    string.gsub(text, "\n", function() lines = lines + 1 end)
+    h = lines * 16 + math.floor(string.len(text) / 60) * 16
+  end
+  child:SetHeight(h + 12)
+  view:SetVerticalScroll(0)
+  if view.UpdateScrollChildRect then view:UpdateScrollChildRect() end
+  syncThumb()
 end
 
 function FC.UI.IsShown() return f:IsShown() end
-
 function FC.UI.Toggle()
   if f:IsShown() then f:Hide() else FC.UI.Refresh(); f:Show() end
 end
-
 function FC.UI.Open(tab)
   if tab then current = tab end
   FC.UI.Refresh(); f:Show()
