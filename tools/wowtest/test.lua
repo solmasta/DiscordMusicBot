@@ -241,7 +241,7 @@ end
 -- 7. every slash command
 for _, c in ipairs({ "", "help", "ui", "ui", "list", "macro", "show", "debug", "debug", "diag", "keys", "version",
     "minimap", "minimap", "minimap reset", "minimap info", "minimap free", "minimap free", "bleeds", "bleeds",
-    "fast", "fast off", "engine", "bind H", "keys", "unbind", "try Wrath", "bars", "1" }) do
+    "fast", "fast off", "engine", "bind H", "keys", "unbind", "try Wrath", "bars", "spell faerie", "spell", "1" }) do
     try("/forever " .. c, SlashCmdList.FOREVERROTATIONS, c)
 end
 check(mm == nil or mm:IsShown(), "minimap button hidden after the minimap commands")
@@ -323,6 +323,21 @@ if CLASS == "DRUID" then
     end
     MOCK.actions[75], MOCK.actions[76], MOCK.actions[77], MOCK.actions[87], MOCK.actions[89] = nil, nil, nil, nil, nil
     MOCK.actions[78], MOCK.actions[90] = nil, nil
+end
+
+-- 8d. a spellbook name spelled a little differently still counts as learned
+if CLASS == "DRUID" then
+    local i
+    for k, n in ipairs(MOCK.learned) do if n == "Faerie Fire (Feral)" then i = k end end
+    if i then
+        MOCK.learned[i] = "faerie fire(Feral)"
+        WF.invalidateSpellbook()
+        check(WF.knowsSpell("Faerie Fire (Feral)()"), "Faerie Fire (Feral) not recognised when the spellbook spells it 'faerie fire(Feral)'")
+        local found = WF.spellbookFind("faerie")
+        check(#found >= 1, "/forever spell faerie found nothing")
+        MOCK.learned[i] = "Faerie Fire (Feral)"
+        WF.invalidateSpellbook()
+    end
 end
 
 -- 9. combat: picking a rotation in combat waits, combat end loads it

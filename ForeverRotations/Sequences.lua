@@ -62,14 +62,20 @@ end
 -- by name is not enough: some clients answer for spells you have not learned yet (4.35: Lacerate
 -- at a low level), so the rotation kept a spell you did not have and stopped on it. Spells the
 -- spellbook lists as "not learned yet" (future spells) do not count.
-local book, bookCount -- name -> true; nil = not read yet / needs re-reading
+local book, bookCount, bookAll -- name -> true; nil = not read yet / needs re-reading
+
+-- 4.61: names are also matched without spaces and capitals ("Faerie Fire (Feral)" = "Faerie
+-- Fire(Feral)" = "faerie fire (feral)"), in case this client spells a name a little differently.
+local function norm(name) return (tostring(name):lower():gsub("%s+", "")) end
 
 local function readBook()
-    local names, n = {}, 0
+    local names, n, all = {}, 0, {}
     local function add(name, isFuture)
+        if name then all[#all + 1] = { name = name, future = isFuture and true or false } end
         if name and not isFuture then
             if not names[name] then n = n + 1 end
             names[name] = true
+            names["~" .. norm(name)] = true
         end
     end
     -- newer clients
@@ -117,7 +123,19 @@ local function readBook()
             end
         end
     end
+    bookAll = all
     return names, n
+end
+
+-- /forever spell <text>: every spellbook entry whose name contains the text, and whether the
+-- addon counts it as learned (for "I have it but the rotation leaves it out").
+function WF.spellbookFind(text)
+    book, bookCount = readBook()
+    local out, want = {}, norm(text or "")
+    for _, e in ipairs(bookAll or {}) do
+        if norm(e.name):find(want, 1, true) then out[#out + 1] = e end
+    end
+    return out, bookCount or 0
 end
 
 -- Forget the cached spellbook (learning a spell, talents, login); read again on the next check.
@@ -137,7 +155,7 @@ local function knows(name)
     name = name:gsub("%(%)$", ""):gsub("^!", "") -- "!Prowl": the ! only means "do not toggle off"
     if not book then book, bookCount = readBook() end
     if bookCount and bookCount > 0 then
-        return book[name] == true
+        return book[name] == true or book["~" .. norm(name)] == true
     end
     book = nil -- spellbook not readable yet (very early at login): ask the game by name instead
     local id
@@ -164,6 +182,7 @@ local function knows(name)
     end
     return true
 end
+WF.knowsSpell = knows -- /forever spell
 
 -- "[a][b] Name" -> "[a][b] ", "Name"
 local function splitCond(text)

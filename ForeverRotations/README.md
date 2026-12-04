@@ -377,7 +377,7 @@ python3 tools/wowtest/render.py --all render-out
 
 `/forever` (or `/wf`) opens the window. Also: `list`, `<number or name>`, `macro`, `show`,
 `try <spell>`, `bind <key>`, `unbind`, `minimap [reset|free|info]`, `bleeds [on|off]`, `fast [off]`, `keys`,
-`debug`, `diag`, `bars` (Druid: Cat and Prowl bar buttons), `help`.
+`debug`, `diag`, `bars` (Druid: Cat and Prowl bar buttons), `spell <name>` (what your spellbook has under that name and whether the rotations use it), `help`.
 
 ## Notes
 

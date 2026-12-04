@@ -1441,6 +1441,7 @@ local function help()
     print("  bind <key> / unbind  - bind a key to the rotation (works in every form)")
     print("  debug / diag         - print each press / print the engine state")
     print("  bars                 - Druid: what is on each button of the Cat bar and the Prowl bar")
+    print("  spell <name>         - what your spellbook has under that name, and if the rotations use it")
 end
 
 local _, PLAYER_CLASS = UnitClass("player")
@@ -1501,6 +1502,14 @@ SlashCmdList.FOREVERROTATIONS = function(input)
         if WF.seqDiag then WF.seqDiag() end
     elseif lc == "bars" then
         WF.barsInfo()
+    elseif lc == "spell" then
+        if rest == "" then say("usage: /forever spell <part of a name>, e.g. /forever spell faerie") return end
+        local found, n = WF.spellbookFind(rest)
+        say(("%d spells in your spellbook; %d match '%s':"):format(n, #found, rest))
+        for _, e in ipairs(found) do
+            say(("  %s%s - %s"):format(e.name, e.future and " (not learned yet)" or "",
+                WF.knowsSpell(e.name) and "the rotations use it" or "the rotations leave it out"))
+        end
     elseif lc == "bind" then
         bindKey(rest)
     elseif lc == "unbind" then
