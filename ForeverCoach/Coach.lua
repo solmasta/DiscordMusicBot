@@ -13,7 +13,7 @@ local PRIO = {
   SHAMAN = { Elemental = "Spell dmg > Hit > Int > Crit", Enhancement = "Str > Agi > Hit > Crit", Restoration = "Healing > Int > Mp5 > Spi" },
   MAGE = { Arcane = "Spell dmg > Int > Hit > Crit", Fire = "Spell dmg > Hit > Crit > Int", Frost = "Spell dmg > Hit > Int > Sta" },
   WARLOCK = { Affliction = "Shadow dmg > Hit > Sta > Int", Demonology = "Spell dmg > Sta > Hit > Int", Destruction = "Fire dmg > Hit > Crit > Sta" },
-  DRUID = { Balance = "Spell dmg > Hit > Int > Crit", ["Feral Combat"] = "Agi > Str > Sta > Hit", Restoration = "Healing > Int > Mp5 > Spi" },
+  DRUID = { Balance = "Spell dmg > Hit > Int > Crit", ["Feral Combat"] = "Crit > Hit (8% cap) > Agi = Str > Attack Power > Int > Spi > Sta", Restoration = "Healing > Int > Mp5 > Spi" },
 }
 
 local function prio()

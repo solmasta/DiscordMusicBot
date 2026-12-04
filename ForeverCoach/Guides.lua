@@ -79,6 +79,8 @@ FC.Guides = {
       "Shifting Power turns mana (the cost of Cat Form) into 40 Energy on an 8 second cooldown, so you need a little spare mana for it.",
       "Your auto-attack damage in Cat and Bear Form now scales with your equipped weapon's DPS (per a guide commenter, not the guide itself), so weapon DPS matters. The Gear tab doesn't score weapons, so compare them yourself.",
       "Rend and Tear boosts your melee abilities against bleeding targets, which is another reason to keep Rake and Rip rolling.",
+      "Stat priority (Cat): crit, then hit up to the 8% cap, then dodge/parry reduction, haste, weapon DPS, Agility = Strength, Attack Power, then Intellect, Spirit, Stamina. Hit: Nature's Reach gives 2%/4%, so you need less from gear (a commenter corrected the stat page on this). If you ever tank, Stamina becomes your top stat.",
+      "Shifting Power costs mana and, per commenters, interrupts the 5-second mana regeneration from Spirit.",
       "If the tank dies, switch to Bear Form and pick up the enemies. Night Elf: Elune's Light gives +10% crit for 15 seconds, so line it up with your burst.",
     },
   },

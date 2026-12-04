@@ -69,3 +69,7 @@ The Coach tab now reads as a short walkthrough: who you are and your role, what 
 ## 0.3.5: leveling help
 
 Below level 60, the Coach tab adds a "Leveling help" section for Feral Druid (from the Forever leveling guide): the next talent points to take for the guide's 0/34/17 build, abilities to train at your next trainer visit, abilities you can skip to save gold, and leveling tips. Other specs don't have leveling data yet.
+
+## 0.3.6: Feral Druid stats
+
+Cat Form stat weights and the Build tab's stat priority now follow the Forever Feral DPS stat guide (crit, then hit to the 8% cap, then Agility = Strength, Attack Power, Intellect, Spirit, Stamina). Haste and weapon DPS can't be scored by the Gear tab. The Cat guide notes gain the stat priority and a note on Shifting Power and mana regeneration.

@@ -36,7 +36,7 @@ local WEIGHTS = {
   ["WARLOCK|Destruction"]= { sp = 1.0, sta = 0.5, hit = 2.0, crit = 1.8, int = 0.3, spi = 0.2 },
   ["DRUID|Balance"]      = { sp = 1.0, hit = 2.0, crit = 1.3, int = 0.6, spi = 0.4, sta = 0.3 },
   ["DRUID|Restoration"]  = { heal = 1.0, sp = 1.0, int = 1.2, mp5 = 2.0, spi = 0.6, sta = 0.3 },
-  ["DRUID|Feral Combat"] = { str = 2.0, agi = 1.5, ap = 1.0, hit = 2.0, crit = 1.5, sta = 0.8 },
+  ["DRUID|Feral Combat"] = { crit = 2.2, hit = 2.0, agi = 1.2, str = 1.2, ap = 0.6, int = 0.3, sta = 0.3, spi = 0.2 },
   ["DRUID|Feral Combat|Bear Form"] = { sta = 1.5, armor = 0.06, agi = 1.0, str = 0.5, ap = 0.3, avoid = 1.0, hit = 0.8 },
 }
 
