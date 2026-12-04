@@ -1,8 +1,8 @@
-## Interface: 11200, 11507, 11508, 11404, 20504, 30403, 40402, 50503, 110105, 120000
+## Interface: 16001
 ## Title: ForeverCoach
-## Notes: Learns how you play, gives live hints, and takes AI-written coaching from the companion app.
+## Notes: Learns how you play, gives live hints, and has a built-in coach for your spec. Optional AI companion.
 ## Author: solmasta
-## Version: 0.1.0
+## Version: 0.2.0
 ## SavedVariables: ForeverCoachDB
 Advice.lua
 Core.lua

@@ -10,6 +10,8 @@ FC.Guides = {
     ready = { "Primal Bite" },      -- "cast whenever available"
     defensives = { "Barkskin", "Frenzied Regeneration" },
     dump = { spell = "Maul", at = 60, keep = "Primal Bite" },
+    stacks = { { spell = "Lacerate", n = 5 } },
+    dots = { { spell = "Demoralizing Roar", any = true } },
     tips = {
       "Priority: Primal Bite on cooldown, keep 5 Lacerate stacks up, fill with Lacerate (Swipe if immune to bleeds), Maul only to dump spare Rage.",
       "Don't Maul away the Rage you need for Primal Bite, especially when off-tanking or taking little damage.",
@@ -23,7 +25,6 @@ FC.Guides = {
     src = "Forever Survival Hunter (full melee) rotation guide (patch 1.60.1)",
     prebuff = { { "Trueshot Aura" } },
     ready = { "Rapid Fire", "Immolation Trap", "Strider Kick", "Summon Hawk" },
-    -- The guide gives no durations for these, so only "apply if missing" hints (no refresh timers).
     dots = { { spell = "Hunter's Mark" }, { spell = "Serpent Sting" } },
     tips = {
       "Full melee priority: keep Hunter's Mark up, keep Raptor Strike queued, use Mongoose Bite, Immolation Trap, Strider Kick, and Summon Hawk when talented.",
@@ -39,7 +40,6 @@ FC.Guides = {
     needPet = true,
     prebuff = { { "Trueshot Aura" } },
     ready = { "Bestial Wrath", "Rapid Fire", "Summon Hawk", "Arcane Shot", "Aimed Shot" },
-    -- The guide gives no durations for these, so only "apply if missing" hints (no refresh timers).
     dots = { { spell = "Hunter's Mark" }, { spell = "Serpent Sting" } },
     tips = {
       "Priority: keep Hunter's Mark and Serpent Sting up, use Summon Hawk, cast Arcane Shot every third rotation instead of Summon Hawk, and use Aimed Shot.",
@@ -54,7 +54,6 @@ FC.Guides = {
     src = "Forever Marksmanship Hunter rotation guide (patch 1.60.1)",
     prebuff = { { "Trueshot Aura" } },
     ready = { "Rapid Fire", "Arcane Shot", "Aimed Shot", "Sniper Shot" },
-    -- The guide gives no durations for these, so only "apply if missing" hints (no refresh timers).
     dots = { { spell = "Hunter's Mark" }, { spell = "Serpent Sting" } },
     tips = {
       "Priority: keep Hunter's Mark on the target, keep Serpent Sting up, then Arcane Shot, Aimed Shot, and Sniper Shot when talented.",
@@ -68,6 +67,7 @@ FC.Guides = {
   ["DRUID|Feral Combat|Cat Form"] = {
     src = "Forever Feral Druid DPS rotation guide (patch 1.60.1)",
     ready = { "Shifting Power" },
+    dots = { { spell = "Rake" }, { spell = "Rip" } },
     overcap = { at = 90, msg = "Energy near cap: spend it (Shred/Claw, or Rake/Rip if due)." },
     tips = {
       "Keep Rake up if the target lives 6+ seconds, and a 5-combo-point Rip up on the same terms.",
@@ -83,8 +83,8 @@ FC.Guides = {
     src = "Forever Balance Druid rotation guide (patch 1.60.1)",
     stance = "Moonkin Form",
     ready = {},
-    -- DoTs the guide says to keep rolling; durations can change with idols/tier sets.
-    dots = { { spell = "Moonfire", dur = 15 }, { spell = "Insect Swarm", dur = 14 } },
+    -- DoTs the guide says to keep rolling; the addon reads the real debuff off your target.
+    dots = { { spell = "Moonfire" }, { spell = "Insect Swarm" } },
     manaSpell = { spell = "Innervate", at = 10 },
     lowmana = 25,
     tips = {
@@ -128,6 +128,8 @@ FC.Guides = {
     ready = { "Shield Block", "Shield Slam", "Bloodthirst" },
     defensives = { "Last Stand", "Shield Wall" },
     dump = { spell = "Heroic Strike", at = 40, keep = "Shield Slam / Revenge" },
+    stacks = { { spell = "Sunder Armor", n = 5, any = true, group = true } },
+    dots = { { spell = "Thunder Clap", any = true }, { spell = "Demoralizing Shout", any = true } },
     tips = {
       "Single target: Shield Block, Revenge, Shield Slam (or Bloodthirst on Fury-Prot), then keep 5 Sunder Armor stacks in a group, then Thunder Clap, Battle Shout, Demoralizing Shout. Rend only if you're already high on threat. Heroic Strike with spare Rage.",
       "AoE: Thunder Clap first, then Shield Block, Revenge, Shield Slam/Bloodthirst, Sunder on the priority target, Battle Shout, Demoralizing Shout, and Cleave with spare Rage.",
@@ -140,11 +142,10 @@ FC.Guides = {
 }
 
 local function activeForm()
-  if not GetShapeshiftFormInfo then return "" end
-  for i = 1, 10 do
-    local _, name, active = GetShapeshiftFormInfo(i)
-    if not name then break end
-    if active then return name end
+  if not GetNumShapeshiftForms then return "" end
+  for i = 1, GetNumShapeshiftForms() do
+    local _, active, _, spellID = GetShapeshiftFormInfo(i)
+    if active and spellID then return FC.SpellName(spellID) or "" end
   end
   return ""
 end
@@ -155,30 +156,13 @@ function FC.GetGuide()
   return FC.Guides[base .. "|" .. activeForm()] or FC.Guides[base]
 end
 
-local function hasBuff(names)
-  for i = 0, 31 do
-    local idx = GetPlayerBuff(i, "HELPFUL")
-    if not idx or idx < 0 then break end
-    GameTooltip:SetOwner(UIParent, "ANCHOR_NONE")
-    GameTooltip:SetPlayerBuff(idx)
-    local t = GameTooltipTextLeft1 and GameTooltipTextLeft1:GetText()
-    if t then
-      for j = 1, table.getn(names) do if t == names[j] then return true end end
-    end
-  end
-  return false
-end
-
 local function known(name) return FC.spellIndex and FC.spellIndex[name] end
 
-local function ready(name)
-  local idx = known(name)
-  if not idx then return false end
-  local start = GetSpellCooldown(idx, BOOKTYPE_SPELL)
-  return start == 0
+local function targetValid()
+  return UnitExists("target") and UnitCanAttack("player", "target") and not UnitIsDead("target")
 end
 
--- Called when combat starts: remind about missing pre-pull buffs.
+-- Called when combat starts: pre-pull reminders (stance, pet, buffs).
 function FC.GuideStart()
   local g = FC.GetGuide()
   if not g then return end
@@ -189,12 +173,12 @@ function FC.GuideStart()
     FC.Hint("pet", "No pet out - summon your pet.", 30)
   end
   if not g.prebuff then return end
-  for i = 1, table.getn(g.prebuff) do
+  for i = 1, #g.prebuff do
     local names = g.prebuff[i]
     local anyKnown = false
-    for j = 1, table.getn(names) do if known(names[j]) then anyKnown = true end end
-    if anyKnown and not hasBuff(names) then
-      local label = table.getn(names) > 1 and "a Seal" or names[1]
+    for j = 1, #names do if known(names[j]) then anyKnown = true end end
+    if anyKnown and not FC.FindAura("player", names, "HELPFUL") then
+      local label = (#names > 1) and "a Seal" or names[1]
       FC.Hint("pre" .. names[1], "Missing buff: " .. label, 30)
     end
   end
@@ -204,49 +188,66 @@ end
 function FC.GuideTick()
   local g = FC.GetGuide()
   if not g then return end
+  local fight = FC.fight
+  local manaPct = FC.ManaPct()
+  local cur, _, ptype = FC.Power()
+
   if g.ready then
-    local manaPct = 100
-    if UnitPowerType("player") == 0 and UnitManaMax("player") > 0 then
-      manaPct = 100 * UnitMana("player") / UnitManaMax("player")
-    end
-    for i = 1, table.getn(g.ready) do
+    for i = 1, #g.ready do
       local n = g.ready[i]
       local gate = g.manaGate and g.manaGate[n]
-      if ready(n) and (not gate or manaPct >= gate) then FC.Hint("g" .. n, n .. " is ready (use it on cooldown if you have the Rage).", 8) end
+      if FC.SpellReady(n) and (not gate or not manaPct or manaPct >= gate) then
+        FC.Hint("g" .. n, n .. " is ready (use it on cooldown if you have the resource).", 8)
+      end
     end
   end
-  if g.dump and known(g.dump.spell) and UnitMana("player") >= g.dump.at then
+
+  if g.dump and known(g.dump.spell) and cur >= g.dump.at and ptype == 1 then
     FC.Hint("dump", "Rage is high: " .. g.dump.spell .. " to dump (keep enough for " .. (g.dump.keep or "your key ability") .. ").", 8)
   end
-  if g.overcap and UnitMana("player") >= g.overcap.at then
+  if g.overcap and cur >= g.overcap.at then
     FC.Hint("overcap", g.overcap.msg, 4)
   end
-  if g.lowmana and UnitPowerType("player") == 0 and UnitManaMax("player") > 0
-     and 100 * UnitMana("player") / UnitManaMax("player") < g.lowmana then
-    FC.Hint("lowmana", "Low mana: skip Consecration and drink before the next pull.", 20)
+  if g.lowmana and manaPct and manaPct < g.lowmana then
+    FC.Hint("lowmana", "Low mana: ease off and drink before the next pull.", 20)
   end
-  if g.manaSpell and UnitPowerType("player") == 0 and UnitManaMax("player") > 0
-     and 100 * UnitMana("player") / UnitManaMax("player") <= g.manaSpell.at and ready(g.manaSpell.spell) then
+  if g.manaSpell and manaPct and manaPct <= g.manaSpell.at and FC.SpellReady(g.manaSpell.spell) then
     FC.Hint("manaSpell", "Mana is low - use " .. g.manaSpell.spell .. ".", 15)
   end
-  if g.dots and FC.fight and UnitExists("target") and UnitCanAttack("player", "target") and not UnitIsDead("target") then
-    local t = GetTime()
-    for i = 1, table.getn(g.dots) do
-      local d = g.dots[i]
-      if known(d.spell) then
-        local last = FC.lastSpellSeen[d.spell]
-        if not last then
-          if t - FC.fight.start > 3 then FC.Hint("dot" .. d.spell, "Apply " .. d.spell .. ".", 10) end
-        elseif d.dur and t - last > d.dur - 1.5 then
-          FC.Hint("dot" .. d.spell, "Refresh " .. d.spell .. ".", 6)
+
+  -- Debuffs and stacks read straight off your target.
+  if fight and targetValid() and (GetTime() - fight.start) > 3 then
+    if g.dots then
+      for i = 1, #g.dots do
+        local d = g.dots[i]
+        if known(d.spell) then
+          local c, rem = FC.FindAura("target", d.spell, d.any and "HARMFUL" or "HARMFUL|PLAYER")
+          if not c then
+            FC.Hint("dot" .. d.spell, "Apply " .. d.spell .. ".", 8)
+          elseif rem < (d.refresh or 2.5) then
+            FC.Hint("dot" .. d.spell, "Refresh " .. d.spell .. ".", 5)
+          end
+        end
+      end
+    end
+    if g.stacks then
+      for i = 1, #g.stacks do
+        local st = g.stacks[i]
+        local inGroup = (not st.group) or (IsInGroup and IsInGroup())
+        if known(st.spell) and inGroup then
+          local c = FC.FindAura("target", st.spell, st.any and "HARMFUL" or "HARMFUL|PLAYER")
+          if (c or 0) < st.n then
+            FC.Hint("stk" .. st.spell, st.spell .. " stacks: " .. (c or 0) .. "/" .. st.n .. ".", 6)
+          end
         end
       end
     end
   end
+
   if g.defensives and UnitHealth("player") / math.max(1, UnitHealthMax("player")) < 0.4 then
-    for i = 1, table.getn(g.defensives) do
+    for i = 1, #g.defensives do
       local n = g.defensives[i]
-      if ready(n) then FC.Hint("def" .. n, "Low health - " .. n .. " is ready!", 6) end
+      if FC.SpellReady(n) then FC.Hint("def" .. n, "Low health - " .. n .. " is ready!", 6) end
     end
   end
 end
@@ -255,5 +256,5 @@ function FC.GuideNotes()
   local g = FC.GetGuide()
   if not g or not g.tips then return end
   FC.Print("Guide: " .. g.src)
-  for i = 1, table.getn(g.tips) do FC.Print("- " .. g.tips[i]) end
+  for i = 1, #g.tips do FC.Print("- " .. g.tips[i]) end
 end

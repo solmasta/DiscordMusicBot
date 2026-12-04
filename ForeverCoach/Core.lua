@@ -1,37 +1,50 @@
--- ForeverCoach core (Vanilla 1.12 / Lua 5.0)
--- Tracks each fight from combat log chat lines, learns a per-class/spec baseline,
--- and raises live hints when you drift from it.
+-- ForeverCoach core: modern Classic-era client (Interface 16001, Lua 5.1).
+-- Tracks fights from the combat log, learns a per-class/spec baseline from your own play,
+-- and raises live hints.
 
-ForeverCoach = {}
+ForeverCoach = ForeverCoach or {}
 local FC = ForeverCoach
 
 FC.fight = nil
 FC.lastActivity = 0
-FC.lastSpellSeen = {}   -- spell -> time of last counted cast (this fight)
-FC.spellIndex = {}      -- spell -> spellbook index (highest rank)
-FC.hintAt = {}          -- throttle per hint key
+FC.lastCast = {}      -- spell name -> time of last cast this fight
+FC.spellIndex = {}    -- spell name -> { id=, book=, rank= }
+FC.hintAt = {}
 FC.opts = { hints = true }
+FC.guid = nil
+FC.petGUID = nil
 
 local EXPORT_MAX = 20
 local MIN_FIGHT = 15
--- Lines for the same spell closer than this are one cast. Channels (Arcane Missiles,
--- Blizzard) tick every 1s, while back-to-back casts are at least a 1.5s GCD apart.
-local CAST_MERGE = 1.25
 
 local function now() return GetTime() end
-
-local function trim(s) local r = string.gsub(s, '"', "'") return r end
+local function q(s) return (string.gsub(s or "", '"', "'")) end
+local function num(v) return tonumber(v) or 0 end
 
 function FC.Print(msg)
   DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffForeverCoach:|r " .. msg)
 end
 
--- ---------------------------------------------------------------- spec / key
+-- ------------------------------------------------------------ API helpers
+function FC.SpellName(id)
+  if C_Spell and C_Spell.GetSpellName then return C_Spell.GetSpellName(id) end
+  if GetSpellInfo then return (GetSpellInfo(id)) end
+end
+
+-- Talent tab info differs between client generations (name first vs id first).
+function FC.TabInfo(i)
+  local a, b, c, d, e = GetTalentTabInfo(i)
+  if type(a) == "number" then return b, e or 0 end
+  return a, c or 0
+end
+
 function FC.GetSpec()
   local best, bestPts = "Unspec", 0
-  for i = 1, GetNumTalentTabs() do
-    local name, _, pts = GetTalentTabInfo(i)
-    if name and pts and pts > bestPts then best, bestPts = name, pts end
+  if GetNumTalentTabs then
+    for i = 1, GetNumTalentTabs() do
+      local name, pts = FC.TabInfo(i)
+      if name and pts > bestPts then best, bestPts = name, pts end
+    end
   end
   return best
 end
@@ -41,50 +54,117 @@ function FC.GetKey()
   return (class or "?") .. "|" .. FC.GetSpec()
 end
 
+function FC.Power()
+  local cur = UnitPower and UnitPower("player") or 0
+  local max = UnitPowerMax and UnitPowerMax("player") or 0
+  local ptype = UnitPowerType and UnitPowerType("player") or 0
+  return cur, max, ptype
+end
+
+function FC.ManaPct()
+  local cur, max, ptype = FC.Power()
+  if ptype == 0 and max > 0 then return 100 * cur / max end
+  return nil
+end
+
 function FC.ScanSpellbook()
-  FC.spellIndex = {}
-  if not GetSpellName then return end  -- newer clients: spellbook API differs
-  for i = 1, 300 do
-    local name = GetSpellName(i, BOOKTYPE_SPELL)
-    if not name then break end
-    FC.spellIndex[name] = i
+  local idx = {}
+  pcall(function()
+    if C_SpellBook and C_SpellBook.GetNumSpellBookSkillLines then
+      local bank = (Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Player) or 0
+      for line = 1, C_SpellBook.GetNumSpellBookSkillLines() do
+        local li = C_SpellBook.GetSpellBookSkillLineInfo(line)
+        if li then
+          for i = li.itemIndexOffset + 1, li.itemIndexOffset + li.numSpellBookItems do
+            local info = C_SpellBook.GetSpellBookItemInfo(i, bank)
+            if info and info.name then
+              local _, sub = C_SpellBook.GetSpellBookItemName(i, bank)
+              idx[info.name] = { id = info.spellID, rank = sub or "" }
+            end
+          end
+        end
+      end
+    elseif GetNumSpellTabs then
+      local getName = GetSpellBookItemName or GetSpellName
+      local book = BOOKTYPE_SPELL or "spell"
+      for tab = 1, GetNumSpellTabs() do
+        local _, _, offset, count = GetSpellTabInfo(tab)
+        for i = offset + 1, offset + count do
+          local n, sub = getName(i, book)
+          if n then idx[n] = { book = i, rank = sub or "" } end
+        end
+      end
+    end
+  end)
+  if next(idx) then FC.spellIndex = idx end
+end
+
+-- True when the spell is off cooldown (a running global cooldown counts as ready).
+function FC.SpellReady(name)
+  local info = FC.spellIndex[name]
+  if not info then return false end
+  local start, dur
+  if C_Spell and C_Spell.GetSpellCooldown then
+    local cd = C_Spell.GetSpellCooldown(info.id or name)
+    if cd then start, dur = cd.startTime, cd.duration end
+  elseif GetSpellCooldown then
+    if info.book then start, dur = GetSpellCooldown(info.book, BOOKTYPE_SPELL or "spell")
+    else start, dur = GetSpellCooldown(name) end
+  end
+  if not start then return false end
+  return start == 0 or (dur or 0) <= 1.5
+end
+
+local function auraByIndex(unit, i, filter)
+  if C_UnitAuras and C_UnitAuras.GetAuraDataByIndex then
+    local d = C_UnitAuras.GetAuraDataByIndex(unit, i, filter)
+    if d then return d.name, d.applications or 0, d.expirationTime or 0 end
+    return nil
+  end
+  if UnitAura then
+    local name, _, count, _, _, expires = UnitAura(unit, i, filter)
+    if name then return name, count or 0, expires or 0 end
   end
 end
 
--- ---------------------------------------------------------------- fight state
+-- Returns stacks, seconds remaining when found (any of names), else nil.
+function FC.FindAura(unit, names, filter)
+  if type(names) == "string" then names = { names } end
+  for i = 1, 40 do
+    local n, count, expires = auraByIndex(unit, i, filter)
+    if not n then break end
+    for j = 1, #names do
+      if n == names[j] then
+        local rem = (expires and expires > 0) and (expires - now()) or 9999
+        return math.max(count, 1), rem
+      end
+    end
+  end
+  return nil
+end
+
+-- ------------------------------------------------------------ fight state
+local function refreshPet()
+  FC.petGUID = UnitExists("pet") and UnitGUID("pet") or nil
+end
+
 function FC.StartFight()
-  if FC.GuideStart then FC.GuideStart() end
+  FC.guid = FC.guid or UnitGUID("player")
+  refreshPet()
   FC.fight = {
     start = now(), stamp = time(),
     dmg = 0, heal = 0, taken = 0, deaths = 0,
     idle = 0, spells = {},
   }
-  FC.lastSpellSeen = {}
+  FC.lastCast = {}
   FC.lastActivity = now()
+  if FC.GuideStart then FC.GuideStart() end
 end
 
-local function spellRow(name)
+local function row(name)
   local f = FC.fight
   if not f.spells[name] then f.spells[name] = { c = 0, d = 0, h = 0 } end
   return f.spells[name]
-end
-
--- A "cast" is counted when the same spell hasn't appeared within CAST_MERGE seconds
--- (multi-hit spells, channel ticks and AoE ticks log several lines).
-local function noteSpell(name, dmg, heal)
-  local f = FC.fight
-  if not f then return end
-  local t = now()
-  local row = spellRow(name)
-  if not FC.lastSpellSeen[name] or t - FC.lastSpellSeen[name] > CAST_MERGE then
-    row.c = row.c + 1
-  end
-  FC.lastSpellSeen[name] = t
-  row.d = row.d + (dmg or 0)
-  row.h = row.h + (heal or 0)
-  f.dmg = f.dmg + (dmg or 0)
-  f.heal = f.heal + (heal or 0)
-  FC.Activity()
 end
 
 function FC.Activity()
@@ -97,83 +177,58 @@ function FC.Activity()
   FC.lastActivity = t
 end
 
--- ---------------------------------------------------------------- log parsing
-local function num(s) return tonumber(s) or 0 end
-
-function FC.ParseOutgoing(msg)
-  -- Spell hits / crits
-  local _, _, spell, tgt, amt = string.find(msg, "^Your (.-) hits (.-) for (%d+)")
-  if not spell then _, _, spell, tgt, amt = string.find(msg, "^Your (.-) crits (.-) for (%d+)") end
-  if spell then noteSpell(spell, num(amt), 0) return end
-  -- White damage
-  local _, _, t2, a2 = string.find(msg, "^You hit (.-) for (%d+)")
-  if not t2 then _, _, t2, a2 = string.find(msg, "^You crit (.-) for (%d+)") end
-  if t2 then
-    local f = FC.fight
-    if f then f.dmg = f.dmg + num(a2); local r = spellRow("Auto Attack"); r.d = r.d + num(a2) end
-    FC.Activity() return
-  end
-  -- DoT ticks: "Wolf suffers 12 Nature damage from your Insect Swarm."
-  local _, _, tt, am3, sc, sp = string.find(msg, "^(.-) suffers (%d+) (.-) damage from your (.-)%.")
-  if sp then
-    local f = FC.fight
-    if f then f.dmg = f.dmg + num(am3); local r = spellRow(sp); r.d = r.d + num(am3) end
-    return
-  end
-  -- Casts with no damage line (buffs, CC, etc.)
-  local _, _, cs = string.find(msg, "^You cast (.-) on")
-  if not cs then _, _, cs = string.find(msg, "^You cast (.-)%.") end
-  if not cs then _, _, cs = string.find(msg, "^You perform (.-) on") end
-  if cs then noteSpell(cs, 0, 0) return end
+local function noteCast(name)
+  local f = FC.fight
+  if not f or not name then return end
+  row(name).c = row(name).c + 1
+  FC.lastCast[name] = now()
+  FC.Activity()
 end
 
-function FC.ParseHeal(msg)
-  local _, _, spell, tgt, amt = string.find(msg, "^Your (.-) critically heals (.-) for (%d+)")
-  if not spell then _, _, spell, tgt, amt = string.find(msg, "^Your (.-) heals (.-) for (%d+)") end
-  if spell then noteSpell(spell, 0, num(amt)) return end
-  -- HoT ticks
-  local _, _, a1, s1 = string.find(msg, "^You gain (%d+) health from (.-)%.")
-  if not s1 then _, _, _, a1, s1 = string.find(msg, "^(.-) gains (%d+) health from your (.-)%.") end
-  if s1 and FC.fight then
-    local r = spellRow((string.gsub(s1, "^your ", "")))
-    r.h = r.h + num(a1)
-    FC.fight.heal = FC.fight.heal + num(a1)
-  end
+local function noteDamage(name, amount)
+  local f = FC.fight
+  if not f or not name then return end
+  row(name).d = row(name).d + amount
+  f.dmg = f.dmg + amount
 end
 
--- Pet damage (Hunters, Warlocks): counted in total DPS, listed as "Pet: <ability>".
--- Pet lines read "Rex's Claw hits Wolf for 20." / "Rex hits Wolf for 15."
-function FC.ParsePet(msg)
+local function noteHeal(name, amount)
+  local f = FC.fight
+  if not f or not name then return end
+  row(name).h = row(name).h + amount
+  f.heal = f.heal + amount
+end
+
+-- ------------------------------------------------------------ combat log
+local function onCombatLog()
   local f = FC.fight
   if not f then return end
-  local pn = UnitName("pet")
-  if not pn then return end
-  local esc = string.gsub(pn, "(%W)", "%%%1")
-  local _, _, sp, tgt, amt = string.find(msg, "^" .. esc .. "'s (.-) hits (.-) for (%d+)")
-  if not sp then _, _, sp, tgt, amt = string.find(msg, "^" .. esc .. "'s (.-) crits (.-) for (%d+)") end
-  if not sp then
-    _, _, tgt, amt = string.find(msg, "^" .. esc .. " hits (.-) for (%d+)")
-    if not tgt then _, _, tgt, amt = string.find(msg, "^" .. esc .. " crits (.-) for (%d+)") end
-    if tgt then sp = "Melee" end
+  local _, sub, _, srcGUID, _, _, _, dstGUID, _, _, _, a12, a13, _, a15, a16 = CombatLogGetCurrentEventInfo()
+  local me = srcGUID == FC.guid
+  local pet = (not me) and FC.petGUID ~= nil and srcGUID == FC.petGUID
+
+  if dstGUID == FC.guid then
+    if sub == "SWING_DAMAGE" then f.taken = f.taken + num(a12)
+    elseif sub == "SPELL_DAMAGE" or sub == "RANGE_DAMAGE" or sub == "SPELL_PERIODIC_DAMAGE" then f.taken = f.taken + num(a15)
+    elseif sub == "ENVIRONMENTAL_DAMAGE" then f.taken = f.taken + num(a13)
+    elseif sub == "UNIT_DIED" then f.deaths = f.deaths + 1 end
   end
-  if not sp then
-    _, _, tgt, amt, sp = string.find(msg, "^(.-) suffers (%d+) .- damage from " .. esc .. "'s (.-)%.")
-  end
-  if sp and amt then
-    local r = spellRow("Pet: " .. sp)
-    r.d = r.d + num(amt)
-    f.dmg = f.dmg + num(amt)
+
+  if not (me or pet) then return end
+  local tag = me and "" or "Pet: "
+  if sub == "SPELL_CAST_SUCCESS" then
+    if me then noteCast(a13) end
+  elseif sub == "SPELL_DAMAGE" or sub == "RANGE_DAMAGE" or sub == "SPELL_PERIODIC_DAMAGE" then
+    noteDamage(tag .. (a13 or "?"), num(a15))
+  elseif sub == "SWING_DAMAGE" then
+    noteDamage(tag .. (me and "Auto Attack" or "Melee"), num(a12))
+  elseif sub == "SPELL_HEAL" or sub == "SPELL_PERIODIC_HEAL" then
+    local eff = num(a15) - num(a16)
+    if eff > 0 then noteHeal(tag .. (a13 or "?"), eff) end
   end
 end
 
-function FC.ParseIncoming(msg)
-  local _, _, amt = string.find(msg, "hits you for (%d+)")
-  if not amt then _, _, amt = string.find(msg, "crits you for (%d+)") end
-  if not amt then _, _, amt = string.find(msg, "suffers? (%d+) .- damage") end
-  if amt and FC.fight then FC.fight.taken = FC.fight.taken + num(amt) end
-end
-
--- ---------------------------------------------------------------- learning
+-- ------------------------------------------------------------ learning
 local function totalCasts(f)
   local n = 0
   for _, r in pairs(f.spells) do n = n + r.c end
@@ -183,10 +238,8 @@ end
 function FC.Summarize(f, dur)
   local casts = totalCasts(f)
   local s = {
-    dur = dur,
-    dps = f.dmg / dur, hps = f.heal / dur, dtps = f.taken / dur,
-    idle = math.min(100, 100 * f.idle / dur),
-    deaths = f.deaths, casts = casts, spells = {},
+    dur = dur, dps = f.dmg / dur, hps = f.heal / dur, dtps = f.taken / dur,
+    idle = math.min(100, 100 * f.idle / dur), deaths = f.deaths, casts = casts, spells = {},
   }
   for name, r in pairs(f.spells) do
     s.spells[name] = {
@@ -208,7 +261,7 @@ function FC.Learn(key, s)
   local db = ForeverCoachDB
   db.baselines = db.baselines or {}
   local b = db.baselines[key]
-  if not b then b = { n = 0, dps = 0, hps = 0, idle = 0, bestDps = 0, spells = {} } db.baselines[key] = b end
+  if not b then b = { n = 0, dps = 0, hps = 0, idle = 0, bestDps = 0, spells = {} }; db.baselines[key] = b end
   b.dps = ema(b.dps, s.dps, b.n)
   b.hps = ema(b.hps, s.hps, b.n)
   b.idle = ema(b.idle, s.idle, b.n)
@@ -216,7 +269,7 @@ function FC.Learn(key, s)
   if s.dps > b.bestDps then b.bestDps = s.dps end
   for name, r in pairs(s.spells) do
     local bs = b.spells[name]
-    if not bs then bs = { share = r.share, iv = r.iv, seen = 0 } b.spells[name] = bs end
+    if not bs then bs = { share = r.share, iv = r.iv, seen = 0 }; b.spells[name] = bs end
     bs.seen = bs.seen + 1
     bs.share = ema(bs.share, r.share, b.n)
     if r.iv > 0 then bs.iv = (bs.iv and bs.iv > 0) and ema(bs.iv, r.iv, b.n) or r.iv end
@@ -224,12 +277,11 @@ function FC.Learn(key, s)
   b.n = b.n + 1
 end
 
--- Compare a finished fight to the baseline *before* it was learned.
 function FC.Compare(key, s)
   local b = ForeverCoachDB.baselines and ForeverCoachDB.baselines[key]
   local out = {}
   if not b or b.n < 3 then return out end
-  if b.dps > 0 and s.dps < b.dps * 0.85 and s.dps > 0 then
+  if b.dps > 0 and s.dps > 0 and s.dps < b.dps * 0.85 then
     table.insert(out, string.format("DPS %.0f is %d%% below your usual %.0f.", s.dps, 100 - 100 * s.dps / b.dps, b.dps))
   end
   if s.idle > b.idle + 10 then
@@ -246,32 +298,30 @@ function FC.Compare(key, s)
   return out
 end
 
-function FC.Export(key, s)
+function FC.Export(key, s, stamp)
   local db = ForeverCoachDB
   db.export = db.export or {}
   local parts = {}
   for name, r in pairs(s.spells) do
-    table.insert(parts, string.format('{"n":"%s","c":%d,"d":%d,"h":%d}', trim(name), r.c, r.d, r.h))
+    table.insert(parts, string.format('{"n":"%s","c":%d,"d":%d,"h":%d}', q(name), r.c, r.d, r.h))
   end
   local _, class = UnitClass("player")
-  local json = string.format(
+  table.insert(db.export, string.format(
     '{"id":%d,"class":"%s","spec":"%s","level":%d,"zone":"%s","dur":%.1f,"dps":%.1f,"hps":%.1f,"dtps":%.1f,"idle":%.1f,"deaths":%d,"spells":[%s]}',
-    FC.fight.stamp, class or "?", trim(FC.GetSpec()), UnitLevel("player"), trim(GetRealZoneText() or ""),
-    s.dur, s.dps, s.hps, s.dtps, s.idle, s.deaths, table.concat(parts, ","))
-  table.insert(db.export, json)
-  while table.getn(db.export) > EXPORT_MAX do table.remove(db.export, 1) end
-  -- baselines as one compact JSON string per key
+    stamp, class or "?", q(FC.GetSpec()), UnitLevel("player"), q(GetRealZoneText and GetRealZoneText() or ""),
+    s.dur, s.dps, s.hps, s.dtps, s.idle, s.deaths, table.concat(parts, ",")))
+  while #db.export > EXPORT_MAX do table.remove(db.export, 1) end
   db.exportBaselines = {}
   for k, b in pairs(db.baselines or {}) do
     local sp = {}
     for name, bs in pairs(b.spells) do
       if bs.share >= 2 then
-        table.insert(sp, string.format('{"n":"%s","share":%.1f,"iv":%.1f}', trim(name), bs.share, bs.iv or 0))
+        table.insert(sp, string.format('{"n":"%s","share":%.1f,"iv":%.1f}', q(name), bs.share, bs.iv or 0))
       end
     end
     table.insert(db.exportBaselines, string.format(
       '{"key":"%s","n":%d,"dps":%.1f,"hps":%.1f,"idle":%.1f,"best":%.1f,"spells":[%s]}',
-      trim(k), b.n, b.dps, b.hps, b.idle, b.bestDps, table.concat(sp, ",")))
+      q(k), b.n, b.dps, b.hps, b.idle, b.bestDps, table.concat(sp, ",")))
   end
 end
 
@@ -283,25 +333,22 @@ function FC.EndFight()
   if dur < MIN_FIGHT then return end
   local key = FC.GetKey()
   local s = FC.Summarize(f, dur)
-  if UnitPowerType("player") == 0 and UnitManaMax("player") > 0 then
-    s.mana = 100 * UnitMana("player") / UnitManaMax("player")
-  end
+  s.mana = FC.ManaPct()
   ForeverCoachDB.hist = ForeverCoachDB.hist or {}
   table.insert(ForeverCoachDB.hist, { k = key, dps = s.dps, idle = s.idle, d = s.deaths, m = s.mana })
-  while table.getn(ForeverCoachDB.hist) > 30 do table.remove(ForeverCoachDB.hist, 1) end
-  FC.fight = f -- Export reads stamp
+  while #ForeverCoachDB.hist > 30 do table.remove(ForeverCoachDB.hist, 1) end
   local notes = FC.Compare(key, s)
   FC.Learn(key, s)
-  FC.Export(key, s)
-  FC.fight = nil
+  FC.Export(key, s, f.stamp)
   ForeverCoachDB.last = s
   ForeverCoachDB.lastKey = key
   FC.Print(string.format("Fight %.0fs  DPS %.0f  HPS %.0f  idle %.0f%%", s.dur, s.dps, s.hps, s.idle))
-  for i = 1, table.getn(notes) do FC.Print("- " .. notes[i]) end
-  if table.getn(notes) > 0 and FC.UI then FC.UI.Show(notes[1]) end
+  for i = 1, #notes do FC.Print("- " .. notes[i]) end
+  if #notes > 0 and FC.UI then FC.UI.Show(notes[1]) end
+  if FC.UI and FC.UI.Refresh and FC.UI.IsShown and FC.UI.IsShown() then FC.UI.Refresh() end
 end
 
--- ---------------------------------------------------------------- live hints
+-- ------------------------------------------------------------ live hints
 function FC.Hint(key, msg, cooldown)
   if not FC.opts.hints then return end
   local t = now()
@@ -313,7 +360,7 @@ end
 local function watched(name)
   local w = ForeverCoachAdvice and ForeverCoachAdvice.watch
   if not w then return false end
-  for i = 1, table.getn(w) do if w[i] == name then return true end end
+  for i = 1, #w do if w[i] == name then return true end end
   return false
 end
 
@@ -321,6 +368,10 @@ function FC.Tick()
   local f = FC.fight
   if not f then return end
   local t = now()
+  -- Casting or channeling counts as being busy.
+  if (UnitCastingInfo and UnitCastingInfo("player")) or (UnitChannelInfo and UnitChannelInfo("player")) then
+    FC.lastActivity = t
+  end
   if t - FC.lastActivity > 3 and UnitAffectingCombat("player") then
     FC.Hint("idle", "Idle - keep your rotation going!", 6)
   end
@@ -333,94 +384,69 @@ function FC.Tick()
   for name, bs in pairs(b.spells) do
     local minIv = watched(name) and 5 or 8
     if bs.seen >= 3 and bs.iv and bs.iv >= minIv and (bs.share >= 3 or watched(name)) then
-      local last = FC.lastSpellSeen[name] or f.start
-      local idx = FC.spellIndex[name]
-      if idx and t - last > bs.iv * 1.5 then
-        local start = GetSpellCooldown(idx, BOOKTYPE_SPELL)
-        if start == 0 then FC.Hint("cd" .. name, name .. " is ready - use it!", 10) end
+      local last = FC.lastCast[name] or f.start
+      if FC.spellIndex[name] and t - last > bs.iv * 1.5 and FC.SpellReady(name) then
+        FC.Hint("cd" .. name, name .. " is ready - use it!", 10)
       end
     end
   end
 end
 
--- ---------------------------------------------------------------- events
+-- ------------------------------------------------------------ events
 local frame = CreateFrame("Frame", "ForeverCoachFrame")
-local events = {
-  "VARIABLES_LOADED", "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED",
-  "PLAYER_DEAD", "SPELLS_CHANGED", "CHARACTER_POINTS_CHANGED",
-  "CHAT_MSG_COMBAT_SELF_HITS", "CHAT_MSG_SPELL_SELF_DAMAGE", "CHAT_MSG_SPELL_PERIODIC_CREATURE_DAMAGE",
-  "CHAT_MSG_SPELL_PERIODIC_HOSTILEPLAYER_DAMAGE", "CHAT_MSG_SPELL_SELF_BUFF",
-  "CHAT_MSG_SPELL_PERIODIC_SELF_BUFFS", "CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_BUFFS",
-  "CHAT_MSG_COMBAT_CREATURE_VS_SELF_HITS", "CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE",
-  "CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "CHAT_MSG_COMBAT_PET_HITS", "CHAT_MSG_SPELL_PET_DAMAGE",
-}
-for i = 1, table.getn(events) do frame:RegisterEvent(events[i]) end
+frame:RegisterEvent("ADDON_LOADED")
+frame:RegisterEvent("PLAYER_ENTERING_WORLD")
+frame:RegisterEvent("PLAYER_REGEN_DISABLED")
+frame:RegisterEvent("PLAYER_REGEN_ENABLED")
+frame:RegisterEvent("SPELLS_CHANGED")
+frame:RegisterEvent("CHARACTER_POINTS_CHANGED")
+frame:RegisterEvent("UNIT_PET")
+frame:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
 
 local elapsed = 0
-frame:SetScript("OnUpdate", function(self_, p1_) local this = self_ or this; local arg1 = p1_ or arg1
-  elapsed = elapsed + arg1
+frame:SetScript("OnUpdate", function(self, e)
+  elapsed = elapsed + e
   if elapsed >= 1 then elapsed = 0; FC.Tick() end
 end)
 
-frame:SetScript("OnEvent", function(self_, p1_, p2_) local this = self_ or this; local event = p1_ or event; local arg1 = p2_ or arg1
-  if event == "VARIABLES_LOADED" then
-    ForeverCoachDB = ForeverCoachDB or {}
-    if ForeverCoachDB.hints ~= nil then FC.opts.hints = ForeverCoachDB.hints end
+frame:SetScript("OnEvent", function(self, event, arg1)
+  if event == "COMBAT_LOG_EVENT_UNFILTERED" then
+    onCombatLog()
+  elseif event == "ADDON_LOADED" then
+    if arg1 == "ForeverCoach" then
+      ForeverCoachDB = ForeverCoachDB or {}
+      if ForeverCoachDB.hints ~= nil then FC.opts.hints = ForeverCoachDB.hints end
+    end
   elseif event == "PLAYER_ENTERING_WORLD" then
+    FC.guid = UnitGUID("player")
+    refreshPet()
     if not FC.announced then
       FC.announced = true
       local ver, build, _, toc = GetBuildInfo()
-      FC.Print("loaded (client " .. tostring(ver) .. ", build " .. tostring(build) .. (toc and (", interface " .. tostring(toc)) or "") .. "). Type /fc for commands.")
-      if not GetSpellName then FC.Print("This client looks newer than 1.12, so fight tracking is limited. Please tell me the version shown above.") end
+      FC.Print("loaded (client " .. tostring(ver) .. ", interface " .. tostring(toc) .. "). Type /fc to open.")
     end
     FC.ScanSpellbook()
     FC.ShowAdvice()
   elseif event == "SPELLS_CHANGED" or event == "CHARACTER_POINTS_CHANGED" then
     FC.ScanSpellbook()
+  elseif event == "UNIT_PET" then
+    if arg1 == "player" then refreshPet() end
   elseif event == "PLAYER_REGEN_DISABLED" then
     FC.StartFight()
   elseif event == "PLAYER_REGEN_ENABLED" then
     FC.EndFight()
-  elseif event == "PLAYER_DEAD" then
-    if FC.fight then FC.fight.deaths = FC.fight.deaths + 1 end
-  elseif string.find(event, "_PET_") then
-    FC.ParsePet(arg1)
-  elseif string.find(event, "VS_SELF") then
-    FC.ParseIncoming(arg1)
-  elseif string.find(event, "_BUFF") then
-    FC.ParseHeal(arg1)
-    FC.ParseOutgoing(arg1)
-  elseif string.find(event, "^CHAT_MSG") then
-    FC.ParseOutgoing(arg1)
   end
 end)
 
--- Count button presses as activity so channeling / long casts don't read as idle.
-local function wrap(name)
-  local orig = _G[name]
-  if not orig then return end
-  if hooksecurefunc then
-    hooksecurefunc(name, function() FC.Activity() end)
-    return
-  end
-  _G[name] = (function(a, b, c)
-    FC.Activity()
-    return orig(a, b, c)
-  end)
-end
-wrap("CastSpellByName")
-wrap("CastSpell")
-wrap("UseAction")
-
--- ---------------------------------------------------------------- advice / slash
+-- ------------------------------------------------------------ advice / slash
 function FC.ShowAdvice(always)
   local a = ForeverCoachAdvice
-  if not a or not a.tips or table.getn(a.tips) == 0 then
+  if not a or not a.tips or #a.tips == 0 then
     if always then FC.ShowLocalAdvice() end
     return
   end
   FC.Print("AI coach (" .. (a.generated or "?") .. ")" .. ((a.focus and a.focus ~= "") and (" - focus: " .. a.focus) or ""))
-  for i = 1, table.getn(a.tips) do FC.Print(i .. ". " .. a.tips[i]) end
+  for i = 1, #a.tips do FC.Print(i .. ". " .. a.tips[i]) end
 end
 
 function FC.Stats()
@@ -429,9 +455,11 @@ function FC.Stats()
   if not b then FC.Print("No data for " .. key .. " yet. Fight something for 15s+.") return end
   FC.Print(string.format("%s: %d fights, avg DPS %.0f (best %.0f), HPS %.0f, idle %.0f%%", key, b.n, b.dps, b.bestDps, b.hps, b.idle))
   local list = {}
-  for name, bs in pairs(b.spells) do if bs.share >= 1 then table.insert(list, { name, bs.share }) end end
+  for name, bs in pairs(b.spells) do
+    if bs.share >= 1 then table.insert(list, { name, bs.share }) end
+  end
   table.sort(list, function(x, y) return x[2] > y[2] end)
-  for i = 1, math.min(6, table.getn(list)) do FC.Print(string.format("  %s %.0f%%", list[i][1], list[i][2])) end
+  for i = 1, math.min(8, #list) do FC.Print(string.format("  %s %.0f%%", list[i][1], list[i][2])) end
 end
 
 SLASH_FOREVERCOACH1 = "/fc"
@@ -450,8 +478,9 @@ SlashCmdList["FOREVERCOACH"] = function(msg)
     if FC.MinimapReset then FC.MinimapReset() end
   elseif msg == "reset" then
     ForeverCoachDB.baselines = {}; ForeverCoachDB.export = {}; ForeverCoachDB.exportBaselines = {}
+    ForeverCoachDB.hist = {}; ForeverCoachDB.last = nil
     FC.Print("Learning data cleared.")
   else
-    FC.Print("/fc advice | build | stats | minimap | hints on|off | reset   (use /reload after a session so the companion can read your data)")
+    FC.Print("Unknown command. /fc help")
   end
 end

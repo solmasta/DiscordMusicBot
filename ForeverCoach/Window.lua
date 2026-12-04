@@ -16,15 +16,15 @@ local function capture(fn)
   return table.concat(buf, "\n")
 end
 
-local f = CreateFrame("Frame", "ForeverCoachWindow", UIParent)
+local f = CreateFrame("Frame", "ForeverCoachWindow", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
 f:SetWidth(430); f:SetHeight(380)
 f:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
 f:SetFrameStrata("DIALOG")
 f:SetMovable(true)
 f:EnableMouse(true)
 f:RegisterForDrag("LeftButton")
-f:SetScript("OnDragStart", function(self_) local this = self_ or this this:StartMoving() end)
-f:SetScript("OnDragStop", function(self_) local this = self_ or this this:StopMovingOrSizing() end)
+f:SetScript("OnDragStart", function(self, arg1, arg2) self:StartMoving() end)
+f:SetScript("OnDragStop", function(self, arg1, arg2) self:StopMovingOrSizing() end)
 if f.SetBackdrop then f:SetBackdrop({
   bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
   edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
@@ -45,7 +45,19 @@ local close = CreateFrame("Button", "ForeverCoachWindowClose", f, "UIPanelCloseB
 close:SetPoint("TOPRIGHT", f, "TOPRIGHT", -8, -8)
 
 -- Scrolling text area
-local sf = CreateFrame("ScrollFrame", "ForeverCoachScroll", f, "UIPanelScrollFrameTemplate")
+local sf
+do
+  local ok, res = pcall(CreateFrame, "ScrollFrame", "ForeverCoachScroll", f, "UIPanelScrollFrameTemplate")
+  sf = (ok and res) or CreateFrame("ScrollFrame", "ForeverCoachScroll", f)
+end
+sf:EnableMouseWheel(true)
+sf:SetScript("OnMouseWheel", function(self, delta)
+  local cur, max = self:GetVerticalScroll(), self:GetVerticalScrollRange()
+  local n = cur - delta * 30
+  if n < 0 then n = 0 end
+  if n > max then n = max end
+  self:SetVerticalScroll(n)
+end)
 sf:SetPoint("TOPLEFT", f, "TOPLEFT", 22, -88)
 sf:SetWidth(360); sf:SetHeight(250)
 local child = CreateFrame("Frame", "ForeverCoachScrollChild", sf)
@@ -66,9 +78,9 @@ settings:Hide()
 local function checkbox(name, y, label, getter, setter)
   local cb = CreateFrame("CheckButton", name, settings, "UICheckButtonTemplate")
   cb:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, y)
-  local txt = _G[name .. "Text"]
+  local txt = cb.Text or _G[name .. "Text"]
   if txt then txt:SetText(label) end
-  cb:SetScript("OnClick", function(self_, p1_) local this = self_ or this; local arg1 = p1_ or arg1 setter(this:GetChecked() and true or false) end)
+  cb:SetScript("OnClick", function(self, arg1, arg2) setter(self:GetChecked() and true or false) end)
   cb.refresh = function() cb:SetChecked(getter()) end
   return cb
 end
@@ -97,12 +109,12 @@ local clearBtn = button("ForeverCoachBtnClear", -110, "Clear learned data", func
     ForeverCoachDB.baselines = {}; ForeverCoachDB.export = {}; ForeverCoachDB.exportBaselines = {}
     ForeverCoachDB.hist = {}; ForeverCoachDB.last = nil
     clearArmed = 0
-    this:SetText("Clear learned data")
+    self:SetText("Clear learned data")
     FC.Print("Learning data cleared.")
     FC.UI.Refresh()
   else
     clearArmed = GetTime()
-    this:SetText("Click again to confirm")
+    self:SetText("Click again to confirm")
   end
 end)
 
@@ -119,13 +131,13 @@ local function showTab(name)
   current = name
   FC.UI.Refresh()
 end
-for i = 1, table.getn(TABS) do
+for i = 1, #TABS do
   local tname = TABS[i]
   local b = CreateFrame("Button", "ForeverCoachTab" .. tname, f, "UIPanelButtonTemplate")
   b:SetWidth(88); b:SetHeight(22)
   b:SetPoint("TOPLEFT", f, "TOPLEFT", 22 + (i - 1) * 92, -58)
   b:SetText(tname)
-  b:SetScript("OnClick", function(self_, p1_) local this = self_ or this; local arg1 = p1_ or arg1 showTab(tname) end)
+  b:SetScript("OnClick", function(self, arg1, arg2) showTab(tname) end)
   tabButtons[tname] = b
 end
 
@@ -164,14 +176,16 @@ function FC.UI.Refresh()
   body:SetText(text)
   local lines = 1
   string.gsub(text, "\n", function() lines = lines + 1 end)
-  local h = body:GetHeight()
+  local h = body.GetStringHeight and body:GetStringHeight() or body:GetHeight()
   if not h or h < lines * 14 then h = lines * 14 + math.floor(string.len(text) / 55) * 14 end
   child:SetHeight(h + 10)
   sf:UpdateScrollChildRect()
 end
 
+function FC.UI.IsShown() return f:IsShown() end
+
 function FC.UI.Toggle()
-  if f:IsVisible() then f:Hide() else FC.UI.Refresh(); f:Show() end
+  if f:IsShown() then f:Hide() else FC.UI.Refresh(); f:Show() end
 end
 
 function FC.UI.Open(tab)

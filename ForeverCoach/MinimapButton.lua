@@ -30,10 +30,10 @@ local function angleDB()
   return ForeverCoachDB.minimapAngle or math.rad(200)
 end
 
-b:SetScript("OnDragStart", function(self_) local this = self_ or this this.dragging = true end)
-b:SetScript("OnDragStop", function(self_) local this = self_ or this this.dragging = false end)
-b:SetScript("OnUpdate", function(self_, p1_) local this = self_ or this; local arg1 = p1_ or arg1
-  if not this.dragging then return end
+b:SetScript("OnDragStart", function(self, arg1, arg2) self.dragging = true end)
+b:SetScript("OnDragStop", function(self, arg1, arg2) self.dragging = false end)
+b:SetScript("OnUpdate", function(self, arg1, arg2)
+  if not self.dragging then return end
   local mx, my = Minimap:GetCenter()
   local cx, cy = GetCursorPosition()
   local s = Minimap:GetEffectiveScale()
@@ -42,7 +42,7 @@ b:SetScript("OnUpdate", function(self_, p1_) local this = self_ or this; local a
   place(a)
 end)
 
-b:SetScript("OnClick", function(self_, p1_) local this = self_ or this; local arg1 = p1_ or arg1
+b:SetScript("OnClick", function(self, arg1, arg2)
   if arg1 == "RightButton" then
     FC.opts.hints = not FC.opts.hints
     ForeverCoachDB.hints = FC.opts.hints
@@ -56,8 +56,8 @@ b:SetScript("OnClick", function(self_, p1_) local this = self_ or this; local ar
   end
 end)
 
-b:SetScript("OnEnter", function(self_) local this = self_ or this
-  GameTooltip:SetOwner(this, "ANCHOR_LEFT")
+b:SetScript("OnEnter", function(self, arg1, arg2)
+  GameTooltip:SetOwner(self, "ANCHOR_LEFT")
   GameTooltip:AddLine("ForeverCoach", 0.4, 0.8, 1)
   GameTooltip:AddLine("Left-click: open window", 1, 1, 1)
   GameTooltip:AddLine("Ctrl-click: build / gear check", 1, 1, 1)
@@ -66,11 +66,11 @@ b:SetScript("OnEnter", function(self_) local this = self_ or this
   GameTooltip:AddLine("Drag to move", 0.6, 0.6, 0.6)
   GameTooltip:Show()
 end)
-b:SetScript("OnLeave", function(self_) local this = self_ or this GameTooltip:Hide() end)
+b:SetScript("OnLeave", function(self, arg1, arg2) GameTooltip:Hide() end)
 
 local init = CreateFrame("Frame")
-init:RegisterEvent("VARIABLES_LOADED")
-init:SetScript("OnEvent", function(self_, p1_, p2_) local this = self_ or this; local event = p1_ or event; local arg1 = p2_ or arg1 place(angleDB()); FC.ApplyMinimapVisibility() end)
+init:RegisterEvent("PLAYER_LOGIN")
+init:SetScript("OnEvent", function(self, arg1, arg2) place(angleDB()); FC.ApplyMinimapVisibility() end)
 place(math.rad(200))
 
 -- /fc minimap: bring the button back (also resets its position)

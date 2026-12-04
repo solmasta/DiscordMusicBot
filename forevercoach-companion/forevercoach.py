@@ -2,7 +2,7 @@
 """ForeverCoach companion: reads the addon's SavedVariables, asks Claude for coaching,
 and writes Advice.lua back into the addon folder (picked up on the next /reload).
 
-The WoW 1.12 addon sandbox has no network access, so this is the bridge.
+The WoW addon sandbox has no network access, so this is the bridge.
 Only stdlib is used. Set ANTHROPIC_API_KEY (and optionally FC_MODEL).
 """
 import argparse, glob, json, os, re, sys, time, urllib.request, urllib.error
@@ -29,8 +29,16 @@ def read_list(lua_text, field):
 
 
 def find_sv(wow):
-    hits = glob.glob(os.path.join(wow, "WTF", "Account", "*", "SavedVariables", "ForeverCoach.lua"))
+    # Modern clients keep each game flavor in its own subfolder (for example _classic_era_), so search below the root.
+    hits = glob.glob(os.path.join(wow, "**", "WTF", "Account", "*", "SavedVariables", "ForeverCoach.lua"), recursive=True)
+    hits += glob.glob(os.path.join(wow, "WTF", "Account", "*", "SavedVariables", "ForeverCoach.lua"))
     return sorted(hits, key=os.path.getmtime)[-1] if hits else None
+
+
+def find_addon_dir(wow):
+    hits = glob.glob(os.path.join(wow, "**", "Interface", "AddOns", "ForeverCoach"), recursive=True)
+    hits += glob.glob(os.path.join(wow, "Interface", "AddOns", "ForeverCoach"))
+    return hits[0] if hits else None
 
 
 def call_claude(prompt):
@@ -142,10 +150,10 @@ def main():
     ap.add_argument("--watch", action="store_true", help="keep running; re-coach whenever the addon saves new fights")
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
-    addon_dir = os.path.join(a.wow, "Interface", "AddOns", "ForeverCoach")
+    addon_dir = find_addon_dir(a.wow)
     state_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), STATE_NAME)
-    if not os.path.isdir(addon_dir):
-        sys.exit("Addon not installed at " + addon_dir)
+    if not addon_dir:
+        sys.exit("ForeverCoach addon folder not found under " + a.wow)
     last_m = 0
     while True:
         sv = find_sv(a.wow)

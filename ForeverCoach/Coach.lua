@@ -56,7 +56,7 @@ function FC.LocalAdvice()
   local shown = 0
   table.sort(unused)
   local names = ""
-  for i = 1, table.getn(unused) do
+  for i = 1, #unused do
     local n = unused[i]
     if not skip[n] and not string.find(n, "Summon") and not string.find(n, "Portal") and not string.find(n, "Teleport")
        and not string.find(n, "Create ") and not string.find(n, "Conjure") and shown < 5 then
@@ -90,9 +90,9 @@ function FC.LocalAdvice()
   end
   -- Trend
   local h = db.hist
-  if h and table.getn(h) >= 6 then
+  if h and #h >= 6 then
     local recent, older, nr, no = 0, 0, 0, 0
-    local n = table.getn(h)
+    local n = #h
     for i = 1, n do
       if h[i].k == key then
         if i > n - 3 then recent = recent + h[i].dps; nr = nr + 1 else older = older + h[i].dps; no = no + 1 end
@@ -103,7 +103,7 @@ function FC.LocalAdvice()
       if change >= 10 then table.insert(tips, string.format("Nice: DPS is up %.0f%% over your earlier fights.", change)) end
     end
   end
-  if table.getn(tips) == 0 then
+  if #tips == 0 then
     table.insert(tips, "No weak spots found in your recent fights. Keep stacking clean fights to sharpen the baseline.")
     focus = "Keep it up"
   end
@@ -114,7 +114,7 @@ end
 function FC.ShowLocalAdvice()
   local focus, tips = FC.LocalAdvice()
   FC.Print("Local coach - focus: " .. focus)
-  for i = 1, table.getn(tips) do FC.Print(i .. ". " .. tips[i]) end
+  for i = 1, #tips do FC.Print(i .. ". " .. tips[i]) end
   if FC.GuideNotes then FC.GuideNotes() end
 end
 
