@@ -144,7 +144,8 @@ selected rotation under **How to use**. In the stress test, pressing every 2 sec
 How they were chosen:
 
 - **Feral Cat:** the guide's priorities: Rake kept up, a 5 combo point Rip, Shred from behind or Claw.
-  Two Rakes per loop (each also gives a combo point) keep Rake up about twice as long as one.
+  Rake is the better builder for its Energy (hit, 9 s bleed and a combo point for 35; Claw is a hit
+  and a combo point for 40), so the front loop Rakes every other cast: Rake, Claw, Rake, Claw, Rake, Rip.
   Shifting Power in combat when the builders are short on Energy (never in Prowl: it would take
   you out of it). Prowl is cast only when nothing else can be (on the way in), so a press in range
   never goes into Prowl and attacks in the same press. Faerie Fire (Feral) in combat only (it would

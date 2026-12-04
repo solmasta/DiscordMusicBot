@@ -72,6 +72,10 @@ local PRESETS = {
     --   4.57: Faerie Fire (Feral) back as the last line, [combat] only (it would pull from 30 yards
     --   and break Prowl on the way in). Pounce (4.56) made room for it. No /startattack (it would
     --   break Prowl; Rake, Claw and Shred start auto attack themselves).
+    --   4.59: the Claw loop is Rake, Claw, Rake, Claw, Rake, Rip (was Claw, Claw, Rake, Claw,
+    --   Claw, Rip). Rake is the better builder for its Energy (35 Energy: a hit, a 9 s bleed and a
+    --   combo point; Claw 40 Energy: a hit and a combo point), so Rake every other cast keeps the
+    --   bleed up. Simulator: about 6% more damage while levelling, slightly more at 60.
     --   Prowl switches the main action bar to the Prowl bar: the addon copies its macros from the
     --   Cat bar to the same button there (WF.mirrorProwlBar), so the button keeps working.
     { name = "Druid - Feral Cat ANYWHERE", group = "cat", profile = "Single Target",
@@ -82,7 +86,7 @@ local PRESETS = {
         "/targetenemy [noharm][dead]",
         "/cast [stealth] Ravage",
         "/castsequence [learned:Shred] reset=target Rake, Shred, Shred, Rake, Shred, Rip",
-        "/castsequence reset=target Claw, Claw, Rake, Claw, Claw, Rip",
+        "/castsequence reset=target Rake, Claw, Rake, Claw, Rake, Rip",
         "/cast [nocombat] !Prowl; Shifting Power",
         "/cast [combat] Faerie Fire (Feral)()",
     } },

@@ -134,7 +134,7 @@ def filter_known(lines, unlearned):
             for k, clause in enumerate(rest.split(";")):
                 cm = re.match(r"\s*((?:\[[^\]]*\])*)\s*(.*)$", clause)
                 cc, nm = cm.group(1), alt(cm.group(2).strip())
-                if nm.lstrip("!") in unlearned:
+                if re.sub(r"\(\)$", "", nm.lstrip("!")) in unlearned:  # "Faerie Fire (Feral)()" in macros
                     continue
                 keep.append((cc + " " if cc else "") + nm)
             if not keep:
@@ -146,7 +146,7 @@ def filter_known(lines, unlearned):
             if mm:
                 reset, body = mm.group(1) + " ", mm.group(2)
             items = [alt(x.strip()) for x in body.split(",") if x.strip()]
-            keep = [x for x in items if x.lower() == "null" or x not in unlearned]
+            keep = [x for x in items if x.lower() == "null" or re.sub(r"\(\)$", "", x) not in unlearned]
             if not [x for x in keep if x.lower() != "null"]:
                 continue
             out.append("/castsequence " + (conds + " " if conds else "") + reset + ", ".join(keep))
