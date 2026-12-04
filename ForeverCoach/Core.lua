@@ -14,6 +14,9 @@ FC.opts = { hints = true }
 
 local EXPORT_MAX = 20
 local MIN_FIGHT = 15
+-- Lines for the same spell closer than this are one cast. Channels (Arcane Missiles,
+-- Blizzard) tick every 1s, while back-to-back casts are at least a 1.5s GCD apart.
+local CAST_MERGE = 1.25
 
 local function now() return GetTime() end
 
@@ -64,14 +67,14 @@ local function spellRow(name)
   return f.spells[name]
 end
 
--- A "cast" is counted when the same spell hasn't appeared in the last second
--- (multi-hit spells and AoE ticks log several lines).
+-- A "cast" is counted when the same spell hasn't appeared within CAST_MERGE seconds
+-- (multi-hit spells, channel ticks and AoE ticks log several lines).
 local function noteSpell(name, dmg, heal)
   local f = FC.fight
   if not f then return end
   local t = now()
   local row = spellRow(name)
-  if not FC.lastSpellSeen[name] or t - FC.lastSpellSeen[name] > 1 then
+  if not FC.lastSpellSeen[name] or t - FC.lastSpellSeen[name] > CAST_MERGE then
     row.c = row.c + 1
   end
   FC.lastSpellSeen[name] = t
