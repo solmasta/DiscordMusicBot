@@ -139,6 +139,31 @@ function FC.ParseHeal(msg)
   end
 end
 
+-- Pet damage (Hunters, Warlocks): counted in total DPS, listed as "Pet: <ability>".
+-- Pet lines read "Rex's Claw hits Wolf for 20." / "Rex hits Wolf for 15."
+function FC.ParsePet(msg)
+  local f = FC.fight
+  if not f then return end
+  local pn = UnitName("pet")
+  if not pn then return end
+  local esc = string.gsub(pn, "(%W)", "%%%1")
+  local _, _, sp, tgt, amt = string.find(msg, "^" .. esc .. "'s (.-) hits (.-) for (%d+)")
+  if not sp then _, _, sp, tgt, amt = string.find(msg, "^" .. esc .. "'s (.-) crits (.-) for (%d+)") end
+  if not sp then
+    _, _, tgt, amt = string.find(msg, "^" .. esc .. " hits (.-) for (%d+)")
+    if not tgt then _, _, tgt, amt = string.find(msg, "^" .. esc .. " crits (.-) for (%d+)") end
+    if tgt then sp = "Melee" end
+  end
+  if not sp then
+    _, _, tgt, amt, sp = string.find(msg, "^(.-) suffers (%d+) .- damage from " .. esc .. "'s (.-)%.")
+  end
+  if sp and amt then
+    local r = spellRow("Pet: " .. sp)
+    r.d = r.d + num(amt)
+    f.dmg = f.dmg + num(amt)
+  end
+end
+
 function FC.ParseIncoming(msg)
   local _, _, amt = string.find(msg, "hits you for (%d+)")
   if not amt then _, _, amt = string.find(msg, "crits you for (%d+)") end
@@ -317,7 +342,7 @@ local events = {
   "CHAT_MSG_SPELL_PERIODIC_HOSTILEPLAYER_DAMAGE", "CHAT_MSG_SPELL_SELF_BUFF",
   "CHAT_MSG_SPELL_PERIODIC_SELF_BUFFS", "CHAT_MSG_SPELL_PERIODIC_FRIENDLYPLAYER_BUFFS",
   "CHAT_MSG_COMBAT_CREATURE_VS_SELF_HITS", "CHAT_MSG_SPELL_CREATURE_VS_SELF_DAMAGE",
-  "CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE",
+  "CHAT_MSG_SPELL_PERIODIC_SELF_DAMAGE", "CHAT_MSG_COMBAT_PET_HITS", "CHAT_MSG_SPELL_PET_DAMAGE",
 }
 for i = 1, table.getn(events) do frame:RegisterEvent(events[i]) end
 
@@ -342,6 +367,8 @@ frame:SetScript("OnEvent", function()
     FC.EndFight()
   elseif event == "PLAYER_DEAD" then
     if FC.fight then FC.fight.deaths = FC.fight.deaths + 1 end
+  elseif string.find(event, "_PET_") then
+    FC.ParsePet(arg1)
   elseif string.find(event, "VS_SELF") then
     FC.ParseIncoming(arg1)
   elseif string.find(event, "_BUFF") then
