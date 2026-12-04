@@ -1,6 +1,6 @@
 # Forever Rotations
 
-One-button rotation macros for **Druids (Feral cat, Feral bear, Balance), Combat and Assassination Rogues, Beast Mastery, Marksmanship and Survival Hunters, Arms, Fury and Protection Warriors and Retribution, Shockadin and Protection Paladins and Affliction, Demonology and Destruction Warlocks and Enhancement Shamans in WoW:
+One-button rotation macros for **Druids (Feral cat, Feral bear, Balance), Combat and Assassination Rogues, Beast Mastery, Marksmanship and Survival Hunters, Arms, Fury and Protection Warriors and Retribution, Shockadin and Protection Paladins and Affliction, Demonology and Destruction Warlocks Enhancement Shamans and Arcane Mages in WoW:
 Forever**. On any other class the addon stays quiet: no minimap button, no timers, no chat messages.
 
 The addon works like GSE: your `WFRotation` macro clicks a hidden sequence button, and each press
@@ -54,6 +54,7 @@ Every rotation uses only abilities from the Forever class guides.
 | **Demonology Warlock** | **Fire:** pet in, Bane of Doom, Immolate, Corruption, Searing Pain filler. **Shadow:** pet in, Bane of Doom, Searing Pain every 10 s (Demonic Brand), Immolate, Corruption, Shadow Bolt filler | **Hellfire** in the pack, or **Rain of Fire** at your mouse pointer |
 | **Destruction Warlock** | Pet in, Bane of Doom, Immolate, Corruption, Conflagrate and Shadowburn on cooldown, Incinerate filler | Bane of Havoc on your target, then **Hellfire** in the pack or **Rain of Fire** at your mouse pointer |
 | **Enhancement Shaman** | Magma Totem every 20 s, Strength of Earth + Windfury Totem every 2 min, Flame Shock kept up, Stormstrike, Earth Shock, Fire Nova (Lightning Bolt at 5 Maelstrom stacks is yours to press) | Magma Totem, Fire Nova on cooldown, Flame Shock, Stormstrike, Earth Shock |
+| **Arcane Mage** | **Arcane Fire:** Fire Blast x3 into Pyroblast, Arcane Blast to 4 stacks, Arcane Wrath, Scorch. **Full Arcane:** Arcane Wrath, Arcane Blast (Arcane Missiles on Missile Barrage is yours to press) | Flamestrike at your cursor once, then Arcane Explosion |
 | **Protection Paladin** | Seal of Fury kept up, Judgement, Consecration, Holy Shock, Holy Shield, Holy Strike, Exorcism, Hammer of Wrath | Same with Holy Shield before Holy Shock |
 | **Shockadin Paladin** | One priority for both: Seal of Righteousness, Divine Favor, Judgement, Consecration, Holy Strike, Holy Shock, Hammer of Wrath, Exorcism | (same rotation) |
 
@@ -110,6 +111,9 @@ How to use each rotation (the window shows the same text under **How to use** wh
 - **Destruction - Rain of Fire:** 3 or more targets when you cannot stand in the pack. Target a mob, point your mouse at the pack and press: Bane of Havoc on your target, then Rain of Fire at the pointer for its full duration.
 - **Enhancement - Single Target:** Melee, one target. Press steadily: Magma Totem every 20 seconds, Strength of Earth and Windfury Totem every 2 minutes, Flame Shock kept up, Stormstrike on cooldown, then Earth Shock and Fire Nova. Press Lightning Bolt yourself when the timer box shows Maelstrom Weapon x5. Rage of the Farseer stays on its own key.
 - **Enhancement - AoE:** Melee, packs: stand where Magma Totem hits the most mobs. Press steadily: Magma Totem every 20 seconds, group totems every 2 minutes, Fire Nova on cooldown, Flame Shock (tab to another mob to spread it), Stormstrike, Earth Shock. Press Lightning Bolt yourself at Maelstrom Weapon x5.
+- **Arcane - Arcane Fire:** Arcane Fire build, one target. Press steadily: Fire Blast on cooldown and Pyroblast after every third one (3 Heating Up stacks), Arcane Blast up to 4 stacks then let them run out, Arcane Wrath when ready, Scorch to fill. Press Arcane Missiles yourself when the timer box shows Missile Barrage; Arcane Power, Presence of Mind and Evocation stay on your own keys.
+- **Arcane - Full Arcane:** Full Arcane build or a fire-immune boss, one target. Press steadily: Arcane Wrath when ready, Arcane Blast otherwise. Press Arcane Missiles yourself on Missile Barrage. Opener from the guide: pre-cast Arcane Wrath, Arcane Blast to 4, then Arcane Power. Uses a lot of mana: Evocation when you run low.
+- **Arcane - AoE:** Packs. Point your mouse where the mobs will gather and press: Flamestrike lands there (the guide pre-casts it while mobs are being grouped), then every press is Arcane Explosion around you, so stand in the pack. Mind your threat and mana.
 - **Assassination - Single Target:** One target. Press every time it is ready: Shank when ready, Mutilate, Slice and Dice, Eviscerate. Press Cold Blood yourself before a 5-point Eviscerate.
 
 ## How fast to press

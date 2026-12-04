@@ -922,6 +922,49 @@ local PRESETS = {
         "/cast Stormstrike",
         "/cast Earth Shock",
     } },
+    ------------------------------------------------------------------ ARCANE MAGE
+    -- From the Forever Arcane Mage guide (single target, priority). A macro cannot see Heating Up,
+    -- Missile Barrage or Arcane Blast stacks, so casts are counted instead:
+    --   Fire Blast, Fire Blast, Fire Blast, Pyroblast: each Fire Blast gives a Heating Up stack, so
+    --   the fourth step is Pyroblast at 3 stacks; the sequence only moves on when Fire Blast casts.
+    --   Arcane Blast x4, then nothing until 6 s after the last one (assumed stack duration): the
+    --   guide builds to 4 stacks and lets them run out instead of paying for more at 4.
+    -- Arcane Wrath when ready, Scorch otherwise (Fireball until Scorch is learned). Arcane Missiles
+    -- on a Missile Barrage proc is left to you: without the proc it is a slow channel (the timer box
+    -- shows Missile Barrage). Arcane Power, Presence of Mind and Evocation stay on your own keys.
+    { name = "Mage - Arcane Fire ST", group = "arcane", profile = "Single Target",
+      title = "Arcane - Arcane Fire", desc = "Fire Blast x3 into Pyroblast, Arcane Blast to 4, Arcane Wrath, Scorch.",
+      howto = "Arcane Fire build, one target. Press steadily: Fire Blast on cooldown and Pyroblast after every third one (3 Heating Up stacks), Arcane Blast up to 4 stacks then let them run out, Arcane Wrath when ready, Scorch to fill. Press Arcane Missiles yourself when the timer box shows Missile Barrage; Arcane Power, Presence of Mind and Evocation stay on your own keys.",
+      speed = "Tap steadily, about every 0.3 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
+      icon = "Arcane Blast", track = { "buff:Missile Barrage", "buff:Heating Up", "buff:Arcane Blast" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/castsequence Fire Blast, Fire Blast, Fire Blast, Pyroblast",
+        "/castsequence reset=6 Arcane Blast, Arcane Blast, Arcane Blast, Arcane Blast, null",
+        "/cast Arcane Wrath",
+        "/cast Scorch|Fireball",
+    } },
+    -- AoE (guide AoE section): pre-cast Flamestrike at your mouse pointer once per fight (out of
+    -- combat it is the first press; "reset=combat" starts it over after the fight), then spam
+    -- Arcane Explosion around you.
+    { name = "Mage - Arcane AOE", group = "arcane", profile = "AoE",
+      title = "Arcane - AoE", desc = "Flamestrike at your cursor once, then Arcane Explosion.",
+      howto = "Packs. Point your mouse where the mobs will gather and press: Flamestrike lands there (the guide pre-casts it while mobs are being grouped), then every press is Arcane Explosion around you, so stand in the pack. Mind your threat and mana.",
+      speed = "Tap steadily, about every 0.3 to 0.5 seconds. Arcane Explosion is instant, so it casts on every global cooldown.",
+      icon = "Arcane Explosion", track = { "buff:Arcane Blast" }, lines = {
+        "/castsequence [@cursor] reset=combat Flamestrike, null",
+        "/cast Arcane Explosion",
+    } },
+    -- Full Arcane (fire-immune bosses): Arcane Wrath when ready, Arcane Blast otherwise (the guide
+    -- does not cap the stacks here). Arcane Missiles on Missile Barrage is left to you.
+    { name = "Mage - Full Arcane ST", group = "arcane", profile = "Single Target",
+      title = "Arcane - Full Arcane", desc = "Arcane Wrath when ready, Arcane Blast otherwise. For fire-immune bosses.",
+      howto = "Full Arcane build or a fire-immune boss, one target. Press steadily: Arcane Wrath when ready, Arcane Blast otherwise. Press Arcane Missiles yourself on Missile Barrage. Opener from the guide: pre-cast Arcane Wrath, Arcane Blast to 4, then Arcane Power. Uses a lot of mana: Evocation when you run low.",
+      speed = "Tap steadily, about every 0.3 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
+      icon = "Arcane Missiles", track = { "buff:Missile Barrage", "buff:Arcane Blast" }, lines = {
+        "/targetenemy [noharm][dead]",
+        "/cast Arcane Wrath",
+        "/cast Arcane Blast|Fireball",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
@@ -1048,7 +1091,7 @@ local SPELL_ICONS = {
     ["Seal of Command"] = "Ability_Warrior_InnerRage", ["Judgement"] = "Spell_Holy_RighteousFury",
     ["Hammer of Wrath"] = "Ability_ThunderClap", ["Exorcism"] = "Spell_Holy_Excorcism_02",
     ["Holy Strike"] = "Spell_Holy_HolySmite", ["Consecration"] = "Spell_Holy_InnerFire",
-    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Stormstrike"] = "Ability_Shaman_Stormstrike", ["Magma Totem"] = "Spell_Fire_SelfDestruct", ["Flame Shock"] = "Spell_Fire_FlameShock", ["Earth Shock"] = "Spell_Nature_EarthShock", ["Fire Nova"] = "Spell_Fire_SealOfFire", ["Strength of Earth Totem"] = "Spell_Nature_EarthBindTotem", ["Windfury Totem"] = "Spell_Nature_Windfury", ["Lightning Bolt"] = "Spell_Nature_Lightning", ["Maelstrom Weapon"] = "Spell_Shaman_MaelstromWeapon", ["Seal of Fury"] = "Spell_Holy_SealOfFury", ["Holy Shield"] = "Spell_Holy_BlessingOfProtection", ["Whirlwind"] = "Ability_Whirlwind", ["Execute"] = "INV_Sword_48",
+    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Arcane Blast"] = "Spell_Arcane_Blast", ["Arcane Missiles"] = "Spell_Nature_StarFall", ["Fire Blast"] = "Spell_Fire_Fireball", ["Pyroblast"] = "Spell_Fire_Fireball02", ["Scorch"] = "Spell_Fire_SoulBurn", ["Fireball"] = "Spell_Fire_FlameBolt", ["Arcane Wrath"] = "Spell_Arcane_StarFire", ["Flamestrike"] = "Spell_Fire_SelfDestruct", ["Arcane Explosion"] = "Spell_Nature_WispSplode", ["Stormstrike"] = "Ability_Shaman_Stormstrike", ["Magma Totem"] = "Spell_Fire_SelfDestruct", ["Flame Shock"] = "Spell_Fire_FlameShock", ["Earth Shock"] = "Spell_Nature_EarthShock", ["Fire Nova"] = "Spell_Fire_SealOfFire", ["Strength of Earth Totem"] = "Spell_Nature_EarthBindTotem", ["Windfury Totem"] = "Spell_Nature_Windfury", ["Lightning Bolt"] = "Spell_Nature_Lightning", ["Maelstrom Weapon"] = "Spell_Shaman_MaelstromWeapon", ["Seal of Fury"] = "Spell_Holy_SealOfFury", ["Holy Shield"] = "Spell_Holy_BlessingOfProtection", ["Whirlwind"] = "Ability_Whirlwind", ["Execute"] = "INV_Sword_48",
     ["Mortal Strike"] = "Ability_Warrior_SavageBlow", ["Rend"] = "Ability_Gouge", ["Overpower"] = "Ability_MeleeDamage", ["Slam"] = "Ability_Warrior_DecisiveStrike", ["Sweeping Strikes"] = "Ability_Rogue_SliceDice",
     ["Corruption"] = "Spell_Shadow_AbominationExplosion", ["Bane of Agony"] = "Spell_Shadow_CurseOfSargeras", ["Siphon Life"] = "Spell_Shadow_Requiem",
     ["Curse of the Elements"] = "Spell_Shadow_ChillTouch", ["Amplify Curse"] = "Spell_Shadow_Contagion",
@@ -1060,7 +1103,7 @@ local SPELL_ICONS = {
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
     rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes", hunter = "Ability_Marksmanship", beastmastery = "Ability_Hunter_BeastCall", survival = "Ability_Hunter_SwiftStrike",
-    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", protpaladin = "Spell_Holy_DevotionAura", enhancement = "Spell_Nature_LightningShield", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow", affliction = "Spell_Shadow_DeathCoil", demonology = "Spell_Shadow_Metamorphosis", destruction = "Spell_Shadow_RainOfFire",
+    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", protpaladin = "Spell_Holy_DevotionAura", enhancement = "Spell_Nature_LightningShield", arcane = "Spell_Holy_MagicalSentry", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow", affliction = "Spell_Shadow_DeathCoil", demonology = "Spell_Shadow_Metamorphosis", destruction = "Spell_Shadow_RainOfFire",
 }
 local function iconOrFallback(name, group)
     local id = iconFor(name or "")
@@ -1135,7 +1178,7 @@ end
 local SHORT = {
     { "Single Target", "ST" }, { "Multi%-Target", "Multi" }, { "AoE %(Blade Flurry%)", "AoE" },
     { "Feral Cat", "Cat" }, { "Bear Tank", "Bear" }, { "Balance", "Bal" }, { "Assassination", "Assn" },
-    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Paladin Tank", "PalTank" }, { "Enhancement", "Enh" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Destruction", "Destro" }, { "Rain of Fire", "RoF" }, { "Max Threat", "Threat" }, { "Front or Behind", "Any" }, { "GSE Steps", "Steps" }, { "Shockadin %- All%-in%-One", "Shockadin" },
+    { "Marksmanship", "MM" }, { "Beast Mastery", "BM" }, { "Protection", "Prot" }, { "Retribution", "Ret" }, { "Paladin Tank", "PalTank" }, { "Enhancement", "Enh" }, { "Arcane Fire", "ArcFire" }, { "Full Arcane", "FullArc" }, { "Affliction", "Affl" }, { "Demonology", "Demo" }, { "Destruction", "Destro" }, { "Rain of Fire", "RoF" }, { "Max Threat", "Threat" }, { "Front or Behind", "Any" }, { "GSE Steps", "Steps" }, { "Shockadin %- All%-in%-One", "Shockadin" },
     { " %- ", " " },
 }
 local function slotMacroName(p)
@@ -1419,12 +1462,12 @@ end
 
 local _, PLAYER_CLASS = UnitClass("player")
 WF.playerClass = PLAYER_CLASS
-WF.supported = (PLAYER_CLASS == "DRUID" or PLAYER_CLASS == "ROGUE" or PLAYER_CLASS == "HUNTER" or PLAYER_CLASS == "WARRIOR" or PLAYER_CLASS == "PALADIN" or PLAYER_CLASS == "WARLOCK" or PLAYER_CLASS == "SHAMAN")
+WF.supported = (PLAYER_CLASS == "DRUID" or PLAYER_CLASS == "ROGUE" or PLAYER_CLASS == "HUNTER" or PLAYER_CLASS == "WARRIOR" or PLAYER_CLASS == "PALADIN" or PLAYER_CLASS == "WARLOCK" or PLAYER_CLASS == "SHAMAN" or PLAYER_CLASS == "MAGE")
 
 SLASH_FOREVERROTATIONS1, SLASH_FOREVERROTATIONS2 = "/forever", "/wf"
 SlashCmdList.FOREVERROTATIONS = function(input)
     if not WF.supported then
-        say("these rotations are for Druids, Rogues, Hunters, Warriors, Paladins, Warlocks and Shamans only, so there is nothing to set up on this character.")
+        say("these rotations are for Druids, Rogues, Hunters, Warriors, Paladins, Warlocks, Shamans and Mages only, so there is nothing to set up on this character.")
         return
     end
     local cmd, rest = (input or ""):match("^(%S*)%s*(.-)$")

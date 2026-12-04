@@ -134,6 +134,17 @@ sp("Fire Nova", cd=10, aoe=99)
 sp("Lightning Bolt", cast=2.5)
 
 
+# ---------------------------------------------------------------- Mage
+sp("Fire Blast", cd=8, range="ranged")
+sp("Pyroblast", cast=1.5)   # instant with Heating Up in Forever; a short cast here
+sp("Arcane Blast", cast=2.0)
+sp("Arcane Wrath", cast=1.5, cd=12)
+sp("Scorch", cast=1.5)
+sp("Fireball", cast=3.0)
+sp("Arcane Missiles", channel=5)
+sp("Flamestrike", cast=3.0, aoe=99)
+sp("Arcane Explosion", aoe=99)
+
 # ---------------------------------------------------------------- rough damage / threat (druid)
 # Level ~30-40 Classic-ish values, only to COMPARE rotations with each other. Not real numbers.
 #   direct: damage on cast; per_cp: extra per combo point (finishers); dot: total over the debuff

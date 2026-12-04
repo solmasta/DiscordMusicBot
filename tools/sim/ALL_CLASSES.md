@@ -1,6 +1,6 @@
 # All classes: scenario sweep
 
-**45 rotations x 4 scenarios, 0 FAIL.**
+**48 rotations x 4 scenarios, 0 FAIL.**
 Every rotation in four scenarios (see tools/sim/allclasses.py). FAIL = an ERROR, or idle for 20+ seconds in a row (stuck). Notes list idle stretches of 6-20 s.
 
 ### Druid - Feral Cat ALL-IN-ONE (no mods)
@@ -281,4 +281,22 @@ Every rotation in four scenarios (see tools/sim/allclasses.py). FAIL = an ERROR,
 - **fresh pull** ok: Fire Nova 6, Stormstrike 5, Flame Shock 4, Earth Shock 4, Magma Totem 3, Strength of Earth Totem 1, Windfury Totem 1; uptime Flame Shock 78%, buff:Maelstrom Weapon 0%
 - **levelling** ok (missing Stormstrike, Magma Totem, Windfury Totem, Fire Nova): Flame Shock 5, Earth Shock 5, Strength of Earth Totem 1; uptime Flame Shock 96%, buff:Maelstrom Weapon 0%
 - **no refresh at max stacks** ok: Fire Nova 6, Stormstrike 5, Flame Shock 4, Earth Shock 4, Magma Totem 3, Strength of Earth Totem 1, Windfury Totem 1; uptime Flame Shock 78%, buff:Maelstrom Weapon 0%
+
+### Mage - Arcane Fire ST
+- **max level** ok: Arcane Blast 16, Fire Blast 7, Arcane Wrath 4, Scorch 4, Pyroblast 2; uptime buff:Missile Barrage 0%, buff:Heating Up 0%, buff:Arcane Blast 0%
+- **fresh pull** ok: Arcane Blast 16, Fire Blast 7, Arcane Wrath 4, Scorch 4, Pyroblast 2; uptime buff:Missile Barrage 0%, buff:Heating Up 0%, buff:Arcane Blast 0%
+- **levelling** ok (missing Arcane Wrath, Arcane Blast, Pyroblast, Scorch, Flamestrike): Fireball 16, Fire Blast 7; uptime buff:Missile Barrage 0%, buff:Heating Up 0%, buff:Arcane Blast 0%
+- **no refresh at max stacks** ok: Arcane Blast 16, Fire Blast 7, Arcane Wrath 4, Scorch 4, Pyroblast 2; uptime buff:Missile Barrage 0%, buff:Heating Up 0%, buff:Arcane Blast 0%
+
+### Mage - Arcane AOE
+- **max level** ok: Arcane Explosion 35, Flamestrike 1; uptime buff:Arcane Blast 0%
+- **fresh pull** ok: Arcane Explosion 35, Flamestrike 1; uptime buff:Arcane Blast 0%
+- **levelling** ok (missing Arcane Wrath, Arcane Blast, Pyroblast, Scorch, Flamestrike): Arcane Explosion 37; uptime buff:Arcane Blast 0%
+- **no refresh at max stacks** ok: Arcane Explosion 35, Flamestrike 1; uptime buff:Arcane Blast 0%
+
+### Mage - Full Arcane ST
+- **max level** ok: Arcane Blast 25, Arcane Wrath 5; uptime buff:Missile Barrage 0%, buff:Arcane Blast 0%
+- **fresh pull** ok: Arcane Blast 25, Arcane Wrath 5; uptime buff:Missile Barrage 0%, buff:Arcane Blast 0%
+- **levelling** ok (missing Arcane Wrath, Arcane Blast, Pyroblast, Scorch, Flamestrike): Fireball 19; uptime buff:Missile Barrage 0%, buff:Arcane Blast 0%
+- **no refresh at max stacks** ok: Arcane Blast 25, Arcane Wrath 5; uptime buff:Missile Barrage 0%, buff:Arcane Blast 0%
 

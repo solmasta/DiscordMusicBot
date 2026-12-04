@@ -49,6 +49,7 @@ GROUPS = {
     "shockadin":     dict(cls="PALADIN", form=None, res="mana", dist="melee"),
     "protpaladin":   dict(cls="PALADIN", form=None, res="mana", dist="melee"),
     "enhancement":   dict(cls="SHAMAN", form=None, res="mana", dist="melee"),
+    "arcane":        dict(cls="MAGE", form=None, res="mana", dist="ranged"),
     "affliction":    dict(cls="WARLOCK", form=None, res="mana", dist="ranged"),
     "demonology":    dict(cls="WARLOCK", form=None, res="mana", dist="ranged"),
     "destruction":   dict(cls="WARLOCK", form=None, res="mana", dist="ranged"),
@@ -300,7 +301,7 @@ class Sim:
                                "Enrage", "Sweeping Strikes", "Shifting Power", "Summon Hawk", "Slice and Dice",
                                "Hellfire", "Consecration", "Demoralizing Roar", "Demoralizing Shout",
                                "Thunder Clap", "Whirlwind", "Immolation Trap",
-                               "Volley", "Hurricane", "Rain of Fire")  # ground-targeted: no target needed
+                               "Volley", "Hurricane", "Rain of Fire", "Flamestrike", "Arcane Explosion")  # ground-targeted: no target needed
         if harmful and self.target is None:
             return self.fail(name, "no target")
         rng = s.get("range")

@@ -33,6 +33,7 @@ LEVELLING = {
     "arms": ["Mortal Strike", "Sweeping Strikes", "Spearing Strike", "Slam"],
     "retribution": ["Seal of Command", "Consecration", "Hammer of Wrath"],
     "shockadin": ["Holy Shock", "Divine Favor", "Hammer of Wrath"],
+    "arcane": ["Arcane Wrath", "Arcane Blast", "Pyroblast", "Scorch", "Flamestrike"],
     "enhancement": ["Stormstrike", "Magma Totem", "Windfury Totem", "Fire Nova"],
     "protpaladin": ["Seal of Fury", "Holy Shield", "Holy Shock", "Consecration", "Hammer of Wrath"],
     "affliction": ["Wrack", "Siphon Life", "Amplify Curse", "Rain of Fire"],

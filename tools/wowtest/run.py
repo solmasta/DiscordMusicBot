@@ -19,12 +19,12 @@ ROOT = os.environ.get("FR_ROOT") or os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "tools", "sim"))
 from allclasses import LEVELLING  # noqa: E402
 
-CLASSES = ["DRUID", "ROGUE", "HUNTER", "WARRIOR", "PALADIN", "WARLOCK", "SHAMAN", "MAGE"]
+CLASSES = ["DRUID", "ROGUE", "HUNTER", "WARRIOR", "PALADIN", "WARLOCK", "SHAMAN", "MAGE", "PRIEST"]
 GROUP_CLASS = {"cat": "DRUID", "bear": "DRUID", "balance": "DRUID", "rogue": "ROGUE", "assassination": "ROGUE",
                "hunter": "HUNTER", "beastmastery": "HUNTER", "survival": "HUNTER", "protwarrior": "WARRIOR",
                "fury": "WARRIOR", "arms": "WARRIOR", "retribution": "PALADIN", "shockadin": "PALADIN",
                "protpaladin": "PALADIN", "affliction": "WARLOCK", "demonology": "WARLOCK",
-               "destruction": "WARLOCK", "enhancement": "SHAMAN"}
+               "destruction": "WARLOCK", "enhancement": "SHAMAN", "arcane": "MAGE"}
 
 
 def version():

@@ -1,6 +1,6 @@
 # Forever Rotations simulation
 
-45 rotations, 60 s fights, a press every 0.30 s, 3 fights each. 0 error(s), 10 warning(s).
+48 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 9 warning(s).
 
 Spell numbers are Classic approximations (tools/sim/spells.py), not confirmed Forever values.
 
@@ -10,7 +10,7 @@ cat, Single Target, 210 characters. no errors
 - busy (global cooldown / casting / channelling): 60%
 - rough estimate (druid only, for comparing rotations): 75 damage/s, 57 threat/s
 - uptime: Rake 94%, Rip 64%, Faerie Fire (Feral) 94%
-- Rip combo points: 5 cp x12
+- Rip combo points: 5 cp x20
 
 ### Druid - Feral Cat BEHIND (Shred)
 cat, Single Target, 213 characters. no errors
@@ -18,15 +18,15 @@ cat, Single Target, 213 characters. no errors
 - busy (global cooldown / casting / channelling): 51%
 - rough estimate (druid only, for comparing rotations): 75 damage/s, 57 threat/s
 - uptime: Rake 86%, Rip 48%, Faerie Fire (Feral) 95%
-- Rip combo points: 5 cp x9
+- Rip combo points: 5 cp x15
 
 ### Druid - Feral Cat ANYWHERE
 cat, Single Target, 254 characters. no errors
-- casts per minute: Claw 10.3, Shifting Power 7.7, Faerie Fire (Feral) 7.0, Rake 5.3, Shred 3.7, Rip 3.0, Prowl 1.0, Pounce 1.0
+- casts per minute: Claw 10.4, Shifting Power 7.6, Faerie Fire (Feral) 7.0, Rake 5.4, Shred 3.6, Rip 3.0, Prowl 1.0, Pounce 1.0
 - busy (global cooldown / casting / channelling): 64%
 - rough estimate (druid only, for comparing rotations): 70 damage/s, 62 threat/s
-- uptime: Rake 70%, Rip 48%, Faerie Fire (Feral) 89%
-- Rip combo points: 3 cp x2, 5 cp x7
+- uptime: Rake 70%, Rip 48%, Faerie Fire (Feral) 88%
+- Rip combo points: 3 cp x3, 5 cp x12
 
 ### Druid - Feral Cat LEVELLING
 cat, Single Target, 221 characters. no errors
@@ -34,7 +34,7 @@ cat, Single Target, 221 characters. no errors
 - busy (global cooldown / casting / channelling): 58%
 - rough estimate (druid only, for comparing rotations): 71 damage/s, 54 threat/s
 - uptime: Rake 60%, Faerie Fire (Feral) 95%
-- Ferocious Bite combo points: 5 cp x9
+- Ferocious Bite combo points: 5 cp x15
 
 ### Druid - Feral Cat MULTI (Rake spread)
 cat, Multi-Target, 64 characters. no errors
@@ -90,24 +90,24 @@ rogue, Single Target, 181 characters. no errors
 - casts per minute: Sinister Strike 9.0, Shank 5.0, Slice and Dice 2.0, Eviscerate 2.0
 - busy (global cooldown / casting / channelling): 31%
 - uptime: buff:Slice and Dice 60%
-- Slice and Dice combo points: 3 cp x6
-- Eviscerate combo points: 3 cp x6
+- Slice and Dice combo points: 3 cp x10
+- Eviscerate combo points: 3 cp x10
 
 ### Rogue - Combat AOE
 rogue, AoE, 209 characters. no errors
 - casts per minute: Sinister Strike 8.0, Shank 5.0, Slice and Dice 2.0, Eviscerate 2.0, Blade Flurry 1.0
 - busy (global cooldown / casting / channelling): 29%
 - uptime: buff:Slice and Dice 60%
-- Slice and Dice combo points: 3 cp x6
-- Eviscerate combo points: 3 cp x6
+- Slice and Dice combo points: 3 cp x10
+- Eviscerate combo points: 3 cp x10
 
 ### Rogue - Assassination ALL-IN-ONE (no mods)
 assassination, Single Target, 171 characters. no errors
 - casts per minute: Shank 6.0, Mutilate 6.0, Slice and Dice 2.0, Eviscerate 1.0
 - busy (global cooldown / casting / channelling): 26%
 - uptime: buff:Slice and Dice 49%
-- Slice and Dice combo points: 5 cp x6
-- Eviscerate combo points: 5 cp x3
+- Slice and Dice combo points: 5 cp x10
+- Eviscerate combo points: 5 cp x5
 
 ### Hunter - Marksmanship ST
 hunter, Single Target, 209 characters. no errors
@@ -135,15 +135,15 @@ beastmastery, AoE, 239 characters. no errors
 
 ### Hunter - Survival ST
 survival, Single Target, 218 characters. no errors
-- casts per minute: Raptor Strike 10.0, Strider Kick 6.0, Immolation Trap 4.0, Summon Hawk 3.0, Mongoose Bite 2.7, Hunter's Mark 1.0, Rapid Fire 1.0
-- busy (global cooldown / casting / channelling): 43%
+- casts per minute: Raptor Strike 10.0, Strider Kick 6.0, Immolation Trap 4.0, Summon Hawk 3.0, Mongoose Bite 2.0, Hunter's Mark 1.0, Rapid Fire 1.0
+- busy (global cooldown / casting / channelling): 41%
 - uptime: Hunter's Mark 100%, Serpent Sting 0%
 
 ### Hunter - Survival WEAVE
 survival, Single Target, 250 characters. no errors
-- casts per minute: Raptor Strike 10.0, Arcane Shot 8.0, Strider Kick 5.0, Multi-Shot 4.7, Serpent Sting 4.0, Mongoose Bite 2.7, Hunter's Mark 1.0, Rapid Fire 1.0
-- busy (global cooldown / casting / channelling): 63%
-- uptime: Hunter's Mark 100%, Serpent Sting 79%
+- casts per minute: Raptor Strike 10.0, Arcane Shot 8.0, Strider Kick 5.0, Multi-Shot 4.8, Serpent Sting 4.0, Mongoose Bite 2.0, Hunter's Mark 1.0, Rapid Fire 1.0
+- busy (global cooldown / casting / channelling): 62%
+- uptime: Hunter's Mark 100%, Serpent Sting 80%
 
 ### Hunter - Survival AOE
 survival, AoE, 222 characters. no errors
@@ -153,11 +153,10 @@ survival, AoE, 222 characters. no errors
 
 ### Warrior - Protection ST
 protwarrior, Single Target, 243 characters. no errors
-- warning: Shield Slam never cast: global cooldown
 - warning: Thunder Clap never cast: global cooldown
-- casts per minute: Shield Block 11.0, Revenge 11.0, Sunder Armor 7.0, Demoralizing Shout 2.0, Battle Shout 1.0
+- casts per minute: Shield Block 10.8, Revenge 10.8, Sunder Armor 6.4, Demoralizing Shout 2.0, Battle Shout 1.0, Shield Slam 0.6
 - busy (global cooldown / casting / channelling): 51%
-- uptime: Sunder Armor 74%, Thunder Clap 0%, Demoralizing Shout 84%
+- uptime: Sunder Armor 72%, Thunder Clap 0%, Demoralizing Shout 85%
 
 ### Warrior - Protection AOE
 protwarrior, AoE, 238 characters. no errors
@@ -200,15 +199,15 @@ fury, AoE, 144 characters. no errors
 
 ### Warrior - Arms ST
 arms, Single Target, 184 characters. no errors
-- casts per minute: Slam 8.3, Spearing Strike 4.0, Rend 3.0, Mortal Strike 3.0, Overpower 2.7, Execute 2.3
-- busy (global cooldown / casting / channelling): 59%
+- casts per minute: Slam 8.4, Spearing Strike 4.4, Rend 3.0, Mortal Strike 3.0, Execute 2.2, Overpower 2.0
+- busy (global cooldown / casting / channelling): 57%
 - uptime: Rend 96%, Sunder Armor 0%
 
 ### Warrior - Arms AOE
 arms, AoE, 202 characters. no errors
 - warning: Whirlwind never cast: wrong form/stance (can never work in this setup)
-- casts per minute: Slam 5.7, Spearing Strike 5.3, Rend 3.0, Mortal Strike 2.7, Overpower 2.7, Sweeping Strikes 2.0
-- busy (global cooldown / casting / channelling): 48%
+- casts per minute: Slam 5.8, Spearing Strike 5.4, Rend 3.0, Mortal Strike 2.8, Sweeping Strikes 2.0, Overpower 2.0
+- busy (global cooldown / casting / channelling): 47%
 - uptime: Rend 94%, Sunder Armor 0%
 
 ### Warlock - Affliction ST
@@ -302,4 +301,22 @@ enhancement, AoE, 251 characters. no errors
 - casts per minute: Fire Nova 6.0, Stormstrike 5.0, Flame Shock 4.0, Earth Shock 4.0, Magma Totem 3.0, Strength of Earth Totem 1.0, Windfury Totem 1.0
 - busy (global cooldown / casting / channelling): 61%
 - uptime: Flame Shock 78%, buff:Maelstrom Weapon 0%
+
+### Mage - Arcane Fire ST
+arcane, Single Target, 202 characters. no errors
+- casts per minute: Arcane Blast 16.0, Fire Blast 7.0, Arcane Wrath 4.0, Scorch 4.0, Pyroblast 2.0
+- busy (global cooldown / casting / channelling): 95%
+- uptime: buff:Missile Barrage 0%, buff:Heating Up 0%, buff:Arcane Blast 0%
+
+### Mage - Arcane AOE
+arcane, AoE, 77 characters. no errors
+- casts per minute: Arcane Explosion 35.0, Flamestrike 1.0
+- busy (global cooldown / casting / channelling): 92%
+- uptime: buff:Arcane Blast 0%
+
+### Mage - Full Arcane ST
+arcane, Single Target, 65 characters. no errors
+- casts per minute: Arcane Blast 25.0, Arcane Wrath 5.0
+- busy (global cooldown / casting / channelling): 96%
+- uptime: buff:Missile Barrage 0%, buff:Arcane Blast 0%
 
