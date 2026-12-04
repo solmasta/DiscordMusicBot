@@ -85,7 +85,8 @@ function FC.LocalAdvice()
     end
   end
   -- Damage taken
-  if s.dtps > 0 and s.dtps * 8 > UnitHealthMax("player") then
+  local maxhp = FC.MaxHealth()
+  if maxhp and s.dtps > 0 and s.dtps * 8 > maxhp then
     table.insert(tips, string.format("You took %.0f damage per second. That is a lot for your health pool; open with CC or kill order matters.", s.dtps))
   end
   -- Trend

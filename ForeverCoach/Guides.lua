@@ -159,7 +159,10 @@ end
 local function known(name) return FC.spellIndex and FC.spellIndex[name] end
 
 local function targetValid()
-  return UnitExists("target") and UnitCanAttack("player", "target") and not UnitIsDead("target")
+  local ok, res = pcall(function()
+    return UnitExists("target") and UnitCanAttack("player", "target") and not UnitIsDead("target")
+  end)
+  return ok and res
 end
 
 -- Called when combat starts: pre-pull reminders (stance, pet, buffs).
@@ -185,7 +188,7 @@ function FC.GuideStart()
 end
 
 -- Called every second in combat.
-function FC.GuideTick()
+function FC.GuideTickRaw()
   local g = FC.GetGuide()
   if not g then return end
   local fight = FC.fight
@@ -202,10 +205,10 @@ function FC.GuideTick()
     end
   end
 
-  if g.dump and known(g.dump.spell) and cur >= g.dump.at and ptype == 1 then
+  if g.dump and known(g.dump.spell) and cur and cur >= g.dump.at and ptype == 1 then
     FC.Hint("dump", "Rage is high: " .. g.dump.spell .. " to dump (keep enough for " .. (g.dump.keep or "your key ability") .. ").", 8)
   end
-  if g.overcap and cur >= g.overcap.at then
+  if g.overcap and cur and cur >= g.overcap.at then
     FC.Hint("overcap", g.overcap.msg, 4)
   end
   if g.lowmana and manaPct and manaPct < g.lowmana then
@@ -244,12 +247,18 @@ function FC.GuideTick()
     end
   end
 
-  if g.defensives and UnitHealth("player") / math.max(1, UnitHealthMax("player")) < 0.4 then
+  local hp = FC.HealthFrac()
+  if g.defensives and hp and hp < 0.4 then
     for i = 1, #g.defensives do
       local n = g.defensives[i]
       if FC.SpellReady(n) then FC.Hint("def" .. n, "Low health - " .. n .. " is ready!", 6) end
     end
   end
+end
+
+function FC.GuideTick()
+  local ok = pcall(FC.GuideTickRaw)
+  return ok
 end
 
 function FC.GuideNotes()

@@ -19,7 +19,17 @@ local MIN_FIGHT = 15
 
 local function now() return GetTime() end
 local function q(s) return (string.gsub(s or "", '"', "'")) end
-local function num(v) return tonumber(v) or 0 end
+local function num(v) if v == nil or (issecretvalue and issecretvalue(v)) then return 0 end return tonumber(v) or 0 end
+
+-- Some clients hide values in combat ("secret numbers"): arithmetic or comparisons on them raise errors.
+-- Every read of a game value goes through these helpers; a hidden value reads as nil and the hint is skipped.
+local issecret = issecretvalue or function() return false end
+FC.IsSecret = issecret
+local function clean(v)
+  if v == nil or issecret(v) then return nil end
+  return v
+end
+FC.Clean = clean
 
 function FC.Print(msg)
   DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffForeverCoach:|r " .. msg)
@@ -54,17 +64,30 @@ function FC.GetKey()
   return (class or "?") .. "|" .. FC.GetSpec()
 end
 
+-- Returns cur, max, powerType; cur/max are nil while hidden.
 function FC.Power()
-  local cur = UnitPower and UnitPower("player") or 0
-  local max = UnitPowerMax and UnitPowerMax("player") or 0
-  local ptype = UnitPowerType and UnitPowerType("player") or 0
+  local cur = UnitPower and clean(UnitPower("player")) or nil
+  local max = UnitPowerMax and clean(UnitPowerMax("player")) or nil
+  local ptype = UnitPowerType and clean((UnitPowerType("player"))) or nil
   return cur, max, ptype
 end
 
 function FC.ManaPct()
   local cur, max, ptype = FC.Power()
-  if ptype == 0 and max > 0 then return 100 * cur / max end
+  if cur and max and ptype == 0 and max > 0 then return 100 * cur / max end
   return nil
+end
+
+-- Health as a fraction 0..1, or nil while hidden.
+function FC.HealthFrac()
+  local h = clean(UnitHealth("player"))
+  local m = clean(UnitHealthMax("player"))
+  if not h or not m or m <= 0 then return nil end
+  return h / m
+end
+
+function FC.MaxHealth()
+  return clean(UnitHealthMax("player"))
 end
 
 function FC.ScanSpellbook()
@@ -111,6 +134,7 @@ function FC.SpellReady(name)
     if info.book then start, dur = GetSpellCooldown(info.book, BOOKTYPE_SPELL or "spell")
     else start, dur = GetSpellCooldown(name) end
   end
+  start, dur = clean(start), clean(dur)
   if not start then return false end
   return start == 0 or (dur or 0) <= 1.5
 end
@@ -133,10 +157,13 @@ function FC.FindAura(unit, names, filter)
   for i = 1, 40 do
     local n, count, expires = auraByIndex(unit, i, filter)
     if not n then break end
-    for j = 1, #names do
-      if n == names[j] then
-        local rem = (expires and expires > 0) and (expires - now()) or 9999
-        return math.max(count, 1), rem
+    n, count, expires = clean(n), clean(count), clean(expires)
+    if n then
+      for j = 1, #names do
+        if n == names[j] then
+          local rem = (expires and expires > 0) and (expires - now()) or 9999
+          return math.max(count or 1, 1), rem
+        end
       end
     end
   end
@@ -200,10 +227,13 @@ local function noteHeal(name, amount)
 end
 
 -- ------------------------------------------------------------ combat log
-local function onCombatLog()
+local function onCombatLogRaw()
   local f = FC.fight
   if not f then return end
   local _, sub, _, srcGUID, _, _, _, dstGUID, _, _, _, a12, a13, _, a15, a16 = CombatLogGetCurrentEventInfo()
+  sub, srcGUID, dstGUID = clean(sub), clean(srcGUID), clean(dstGUID)
+  if not sub then return end
+  a12, a13, a15, a16 = clean(a12), clean(a13), clean(a15), clean(a16)
   local me = srcGUID == FC.guid
   local pet = (not me) and FC.petGUID ~= nil and srcGUID == FC.petGUID
 
@@ -227,6 +257,13 @@ local function onCombatLog()
     if eff > 0 then noteHeal(tag .. (a13 or "?"), eff) end
   end
 end
+
+local clErrors = 0
+local function onCombatLog()
+  local ok = pcall(onCombatLogRaw)
+  if not ok then clErrors = clErrors + 1 end
+end
+function FC.CombatLogErrors() return clErrors end
 
 -- ------------------------------------------------------------ learning
 local function totalCasts(f)
@@ -369,16 +406,19 @@ function FC.Tick()
   if not f then return end
   local t = now()
   -- Casting or channeling counts as being busy.
-  if (UnitCastingInfo and UnitCastingInfo("player")) or (UnitChannelInfo and UnitChannelInfo("player")) then
-    FC.lastActivity = t
-  end
+  local casting = false
+  pcall(function()
+    if (UnitCastingInfo and clean((UnitCastingInfo("player")))) or (UnitChannelInfo and clean((UnitChannelInfo("player")))) then
+      casting = true
+    end
+  end)
+  if casting then FC.lastActivity = t end
   if t - FC.lastActivity > 3 and UnitAffectingCombat("player") then
     FC.Hint("idle", "Idle - keep your rotation going!", 6)
   end
   if FC.GuideTick then FC.GuideTick() end
-  if UnitHealth("player") / math.max(1, UnitHealthMax("player")) < 0.25 then
-    FC.Hint("lowhp", "Low health!", 5)
-  end
+  local hp = FC.HealthFrac()
+  if hp and hp < 0.25 then FC.Hint("lowhp", "Low health!", 5) end
   local b = ForeverCoachDB.baselines and ForeverCoachDB.baselines[FC.GetKey()]
   if not b or b.n < 3 then return end
   for name, bs in pairs(b.spells) do
@@ -404,9 +444,17 @@ frame:RegisterEvent("UNIT_PET")
 frame:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
 
 local elapsed = 0
+local tickErrors = 0
 frame:SetScript("OnUpdate", function(self, e)
   elapsed = elapsed + e
-  if elapsed >= 1 then elapsed = 0; FC.Tick() end
+  if elapsed >= 1 then
+    elapsed = 0
+    if not pcall(FC.Tick) then
+      tickErrors = tickErrors + 1
+      if tickErrors == 5 then FC.Print("Live hints hit repeated errors and are paused for this session. Fight tracking still works.") end
+      if tickErrors >= 5 then FC.opts.hints = false end
+    end
+  end
 end)
 
 frame:SetScript("OnEvent", function(self, event, arg1)
