@@ -57,8 +57,8 @@ local PRESETS = {
     -- loops plus one extra (Shifting Power, Faerie Fire, Shifting Power), so each press stays under
     -- 255 characters while the whole sequence holds more (Pounce fits again). With the GSE-style
     -- engine off, the plain one-macro "lines" version is used.
-    -- SINGLE TARGET (4.56). Front or behind, one plain macro:
-    --   Ravage from Prowl when behind; Pounce from Prowl in front (Rake before Pounce is learned).
+    -- SINGLE TARGET (4.56, 4.57). Front or behind, one plain macro:
+    --   Ravage from Prowl when behind; from the front the opener is Rake (the Shred loop's first).
     --   Two loops side by side: the Shred loop only casts when you are behind (Shred needs it);
     --   when it cannot, the press falls through to the Claw loop. Each ends in Rip at 5 combo
     --   points. [learned:Shred] keeps the Shred loop out until Shred is learned.
@@ -66,22 +66,25 @@ local PRESETS = {
     --   melee range yet), so a press in range opens straight away and a press on the way in puts
     --   you in Prowl. Prowl is off the global cooldown, so with Prowl first (4.41-4.55) a press in
     --   range went into Prowl and Raked in the same press. "!" never toggles Prowl off.
-    --   Shifting Power is [combat] only and last (the guide: when no Energy is wasted). Before,
-    --   it fired in Prowl on the way in, which took you out of Prowl.
-    --   Faerie Fire (Feral) is left out to fit the 255-character limit; no /startattack (it
-    --   would break Prowl; Rake, Claw and Shred start auto attack themselves).
+    --   "/cast [nocombat] !Prowl; Shifting Power": Prowl out of combat, Shifting Power in combat
+    --   (the guide: when no Energy is wasted, so after the builders). Before 4.56 Shifting Power
+    --   fired in Prowl on the way in, which took you out of Prowl.
+    --   4.57: Faerie Fire (Feral) back as the last line, [combat] only (it would pull from 30 yards
+    --   and break Prowl on the way in). Pounce (4.56) made room for it. No /startattack (it would
+    --   break Prowl; Rake, Claw and Shred start auto attack themselves).
+    --   Prowl switches the main action bar to the Prowl bar: the addon copies its macros from the
+    --   Cat bar to the same button there (WF.mirrorProwlBar), so the button keeps working.
     { name = "Druid - Feral Cat ANYWHERE", group = "cat", profile = "Single Target",
-      title = "Feral Cat - Single Target", desc = "Prowl, Ravage or Pounce, then Shred from behind or Claw from the front, Rake, Rip, Shifting Power.",
-      howto = "Cat Form, one target, any position. Start pressing before you reach the target and it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, Pounce from the front (Rake until you learn Pounce). Then Shred whenever you are behind and Claw when you are not, Rake kept up, Rip at 5 combo points and Shifting Power in combat when you are short on Energy. Nothing in it breaks Prowl before the opener. Faerie Fire (Feral) is not in it: cast it yourself if you want it.",
+      title = "Feral Cat - Single Target", desc = "Prowl, Ravage, then Shred from behind or Claw from the front, Rake, Rip, Shifting Power, Faerie Fire.",
+      howto = "Cat Form, one target, any position. Start pressing before you reach the target and it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, Rake from the front. Then Shred whenever you are behind and Claw when you are not, Rake kept up, Rip at 5 combo points, Shifting Power and Faerie Fire (Feral) in combat when you are short on Energy. Nothing in it breaks Prowl before the opener. On the Cat bar it is copied to the same button of the Prowl bar, so the button still works in Prowl.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loops only move on when a spell actually casts.",
-      icon = "Prowl", track = { "Rake", "Rip", "Pounce" }, lines = {
+      icon = "Prowl", track = { "Rake", "Rip", "Faerie Fire (Feral)" }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [stealth] Ravage",
-        "/cast [stealth] Pounce",
         "/castsequence [learned:Shred] reset=target Rake, Shred, Shred, Rake, Shred, Rip",
         "/castsequence reset=target Claw, Claw, Rake, Claw, Claw, Rip",
-        "/cast [nocombat] !Prowl",
-        "/cast [combat] Shifting Power",
+        "/cast [nocombat] !Prowl; Shifting Power",
+        "/cast [combat] Faerie Fire (Feral)()",
     } },
     -- AOE (4.56; not from the guide: Cat Form has no AoE ability in Forever, Swipe is Bear only).
     -- YOU press Tab to move to the next enemy; the first press on each new target Rakes it
@@ -1157,6 +1160,57 @@ function WF.refreshClickMacros()
     end
     refreshSlotMacros()
 end
+-- 4.57 Druid Prowl bar: going into Prowl switches the main action bar from the Cat bar (slots
+-- 73-84) to the Prowl bar (85-96). A rotation macro on the Cat bar was gone the moment it put you
+-- in Prowl, so the next press hit whatever was on the Prowl bar. Each of the addon's macros on the
+-- Cat bar is copied to the same button of the Prowl bar (out of combat, with nothing on the cursor),
+-- so the same button and key keep running it in Prowl, and it is the Cat bar again after the opener.
+local CAT_BAR, PROWL_BAR = 73, 85
+local function ourMacro(idx)
+    if not idx or idx == 0 then return nil end
+    local name = GetMacroInfo(idx)
+    if not name then return nil end
+    if name == MACRO_NAME then return name end
+    for _, m in pairs(ForeverRotationsDB.slots or {}) do if m == name then return name end end
+    return nil
+end
+local mirrorPending, mirrorRetry
+function WF.mirrorProwlBar()
+    if WF.playerClass ~= "DRUID" or not ForeverRotationsDB or not GetActionInfo or not PlaceAction then return end
+    if InCombatLockdown() then mirrorPending = true return end -- again when combat ends
+    if GetCursorInfo and GetCursorInfo() then
+        -- you are still dragging something: try again in a moment
+        if not mirrorRetry and C_Timer and C_Timer.After then
+            mirrorRetry = true
+            C_Timer.After(1, function() mirrorRetry = nil; WF.mirrorProwlBar() end)
+        end
+        return
+    end
+    mirrorPending = nil
+    for i = 0, 11 do
+        local kind, id = GetActionInfo(CAT_BAR + i)
+        local name = kind == "macro" and ourMacro(id)
+        if name then
+            local pk, pid = GetActionInfo(PROWL_BAR + i)
+            if not (pk == "macro" and pid == id) then
+                local old = (pk == "macro" and GetMacroInfo(pid)) or (pk == "spell" and GetSpellInfo(pid)) or pk
+                PickupMacro(id)
+                PlaceAction(PROWL_BAR + i)
+                ClearCursor() -- PlaceAction puts what was on that button on the cursor
+                WF.say(("macro %s also put on button %d of your Prowl bar, so it still works in Prowl%s."):format(
+                    name, i + 1, old and (" (it replaced " .. tostring(old) .. ")") or ""))
+            end
+        end
+    end
+end
+local mf = CreateFrame("Frame")
+WF.listen(mf, "ACTIONBAR_SLOT_CHANGED", "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_ENABLED")
+mf:SetScript("OnEvent", function(_, event)
+    if not WF.supported or not ForeverRotationsDB then return end
+    if event == "PLAYER_REGEN_ENABLED" and not mirrorPending then return end
+    WF.mirrorProwlBar()
+end)
+
 local cm = CreateFrame("Frame")
 WF.listen(cm, "CVAR_UPDATE", "PLAYER_REGEN_ENABLED", "PLAYER_ENTERING_WORLD")
 cm:SetScript("OnEvent", function(_, event, arg1)

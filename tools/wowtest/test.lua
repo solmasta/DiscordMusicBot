@@ -291,6 +291,31 @@ do
     if rows[1] then rows[1]:Click() end
 end
 
+-- 8c. druid: a rotation macro on the Cat bar (73-84) is copied to the same button of the Prowl bar
+-- (85-96), because Prowl switches the main bar; not in combat, not other macros
+if CLASS == "DRUID" then
+    MOCK.cursor = nil
+    local wf = GetMacroIndexByName(WF.macroName or "WFRotation")
+    table.insert(MOCK.macros, { name = "MyOwnMacro", icon = 1, body = "/dance" })
+    local own = #MOCK.macros
+    MOCK.actions[75] = { "macro", wf }
+    MOCK.actions[87] = { "spell", 9005 }
+    MOCK.actions[76] = { "macro", own }
+    MOCK.fire("ACTIONBAR_SLOT_CHANGED", 75)
+    local a87 = MOCK.actions[87]
+    check(a87 and a87[1] == "macro" and a87[2] == wf, "WFRotation on Cat bar button 3 was not copied to the Prowl bar")
+    check(MOCK.actions[88] == nil, "another macro was copied to the Prowl bar")
+    check(MOCK.cursor == nil, "Prowl bar copy left something on the cursor")
+    MOCK.combat = true
+    MOCK.actions[77] = { "macro", wf }
+    MOCK.fire("ACTIONBAR_SLOT_CHANGED", 77)
+    check(MOCK.actions[89] == nil, "Prowl bar copied in combat")
+    MOCK.combat = false
+    MOCK.fire("PLAYER_REGEN_ENABLED")
+    check(MOCK.actions[89] and MOCK.actions[89][2] == wf, "Prowl bar copy did not happen after combat")
+    MOCK.actions[75], MOCK.actions[76], MOCK.actions[77], MOCK.actions[87], MOCK.actions[89] = nil, nil, nil, nil, nil
+end
+
 -- 9. combat: picking a rotation in combat waits, combat end loads it
 MOCK.combat = true
 if rows[1] then try("click in combat", function() rows[1]:Click() end) end

@@ -15,7 +15,8 @@ local KNOWN_EVENTS = {}
 for _, e in ipairs({ "ADDON_LOADED", "PLAYER_LOGIN", "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_ENABLED",
     "PLAYER_REGEN_DISABLED", "PLAYER_TARGET_CHANGED", "ZONE_CHANGED_NEW_AREA", "GROUP_ROSTER_UPDATE",
     "CVAR_UPDATE", "SPELLS_CHANGED", "UI_SCALE_CHANGED", "UNIT_AURA", "UNIT_HEALTH", "BAG_UPDATE",
-    "PLAYER_TALENT_UPDATE", "CHARACTER_POINTS_CHANGED", "UPDATE_BINDINGS", "UPDATE_MACROS" }) do
+    "PLAYER_TALENT_UPDATE", "CHARACTER_POINTS_CHANGED", "UPDATE_BINDINGS", "UPDATE_MACROS",
+    "ACTIONBAR_SLOT_CHANGED" }) do
     KNOWN_EVENTS[e] = true
 end
 
@@ -289,6 +290,18 @@ function EditMacro(i, name, icon, body)
     return i
 end
 function PickupMacro(i) MOCK.cursor = i end
+-- action slots hold { "macro", index } (or { "spell", id }); the cursor holds a macro index
+MOCK.actions = {}
+function GetActionInfo(slot) local a = MOCK.actions[slot]; if a then return a[1], a[2] end end
+function GetCursorInfo() if MOCK.cursor then return "macro", MOCK.cursor end end
+function ClearCursor() MOCK.cursor = nil end
+function PlaceAction(slot)
+    if MOCK.combat then err("PlaceAction in combat") return end
+    if not MOCK.cursor then return end
+    local old = MOCK.actions[slot]
+    MOCK.actions[slot] = { "macro", MOCK.cursor }
+    MOCK.cursor = (old and old[1] == "macro") and old[2] or nil
+end
 function MOCK.pressMacro(name)
     local i = GetMacroIndexByName(name)
     if i == 0 then err("no macro named " .. name) return end
