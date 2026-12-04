@@ -115,6 +115,7 @@ function FC.ShowLocalAdvice()
   local focus, tips = FC.LocalAdvice()
   FC.Print("Local coach - focus: " .. focus)
   for i = 1, table.getn(tips) do FC.Print(i .. ". " .. tips[i]) end
+  if FC.GuideNotes then FC.GuideNotes() end
 end
 
 function FC.ShowLocalBuild()

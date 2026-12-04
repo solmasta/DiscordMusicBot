@@ -52,6 +52,7 @@ end
 
 -- ---------------------------------------------------------------- fight state
 function FC.StartFight()
+  if FC.GuideStart then FC.GuideStart() end
   FC.fight = {
     start = now(), stamp = time(),
     dmg = 0, heal = 0, taken = 0, deaths = 0,
@@ -300,7 +301,7 @@ function FC.EndFight()
 end
 
 -- ---------------------------------------------------------------- live hints
-local function hint(key, msg, cooldown)
+function FC.Hint(key, msg, cooldown)
   if not FC.opts.hints then return end
   local t = now()
   if FC.hintAt[key] and t - FC.hintAt[key] < (cooldown or 8) then return end
@@ -320,7 +321,11 @@ function FC.Tick()
   if not f then return end
   local t = now()
   if t - FC.lastActivity > 3 and UnitAffectingCombat("player") then
-    hint("idle", "Idle - keep your rotation going!", 6)
+    FC.Hint("idle", "Idle - keep your rotation going!", 6)
+  end
+  if FC.GuideTick then FC.GuideTick() end
+  if UnitHealth("player") / math.max(1, UnitHealthMax("player")) < 0.25 then
+    FC.Hint("lowhp", "Low health!", 5)
   end
   local b = ForeverCoachDB.baselines and ForeverCoachDB.baselines[FC.GetKey()]
   if not b or b.n < 3 then return end
@@ -331,12 +336,9 @@ function FC.Tick()
       local idx = FC.spellIndex[name]
       if idx and t - last > bs.iv * 1.5 then
         local start = GetSpellCooldown(idx, BOOKTYPE_SPELL)
-        if start == 0 then hint("cd" .. name, name .. " is ready - use it!", 10) end
+        if start == 0 then FC.Hint("cd" .. name, name .. " is ready - use it!", 10) end
       end
     end
-  end
-  if UnitHealth("player") / math.max(1, UnitHealthMax("player")) < 0.25 then
-    hint("lowhp", "Low health!", 5)
   end
 end
 

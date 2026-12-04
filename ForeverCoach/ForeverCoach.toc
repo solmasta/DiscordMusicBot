@@ -7,6 +7,7 @@
 Advice.lua
 Core.lua
 Coach.lua
+Guides.lua
 UI.lua
 Character.lua
 MinimapButton.lua
