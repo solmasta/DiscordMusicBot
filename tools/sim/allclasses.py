@@ -35,6 +35,7 @@ LEVELLING = {
     "shockadin": ["Holy Shock", "Divine Favor", "Hammer of Wrath"],
     "arcane": ["Arcane Wrath", "Arcane Blast", "Pyroblast", "Scorch", "Flamestrike"],
     "frost": ["Ice Barrier", "Cone of Cold"],
+    "shadow": ["Mind Flay", "Shadow Word: Death", "Vampiric Embrace", "Devouring Plague"],
     "fire": ["Pyroblast", "Frostfire Bolt", "Blast Wave", "Flamestrike"],
     "enhancement": ["Stormstrike", "Magma Totem", "Windfury Totem", "Fire Nova"],
     "protpaladin": ["Seal of Fury", "Holy Shield", "Holy Shock", "Consecration", "Hammer of Wrath"],

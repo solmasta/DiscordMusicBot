@@ -1,6 +1,6 @@
 # Forever Rotations simulation
 
-52 rotations, 60 s fights, a press every 0.30 s, 3 fights each. 0 error(s), 10 warning(s).
+54 rotations, 60 s fights, a press every 0.30 s, 3 fights each. 0 error(s), 10 warning(s).
 
 Spell numbers are Classic approximations (tools/sim/spells.py), not confirmed Forever values.
 
@@ -343,4 +343,16 @@ fire, Single Target, 235 characters. no errors
 fire, AoE, 94 characters. no errors
 - casts per minute: Arcane Explosion 33.0, Blast Wave 2.0, Flamestrike 1.0
 - busy (global cooldown / casting / channelling): 92%
+
+### Priest - Shadow ST
+shadow, Single Target, 237 characters. no errors
+- casts per minute: Mind Flay 9.0, Mind Blast 7.0, Shadow Word: Pain 4.0, Shadow Word: Death 4.0, Vampiric Embrace 4.0, Devouring Plague 1.0
+- busy (global cooldown / casting / channelling): 94%
+- uptime: Shadow Word: Pain 90%, Devouring Plague 40%, Vampiric Embrace 89%
+
+### Priest - Shadow AOE
+shadow, AoE, 237 characters. no errors
+- casts per minute: Mind Flay 9.0, Mind Blast 7.0, Shadow Word: Pain 4.0, Shadow Word: Death 4.0, Vampiric Embrace 4.0, Devouring Plague 1.0
+- busy (global cooldown / casting / channelling): 94%
+- uptime: Shadow Word: Pain 90%, Devouring Plague 40%, Vampiric Embrace 89%
 

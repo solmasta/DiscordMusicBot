@@ -150,6 +150,13 @@ sp("Ice Barrier", cd=30, buff=60)
 sp("Ice Lance", cd=8)
 sp("Frostfire Bolt", cast=3.0)
 sp("Blast Wave", cd=45, aoe=99)
+sp("Mind Blast", cd=8, cast=1.5)
+sp("Shadow Word: Pain", debuff=(18, 1))
+sp("Devouring Plague", cd=180, debuff=(24, 1))
+sp("Shadow Word: Death", cd=12)
+sp("Vampiric Embrace", cd=10, debuff=(60, 1))
+sp("Mind Flay", channel=3)
+sp("Smite", cast=2.5)
 
 # ---------------------------------------------------------------- rough damage / threat (druid)
 # Level ~30-40 Classic-ish values, only to COMPARE rotations with each other. Not real numbers.

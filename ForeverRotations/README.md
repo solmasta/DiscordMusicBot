@@ -1,6 +1,6 @@
 # Forever Rotations
 
-One-button rotation macros for **Druids (Feral cat, Feral bear, Balance), Combat and Assassination Rogues, Beast Mastery, Marksmanship and Survival Hunters, Arms, Fury and Protection Warriors and Retribution, Shockadin and Protection Paladins and Affliction, Demonology and Destruction Warlocks Enhancement Shamans and Arcane, Fire and Frost Mages in WoW:
+One-button rotation macros for **Druids (Feral cat, Feral bear, Balance); Combat and Assassination Rogues; Beast Mastery, Marksmanship and Survival Hunters; Arms, Fury and Protection Warriors; Retribution, Shockadin and Protection Paladins; Affliction, Demonology and Destruction Warlocks; Enhancement Shamans; Arcane, Fire and Frost Mages; and Shadow Priests in WoW:
 Forever**. On any other class the addon stays quiet: no minimap button, no timers, no chat messages.
 
 The addon works like GSE: your `WFRotation` macro clicks a hidden sequence button, and each press
@@ -57,6 +57,7 @@ Every rotation uses only abilities from the Forever class guides.
 | **Arcane Mage** | **Arcane Fire:** Fire Blast x3 into Pyroblast, Arcane Blast to 4 stacks, Arcane Wrath, Scorch. **Full Arcane:** Arcane Wrath, Arcane Blast (Arcane Missiles on Missile Barrage is yours to press) | Flamestrike at your cursor once, then Arcane Explosion |
 | **Fire Mage** | Deep Fire: Pyroblast pre-cast, Scorch to 5 and kept up, Fire Blast on cooldown, Fireball x2 into Pyroblast (3 Heating Up). Frostfire: the same with Frostfire Bolt (Arcane Missiles on Missile Barrage and the Fingers of Frost choices are yours) | Flamestrike at the pointer once, Blast Wave, Arcane Explosion |
 | **Frost Mage** | Ice Barrier on cooldown, Frostbolt x5 into Cone of Cold at 5 Winter's Chill, Frostbolt filler (Ice Lance on Fingers of Frost is yours to press) | not yet: paste the guide's AoE section to add one |
+| **Shadow Priest** | Mind Blast pre-cast, SW: Pain and Devouring Plague kept up, Mind Blast and SW: Death on cooldown, Vampiric Embrace kept up, Mind Flay never cut short | Same, with SW: Pain on every enemy you Tab to |
 | **Protection Paladin** | Seal of Fury kept up, Judgement, Consecration, Holy Shock, Holy Shield, Holy Strike, Exorcism, Hammer of Wrath | Same with Holy Shield before Holy Shock |
 | **Shockadin Paladin** | One priority for both: Seal of Righteousness, Divine Favor, Judgement, Consecration, Holy Strike, Holy Shock, Hammer of Wrath, Exorcism | (same rotation) |
 
@@ -120,6 +121,8 @@ How to use each rotation (the window shows the same text under **How to use** wh
 - **Fire - Frostfire:** Frostfire build, one target. First press out of combat pre-casts Pyroblast. Then press steadily: Scorch to 5 stacks on each new target and once every 25 s after, Fire Blast on cooldown, Frostfire Bolt, Frostfire Bolt, Pyroblast (3 Heating Up stacks). Fingers of Frost choices (Pyroblast or Frostfire Bolt on a proc, Ice Lance queued into the second) stay with you, as do Combustion and Evocation.
 - **Fire - AoE:** Fire, a group of enemies. Point the mouse at the pack: the first press drops Flamestrike there, then press steadily in melee range: Blast Wave when ready (if talented), Arcane Explosion otherwise. Flamestrike comes back after the fight ends.
 - **Frost - Single Target:** Frost, one target. Stand close enough for Cone of Cold. Press steadily: Ice Barrier when ready, five Frostbolts then Cone of Cold (5 Winter's Chill stacks), Frostbolt whenever Cone of Cold cannot be cast. Press Ice Lance yourself when the timer box shows Fingers of Frost; Cold Snap, Mana Ruby and Evocation stay on your own keys. Pre-pull: Ice Barrier, then Frostbolt.
+- **Shadow - Single Target:** Shadow, one target. First press out of combat pre-casts Mind Blast. Then press steadily: Shadow Word: Pain and Devouring Plague kept up, Mind Blast and Shadow Word: Death on cooldown, Vampiric Embrace kept up, Mind Flay to fill (never cut short). A new target gets Shadow Word: Pain straight away. Fade before the pull is optional and on your own key; watch your health with Shadow Word: Death.
+- **Shadow - AoE:** Shadow, several enemies. Same as single target, but press Tab to move to the next enemy: the next press puts Shadow Word: Pain on it. Devouring Plague and Vampiric Embrace go out on cooldown, so start on the main target. SW: Pain on many targets costs a lot of mana: only Tab to the ones that live long enough.
 - **Assassination - Single Target:** One target. Press every time it is ready: Shank when ready, Mutilate, Slice and Dice, Eviscerate. Press Cold Blood yourself before a 5-point Eviscerate.
 
 ## How fast to press

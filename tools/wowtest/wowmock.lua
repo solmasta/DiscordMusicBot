@@ -223,7 +223,7 @@ function IsShiftKeyDown() return false end
 function IsControlKeyDown() return false end
 function IsAltKeyDown() return false end
 local CLASSNAMES = { DRUID = "Druid", ROGUE = "Rogue", HUNTER = "Hunter", WARRIOR = "Warrior", PALADIN = "Paladin",
-    WARLOCK = "Warlock", SHAMAN = "Shaman", MAGE = "Mage", PRIEST = "Priest" }
+    WARLOCK = "Warlock", SHAMAN = "Shaman", MAGE = "Mage", PRIEST = "Priest", DEATHKNIGHT = "Death Knight" }
 function UnitClass() return CLASSNAMES[MOCK.class] or MOCK.class, MOCK.class end
 function UnitExists(u) return u == "player" or (u == "target" and MOCK.target ~= nil) end
 function UnitCanAttack(a, u) return u == "target" and MOCK.target ~= nil end

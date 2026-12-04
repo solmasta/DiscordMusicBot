@@ -1031,6 +1031,46 @@ local PRESETS = {
         "/cast Blast Wave",
         "/cast Arcane Explosion",
     } },
+    ------------------------------------------------------------------ SHADOW PRIEST
+    -- From the Forever Shadow Priest guide (priority). Nothing runs while Mind Flay channels, so it is
+    -- never cut short (the guide: avoid cancelling it). Out of combat the first press pre-casts Mind
+    -- Blast. A macro cannot see DoT timers, so SW: Pain is cast on each new target and again 18 s
+    -- after (assumed duration). Devouring Plague and Vampiric Embrace are cast on cooldown (the
+    -- guide: "used on cooldown for maximum uptime"). Spells not learned yet drop out; Smite fills until Mind Flay is learned.
+    -- Left to you: Fade before the pull (optional), Dark Sacrifice and other racials.
+    { name = "Priest - Shadow ST", group = "shadow", profile = "Single Target",
+      title = "Shadow - Single Target", desc = "Mind Blast pre-cast, SW: Pain, Devouring Plague, Mind Blast, SW: Death, Vampiric Embrace, Mind Flay.",
+      howto = "Shadow, one target. First press out of combat pre-casts Mind Blast. Then press steadily: Shadow Word: Pain and Devouring Plague kept up, Mind Blast and Shadow Word: Death on cooldown, Vampiric Embrace kept up, Mind Flay to fill (never cut short). A new target gets Shadow Word: Pain straight away. Fade before the pull is optional and on your own key; watch your health with Shadow Word: Death.",
+      speed = "Tap steadily, about every 0.3 to 0.5 seconds. Presses while Mind Flay channels do nothing (it is never cut short); one near the end of a cast queues the next spell.",
+      icon = "Mind Flay", track = { "Shadow Word: Pain", "Devouring Plague", "Vampiric Embrace" }, lines = {
+        "/stopmacro [channeling]",
+        "/targetenemy [noharm][dead]",
+        "/cast [nocombat] Mind Blast",
+        "/castsequence reset=target/18 Shadow Word: Pain, null",
+        "/cast Devouring Plague",
+        "/cast Mind Blast",
+        "/cast Shadow Word: Death",
+        "/cast Vampiric Embrace",
+        "/cast Mind Flay|Smite",
+    } },
+    -- AoE (guide AoE section): the same priority (the guide: it "does not change substantially").
+    -- SW: Pain follows your target, so press Tab to move to the next enemy and the next press puts
+    -- SW: Pain on it. Devouring Plague and Vampiric Embrace run on cooldown on whatever you target.
+    { name = "Priest - Shadow AOE", group = "shadow", profile = "AoE",
+      title = "Shadow - AoE", desc = "SW: Pain on every target you Tab to, Devouring Plague, Mind Blast, SW: Death, Mind Flay.",
+      howto = "Shadow, several enemies. Same as single target, but press Tab to move to the next enemy: the next press puts Shadow Word: Pain on it. Devouring Plague and Vampiric Embrace go out on cooldown, so start on the main target. SW: Pain on many targets costs a lot of mana: only Tab to the ones that live long enough.",
+      speed = "Tap steadily, about every 0.3 to 0.5 seconds. Presses while Mind Flay channels do nothing (it is never cut short); one near the end of a cast queues the next spell.",
+      icon = "Shadow Word: Pain", track = { "Shadow Word: Pain", "Devouring Plague", "Vampiric Embrace" }, lines = {
+        "/stopmacro [channeling]",
+        "/targetenemy [noharm][dead]",
+        "/cast [nocombat] Mind Blast",
+        "/castsequence reset=target/18 Shadow Word: Pain, null",
+        "/cast Devouring Plague",
+        "/cast Mind Blast",
+        "/cast Shadow Word: Death",
+        "/cast Vampiric Embrace",
+        "/cast Mind Flay|Smite",
+    } },
 }
 
 -- SMART rotations (GSE-style versions): one rotation that uses its AoE version inside dungeons
@@ -1157,7 +1197,7 @@ local SPELL_ICONS = {
     ["Seal of Command"] = "Ability_Warrior_InnerRage", ["Judgement"] = "Spell_Holy_RighteousFury",
     ["Hammer of Wrath"] = "Ability_ThunderClap", ["Exorcism"] = "Spell_Holy_Excorcism_02",
     ["Holy Strike"] = "Spell_Holy_HolySmite", ["Consecration"] = "Spell_Holy_InnerFire",
-    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Arcane Blast"] = "Spell_Arcane_Blast", ["Arcane Missiles"] = "Spell_Nature_StarFall", ["Fire Blast"] = "Spell_Fire_Fireball", ["Pyroblast"] = "Spell_Fire_Fireball02", ["Scorch"] = "Spell_Fire_SoulBurn", ["Fireball"] = "Spell_Fire_FlameBolt", ["Arcane Wrath"] = "Spell_Arcane_StarFire", ["Flamestrike"] = "Spell_Fire_SelfDestruct", ["Arcane Explosion"] = "Spell_Nature_WispSplode", ["Frostbolt"] = "Spell_Frost_FrostBolt02", ["Cone of Cold"] = "Spell_Frost_Glacier", ["Ice Barrier"] = "Spell_Ice_Lament", ["Ice Lance"] = "Spell_Frost_FrostBlast", ["Frostfire Bolt"] = "Ability_Mage_FrostFireBolt", ["Blast Wave"] = "Spell_Holy_Excorcism_02", ["Stormstrike"] = "Ability_Shaman_Stormstrike", ["Magma Totem"] = "Spell_Fire_SelfDestruct", ["Flame Shock"] = "Spell_Fire_FlameShock", ["Earth Shock"] = "Spell_Nature_EarthShock", ["Fire Nova"] = "Spell_Fire_SealOfFire", ["Strength of Earth Totem"] = "Spell_Nature_EarthBindTotem", ["Windfury Totem"] = "Spell_Nature_Windfury", ["Lightning Bolt"] = "Spell_Nature_Lightning", ["Maelstrom Weapon"] = "Spell_Shaman_MaelstromWeapon", ["Seal of Fury"] = "Spell_Holy_SealOfFury", ["Holy Shield"] = "Spell_Holy_BlessingOfProtection", ["Whirlwind"] = "Ability_Whirlwind", ["Execute"] = "INV_Sword_48",
+    ["Holy Shock"] = "Spell_Holy_SearingLight", ["Arcane Blast"] = "Spell_Arcane_Blast", ["Arcane Missiles"] = "Spell_Nature_StarFall", ["Fire Blast"] = "Spell_Fire_Fireball", ["Pyroblast"] = "Spell_Fire_Fireball02", ["Scorch"] = "Spell_Fire_SoulBurn", ["Fireball"] = "Spell_Fire_FlameBolt", ["Arcane Wrath"] = "Spell_Arcane_StarFire", ["Flamestrike"] = "Spell_Fire_SelfDestruct", ["Arcane Explosion"] = "Spell_Nature_WispSplode", ["Frostbolt"] = "Spell_Frost_FrostBolt02", ["Cone of Cold"] = "Spell_Frost_Glacier", ["Ice Barrier"] = "Spell_Ice_Lament", ["Ice Lance"] = "Spell_Frost_FrostBlast", ["Frostfire Bolt"] = "Ability_Mage_FrostFireBolt", ["Blast Wave"] = "Spell_Holy_Excorcism_02", ["Mind Blast"] = "Spell_Shadow_UnholyFrenzy", ["Shadow Word: Pain"] = "Spell_Shadow_ShadowWordPain", ["Devouring Plague"] = "Spell_Shadow_BlackPlague", ["Shadow Word: Death"] = "Spell_Shadow_DemonicFortitude", ["Vampiric Embrace"] = "Spell_Shadow_UnsummonBuilding", ["Mind Flay"] = "Spell_Shadow_SiphonMana", ["Smite"] = "Spell_Holy_HolySmite", ["Stormstrike"] = "Ability_Shaman_Stormstrike", ["Magma Totem"] = "Spell_Fire_SelfDestruct", ["Flame Shock"] = "Spell_Fire_FlameShock", ["Earth Shock"] = "Spell_Nature_EarthShock", ["Fire Nova"] = "Spell_Fire_SealOfFire", ["Strength of Earth Totem"] = "Spell_Nature_EarthBindTotem", ["Windfury Totem"] = "Spell_Nature_Windfury", ["Lightning Bolt"] = "Spell_Nature_Lightning", ["Maelstrom Weapon"] = "Spell_Shaman_MaelstromWeapon", ["Seal of Fury"] = "Spell_Holy_SealOfFury", ["Holy Shield"] = "Spell_Holy_BlessingOfProtection", ["Whirlwind"] = "Ability_Whirlwind", ["Execute"] = "INV_Sword_48",
     ["Mortal Strike"] = "Ability_Warrior_SavageBlow", ["Rend"] = "Ability_Gouge", ["Overpower"] = "Ability_MeleeDamage", ["Slam"] = "Ability_Warrior_DecisiveStrike", ["Sweeping Strikes"] = "Ability_Rogue_SliceDice",
     ["Corruption"] = "Spell_Shadow_AbominationExplosion", ["Bane of Agony"] = "Spell_Shadow_CurseOfSargeras", ["Siphon Life"] = "Spell_Shadow_Requiem",
     ["Curse of the Elements"] = "Spell_Shadow_ChillTouch", ["Amplify Curse"] = "Spell_Shadow_Contagion",
@@ -1169,7 +1209,7 @@ local SPELL_ICONS = {
 local GROUP_ICONS = {
     cat = "Ability_Druid_CatForm", bear = "Ability_Racial_BearForm", balance = "Spell_Nature_ForceOfNature",
     rogue = "Ability_BackStab", assassination = "Ability_Rogue_ShadowStrikes", hunter = "Ability_Marksmanship", beastmastery = "Ability_Hunter_BeastCall", survival = "Ability_Hunter_SwiftStrike",
-    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", protpaladin = "Spell_Holy_DevotionAura", enhancement = "Spell_Nature_LightningShield", arcane = "Spell_Holy_MagicalSentry", frost = "Spell_Frost_FrostBolt02", fire = "Spell_Fire_FlameBolt", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow", affliction = "Spell_Shadow_DeathCoil", demonology = "Spell_Shadow_Metamorphosis", destruction = "Spell_Shadow_RainOfFire",
+    protwarrior = "Ability_Warrior_DefensiveStance", retribution = "Spell_Holy_AuraOfLight", shockadin = "Spell_Holy_SearingLight", protpaladin = "Spell_Holy_DevotionAura", enhancement = "Spell_Nature_LightningShield", arcane = "Spell_Holy_MagicalSentry", frost = "Spell_Frost_FrostBolt02", fire = "Spell_Fire_FlameBolt", shadow = "Spell_Shadow_ShadowWordPain", fury = "Ability_Racial_Avatar", arms = "Ability_Warrior_SavageBlow", affliction = "Spell_Shadow_DeathCoil", demonology = "Spell_Shadow_Metamorphosis", destruction = "Spell_Shadow_RainOfFire",
 }
 local function iconOrFallback(name, group)
     local id = iconFor(name or "")
@@ -1528,7 +1568,7 @@ end
 
 local _, PLAYER_CLASS = UnitClass("player")
 WF.playerClass = PLAYER_CLASS
-WF.supported = (PLAYER_CLASS == "DRUID" or PLAYER_CLASS == "ROGUE" or PLAYER_CLASS == "HUNTER" or PLAYER_CLASS == "WARRIOR" or PLAYER_CLASS == "PALADIN" or PLAYER_CLASS == "WARLOCK" or PLAYER_CLASS == "SHAMAN" or PLAYER_CLASS == "MAGE")
+WF.supported = (PLAYER_CLASS == "DRUID" or PLAYER_CLASS == "ROGUE" or PLAYER_CLASS == "HUNTER" or PLAYER_CLASS == "WARRIOR" or PLAYER_CLASS == "PALADIN" or PLAYER_CLASS == "WARLOCK" or PLAYER_CLASS == "SHAMAN" or PLAYER_CLASS == "MAGE" or PLAYER_CLASS == "PRIEST")
 
 SLASH_FOREVERROTATIONS1, SLASH_FOREVERROTATIONS2 = "/forever", "/wf"
 SlashCmdList.FOREVERROTATIONS = function(input)

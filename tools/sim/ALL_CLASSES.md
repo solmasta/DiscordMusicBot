@@ -1,6 +1,6 @@
 # All classes: scenario sweep
 
-**52 rotations x 4 scenarios, 0 FAIL.**
+**54 rotations x 4 scenarios, 0 FAIL.**
 Every rotation in four scenarios (see tools/sim/allclasses.py). FAIL = an ERROR, or idle for 20+ seconds in a row (stuck). Notes list idle stretches of 6-20 s.
 
 ### Druid - Feral Cat ALL-IN-ONE (no mods)
@@ -323,4 +323,16 @@ Every rotation in four scenarios (see tools/sim/allclasses.py). FAIL = an ERROR,
 - **fresh pull** ok: Arcane Explosion 33, Blast Wave 2, Flamestrike 1
 - **levelling** ok (missing Pyroblast, Frostfire Bolt, Blast Wave, Flamestrike): Arcane Explosion 37
 - **no refresh at max stacks** ok: Arcane Explosion 33, Blast Wave 2, Flamestrike 1
+
+### Priest - Shadow ST
+- **max level** ok: Mind Flay 9, Mind Blast 7, Shadow Word: Pain 4, Shadow Word: Death 4, Vampiric Embrace 4, Devouring Plague 1; uptime Shadow Word: Pain 90%, Devouring Plague 40%, Vampiric Embrace 89%
+- **fresh pull** ok: Mind Flay 9, Mind Blast 7, Shadow Word: Pain 4, Shadow Word: Death 4, Vampiric Embrace 4, Devouring Plague 1; uptime Shadow Word: Pain 90%, Devouring Plague 40%, Vampiric Embrace 89%
+- **levelling** ok (missing Mind Flay, Shadow Word: Death, Vampiric Embrace, Devouring Plague): Smite 16, Mind Blast 7, Shadow Word: Pain 4; uptime Shadow Word: Pain 95%, Devouring Plague 0%, Vampiric Embrace 0%
+- **no refresh at max stacks** ok: Mind Flay 9, Mind Blast 7, Shadow Word: Pain 4, Shadow Word: Death 4, Vampiric Embrace 4, Devouring Plague 1; uptime Shadow Word: Pain 90%, Devouring Plague 40%, Vampiric Embrace 89%
+
+### Priest - Shadow AOE
+- **max level** ok: Mind Flay 9, Mind Blast 7, Shadow Word: Pain 4, Shadow Word: Death 4, Vampiric Embrace 4, Devouring Plague 1; uptime Shadow Word: Pain 90%, Devouring Plague 40%, Vampiric Embrace 89%
+- **fresh pull** ok: Mind Flay 9, Mind Blast 7, Shadow Word: Pain 4, Shadow Word: Death 4, Vampiric Embrace 4, Devouring Plague 1; uptime Shadow Word: Pain 90%, Devouring Plague 40%, Vampiric Embrace 89%
+- **levelling** ok (missing Mind Flay, Shadow Word: Death, Vampiric Embrace, Devouring Plague): Smite 16, Mind Blast 7, Shadow Word: Pain 4; uptime Shadow Word: Pain 95%, Devouring Plague 0%, Vampiric Embrace 0%
+- **no refresh at max stacks** ok: Mind Flay 9, Mind Blast 7, Shadow Word: Pain 4, Shadow Word: Death 4, Vampiric Embrace 4, Devouring Plague 1; uptime Shadow Word: Pain 90%, Devouring Plague 40%, Vampiric Embrace 89%
 

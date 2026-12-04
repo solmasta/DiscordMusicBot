@@ -52,6 +52,7 @@ GROUPS = {
     "arcane":        dict(cls="MAGE", form=None, res="mana", dist="ranged"),
     "frost":         dict(cls="MAGE", form=None, res="mana", dist="ranged"),
     "fire":          dict(cls="MAGE", form=None, res="mana", dist="ranged"),
+    "shadow":        dict(cls="PRIEST", form=None, res="mana", dist="ranged"),
     "affliction":    dict(cls="WARLOCK", form=None, res="mana", dist="ranged"),
     "demonology":    dict(cls="WARLOCK", form=None, res="mana", dist="ranged"),
     "destruction":   dict(cls="WARLOCK", form=None, res="mana", dist="ranged"),
