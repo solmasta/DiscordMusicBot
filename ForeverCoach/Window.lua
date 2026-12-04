@@ -6,7 +6,7 @@ local S = FC.UI.Solid
 
 local TABS = { "Coach", "Stats", "Gear", "Build", "Settings" }
 local BLURB = {
-  Coach = "Advice from your own fights plus the built-in guide for your spec.",
+  Coach = "What to do, step by step, plus what the coach learned from your fights.",
   Stats = "How your recent fights compare with your usual numbers.",
   Gear = "Upgrades found in your bags, scored by your stat weights.",
   Build = "Talents, enchants and gear problems worth fixing.",
@@ -42,7 +42,7 @@ local function pretty(lines)
       table.insert(out, GREY .. l .. "|r")
     elseif string.sub(l, -1) == ":" then
       table.insert(out, "\n" .. GOLD .. l .. "|r")
-    elseif string.find(l, "^Local coach %- focus:") or string.find(l, "^AI coach") then
+    elseif string.find(l, "^Main focus:") or string.find(l, "^Local coach %- focus:") then
       table.insert(out, GOLD .. l .. "|r")
     else
       table.insert(out, l)
@@ -249,7 +249,7 @@ info:SetText("Drag the title bar to move the window. Escape does not close it; u
 -- ------------------------------------------------------------ pages
 local function pageText(name)
   if name == "Coach" then
-    return pretty(capture(function() FC.ShowAdvice(true) end))
+    return pretty(capture(function() FC.CoachPage() end))
   elseif name == "Stats" then
     local text = pretty(capture(function() FC.Stats() end))
     local s = ForeverCoachDB and ForeverCoachDB.last

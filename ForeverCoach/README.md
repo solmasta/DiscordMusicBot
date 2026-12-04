@@ -61,3 +61,7 @@ Rewritten for the modern client (Interface 16001): uses `CombatLogGetCurrentEven
 ## 0.3.2: easier-to-read gear tab
 
 Each upgrade now shows its slot, a size label (Small, Solid or Big upgrade), the item it replaces, and the stat changes in green and red. Sections are labelled: Your gear, Upgrades, Save for later, and Can't score yet.
+
+## 0.3.3: Coach tab for new players
+
+The Coach tab now reads as a short walkthrough: who you are and your role, what to do before a pull, what to do during the fight, emergency buttons, the detailed spec guide, and how your last fight went in plain language. Only spells you actually know are named. `/fc advice` in chat is unchanged.

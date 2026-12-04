@@ -154,3 +154,125 @@ function FC.ShowLocalBuild()
   local p = prio()
   if p then FC.Print("General stat priority for " .. FC.GetSpec() .. ": " .. p .. " (Forever's items and talents are custom, so use as a guide)") end
 end
+
+-- ------------------------------------------------------------ Coach tab (written for new players)
+local TANK = "Tank: keep enemies attacking you instead of your party, and survive the damage."
+local DPS = "Damage dealer: kill enemies quickly without pulling their attention off the tank."
+local HEALER = "Healer: keep your party alive and manage your mana."
+local ROLES = {
+  ["WARRIOR|Arms"] = DPS, ["WARRIOR|Fury"] = DPS, ["WARRIOR|Protection"] = TANK,
+  ["PALADIN|Holy"] = HEALER, ["PALADIN|Protection"] = TANK, ["PALADIN|Retribution"] = DPS,
+  ["HUNTER|Beast Mastery"] = DPS, ["HUNTER|Marksmanship"] = DPS, ["HUNTER|Survival"] = DPS,
+  ["ROGUE|Assassination"] = DPS, ["ROGUE|Combat"] = DPS, ["ROGUE|Subtlety"] = DPS,
+  ["PRIEST|Discipline"] = HEALER, ["PRIEST|Holy"] = HEALER, ["PRIEST|Shadow"] = DPS,
+  ["SHAMAN|Elemental"] = DPS, ["SHAMAN|Enhancement"] = DPS, ["SHAMAN|Restoration"] = HEALER,
+  ["MAGE|Arcane"] = DPS, ["MAGE|Fire"] = DPS, ["MAGE|Frost"] = DPS,
+  ["WARLOCK|Affliction"] = DPS, ["WARLOCK|Demonology"] = DPS, ["WARLOCK|Destruction"] = DPS,
+  ["DRUID|Balance"] = DPS, ["DRUID|Restoration"] = HEALER,
+  ["DRUID|Feral Combat|Bear Form"] = TANK,
+  ["DRUID|Feral Combat|Cat Form"] = DPS,
+  ["DRUID|Feral Combat"] = "Feral: tank in Bear Form, deal melee damage in Cat Form.",
+}
+
+local function knownSpell(n) return FC.spellIndex and FC.spellIndex[n] end
+
+local function joinKnown(list, sep)
+  local out = {}
+  for _, n in ipairs(list) do if knownSpell(n) then table.insert(out, n) end end
+  return table.concat(out, sep or ", "), #out
+end
+
+function FC.CoachPage()
+  local _, class = UnitClass("player")
+  local spec = FC.GetSpec()
+  local form = FC.ActiveForm and FC.ActiveForm() or ""
+  local classTitle = class and (string.sub(class, 1, 1) .. string.lower(string.sub(class, 2))) or "?"
+
+  FC.Print("You are:")
+  local label = classTitle .. " - " .. spec .. ((form ~= "" and form ~= nil) and (" (" .. form .. ")") or "")
+  FC.Print("- " .. label)
+  local role = ROLES[class .. "|" .. spec .. "|" .. (form or "")] or ROLES[class .. "|" .. spec]
+  if role then FC.Print("- " .. role) end
+
+  -- AI advice from the optional companion, if present
+  local a = ForeverCoachAdvice
+  if a and a.tips and #a.tips > 0 then
+    FC.Print("AI coach notes" .. ((a.generated and a.generated ~= "") and (" (" .. a.generated .. ")") or "") .. ":")
+    if a.focus and a.focus ~= "" then FC.Print("Main focus: " .. a.focus) end
+    for i = 1, #a.tips do FC.Print(i .. ". " .. a.tips[i]) end
+  end
+
+  local g = FC.GetGuide and FC.GetGuide()
+  if g then
+    local pre = {}
+    if g.stance and knownSpell(g.stance) then table.insert(pre, "Be in " .. g.stance .. ".") end
+    if g.needPet then table.insert(pre, "Have your pet out.") end
+    for _, grp in ipairs(g.prebuff or {}) do
+      local txt, n = joinKnown(grp, " or ")
+      if n > 0 then table.insert(pre, "Keep " .. txt .. " active.") end
+    end
+    if #pre > 0 then
+      FC.Print("Before you pull:")
+      for _, l in ipairs(pre) do FC.Print("- " .. l) end
+    end
+
+    local fight = {}
+    for _, d in ipairs(g.dots or {}) do
+      if knownSpell(d.spell) then table.insert(fight, "Keep " .. d.spell .. " on your target. Re-apply it before it runs out.") end
+    end
+    for _, st in ipairs(g.stacks or {}) do
+      if knownSpell(st.spell) then table.insert(fight, "Build " .. st.spell .. " up to " .. st.n .. " stacks and keep it there.") end
+    end
+    local rdy, rn = joinKnown(g.ready or {})
+    if rn > 0 then table.insert(fight, "Use these as soon as they are ready: " .. rdy .. ".") end
+    if g.dump and knownSpell(g.dump.spell) then
+      table.insert(fight, "Spend spare resource with " .. g.dump.spell .. " once it is above " .. g.dump.at .. ".")
+    end
+    if g.overcap then table.insert(fight, "Do not let your energy sit near the cap (" .. g.overcap.at .. "+). Spend it.") end
+    if g.lowmana then table.insert(fight, "If mana falls under " .. g.lowmana .. "%, ease off and drink after the fight.") end
+    if g.manaSpell and knownSpell(g.manaSpell.spell) then
+      table.insert(fight, "Use " .. g.manaSpell.spell .. " when mana gets low.")
+    end
+    if #fight > 0 then
+      FC.Print("During the fight:")
+      for _, l in ipairs(fight) do FC.Print("- " .. l) end
+    end
+
+    local def, dn = joinKnown(g.defensives or {})
+    if dn > 0 then
+      FC.Print("Emergency buttons:")
+      FC.Print("- " .. def .. ". Press these when your health gets low, not after it is too late.")
+    end
+
+    if g.tips and #g.tips > 0 then
+      FC.Print("Detailed guide (" .. (g.src or "built-in") .. "):")
+      for i = 1, #g.tips do FC.Print("- " .. g.tips[i]) end
+    end
+  else
+    FC.Print("Built-in guide:")
+    FC.Print("- There is no step-by-step guide for this spec yet. The coach will still learn from your fights and point out weak spots.")
+  end
+
+  -- What the coach learned from your fights
+  local db = ForeverCoachDB or {}
+  local key = FC.GetKey()
+  local b = db.baselines and db.baselines[key]
+  local s = db.last
+  if not b or b.n < 3 or not s or db.lastKey ~= key then
+    FC.Print("Your fights:")
+    local have = (b and b.n) or 0
+    FC.Print("- The coach learns by watching you. It has seen " .. have .. " fight(s) as this spec.")
+    FC.Print("- Fight 3 or more enemies for at least 15 seconds each. After that it compares every fight to your own average and tells you what to fix.")
+    FC.Print("- During fights, a small banner appears at the top of your screen when something needs attention.")
+  else
+    FC.Print("Your last fight:")
+    FC.Print(string.format("- Lasted %.0f seconds. You dealt %.0f damage per second (your average is %.0f).", s.dur, s.dps, b.dps))
+    if s.hps > 1 then FC.Print(string.format("- You healed %.0f per second.", s.hps)) end
+    FC.Print(string.format("- You did nothing for %.0f%% of the fight. Lower is better.", s.idle))
+    if s.deaths > 0 then FC.Print("- You died " .. s.deaths .. " time(s).") end
+    local focus, tips = FC.LocalAdvice()
+    FC.Print("What to improve:")
+    FC.Print("Main focus: " .. focus)
+    for i = 1, #tips do FC.Print(i .. ". " .. tips[i]) end
+  end
+end
