@@ -273,3 +273,71 @@ function FC.GuideNotes()
   FC.Print("Guide: " .. g.src)
   for i = 1, #g.tips do FC.Print("- " .. g.tips[i]) end
 end
+
+
+-- Leveling help (shown on the Coach tab below level 60). Keyed "CLASS|Spec tree".
+-- order: talent points in the order the guide takes them, starting at level 10.
+-- train: { spell, "levels it is trained at" } the guide calls mandatory.
+FC.Leveling = {
+  ["DRUID|Feral Combat"] = {
+    src = "Forever Feral Druid leveling guide, 0/34/17 build (patch 1.60.1)",
+    order = {
+      { "Ferocity", 5 }, { "Feral Swiftness", 2 }, { "Feral Instinct", 3 }, { "Feral Charge", 1 },
+      { "Savage Fury", 2 }, { "Sharpened Claws", 2 }, { "Predatory Discipline", 1 }, { "Blood Frenzy", 2 },
+      { "Lacerate", 1 }, { "Predatory Strikes", 1 }, { "Leader of the Pack", 1 }, { "Natural Instinct", 2 },
+      { "Predatory Strikes", 2 }, { "Rend and Tear", 5 }, { "Shifting Power", 1 }, { "Primal Bite", 1 },
+      { "Heart of the Wild", 5 }, { "Natural Shapeshifter", 3 }, { "Reflection", 3 }, { "Naturalist", 5 },
+      { "Swiftmend", 1 }, { "Brutal Impact", 2 },
+    },
+    train = {
+      { "Claw", "20, 28, 38, 48, 58" }, { "Rake", "24, 34, 44, 54" }, { "Omen of Clarity", "20" },
+      { "Rip", "20, 28, 36, 44, 52, 60" }, { "Primal Bite", "50, 60" }, { "Swipe", "16, 24, 34, 44, 54" },
+      { "Faerie Fire", "18, 30, 42, 54" }, { "Barkskin", "44" },
+    },
+    skip = "Abolish Poison (Cure Poison is enough), Track Humanoids, Cower, Soothe Animal, Entangling Roots past rank 1, Starfire (use Wrath).",
+    tips = {
+      "Cat Form unlocks at level 20, so early levels feel slow. Spell power gear helps your spells until then, and Thorns scales with it.",
+      "Get used to tanking early: jumping into dungeons helps with a lot of open-world elite quests.",
+      "Mana is your weakness while leveling. This build takes Natural Shapeshifter and Reflection to cut drinking time, though some players say those points are better spent elsewhere.",
+      "Eat Well Fed food: in Forever it also gives +5% experience from kills.",
+    },
+  },
+}
+
+-- Plain-text leveling section for the Coach tab.
+function FC.ShowLeveling()
+  local _, class = UnitClass("player")
+  local lv = UnitLevel("player")
+  if not lv or lv >= 60 then return end
+  local L = FC.Leveling[class .. "|" .. FC.GetSpec()]
+  if not L then return end
+  FC.Print("Leveling help (level " .. lv .. "):")
+  -- Talent order, expanded one point per level starting at level 10
+  local pts = {}
+  for _, e in ipairs(L.order) do
+    for r = 1, e[2] do table.insert(pts, { e[1], r, e[2] }) end
+  end
+  local first = lv >= 10 and lv or 10
+  local line = {}
+  for l = first, math.min(first + 2, 60) do
+    local p = pts[l - 9]
+    if p then table.insert(line, string.format("level %d: %s%s", l, p[1], p[3] > 1 and (" (rank " .. p[2] .. ")") or "")) end
+  end
+  if lv < 10 then
+    FC.Print("- You get your first talent point at level 10.")
+  elseif #line > 0 then
+    FC.Print("- Talent points to take next: " .. table.concat(line, ", ") .. ".")
+  end
+  -- Abilities with a training level close to yours
+  local soon = {}
+  for _, t in ipairs(L.train) do
+    for lvlStr in string.gmatch(t[2], "%d+") do
+      local tl = tonumber(lvlStr)
+      if tl and tl >= lv - 3 and tl <= lv + 3 then table.insert(soon, t[1] .. " (level " .. tl .. ")") end
+    end
+  end
+  if #soon > 0 then FC.Print("- Train soon at your class trainer: " .. table.concat(soon, ", ") .. ".") end
+  if L.skip then FC.Print("- Safe to skip training (saves gold): " .. L.skip) end
+  for _, t in ipairs(L.tips or {}) do FC.Print("- " .. t) end
+  FC.Print("- Source: " .. L.src)
+end

@@ -65,3 +65,7 @@ Each upgrade now shows its slot, a size label (Small, Solid or Big upgrade), the
 ## 0.3.3: Coach tab for new players
 
 The Coach tab now reads as a short walkthrough: who you are and your role, what to do before a pull, what to do during the fight, emergency buttons, the detailed spec guide, and how your last fight went in plain language. Only spells you actually know are named. `/fc advice` in chat is unchanged.
+
+## 0.3.5: leveling help
+
+Below level 60, the Coach tab adds a "Leveling help" section for Feral Druid (from the Forever leveling guide): the next talent points to take for the guide's 0/34/17 build, abilities to train at your next trainer visit, abilities you can skip to save gold, and leveling tips. Other specs don't have leveling data yet.

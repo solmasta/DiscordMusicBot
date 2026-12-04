@@ -253,6 +253,8 @@ function FC.CoachPage()
     FC.Print("- There is no step-by-step guide for this spec yet. The coach will still learn from your fights and point out weak spots.")
   end
 
+  if FC.ShowLeveling then FC.ShowLeveling() end
+
   -- What the coach learned from your fights
   local db = ForeverCoachDB or {}
   local key = FC.GetKey()
