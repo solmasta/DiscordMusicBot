@@ -39,10 +39,14 @@ def call_claude(prompt):
         sys.exit("Set ANTHROPIC_API_KEY first.")
     body = json.dumps({
         "model": MODEL, "max_tokens": 1200,
-        "system": ("You are a World of Warcraft Vanilla 1.12 combat coach for the Forever WoW server. "
-                   "Use only 1.12 mechanics: no talents/spells/abilities from later expansions, no GCD "
-                   "haste, rank-based spells, mana/rage/energy rules as in Vanilla. Be concrete and short. "
-                   "Reply with JSON only."),
+        "system": ("You are a combat and character coach for Forever WoW, a custom Vanilla-based "
+                   "server (level 60 cap). Class kits and talents are customized and differ from stock "
+                   "1.12 (for example Druids have Wild Growth, Lacerate and Primal Bite, and spells have "
+                   "extra ranks). Do not assume stock 1.12 abilities, numbers or talent trees: trust only "
+                   "the spellbook, talents and fight data you are given, and never name an ability that is "
+                   "not in them. Item stats are hidden on this server until discovered, so judge gear by "
+                   "name, slot, quality, enchants and what you can see, and say when you cannot tell. "
+                   "Be concrete and short. Reply with JSON only."),
         "messages": [{"role": "user", "content": prompt}],
     }).encode()
     req = urllib.request.Request(API, body, {
@@ -79,7 +83,7 @@ def build_prompt(fights, baselines, state, char=None):
         json.dumps(baselines),
     ]
     if char:
-        parts += ["Character snapshot (gear with enchant ids, talents, stats, free talent points):", json.dumps(char)]
+        parts += ["Character snapshot (spellbook with highest ranks, full talent tree with ranks spent/max, gear with enchant ids, stats, free talent points):", json.dumps(char)]
     if prev:
         parts += ["Previous advice you gave: " + json.dumps(prev["advice"]),
                   "Player metrics then: " + json.dumps(prev["metrics"]) +
@@ -90,7 +94,7 @@ def build_prompt(fights, baselines, state, char=None):
         '"build": [up to 6 character optimization tips: talent changes (exact talent names and ranks), gear upgrades or enchants by slot, '
         'and stat priority for this spec at this level; reference only slots/items/talents in the character snapshot, '
         'or say the snapshot is missing], "statpriority": "e.g. Str > Agi > Sta"}. '
-        "Only name spells that appear in the data and exist in Vanilla 1.12.")
+        "Only name spells that appear in the fight data or the snapshot spellbook.")
     return "\n".join(parts)
 
 

@@ -25,3 +25,9 @@ Because of the sandbox, AI advice lands on `/reload`, not mid-pull. The live hin
 
 Notes: combat log parsing assumes an English client. Untested in-game; if a message pattern misses,
 check the strings in `ParseOutgoing`/`ParseHeal`/`ParseIncoming` in `Core.lua`.
+
+## Forever-specific notes
+Forever is a customized Vanilla server (new abilities such as Wild Growth, Lacerate, Primal Bite; extra ranks;
+changed values), so the addon sends your actual spellbook and full talent tree to the AI and the AI is told
+not to assume stock 1.12. Item stats stay hidden until discovered, so gear advice is based on slot, quality,
+enchants and item names rather than stat totals.

@@ -53,24 +53,38 @@ function FC.ScanCharacter()
     local tname, _, pts = GetTalentTabInfo(tab)
     table.insert(tabs, string.format('{"tree":"%s","points":%d}', q(tname), pts or 0))
     for i = 1, GetNumTalents(tab) do
-      local name, _, _, _, rank = GetTalentInfo(tab, i)
-      if name and rank and rank > 0 then
-        table.insert(talents, string.format('{"t":"%s","n":"%s","r":%d}', q(tname), q(name), rank))
+      local name, _, tier, _, rank, maxRank = GetTalentInfo(tab, i)
+      if name then
+        -- Full tree (spent or not): Forever's talents are customized, so the AI must see them all.
+        table.insert(talents, string.format('{"t":"%s","n":"%s","r":%d,"m":%d,"tier":%d}',
+          q(tname), q(name), rank or 0, maxRank or 0, tier or 0))
       end
     end
   end
   local free = UnitCharacterPoints and UnitCharacterPoints("player") or 0
   if free and free > 0 then table.insert(issues, free .. " unspent talent point(s).") end
+  -- Spellbook (highest rank per ability) so advice only names abilities this server actually gives you
+  local book, order = {}, {}
+  for i = 1, 300 do
+    local sname, srank = GetSpellName(i, BOOKTYPE_SPELL)
+    if not sname then break end
+    if not book[sname] then table.insert(order, sname) end
+    book[sname] = srank or ""
+  end
+  local spells = {}
+  for i = 1, table.getn(order) do
+    spells[i] = string.format('{"n":"%s","r":"%s"}', q(order[i]), q(book[order[i]]))
+  end
   -- Stats
   local _, class = UnitClass("player")
   local ap = UnitAttackPower("player") or 0
   local _, armor = UnitArmor("player")
   local json = string.format(
-    '{"class":"%s","race":"%s","level":%d,"hp":%d,"mana":%d,"str":%d,"agi":%d,"sta":%d,"int":%d,"spi":%d,"ap":%d,"armor":%d,"free_points":%d,"trees":[%s],"talents":[%s],"items":[%s]}',
+    '{"class":"%s","race":"%s","level":%d,"hp":%d,"mana":%d,"str":%d,"agi":%d,"sta":%d,"int":%d,"spi":%d,"ap":%d,"armor":%d,"free_points":%d,"trees":[%s],"talents":[%s],"spells":[%s],"items":[%s]}',
     class or "?", q(UnitRace("player")), level, UnitHealthMax("player"), UnitManaMax("player"),
     (UnitStat("player", 1)), (UnitStat("player", 2)), (UnitStat("player", 3)),
     (UnitStat("player", 4)), (UnitStat("player", 5)), ap, armor or 0, free or 0,
-    table.concat(tabs, ","), table.concat(talents, ","), table.concat(parts, ","))
+    table.concat(tabs, ","), table.concat(talents, ","), table.concat(spells, ","), table.concat(parts, ","))
   ForeverCoachDB = ForeverCoachDB or {}
   ForeverCoachDB.exportCharacter = { json }
   FC.Char.issues = issues
