@@ -48,20 +48,20 @@ b:SetScript("OnClick", function()
     ForeverCoachDB.hints = FC.opts.hints
     FC.Print("Live hints " .. (FC.opts.hints and "on." or "off."))
   elseif IsShiftKeyDown() then
-    FC.Stats()
+    FC.UI.Open("Stats")
   elseif IsControlKeyDown() then
-    FC.ShowBuild()
+    FC.UI.Open("Build")
   else
-    FC.ShowAdvice(true)
+    FC.UI.Toggle()
   end
 end)
 
 b:SetScript("OnEnter", function()
   GameTooltip:SetOwner(this, "ANCHOR_LEFT")
   GameTooltip:AddLine("ForeverCoach", 0.4, 0.8, 1)
-  GameTooltip:AddLine("Left-click: AI advice", 1, 1, 1)
-  GameTooltip:AddLine("Ctrl-click: character / gear check", 1, 1, 1)
-  GameTooltip:AddLine("Shift-click: fight stats", 1, 1, 1)
+  GameTooltip:AddLine("Left-click: open window", 1, 1, 1)
+  GameTooltip:AddLine("Ctrl-click: build / gear check", 1, 1, 1)
+  GameTooltip:AddLine("Shift-click: stats", 1, 1, 1)
   GameTooltip:AddLine("Right-click: hints " .. (FC.opts.hints and "(on)" or "(off)"), 1, 1, 1)
   GameTooltip:AddLine("Drag to move", 0.6, 0.6, 0.6)
   GameTooltip:Show()
@@ -70,7 +70,7 @@ b:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
 local init = CreateFrame("Frame")
 init:RegisterEvent("VARIABLES_LOADED")
-init:SetScript("OnEvent", function() place(angleDB()) end)
+init:SetScript("OnEvent", function() place(angleDB()); FC.ApplyMinimapVisibility() end)
 place(math.rad(200))
 
 -- /fc minimap: bring the button back (also resets its position)
@@ -78,8 +78,13 @@ function FC.MinimapReset()
   ForeverCoachDB = ForeverCoachDB or {}
   ForeverCoachDB.minimapAngle = math.rad(200)
   place(ForeverCoachDB.minimapAngle)
+  ForeverCoachDB.hideMinimap = false
   b:SetParent(Minimap)
   b:SetFrameStrata("HIGH")
   b:Show()
   FC.Print("Minimap button reset (bottom-left of the minimap). Drag it where you want it.")
+end
+
+function FC.ApplyMinimapVisibility()
+  if ForeverCoachDB and ForeverCoachDB.hideMinimap then b:Hide() else b:Show() end
 end

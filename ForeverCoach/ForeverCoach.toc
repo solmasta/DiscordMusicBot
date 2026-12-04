@@ -10,4 +10,5 @@ Coach.lua
 Guides.lua
 UI.lua
 Character.lua
+Window.lua
 MinimapButton.lua

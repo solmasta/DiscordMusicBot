@@ -1,0 +1,180 @@
+-- Main window (Vanilla 1.12): Coach / Stats / Build / Settings tabs.
+-- Reuses the chat-printing functions by capturing their output into the window.
+local FC = ForeverCoach
+
+local TABS = { "Coach", "Stats", "Build", "Settings" }
+local current = "Coach"
+local clearArmed = 0
+
+local function capture(fn)
+  local buf = {}
+  local old = FC.Print
+  FC.Print = function(m) table.insert(buf, m) end
+  local ok = pcall(fn)
+  FC.Print = old
+  if not ok then table.insert(buf, "(could not build this page)") end
+  return table.concat(buf, "\n")
+end
+
+local f = CreateFrame("Frame", "ForeverCoachWindow", UIParent)
+f:SetWidth(430); f:SetHeight(380)
+f:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
+f:SetFrameStrata("DIALOG")
+f:SetMovable(true)
+f:EnableMouse(true)
+f:RegisterForDrag("LeftButton")
+f:SetScript("OnDragStart", function() this:StartMoving() end)
+f:SetScript("OnDragStop", function() this:StopMovingOrSizing() end)
+f:SetBackdrop({
+  bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
+  edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
+  tile = true, tileSize = 32, edgeSize = 32,
+  insets = { left = 11, right = 12, top = 12, bottom = 11 },
+})
+f:Hide()
+if UISpecialFrames then table.insert(UISpecialFrames, "ForeverCoachWindow") end
+
+local title = f:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+title:SetPoint("TOP", f, "TOP", 0, -18)
+title:SetText("ForeverCoach")
+
+local sub = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+sub:SetPoint("TOP", title, "BOTTOM", 0, -4)
+
+local close = CreateFrame("Button", "ForeverCoachWindowClose", f, "UIPanelCloseButton")
+close:SetPoint("TOPRIGHT", f, "TOPRIGHT", -8, -8)
+
+-- Scrolling text area
+local sf = CreateFrame("ScrollFrame", "ForeverCoachScroll", f, "UIPanelScrollFrameTemplate")
+sf:SetPoint("TOPLEFT", f, "TOPLEFT", 22, -88)
+sf:SetWidth(360); sf:SetHeight(250)
+local child = CreateFrame("Frame", "ForeverCoachScrollChild", sf)
+child:SetWidth(350); child:SetHeight(250)
+sf:SetScrollChild(child)
+local body = child:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+body:SetPoint("TOPLEFT", child, "TOPLEFT", 0, 0)
+body:SetWidth(345)
+body:SetJustifyH("LEFT")
+body:SetJustifyV("TOP")
+
+-- Settings controls
+local settings = CreateFrame("Frame", "ForeverCoachSettings", f)
+settings:SetPoint("TOPLEFT", f, "TOPLEFT", 26, -92)
+settings:SetWidth(370); settings:SetHeight(240)
+settings:Hide()
+
+local function checkbox(name, y, label, getter, setter)
+  local cb = CreateFrame("CheckButton", name, settings, "UICheckButtonTemplate")
+  cb:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, y)
+  local txt = getglobal(name .. "Text")
+  if txt then txt:SetText(label) end
+  cb:SetScript("OnClick", function() setter(this:GetChecked() and true or false) end)
+  cb.refresh = function() cb:SetChecked(getter()) end
+  return cb
+end
+
+local cbHints = checkbox("ForeverCoachCheckHints", 0, "Live hints during fights",
+  function() return FC.opts.hints end,
+  function(v) FC.opts.hints = v; ForeverCoachDB.hints = v end)
+local cbMini = checkbox("ForeverCoachCheckMinimap", -30, "Show minimap button",
+  function() return not ForeverCoachDB.hideMinimap end,
+  function(v) ForeverCoachDB.hideMinimap = not v; if FC.ApplyMinimapVisibility then FC.ApplyMinimapVisibility() end end)
+
+local function button(name, y, label, onclick)
+  local b = CreateFrame("Button", name, settings, "UIPanelButtonTemplate")
+  b:SetWidth(200); b:SetHeight(24)
+  b:SetPoint("TOPLEFT", settings, "TOPLEFT", 4, y)
+  b:SetText(label)
+  b:SetScript("OnClick", onclick)
+  return b
+end
+
+button("ForeverCoachBtnMinimap", -75, "Reset minimap button", function()
+  if FC.MinimapReset then FC.MinimapReset() end
+end)
+local clearBtn = button("ForeverCoachBtnClear", -110, "Clear learned data", function()
+  if GetTime() - clearArmed < 5 then
+    ForeverCoachDB.baselines = {}; ForeverCoachDB.export = {}; ForeverCoachDB.exportBaselines = {}
+    ForeverCoachDB.hist = {}; ForeverCoachDB.last = nil
+    clearArmed = 0
+    this:SetText("Clear learned data")
+    FC.Print("Learning data cleared.")
+    FC.UI.Refresh()
+  else
+    clearArmed = GetTime()
+    this:SetText("Click again to confirm")
+  end
+end)
+
+local info = settings:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+info:SetPoint("TOPLEFT", settings, "TOPLEFT", 4, -150)
+info:SetWidth(350)
+info:SetJustifyH("LEFT")
+info:SetText("Hints and tips come from your own fight history plus the built-in guide for your spec. "
+  .. "Drag the window to move it; Escape closes it.\n\nChat commands: /fc advice, /fc build, /fc stats, /fc minimap, /fc hints on|off")
+
+-- Tabs
+local tabButtons = {}
+local function showTab(name)
+  current = name
+  FC.UI.Refresh()
+end
+for i = 1, table.getn(TABS) do
+  local tname = TABS[i]
+  local b = CreateFrame("Button", "ForeverCoachTab" .. tname, f, "UIPanelButtonTemplate")
+  b:SetWidth(88); b:SetHeight(22)
+  b:SetPoint("TOPLEFT", f, "TOPLEFT", 22 + (i - 1) * 92, -58)
+  b:SetText(tname)
+  b:SetScript("OnClick", function() showTab(tname) end)
+  tabButtons[tname] = b
+end
+
+local function pageText(name)
+  if name == "Coach" then
+    return capture(function() FC.ShowAdvice(true) end)
+  elseif name == "Stats" then
+    local text = capture(function() FC.Stats() end)
+    local s = ForeverCoachDB and ForeverCoachDB.last
+    if s then
+      text = text .. string.format("\n\nLast fight: %.0fs, DPS %.0f, HPS %.0f, damage taken/s %.0f, idle %.0f%%, deaths %d",
+        s.dur, s.dps, s.hps, s.dtps, s.idle, s.deaths)
+    end
+    return text
+  elseif name == "Build" then
+    return capture(function() FC.ShowBuild() end)
+  end
+  return ""
+end
+
+function FC.UI.Refresh()
+  ForeverCoachDB = ForeverCoachDB or {}
+  sub:SetText(FC.GetKey())
+  for tname, b in pairs(tabButtons) do
+    if tname == current then b:Disable() else b:Enable() end
+  end
+  if current == "Settings" then
+    sf:Hide(); settings:Show()
+    cbHints.refresh(); cbMini.refresh()
+    clearBtn:SetText("Clear learned data")
+    return
+  end
+  settings:Hide(); sf:Show()
+  local text = pageText(current)
+  if text == "" then text = "Nothing here yet." end
+  body:SetText(text)
+  local lines = 1
+  string.gsub(text, "\n", function() lines = lines + 1 end)
+  local h = body:GetHeight()
+  if not h or h < lines * 14 then h = lines * 14 + math.floor(string.len(text) / 55) * 14 end
+  child:SetHeight(h + 10)
+  sf:UpdateScrollChildRect()
+end
+
+function FC.UI.Toggle()
+  if f:IsVisible() then f:Hide() else FC.UI.Refresh(); f:Show() end
+end
+
+function FC.UI.Open(tab)
+  if tab then current = tab end
+  FC.UI.Refresh(); f:Show()
+end

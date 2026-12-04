@@ -428,7 +428,10 @@ SLASH_FOREVERCOACH1 = "/fc"
 SLASH_FOREVERCOACH2 = "/forevercoach"
 SlashCmdList["FOREVERCOACH"] = function(msg)
   msg = string.lower(msg or "")
-  if msg == "advice" then FC.ShowAdvice(true)
+  if msg == "" or msg == "ui" or msg == "window" then FC.UI.Toggle()
+  elseif msg == "help" then
+    FC.Print("/fc (window) | advice | build | stats | minimap | hints on|off | reset")
+  elseif msg == "advice" then FC.ShowAdvice(true)
   elseif msg == "stats" then FC.Stats()
   elseif msg == "build" or msg == "gear" then FC.ShowBuild()
   elseif msg == "hints on" then FC.opts.hints = true; ForeverCoachDB.hints = true; FC.Print("Live hints on.")

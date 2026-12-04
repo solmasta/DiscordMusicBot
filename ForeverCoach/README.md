@@ -17,6 +17,9 @@ previous advice and your metrics from then, so it adapts to whether you improved
 
 Because of the sandbox, AI advice lands on `/reload`, not mid-pull. The live hints during a fight come from the local learner.
 
+## Window
+`/fc` (or left-click the minimap button) opens the ForeverCoach window with Coach, Stats, Build and Settings tabs. Drag to move, Escape to close.
+
 ## No API key needed
 The addon includes a local coach (`Coach.lua`): `/fc advice` and `/fc build` give tips from your own fight history
 (idle time, DPS drops, unused abilities, mana, deaths, damage taken, trends) plus a general stat priority for your spec.
