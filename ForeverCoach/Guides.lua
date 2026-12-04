@@ -37,6 +37,23 @@ FC.Guides = {
       "Your snap threat is weak unless you take Holy talents, so let the tank-to-DPS threat gap build before heavy AoE.",
     },
   },
+
+  ["WARRIOR|Protection"] = {
+    src = "Forever Protection Warrior guide (patch 1.60.1)",
+    stance = "Defensive Stance",
+    prebuff = { { "Battle Shout" } },
+    ready = { "Shield Block", "Shield Slam", "Bloodthirst" },
+    defensives = { "Last Stand", "Shield Wall" },
+    dump = { spell = "Heroic Strike", at = 40, keep = "Shield Slam / Revenge" },
+    tips = {
+      "Single target: Shield Block, Revenge, Shield Slam (or Bloodthirst on Fury-Prot), then keep 5 Sunder Armor stacks in a group, then Thunder Clap, Battle Shout, Demoralizing Shout. Rend only if you're already high on threat. Heroic Strike with spare Rage.",
+      "AoE: Thunder Clap first, then Shield Block, Revenge, Shield Slam/Bloodthirst, Sunder on the priority target, Battle Shout, Demoralizing Shout, and Cleave with spare Rage.",
+      "Sunder Armor is the biggest raid DPS button you press, and Thunder Clap matters more defensively than Demoralizing Shout. If you're the only Warrior, keep Battle Shout, Sunder, Thunder Clap and Demoralizing Shout up.",
+      "Shield Wall is your best defensive: use it proactively before heavy damage, not when you're already low. It needs Defensive Stance.",
+      "Execute is your best damage under 20% health, but it needs you to leave Defensive Stance: don't swap while Rage is high or damage is heavy.",
+      "Retaliation (Battle Stance) is a big cooldown against several enemies, especially with a two-hander. Mocking Blow (Battle Stance) is your backup taunt; Challenging Shout is the AoE taunt.",
+    },
+  },
 }
 
 local function activeForm()
@@ -81,7 +98,11 @@ end
 -- Called when combat starts: remind about missing pre-pull buffs.
 function FC.GuideStart()
   local g = FC.GetGuide()
-  if not g or not g.prebuff then return end
+  if not g then return end
+  if g.stance and known(g.stance) and activeForm() ~= g.stance then
+    FC.Hint("stance", "Not in " .. g.stance .. ".", 30)
+  end
+  if not g.prebuff then return end
   for i = 1, table.getn(g.prebuff) do
     local names = g.prebuff[i]
     local anyKnown = false
