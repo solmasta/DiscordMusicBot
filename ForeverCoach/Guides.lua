@@ -19,6 +19,21 @@ FC.Guides = {
     },
   },
 
+  ["HUNTER|Marksmanship"] = {
+    src = "Forever Marksmanship Hunter rotation guide (patch 1.60.1)",
+    prebuff = { { "Trueshot Aura" } },
+    ready = { "Rapid Fire", "Arcane Shot", "Aimed Shot", "Sniper Shot" },
+    -- The guide gives no durations for these, so only "apply if missing" hints (no refresh timers).
+    dots = { { spell = "Hunter's Mark" }, { spell = "Serpent Sting" } },
+    tips = {
+      "Priority: keep Hunter's Mark on the target, keep Serpent Sting up, then Arcane Shot, Aimed Shot, and Sniper Shot when talented.",
+      "Rapid Fire is your only DPS cooldown: use it whenever it's up, ideally with an on-use trinket or racial.",
+      "Hunter's Mark and Trueshot Aura mainly help you and other Hunters, but keep both up.",
+      "Utility only when a fight needs it: Freezing or Frost Trap on adds, Viper Sting for mana drain, Tranquilizing Shot to dispel an enrage (if you have it).",
+      "The author says trap-weaving on single target isn't worth it: ranged and melee attack timers clash and you'd mess up other cooldowns.",
+    },
+  },
+
   ["DRUID|Feral Combat|Cat Form"] = {
     src = "Forever Feral Druid DPS rotation guide (patch 1.60.1)",
     ready = { "Shifting Power" },
@@ -188,7 +203,7 @@ function FC.GuideTick()
         local last = FC.lastSpellSeen[d.spell]
         if not last then
           if t - FC.fight.start > 3 then FC.Hint("dot" .. d.spell, "Apply " .. d.spell .. ".", 10) end
-        elseif t - last > d.dur - 1.5 then
+        elseif d.dur and t - last > d.dur - 1.5 then
           FC.Hint("dot" .. d.spell, "Refresh " .. d.spell .. ".", 6)
         end
       end
