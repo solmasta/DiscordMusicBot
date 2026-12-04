@@ -19,6 +19,26 @@ FC.Guides = {
     },
   },
 
+  ["DRUID|Balance"] = {
+    src = "Forever Balance Druid rotation guide (patch 1.60.1)",
+    stance = "Moonkin Form",
+    ready = {},
+    -- DoTs the guide says to keep rolling; durations can change with idols/tier sets.
+    dots = { { spell = "Moonfire", dur = 15 }, { spell = "Insect Swarm", dur = 14 } },
+    manaSpell = { spell = "Innervate", at = 10 },
+    lowmana = 25,
+    tips = {
+      "Open with Wrath, apply Insect Swarm and Moonfire, then cycle 1 Wrath + 2 Starfire. Each Wrath that lands banks 2 Eclipse charges, and both Starfires spend them.",
+      "Refresh each DoT as it falls off (Moonfire 15s, Insect Swarm 14s), then pick the cycle back up with a Wrath.",
+      "A Wrath that misses or resists banks no Eclipse charges, and an uncharged Starfire is your slowest cast, so plan for the miss. Hit matters more for Balance than most casters.",
+      "Omen of Clearcasting procs off your spells and Wrath doesn't consume it, so a proc during a Wrath makes the next Starfire free.",
+      "Low on mana: chain-cast Wrath while you wait for a Dark/Demonic Rune, Major Mana Potion or Innervate. Dropping Moonfire is your other lever, since it's the most expensive spell on a single target.",
+      "Innervate at about 10% mana (it may help the raid more on another player). Skyborne Read Leyline gives extra mana; Night Elf Elune's Light goes with a spellpower potion.",
+      "Agree before the pull on which druid keeps Faerie Fire on the boss. Moonkin Form gives the raid a spell crit buff.",
+      "Leveling (from the author): chain Wrath with Entangling Roots under level 20, use Starfire as soon as you get it, and chain Hurricane on 4+ enemies from around level 40 if you can drink between packs.",
+    },
+  },
+
   ["PALADIN|Protection"] = {
     src = "Forever Protection Paladin rotation guide (patch 1.60.1)",
     prebuff = {
@@ -138,6 +158,24 @@ function FC.GuideTick()
   if g.lowmana and UnitPowerType("player") == 0 and UnitManaMax("player") > 0
      and 100 * UnitMana("player") / UnitManaMax("player") < g.lowmana then
     FC.Hint("lowmana", "Low mana: skip Consecration and drink before the next pull.", 20)
+  end
+  if g.manaSpell and UnitPowerType("player") == 0 and UnitManaMax("player") > 0
+     and 100 * UnitMana("player") / UnitManaMax("player") <= g.manaSpell.at and ready(g.manaSpell.spell) then
+    FC.Hint("manaSpell", "Mana is low - use " .. g.manaSpell.spell .. ".", 15)
+  end
+  if g.dots and FC.fight and UnitExists("target") and UnitCanAttack("player", "target") and not UnitIsDead("target") then
+    local t = GetTime()
+    for i = 1, table.getn(g.dots) do
+      local d = g.dots[i]
+      if known(d.spell) then
+        local last = FC.lastSpellSeen[d.spell]
+        if not last then
+          if t - FC.fight.start > 3 then FC.Hint("dot" .. d.spell, "Apply " .. d.spell .. ".", 10) end
+        elseif t - last > d.dur - 1.5 then
+          FC.Hint("dot" .. d.spell, "Refresh " .. d.spell .. ".", 6)
+        end
+      end
+    end
   end
   if g.defensives and UnitHealth("player") / math.max(1, UnitHealthMax("player")) < 0.4 then
     for i = 1, table.getn(g.defensives) do
