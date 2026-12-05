@@ -221,6 +221,20 @@ end
 -- only ever sees that one name). If none are learned the first name is returned (and skipped).
 local function pickAlt(name, unknown)
     if not name:find("|", 1, true) then return name end
+    if not book then book, bookCount = readBook() end
+    if not (bookCount and bookCount > 0) then
+        -- 4.76: spellbook not readable yet (login). The name lookups then answer "known" for every
+        -- spell, so the first name could be one you have not learned (Faerie Fire (Feral)) and a
+        -- castsequence would stop at it for good. Use the basic spell (the last name) until the
+        -- spellbook loads; the addon rebuilds the macro then (WF.watchSpellbook).
+        book = nil
+        local last
+        for alt in (name .. "|"):gmatch("([^|]*)|") do
+            alt = trim(alt)
+            if alt ~= "" then last = alt end
+        end
+        return last or ""
+    end
     local first, missing = nil, {}
     for alt in (name .. "|"):gmatch("([^|]*)|") do
         alt = trim(alt)

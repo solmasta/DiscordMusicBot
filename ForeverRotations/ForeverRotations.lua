@@ -1201,7 +1201,8 @@ local function refreshSlotMacros()
         for _, q in ipairs(WF.allPresets()) do if q.name == name then rot = q end end
         if idx ~= 0 and rot then
             local text = slotMacroText(rot)
-            if text then EditMacro(idx, mname, macroIcon(rot.icon or "", rot.group), text) end
+            local _, _, body = GetMacroInfo(idx)
+            if text and text ~= body then EditMacro(idx, mname, macroIcon(rot.icon or "", rot.group), text) end
         end
     end
 end
@@ -1624,6 +1625,33 @@ function WF.refreshKnown(force)
     if WF.refreshUI then WF.refreshUI() end
 end
 
+-- 4.76 (you: "cat only works when I shapeshift out then back in"): at login the macro can be
+-- written before the spellbook has loaded, when the game's name lookups still answer "known" for
+-- every spell, and on Forever no SPELLS_CHANGED follows when the spellbook arrives; the first one
+-- comes with your first shapeshift. So for a minute after each login the addon looks at the
+-- spellbook every second and rebuilds the macros whenever the number of spells in it changes.
+local watch = CreateFrame("Frame")
+local watchLeft, watchTick, watchCount = 0, 0, nil
+function WF.watchSpellbook()
+    watchLeft, watchTick, watchCount = 60, 0, nil
+    watch:Show()
+end
+watch:SetScript("OnUpdate", function(self, dt)
+    watchTick = watchTick + (dt or 0)
+    if watchTick < 1 then return end
+    watchLeft = watchLeft - watchTick
+    watchTick = 0
+    if watchLeft <= 0 then self:Hide() return end
+    if not WF.supported or not ForeverRotationsDB then return end
+    if WF.invalidateSpellbook then WF.invalidateSpellbook() end
+    local n = WF.spellbookCount and WF.spellbookCount() or 0
+    if n ~= watchCount then
+        watchCount = n
+        WF.refreshKnown(true)
+    end
+end)
+watch:Hide()
+
 local kf = CreateFrame("Frame")
 WF.listen(kf, "SPELLS_CHANGED", "LEARNED_SPELL_IN_TAB", "PLAYER_REGEN_ENABLED")
 kf:SetScript("OnEvent", function(_, event)
@@ -1659,7 +1687,9 @@ f:SetScript("OnEvent", function(_, event, name)
         say("v" .. WF.version .. " loaded. Click the minimap button or type /forever.")
     elseif not WF.supported then
         return
-    elseif event == "PLAYER_ENTERING_WORLD" and ForeverRotationsDB and ForeverRotationsDB.fast
+    end
+    if event == "PLAYER_ENTERING_WORLD" and WF.watchSpellbook then WF.watchSpellbook() end
+    if event == "PLAYER_ENTERING_WORLD" and ForeverRotationsDB and ForeverRotationsDB.fast
         and not InCombatLockdown() then
         -- keep the fast-response game options in place (the game can reset them)
         if GetCVar("SpellQueueWindow") ~= "400" then pcall(SetCVar, "SpellQueueWindow", 400) end

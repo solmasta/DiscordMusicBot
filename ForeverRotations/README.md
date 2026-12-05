@@ -161,7 +161,13 @@ How they were chosen:
   and the charge still goes off. 4.75 fixes "not resetting after a kill": the game resets a
   castsequence on a new target only after the macro has run, so the press that picked the next
   mob still cast the old step (Claw, Faerie Fire) on it. Now the casts need a live enemy and the
-  target line comes after them: after a kill one press only targets, and the next one Rakes. No Prowl opener in the macro.
+  target line comes after them: after a kill one press only targets, and the next one Rakes.
+  4.76 fixes "cat only works after I shapeshift out and back in": at login the macro could be
+  written before the spellbook had loaded, when the game answers "known" for every spell, so it
+  kept Faerie Fire (Feral) you had not learned and the loop stopped at it. Nothing rebuilt it
+  until your first shapeshift. Now, until the spellbook loads, the basic spell is used (Faerie
+  Fire, Rip), and for a minute after each login the addon rebuilds the macros as soon as the
+  spellbook arrives. No Prowl opener in the macro.
 
 ## Prowl bar (Druid)
 

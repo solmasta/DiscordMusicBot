@@ -401,4 +401,32 @@ MOCK.fire("PLAYER_REGEN_ENABLED")
 -- 10. the timer box exists
 check(_G.ForeverRotationsBleeds ~= nil, "timer box (ForeverRotationsBleeds) missing")
 
+-- 11. login before the spellbook has loaded (4.76, you: "cat only works when I shapeshift out then
+-- back in"). Until the spellbook is readable the name lookups answer "known" for every spell, so a
+-- macro written then keeps spells you have not learned (Faerie Fire (Feral)) and the loop stops at
+-- that step for good. No SPELLS_CHANGED comes until you shapeshift. The addon must rebuild by itself.
+if CLASS == "DRUID" and PROFILE == "levelling" then
+    local cat
+    for _, p in ipairs(mine) do if p.name == "Druid - Feral Cat ANYWHERE" then cat = p end end
+    if cat then
+        WF.applyPreset(cat, false, true)
+        local idx = GetMacroIndexByName("WFRotation")
+        local good = WF.plainMacro(cat)
+        check(good and not good:find("(Feral)", 1, true), "levelling Cat macro uses Faerie Fire (Feral): " .. tostring(good))
+        EditMacro(idx, "WFRotation", nil, "/old cat")
+        ForeverRotationsDB.lastText = "/old cat"
+        local saved = MOCK.learned
+        MOCK.learned = {}
+        WF.invalidateSpellbook()
+        MOCK.fire("PLAYER_ENTERING_WORLD", false, true)
+        local _, _, early = GetMacroInfo(idx)
+        MOCK.learned = saved -- the spellbook arrives, without any event
+        if MOCK.update then MOCK.update(30) end
+        local _, _, late = GetMacroInfo(idx)
+        check(late == good, ("login before the spellbook loaded: the Cat macro was not rebuilt without a shapeshift"
+            .. "\n  written at login: %s\n  30 s later: %s\n  wanted: %s"):format(tostring(early), tostring(late), tostring(good)))
+        note("login before the spellbook loaded: Cat macro rebuilt by itself")
+    end
+end
+
 return RESULT

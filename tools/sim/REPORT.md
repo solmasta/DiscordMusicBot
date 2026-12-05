@@ -36,9 +36,9 @@ bear, AoE, 207 characters. no errors
 
 ### Druid - Balance ALL-IN-ONE (no mods)
 balance, Single Target, 181 characters. no errors
-- casts per minute: Starfire 13.0, Wrath 7.0, Insect Swarm 2.0, Moonfire 1.0
-- busy (global cooldown / casting / channelling): 96%
-- uptime: Insect Swarm 23%, Moonfire 20%
+- casts per minute: Starfire 14.0, Wrath 7.0, Insect Swarm 1.0, Moonfire 1.0
+- busy (global cooldown / casting / channelling): 95%
+- uptime: Insect Swarm 20%, Moonfire 20%
 
 ### Druid - Balance AOE
 balance, AoE, 103 characters. no errors
@@ -80,37 +80,37 @@ assassination, AoE, 191 characters. no errors
 
 ### Hunter - Marksmanship ST
 hunter, Single Target, 209 characters. no errors
-- casts per minute: Arcane Shot 9.0, Aimed Shot 9.0, Sniper Shot 4.0, Hunter's Mark 2.0, Rapid Fire 1.0, Serpent Sting 1.0
+- casts per minute: Arcane Shot 9.0, Aimed Shot 9.0, Sniper Shot 5.0, Hunter's Mark 1.0, Rapid Fire 1.0, Serpent Sting 1.0
 - busy (global cooldown / casting / channelling): 86%
 - uptime: Hunter's Mark 100%, Serpent Sting 25%
 
 ### Hunter - Marksmanship AOE
 hunter, AoE, 222 characters. no errors
-- casts per minute: Volley 8.0, Multi-Shot 5.0, Hunter's Mark 2.0, Rapid Fire 1.0
+- casts per minute: Volley 9.0, Multi-Shot 5.0, Hunter's Mark 1.0, Rapid Fire 1.0
 - busy (global cooldown / casting / channelling): 97%
 - uptime: Hunter's Mark 100%
 
 ### Hunter - Beast Mastery ST
 beastmastery, Single Target, 245 characters. no errors
-- casts per minute: Aimed Shot 9.0, Summon Hawk 3.0, Hunter's Mark 2.0, Rapid Fire 1.0, Bestial Wrath 1.0, Serpent Sting 1.0, Arcane Shot 1.0
-- busy (global cooldown / casting / channelling): 63%
+- casts per minute: Aimed Shot 9.0, Summon Hawk 3.0, Hunter's Mark 1.0, Rapid Fire 1.0, Bestial Wrath 1.0, Serpent Sting 1.0, Arcane Shot 1.0
+- busy (global cooldown / casting / channelling): 61%
 - uptime: Hunter's Mark 100%, Serpent Sting 25%
 
 ### Hunter - Beast Mastery AOE
 beastmastery, AoE, 239 characters. no errors
-- casts per minute: Volley 8.0, Multi-Shot 5.0, Hunter's Mark 2.0, Rapid Fire 1.0, Bestial Wrath 1.0
+- casts per minute: Volley 9.0, Multi-Shot 5.0, Hunter's Mark 1.0, Rapid Fire 1.0, Bestial Wrath 1.0
 - busy (global cooldown / casting / channelling): 97%
 - uptime: Hunter's Mark 100%
 
 ### Hunter - Survival ST
 survival, Single Target, 218 characters. no errors
-- casts per minute: Raptor Strike 10.0, Strider Kick 6.0, Immolation Trap 4.0, Summon Hawk 3.0, Hunter's Mark 2.0, Mongoose Bite 2.0, Rapid Fire 1.0
-- busy (global cooldown / casting / channelling): 43%
+- casts per minute: Raptor Strike 10.0, Strider Kick 6.0, Immolation Trap 4.0, Summon Hawk 3.0, Mongoose Bite 2.0, Hunter's Mark 1.0, Rapid Fire 1.0
+- busy (global cooldown / casting / channelling): 41%
 - uptime: Hunter's Mark 100%, Serpent Sting 0%
 
 ### Hunter - Survival AOE
 survival, AoE, 222 characters. no errors
-- casts per minute: Volley 8.0, Multi-Shot 5.0, Hunter's Mark 2.0, Rapid Fire 1.0
+- casts per minute: Volley 9.0, Multi-Shot 5.0, Hunter's Mark 1.0, Rapid Fire 1.0
 - busy (global cooldown / casting / channelling): 97%
 - uptime: Hunter's Mark 100%
 
@@ -182,9 +182,9 @@ arms, AoE, 202 characters. no errors
 
 ### Warlock - Affliction ST
 affliction, Single Target, 224 characters. no errors
-- casts per minute: Wrack 11.0, Bane of Agony 2.0, Amplify Curse 1.0, Corruption 1.0, Siphon Life 1.0
+- casts per minute: Wrack 11.0, Amplify Curse 1.0, Bane of Agony 1.0, Corruption 1.0, Siphon Life 1.0
 - busy (global cooldown / casting / channelling): 98%
-- uptime: Bane of Agony 43%, Corruption 30%, Siphon Life 50%
+- uptime: Bane of Agony 40%, Corruption 30%, Siphon Life 50%
 
 ### Warlock - Affliction HELLFIRE
 affliction, AoE, 29 characters. no errors
@@ -194,7 +194,7 @@ affliction, AoE, 29 characters. no errors
 
 ### Warlock - Demonology FIRE
 demonology, Single Target, 198 characters. no errors
-- casts per minute: Searing Pain 33.0, Bane of Doom 2.0, Immolate 1.0, Corruption 1.0
+- casts per minute: Searing Pain 34.0, Bane of Doom 1.0, Immolate 1.0, Corruption 1.0
 - busy (global cooldown / casting / channelling): 92%
 - uptime: Bane of Doom 100%, Immolate 25%, Corruption 30%
 
@@ -206,14 +206,14 @@ demonology, AoE, 29 characters. no errors
 
 ### Warlock - Destruction ST
 destruction, Single Target, 231 characters. no errors
-- casts per minute: Incinerate 22.0, Shadowburn 4.0, Bane of Doom 2.0, Immolate 1.0, Corruption 1.0, Conflagrate 1.0
+- casts per minute: Incinerate 23.0, Shadowburn 4.0, Bane of Doom 1.0, Immolate 1.0, Corruption 1.0, Conflagrate 1.0
 - busy (global cooldown / casting / channelling): 95%
 - uptime: Bane of Doom 100%, Immolate 25%, Corruption 30%
 
 ### Warlock - Destruction HELLFIRE
 destruction, AoE, 119 characters. no errors
-- casts per minute: Hellfire 4.0, Bane of Havoc 2.0
-- busy (global cooldown / casting / channelling): 99%
+- casts per minute: Hellfire 4.0, Bane of Havoc 1.0
+- busy (global cooldown / casting / channelling): 100%
 - uptime: Bane of Havoc 100%
 
 ### Paladin - Protection ST

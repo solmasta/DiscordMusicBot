@@ -217,6 +217,20 @@ function MOCK.fire(event, ...)
     end
 end
 
+-- time passing: runs every shown frame's OnUpdate, 0.1 s at a time
+function MOCK.update(seconds)
+    for _ = 1, math.floor(seconds / 0.1 + 0.5) do
+        MOCK.time = MOCK.time + 0.1
+        for _, f in ipairs(MOCK.frames) do
+            local s = f.__scripts.OnUpdate
+            if s and f.__shown ~= false then
+                local ok, e = pcall(s, f, 0.1)
+                if not ok then err("OnUpdate: " .. tostring(e)) end
+            end
+        end
+    end
+end
+
 -- ------------------------------------------------------------------ globals
 UIParent = newObj("Frame", "UIParent"); UIParent:SetSize(1920, 1080)
 Minimap = newObj("Frame", "Minimap", UIParent); Minimap:SetSize(140, 140)
