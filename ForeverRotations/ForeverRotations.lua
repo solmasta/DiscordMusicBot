@@ -100,16 +100,27 @@ local PRESETS = {
     --   keeps coming meanwhile.
     --   Prowl switches the main action bar to the Prowl bar: the addon copies its macros from the
     --   Cat bar to the same button there (WF.mirrorProwlBar), so the button keeps working.
+    -- 4.70 (YOUR macro, chosen from the simulator comparison, with Shifting Power on the last line):
+    --   /targetenemy [noharm][dead] (you: "targetenemy is how I like"): picks the nearest enemy
+    --   when you have none or yours died, never changes a live target.
+    --   [noform] Cat Form: a press in caster form (after a heal) shifts you back into Cat Form.
+    --   One loop: Rake, Faerie Fire, Claw x3, Ferocious Bite (4 combo points); it restarts on a
+    --   new target and when combat ends, so it can never stick on a mob. "Ferocious Bite|Rip":
+    --   Rip until Ferocious Bite is learned, so the combo points are always spent. Faerie Fire
+    --   comes once per loop, never before its 6 s cooldown is over (4.67 rule). Shifting Power on
+    --   the last line (its Forever cooldown blocks every line after it). No Prowl, Ravage or Shred.
+    --   Simulator, normal Faerie Fire, 5 min: 41% idle, 72 damage/s (4.69: 40%, 75; your macro
+    --   without Shifting Power: 67%, 59).
     { name = "Druid - Feral Cat ANYWHERE", group = "cat", profile = "Single Target",
-      title = "Feral Cat - Single Target", desc = "Prowl, Ravage, then Shred from behind or Claw from the front, Rake, Rip, Shifting Power, Faerie Fire.",
-      howto = "Cat Form, one target, any position. Start pressing before you reach the target and it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, Rake from the front. Then Shred whenever you are behind and Claw when you are not, Rake kept up, Rip at 5 combo points, Faerie Fire once per front loop (the Feral one once you have it, else the normal one; it lasts 40 s, so it stays up), Shifting Power while you wait for Energy. Nothing in it breaks Prowl before the opener. Both loops start again at Rake when combat ends; if you pull the next mob before combat ends and it only auto-attacks, let combat end (or cast Claw yourself once). On the Cat bar it is copied to the same button of the Prowl bar, so the button still works in Prowl.",
-      speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loops only move on when a spell actually casts.",
-      icon = "Prowl", track = { "Rake", "Rip", "Faerie Fire (Feral)", "Faerie Fire" }, lines = {
+      title = "Feral Cat - Single Target", desc = "Rake, Faerie Fire, Claw x3, Ferocious Bite; Shifting Power for Energy.",
+      howto = "Cat Form, one target, any position. It targets the nearest enemy when you have none (or yours died); keep pressing: Rake, Faerie Fire (the Feral one once you have it, else the normal one), three Claws, Ferocious Bite (Rip until you learn Ferocious Bite), and round again; Shifting Power in combat while you wait for Energy. A press in caster form puts you back in Cat Form. The loop starts again at Rake on a new target and when combat ends. No Prowl opener: Prowl and Ravage yourself if you want one.",
+      speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
+      icon = "Rake", track = { "Rake", "Rip", "Faerie Fire (Feral)", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
-        "/cast [stealth] Ravage",
-        "/castsequence [learned:Shred] reset=combat Rake, Shred, Shred, Rake, Shred, Rip",
-        "/castsequence reset=combat Rake, Claw, Faerie Fire (Feral)()|Faerie Fire, Rake, Claw, Rake, Rip",
-        "/cast [nocombat] !Prowl; Shifting Power",
+        "/startattack",
+        "/cast [noform] Cat Form",
+        "/castsequence reset=target/combat Rake, Faerie Fire (Feral)()|Faerie Fire, Claw, Claw, Claw, Ferocious Bite|Rip",
+        "/cast [combat] Shifting Power",
     } },
     -- AOE (4.56; not from the guide: Cat Form has no AoE ability in Forever, Swipe is Bear only).
     -- YOU press Tab to move to the next enemy; the first press on each new target Rakes it

@@ -1,16 +1,17 @@
 # Forever Rotations simulation
 
-44 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 8 warning(s).
+44 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 9 warning(s).
 
 Spell numbers are Classic approximations (tools/sim/spells.py), not confirmed Forever values.
 
 ### Druid - Feral Cat ANYWHERE
-cat, Single Target, 238 characters. no errors
-- casts per minute: Rake 10.0, Shifting Power 6.6, Claw 5.0, Shred 3.4, Faerie Fire (Feral) 3.0, Rip 3.0, Prowl 1.0, Ravage 0.6
-- busy (global cooldown / casting / channelling): 54%
-- rough estimate (druid only, for comparing rotations): 66 damage/s, 53 threat/s
-- uptime: Rake 91%, Rip 51%, Faerie Fire (Feral) 82%, Faerie Fire 0%
-- Rip combo points: 2 cp x3, 3 cp x2, 5 cp x10
+cat, Single Target, 190 characters. no errors
+- warning: Cat Form never cast: never reached (an earlier line always used the press)
+- casts per minute: Claw 15.0, Shifting Power 8.0, Rake 5.0, Faerie Fire (Feral) 5.0, Ferocious Bite 4.0
+- busy (global cooldown / casting / channelling): 62%
+- rough estimate (druid only, for comparing rotations): 71 damage/s, 59 threat/s
+- uptime: Rake 73%, Rip 0%, Faerie Fire (Feral) 93%, Faerie Fire 0%
+- Ferocious Bite combo points: 4 cp x20
 
 ### Druid - Feral Cat MULTI (Rake spread)
 cat, AoE, 141 characters. no errors
