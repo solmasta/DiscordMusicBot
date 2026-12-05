@@ -479,6 +479,73 @@ local function applyHud()
 end
 
 ---------------------------------------------------------------------------
+-- Minimap button: left-click toggles the HUD, right-click cycles the guide style,
+-- drag to move it around the minimap edge.
+---------------------------------------------------------------------------
+local mmButton = CreateFrame("Button", "ForeverQuestingMinimapButton", Minimap)
+mmButton:SetSize(31, 31)
+mmButton:SetFrameStrata("MEDIUM")
+mmButton:SetFrameLevel(8)
+mmButton:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+mmButton:RegisterForDrag("LeftButton")
+mmButton:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
+
+mmButton.icon = mmButton:CreateTexture(nil, "BACKGROUND")
+mmButton.icon:SetTexture("Interface\\Icons\\INV_Misc_Map_01")
+mmButton.icon:SetSize(20, 20)
+mmButton.icon:SetPoint("CENTER", 0, 1)
+mmButton.border = mmButton:CreateTexture(nil, "OVERLAY")
+mmButton.border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
+mmButton.border:SetSize(54, 54)
+mmButton.border:SetPoint("TOPLEFT")
+
+local function placeMinimapButton()
+    local angle = math.rad(db.minimap.angle or 225)
+    local radius = Minimap:GetWidth() / 2 + 5
+    mmButton:ClearAllPoints()
+    mmButton:SetPoint("CENTER", Minimap, "CENTER", math.cos(angle) * radius, math.sin(angle) * radius)
+end
+
+local function applyMinimapButton()
+    placeMinimapButton()
+    mmButton:SetShown(not db.minimap.hide)
+end
+
+mmButton:SetScript("OnDragStart", function(self)
+    self:SetScript("OnUpdate", function()
+        local mx, my = Minimap:GetCenter()
+        local cx, cy = GetCursorPosition()
+        local scale = Minimap:GetEffectiveScale()
+        db.minimap.angle = math.deg(math.atan2(cy / scale - my, cx / scale - mx))
+        placeMinimapButton()
+    end)
+end)
+mmButton:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
+
+mmButton:SetScript("OnClick", function(_, button)
+    if button == "RightButton" then
+        local order = { arrow = "bar", bar = "both", both = "arrow" }
+        db.style = order[db.style or "both"]
+        applyStyle()
+        say("Guide style: " .. db.style)
+    else
+        db.hud.shown = not db.hud.shown
+        applyHud()
+    end
+end)
+
+mmButton:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+    GameTooltip:AddLine("Forever Questing")
+    GameTooltip:AddLine("Left-click: " .. (db.hud.shown and "hide" or "show") .. " HUD", 1, 1, 1)
+    GameTooltip:AddLine("Right-click: guide style (" .. (db.style or "both") .. ")", 1, 1, 1)
+    GameTooltip:AddLine("Drag: move button", 0.7, 0.7, 0.7)
+    if db.area then GameTooltip:AddLine("Area: " .. db.area, 0.4, 0.8, 1) end
+    GameTooltip:Show()
+end)
+mmButton:SetScript("OnLeave", function() GameTooltip:Hide() end)
+
+---------------------------------------------------------------------------
 -- Slash commands
 ---------------------------------------------------------------------------
 local function usage()
@@ -500,6 +567,7 @@ local function usage()
     print("  /fq area [level N]        list areas for your level;  /fq area <n|name> picks one;  off clears")
     print("  /fq entrance here|<x> <y> save where to start in that area")
     print("  /fq style arrow|bar|both  rotating arrow, compass bar, or both")
+    print("  /fq minimap [show|hide]   toggle the minimap button")
     print("  /fq hud [show|hide|lock|unlock|scale n|alpha n|reset]   the info panel")
     print("  /fq reset                 reset arrow position")
 end
@@ -1120,6 +1188,14 @@ function handlers.style(args)
     say("Guide style: " .. v)
 end
 
+function handlers.minimap(args)
+    local v = args:lower()
+    if v == "show" then db.minimap.hide = false elseif v == "hide" then db.minimap.hide = true
+    else db.minimap.hide = not db.minimap.hide end
+    applyMinimapButton()
+    say("Minimap button " .. (db.minimap.hide and "hidden" or "shown") .. ".")
+end
+
 function handlers.hud(args)
     local c = db.hud
     local cmd, val = args:match("^(%S*)%s*(.-)$")
@@ -1165,6 +1241,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
         db.hints = db.hints or {}
         db.learned = db.learned or {}
         db.entrances = db.entrances or {}
+        db.minimap = db.minimap or { angle = 225, hide = false }
         db.done = db.done or {}
         db.hud = db.hud or {}
         for k, v in pairs({ shown = true, locked = false, scale = 1, alpha = 0.8 }) do
@@ -1179,6 +1256,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
             bar:SetPoint(db.barPos[1], UIParent, db.barPos[2], db.barPos[3], db.barPos[4])
         end
         applyHud()
+        applyMinimapButton()
         say("loaded. Type /fq for commands.")
     elseif not db then
         return
