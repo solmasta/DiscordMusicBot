@@ -7,4 +7,4 @@ Draggable on-screen arrow with distance, quest stops (pickup, objective, turn-in
 the quest is completed or abandoned), and ordered custom routes that auto-advance
 on arrival. Type `/fq` in game for commands.
 
-Untested in-game: please report API errors for your client version.
+The addon learns from your quest log and quest dialogs (giver, turn-in, objective hotspots) and `/fq plan` uses it. Untested in-game: please report API errors for your client version.

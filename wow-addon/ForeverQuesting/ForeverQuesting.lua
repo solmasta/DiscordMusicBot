@@ -193,6 +193,24 @@ local function buildHintText(wp)
         out[#out + 1] = inLog and "Turn in here. Make sure every objective is done first." or "Turn in here."
     end
 
+    local L = db.learned and db.learned[wp.key]
+    if L then
+        if wp.stage == 1 and L.pickup and L.pickup.npc then
+            out[#out + 1] = "Quest giver: " .. L.pickup.npc
+        elseif wp.stage == 3 then
+            local t = L.turnin or L.pickup
+            if t and t.npc then
+                out[#out + 1] = "Turn in to: " .. t.npc .. (L.turnin and "" or " (assumed, same as giver)")
+            end
+        elseif wp.stage == 2 then
+            if #(L.spots or {}) > 0 then
+                out[#out + 1] = string.format("Learned %d spot(s) from your earlier progress.", #L.spots)
+            else
+                out[#out + 1] = "Spot not learned yet: make progress once and I'll remember where."
+            end
+        end
+    end
+
     local kinds = {}
     for _, o in ipairs(objs) do
         out[#out + 1] = (o.done and "|cff55ff55done|r " or "|cffffff55todo|r ") .. o.text
@@ -370,6 +388,8 @@ local function usage()
     print("  /fq clearroute | clear    wipe the route | hide the arrow")
     print("  /fq hint <quest> | <note> save your own tip;  /fq hint <quest> shows hints")
     print("  /fq forget <quest>        remove a quest's saved stops")
+    print("  /fq learned [filter]      what I've learned;  /fq want <quest> queues a learned pickup")
+    print("  /fq auto [on|off]         use learned data for stops automatically;  /fq unlearn <quest>")
     print("  /fq hud [show|hide|lock|unlock|scale n|alpha n|reset]   the info panel")
     print("  /fq reset                 reset arrow position")
 end
@@ -488,6 +508,125 @@ local function questState(title)
     return false, false
 end
 
+---------------------------------------------------------------------------
+-- Learning: remember quest data from your quest log and from play
+--  * quest log scan  -> level, zone, objectives
+--  * quest dialogs   -> giver / turn-in NPC and where they stand
+--  * objective gains -> hotspots where kills/items actually happened
+-- Stored in SavedVariables, so it carries across characters and sessions.
+---------------------------------------------------------------------------
+local MERGE_YARDS = 40
+local MAX_SPOTS = 12
+local snapshot      -- title -> { progress = {...} } from the previous scan
+local pendingGiver  -- set when a quest dialog opens, committed on accept
+
+local function learnedEntry(title)
+    local e = db.learned[title]
+    if not e then e = { spots = {} }; db.learned[title] = e end
+    e.spots = e.spots or {}
+    return e
+end
+
+local function hereMapPos()
+    local map, pos = playerWorldPos()
+    if map then return map, pos.x, pos.y end
+end
+
+local function recordPoint(title, field, npc, map, x, y)
+    if not (title and title ~= "" and map) then return end
+    learnedEntry(title)[field] = { map = map, x = x, y = y, npc = npc }
+end
+
+local function recordSpot(title)
+    local map, x, y = hereMapPos()
+    if not map then return end
+    local e = learnedEntry(title)
+    for _, sp in ipairs(e.spots) do
+        if sp.map == map then
+            local d = legYards(sp, { map = map, x = x, y = y })
+            if d and d <= MERGE_YARDS then
+                sp.x = (sp.x * sp.n + x) / (sp.n + 1)
+                sp.y = (sp.y * sp.n + y) / (sp.n + 1)
+                sp.n = sp.n + 1
+                return
+            end
+        end
+    end
+    if #e.spots >= MAX_SPOTS then
+        table.sort(e.spots, function(a, b) return a.n > b.n end)
+        table.remove(e.spots)
+    end
+    e.spots[#e.spots + 1] = { map = map, x = x, y = y, n = 1 }
+end
+
+-- Read the whole log. With record=true, any objective that gained progress
+-- since the last scan counts as a hotspot at your current position.
+local function scanLog(record)
+    local new, zone = {}, nil
+    for i = 1, GetNumQuestLogEntries() do
+        local title, level, _, isHeader = GetQuestLogTitle(i)
+        if isHeader then
+            zone = title
+        elseif title then
+            local e = learnedEntry(title)
+            e.level, e.zone = level, zone
+            local prog, texts = {}, {}
+            for o = 1, (GetNumQuestLeaderBoards(i) or 0) do
+                local text = GetQuestLogLeaderBoard(o, i)
+                texts[o] = text
+                prog[o] = tonumber(text and text:match("(%d+)%s*/%s*%d+")) or 0
+            end
+            e.objectives = texts
+            local old = snapshot and snapshot[title]
+            if record and old then
+                for o, v in ipairs(prog) do
+                    if v > (old.progress[o] or 0) then recordSpot(title) break end
+                end
+            end
+            new[title] = { progress = prog }
+        end
+    end
+    snapshot = new
+end
+
+local function bestSpot(e)
+    local best
+    for _, sp in ipairs(e.spots or {}) do
+        if not best or sp.n > best.n then best = sp end
+    end
+    return best
+end
+
+local function manualHas(key, stage)
+    for _, w in ipairs(db.stops) do
+        if w.key == key and w.stage == stage then return true end
+    end
+end
+
+-- Manual stops plus stops inferred from what has been learned.
+local function effectiveStops()
+    local out = {}
+    for _, w in ipairs(db.stops) do out[#out + 1] = w end
+    if db.autoStops == false then return out end
+    for title, e in pairs(db.learned) do
+        local inLog, complete = questState(title)
+        if inLog then
+            local spot = bestSpot(e)
+            local hasDo = manualHas(title, 2)
+            if not complete and not hasDo and spot then
+                out[#out + 1] = { map = spot.map, x = spot.x, y = spot.y, stage = 2, key = title, title = title }
+                hasDo = true
+            end
+            local t = e.turnin or e.pickup
+            if t and not manualHas(title, 3) and (complete or hasDo) then
+                out[#out + 1] = { map = t.map, x = t.x, y = t.y, stage = 3, key = title, title = title,
+                                  guess = not e.turnin }
+            end
+        end
+    end
+    return out
+end
+
 local function buildPlan()
     local map, _, me = playerWorldPos()
     if not map then return nil, "Can't determine your position." end
@@ -496,7 +635,7 @@ local function buildPlan()
 
     -- Relevant stops: skip pickups already done and objectives already complete.
     local stops, needs = {}, {}
-    for _, wp in ipairs(db.stops) do
+    for _, wp in ipairs(effectiveStops()) do
         local inLog, complete = questState(wp.key)
         local skip = (wp.stage == 1 and inLog) or (wp.stage == 2 and complete)
         local w, inst = waypointWorldPos(wp)
@@ -507,7 +646,7 @@ local function buildPlan()
             needs[wp.key][wp.stage] = true
         end
     end
-    if #stops == 0 then return nil, "No stops to plan. Add some with /fq stop." end
+    if #stops == 0 then return nil, "No stops to plan yet. Play a quest once (I learn as you go) or add some with /fq stop." end
     for _, st in ipairs(stops) do st.needs = needs[st.key] end
 
     -- Nearest-neighbour among stops whose prerequisites are done.
@@ -575,7 +714,7 @@ function handlers.plan()
         local wp = st.wp
         db.route[i] = {
             map = wp.map, x = wp.x, y = wp.y, questID = wp.questID, key = wp.key, stage = wp.stage,
-            title = string.format("%s: %s", STAGE_NAME[wp.stage], wp.key),
+            title = string.format("%s: %s%s", STAGE_NAME[wp.stage], wp.key, wp.guess and " (assumed)" or ""),
         }
         print(string.format("  %d. %s", i, db.route[i].title))
     end
@@ -647,6 +786,49 @@ function handlers.reset()
     arrow:SetPoint("TOP", UIParent, "TOP", 0, -140)
 end
 
+function handlers.auto(args)
+    local v = args:lower()
+    if v == "on" then db.autoStops = true elseif v == "off" then db.autoStops = false
+    else db.autoStops = not (db.autoStops ~= false) end
+    say("Auto stops from learned data: " .. ((db.autoStops ~= false) and "on" or "off"))
+end
+
+function handlers.learned(args)
+    local n = 0
+    for title, e in pairs(db.learned) do
+        if args == "" or title:lower():find(args:lower(), 1, true) then
+            n = n + 1
+            print(string.format("  %s%s%s  giver: %s  turn-in: %s  spots: %d",
+                title, e.level and (" [" .. e.level .. "]") or "", e.zone and (" - " .. e.zone) or "",
+                e.pickup and e.pickup.npc or "?", e.turnin and e.turnin.npc or "?", #(e.spots or {})))
+        end
+    end
+    if n == 0 then say("Nothing learned yet. Open a quest, or just play with quests in your log.") end
+end
+
+-- /fq want <quest>: queue a learned quest's pickup so /fq plan includes it
+function handlers.want(args)
+    for title, e in pairs(db.learned) do
+        if e.pickup and title:lower():find(args:lower(), 1, true) then
+            local wp = { map = e.pickup.map, x = e.pickup.x, y = e.pickup.y, stage = 1, key = title, title = title }
+            for i = #db.stops, 1, -1 do
+                if db.stops[i].key == title and db.stops[i].stage == 1 then table.remove(db.stops, i) end
+            end
+            table.insert(db.stops, wp)
+            say("Queued pickup for " .. title .. (e.pickup.npc and (" from " .. e.pickup.npc) or "") .. ".")
+            return
+        end
+    end
+    say("No learned pickup location for '" .. args .. "'.")
+end
+
+function handlers.unlearn(args)
+    for title in pairs(db.learned) do
+        if title:lower():find(args:lower(), 1, true) then db.learned[title] = nil end
+    end
+    say("Forgot learned data for matching quests.")
+end
+
 function handlers.hud(args)
     local c = db.hud
     local cmd, val = args:match("^(%S*)%s*(.-)$")
@@ -679,6 +861,10 @@ local f = CreateFrame("Frame")
 f:RegisterEvent("ADDON_LOADED")
 f:RegisterEvent("QUEST_REMOVED")
 f:RegisterEvent("QUEST_LOG_UPDATE")
+f:RegisterEvent("QUEST_DETAIL")
+f:RegisterEvent("QUEST_ACCEPTED")
+f:RegisterEvent("QUEST_COMPLETE")
+f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:SetScript("OnEvent", function(_, event, arg1)
     if event == "ADDON_LOADED" and arg1 == ADDON then
         ForeverQuestingDB = ForeverQuestingDB or {}
@@ -686,6 +872,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
         db.stops = db.stops or {}
         db.route = db.route or {}
         db.hints = db.hints or {}
+        db.learned = db.learned or {}
         db.hud = db.hud or {}
         for k, v in pairs({ shown = true, locked = false, scale = 1, alpha = 0.8 }) do
             if db.hud[k] == nil then db.hud[k] = v end
@@ -696,9 +883,25 @@ f:SetScript("OnEvent", function(_, event, arg1)
         end
         applyHud()
         say("loaded. Type /fq for commands.")
-    elseif event == "QUEST_LOG_UPDATE" and db and active then
-        refreshHint()
-    elseif event == "QUEST_REMOVED" and db then
+    elseif not db then
+        return
+    elseif event == "QUEST_LOG_UPDATE" then
+        scanLog(true)
+        if active then refreshHint() end
+    elseif event == "PLAYER_ENTERING_WORLD" then
+        scanLog(false)
+    elseif event == "QUEST_DETAIL" then
+        local map, x, y = hereMapPos()
+        pendingGiver = { title = GetTitleText(), npc = UnitName("npc"), map = map, x = x, y = y }
+    elseif event == "QUEST_ACCEPTED" then
+        local g = pendingGiver
+        if g and g.title then recordPoint(g.title, "pickup", g.npc, g.map, g.x, g.y) end
+        pendingGiver = nil
+        scanLog(false)
+    elseif event == "QUEST_COMPLETE" then
+        local map, x, y = hereMapPos()
+        recordPoint(GetTitleText(), "turnin", UnitName("npc"), map, x, y)
+    elseif event == "QUEST_REMOVED" then
         -- Quest turned in or abandoned: drop its waypoint.
         for i = #db.stops, 1, -1 do
             if db.stops[i].questID == arg1 then table.remove(db.stops, i) end
