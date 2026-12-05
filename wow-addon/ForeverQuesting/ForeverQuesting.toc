@@ -1,4 +1,4 @@
-## Interface: 11507, 20504, 30403, 40402, 50503
+## Interface: 16001, 11507, 20504, 30403, 40402, 50503
 ## Title: Forever Questing
 ## Notes: Quest waypoints with an on-screen arrow, quest-linked waypoints and custom routes.
 ## Author: solmasta
