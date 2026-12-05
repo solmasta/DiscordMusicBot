@@ -10,6 +10,7 @@ local active        -- currently targeted waypoint {map,x,y,title,questID}
 local routeIndex = 0
 local STAGES = { pickup = 1, ["do"] = 2, turnin = 3 }
 local STAGE_NAME = { "pickup", "do", "turn-in" }
+local updateHudNow  -- set once the HUD exists
 local refreshHint   -- defined below; updates the hint text under the arrow
 
 local function say(msg) print(PREFIX .. msg) end
@@ -228,6 +229,128 @@ end
 
 function refreshHint()
     arrow.hint:SetText(active and buildHintText(active) or "")
+    if db and db.hud then updateHudNow() end
+end
+
+---------------------------------------------------------------------------
+-- HUD: route progress, upcoming stops, distance left, objectives and hints
+---------------------------------------------------------------------------
+local HUD_LINES = 6
+local hud = CreateFrame("Frame", "ForeverQuestingHUD", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+hud:SetSize(300, 60)
+hud:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -40, -220)
+hud:SetMovable(true)
+hud:EnableMouse(true)
+hud:SetClampedToScreen(true)
+hud:RegisterForDrag("LeftButton")
+if hud.SetBackdrop then
+    hud:SetBackdrop({
+        bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
+        edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+        edgeSize = 12, insets = { left = 3, right = 3, top = 3, bottom = 3 },
+    })
+    hud:SetBackdropColor(0, 0, 0, 0.8)
+end
+hud:SetScript("OnDragStart", function(self) if not db.hud.locked then self:StartMoving() end end)
+hud:SetScript("OnDragStop", function(self)
+    self:StopMovingOrSizing()
+    local pt, _, rp, x, y = self:GetPoint()
+    db.hud.pos = { pt, rp, x, y }
+end)
+
+hud.title = hud:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+hud.title:SetPoint("TOPLEFT", 10, -8)
+hud.progress = hud:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+hud.progress:SetPoint("TOPRIGHT", -10, -9)
+hud.lines = {}
+for i = 1, HUD_LINES do
+    local fs = hud:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    fs:SetJustifyH("LEFT")
+    fs:SetWidth(280)
+    fs:SetPoint("TOPLEFT", 10, -10 - i * 14)
+    hud.lines[i] = fs
+end
+hud.hint = hud:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+hud.hint:SetJustifyH("LEFT")
+hud.hint:SetWidth(280)
+hud.hint:SetTextColor(1, 0.9, 0.5)
+
+local function legYards(a, b)
+    local wa, ia = waypointWorldPos(a)
+    local wb, ib = waypointWorldPos(b)
+    if not wa or not wb or ia ~= ib then return nil end
+    return math.sqrt((wa.x - wb.x) ^ 2 + (wa.y - wb.y) ^ 2)
+end
+
+local function fmtYards(y)
+    if not y then return "?" end
+    if y >= 1000 then return string.format("%.1fk yd", y / 1000) end
+    return string.format("%d yd", y)
+end
+
+local function updateHud()
+    if not db or not hud:IsShown() then return end
+    hud.title:SetText("Forever Questing")
+    local lines = {}
+    local route = db.route
+
+    if routeIndex > 0 and route[routeIndex] then
+        -- total yards left: me -> current -> remaining stops
+        local toCur = vectorToWaypoint(route[routeIndex])
+        local left = toCur or 0
+        for i = routeIndex, #route - 1 do left = left + (legYards(route[i], route[i + 1]) or 0) end
+        hud.progress:SetText(string.format("%d/%d  |  %s left", routeIndex, #route, fmtYards(left)))
+
+        local first = math.max(1, math.min(routeIndex, #route - HUD_LINES + 1))
+        for i = first, math.min(#route, first + HUD_LINES - 1) do
+            local wp = route[i]
+            local d
+            if i == routeIndex then d = toCur
+            elseif i > routeIndex then d = legYards(route[i - 1], wp) end
+            local color = i < routeIndex and "|cff777777" or (i == routeIndex and "|cff33ff99>> " or "|cffffffff")
+            lines[#lines + 1] = string.format("%s%d. %s|r%s", color, i, wp.title or "stop",
+                d and ("  |cffaaaaaa" .. fmtYards(d) .. "|r") or "")
+        end
+    elseif active then
+        hud.progress:SetText("single waypoint")
+        lines[1] = "|cff33ff99>> " .. (active.title or "Waypoint") .. "|r  |cffaaaaaa" ..
+            fmtYards((vectorToWaypoint(active))) .. "|r"
+    else
+        hud.progress:SetText("idle")
+        lines[1] = "|cffaaaaaaNo target. /fq plan builds a route from your saved stops.|r"
+    end
+
+    for i = 1, HUD_LINES do hud.lines[i]:SetText(lines[i] or "") end
+
+    local top = -10 - (#lines + 1) * 14 - 2
+    hud.hint:ClearAllPoints()
+    hud.hint:SetPoint("TOPLEFT", 10, top)
+    local hint = active and buildHintText(active) or ""
+    hud.hint:SetText(hint)
+    hud:SetHeight(-top + hud.hint:GetStringHeight() + 12)
+end
+
+hud:SetScript("OnUpdate", function(self, elapsed)
+    self.t = (self.t or 0) + elapsed
+    if self.t < 0.5 then return end
+    self.t = 0
+    updateHud()
+end)
+
+updateHudNow = function() updateHud() end
+
+local function applyHud()
+    local c = db.hud
+    hud:SetScale(c.scale)
+    hud:SetAlpha(c.alpha)
+    hud:SetShown(c.shown)
+    if c.pos then
+        hud:ClearAllPoints()
+        hud:SetPoint(c.pos[1], UIParent, c.pos[2], c.pos[3], c.pos[4])
+    end
+    -- The HUD carries the hint text, so keep the arrow compact when it's shown.
+    arrow.hint:SetShown(not c.shown)
+    updateHud()
 end
 
 ---------------------------------------------------------------------------
@@ -247,6 +370,7 @@ local function usage()
     print("  /fq clearroute | clear    wipe the route | hide the arrow")
     print("  /fq hint <quest> | <note> save your own tip;  /fq hint <quest> shows hints")
     print("  /fq forget <quest>        remove a quest's saved stops")
+    print("  /fq hud [show|hide|lock|unlock|scale n|alpha n|reset]   the info panel")
     print("  /fq reset                 reset arrow position")
 end
 
@@ -523,6 +647,23 @@ function handlers.reset()
     arrow:SetPoint("TOP", UIParent, "TOP", 0, -140)
 end
 
+function handlers.hud(args)
+    local c = db.hud
+    local cmd, val = args:match("^(%S*)%s*(.-)$")
+    cmd = cmd:lower()
+    if cmd == "" then c.shown = not c.shown
+    elseif cmd == "show" then c.shown = true
+    elseif cmd == "hide" then c.shown = false
+    elseif cmd == "lock" then c.locked = true; say("HUD locked.")
+    elseif cmd == "unlock" then c.locked = false; say("HUD unlocked: drag to move.")
+    elseif cmd == "scale" and tonumber(val) then c.scale = math.max(0.5, math.min(2, tonumber(val)))
+    elseif cmd == "alpha" and tonumber(val) then c.alpha = math.max(0.2, math.min(1, tonumber(val)))
+    elseif cmd == "reset" then c.pos = nil; c.scale = 1; c.alpha = 0.8; c.shown = true
+        hud:ClearAllPoints(); hud:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -40, -220)
+    else say("/fq hud [show|hide|lock|unlock|scale <0.5-2>|alpha <0.2-1>|reset]") return end
+    applyHud()
+end
+
 SLASH_FOREVERQUESTING1 = "/fq"
 SLASH_FOREVERQUESTING2 = "/forever"
 SlashCmdList.FOREVERQUESTING = function(msg)
@@ -545,10 +686,15 @@ f:SetScript("OnEvent", function(_, event, arg1)
         db.stops = db.stops or {}
         db.route = db.route or {}
         db.hints = db.hints or {}
+        db.hud = db.hud or {}
+        for k, v in pairs({ shown = true, locked = false, scale = 1, alpha = 0.8 }) do
+            if db.hud[k] == nil then db.hud[k] = v end
+        end
         if db.arrowPos then
             arrow:ClearAllPoints()
             arrow:SetPoint(db.arrowPos[1], UIParent, db.arrowPos[2], db.arrowPos[3], db.arrowPos[4])
         end
+        applyHud()
         say("loaded. Type /fq for commands.")
     elseif event == "QUEST_LOG_UPDATE" and db and active then
         refreshHint()
