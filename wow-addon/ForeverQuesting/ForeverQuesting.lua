@@ -24,8 +24,8 @@ local function playerWorldPos()
 end
 
 local function waypointWorldPos(wp)
-    local _, world = C_Map.GetWorldPosFromMapPos(wp.map, CreateVector2D(wp.x, wp.y))
-    return world
+    local instance, world = C_Map.GetWorldPosFromMapPos(wp.map, CreateVector2D(wp.x, wp.y))
+    return world, instance
 end
 
 -- Returns yards, angle-to-target (radians, 0 = north)
@@ -154,12 +154,15 @@ local function usage()
     say("commands:")
     print("  /fq way <x> <y> [title]   waypoint in current zone (coords 0-100)")
     print("  /fq pin                   waypoint at your current position")
-    print("  /fq quest <name|id> <x> <y>   link a waypoint to a quest, then go there")
-    print("  /fq go <name|id>          head to a quest's saved waypoint")
+    print("  /fq stop <pickup|do|turnin> <quest> <x> <y>   save a quest stop")
+    print("  /fq quest <quest> <x> <y> shortcut for a 'do' stop, then go there")
+    print("  /fq plan                  build the optimal order for all saved stops")
+    print("  /fq go <quest>            head to a quest's saved stop")
     print("  /fq list                  show saved quest waypoints and route")
     print("  /fq add <x> <y> [title]   append a stop to your route")
     print("  /fq route / next / prev   start, advance or rewind the route")
     print("  /fq clearroute | clear    wipe the route | hide the arrow")
+    print("  /fq forget <quest>        remove a quest's saved stops")
     print("  /fq reset                 reset arrow position")
 end
 
@@ -178,36 +181,201 @@ function handlers.pin()
     setActive({ map = map, x = pos.x, y = pos.y, title = "Pinned spot" })
 end
 
+local STAGES = { pickup = 1, ["do"] = 2, turnin = 3 }
+local STAGE_NAME = { "pickup", "do", "turn-in" }
+
+local function addStop(stageName, query, x, y)
+    local stage = STAGES[stageName]
+    if not stage then say("Stage must be pickup, do or turnin.") return end
+    local idx, title, questID = questLogIndexByQuery(query)
+    -- Pickup stops are for quests not yet in the log: use the typed name.
+    if not idx then
+        if stage ~= 1 then say("No quest in your log matches '" .. query .. "'.") return end
+        title = query
+    end
+    local wp = hereWaypoint(tonumber(x), tonumber(y), title)
+    if not wp then return end
+    wp.stage, wp.key, wp.questID = stage, title, questID
+    -- One stop per quest per stage.
+    for i = #db.stops, 1, -1 do
+        if db.stops[i].key == wp.key and db.stops[i].stage == stage then table.remove(db.stops, i) end
+    end
+    table.insert(db.stops, wp)
+    say(string.format("Saved %s stop for %s.", STAGE_NAME[stage], title))
+    return wp
+end
+
+-- /fq quest <quest> <x> <y>  : objective location (stage "do")
 function handlers.quest(args)
     local q, x, y = args:match("^(.-)%s+([%d%.]+)[%s,]+([%d%.]+)$")
     if not q or q == "" then usage() return end
-    local idx, title, questID = questLogIndexByQuery(q)
-    if not idx then say("No quest in your log matches '" .. q .. "'.") return end
-    local wp = hereWaypoint(tonumber(x), tonumber(y), title)
-    if not wp then return end
-    wp.questID = questID
-    db.quests[questID or title] = wp
-    setActive(wp)
+    local wp = addStop("do", q, x, y)
+    if wp then setActive(wp) end
+end
+
+-- /fq stop <pickup|do|turnin> <quest> <x> <y>
+function handlers.stop(args)
+    local st, q, x, y = args:match("^(%S+)%s+(.-)%s+([%d%.]+)[%s,]+([%d%.]+)$")
+    if not st or q == "" then usage() return end
+    addStop(st:lower(), q, x, y)
 end
 
 function handlers.go(args)
-    local idx, title, questID = questLogIndexByQuery(args)
-    local wp = idx and (db.quests[questID or title])
-    if not wp then say("No saved waypoint for that quest. Use /fq quest.") return end
-    setActive(wp)
+    for _, wp in ipairs(db.stops) do
+        if wp.key:lower():find(args:lower(), 1, true) then setActive(wp) return end
+    end
+    say("No saved stop for that quest.")
 end
 
 function handlers.list()
     local any
-    for _, wp in pairs(db.quests) do
+    for _, wp in ipairs(db.stops) do
         any = true
-        print(string.format("  quest: %s  (%.1f, %.1f)", wp.title or "?", wp.x * 100, wp.y * 100))
+        print(string.format("  %s [%s] (%.1f, %.1f)", wp.key, STAGE_NAME[wp.stage], wp.x * 100, wp.y * 100))
     end
     for i, wp in ipairs(db.route) do
         any = true
         print(string.format("  route %d: %s  (%.1f, %.1f)", i, wp.title or "stop", wp.x * 100, wp.y * 100))
     end
     if not any then say("Nothing saved yet.") end
+end
+
+---------------------------------------------------------------------------
+-- Route optimizer
+-- Orders quest stops to minimise travel while keeping, for every quest,
+-- pickup -> objective -> turn-in. Nearest-neighbour start, then 2-opt/or-opt
+-- improvement that rejects any move breaking that ordering.
+---------------------------------------------------------------------------
+local FAR = 1e6  -- cost between different continents/instances
+
+local function dist(a, b)
+    if a.instance ~= b.instance then return FAR end
+    local dx, dy = a.wx - b.wx, a.wy - b.wy
+    return math.sqrt(dx * dx + dy * dy)
+end
+
+local function validOrder(seq)
+    local seen = {}
+    for _, st in ipairs(seq) do
+        for lower = 1, st.stage - 1 do
+            if st.needs[lower] and not seen[st.key .. lower] then return false end
+        end
+        seen[st.key .. st.stage] = true
+    end
+    return true
+end
+
+local function pathLength(start, seq)
+    local total, prev = 0, start
+    for _, st in ipairs(seq) do total = total + dist(prev, st); prev = st end
+    return total
+end
+
+local function questState(title)
+    -- returns inLog, isComplete
+    for i = 1, GetNumQuestLogEntries() do
+        local t, _, _, isHeader, _, isComplete = GetQuestLogTitle(i)
+        if not isHeader and t == title then
+            return true, (isComplete and isComplete ~= 0)
+        end
+    end
+    return false, false
+end
+
+local function buildPlan()
+    local map, _, me = playerWorldPos()
+    if not map then return nil, "Can't determine your position." end
+    local instance = C_Map.GetWorldPosFromMapPos(map, C_Map.GetPlayerMapPosition(map, "player"))
+    local start = { wx = me.x, wy = me.y, instance = instance }
+
+    -- Relevant stops: skip pickups already done and objectives already complete.
+    local stops, needs = {}, {}
+    for _, wp in ipairs(db.stops) do
+        local inLog, complete = questState(wp.key)
+        local skip = (wp.stage == 1 and inLog) or (wp.stage == 2 and complete)
+        local w, inst = waypointWorldPos(wp)
+        if not skip and w then
+            local st = { wp = wp, key = wp.key, stage = wp.stage, wx = w.x, wy = w.y, instance = inst }
+            stops[#stops + 1] = st
+            needs[wp.key] = needs[wp.key] or {}
+            needs[wp.key][wp.stage] = true
+        end
+    end
+    if #stops == 0 then return nil, "No stops to plan. Add some with /fq stop." end
+    for _, st in ipairs(stops) do st.needs = needs[st.key] end
+
+    -- Nearest-neighbour among stops whose prerequisites are done.
+    local seq, done, remaining = {}, {}, {}
+    for _, st in ipairs(stops) do remaining[#remaining + 1] = st end
+    local cur = start
+    while #remaining > 0 do
+        local best, bestI, bestD
+        for i, st in ipairs(remaining) do
+            local ready = true
+            for lower = 1, st.stage - 1 do
+                if st.needs[lower] and not done[st.key .. lower] then ready = false break end
+            end
+            if ready then
+                local d = dist(cur, st)
+                if not bestD or d < bestD then best, bestI, bestD = st, i, d end
+            end
+        end
+        table.remove(remaining, bestI)
+        seq[#seq + 1] = best
+        done[best.key .. best.stage] = true
+        cur = best
+    end
+
+    -- Local search: 2-opt reversals and single-stop relocations.
+    local improved = true
+    local passes = 0
+    while improved and passes < 50 do
+        improved, passes = false, passes + 1
+        local len = pathLength(start, seq)
+        for i = 1, #seq - 1 do
+            for j = i + 1, #seq do
+                local trial = {}
+                for k = 1, i - 1 do trial[#trial + 1] = seq[k] end
+                for k = j, i, -1 do trial[#trial + 1] = seq[k] end
+                for k = j + 1, #seq do trial[#trial + 1] = seq[k] end
+                if validOrder(trial) then
+                    local l = pathLength(start, trial)
+                    if l < len - 0.01 then seq, len, improved = trial, l, true end
+                end
+            end
+        end
+        for i = 1, #seq do
+            for j = 1, #seq do
+                if i ~= j then
+                    local trial = {}
+                    for k = 1, #seq do if k ~= i then trial[#trial + 1] = seq[k] end end
+                    table.insert(trial, j, seq[i])
+                    if validOrder(trial) then
+                        local l = pathLength(start, trial)
+                        if l < len - 0.01 then seq, len, improved = trial, l, true end
+                    end
+                end
+            end
+        end
+    end
+    return seq, pathLength(start, seq)
+end
+
+function handlers.plan()
+    local seq, info = buildPlan()
+    if not seq then say(info) return end
+    db.route = {}
+    for i, st in ipairs(seq) do
+        local wp = st.wp
+        db.route[i] = {
+            map = wp.map, x = wp.x, y = wp.y, questID = wp.questID, key = wp.key, stage = wp.stage,
+            title = string.format("%s: %s", STAGE_NAME[wp.stage], wp.key),
+        }
+        print(string.format("  %d. %s", i, db.route[i].title))
+    end
+    local dist = info >= FAR and "multiple continents" or string.format("~%d yards", info)
+    say(string.format("Planned %d stops, %s. Starting route.", #seq, dist))
+    handlers.route()
 end
 
 function handlers.add(args)
@@ -230,6 +398,13 @@ function handlers.next() if not nextInRoute() then say("No more stops.") end end
 function handlers.prev()
     routeIndex = math.max(0, routeIndex - 2)
     if not nextInRoute() then say("No route.") end
+end
+
+function handlers.forget(args)
+    for i = #db.stops, 1, -1 do
+        if db.stops[i].key:lower():find(args:lower(), 1, true) then table.remove(db.stops, i) end
+    end
+    say("Removed matching stops.")
 end
 
 function handlers.clearroute() db.route = {}; routeIndex = 0; clearActive(); say("Route cleared.") end
@@ -259,7 +434,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
     if event == "ADDON_LOADED" and arg1 == ADDON then
         ForeverQuestingDB = ForeverQuestingDB or {}
         db = ForeverQuestingDB
-        db.quests = db.quests or {}
+        db.stops = db.stops or {}
         db.route = db.route or {}
         if db.arrowPos then
             arrow:ClearAllPoints()
@@ -268,7 +443,9 @@ f:SetScript("OnEvent", function(_, event, arg1)
         say("loaded. Type /fq for commands.")
     elseif event == "QUEST_REMOVED" and db then
         -- Quest turned in or abandoned: drop its waypoint.
-        db.quests[arg1] = nil
+        for i = #db.stops, 1, -1 do
+            if db.stops[i].questID == arg1 then table.remove(db.stops, i) end
+        end
         if active and active.questID == arg1 then clearActive() end
     end
 end)
