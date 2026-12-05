@@ -153,8 +153,12 @@ How they were chosen:
   server refuses it, and nothing after it runs on that press (that is what made 4.65 do only
   Attack and Faerie Fire). Shifting Power behaves the same, so it is the last line. 4.71 mimics
   your ZappaMacroEngine sequence (Feral Charge step, then the loop, with auto target) in one macro:
-  Feral Charge out of combat as the opener (from 8-25 yards; in melee range the game skips it),
-  so it can never hold up the loop while it cools down. No Prowl opener in the macro.
+  Feral Charge out of combat as the opener (from 8-25 yards; in melee range the game skips it).
+  4.72 moves it to the last cast line ("[nocombat] Feral Charge; Shifting Power"), after the
+  loop: a refused charge (too close, cooling down) spends the press like Faerie Fire, and in 4.71
+  it came before the attacks, so a press could end with only the target picked. Out of range
+  Rake fails in the game itself and the press goes on to the charge; /startattack is the very
+  last line. No Prowl opener in the macro.
 
 ## Prowl bar (Druid)
 

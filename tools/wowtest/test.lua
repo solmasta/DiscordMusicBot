@@ -50,10 +50,13 @@ for _, p in ipairs(mine) do
     check(WF.plainMacro(p) ~= nil, p.name .. ": needs the /click step button (not a plain macro)")
     -- 4.67: Faerie Fire and Shifting Power have Forever cooldowns the game client does not know:
     -- during the cooldown the cast is sent, refused by the server, and no later line of the macro
-    -- runs on that press. As a /cast line they may only be the last line (inside a loop is fine).
+    -- runs on that press. As a /cast line no other cast may come after them (inside a loop is fine).
+    -- Feral Charge too (4.72: a refused charge before the attacks left only the target).
     for li, line in ipairs(p.lines or {}) do
-        if line:match("^/cast ") and (line:find("Faerie Fire", 1, true) or line:find("Shifting Power", 1, true))
-                and li < #p.lines then
+        local castAfter = false
+        for lj = li + 1, #p.lines do if p.lines[lj]:match("^/cast") then castAfter = true end end
+        if line:match("^/cast ") and (line:find("Faerie Fire", 1, true) or line:find("Shifting Power", 1, true)
+                or line:find("Feral Charge", 1, true)) and castAfter then
             check(false, p.name .. ": '" .. line .. "' blocks the lines after it while on cooldown")
         end
     end
