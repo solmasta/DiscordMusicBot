@@ -16,10 +16,10 @@ Every rotation in four scenarios (see tools/sim/allclasses.py). FAIL = an ERROR,
 - **no refresh at max stacks** ok: Claw 17, Faerie Fire (Feral) 9, Shifting Power 7, Rake 5, Rip 4; uptime Rake 63%, Rip 67%, Faerie Fire (Feral) 98%, Faerie Fire 0%
 
 ### Druid - Bear Tank ALL-IN-ONE (no mods)
-- **max level** ok: Maul 20, Primal Bite 10, Faerie Fire (Feral) 9, Lacerate 6, Swipe 5, Enrage 1, Demoralizing Roar 1; uptime Lacerate 91%, Demoralizing Roar 50%, Faerie Fire (Feral) 95%, Faerie Fire 0%
-- **fresh pull** ok: Faerie Fire (Feral) 10, Primal Bite 8, Maul 7, Lacerate 2, Enrage 1, Demoralizing Roar 1, Swipe 1; uptime Lacerate 50%, Demoralizing Roar 50%, Faerie Fire (Feral) 98%, Faerie Fire 0%
+- **max level** ok: Primal Bite 10, Faerie Fire (Feral) 9, Lacerate 9, Swipe 8, Enrage 1, Demoralizing Roar 1; uptime Lacerate 92%, Demoralizing Roar 50%, Faerie Fire (Feral) 95%, Faerie Fire 0%
+- **fresh pull** ok: Primal Bite 9, Faerie Fire (Feral) 9, Lacerate 4, Swipe 4, Enrage 1, Demoralizing Roar 1; uptime Lacerate 91%, Demoralizing Roar 50%, Faerie Fire (Feral) 98%, Faerie Fire 0%
 - **levelling** ok (missing Primal Bite, Lacerate, Enrage, Faerie Fire (Feral)(), Faerie Fire (Feral)): Maul 11, Faerie Fire 10, Demoralizing Roar 1; uptime Lacerate 0%, Demoralizing Roar 50%, Faerie Fire (Feral) 0%, Faerie Fire 100%
-- **no refresh at max stacks** ok: Maul 21, Primal Bite 10, Faerie Fire (Feral) 9, Lacerate 5, Swipe 5, Enrage 1, Demoralizing Roar 1; uptime Lacerate 91%, Demoralizing Roar 50%, Faerie Fire (Feral) 95%, Faerie Fire 0%
+- **no refresh at max stacks** ok: Primal Bite 10, Swipe 10, Faerie Fire (Feral) 9, Lacerate 7, Enrage 1, Demoralizing Roar 1; uptime Lacerate 87%, Demoralizing Roar 50%, Faerie Fire (Feral) 95%, Faerie Fire 0%
 
 ### Druid - Bear Tank AOE
 - **max level** ok: Swipe 18, Primal Bite 10, Lacerate 6, Demoralizing Roar 3, Enrage 1; uptime Lacerate 95%, Demoralizing Roar 98%

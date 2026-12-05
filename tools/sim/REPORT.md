@@ -22,10 +22,10 @@ cat, AoE, 155 characters. no errors
 
 ### Druid - Bear Tank ALL-IN-ONE (no mods)
 bear, Single Target, 241 characters. no errors
-- casts per minute: Maul 10.0, Faerie Fire (Feral) 9.0, Primal Bite 8.0, Enrage 1.0, Demoralizing Roar 1.0, Lacerate 1.0, Swipe 1.0
-- busy (global cooldown / casting / channelling): 48%
-- rough estimate (druid only, for comparing rotations): 62 damage/s, 124 threat/s
-- uptime: Lacerate 25%, Demoralizing Roar 50%, Faerie Fire (Feral) 98%, Faerie Fire 0%
+- casts per minute: Faerie Fire (Feral) 9.0, Primal Bite 8.0, Lacerate 6.0, Swipe 5.0, Enrage 1.0, Demoralizing Roar 1.0
+- busy (global cooldown / casting / channelling): 71%
+- rough estimate (druid only, for comparing rotations): 65 damage/s, 131 threat/s
+- uptime: Lacerate 92%, Demoralizing Roar 50%, Faerie Fire (Feral) 95%, Faerie Fire 0%
 
 ### Druid - Bear Tank AOE
 bear, AoE, 207 characters. no errors

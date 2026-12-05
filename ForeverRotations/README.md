@@ -43,7 +43,7 @@ Every rotation uses only abilities from the Forever class guides.
 | Spec | Single Target | AoE |
 |---|---|---|
 | **Feral Cat (Druid)** | Prowl, Ravage, then Shred from behind or Claw from the front, Rake, Rip, Shifting Power, Faerie Fire. | Rakes each new target you Tab to, then Claw and Rip, Faerie Fire every 6 s. Never changes target itself. |
-| **Bear Tank (Druid)** | Maul every swing, Primal Bite, Lacerate, Swipe, Demoralizing Roar, Faerie Fire. | Primal Bite, Demoralizing Roar, Lacerate + 3 Swipes, twice. |
+| **Bear Tank (Druid)** | Primal Bite, Lacerate, Swipe, Demoralizing Roar, Faerie Fire; Maul until you learn Lacerate. | Primal Bite, Demoralizing Roar, Lacerate + 3 Swipes, twice. |
 | **Balance (Druid)** | Insect Swarm and Moonfire kept up; Wrath, Starfire, Starfire. | Hurricane at your cursor. 5+ enemies or trash. |
 | **Combat Rogue** | Shank on cooldown; Sinister Strike, SnD, Eviscerate. | Blade Flurry on cooldown + the single-target loop. |
 | **Assassination Rogue** | Shank on cooldown; Mutilate, SnD, Eviscerate. | The single-target loop + Fan of Knives with spare Energy. |
@@ -69,7 +69,7 @@ How to use each rotation (the window shows the same text under **How to use** wh
 
 - **Feral Cat - Single Target:** Cat Form, one target, any position. Start pressing before you reach the target and it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, Rake from the front. Then Shred whenever you are behind and Claw when you are not, Rake kept up, Rip at 5 combo points, Faerie Fire every 6 s in combat (the Feral one once you have it, else the normal one), Shifting Power while you wait for Energy. Nothing in it breaks Prowl before the opener. On the Cat bar it is copied to the same button of the Prowl bar, so the button still works in Prowl.
 - **Feral Cat - AoE:** Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips. Faerie Fire every 6 s in combat (the Feral one once you have it, else the normal one), Shifting Power while you wait for Energy. It never changes your target by itself (it only picks one when you have none or yours died).
-- **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar on each new target, Faerie Fire every 6 s (the Feral one once you have it, else the normal one), Lacerate and Swipe in turn, Maul on every swing, Swipe with spare Rage. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.
+- **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar on each new target, Faerie Fire every 6 s (the Feral one once you have it, else the normal one), Lacerate and Swipe in turn, Swipe with spare Rage, and Maul on every swing until you learn Lacerate. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.
 - **Bear Tank - AoE:** Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack, then Lacerate and three Swipes twice, then Demoralizing Roar again (about every 15-20 seconds). Growl or Challenging Roar yourself when a mob runs at someone else.
 - **Balance - Single Target:** Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps Insect Swarm and Moonfire up (recast every 12 seconds) and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.
 - **Balance - AoE:** 5+ enemies or trash. Point your mouse at the pack and press: Hurricane lands there, and Wrath on your target while Hurricane is on cooldown. Pressing again while it channels does nothing, so it won't cancel itself.
@@ -166,9 +166,10 @@ form and in Prowl, whatever bar is showing.
   Bear ability). You press Tab; the first press on each new target Rakes it (the loop restarts on a
   target change), so a pack ends up with Rake on every mob. It never changes target by itself.
 - **Bear Tank:** the tank guide's priorities, plus its debuffs (Demoralizing Roar, Faerie Fire) and
-  the Enrage opener. Maul is always the last thing a press tries, so Primal Bite, Lacerate, Swipe
-  and Demoralizing Roar get the Rage first and Maul takes what is left (a macro cannot read Rage).
-  The AoE rotation has no Maul.
+  the Enrage opener. Maul only until you learn Lacerate: Maul is off the global cooldown and was
+  queued whenever a press hit the global cooldown, so it took the Rage Lacerate and Swipe needed
+  (simulator: 45% busy without the change, 70% with it, more damage and threat). The AoE rotation
+  has no Maul once Swipe is learned.
 - **Balance:** the Balance guide's cycle; both DoTs are refreshed every 8 casts. A missed Wrath
   (no Eclipse charges) cannot be seen by a macro. The AoE rotation needs a client that supports
   casting at the cursor, and it will not re-cast while Hurricane is already channelling.

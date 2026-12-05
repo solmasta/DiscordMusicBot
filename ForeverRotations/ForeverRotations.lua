@@ -143,6 +143,10 @@ local PRESETS = {
     -- every 40 s, then one loop: Demoralizing Roar, then Lacerate, Swipe, Maul three times. The loop
     -- only moves on when a spell casts, so it waits for Rage by itself; spells you have not learned
     -- are taken out of the loop (at a low level: Demoralizing Roar, Swipe, Maul, Swipe, Maul...).
+    -- 4.65: Maul only until Lacerate is learned (you: reduce idle time). Maul is off the global
+    --   cooldown and took the Rage first (it is queued whenever the press hits the global
+    --   cooldown), so Lacerate and Swipe seldom cast: simulator 45% busy, 60 dps, 104 threat/s;
+    --   without Maul 70% busy, 72 dps, 130 threat/s. Before Lacerate, Maul still beats Swipe.
     -- 4.38: Maul is queued on every swing until you learn Primal Bite (levelling bears have little
     -- else, and nothing to save Rage for); once Primal Bite is learned the line is removed, as the
     -- guide says (Max Threat keeps Maul). Enrage before the pull is left out of this one to fit
@@ -157,8 +161,8 @@ local PRESETS = {
     -- Lacerate was at 5 stacks while AoE (Lacerate + Swipe) kept going. When Lacerate can be cast it
     -- uses the global cooldown and Swipe is skipped, so nothing changes. Maul until Swipe is learned.
     { name = "Druid - Bear Tank ALL-IN-ONE (no mods)", group = "bear", profile = "Single Target",
-      title = "Bear Tank - Single Target", desc = "Maul every swing, Primal Bite, Lacerate, Swipe, Demoralizing Roar, Faerie Fire.",
-      howto = "Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar on each new target, Faerie Fire every 6 s (the Feral one once you have it, else the normal one), Lacerate and Swipe in turn, Maul on every swing, Swipe with spare Rage. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.",
+      title = "Bear Tank - Single Target", desc = "Primal Bite, Lacerate, Swipe, Demoralizing Roar, Faerie Fire; Maul until you learn Lacerate.",
+      howto = "Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar on each new target, Faerie Fire every 6 s (the Feral one once you have it, else the normal one), Lacerate and Swipe in turn, Swipe with spare Rage, and Maul on every swing until you learn Lacerate. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Bear Form", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
@@ -168,7 +172,7 @@ local PRESETS = {
         "/castsequence reset=combat/target Demoralizing Roar, null",
         "/cast Faerie Fire (Feral)()|Faerie Fire",
         "/castsequence reset=combat/target Lacerate, Swipe",
-        "/cast Maul",
+        "/cast [unlearned:Lacerate] Maul",
         "/cast Swipe",
     } },
     -- AoE: Enrage before the pull, Primal Bite on cooldown, Demoralizing Roar (hits the whole pack)
