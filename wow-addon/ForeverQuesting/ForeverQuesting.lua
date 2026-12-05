@@ -69,8 +69,8 @@ local function playerWorldPos()
     if not map then return end
     local pos = C_Map.GetPlayerMapPosition(map, "player")
     if not pos then return end
-    local _, world = C_Map.GetWorldPosFromMapPos(map, pos)
-    return map, pos, world
+    local inst, world = C_Map.GetWorldPosFromMapPos(map, pos)
+    return map, pos, world, inst
 end
 
 local function waypointWorldPos(wp)
@@ -78,11 +78,16 @@ local function waypointWorldPos(wp)
     return world, instance
 end
 
--- Returns yards, angle-to-target (radians, 0 = north)
+-- Returns yards, bearing (radians clockwise from north). When there is no
+-- usable direction it returns nil, nil, reason so the HUD can say why.
 local function vectorToWaypoint(wp)
-    local _, _, me = playerWorldPos()
-    local target = waypointWorldPos(wp)
-    if not me or not target then return end
+    local _, _, me, myInstance = playerWorldPos()
+    if not me then return nil, nil, "No position here (indoors or in an instance)." end
+    local target, targetInstance = waypointWorldPos(wp)
+    if not target then return nil, nil, "That destination has no known position." end
+    if myInstance and targetInstance and myInstance ~= targetInstance then
+        return nil, nil, "Different continent: use a boat, zeppelin, portal or flight path."
+    end
     -- World coords: x grows north, y grows west.
     local dx, dy = target.x - me.x, target.y - me.y
     return math.sqrt(dx * dx + dy * dy), math.atan2(-dy, dx)
@@ -193,7 +198,7 @@ bar.markText:SetPoint("BOTTOM", bar.mark, "TOP", 0, 1)
 
 local function normAngle(a) return (a + math.pi) % (2 * math.pi) - math.pi end
 
-local function updateBar(rel, yards)
+local function updateBar(rel, yards, note)
     if not bar:IsShown() then return end
     local face = GetPlayerFacing() or 0
     for i = 0, 23 do
@@ -207,7 +212,15 @@ local function updateBar(rel, yards)
             obj:Hide()
         end
     end
-    if not rel then bar.mark:Hide(); bar.markText:SetText("") return end
+    if not rel then
+        bar.mark:Hide()
+        bar.markText:ClearAllPoints()
+        bar.markText:SetPoint("CENTER", bar, "CENTER", 0, 0)
+        bar.markText:SetText(note or "")
+        return
+    end
+    bar.markText:ClearAllPoints()
+    bar.markText:SetPoint("BOTTOM", bar.mark, "TOP", 0, 1)
     local r = normAngle(rel)
     local off = math.abs(r) > math.pi / 2
     local x = math.max(-1, math.min(1, r / (math.pi / 2))) * BAR_HALF
@@ -253,6 +266,7 @@ local function nextInRoute()
     active = route[routeIndex]
     arrow:Show()
     refreshHint()
+    if FQ_ShowHud then FQ_ShowHud() end
     return true
 end
 
@@ -260,10 +274,12 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     self.t = (self.t or 0) + elapsed
     if self.t < 0.03 or not active then return end
     self.t = 0
-    local yards, bearing = vectorToWaypoint(active)
+    local yards, bearing, why = vectorToWaypoint(active)
     if not yards then
-        self.dist:SetText("no path (other zone?)")
-        updateBar(nil)
+        self.title:SetText(active.title or "Waypoint")
+        self.dist:SetText(why or "No direction available")
+        self.tex:SetVertexColor(1, 0.6, 0.3)
+        updateBar(nil, nil, why and (why:find("continent") and "other continent" or "no position") or "")
         return
     end
     -- bearing is clockwise from north; GetPlayerFacing is counter-clockwise from north,
@@ -303,6 +319,7 @@ local function setActive(wp)
     active = wp
     arrow:Show()
     refreshHint()
+    if FQ_ShowHud then FQ_ShowHud() end
     say(string.format("Heading to %s (%.1f, %.1f)", wp.title or "waypoint", wp.x * 100, wp.y * 100))
 end
 
@@ -494,7 +511,7 @@ local function updateHud()
             fmtYards((vectorToWaypoint(active))) .. "|r"
     else
         hud.progress:SetText("idle")
-        lines[1] = "|cffaaaaaaNo target. /fq plan builds a route from your saved stops.|r"
+        lines[1] = "|cffaaaaaaNo destination. Open the guide, set a map pin, or use /way x y.|r"
     end
 
     for i = 1, HUD_LINES do hud.lines[i]:SetText(lines[i] or "") end
@@ -503,6 +520,10 @@ local function updateHud()
     hud.hint:ClearAllPoints()
     hud.hint:SetPoint("TOPLEFT", 10, top)
     local hint = active and buildHintText(active) or ""
+    if active then
+        local y, _, why = vectorToWaypoint(active)
+        if not y and why then hint = "|cffff9966" .. why .. "|r" .. (hint ~= "" and ("\n" .. hint) or "") end
+    end
     hud.hint:SetText(hint)
     hud:SetHeight(-top + hud.hint:GetStringHeight() + 12)
 end
@@ -515,6 +536,14 @@ hud:SetScript("OnUpdate", function(self, elapsed)
 end)
 
 updateHudNow = function() updateHud() end
+
+-- Whenever there is a destination, make sure the HUD is up (unless turned off in settings).
+function FQ_ShowHud()
+    if db and db.autoHud ~= false and not db.hud.shown then
+        db.hud.shown = true
+        applyHud()
+    end
+end
 
 local function applyHud()
     local c = db.hud
@@ -620,6 +649,7 @@ local function usage()
     print("  /fq entrance here|<x> <y> save where to start in that area")
     print("  /fq style arrow|bar|both  rotating arrow, compass bar, or both")
     print("  /fq minimap [show|hide]   toggle the minimap button")
+    print("  /way [zone] x y [name]    guide to any spot;  /fq goto opens the waypoint window")
     print("  /fq options               open the settings panel (also: shift-click the minimap button)")
     print("  /fq hud [show|hide|lock|unlock|scale n|alpha n|reset]   the info panel")
     print("  /fq reset                 reset arrow position")
@@ -1387,6 +1417,7 @@ local function yd(v) return v .. " yd" end
 -- HUD
 optHeader("HUD")
 optCheck("Show HUD", function() return db.hud.shown end, function(v) db.hud.shown = v; applyHud() end)
+optCheck("Open the HUD automatically when I have a destination", function() return db.autoHud ~= false end, function(v) db.autoHud = v end)
 optCheck("Lock HUD and compass bar (no dragging)", function() return db.hud.locked end, function(v) db.hud.locked = v end)
 optSlider("Scale", 0.5, 2, 0.1, function() return db.hud.scale end, function(v) db.hud.scale = v; applyHud() end, function(v) return string.format("%.1f", v) end)
 optSlider("Opacity", 0.2, 1, 0.1, function() return db.hud.alpha end, function(v) db.hud.alpha = v; applyHud() end, pct)
@@ -1834,6 +1865,202 @@ function handlers.guide() FQ_ToggleGuide() end
 function handlers.pick() FQ_OpenPicker() end
 function handlers.help() usage() end
 
+---------------------------------------------------------------------------
+-- Go anywhere: /way, a waypoint window, saved waypoints, map pins and the
+-- tracked quest all become HUD destinations.
+---------------------------------------------------------------------------
+local mapNames
+local function findMapByName(name)
+    if not (C_Map and C_Map.GetMapInfo) then return end
+    if not mapNames then
+        mapNames = {}
+        for id = 1, 2500 do
+            local ok, info = pcall(C_Map.GetMapInfo, id)
+            if ok and info and info.name and info.name ~= "" then
+                local key = info.name:lower()
+                local prev = mapNames[key]
+                if not prev or (info.mapType == 3 and prev.t ~= 3) then mapNames[key] = { id = id, t = info.mapType } end
+            end
+        end
+    end
+    name = name:lower():gsub("^%s+", ""):gsub("%s+$", "")
+    local hit = mapNames[name]
+    if hit then return hit.id end
+    for k, v in pairs(mapNames) do
+        if k:find(name, 1, true) then return v.id end
+    end
+end
+
+local function mapName(id)
+    local info = C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(id)
+    return info and info.name or "?"
+end
+
+-- "[zone] x y [name]" -> waypoint table, or nil + message
+local function parseDestination(args)
+    local zone, x, y, title = args:match("^(.-)%s*([%d%.]+)[%s,]+([%d%.]+)%s*(.*)$")
+    if not x then return nil, "Use: /way [zone] x y [name]   e.g. /way Stranglethorn Vale 32 27 Booty Bay" end
+    local map
+    if zone ~= "" then
+        map = findMapByName(zone)
+        if not map then return nil, "I couldn't find a zone called '" .. zone .. "'." end
+    else
+        map = C_Map.GetBestMapForUnit("player")
+    end
+    if not map then return nil, "I can't tell which zone you're in. Add the zone name." end
+    x, y = tonumber(x), tonumber(y)
+    if x > 1 or y > 1 then x, y = x / 100, y / 100 end
+    return { map = map, x = x, y = y, title = title ~= "" and title or "Waypoint" }
+end
+
+local function goTo(args)
+    local wp, err = parseDestination(args)
+    if not wp then say(err) return end
+    setActive(wp)
+    return wp
+end
+
+SLASH_FQWAY1 = "/way"
+SlashCmdList.FQWAY = function(msg) goTo(msg or "") end
+
+-- Blizzard's own map pin and tracked quest: follow them when the player sets one.
+function FQ_AdoptMapPin()
+    if C_Map and C_Map.HasUserWaypoint and C_Map.HasUserWaypoint() then
+        local pt = C_Map.GetUserWaypoint and C_Map.GetUserWaypoint()
+        if pt and pt.uiMapID and pt.position then
+            setActive({ map = pt.uiMapID, x = pt.position.x, y = pt.position.y, title = "Map pin", mappin = true })
+        end
+    elseif active and active.mappin then
+        clearActive()
+    end
+end
+
+function FQ_AdoptSuperTracked()
+    if not (C_SuperTrack and C_SuperTrack.GetSuperTrackedQuestID) then return end
+    local qid = C_SuperTrack.GetSuperTrackedQuestID()
+    if not qid or qid == 0 then return end
+    local map, x, y = gameQuestPos(qid)
+    if not map then return end
+    local title = (QL and QL.GetTitleForQuestID and QL.GetTitleForQuestID(qid)) or ("Quest " .. qid)
+    setActive({ map = map, x = x, y = y, title = title })
+end
+
+-- Waypoint window
+local wpPanel = makePanel("ForeverQuestingWaypoints", 340, 410)
+wpPanel:SetPoint("CENTER", 120, 0)
+wpPanel:SetFrameStrata("DIALOG")
+local wpTitle = mkText(wpPanel, "GameFontNormalLarge", 300)
+wpTitle:SetPoint("TOPLEFT", 14, -14)
+wpTitle:SetText("Go to a waypoint")
+
+local function mkLabel(text, x, y)
+    local fs = mkText(wpPanel, "GameFontNormalSmall")
+    fs:SetPoint("TOPLEFT", x, y)
+    fs:SetText(text)
+end
+local function mkEdit(w, x, y, letters)
+    local e = CreateFrame("EditBox", nil, wpPanel, "InputBoxTemplate")
+    e:SetSize(w, 20)
+    e:SetPoint("TOPLEFT", x, y)
+    e:SetAutoFocus(false)
+    e:SetMaxLetters(letters or 40)
+    e:SetScript("OnEscapePressed", e.ClearFocus)
+    e:SetScript("OnEnterPressed", e.ClearFocus)
+    return e
+end
+mkLabel("Zone (blank = the zone you're in)", 16, -44)
+local zoneBox = mkEdit(300, 20, -60, 60)
+mkLabel("X", 16, -86)
+mkLabel("Y", 86, -86)
+mkLabel("Name (optional)", 156, -86)
+local xBox = mkEdit(55, 20, -102, 6)
+local yBox = mkEdit(55, 90, -102, 6)
+local nameBox = mkEdit(150, 162, -102, 30)
+
+local function boxesToArgs()
+    local z = zoneBox:GetText() or ""
+    return string.format("%s %s %s %s", z, xBox:GetText() or "", yBox:GetText() or "", nameBox:GetText() or "")
+end
+
+local goBtn = mkButton(wpPanel, "Go there", 90)
+goBtn:SetPoint("TOPLEFT", 16, -132)
+local saveBtn = mkButton(wpPanel, "Save", 70)
+saveBtn:SetPoint("LEFT", goBtn, "RIGHT", 6, 0)
+local hereBtn = mkButton(wpPanel, "Pin here", 80)
+hereBtn:SetPoint("LEFT", saveBtn, "RIGHT", 6, 0)
+
+local wpNote = mkText(wpPanel, "GameFontDisableSmall", 308)
+wpNote:SetPoint("TOPLEFT", 16, -160)
+wpNote:SetText("Tip: you can also set a pin on the world map, or track a quest, and the HUD follows it. Chat: /way [zone] x y [name]")
+
+local savedLabel = mkText(wpPanel, "GameFontNormal", 200)
+savedLabel:SetPoint("TOPLEFT", 16, -196)
+savedLabel:SetText("Saved waypoints")
+local SAVED_ROWS = 6
+local savedRows = {}
+for i = 1, SAVED_ROWS do
+    local y = -218 - (i - 1) * 28
+    local row = {}
+    row.text = mkText(wpPanel, "GameFontHighlight", 190)
+    row.text:SetPoint("TOPLEFT", 16, y - 4)
+    row.text:SetMaxLines(1)
+    row.go = mkButton(wpPanel, "Go", 50)
+    row.go:SetPoint("TOPRIGHT", -62, y)
+    row.del = mkButton(wpPanel, "X", 40)
+    row.del:SetPoint("TOPRIGHT", -16, y)
+    savedRows[i] = row
+end
+
+local function refreshWaypointPanel()
+    if not db then return end
+    for i = 1, SAVED_ROWS do
+        local row, wp = savedRows[i], db.saved[i]
+        if wp then
+            row.text:SetText(string.format("%s |cff888888(%s %.0f, %.0f)|r", wp.title or "Waypoint", mapName(wp.map), wp.x * 100, wp.y * 100))
+            row.text:Show(); row.go:Show(); row.del:Show()
+            row.go:SetScript("OnClick", function() setActive(wp) end)
+            row.del:SetScript("OnClick", function() table.remove(db.saved, i); refreshWaypointPanel() end)
+        else
+            row.text:Hide(); row.go:Hide(); row.del:Hide()
+        end
+    end
+end
+
+goBtn:SetScript("OnClick", function() goTo(boxesToArgs()) end)
+saveBtn:SetScript("OnClick", function()
+    local wp, err = parseDestination(boxesToArgs())
+    if not wp then say(err) return end
+    if #db.saved >= SAVED_ROWS then say("Saved list is full (" .. SAVED_ROWS .. "). Remove one first.") return end
+    table.insert(db.saved, wp)
+    refreshWaypointPanel()
+end)
+hereBtn:SetScript("OnClick", function()
+    local map, pos = playerWorldPos()
+    if not map then say("I can't tell where you are right now.") return end
+    local wp = { map = map, x = pos.x, y = pos.y, title = (nameBox:GetText() ~= "" and nameBox:GetText()) or "Pinned spot" }
+    if #db.saved < SAVED_ROWS then table.insert(db.saved, wp) end
+    refreshWaypointPanel()
+    say("Saved your current spot.")
+end)
+wpPanel:SetScript("OnShow", refreshWaypointPanel)
+
+function FQ_ToggleWaypoints()
+    if wpPanel:IsShown() then wpPanel:Hide() else wpPanel:Show() end
+end
+
+-- More buttons on the guide window
+guide:SetHeight(382)
+local wpBtn = mkButton(guide, "Go to...", 90)
+wpBtn:SetPoint("TOPLEFT", 14, -344)
+wpBtn:SetScript("OnClick", FQ_ToggleWaypoints)
+local stopBtn = mkButton(guide, "Stop guiding", 106)
+stopBtn:SetPoint("LEFT", wpBtn, "RIGHT", 6, 0)
+stopBtn:SetScript("OnClick", function() routeIndex = 0; clearActive(); guideUpdate() end)
+
+handlers["goto"] = function(args) if args == "" then FQ_ToggleWaypoints() else goTo(args) end end
+handlers.way = handlers["goto"]
+function handlers.waypoints() FQ_ToggleWaypoints() end
+
 function handlers.hud(args)
     local c = db.hud
     local cmd, val = args:match("^(%S*)%s*(.-)$")
@@ -1872,6 +2099,9 @@ f:RegisterEvent("QUEST_DETAIL")
 f:RegisterEvent("QUEST_ACCEPTED")
 f:RegisterEvent("QUEST_COMPLETE")
 f:RegisterEvent("PLAYER_ENTERING_WORLD")
+for _, ev in ipairs({ "USER_WAYPOINT_UPDATED", "SUPER_TRACKING_CHANGED" }) do
+    pcall(f.RegisterEvent, f, ev)   -- not every client has these events
+end
 f:SetScript("OnEvent", function(_, event, arg1)
     if event == "ADDON_LOADED" and arg1 == ADDON then
         ForeverQuestingDB = ForeverQuestingDB or {}
@@ -1881,10 +2111,11 @@ f:SetScript("OnEvent", function(_, event, arg1)
         db.hints = db.hints or {}
         db.learned = db.learned or {}
         db.entrances = db.entrances or {}
+        db.saved = db.saved or {}
         db.minimap = db.minimap or { angle = 225, hide = false }
         db.done = db.done or {}
         db.hud = db.hud or {}
-        for k, v in pairs({ shown = false, locked = false, scale = 1, alpha = 0.8 }) do
+        for k, v in pairs({ shown = true, locked = false, scale = 1, alpha = 0.8 }) do
             if db.hud[k] == nil then db.hud[k] = v end
         end
         if db.arrowPos then
@@ -1927,6 +2158,10 @@ f:SetScript("OnEvent", function(_, event, arg1)
         local map, x, y = hereMapPos()
         lastTurnin = GetTitleText()
         recordPoint(lastTurnin, "turnin", UnitName("npc"), map, x, y)
+    elseif event == "USER_WAYPOINT_UPDATED" then
+        FQ_AdoptMapPin()
+    elseif event == "SUPER_TRACKING_CHANGED" then
+        FQ_AdoptSuperTracked()
     elseif event == "QUEST_REMOVED" then
         -- Quest turned in or abandoned: drop its waypoint.
         for i = #db.stops, 1, -1 do
