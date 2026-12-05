@@ -308,7 +308,7 @@ end
 
 local function updateHud()
     if not db or not hud:IsShown() then return end
-    hud.title:SetText("Forever Questing")
+    hud.title:SetText("Forever Questing" .. (db.area and ("  |cff66ccff" .. db.area .. "|r") or ""))
     local lines = {}
     local route = db.route
 
@@ -390,6 +390,8 @@ local function usage()
     print("  /fq forget <quest>        remove a quest's saved stops")
     print("  /fq learned [filter]      what I've learned;  /fq want <quest> queues a learned pickup")
     print("  /fq auto [on|off]         use learned data for stops automatically;  /fq unlearn <quest>")
+    print("  /fq area [level N]        list areas for your level;  /fq area <n|name> picks one;  off clears")
+    print("  /fq entrance here|<x> <y> save where to start in that area")
     print("  /fq hud [show|hide|lock|unlock|scale n|alpha n|reset]   the info panel")
     print("  /fq reset                 reset arrow position")
 end
@@ -518,6 +520,7 @@ end
 local MERGE_YARDS = 40
 local MAX_SPOTS = 12
 local snapshot      -- title -> { progress = {...} } from the previous scan
+local lastTurnin
 local pendingGiver  -- set when a quest dialog opens, committed on accept
 
 local function learnedEntry(title)
@@ -586,6 +589,11 @@ local function scanLog(record)
             new[title] = { progress = prog }
         end
     end
+    if snapshot then
+        for title in pairs(snapshot) do
+            if not new[title] and title == lastTurnin then db.done[title] = true end
+        end
+    end
     snapshot = new
 end
 
@@ -603,10 +611,99 @@ local function manualHas(key, stage)
     end
 end
 
+---------------------------------------------------------------------------
+-- Areas: pick where to quest for your level
+-- Level ranges are approximate and differ a little between client versions.
+-- faction: "A" Alliance, "H" Horde, nil both.
+---------------------------------------------------------------------------
+local ZONES = {
+    { "Elwynn Forest", 1, 10, "A" }, { "Dun Morogh", 1, 10, "A" }, { "Teldrassil", 1, 10, "A" },
+    { "Durotar", 1, 10, "H" }, { "Mulgore", 1, 10, "H" }, { "Tirisfal Glades", 1, 10, "H" },
+    { "Darkshore", 10, 20, "A" }, { "Loch Modan", 10, 20, "A" }, { "Westfall", 10, 20, "A" },
+    { "Silverpine Forest", 10, 20, "H" }, { "The Barrens", 10, 25 },
+    { "Redridge Mountains", 15, 25, "A" }, { "Stonetalon Mountains", 15, 27 },
+    { "Duskwood", 18, 30, "A" }, { "Ashenvale", 18, 30 }, { "Hillsbrad Foothills", 20, 30 },
+    { "Wetlands", 20, 30, "A" }, { "Thousand Needles", 25, 35 },
+    { "Arathi Highlands", 30, 40 }, { "Alterac Mountains", 30, 40 }, { "Desolace", 30, 40 },
+    { "Stranglethorn Vale", 30, 45 }, { "Dustwallow Marsh", 35, 45 }, { "Badlands", 35, 45 },
+    { "Swamp of Sorrows", 35, 45 }, { "The Hinterlands", 40, 50 }, { "Feralas", 40, 50 },
+    { "Tanaris", 40, 50 }, { "Searing Gorge", 43, 50 }, { "Azshara", 45, 55 },
+    { "Blasted Lands", 45, 55 }, { "Un'Goro Crater", 48, 55 }, { "Felwood", 48, 55 },
+    { "Burning Steppes", 50, 58 }, { "Western Plaguelands", 51, 58 },
+    { "Eastern Plaguelands", 53, 60 }, { "Winterspring", 53, 60 }, { "Silithus", 55, 60 },
+    { "Hellfire Peninsula", 58, 63 }, { "Zangarmarsh", 60, 64 }, { "Terokkar Forest", 62, 65 },
+    { "Nagrand", 64, 67 }, { "Blade's Edge Mountains", 65, 68 }, { "Netherstorm", 67, 70 },
+    { "Shadowmoon Valley", 67, 70 },
+    { "Borean Tundra", 68, 72 }, { "Howling Fjord", 68, 72 }, { "Dragonblight", 71, 75 },
+    { "Grizzly Hills", 73, 75 }, { "Zul'Drak", 74, 76 }, { "Sholazar Basin", 76, 78 },
+    { "The Storm Peaks", 77, 79 }, { "Icecrown", 77, 80 },
+}
+
+local lastAreaList = {}
+local function planLevel() return db.planLevel or UnitLevel("player") or 1 end
+
+local function findZone(q)
+    local n = tonumber(q)
+    if n and lastAreaList[n] then return lastAreaList[n] end
+    q = q:lower()
+    for _, z in ipairs(ZONES) do if z[1]:lower() == q then return z end end
+    for _, z in ipairs(ZONES) do if z[1]:lower():find(q, 1, true) then return z end end
+end
+
+-- Entrance: the spot you saved, else the busiest learned quest-giver hub in the zone.
+local function areaEntrance()
+    local area = db.area
+    if not area then return end
+    local e = db.entrances[area]
+    if e then return { map = e.map, x = e.x, y = e.y, title = "Entrance: " .. area, key = "Entrance: " .. area, stage = 1, entrance = true } end
+    local best, bestN
+    for title, L in pairs(db.learned) do
+        if L.zone == area and L.pickup then
+            local n = 0
+            for _, M in pairs(db.learned) do
+                if M.zone == area and M.pickup then
+                    local d = legYards(L.pickup, M.pickup)
+                    if d and d <= 150 then n = n + 1 end
+                end
+            end
+            if not bestN or n > bestN then best, bestN = L.pickup, n end
+        end
+    end
+    if best then
+        return { map = best.map, x = best.x, y = best.y, title = "Entrance: " .. area, key = "Entrance: " .. area, stage = 1, entrance = true, learned = true }
+    end
+end
+
 -- Manual stops plus stops inferred from what has been learned.
 local function effectiveStops()
     local out = {}
     for _, w in ipairs(db.stops) do out[#out + 1] = w end
+    if db.area then
+        local lvl = planLevel()
+        local ent = areaEntrance()
+        if ent then
+            local _, me = playerWorldPos()
+            local d = me and legYards({ map = select(1, playerWorldPos()), x = me.x, y = me.y }, ent)
+            if not d or d > 600 then out[#out + 1] = ent end   -- only when you're not already there
+        end
+        -- Learned pickups in this area that suit your level and aren't done.
+        local cands = {}
+        for title, L in pairs(db.learned) do
+            local inLog = questState(title)
+            if L.zone == db.area and L.pickup and not inLog and not db.done[title] and not manualHas(title, 1)
+               and (not L.level or (L.level >= lvl - 6 and L.level <= lvl + 2)) then
+                local _, me = playerWorldPos()
+                local d = me and legYards({ map = select(1, playerWorldPos()), x = me.x, y = me.y }, L.pickup) or 0
+                cands[#cands + 1] = { title = title, L = L, d = d or 1e9 }
+            end
+        end
+        table.sort(cands, function(a, b) return a.d < b.d end)
+        for i = 1, math.min(12, #cands) do
+            local c = cands[i]
+            out[#out + 1] = { map = c.L.pickup.map, x = c.L.pickup.x, y = c.L.pickup.y, stage = 1,
+                              key = c.title, title = c.title }
+        end
+    end
     if db.autoStops == false then return out end
     for title, e in pairs(db.learned) do
         local inLog, complete = questState(title)
@@ -635,18 +732,24 @@ local function buildPlan()
 
     -- Relevant stops: skip pickups already done and objectives already complete.
     local stops, needs = {}, {}
+    local entranceSt
     for _, wp in ipairs(effectiveStops()) do
         local inLog, complete = questState(wp.key)
         local skip = (wp.stage == 1 and inLog) or (wp.stage == 2 and complete)
         local w, inst = waypointWorldPos(wp)
         if not skip and w then
             local st = { wp = wp, key = wp.key, stage = wp.stage, wx = w.x, wy = w.y, instance = inst }
-            stops[#stops + 1] = st
-            needs[wp.key] = needs[wp.key] or {}
-            needs[wp.key][wp.stage] = true
+            if wp.entrance then
+                entranceSt = st
+            else
+                stops[#stops + 1] = st
+                needs[wp.key] = needs[wp.key] or {}
+                needs[wp.key][wp.stage] = true
+            end
         end
     end
-    if #stops == 0 then return nil, "No stops to plan yet. Play a quest once (I learn as you go) or add some with /fq stop." end
+    if entranceSt then start = entranceSt end   -- travel to the entrance first, plan from there
+    if #stops == 0 and not entranceSt then return nil, "No stops to plan yet. Play a quest once (I learn as you go) or add some with /fq stop." end
     for _, st in ipairs(stops) do st.needs = needs[st.key] end
 
     -- Nearest-neighbour among stops whose prerequisites are done.
@@ -703,7 +806,13 @@ local function buildPlan()
             end
         end
     end
-    return seq, pathLength(start, seq)
+    local total = pathLength(start, seq)
+    if entranceSt then
+        table.insert(seq, 1, entranceSt)
+        local me2 = { wx = me.x, wy = me.y, instance = instance }
+        total = total + dist(me2, entranceSt)
+    end
+    return seq, total
 end
 
 function handlers.plan()
@@ -829,6 +938,68 @@ function handlers.unlearn(args)
     say("Forgot learned data for matching quests.")
 end
 
+function handlers.area(args)
+    local lvl = planLevel()
+    local lv = args:match("^level%s+(%d+)$")
+    if lv then lvl = tonumber(lv); db.planLevel = lvl; say("Planning for level " .. lvl .. " (/fq area level auto to follow your real level).") end
+    if args:lower() == "level auto" then db.planLevel = nil; lvl = UnitLevel("player") or 1 end
+    if args:lower() == "off" then db.area = nil; say("Area cleared.") return end
+
+    if args == "" or lv or args:lower() == "level auto" then
+        local faction = UnitFactionGroup and UnitFactionGroup("player")
+        local f = faction == "Alliance" and "A" or (faction == "Horde" and "H" or nil)
+        local list = {}
+        for _, z in ipairs(ZONES) do
+            if (not z[4] or not f or z[4] == f) and lvl >= z[2] - 2 and lvl <= z[3] + 2 then
+                list[#list + 1] = z
+            end
+        end
+        table.sort(list, function(a, b)
+            return math.abs(lvl - (a[2] + a[3]) / 2) < math.abs(lvl - (b[2] + b[3]) / 2)
+        end)
+        lastAreaList = list
+        if #list == 0 then say("No areas listed for level " .. lvl .. ".") return end
+        say("Areas for level " .. lvl .. " (best fit first). Pick one with /fq area <number or name>:")
+        for i, z in ipairs(list) do
+            local mark = (lvl >= z[2] and lvl <= z[3]) and "|cff55ff55" or "|cffffff55"
+            print(string.format("  %d. %s%s|r  (%d-%d)%s", i, mark, z[1], z[2], z[3],
+                db.area == z[1] and "  <- current" or ""))
+        end
+        return
+    end
+
+    local z = findZone(args)
+    if not z then say("No area matches '" .. args .. "'. Run /fq area to list them.") return end
+    db.area = z[1]
+    say(string.format("Area set: %s (%d-%d).", z[1], z[2], z[3]))
+    local ent = areaEntrance()
+    if ent then
+        setActive(ent)
+        say("Heading to the " .. (ent.learned and "learned" or "saved") .. " entrance. Then /fq plan.")
+    else
+        say("No entrance known yet. Travel there and use /fq entrance here at the quest hub; I'll also learn quest givers as you play.")
+    end
+end
+
+-- /fq entrance here | <x> <y>  : save the entrance for the chosen area
+function handlers.entrance(args)
+    if not db.area then say("Choose an area first: /fq area.") return end
+    local map, pos = playerWorldPos()
+    if not map then say("Can't determine your position.") return end
+    local x, y = args:match("^([%d%.]+)[%s,]+([%d%.]+)$")
+    if args:lower() == "here" then
+        db.entrances[db.area] = { map = map, x = pos.x, y = pos.y }
+    elseif x then
+        db.entrances[db.area] = { map = map, x = tonumber(x) / 100, y = tonumber(y) / 100 }
+    elseif args:lower() == "clear" then
+        db.entrances[db.area] = nil
+        say("Entrance cleared.") return
+    else
+        say("/fq entrance here | <x> <y> | clear   (coordinates in the zone you're standing in)") return
+    end
+    say("Entrance saved for " .. db.area .. ".")
+end
+
 function handlers.hud(args)
     local c = db.hud
     local cmd, val = args:match("^(%S*)%s*(.-)$")
@@ -873,6 +1044,8 @@ f:SetScript("OnEvent", function(_, event, arg1)
         db.route = db.route or {}
         db.hints = db.hints or {}
         db.learned = db.learned or {}
+        db.entrances = db.entrances or {}
+        db.done = db.done or {}
         db.hud = db.hud or {}
         for k, v in pairs({ shown = true, locked = false, scale = 1, alpha = 0.8 }) do
             if db.hud[k] == nil then db.hud[k] = v end
@@ -900,7 +1073,8 @@ f:SetScript("OnEvent", function(_, event, arg1)
         scanLog(false)
     elseif event == "QUEST_COMPLETE" then
         local map, x, y = hereMapPos()
-        recordPoint(GetTitleText(), "turnin", UnitName("npc"), map, x, y)
+        lastTurnin = GetTitleText()
+        recordPoint(lastTurnin, "turnin", UnitName("npc"), map, x, y)
     elseif event == "QUEST_REMOVED" then
         -- Quest turned in or abandoned: drop its waypoint.
         for i = #db.stops, 1, -1 do
