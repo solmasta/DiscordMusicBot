@@ -8,6 +8,8 @@ local ARRIVE_YARDS = 12
 local db            -- saved variables
 local active        -- currently targeted waypoint {map,x,y,title,questID}
 local routeIndex = 0
+local STAGES = { pickup = 1, ["do"] = 2, turnin = 3 }
+local STAGE_NAME = { "pickup", "do", "turn-in" }
 local refreshHint   -- defined below; updates the hint text under the arrow
 
 local function say(msg) print(PREFIX .. msg) end
@@ -263,8 +265,6 @@ function handlers.pin()
     setActive({ map = map, x = pos.x, y = pos.y, title = "Pinned spot" })
 end
 
-local STAGES = { pickup = 1, ["do"] = 2, turnin = 3 }
-local STAGE_NAME = { "pickup", "do", "turn-in" }
 
 local function addStop(stageName, query, x, y)
     local stage = STAGES[stageName]
