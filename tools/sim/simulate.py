@@ -329,7 +329,12 @@ class Sim:
         if self.anywhere:
             # alternate every 10 s; odd fights start behind, even fights start in front
             self.behind = (int(t / 10) + self.seed_n) % 2 == 1
+        if os.environ.get("SIM_FRONT"):
+            self.behind = False  # solo levelling: the mob faces you the whole fight
         if "behind" in needs and not self.behind:
+            if os.environ.get("SIM_SERVER_BEHIND") and self.energy >= s.get("cost", 0):
+                # "must be behind" checked by the server: the cast is sent, refused, press used up
+                self._sent = True
             return self.fail(name, "must be behind")
         if "below20" in needs and self.hp() >= 0.2:
             return self.fail(name, "target above 20%")
