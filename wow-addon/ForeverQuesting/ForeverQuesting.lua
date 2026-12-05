@@ -244,7 +244,10 @@ local function nextInRoute()
     if routeIndex > #route then
         routeIndex = 0
         clearActive()
-        say("Route complete.")
+        say("Route complete. Looking for what to do next...")
+        if C_Timer and FQ_Replan then
+            C_Timer.After(1.5, function() if routeIndex == 0 and not active then FQ_Replan(true) end end)
+        end
         return false
     end
     active = route[routeIndex]
@@ -273,12 +276,21 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     self.title:SetText(active.title or "Waypoint")
     self.dist:SetText(string.format("%d yd", yards))
     if yards <= (db.arrive or ARRIVE_YARDS) then
-        if db.sound ~= false then PlaySound(SOUNDKIT and SOUNDKIT.IG_QUEST_LIST_COMPLETE or 878) end
-        if routeIndex > 0 then
-            if not nextInRoute() then return end
+        local questStep = routeIndex > 0 and active.key and not active.entrance
+        local function chime()
+            if db.sound ~= false then PlaySound(SOUNDKIT and SOUNDKIT.IG_QUEST_LIST_COMPLETE or 878) end
+        end
+        if questStep then
+            -- Quest steps finish when the quest log says so (accepted / done / turned in).
+            if not active.arrived then active.arrived = true; chime() end
         else
-            say("Arrived: " .. (active.title or "waypoint"))
-            clearActive()
+            chime()
+            if routeIndex > 0 then
+                if not nextInRoute() then return end
+            else
+                say("Arrived: " .. (active.title or "waypoint"))
+                clearActive()
+            end
         end
     end
 end)
@@ -564,24 +576,21 @@ mmButton:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) 
 
 mmButton:SetScript("OnClick", function(_, button)
     if IsShiftKeyDown() then
-        if FQ_ToggleOptions then FQ_ToggleOptions() end
-    elseif button == "RightButton" then
-        local order = { arrow = "bar", bar = "both", both = "arrow" }
-        db.style = order[db.style or "both"]
-        applyStyle()
-        say("Guide style: " .. db.style)
-    else
         db.hud.shown = not db.hud.shown
         applyHud()
+    elseif button == "RightButton" then
+        if FQ_ToggleOptions then FQ_ToggleOptions() end
+    else
+        if FQ_ToggleGuide then FQ_ToggleGuide() end
     end
 end)
 
 mmButton:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
     GameTooltip:AddLine("Forever Questing")
-    GameTooltip:AddLine("Left-click: " .. (db.hud.shown and "hide" or "show") .. " HUD", 1, 1, 1)
-    GameTooltip:AddLine("Right-click: guide style (" .. (db.style or "both") .. ")", 1, 1, 1)
-    GameTooltip:AddLine("Shift-click: settings", 1, 1, 1)
+    GameTooltip:AddLine("Left-click: open the guide", 1, 1, 1)
+    GameTooltip:AddLine("Right-click: settings", 1, 1, 1)
+    GameTooltip:AddLine("Shift-click: " .. (db.hud.shown and "hide" or "show") .. " mini HUD", 1, 1, 1)
     GameTooltip:AddLine("Drag: move button", 0.7, 0.7, 0.7)
     if db.area then GameTooltip:AddLine("Area: " .. db.area, 0.4, 0.8, 1) end
     GameTooltip:Show()
@@ -878,6 +887,32 @@ local function areaEntrance()
     end
 end
 
+-- The game's own quest marker for a quest in your log (objective area, or the
+-- turn-in spot once it's complete), when this client provides it.
+local function logQuestID(title)
+    for i = 1, logCount() do
+        local t, _, isHeader, _, questID = logInfo(i)
+        if not isHeader and t == title then return questID end
+    end
+end
+
+local function gameQuestPos(questID)
+    if not (QL and questID) then return end
+    if QL.GetNextWaypoint then
+        local ok, map, x, y = pcall(function() local m, a, b = QL.GetNextWaypoint(questID) return m, a, b end)
+        if ok and map and x and y then return map, x, y end
+    end
+    local cur = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+    if cur and QL.GetQuestsOnMap then
+        local ok, list = pcall(QL.GetQuestsOnMap, cur)
+        if ok and type(list) == "table" then
+            for _, q in ipairs(list) do
+                if q.questID == questID and q.x and q.y then return cur, q.x, q.y end
+            end
+        end
+    end
+end
+
 -- Manual stops plus stops inferred from what has been learned.
 local function effectiveStops()
     local out = {}
@@ -913,15 +948,27 @@ local function effectiveStops()
         local inLog, complete = questState(title)
         if inLog then
             local spot = bestSpot(e)
+            local gm, gx, gy
+            if (not spot) or complete then gm, gx, gy = gameQuestPos(logQuestID(title)) end
             local hasDo = manualHas(title, 2)
-            if not complete and not hasDo and spot then
-                out[#out + 1] = { map = spot.map, x = spot.x, y = spot.y, stage = 2, key = title, title = title }
-                hasDo = true
+            if not complete and not hasDo then
+                if spot then
+                    out[#out + 1] = { map = spot.map, x = spot.x, y = spot.y, stage = 2, key = title, title = title }
+                    hasDo = true
+                elseif gm then
+                    out[#out + 1] = { map = gm, x = gx, y = gy, stage = 2, key = title, title = title }
+                    hasDo = true
+                end
             end
-            local t = e.turnin or e.pickup
+            local t, assumed = e.turnin, false
+            if not t and complete and gm then
+                t = { map = gm, x = gx, y = gy }
+            elseif not t then
+                t, assumed = e.pickup, true
+            end
             if t and not manualHas(title, 3) and (complete or hasDo) then
                 out[#out + 1] = { map = t.map, x = t.x, y = t.y, stage = 3, key = title, title = title,
-                                  guess = not e.turnin }
+                                  guess = assumed }
             end
         end
     end
@@ -1019,22 +1066,32 @@ local function buildPlan()
     return seq, total
 end
 
-function handlers.plan()
+local function planRoute(silent)
     local seq, info = buildPlan()
-    if not seq then say(info) return end
+    if not seq then
+        if not silent then say(info) end
+        return false, info
+    end
     db.route = {}
     for i, st in ipairs(seq) do
         local wp = st.wp
         db.route[i] = {
             map = wp.map, x = wp.x, y = wp.y, questID = wp.questID, key = wp.key, stage = wp.stage,
+            entrance = wp.entrance, guess = wp.guess,
             title = string.format("%s: %s%s", STAGE_NAME[wp.stage], wp.key, wp.guess and " (assumed)" or ""),
         }
-        print(string.format("  %d. %s", i, db.route[i].title))
+        if not silent then print(string.format("  %d. %s", i, db.route[i].title)) end
     end
-    local dist = info >= FAR and "multiple continents" or string.format("~%d yards", info)
-    say(string.format("Planned %d stops, %s. Starting route.", #seq, dist))
+    if not silent then
+        local dist = info >= FAR and "multiple continents" or string.format("~%d yards", info)
+        say(string.format("Planned %d stops, %s. Starting route.", #seq, dist))
+    end
     handlers.route()
+    return true, #seq
 end
+FQ_Replan = planRoute
+
+function handlers.plan() planRoute(false) end
 
 function handlers.add(args)
     local x, y, title = args:match("^([%d%.]+)[%s,]+([%d%.]+)%s*(.*)$")
@@ -1427,6 +1484,356 @@ end)
 function handlers.options() FQ_ToggleOptions() end
 handlers.config = handlers.options
 
+---------------------------------------------------------------------------
+-- Guide window: the main, friendly interface. Shows the current step in plain
+-- words, ticks steps off as you accept / finish / turn in quests, and has
+-- buttons for everything (no commands needed).
+---------------------------------------------------------------------------
+local ACTION = {
+    [1] = { "ACCEPT QUEST", "|cffffd100", "Accept" },
+    [2] = { "DO THE QUEST", "|cff4da6ff", "Do" },
+    [3] = { "TURN IN", "|cff55ff55", "Turn in" },
+}
+local TRAVEL = { "TRAVEL", "|cffff9933", "Travel" }
+local function actionFor(step)
+    if step.entrance then return TRAVEL end
+    return ACTION[step.stage] or TRAVEL
+end
+
+local function makePanel(name, w, h)
+    local f = CreateFrame("Frame", name, UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+    f:SetSize(w, h)
+    f:SetFrameStrata("MEDIUM")
+    f:SetMovable(true)
+    f:EnableMouse(true)
+    f:SetClampedToScreen(true)
+    f:RegisterForDrag("LeftButton")
+    f:SetScript("OnDragStart", f.StartMoving)
+    f:SetScript("OnDragStop", function(self)
+        self:StopMovingOrSizing()
+        local pt, _, rp, x, y = self:GetPoint()
+        db.pos = db.pos or {}
+        db.pos[name] = { pt, rp, x, y }
+    end)
+    if f.SetBackdrop then
+        f:SetBackdrop({
+            bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
+            edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+            edgeSize = 14, insets = { left = 4, right = 4, top = 4, bottom = 4 },
+        })
+        f:SetBackdropColor(0.05, 0.05, 0.1, 0.92)
+    end
+    local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
+    close:SetPoint("TOPRIGHT", -2, -2)
+    f:Hide()
+    return f
+end
+
+local function mkButton(parent, label, w, h)
+    local b = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
+    b:SetSize(w, h or 22)
+    b:SetText(label)
+    return b
+end
+
+local function mkText(parent, template, w, justify)
+    local fs = parent:CreateFontString(nil, "OVERLAY", template)
+    if w then fs:SetWidth(w) end
+    fs:SetJustifyH(justify or "LEFT")
+    fs:SetWordWrap(true)
+    return fs
+end
+
+local GW = 292
+local guide = makePanel("ForeverQuestingGuide", 320, 350)
+guide:SetPoint("LEFT", UIParent, "LEFT", 30, 60)
+
+guide.title = mkText(guide, "GameFontNormal")
+guide.title:SetPoint("TOPLEFT", 14, -12)
+guide.title:SetText("Forever Questing")
+guide.areaText = mkText(guide, "GameFontHighlightSmall", 150, "RIGHT")
+guide.areaText:SetPoint("TOPRIGHT", -30, -14)
+
+guide.barBG = guide:CreateTexture(nil, "BACKGROUND")
+guide.barBG:SetColorTexture(0, 0, 0, 0.6)
+guide.barBG:SetSize(GW, 8)
+guide.barBG:SetPoint("TOPLEFT", 14, -34)
+guide.barFill = guide:CreateTexture(nil, "ARTWORK")
+guide.barFill:SetColorTexture(0.2, 0.8, 0.4, 1)
+guide.barFill:SetHeight(8)
+guide.barFill:SetPoint("TOPLEFT", guide.barBG, "TOPLEFT")
+
+guide.stepNo = mkText(guide, "GameFontDisableSmall", GW)
+guide.stepNo:SetPoint("TOPLEFT", 14, -46)
+guide.action = mkText(guide, "GameFontNormalLarge", GW)
+guide.action:SetPoint("TOPLEFT", 14, -60)
+guide.name = mkText(guide, "GameFontHighlightLarge", GW)
+guide.name:SetPoint("TOPLEFT", 14, -82)
+guide.name:SetMaxLines(2)
+guide.sub = mkText(guide, "GameFontDisableSmall", GW)
+guide.sub:SetPoint("TOPLEFT", 14, -122)
+guide.hint = mkText(guide, "GameFontNormalSmall", GW)
+guide.hint:SetPoint("TOPLEFT", 14, -140)
+guide.hint:SetTextColor(1, 0.9, 0.5)
+guide.hint:SetMaxLines(5)
+
+guide.upLabel = mkText(guide, "GameFontNormalSmall", GW)
+guide.upLabel:SetPoint("TOPLEFT", 14, -216)
+guide.upLabel:SetText("Coming up")
+guide.up = {}
+for i = 1, 4 do
+    local fs = mkText(guide, "GameFontHighlightSmall", GW)
+    fs:SetPoint("TOPLEFT", 14, -230 - (i - 1) * 13)
+    fs:SetMaxLines(1)
+    guide.up[i] = fs
+end
+
+guide.back = mkButton(guide, "< Back", 90)
+guide.back:SetPoint("TOPLEFT", 14, -292)
+guide.skip = mkButton(guide, "Skip >", 90)
+guide.skip:SetPoint("LEFT", guide.back, "RIGHT", 6, 0)
+guide.replan = mkButton(guide, "Rebuild", 96)
+guide.replan:SetPoint("LEFT", guide.skip, "RIGHT", 6, 0)
+
+guide.areasBtn = mkButton(guide, "Choose area", 90)
+guide.areasBtn:SetPoint("TOPLEFT", 14, -318)
+guide.settingsBtn = mkButton(guide, "Settings", 90)
+guide.settingsBtn:SetPoint("LEFT", guide.areasBtn, "RIGHT", 6, 0)
+guide.hudBtn = mkButton(guide, "Mini HUD", 96)
+guide.hudBtn:SetPoint("LEFT", guide.settingsBtn, "RIGHT", 6, 0)
+
+-- Shown instead of a step when there is no route yet.
+guide.emptyText = mkText(guide, "GameFontHighlight", GW, "CENTER")
+guide.emptyText:SetPoint("TOPLEFT", 14, -70)
+guide.empty1 = mkButton(guide, "", 220, 28)
+guide.empty1:SetPoint("TOP", guide, "TOP", 0, -170)
+guide.empty2 = mkButton(guide, "", 220, 24)
+guide.empty2:SetPoint("TOP", guide, "TOP", 0, -206)
+
+local stepEls = { guide.stepNo, guide.action, guide.name, guide.sub, guide.hint, guide.upLabel,
+                  guide.back, guide.skip, guide.replan, guide.barBG, guide.barFill }
+for _, fs in ipairs(guide.up) do stepEls[#stepEls + 1] = fs end
+local emptyEls = { guide.emptyText, guide.empty1, guide.empty2 }
+
+-- A step is done when the quest log says so: accepted, objectives complete, turned in.
+local function stepDone(step)
+    if not step.key or step.entrance then return false end
+    local inLog, complete = questState(step.key)
+    if step.stage == 1 then return inLog
+    elseif step.stage == 2 then return complete or not inLog
+    else return not inLog end
+end
+
+function FQ_CheckProgress()
+    if not db then return end
+    local guard = 0
+    while routeIndex > 0 and active and guard < 20 and stepDone(active) do
+        guard = guard + 1
+        if not nextInRoute() then break end
+    end
+end
+
+local function setupEmpty(btn, label, fn)
+    if label then btn:SetText(label); btn.fn = fn; btn:Show() else btn:Hide() end
+end
+guide.empty1:SetScript("OnClick", function(self) if self.fn then self.fn() end end)
+guide.empty2:SetScript("OnClick", function(self) if self.fn then self.fn() end end)
+
+local function guideUpdate()
+    if not guide:IsShown() or not db then return end
+    guide.areaText:SetText(db.area and ("|cff66ccff" .. db.area .. "|r") or "no area chosen")
+    local route = db.route
+    local step = routeIndex > 0 and route[routeIndex] or nil
+    for _, el in ipairs(stepEls) do el:SetShown(step ~= nil) end
+    for _, el in ipairs(emptyEls) do el:SetShown(step == nil) end
+
+    if not step then
+        if not db.area then
+            guide.emptyText:SetText("Welcome! Tell me where you want to quest and I'll guide you step by step.")
+            setupEmpty(guide.empty1, "Choose where to quest", function() FQ_OpenPicker() end)
+            setupEmpty(guide.empty2, nil)
+        else
+            local ent = areaEntrance()
+            guide.emptyText:SetText("Ready in |cff66ccff" .. db.area .. "|r.\n\nAccept a few quests from nearby NPCs, then build your route and I'll plan the best order.")
+            setupEmpty(guide.empty1, "Build my route", function()
+                local ok, info = FQ_Replan(true)
+                if not ok then say(info) end
+            end)
+            if ent then
+                setupEmpty(guide.empty2, "Choose another area", function() FQ_OpenPicker() end)
+            else
+                setupEmpty(guide.empty2, "Set this spot as the quest hub", function()
+                    handlers.entrance("here"); FQ_Replan(true)
+                end)
+            end
+        end
+        return
+    end
+
+    local act = actionFor(step)
+    guide.stepNo:SetText(string.format("Step %d of %d", routeIndex, #route))
+    guide.barFill:SetWidth(math.max(1, GW * (routeIndex - 1) / #route))
+    guide.action:SetText(act[2] .. act[1] .. "|r")
+    guide.name:SetText(step.entrance and (db.area or "your quest area") or (step.key or step.title or "Waypoint"))
+
+    local parts = {}
+    local L = step.key and db.learned[step.key]
+    if L then
+        local who
+        if step.stage == 1 then who = L.pickup and L.pickup.npc
+        elseif step.stage == 3 then who = (L.turnin or L.pickup) and (L.turnin or L.pickup).npc end
+        if who then parts[#parts + 1] = who end
+    end
+    local yards = vectorToWaypoint(step)
+    parts[#parts + 1] = yards and fmtYards(yards) .. " away" or "in another zone"
+    if step.guess then parts[#parts + 1] = "assumed turn-in spot" end
+    guide.sub:SetText(table.concat(parts, "   |   "))
+
+    guide.hint:SetText(step.entrance
+        and "Head to the main quest hub. Look for NPCs with a yellow ! above their head."
+        or buildHintText(step))
+
+    for i = 1, 4 do
+        local nxt = route[routeIndex + i]
+        if nxt then
+            local a = actionFor(nxt)
+            guide.up[i]:SetText(string.format("%d. %s%s|r  %s", routeIndex + i, a[2], a[3],
+                nxt.entrance and (db.area or "area") or (nxt.key or "")))
+        else
+            guide.up[i]:SetText(i == 1 and "|cff888888That's the last step.|r" or "")
+        end
+    end
+    guide.back:SetEnabled(routeIndex > 1)
+end
+
+guide:SetScript("OnUpdate", function(self, elapsed)
+    self.t = (self.t or 0) + elapsed
+    if self.t < 0.4 then return end
+    self.t = 0
+    FQ_CheckProgress()
+    guideUpdate()
+end)
+guide:SetScript("OnShow", guideUpdate)
+
+guide.back:SetScript("OnClick", function() handlers.prev(); guideUpdate() end)
+guide.skip:SetScript("OnClick", function() handlers.next(); guideUpdate() end)
+guide.replan:SetScript("OnClick", function()
+    local ok, info = FQ_Replan(true)
+    say(ok and "Route rebuilt." or info)
+    guideUpdate()
+end)
+guide.areasBtn:SetScript("OnClick", function() FQ_OpenPicker() end)
+guide.settingsBtn:SetScript("OnClick", function() FQ_ToggleOptions() end)
+guide.hudBtn:SetScript("OnClick", function() db.hud.shown = not db.hud.shown; applyHud() end)
+
+function FQ_ToggleGuide()
+    if guide:IsShown() then guide:Hide() else guide:Show() end
+end
+
+---------------------------------------------------------------------------
+-- Area picker: click where you want to quest
+---------------------------------------------------------------------------
+local picker = makePanel("ForeverQuestingPicker", 340, 390)
+picker:SetPoint("CENTER")
+picker:SetFrameStrata("DIALOG")
+
+picker.title = mkText(picker, "GameFontNormalLarge", 300)
+picker.title:SetPoint("TOPLEFT", 14, -14)
+picker.title:SetText("Where do you want to quest?")
+picker.lvlText = mkText(picker, "GameFontHighlight", 160)
+picker.lvlText:SetPoint("TOPLEFT", 14, -46)
+picker.minus = mkButton(picker, "-", 26)
+picker.minus:SetPoint("TOPLEFT", 176, -43)
+picker.plus = mkButton(picker, "+", 26)
+picker.plus:SetPoint("LEFT", picker.minus, "RIGHT", 4, 0)
+picker.auto = mkButton(picker, "My level", 70)
+picker.auto:SetPoint("LEFT", picker.plus, "RIGHT", 6, 0)
+
+local ROWS = 8
+picker.rows = {}
+for i = 1, ROWS do
+    local row = {}
+    local y = -76 - (i - 1) * 30
+    row.name = mkText(picker, "GameFontHighlight", 150)
+    row.name:SetPoint("TOPLEFT", 16, y - 5)
+    row.name:SetMaxLines(1)
+    row.range = mkText(picker, "GameFontDisableSmall", 60)
+    row.range:SetPoint("TOPLEFT", 172, y - 7)
+    row.btn = mkButton(picker, "Quest here", 76)
+    row.btn:SetPoint("TOPRIGHT", -14, y)
+    picker.rows[i] = row
+end
+
+picker.note = mkText(picker, "GameFontDisableSmall", 312)
+picker.note:SetPoint("TOPLEFT", 14, -324)
+picker.note:SetText("Green = right at your level, yellow = a bit off. When you arrive, stand at the quest hub and press the button below so I remember it.")
+picker.hub = mkButton(picker, "Set quest hub here", 150)
+picker.hub:SetPoint("BOTTOMLEFT", 14, 12)
+
+local function listZones(lvl)
+    local faction = UnitFactionGroup and UnitFactionGroup("player")
+    local f = faction == "Alliance" and "A" or (faction == "Horde" and "H" or nil)
+    local list = {}
+    for _, z in ipairs(ZONES) do
+        if (not z[4] or not f or z[4] == f) and lvl >= z[2] - 2 and lvl <= z[3] + 2 then list[#list + 1] = z end
+    end
+    table.sort(list, function(a, b)
+        return math.abs(lvl - (a[2] + a[3]) / 2) < math.abs(lvl - (b[2] + b[3]) / 2)
+    end)
+    return list
+end
+
+local function chooseArea(z)
+    db.area = z[1]
+    db.seenWizard = true
+    picker:Hide()
+    local ok = FQ_Replan(true)
+    guide:Show()
+    if ok then say("Let's go to " .. z[1] .. ". Follow the arrow.")
+    else say("Area set to " .. z[1] .. ". Travel there, stand at the quest hub and press 'Set quest hub here'.") end
+end
+
+local function refreshPicker()
+    if not db then return end
+    local lvl = planLevel()
+    picker.lvlText:SetText("Your level: |cffffffff" .. lvl .. "|r" .. (db.planLevel and " (custom)" or ""))
+    local list = listZones(lvl)
+    for i = 1, ROWS do
+        local row, z = picker.rows[i], list[i]
+        if z then
+            local good = lvl >= z[2] and lvl <= z[3]
+            row.name:SetText((good and "|cff55ff55" or "|cffffff55") .. z[1] .. "|r" .. (db.area == z[1] and "  <" or ""))
+            row.range:SetText(z[2] .. "-" .. z[3])
+            row.name:Show(); row.range:Show(); row.btn:Show()
+            row.btn:SetScript("OnClick", function() chooseArea(z) end)
+        else
+            row.name:Hide(); row.range:Hide(); row.btn:Hide()
+        end
+    end
+    picker.hub:SetEnabled(db.area ~= nil)
+end
+
+picker.minus:SetScript("OnClick", function() db.planLevel = math.max(1, planLevel() - 1); refreshPicker() end)
+picker.plus:SetScript("OnClick", function() db.planLevel = math.min(80, planLevel() + 1); refreshPicker() end)
+picker.auto:SetScript("OnClick", function() db.planLevel = nil; refreshPicker() end)
+picker.hub:SetScript("OnClick", function()
+    handlers.entrance("here")
+    FQ_Replan(true)
+end)
+picker:SetScript("OnShow", function() db.seenWizard = true; refreshPicker() end)
+
+function FQ_OpenPicker() picker:Show() end
+function FQ_RestorePanels()
+    for _, f in ipairs({ guide, picker }) do
+        local pos = db.pos and db.pos[f:GetName()]
+        if pos then f:ClearAllPoints(); f:SetPoint(pos[1], UIParent, pos[2], pos[3], pos[4]) end
+    end
+end
+
+function handlers.guide() FQ_ToggleGuide() end
+function handlers.pick() FQ_OpenPicker() end
+function handlers.help() usage() end
+
 function handlers.hud(args)
     local c = db.hud
     local cmd, val = args:match("^(%S*)%s*(.-)$")
@@ -1448,7 +1855,9 @@ SLASH_FOREVERQUESTING1 = "/fq"
 SLASH_FOREVERQUESTING2 = "/forever"
 SlashCmdList.FOREVERQUESTING = function(msg)
     local cmd, rest = (msg or ""):match("^(%S*)%s*(.-)$")
-    local fn = handlers[cmd:lower()]
+    cmd = cmd:lower()
+    if cmd == "" then FQ_ToggleGuide() return end
+    local fn = handlers[cmd]
     if fn then fn(rest) else usage() end
 end
 
@@ -1475,7 +1884,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
         db.minimap = db.minimap or { angle = 225, hide = false }
         db.done = db.done or {}
         db.hud = db.hud or {}
-        for k, v in pairs({ shown = true, locked = false, scale = 1, alpha = 0.8 }) do
+        for k, v in pairs({ shown = false, locked = false, scale = 1, alpha = 0.8 }) do
             if db.hud[k] == nil then db.hud[k] = v end
         end
         if db.arrowPos then
@@ -1488,14 +1897,19 @@ f:SetScript("OnEvent", function(_, event, arg1)
         end
         applyHud()
         applyMinimapButton()
-        say("loaded. Type /fq for commands.")
+        FQ_RestorePanels()
+        say("loaded. Click the minimap button or type /fq to open the guide.")
     elseif not db then
         return
     elseif event == "QUEST_LOG_UPDATE" then
         scanLog(true)
+        FQ_CheckProgress()
         if active then refreshHint() end
     elseif event == "PLAYER_ENTERING_WORLD" then
         scanLog(false)
+        if not db.seenWizard and C_Timer then
+            C_Timer.After(3, function() if not db.seenWizard then FQ_OpenPicker() end end)
+        end
     elseif event == "QUEST_DETAIL" then
         local map, x, y = hereMapPos()
         pendingGiver = { title = GetTitleText(), npc = UnitName("npc"), map = map, x = x, y = y }
@@ -1504,6 +1918,11 @@ f:SetScript("OnEvent", function(_, event, arg1)
         if g and g.title then recordPoint(g.title, "pickup", g.npc, g.map, g.x, g.y) end
         pendingGiver = nil
         scanLog(false)
+        FQ_CheckProgress()
+        -- New quest in the log: rebuild the route so its objective and turn-in are included.
+        if C_Timer and (routeIndex > 0 or db.area) then
+            C_Timer.After(1, function() FQ_Replan(true) end)
+        end
     elseif event == "QUEST_COMPLETE" then
         local map, x, y = hereMapPos()
         lastTurnin = GetTitleText()
@@ -1513,6 +1932,6 @@ f:SetScript("OnEvent", function(_, event, arg1)
         for i = #db.stops, 1, -1 do
             if db.stops[i].questID == arg1 then table.remove(db.stops, i) end
         end
-        if active and active.questID == arg1 then clearActive() end
+        if C_Timer then C_Timer.After(0.3, FQ_CheckProgress) end
     end
 end)
