@@ -33,6 +33,7 @@ sp("Ferocious Bite", res="energy", cost=35, finisher=True, range="melee", forms=
 sp("Pounce", res="energy", cost=50, cp=1, debuff=(18, 1), range="melee", forms={CAT}, needs={"stealth"})
 sp("Prowl", gcd=False, cd=10, forms={CAT}, stealth=True)
 sp("Cat Form", forms={None, BEAR, MOONKIN})  # shifting in: only from [noform] lines
+sp("Feral Charge", cd=15, range="charge")  # 8-25 yards: charges you into melee range
 sp("Ravage", res="energy", cost=60, cp=1, range="melee", forms={CAT}, needs={"stealth", "behind"})
 sp("Shifting Power", cd=8, server_cd=True, energy_gain=40, forms={CAT})  # Forever spell: cooldown only the server knows (4.67)
 sp("Faerie Fire", cd=6, server_cd=True, debuff=(40, 1))  # Forever: usable in every form (form stays); 6 s cooldown only the server knows (4.67)

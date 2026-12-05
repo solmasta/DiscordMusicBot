@@ -4,10 +4,10 @@
 Every rotation in four scenarios (see tools/sim/allclasses.py). FAIL = an ERROR, or idle for 20+ seconds in a row (stuck). Notes list idle stretches of 6-20 s.
 
 ### Druid - Feral Cat ANYWHERE
-- **max level** ok: Claw 15, Shifting Power 8, Rake 5, Faerie Fire (Feral) 5, Ferocious Bite 4; uptime Rake 73%, Rip 0%, Faerie Fire (Feral) 93%, Faerie Fire 0%
-- **fresh pull** ok: Claw 15, Shifting Power 8, Rake 5, Faerie Fire (Feral) 5, Ferocious Bite 4; uptime Rake 73%, Rip 0%, Faerie Fire (Feral) 93%, Faerie Fire 0%
-- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Claw 10, Rake 4, Faerie Fire (Feral) 4, Ferocious Bite 3; uptime Rake 55%, Rip 0%, Faerie Fire (Feral) 93%, Faerie Fire 0%
-- **no refresh at max stacks** ok: Claw 15, Shifting Power 8, Rake 5, Faerie Fire (Feral) 5, Ferocious Bite 4; uptime Rake 73%, Rip 0%, Faerie Fire (Feral) 93%, Faerie Fire 0%
+- **max level** ok: Claw 15, Shifting Power 7, Rake 5, Faerie Fire (Feral) 5, Ferocious Bite 5, Feral Charge 1; uptime Rake 75%, Rip 0%, Faerie Fire (Feral) 96%, Faerie Fire 0%
+- **fresh pull** ok: Claw 15, Shifting Power 7, Rake 5, Faerie Fire (Feral) 5, Ferocious Bite 5, Feral Charge 1; uptime Rake 75%, Rip 0%, Faerie Fire (Feral) 96%, Faerie Fire 0%
+- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Claw 11, Rake 4, Faerie Fire (Feral) 4, Ferocious Bite 3, Feral Charge 1; uptime Rake 59%, Rip 0%, Faerie Fire (Feral) 96%, Faerie Fire 0%
+- **no refresh at max stacks** ok: Claw 15, Shifting Power 7, Rake 5, Faerie Fire (Feral) 5, Ferocious Bite 5, Feral Charge 1; uptime Rake 75%, Rip 0%, Faerie Fire (Feral) 96%, Faerie Fire 0%
 
 ### Druid - Feral Cat MULTI (Rake spread)
 - **max level** ok: Claw 17, Shifting Power 7, Rake 5, Faerie Fire (Feral) 4, Rip 4; uptime Rake 66%, Rip 68%, Faerie Fire (Feral) 94%, Faerie Fire 0%

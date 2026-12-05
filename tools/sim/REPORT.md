@@ -5,13 +5,13 @@
 Spell numbers are Classic approximations (tools/sim/spells.py), not confirmed Forever values.
 
 ### Druid - Feral Cat ANYWHERE
-cat, Single Target, 190 characters. no errors
+cat, Single Target, 220 characters. no errors
 - warning: Cat Form never cast: never reached (an earlier line always used the press)
-- casts per minute: Claw 15.0, Shifting Power 8.0, Rake 5.0, Faerie Fire (Feral) 5.0, Ferocious Bite 4.0
-- busy (global cooldown / casting / channelling): 62%
-- rough estimate (druid only, for comparing rotations): 71 damage/s, 59 threat/s
-- uptime: Rake 73%, Rip 0%, Faerie Fire (Feral) 93%, Faerie Fire 0%
-- Ferocious Bite combo points: 4 cp x20
+- casts per minute: Claw 15.0, Shifting Power 7.0, Rake 5.0, Faerie Fire (Feral) 5.0, Ferocious Bite 5.0, Feral Charge 1.0
+- busy (global cooldown / casting / channelling): 65%
+- rough estimate (druid only, for comparing rotations): 75 damage/s, 63 threat/s
+- uptime: Rake 75%, Rip 0%, Faerie Fire (Feral) 96%, Faerie Fire 0%
+- Ferocious Bite combo points: 4 cp x25
 
 ### Druid - Feral Cat MULTI (Rake spread)
 cat, AoE, 141 characters. no errors

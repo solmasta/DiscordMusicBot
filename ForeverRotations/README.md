@@ -42,7 +42,7 @@ Every rotation uses only abilities from the Forever class guides.
 
 | Spec | Single Target | AoE |
 |---|---|---|
-| **Feral Cat (Druid)** | Rake, Faerie Fire, Claw x3, Ferocious Bite; Shifting Power for Energy. | Rakes each new target you Tab to, then Claw and Rip, Faerie Fire. Never changes target itself. |
+| **Feral Cat (Druid)** | Feral Charge in, then Rake, Faerie Fire, Claw x3, Ferocious Bite; Shifting Power for Energy. | Rakes each new target you Tab to, then Claw and Rip, Faerie Fire. Never changes target itself. |
 | **Bear Tank (Druid)** | Primal Bite, Lacerate, Swipe, Demoralizing Roar, Faerie Fire; Maul until you learn Lacerate. | Primal Bite, Demoralizing Roar, Lacerate + 3 Swipes, twice. |
 | **Balance (Druid)** | Insect Swarm and Moonfire kept up; Wrath, Starfire, Starfire. | Hurricane at your cursor. 5+ enemies or trash. |
 | **Combat Rogue** | Shank on cooldown; Sinister Strike, SnD, Eviscerate. | Blade Flurry on cooldown + the single-target loop. |
@@ -67,7 +67,7 @@ Every rotation uses only abilities from the Forever class guides.
 
 How to use each rotation (the window shows the same text under **How to use** when you select one):
 
-- **Feral Cat - Single Target:** Cat Form, one target, any position. It targets the nearest enemy when you have none (or yours died); keep pressing: Rake, Faerie Fire (the Feral one once you have it, else the normal one), three Claws, Ferocious Bite (Rip until you learn Ferocious Bite), and round again; Shifting Power in combat while you wait for Energy. A press in caster form puts you back in Cat Form. The loop starts again at Rake on a new target and when combat ends. No Prowl opener: Prowl and Ravage yourself if you want one.
+- **Feral Cat - Single Target:** Cat Form, one target, any position. It targets the nearest enemy when you have none (or yours died). From 8-25 yards the first press Feral Charges in (out of combat only); then keep pressing: Rake, Faerie Fire (the Feral one once you have it, else the normal one), three Claws, Ferocious Bite (Rip until you learn Ferocious Bite), and round again; Shifting Power in combat while you wait for Energy. A press in caster form puts you back in Cat Form. The loop starts again at Rake on a new target and when combat ends. No Prowl opener: Prowl and Ravage yourself if you want one.
 - **Feral Cat - AoE:** Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips, with Faerie Fire after the second Claw (the Feral one once you have it, else the normal one). Shifting Power while you wait for Energy. It never changes your target by itself (it only picks one when you have none or yours died).
 - **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar on each new target, Lacerate, Swipe and Faerie Fire in turn (the Feral one once you have it, else the normal one), Swipe with spare Rage, and Maul on every swing until you learn Lacerate. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.
 - **Bear Tank - AoE:** Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack, then Lacerate and three Swipes twice, then Demoralizing Roar again (about every 15-20 seconds). Growl or Challenging Roar yourself when a mob runs at someone else.
@@ -151,8 +151,10 @@ How they were chosen:
   59). Faerie Fire is an item of the loop, never a line of its own before other lines: its 6 s
   cooldown on Forever is unknown to the game client, so during the cooldown the cast is sent, the
   server refuses it, and nothing after it runs on that press (that is what made 4.65 do only
-  Attack and Faerie Fire). Shifting Power behaves the same, so it is the last line. No Prowl
-  opener in the macro: Prowl and Ravage yourself if you want one.
+  Attack and Faerie Fire). Shifting Power behaves the same, so it is the last line. 4.71 mimics
+  your ZappaMacroEngine sequence (Feral Charge step, then the loop, with auto target) in one macro:
+  Feral Charge out of combat as the opener (from 8-25 yards; in melee range the game skips it),
+  so it can never hold up the loop while it cools down. No Prowl opener in the macro.
 
 ## Prowl bar (Druid)
 

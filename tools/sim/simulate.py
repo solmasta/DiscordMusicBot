@@ -210,7 +210,7 @@ class Sim:
             return "ranged"  # Survival AoE is played at range (Multi-Shot, Volley)
         if self.weave:
             return "melee" if int(self.t / 3) % 2 == 0 else "ranged"
-        if self.anywhere and self.g.get("form") == "cat" and self.t < 3.0:
+        if self.anywhere and self.g.get("form") == "cat" and self.t < 3.0 and not getattr(self, "charged", False):
             return "ranged"  # Cat Single Target: the fight starts 3 s away, walking up (Prowl on the way)
         return self.g["dist"]
 
@@ -326,6 +326,8 @@ class Sim:
         rng = s.get("range")
         if rng == "melee" and self.dist() != "melee":
             return self.fail(name, "out of range")
+        if rng == "charge" and self.dist() == "melee":
+            return self.fail(name, "too close (needs 8-25 yards)")
         if rng == "ranged" and self.dist() == "melee" and self.g["cls"] == "HUNTER":
             return self.fail(name, "too close")
         if self.anywhere:
@@ -397,6 +399,8 @@ class Sim:
             total = pot.get("dot", 0) + pot.get("dot_per_cp", 0) * cp_now
             if total and s.get("debuff"):
                 self.dot_rate[name] = total / s["debuff"][0]
+        if s.get("range") == "charge":
+            self.charged = True  # Feral Charge: you are in melee range now
         if s.get("stealth"):
             self.stealth = True
         elif self.stealth:
