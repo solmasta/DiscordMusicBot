@@ -81,11 +81,14 @@ local PRESETS = {
     --   cooldown on Forever). "Faerie Fire (Feral)()|Faerie Fire": the Feral one once learned, else
     --   the normal one, which works in every form on Forever. Not an item of the loops (4.62): a
     --   castsequence stops on a spell that is on cooldown, so the loop would wait up to 6 s.
-    --   4.66: the normal Faerie Fire is OUT again (you: "100% from Attack, Faerie Fire was casting,
-    --   no other abilities"). It is a caster spell: cast in Cat or Bear Form the game takes you out
-    --   of the form to cast it (that is why it "works in every form" when clicked), and then Rake,
-    --   Shred, Claw and Rip cannot be cast, only Attack goes on. Only Faerie Fire (Feral)() now;
-    --   without the talent the line is dropped. Never put plain "Faerie Fire" in a form macro.
+    --   4.67: Faerie Fire is an item of the Claw loop again, never a /cast line before other lines.
+    --   In 4.65 the game did only Attack and Faerie Fire (you; your form did not change). Its 6 s
+    --   cooldown is a Forever change the game client does not know: during the cooldown the client
+    --   still sends the cast, the server refuses it, and nothing after that line runs on that press
+    --   ("another action is in progress"). Shifting Power (a Forever spell) behaves the same, which
+    --   is why Faerie Fire as the last line after it (4.63) was never cast. Inside the loop it is
+    --   reached about every 20 s, long after its cooldown, so it never blocks; it lasts 40 s.
+    --   RULE: Faerie Fire / Shifting Power only inside a loop or on the last line (tools/wowtest).
     --   4.65: moved up to the line after Ravage (you: "no Faerie Fire every 6 s"): as the last line
     --   it only came when every attack and Shifting Power failed, so in a fight it was rare. Now it
     --   goes out whenever its 6 s cooldown is ready; its 1 s global cooldown costs little, Energy
@@ -94,14 +97,13 @@ local PRESETS = {
     --   Cat bar to the same button there (WF.mirrorProwlBar), so the button keeps working.
     { name = "Druid - Feral Cat ANYWHERE", group = "cat", profile = "Single Target",
       title = "Feral Cat - Single Target", desc = "Prowl, Ravage, then Shred from behind or Claw from the front, Rake, Rip, Shifting Power, Faerie Fire.",
-      howto = "Cat Form, one target, any position. Start pressing before you reach the target and it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, Rake from the front. Then Shred whenever you are behind and Claw when you are not, Rake kept up, Rip at 5 combo points, Faerie Fire (Feral) every 6 s in combat once you have the talent (not the normal Faerie Fire: it takes you out of Cat Form), Shifting Power while you wait for Energy. Nothing in it breaks Prowl before the opener. On the Cat bar it is copied to the same button of the Prowl bar, so the button still works in Prowl.",
+      howto = "Cat Form, one target, any position. Start pressing before you reach the target and it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, Rake from the front. Then Shred whenever you are behind and Claw when you are not, Rake kept up, Rip at 5 combo points, Faerie Fire once per front loop (the Feral one once you have it, else the normal one; it lasts 40 s, so it stays up), Shifting Power while you wait for Energy. Nothing in it breaks Prowl before the opener. On the Cat bar it is copied to the same button of the Prowl bar, so the button still works in Prowl.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loops only move on when a spell actually casts.",
-      icon = "Prowl", track = { "Rake", "Rip", "Faerie Fire (Feral)" }, lines = {
+      icon = "Prowl", track = { "Rake", "Rip", "Faerie Fire (Feral)", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [stealth] Ravage",
-        "/cast [combat] Faerie Fire (Feral)()",
         "/castsequence [learned:Shred] reset=target Rake, Shred, Shred, Rake, Shred, Rip",
-        "/castsequence reset=target Rake, Claw, Rake, Claw, Rake, Rip",
+        "/castsequence reset=target Rake, Claw, Faerie Fire (Feral)()|Faerie Fire, Rake, Claw, Rake, Rip",
         "/cast [nocombat] !Prowl; Shifting Power",
     } },
     -- AOE (4.56; not from the guide: Cat Form has no AoE ability in Forever, Swipe is Bear only).
@@ -111,13 +113,12 @@ local PRESETS = {
     -- Rake could not cast (no Energy), so it raced through the targets. 4.65: Faerie Fire every 6 s,
     -- right after targeting, as in Single Target.
     { name = "Druid - Feral Cat MULTI (Rake spread)", group = "cat", profile = "AoE",
-      title = "Feral Cat - AoE", desc = "Rakes each new target you Tab to, then Claw and Rip, Faerie Fire every 6 s. Never changes target itself.",
-      howto = "Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips. Faerie Fire (Feral) every 6 s in combat once you have the talent (not the normal Faerie Fire: it takes you out of Cat Form), Shifting Power while you wait for Energy. It never changes your target by itself (it only picks one when you have none or yours died).",
+      title = "Feral Cat - AoE", desc = "Rakes each new target you Tab to, then Claw and Rip, Faerie Fire. Never changes target itself.",
+      howto = "Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips, with Faerie Fire after the second Claw (the Feral one once you have it, else the normal one). Shifting Power while you wait for Energy. It never changes your target by itself (it only picks one when you have none or yours died).",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
-      icon = "Rake", track = { "Rake", "Rip", "Faerie Fire (Feral)" }, lines = {
+      icon = "Rake", track = { "Rake", "Rip", "Faerie Fire (Feral)", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
-        "/cast [combat] Faerie Fire (Feral)()",
-        "/castsequence reset=target Rake, Claw, Claw, Claw, Claw, Rip",
+        "/castsequence reset=target Rake, Claw, Claw, Faerie Fire (Feral)()|Faerie Fire, Claw, Claw, Rip",
         "/cast [combat] Shifting Power",
     } },
     ------------------------------------------------------------------ BEAR TANK
@@ -167,16 +168,15 @@ local PRESETS = {
     -- uses the global cooldown and Swipe is skipped, so nothing changes. Maul until Swipe is learned.
     { name = "Druid - Bear Tank ALL-IN-ONE (no mods)", group = "bear", profile = "Single Target",
       title = "Bear Tank - Single Target", desc = "Primal Bite, Lacerate, Swipe, Demoralizing Roar, Faerie Fire; Maul until you learn Lacerate.",
-      howto = "Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar on each new target, Faerie Fire (Feral) every 6 s once you have the talent (not the normal Faerie Fire: it takes you out of Bear Form), Lacerate and Swipe in turn, Swipe with spare Rage, and Maul on every swing until you learn Lacerate. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.",
+      howto = "Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar on each new target, Lacerate, Swipe and Faerie Fire in turn (the Feral one once you have it, else the normal one), Swipe with spare Rage, and Maul on every swing until you learn Lacerate. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
-      icon = "Bear Form", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)" }, lines = {
+      icon = "Bear Form", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [nocombat] Enrage",
         "/startattack",
         "/cast Primal Bite",
         "/castsequence reset=combat/target Demoralizing Roar, null",
-        "/cast Faerie Fire (Feral)()",
-        "/castsequence reset=combat/target Lacerate, Swipe",
+        "/castsequence reset=combat/target Lacerate, Swipe, Faerie Fire (Feral)()|Faerie Fire",
         "/cast [unlearned:Lacerate] Maul",
         "/cast Swipe",
     } },

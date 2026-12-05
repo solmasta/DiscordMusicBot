@@ -42,7 +42,7 @@ Every rotation uses only abilities from the Forever class guides.
 
 | Spec | Single Target | AoE |
 |---|---|---|
-| **Feral Cat (Druid)** | Prowl, Ravage, then Shred from behind or Claw from the front, Rake, Rip, Shifting Power, Faerie Fire. | Rakes each new target you Tab to, then Claw and Rip, Faerie Fire every 6 s. Never changes target itself. |
+| **Feral Cat (Druid)** | Prowl, Ravage, then Shred from behind or Claw from the front, Rake, Rip, Shifting Power, Faerie Fire. | Rakes each new target you Tab to, then Claw and Rip, Faerie Fire. Never changes target itself. |
 | **Bear Tank (Druid)** | Primal Bite, Lacerate, Swipe, Demoralizing Roar, Faerie Fire; Maul until you learn Lacerate. | Primal Bite, Demoralizing Roar, Lacerate + 3 Swipes, twice. |
 | **Balance (Druid)** | Insect Swarm and Moonfire kept up; Wrath, Starfire, Starfire. | Hurricane at your cursor. 5+ enemies or trash. |
 | **Combat Rogue** | Shank on cooldown; Sinister Strike, SnD, Eviscerate. | Blade Flurry on cooldown + the single-target loop. |
@@ -67,9 +67,9 @@ Every rotation uses only abilities from the Forever class guides.
 
 How to use each rotation (the window shows the same text under **How to use** when you select one):
 
-- **Feral Cat - Single Target:** Cat Form, one target, any position. Start pressing before you reach the target and it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, Rake from the front. Then Shred whenever you are behind and Claw when you are not, Rake kept up, Rip at 5 combo points, Faerie Fire (Feral) every 6 s in combat once you have the talent (not the normal Faerie Fire: it takes you out of Cat Form), Shifting Power while you wait for Energy. Nothing in it breaks Prowl before the opener. On the Cat bar it is copied to the same button of the Prowl bar, so the button still works in Prowl.
-- **Feral Cat - AoE:** Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips. Faerie Fire (Feral) every 6 s in combat once you have the talent (not the normal Faerie Fire: it takes you out of Cat Form), Shifting Power while you wait for Energy. It never changes your target by itself (it only picks one when you have none or yours died).
-- **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar on each new target, Faerie Fire (Feral) every 6 s once you have the talent (not the normal Faerie Fire: it takes you out of Bear Form), Lacerate and Swipe in turn, Swipe with spare Rage, and Maul on every swing until you learn Lacerate. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.
+- **Feral Cat - Single Target:** Cat Form, one target, any position. Start pressing before you reach the target and it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, Rake from the front. Then Shred whenever you are behind and Claw when you are not, Rake kept up, Rip at 5 combo points, Faerie Fire once per front loop (the Feral one once you have it, else the normal one; it lasts 40 s, so it stays up), Shifting Power while you wait for Energy. Nothing in it breaks Prowl before the opener. On the Cat bar it is copied to the same button of the Prowl bar, so the button still works in Prowl.
+- **Feral Cat - AoE:** Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips, with Faerie Fire after the second Claw (the Feral one once you have it, else the normal one). Shifting Power while you wait for Energy. It never changes your target by itself (it only picks one when you have none or yours died).
+- **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar on each new target, Lacerate, Swipe and Faerie Fire in turn (the Feral one once you have it, else the normal one), Swipe with spare Rage, and Maul on every swing until you learn Lacerate. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.
 - **Bear Tank - AoE:** Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack, then Lacerate and three Swipes twice, then Demoralizing Roar again (about every 15-20 seconds). Growl or Challenging Roar yourself when a mob runs at someone else.
 - **Balance - Single Target:** Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps Insect Swarm and Moonfire up (recast every 12 seconds) and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.
 - **Balance - AoE:** 5+ enemies or trash. Point your mouse at the pack and press: Hurricane lands there, and Wrath on your target while Hurricane is on cooldown. Pressing again while it channels does nothing, so it won't cancel itself.
@@ -148,11 +148,12 @@ How they were chosen:
   and a combo point for 40), so the front loop Rakes every other cast: Rake, Claw, Rake, Claw, Rake, Rip.
   Shifting Power in combat when the builders are short on Energy (never in Prowl: it would take
   you out of it). Prowl is cast only when nothing else can be (on the way in), so a press in range
-  never goes into Prowl and attacks in the same press. Faerie Fire (Feral) goes out every 6 s
-  in combat once you have the talent (the line right after Ravage, so it never pulls from 30 yards or
-  breaks Prowl). The normal Faerie Fire is never used in Cat or Bear Form: it is a caster spell, and
-  casting it takes you out of the form, after which only Attack goes on. Ferocious Bite stays on your
-  own key.
+  never goes into Prowl and attacks in the same press. Faerie Fire is an item of the front loop
+  (the Feral one once you have it, else the normal one; it lasts 40 s). It is never a line of its
+  own before other lines: its 6 s cooldown on Forever is unknown to the game client, so during the
+  cooldown the cast is sent, the server refuses it, and nothing after it runs on that press (that
+  is what made 4.65 do only Attack and Faerie Fire). Shifting Power behaves the same, so it is the
+  last line. Ferocious Bite stays on your own key.
 
 ## Prowl bar (Druid)
 

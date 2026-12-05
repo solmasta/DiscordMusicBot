@@ -287,12 +287,21 @@ class Sim:
             self.error("'%s' is not a spell the simulator knows (typo, or add it to tools/sim/spells.py)" % name)
             return self.fail(name, "unknown spell")
         t = self.t
+        if getattr(self, "_sent", False):
+            # an earlier line this press was sent to the server and refused: the game answers every
+            # later cast of the same press with "another action is in progress"
+            return self.fail(name, "press used up by a refused cast")
         if self.cast_until > t:
             return self.fail(name, "busy casting")
         gcd = s.get("gcd", True)
         if gcd and self.gcd_until > t:
             return self.fail(name, "global cooldown")
         if self.cd.get(name, 0) > t:
+            if s.get("server_cd"):
+                # Forever cooldown the game client does not know: the cast is sent anyway, the server
+                # refuses it, and nothing after it in the macro runs on this press (4.67)
+                self._sent = True
+                return self.fail(name, "refused by the server (cooldown) - blocks the rest of the press")
             return self.fail(name, "on cooldown")
         if s.get("caster") and self.form in ("cat", "bear"):
             self.form_pops += 1
@@ -492,6 +501,7 @@ class Sim:
         return None
 
     def press_once(self):
+        self._sent = False
         did, tried = [], []
         self._why = {}
         lines = self.p["lines"]

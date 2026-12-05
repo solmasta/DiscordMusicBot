@@ -48,6 +48,15 @@ note(("%d rotations for %s"):format(#mine, CLASS))
 -- not work on the Forever client (4.47), so no built-in may need it
 for _, p in ipairs(mine) do
     check(WF.plainMacro(p) ~= nil, p.name .. ": needs the /click step button (not a plain macro)")
+    -- 4.67: Faerie Fire and Shifting Power have Forever cooldowns the game client does not know:
+    -- during the cooldown the cast is sent, refused by the server, and no later line of the macro
+    -- runs on that press. As a /cast line they may only be the last line (inside a loop is fine).
+    for li, line in ipairs(p.lines or {}) do
+        if line:match("^/cast ") and (line:find("Faerie Fire", 1, true) or line:find("Shifting Power", 1, true))
+                and li < #p.lines then
+            check(false, p.name .. ": '" .. line .. "' blocks the lines after it while on cooldown")
+        end
+    end
     -- 4.64: a castsequence "reset=<seconds>" timer starts again on every press, so a key pressed
     -- steadily never reaches it: it must also reset on target or combat, or the step never returns
     for _, line in ipairs(p.lines or {}) do
@@ -348,11 +357,8 @@ if CLASS == "DRUID" then
     end
 end
 
--- 8e. Faerie Fire in Cat / Bear: only Faerie Fire (Feral). The normal one is a caster spell: cast in
--- a form it takes you out of the form, and then the rotation stops (4.66: only Attack was left).
+-- 8e. Faerie Fire: the Feral one once learned, else the normal one (usable in every form on Forever)
 if CLASS == "DRUID" then
-    local forms = {}
-    for _, p in ipairs(mine) do if p.group == "cat" or p.group == "bear" then forms[#forms + 1] = p end end
     local cat
     for _, p in ipairs(mine) do if p.name == "Druid - Feral Cat ANYWHERE" then cat = p end end
     local i
@@ -365,11 +371,9 @@ if CLASS == "DRUID" then
         for _, n in ipairs(MOCK.learned) do if n == "Faerie Fire" then hasPlain = true end end
         if not hasPlain then table.insert(MOCK.learned, "Faerie Fire") end
         WF.invalidateSpellbook()
-        for _, p in ipairs(forms) do
-            local m2 = WF.plainMacro(p) or ""
-            check(not m2:find("Faerie Fire", 1, true),
-                p.name .. ": casts the normal Faerie Fire, which takes you out of the form: " .. m2)
-        end
+        local m2 = WF.plainMacro(cat) or ""
+        check(m2:find(", Faerie Fire,", 1, true) and not m2:find("(Feral)", 1, true),
+            "Cat macro does not use the normal Faerie Fire when the Feral one is not learned: " .. m2)
         table.insert(MOCK.learned, i, "Faerie Fire (Feral)")
         WF.invalidateSpellbook()
     end

@@ -33,9 +33,9 @@ sp("Ferocious Bite", res="energy", cost=35, finisher=True, range="melee", forms=
 sp("Pounce", res="energy", cost=50, cp=1, debuff=(18, 1), range="melee", forms={CAT}, needs={"stealth"})
 sp("Prowl", gcd=False, cd=10, forms={CAT}, stealth=True)
 sp("Ravage", res="energy", cost=60, cp=1, range="melee", forms={CAT}, needs={"stealth", "behind"})
-sp("Shifting Power", cd=8, energy_gain=40, forms={CAT})
-sp("Faerie Fire", cd=6, caster=True, debuff=(40, 1), forms={None, MOONKIN})  # caster spell: cast in Cat/Bear it takes you out of the form (4.66)
-sp("Faerie Fire (Feral)", cd=6, debuff=(40, 1), forms={CAT, BEAR})  # written "Faerie Fire (Feral)()" in macros
+sp("Shifting Power", cd=8, server_cd=True, energy_gain=40, forms={CAT})  # Forever spell: cooldown only the server knows (4.67)
+sp("Faerie Fire", cd=6, server_cd=True, debuff=(40, 1))  # Forever: usable in every form (form stays); 6 s cooldown only the server knows (4.67)
+sp("Faerie Fire (Feral)", cd=6, server_cd=True, debuff=(40, 1), forms={CAT, BEAR})  # written "Faerie Fire (Feral)()" in macros
 sp("Primal Bite", res="rage", cost=15, cd=6, range="melee", forms={BEAR})
 sp("Lacerate", res="rage", cost=15, debuff=(15, 5), range="melee", forms={BEAR})
 sp("Swipe", res="rage", cost=20, range="melee", forms={BEAR}, aoe=3)
