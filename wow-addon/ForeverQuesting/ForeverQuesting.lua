@@ -75,7 +75,8 @@ arrow.hint:SetWidth(280)
 arrow.hint:SetJustifyH("CENTER")
 arrow.hint:SetTextColor(1, 0.9, 0.5)
 
-local function rotate(tex, angle)
+-- Fallback for clients without Texture:SetRotation: rotate via texcoords.
+local function rotateCoords(tex, angle)
     local c, s = math.cos(angle) / 2, math.sin(angle) / 2
     tex:SetTexCoord(
         0.5 - c + s, 0.5 - s - c,
@@ -83,6 +84,106 @@ local function rotate(tex, angle)
         0.5 + c + s, 0.5 + s - c,
         0.5 + c - s, 0.5 + s + c)
 end
+
+-- rel = radians clockwise from straight ahead (0 = target in front, pi/2 = to your right).
+-- SetRotation turns counter-clockwise for positive values, hence the minus sign.
+local function rotate(tex, rel)
+    if tex.SetRotation then tex:SetRotation(-rel) else rotateCoords(tex, -rel) end
+end
+
+---------------------------------------------------------------------------
+-- Compass bar: a strip showing your heading (N/E/S/W) with a mark for the target
+---------------------------------------------------------------------------
+local BAR_W, BAR_H = 360, 20
+local BAR_HALF = BAR_W / 2 - 8
+local bar = CreateFrame("Frame", "ForeverQuestingBar", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+bar:SetSize(BAR_W, BAR_H)
+bar:SetPoint("TOP", UIParent, "TOP", 0, -60)
+bar:SetMovable(true)
+bar:EnableMouse(true)
+bar:SetClampedToScreen(true)
+bar:RegisterForDrag("LeftButton")
+bar:SetScript("OnDragStart", function(self) if not (db.hud and db.hud.locked) then self:StartMoving() end end)
+bar:SetScript("OnDragStop", function(self)
+    self:StopMovingOrSizing()
+    local pt, _, rp, x, y = self:GetPoint()
+    db.barPos = { pt, rp, x, y }
+end)
+if bar.SetBackdrop then
+    bar:SetBackdrop({
+        bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
+        edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+        edgeSize = 10, insets = { left = 3, right = 3, top = 3, bottom = 3 },
+    })
+    bar:SetBackdropColor(0, 0, 0, 0.65)
+end
+bar:Hide()
+
+local COMPASS = { [0] = "N", "NE", "E", "SE", "S", "SW", "W", "NW" }
+bar.ticks, bar.labels = {}, {}
+for i = 0, 23 do
+    if i % 3 == 0 then
+        local fs = bar:CreateFontString(nil, "OVERLAY", i % 6 == 0 and "GameFontNormal" or "GameFontHighlightSmall")
+        fs:SetText(COMPASS[i / 3])
+        bar.labels[i] = fs
+    else
+        local t = bar:CreateTexture(nil, "ARTWORK")
+        t:SetColorTexture(1, 1, 1, 0.45)
+        t:SetSize(1, 6)
+        bar.ticks[i] = t
+    end
+end
+
+local center = bar:CreateTexture(nil, "OVERLAY")   -- your forward direction
+center:SetColorTexture(1, 0.82, 0, 0.9)
+center:SetSize(2, 5)
+center:SetPoint("BOTTOM", bar, "BOTTOM", 0, 3)
+
+bar.mark = bar:CreateTexture(nil, "OVERLAY")        -- the waypoint
+bar.mark:SetColorTexture(1, 0.9, 0.1, 1)
+bar.mark:SetSize(6, BAR_H + 8)
+bar.markText = bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+bar.markText:SetPoint("BOTTOM", bar.mark, "TOP", 0, 1)
+
+local function normAngle(a) return (a + math.pi) % (2 * math.pi) - math.pi end
+
+local function updateBar(rel, yards)
+    if not bar:IsShown() then return end
+    local face = GetPlayerFacing() or 0
+    for i = 0, 23 do
+        local r = normAngle(math.rad(i * 15) + face)   -- bearing of this tick relative to you
+        local obj = bar.labels[i] or bar.ticks[i]
+        if math.abs(r) <= math.pi / 2 then
+            obj:ClearAllPoints()
+            obj:SetPoint("CENTER", bar, "CENTER", r / (math.pi / 2) * BAR_HALF, 0)
+            obj:Show()
+        else
+            obj:Hide()
+        end
+    end
+    if not rel then bar.mark:Hide(); bar.markText:SetText("") return end
+    local r = normAngle(rel)
+    local off = math.abs(r) > math.pi / 2
+    local x = math.max(-1, math.min(1, r / (math.pi / 2))) * BAR_HALF
+    bar.mark:ClearAllPoints()
+    bar.mark:SetPoint("CENTER", bar, "CENTER", x, 0)
+    bar.mark:Show()
+    local onTarget = math.abs(r) < 0.12
+    if onTarget then bar.mark:SetColorTexture(0.2, 1, 0.4, 1)
+    elseif off then bar.mark:SetColorTexture(1, 0.4, 0.2, 1)
+    else bar.mark:SetColorTexture(1, 0.9, 0.1, 1) end
+    local arrowTxt = off and (r > 0 and ">> " or "<< ") or ""
+    local arrowTxtR = off and (r > 0 and "" or "") or ""
+    bar.markText:SetText(arrowTxt .. (yards and string.format("%d yd", yards) or "") .. arrowTxtR)
+end
+
+local function applyStyle()
+    local st = db.style or "both"
+    arrow.tex:SetShown(st ~= "bar")
+    bar:SetShown(arrow:IsShown() and st ~= "arrow")
+end
+arrow:SetScript("OnShow", applyStyle)
+arrow:SetScript("OnHide", function() bar:Hide() end)
 
 local function clearActive()
     active = nil
@@ -110,13 +211,19 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     self.t = (self.t or 0) + elapsed
     if self.t < 0.03 or not active then return end
     self.t = 0
-    local yards, angle = vectorToWaypoint(active)
+    local yards, bearing = vectorToWaypoint(active)
     if not yards then
         self.dist:SetText("no path (other zone?)")
+        updateBar(nil)
         return
     end
-    local facing = GetPlayerFacing() or 0
-    rotate(self.tex, angle - facing)
+    -- bearing is clockwise from north; GetPlayerFacing is counter-clockwise from north,
+    -- so the target relative to where you're looking is bearing + facing.
+    local rel = bearing + (GetPlayerFacing() or 0)
+    rotate(self.tex, rel)
+    local aligned = math.abs(normAngle(rel)) < 0.17
+    self.tex:SetVertexColor(aligned and 0.3 or 1, 1, aligned and 0.5 or 1)
+    updateBar(rel, yards)
     self.title:SetText(active.title or "Waypoint")
     self.dist:SetText(string.format("%d yd", yards))
     if yards <= ARRIVE_YARDS then
@@ -392,6 +499,7 @@ local function usage()
     print("  /fq auto [on|off]         use learned data for stops automatically;  /fq unlearn <quest>")
     print("  /fq area [level N]        list areas for your level;  /fq area <n|name> picks one;  off clears")
     print("  /fq entrance here|<x> <y> save where to start in that area")
+    print("  /fq style arrow|bar|both  rotating arrow, compass bar, or both")
     print("  /fq hud [show|hide|lock|unlock|scale n|alpha n|reset]   the info panel")
     print("  /fq reset                 reset arrow position")
 end
@@ -890,7 +998,9 @@ function handlers.clearroute() db.route = {}; routeIndex = 0; clearActive(); say
 function handlers.clear() routeIndex = 0; clearActive() end
 
 function handlers.reset()
-    db.arrowPos = nil
+    db.arrowPos, db.barPos = nil, nil
+    bar:ClearAllPoints()
+    bar:SetPoint("TOP", UIParent, "TOP", 0, -60)
     arrow:ClearAllPoints()
     arrow:SetPoint("TOP", UIParent, "TOP", 0, -140)
 end
@@ -1000,6 +1110,16 @@ function handlers.entrance(args)
     say("Entrance saved for " .. db.area .. ".")
 end
 
+function handlers.style(args)
+    local v = args:lower()
+    if v ~= "arrow" and v ~= "bar" and v ~= "both" then
+        say("/fq style arrow | bar | both   (current: " .. (db.style or "both") .. ")") return
+    end
+    db.style = v
+    applyStyle()
+    say("Guide style: " .. v)
+end
+
 function handlers.hud(args)
     local c = db.hud
     local cmd, val = args:match("^(%S*)%s*(.-)$")
@@ -1053,6 +1173,10 @@ f:SetScript("OnEvent", function(_, event, arg1)
         if db.arrowPos then
             arrow:ClearAllPoints()
             arrow:SetPoint(db.arrowPos[1], UIParent, db.arrowPos[2], db.arrowPos[3], db.arrowPos[4])
+        end
+        if db.barPos then
+            bar:ClearAllPoints()
+            bar:SetPoint(db.barPos[1], UIParent, db.barPos[2], db.barPos[3], db.barPos[4])
         end
         applyHud()
         say("loaded. Type /fq for commands.")
