@@ -614,15 +614,17 @@ end
 SLASH_FOREVERCOACH1 = "/fc"
 SLASH_FOREVERCOACH2 = "/forevercoach"
 SlashCmdList["FOREVERCOACH"] = function(msg)
-  msg = string.lower(msg or "")
+  local rawMsg = msg or ""
+  msg = string.lower(rawMsg)
   if msg == "" or msg == "ui" or msg == "window" then FC.UI.Toggle()
   elseif msg == "help" then
-    FC.Print("/fc (window) | advice | gear | build | weights | weight <stat> <n> | stats | minimap | hints on|off | reset")
+    FC.Print("/fc (window) | advice | gear | build | weights | weight <stat> <n> | score <item> | stats | minimap | hints on|off | reset")
   elseif msg == "advice" then FC.ShowAdvice(true)
   elseif msg == "stats" then FC.Stats()
   elseif msg == "build" then FC.ShowBuild()
   elseif msg == "gear" then FC.ShowGear()
   elseif msg == "weights" then FC.ShowWeights()
+  elseif msg == "score" or string.sub(msg, 1, 6) == "score " then FC.ScoreItem(rawMsg)
   elseif string.sub(msg, 1, 7) == "weight " then
     local stat, val = string.match(msg, "^weight%s+(%S+)%s*(%S*)")
     FC.SetWeight(stat, val)

@@ -85,3 +85,10 @@ Cat Form stat weights and the Build tab's stat priority now follow the Forever F
 ## 0.4.1: talents and builds
 
 The Build tab now starts with your talents: points per tree, the guide build that fits your level and role, and a comparison with it (missing talents, talents outside the build, next points to take). Only Feral Druid has builds so far. Its leveling build has a full talent list; the level 60 builds are point splits only, because the guide gave no list.
+
+## 0.5.0: better item parsing and weapon scoring
+
+- Items are now read two ways and merged: the game's item stats plus the item tooltip. The tooltip catches "Equip:" effects the item API misses (attack power, crit %, hit %, mana per 5 sec, spell power, healing, dodge/parry, defense, block value) and weapon DPS.
+- Weapons are scored with a Weapon DPS weight (`/fc weight dps <n>` to tune). One-hand and two-hand weapons are not compared. A weapon type your class could not use in Vanilla gets a "check your class can use this weapon type" warning, because Forever's rules may differ.
+- `/fc score` followed by a shift-clicked item shows exactly which stats were read, what each is worth, and the score against what you wear. Use it to check the parsing.
+- Tooltip parsing reads English text only. The Weapon DPS weights are my estimates.

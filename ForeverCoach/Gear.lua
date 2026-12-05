@@ -7,6 +7,7 @@ local STAT_NAMES = {
   str = "Strength", agi = "Agility", sta = "Stamina", int = "Intellect", spi = "Spirit",
   ap = "Attack Power", sp = "Spell Power", heal = "Healing", hit = "Hit", crit = "Crit",
   mp5 = "MP5", armor = "Armor", def = "Defense", block = "Block Value", avoid = "Dodge/Parry",
+  dps = "Weapon DPS",
 }
 
 local WEIGHTS = {
@@ -36,8 +37,8 @@ local WEIGHTS = {
   ["WARLOCK|Destruction"]= { sp = 1.0, sta = 0.5, hit = 2.0, crit = 1.8, int = 0.3, spi = 0.2 },
   ["DRUID|Balance"]      = { sp = 1.0, hit = 2.0, crit = 1.3, int = 0.6, spi = 0.4, sta = 0.3 },
   ["DRUID|Restoration"]  = { heal = 1.0, sp = 1.0, int = 1.2, mp5 = 2.0, spi = 0.6, sta = 0.3 },
-  ["DRUID|Feral Combat"] = { crit = 2.2, hit = 2.0, agi = 1.2, str = 1.2, ap = 0.6, int = 0.3, sta = 0.3, spi = 0.2 },
-  ["DRUID|Feral Combat|Bear Form"] = { sta = 1.5, armor = 0.06, agi = 1.0, str = 0.5, ap = 0.3, avoid = 1.0, hit = 0.8 },
+  ["DRUID|Feral Combat"] = { dps = 3, crit = 2.2, hit = 2.0, agi = 1.2, str = 1.2, ap = 0.6, int = 0.3, sta = 0.3, spi = 0.2 },
+  ["DRUID|Feral Combat|Bear Form"] = { dps = 2, sta = 1.5, armor = 0.06, agi = 1.0, str = 0.5, ap = 0.3, avoid = 1.0, hit = 0.8 },
 }
 
 local CLASS_DEFAULT = {
@@ -63,6 +64,12 @@ function FC.GetWeights()
   if ai then for k, v in pairs(ai) do if STAT_NAMES[k] and type(v) == "number" then w[k] = v end end end
   local over = ForeverCoachDB and ForeverCoachDB.weights and ForeverCoachDB.weights[base]
   if over then for k, v in pairs(over) do w[k] = v end end
+  if w.dps == nil then
+    -- Weapon DPS: matters a lot for melee damage dealers, little for casters and healers.
+    if (w.str or w.agi or w.ap) and (w.hit or 0) >= 2 then w.dps = 2.5
+    elseif (w.str or w.agi or w.ap) then w.dps = 1
+    else w.dps = 0.3 end
+  end
   return w, base
 end
 
@@ -101,13 +108,101 @@ local function rawStats(link)
   return {}
 end
 
--- Returns mapped stats {str=..}, known(boolean)
+
+-- ------------------------------------------------------------ tooltip parsing
+-- GetItemStats misses many "Equip:" effects (attack power, crit %, hit %, mana per 5, spell power)
+-- and weapon DPS, so item tooltips are read as well. English client text.
+local function tipLines(link)
+  local out = {}
+  if C_TooltipInfo and C_TooltipInfo.GetHyperlink then
+    local ok, data = pcall(C_TooltipInfo.GetHyperlink, link)
+    if ok and type(data) == "table" and type(data.lines) == "table" then
+      for _, ln in ipairs(data.lines) do
+        if TooltipUtil and TooltipUtil.SurfaceArgs then pcall(TooltipUtil.SurfaceArgs, ln) end
+        local t = FC.Clean(ln.leftText)
+        if type(t) == "string" then table.insert(out, t) end
+      end
+      if #out > 0 then return out end
+    end
+  end
+  local ok = pcall(function()
+    if not FC.scanTip then
+      FC.scanTip = CreateFrame("GameTooltip", "ForeverCoachScanTip", nil, "GameTooltipTemplate")
+    end
+    local tip = FC.scanTip
+    tip:SetOwner(UIParent, "ANCHOR_NONE")
+    tip:ClearLines()
+    tip:SetHyperlink(link)
+    for i = 1, tip:NumLines() do
+      local fs = _G["ForeverCoachScanTipTextLeft" .. i]
+      local t = fs and FC.Clean(fs:GetText())
+      if type(t) == "string" then table.insert(out, t) end
+    end
+  end)
+  return out
+end
+
+local PLAIN = { strength = "str", agility = "agi", stamina = "sta", intellect = "int", spirit = "spi" }
+
+-- Returns { stat = number }, found(boolean)
+local function parseTip(link)
+  local st, found = {}, false
+  local function add(s, v)
+    v = tonumber(v)
+    if s and v then st[s] = (st[s] or 0) + v; found = true end
+  end
+  for _, raw in ipairs(tipLines(link)) do
+    local t = string.lower(raw)
+    local n, name = string.match(t, "^%+(%d+) (%a+)$")
+    if n and PLAIN[name] then add(PLAIN[name], n) end
+    local a = string.match(t, "^(%d+) armor$")
+    if a then add("armor", a) end
+    local d = string.match(t, "%(([%d%.]+) damage per second%)")
+    if d then add("dps", d) end
+    if string.find(t, "^equip:") or string.find(t, "^%+") then
+      local v
+      v = string.match(t, "attack power by (%d+)") or string.match(t, "%+(%d+) attack power")
+      if v and not string.find(t, "ranged attack power", 1, true) and not string.find(t, "versus", 1, true) then add("ap", v) end
+      v = string.match(t, "critical strike by (%d+%.?%d*)%%") or string.match(t, "critical strike chance by (%d+%.?%d*)%%")
+      if v and not string.find(t, "spell", 1, true) then add("crit", v) end
+      v = string.match(t, "chance to hit by (%d+%.?%d*)%%")
+      if v and not string.find(t, "spell", 1, true) then add("hit", v) end
+      v = string.match(t, "restores (%d+) mana per 5")
+      if v then add("mp5", v) end
+      v = string.match(t, "healing done by spells and effects by up to (%d+)")
+      if v then add("heal", v) end
+      v = string.match(t, "damage and healing done by magical spells and effects by up to (%d+)")
+      if v then add("sp", v); add("heal", v) end
+      v = string.match(t, "spell damage and healing by up to (%d+)")
+      if v then add("sp", v); add("heal", v) end
+      v = string.match(t, "chance to dodge an attack by (%d+%.?%d*)%%") or string.match(t, "chance to parry an attack by (%d+%.?%d*)%%")
+      if v then add("avoid", v) end
+      v = string.match(t, "defense skill by (%d+)") or string.match(t, "increased defense %+(%d+)")
+      if v then add("def", v) end
+      v = string.match(t, "block value of your shield by (%d+)")
+      if v then add("block", v) end
+    end
+  end
+  return st, found
+end
+
+-- Returns mapped stats {str=..}, known(boolean). Merges the item API with the parsed tooltip.
 local function itemStats(link)
   local raw = rawStats(link)
   local out, any = {}, false
   for k, v in pairs(raw) do
     local s = classify(k)
     if s and type(v) == "number" then out[s] = (out[s] or 0) + v; any = true end
+  end
+  local tip, tfound = {}, false
+  local ok, a, b = pcall(parseTip, link)
+  if ok then tip, tfound = a, b end
+  if tfound then
+    for s, v in pairs(tip) do
+      -- same stat from both sources: take the larger rather than adding twice
+      if not out[s] or v > out[s] then out[s] = v end
+    end
+    any = true
   end
   return out, any
 end
@@ -122,6 +217,7 @@ local EQUIPLOC_SLOT = {
   INVTYPE_HEAD = 1, INVTYPE_NECK = 2, INVTYPE_SHOULDER = 3, INVTYPE_CHEST = 5, INVTYPE_ROBE = 5,
   INVTYPE_WAIST = 6, INVTYPE_LEGS = 7, INVTYPE_FEET = 8, INVTYPE_WRIST = 9, INVTYPE_HAND = 10,
   INVTYPE_FINGER = 11, INVTYPE_CLOAK = 15, INVTYPE_SHIELD = 17,
+  INVTYPE_WEAPON = 16, INVTYPE_2HWEAPON = 16, INVTYPE_WEAPONMAINHAND = 16,
 }
 local ARMOR_SLOTS = { [1] = true, [3] = true, [5] = true, [6] = true, [7] = true, [8] = true, [9] = true, [10] = true }
 local TIER = { Cloth = 1, Leather = 2, Mail = 3, Plate = 4 }
@@ -143,6 +239,32 @@ local function itemInfo(link)
     local name, _, quality, ilvl, minLevel, _, subType, _, equipLoc = GetItemInfo(link)
     if name then return name, quality, ilvl, minLevel, subType, equipLoc end
   end
+end
+
+
+-- Vanilla weapon rules by class (Forever's ruleset is custom, so unknown types are only flagged).
+local WEAPONS = {
+  WARRIOR = "One-Handed Axes Two-Handed Axes One-Handed Maces Two-Handed Maces One-Handed Swords Two-Handed Swords Daggers Fist Weapons Polearms Staves",
+  PALADIN = "One-Handed Axes Two-Handed Axes One-Handed Maces Two-Handed Maces One-Handed Swords Two-Handed Swords Polearms",
+  HUNTER = "One-Handed Axes Two-Handed Axes One-Handed Swords Two-Handed Swords Daggers Fist Weapons Polearms Staves",
+  ROGUE = "One-Handed Maces One-Handed Swords Daggers Fist Weapons",
+  PRIEST = "One-Handed Maces Daggers Staves Wands",
+  SHAMAN = "One-Handed Axes Two-Handed Axes One-Handed Maces Two-Handed Maces Daggers Fist Weapons Staves",
+  MAGE = "One-Handed Swords Daggers Staves Wands",
+  WARLOCK = "One-Handed Swords Daggers Staves Wands",
+  DRUID = "One-Handed Maces Two-Handed Maces Daggers Fist Weapons Polearms Staves",
+}
+local function weaponAllowed(subType)
+  local list = WEAPONS[className()]
+  if not list or not subType then return true end
+  return string.find(list, subType, 1, true) ~= nil
+end
+
+local function twoHandMismatch(it)
+  local link = GetInventoryItemLink("player", 16)
+  if not link then return false end
+  local _, _, _, _, _, eqLoc = itemInfo(link)
+  return (eqLoc == "INVTYPE_2HWEAPON") ~= (it.equipLoc == "INVTYPE_2HWEAPON")
 end
 
 local function bagCount(bag)
@@ -208,14 +330,14 @@ function FC.ShowWeights()
   local parts = {}
   for i = 1, #list do parts[i] = (STAT_NAMES[list[i][1]] or list[i][1]) .. " " .. list[i][2] end
   FC.Print("Stat weights for " .. base .. " (generic, not simmed): " .. table.concat(parts, ", "))
-  FC.Print("Change one with /fc weight <stat> <value>  (stats: str agi sta int spi ap sp heal hit crit mp5 armor def block avoid). /fc weight reset restores defaults.")
+  FC.Print("Change one with /fc weight <stat> <value>  (stats: str agi sta int spi ap sp heal hit crit mp5 armor def block avoid dps). /fc weight reset restores defaults.")
 end
 
 function FC.SetWeight(stat, value)
   local base = select(2, FC.GetWeights())
   ForeverCoachDB.weights = ForeverCoachDB.weights or {}
   if stat == "reset" then ForeverCoachDB.weights[base] = nil; FC.Print("Weights reset for " .. base .. ".") return end
-  if not STAT_NAMES[stat] then FC.Print("Unknown stat. Use: str agi sta int spi ap sp heal hit crit mp5 armor def block avoid") return end
+  if not STAT_NAMES[stat] then FC.Print("Unknown stat. Use: str agi sta int spi ap sp heal hit crit mp5 armor def block avoid dps") return end
   local v = tonumber(value)
   if not v then FC.Print("Usage: /fc weight <stat> <number>") return end
   ForeverCoachDB.weights[base] = ForeverCoachDB.weights[base] or {}
@@ -223,7 +345,7 @@ function FC.SetWeight(stat, value)
   FC.Print("Weight for " .. STAT_NAMES[stat] .. " set to " .. v .. " (" .. base .. ").")
 end
 
-local SLOT_NAMES = { [1] = "Head", [2] = "Neck", [3] = "Shoulders", [5] = "Chest", [6] = "Waist", [7] = "Legs",
+local SLOT_NAMES = { [16] = "Weapon", [1] = "Head", [2] = "Neck", [3] = "Shoulders", [5] = "Chest", [6] = "Waist", [7] = "Legs",
   [8] = "Feet", [9] = "Wrists", [10] = "Hands", [11] = "Ring", [12] = "Ring", [15] = "Back", [17] = "Shield" }
 
 local function green(t) return "|cff40ff40" .. t .. "|r" end
@@ -236,16 +358,15 @@ local function diffLine(new, old, w)
   for s in pairs(new) do seen[s] = true end
   for s in pairs(old) do seen[s] = true end
   for s in pairs(seen) do
-    if s ~= "dps" then
-      local d = (new[s] or 0) - (old[s] or 0)
-      if d ~= 0 then table.insert(rows, { s = s, d = d, mag = math.abs(d) * (w[s] or 0.05) }) end
-    end
+    local d = (new[s] or 0) - (old[s] or 0)
+    if s == "dps" then d = math.floor(d * 10 + 0.5) / 10 end
+    if d ~= 0 then table.insert(rows, { s = s, d = d, mag = math.abs(d) * (w[s] or 0.05) }) end
   end
   table.sort(rows, function(a, b) return a.mag > b.mag end)
   local parts = {}
   for i = 1, math.min(5, #rows) do
     local r = rows[i]
-    local label = (r.d > 0 and "+" or "") .. r.d .. " " .. (STAT_NAMES[r.s] or r.s)
+    local label = (r.d > 0 and "+" or "") .. (r.s == "dps" and string.format("%.1f", r.d) or r.d) .. " " .. (STAT_NAMES[r.s] or r.s)
     parts[i] = r.d > 0 and green(label) or red(label)
   end
   return table.concat(parts, "  ")
@@ -295,6 +416,8 @@ function FC.ShowGear()
       end
       if not armorOk then
         -- wrong armor type for your class: skip silently
+      elseif slot == 16 and twoHandMismatch(it) then
+        -- one-hand vs two-hand: not a like-for-like swap, so not compared
       elseif it.minLevel > lvl then
         table.insert(later, it)
       elseif not it.known then
@@ -315,7 +438,8 @@ function FC.ShowGear()
           local gain = (candScore - curScore) / math.max(curScore, 1) * 100
           if candScore > curScore and gain >= 8 then
             local oldStats = curLink and itemStats(curLink) or {}
-            table.insert(ups, { it = it, gain = gain, slot = slot, curLink = curLink, oldStats = oldStats })
+            table.insert(ups, { it = it, gain = gain, slot = slot, curLink = curLink, oldStats = oldStats,
+              check = (slot == 16 and not weaponAllowed(it.subType)) })
           end
         end
       end
@@ -331,6 +455,7 @@ function FC.ShowGear()
       local u = ups[i]
       local slotName = SLOT_NAMES[u.slot] or "Item"
       local head = string.format("- %s: %s  (%s)", slotName, u.it.link, rating(u.gain))
+      if u.check then head = head .. "  |cffffa633check your class can use this weapon type|r" end
       FC.Print(head)
       if u.curLink then
         FC.Print("    replaces " .. u.curLink)
@@ -354,7 +479,38 @@ function FC.ShowGear()
     for i = 1, math.min(5, #unknown) do FC.Print("    " .. unknown[i].link) end
   end
   if loading > 0 then FC.Print(loading .. " item(s) were still loading; open this tab again in a moment.") end
-  FC.Print("Weights are generic starting points. Type /fc weights to see them and /fc weight <stat> <value> to tune. Trinkets and weapons are not scored.")
+  FC.Print("Weights are generic starting points. Type /fc weights to see them and /fc weight <stat> <value> to tune. Trinkets and off-hands are not scored. One-hand and two-hand weapons are not compared with each other.")
+end
+
+-- /fc score <item link>: shows how an item was read and scored (to check the parsing).
+function FC.ScoreItem(arg)
+  local link = arg and string.match(arg, "|H(item:[^|]+)|h")
+  if not link then FC.Print("Usage: /fc score then shift-click an item into the chat box, e.g. /fc score [Item]") return end
+  local name, quality, ilvl, minLevel, subType, equipLoc = itemInfo(link)
+  if not name then FC.Print("The game has not loaded that item yet. Try again in a moment.") return end
+  local w = FC.GetWeights()
+  local stats, known = itemStats(link)
+  FC.Print("Item read:")
+  FC.Print("- " .. name .. " (" .. (subType or "?") .. ", " .. (equipLoc or "?") .. ", needs level " .. (minLevel or 0) .. ")")
+  if not known then
+    FC.Print("- No stats could be read. Forever hides them until you discover them.")
+    return
+  end
+  local parts = {}
+  for s, v in pairs(stats) do
+    local label = STAT_NAMES[s] or s
+    table.insert(parts, { label .. " " .. (s == "dps" and string.format("%.1f", v) or v), (w[s] or 0) * v })
+  end
+  table.sort(parts, function(a, b) return a[2] > b[2] end)
+  local txt = {}
+  for i, p in ipairs(parts) do txt[i] = string.format("%s (worth %.1f)", p[1], p[2]) end
+  FC.Print("- Stats found: " .. table.concat(txt, ", "))
+  FC.Print("- Total score: " .. string.format("%.1f", score(stats, w)))
+  local slot = EQUIPLOC_SLOT[equipLoc or ""]
+  if slot then
+    local cur, ck, cl = equippedScore(slot, w)
+    if cl then FC.Print("- You wear " .. cl .. " scoring " .. string.format("%.1f", cur) .. (ck and "." or " (partial: some stats hidden).")) end
+  end
 end
 
 -- JSON for the optional AI companion (bag items with mapped stats)
