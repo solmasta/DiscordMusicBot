@@ -477,11 +477,13 @@ class Sim:
                     if part.replace(".", "").isdigit() and st["idx"] > 0 and self.t - st["last"] >= float(part):
                         st["idx"] = 0
             st["target"] = self.target
+            # As in the game: the reset=N timer starts again every time the line runs (every press),
+            # not only when a spell casts, so a key pressed steadily never reaches it.
+            st["last"] = self.t
             name = spells[st["idx"]]
             ok = self.attempt(name, from_seq=True)
             if ok:
                 st["idx"] = (st["idx"] + 1) % len(spells)
-                st["last"] = self.t
             st.setdefault("waits", {}).setdefault(name, 0)
             if not ok:
                 st["waits"][name] += 1

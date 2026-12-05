@@ -120,8 +120,13 @@ local PRESETS = {
     -- From the Forever Feral tank guide. Every press:
     --   Enrage before the pull (out of combat only) for starting Rage, as the guide's opener says.
     --   Primal Bite whenever it is ready (top priority).
-    --   Demoralizing Roar once per target and every 30 s, Faerie Fire once per target and
-    --   every 40 s (assumed Classic durations): the guide says to keep both debuffs up.
+    --   Demoralizing Roar once per target, Faerie Fire every 6 s (its cooldown on Forever): the
+    --   guide says to keep both debuffs up.
+    -- 4.64: "reset=30" / "reset=40" never worked in game: the timer starts again every time the
+    --   macro is pressed, so a key pressed steadily never reaches it and the step stayed on "null"
+    --   (Faerie Fire once, then never again). Faerie Fire is now a plain /cast (its 6 s cooldown
+    --   spaces it), Demoralizing Roar resets on a new target or after combat. The same fix went
+    --   into every rotation that used "reset=<seconds>": once per fight, or counted inside a loop.
     --   Lacerate otherwise: stacks to 5 and keeps the stack from dropping.
     -- Faerie Fire: only the Bear/Cat version, written "Faerie Fire (Feral)()" (the trailing () is
     -- how Classic macros spell a name with brackets; without it "(Feral)" is read as a rank). If
@@ -149,15 +154,15 @@ local PRESETS = {
     -- uses the global cooldown and Swipe is skipped, so nothing changes. Maul until Swipe is learned.
     { name = "Druid - Bear Tank ALL-IN-ONE (no mods)", group = "bear", profile = "Single Target",
       title = "Bear Tank - Single Target", desc = "Maul every swing, Primal Bite, Lacerate, Swipe, Demoralizing Roar, Faerie Fire.",
-      howto = "Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar every 30 s and Faerie Fire every 40 s (the Feral one once you have it, else the normal one), Lacerate and Swipe in turn, Maul on every swing, Swipe with spare Rage. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.",
+      howto = "Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar on each new target, Faerie Fire every 6 s (the Feral one once you have it, else the normal one), Lacerate and Swipe in turn, Maul on every swing, Swipe with spare Rage. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Bear Form", track = { "Lacerate", "Demoralizing Roar", "Faerie Fire (Feral)", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [nocombat] Enrage",
         "/startattack",
         "/cast Primal Bite",
-        "/castsequence reset=30 Demoralizing Roar, null",
-        "/castsequence reset=40 Faerie Fire (Feral)()|Faerie Fire, null",
+        "/castsequence reset=combat/target Demoralizing Roar, null",
+        "/cast Faerie Fire (Feral)()|Faerie Fire",
         "/castsequence reset=combat/target Lacerate, Swipe",
         "/cast Maul",
         "/cast Swipe",
@@ -165,16 +170,15 @@ local PRESETS = {
     -- AoE: Enrage before the pull, Primal Bite on cooldown, Demoralizing Roar (hits the whole pack)
     -- every 30 s, then Lacerate on your target and three Swipes for pack threat. No Maul.
     { name = "Druid - Bear Tank AOE", group = "bear", profile = "AoE",
-      title = "Bear Tank - AoE", desc = "Primal Bite, Demoralizing Roar, Lacerate + 3 Swipes.",
-      howto = "Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack every 30 seconds, then Lacerate and three Swipes. Growl or Challenging Roar yourself when a mob runs at someone else.",
+      title = "Bear Tank - AoE", desc = "Primal Bite, Demoralizing Roar, Lacerate + 3 Swipes, twice.",
+      howto = "Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack, then Lacerate and three Swipes twice, then Demoralizing Roar again (about every 15-20 seconds). Growl or Challenging Roar yourself when a mob runs at someone else.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Swipe", track = { "Lacerate", "Demoralizing Roar" }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [nocombat] Enrage",
         "/startattack",
         "/cast Primal Bite",
-        "/castsequence reset=30 Demoralizing Roar, null",
-        "/castsequence reset=combat/target Lacerate, Swipe, Swipe, Swipe",
+        "/castsequence reset=combat/target Demoralizing Roar, Lacerate, Swipe, Swipe, Swipe, Lacerate, Swipe, Swipe, Swipe",
         "/cast [unlearned:Swipe] Maul",
     } },
     ------------------------------------------------------------------ BALANCE
@@ -396,7 +400,7 @@ local PRESETS = {
     -- and Revenge), Rend, and Execute (needs a stance swap).
     { name = "Warrior - Protection ST", group = "protwarrior", profile = "Single Target",
       title = "Protection - Single Target", desc = "Shield Block, Revenge, Shield Slam; Sunder, Thunder Clap, shouts.",
-      howto = "Defensive Stance, tanking one target. Press steadily: Shield Block and Revenge, Shield Slam when ready, otherwise Thunder Clap and Demoralizing Shout every 30 seconds, Battle Shout every 2 minutes, and Sunder Armor (stacks to 5). Press Heroic Strike yourself above 30 Rage; Taunt, Shield Wall and Execute stay on their own keys.",
+      howto = "Defensive Stance, tanking one target. Press steadily: Shield Block and Revenge, Shield Slam when ready, otherwise Thunder Clap, Demoralizing Shout and Battle Shout once per fight, and Sunder Armor (stacks to 5). Press Heroic Strike yourself above 30 Rage; Taunt, Shield Wall and Execute stay on their own keys.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Shield Block", track = { "Sunder Armor", "Thunder Clap", "Demoralizing Shout" }, lines = {
         "/targetenemy [noharm][dead]",
@@ -404,9 +408,9 @@ local PRESETS = {
         "/cast Shield Block",
         "/cast Revenge",
         "/cast Shield Slam",
-        "/castsequence reset=30 Thunder Clap, null",
-        "/castsequence reset=30 Demoralizing Shout, null",
-        "/castsequence reset=120 Battle Shout, null",
+        "/castsequence reset=combat Thunder Clap, null",
+        "/castsequence reset=combat Demoralizing Shout, null",
+        "/castsequence reset=combat Battle Shout, null",
         "/cast Sunder Armor",
     } },
     -- AoE (guide AoE priority): Thunder Clap first whenever ready, then Shield Block, Revenge,
@@ -416,7 +420,7 @@ local PRESETS = {
     -- Cleave (>30 Rage) and Retaliation are left to you.
     { name = "Warrior - Protection AOE", group = "protwarrior", profile = "AoE",
       title = "Protection - AoE", desc = "Thunder Clap on cooldown, Shield Block, Revenge, shouts kept up, Sunder.",
-      howto = "Defensive Stance, tanking a pack. Press steadily: Thunder Clap whenever ready, Shield Block, Revenge, Demoralizing Shout every 30 seconds and Battle Shout every 2 minutes, then Shield Slam, Bloodthirst and Sunder Armor. Press Cleave yourself above 30 Rage; Challenging Shout and Retaliation stay on their own keys.",
+      howto = "Defensive Stance, tanking a pack. Press steadily: Thunder Clap whenever ready, Shield Block, Revenge, Demoralizing Shout and Battle Shout once per fight, then Shield Slam, Bloodthirst and Sunder Armor. Press Cleave yourself above 30 Rage; Challenging Shout and Retaliation stay on their own keys.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Thunder Clap", track = { "Thunder Clap", "Demoralizing Shout", "Sunder Armor" }, lines = {
         "/targetenemy [noharm][dead]",
@@ -424,8 +428,8 @@ local PRESETS = {
         "/cast Thunder Clap",
         "/cast Shield Block",
         "/cast Revenge",
-        "/castsequence reset=30 Demoralizing Shout, null",
-        "/castsequence reset=120 Battle Shout, null",
+        "/castsequence reset=combat Demoralizing Shout, null",
+        "/castsequence reset=combat Battle Shout, null",
         "/cast Shield Slam",
         "/cast Bloodthirst",
         "/cast Sunder Armor",
@@ -515,8 +519,8 @@ local PRESETS = {
     -- Overpower and Rend (Battle Stance), Sunder Armor (only if your party uses it), Death Wish and
     -- Recklessness.
     { name = "Warrior - Fury ST", group = "fury", profile = "Single Target",
-      title = "Fury - Single Target", desc = "Execute, Whirlwind, Bloodthirst; Battle Shout kept up.",
-      howto = "Berserker Stance, one target. Press steadily: Execute below 20%, otherwise Whirlwind and Bloodthirst on cooldown, Battle Shout every 2 minutes. Press Heroic Strike yourself above 65 Rage (Hamstring above 85); Death Wish in the execute phase.",
+      title = "Fury - Single Target", desc = "Execute, Whirlwind, Bloodthirst; Battle Shout each fight.",
+      howto = "Berserker Stance, one target. Press steadily: Execute below 20%, otherwise Whirlwind and Bloodthirst on cooldown, Battle Shout once per fight. Press Heroic Strike yourself above 65 Rage (Hamstring above 85); Death Wish in the execute phase.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
       icon = "Bloodthirst", track = { "buff:Battle Shout", "Sunder Armor" }, lines = {
         "/targetenemy [noharm][dead]",
@@ -524,15 +528,15 @@ local PRESETS = {
         "/cast Execute",
         "/cast Whirlwind",
         "/cast Bloodthirst",
-        "/castsequence reset=120 Battle Shout, null",
+        "/castsequence reset=combat Battle Shout, null",
         "/cast [unlearned:Bloodthirst] Heroic Strike",
     } },
     -- AoE (guide AoE priority): Whirlwind first, Execute (only usable on your target below 20%),
     -- Bloodthirst, Battle Shout every 2 minutes. Cleave (>60 Rage) and Overpower (Battle Stance)
     -- are left to you.
     { name = "Warrior - Fury AOE", group = "fury", profile = "AoE",
-      title = "Fury - AoE", desc = "Whirlwind, Execute, Bloodthirst; Battle Shout kept up.",
-      howto = "Berserker Stance, packs. Press steadily: Whirlwind on cooldown, Execute when your target is below 20%, Bloodthirst, Battle Shout every 2 minutes. Press Cleave yourself above 60 Rage; Death Wish for big pulls.",
+      title = "Fury - AoE", desc = "Whirlwind, Execute, Bloodthirst; Battle Shout each fight.",
+      howto = "Berserker Stance, packs. Press steadily: Whirlwind on cooldown, Execute when your target is below 20%, Bloodthirst, Battle Shout once per fight. Press Cleave yourself above 60 Rage; Death Wish for big pulls.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
       icon = "Whirlwind", track = { "buff:Battle Shout", "Sunder Armor" }, lines = {
         "/targetenemy [noharm][dead]",
@@ -540,7 +544,7 @@ local PRESETS = {
         "/cast Whirlwind",
         "/cast Execute",
         "/cast Bloodthirst",
-        "/castsequence reset=120 Battle Shout, null",
+        "/castsequence reset=combat Battle Shout, null",
         "/cast [unlearned:Whirlwind] Cleave",
     } },
     ------------------------------------------------------------------ ARMS WARRIOR
@@ -724,17 +728,16 @@ local PRESETS = {
     -- macro: a macro cannot see the stacks, and below 5 it would hard-cast. The timer box shows your
     -- Maelstrom Weapon stacks (x5 = press Lightning Bolt). Rage of the Farseer is left to you.
     { name = "Shaman - Enhancement ST", group = "enhancement", profile = "Single Target",
-      title = "Enhancement - Single Target", desc = "Totems kept up, Flame Shock, Stormstrike, Earth Shock, Fire Nova.",
-      howto = "Melee, one target. Press steadily: Magma Totem every 20 seconds, Strength of Earth and Windfury Totem every 2 minutes, Flame Shock kept up, Stormstrike on cooldown, then Earth Shock and Fire Nova. Press Lightning Bolt yourself when the timer box shows Maelstrom Weapon x5. Rage of the Farseer stays on its own key.",
+      title = "Enhancement - Single Target", desc = "Totems each fight, Flame Shock and Earth Shock in turn, Stormstrike, Fire Nova.",
+      howto = "Melee, one target. Press steadily: Magma Totem, Strength of Earth and Windfury Totem once per fight, Flame Shock and Earth Shock in turn (Flame Shock every 12 s), Stormstrike on cooldown, Fire Nova. Press Lightning Bolt yourself when the timer box shows Maelstrom Weapon x5. Rage of the Farseer stays on its own key.",
       speed = "Tap steadily, about every 0.3 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
       icon = "Stormstrike", track = { "Flame Shock", "buff:Maelstrom Weapon" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
-        "/castsequence reset=20 Magma Totem, null",
-        "/castsequence reset=120 Strength of Earth Totem, Windfury Totem, null",
-        "/castsequence reset=target/12 Flame Shock, null",
+        "/castsequence reset=combat Magma Totem, null",
+        "/castsequence reset=combat Strength of Earth Totem, Windfury Totem, null",
+        "/castsequence reset=target Flame Shock, Earth Shock",
         "/cast Stormstrike",
-        "/cast Earth Shock",
         "/cast Fire Nova",
     } },
     -- AoE (guide AoE priority): Magma Totem kept down, Fire Nova on cooldown, Flame Shock on your
@@ -742,17 +745,16 @@ local PRESETS = {
     -- Earth Shock. Group totems every 2 minutes. Lightning Bolt at 5 stacks stays yours to press.
     { name = "Shaman - Enhancement AOE", group = "enhancement", profile = "AoE",
       title = "Enhancement - AoE", desc = "Magma Totem, Fire Nova on cooldown, Flame Shock, Stormstrike, Earth Shock.",
-      howto = "Melee, packs: stand where Magma Totem hits the most mobs. Press steadily: Magma Totem every 20 seconds, group totems every 2 minutes, Fire Nova on cooldown, Flame Shock (tab to another mob to spread it), Stormstrike, Earth Shock. Press Lightning Bolt yourself at Maelstrom Weapon x5.",
+      howto = "Melee, packs: stand where Magma Totem hits the most mobs. Press steadily: Magma Totem and group totems once per fight, Fire Nova on cooldown, Flame Shock and Earth Shock in turn (tab to another mob to spread Flame Shock), Stormstrike. Press Lightning Bolt yourself at Maelstrom Weapon x5.",
       speed = "Tap steadily, about every 0.3 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing.",
       icon = "Fire Nova", track = { "Flame Shock", "buff:Maelstrom Weapon" }, lines = {
         "/targetenemy [noharm][dead]",
         "/startattack",
-        "/castsequence reset=20 Magma Totem, null",
-        "/castsequence reset=120 Strength of Earth Totem, Windfury Totem, null",
+        "/castsequence reset=combat Magma Totem, null",
+        "/castsequence reset=combat Strength of Earth Totem, Windfury Totem, null",
         "/cast Fire Nova",
-        "/castsequence reset=target/12 Flame Shock, null",
+        "/castsequence reset=target Flame Shock, Earth Shock",
         "/cast Stormstrike",
-        "/cast Earth Shock",
     } },
     ------------------------------------------------------------------ ARCANE MAGE
     -- From the Forever Arcane Mage guide (single target, priority). A macro cannot see Heating Up,
@@ -765,14 +767,14 @@ local PRESETS = {
     -- on a Missile Barrage proc is left to you: without the proc it is a slow channel (the timer box
     -- shows Missile Barrage). Arcane Power, Presence of Mind and Evocation stay on your own keys.
     { name = "Mage - Arcane Fire ST", group = "arcane", profile = "Single Target",
-      title = "Arcane - Single Target", desc = "Fire Blast x3 into Pyroblast, Arcane Blast to 4, Arcane Wrath, Scorch.",
-      howto = "Arcane Fire build, one target. Press steadily: Fire Blast on cooldown and Pyroblast after every third one (3 Heating Up stacks), Arcane Blast up to 4 stacks then let them run out, Arcane Wrath when ready, Scorch to fill. Press Arcane Missiles yourself when the timer box shows Missile Barrage; Arcane Power, Presence of Mind and Evocation stay on your own keys.",
+      title = "Arcane - Single Target", desc = "Fire Blast x3 into Pyroblast, Arcane Wrath, Arcane Blast x4 then Scorch x4.",
+      howto = "Arcane Fire build, one target. Press steadily: Fire Blast on cooldown and Pyroblast after every third one (3 Heating Up stacks), Arcane Wrath when ready, Arcane Blast four times then four Scorches while the stacks run out, Scorch to fill. Press Arcane Missiles yourself when the timer box shows Missile Barrage; Arcane Power, Presence of Mind and Evocation stay on your own keys.",
       speed = "Tap steadily, about every 0.3 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
       icon = "Arcane Blast", track = { "buff:Missile Barrage", "buff:Heating Up", "buff:Arcane Blast" }, lines = {
         "/targetenemy [noharm][dead]",
         "/castsequence Fire Blast, Fire Blast, Fire Blast, Pyroblast",
-        "/castsequence reset=6 Arcane Blast, Arcane Blast, Arcane Blast, Arcane Blast, null",
         "/cast Arcane Wrath",
+        "/castsequence reset=target Arcane Blast, Arcane Blast, Arcane Blast, Arcane Blast, Scorch|Fireball, Scorch|Fireball, Scorch|Fireball, Scorch|Fireball",
         "/cast Scorch|Fireball",
     } },
     -- AoE (guide AoE section): pre-cast Flamestrike at your mouse pointer once per fight (out of
@@ -830,15 +832,14 @@ local PRESETS = {
     -- Left to you: Arcane Missiles on Missile Barrage (timer box), Combustion, Evocation.
     { name = "Mage - Fire ST", group = "fire", profile = "Single Target",
       title = "Fire - Single Target", desc = "Pyroblast pre-cast, Scorch to 5, Fire Blast, Fireball x2 into Pyroblast.",
-      howto = "Deep Fire, one target. First press out of combat pre-casts Pyroblast. Then press steadily: Scorch to 5 stacks on each new target and once every 25 s after, Fire Blast on cooldown, Fireball, Fireball, Pyroblast (3 Heating Up stacks). Press Arcane Missiles yourself when the timer box shows Missile Barrage; Combustion and Evocation stay on your own keys.",
+      howto = "Deep Fire, one target. First press out of combat pre-casts Pyroblast. Then press steadily: Scorch to 5 stacks on each new target and one more after every second Pyroblast, Fire Blast on cooldown, Fireball, Fireball, Pyroblast (3 Heating Up stacks). Press Arcane Missiles yourself when the timer box shows Missile Barrage; Combustion and Evocation stay on your own keys.",
       speed = "Tap steadily, about every 0.3 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell.",
       icon = "Pyroblast", track = { "buff:Heating Up", "buff:Missile Barrage", "Scorch" }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [nocombat] Pyroblast",
         "/castsequence reset=target Scorch, Scorch, Scorch, Scorch, Scorch, null",
-        "/castsequence reset=25 Scorch, null",
         "/cast Fire Blast",
-        "/castsequence Fireball, Fireball, Pyroblast",
+        "/castsequence Fireball, Fireball, Pyroblast, Fireball, Fireball, Pyroblast, Scorch",
     } },
     -- AoE (guide AoE section): pre-cast Flamestrike at your mouse pointer once per fight, Blast
     -- Wave when ready (talent; skipped if you do not have it), then Arcane Explosion.

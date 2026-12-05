@@ -21,24 +21,24 @@ cat, AoE, 155 characters. no errors
 - Rip combo points: 5 cp x20
 
 ### Druid - Bear Tank ALL-IN-ONE (no mods)
-bear, Single Target, 253 characters. no errors
-- casts per minute: Primal Bite 9.0, Maul 5.0, Lacerate 3.0, Faerie Fire (Feral) 2.0, Demoralizing Roar 2.0, Swipe 2.0, Enrage 1.0
-- busy (global cooldown / casting / channelling): 43%
-- rough estimate (druid only, for comparing rotations): 61 damage/s, 110 threat/s
-- uptime: Lacerate 57%, Demoralizing Roar 95%, Faerie Fire (Feral) 97%, Faerie Fire 0%
+bear, Single Target, 241 characters. no errors
+- casts per minute: Maul 10.0, Faerie Fire (Feral) 9.0, Primal Bite 8.0, Enrage 1.0, Demoralizing Roar 1.0, Lacerate 1.0, Swipe 1.0
+- busy (global cooldown / casting / channelling): 48%
+- rough estimate (druid only, for comparing rotations): 62 damage/s, 124 threat/s
+- uptime: Lacerate 25%, Demoralizing Roar 50%, Faerie Fire (Feral) 98%, Faerie Fire 0%
 
 ### Druid - Bear Tank AOE
-bear, AoE, 204 characters. no errors
-- casts per minute: Swipe 18.0, Primal Bite 9.0, Lacerate 7.0, Demoralizing Roar 2.0, Enrage 1.0
-- busy (global cooldown / casting / channelling): 89%
-- rough estimate (druid only, for comparing rotations): 103 damage/s, 205 threat/s
-- uptime: Lacerate 95%, Demoralizing Roar 92%
+bear, AoE, 207 characters. no errors
+- casts per minute: Swipe 18.0, Primal Bite 9.0, Lacerate 6.0, Demoralizing Roar 3.0, Enrage 1.0
+- busy (global cooldown / casting / channelling): 91%
+- rough estimate (druid only, for comparing rotations): 102 damage/s, 206 threat/s
+- uptime: Lacerate 95%, Demoralizing Roar 98%
 
 ### Druid - Balance ALL-IN-ONE (no mods)
 balance, Single Target, 181 characters. no errors
-- casts per minute: Starfire 10.0, Wrath 6.0, Insect Swarm 5.0, Moonfire 5.0
+- casts per minute: Starfire 14.0, Wrath 7.0, Insect Swarm 1.0, Moonfire 1.0
 - busy (global cooldown / casting / channelling): 95%
-- uptime: Insect Swarm 88%, Moonfire 85%
+- uptime: Insect Swarm 20%, Moonfire 20%
 
 ### Druid - Balance AOE
 balance, AoE, 103 characters. no errors
@@ -80,9 +80,9 @@ assassination, AoE, 191 characters. no errors
 
 ### Hunter - Marksmanship ST
 hunter, Single Target, 209 characters. no errors
-- casts per minute: Arcane Shot 9.0, Aimed Shot 9.0, Serpent Sting 4.0, Sniper Shot 4.0, Hunter's Mark 1.0, Rapid Fire 1.0
-- busy (global cooldown / casting / channelling): 87%
-- uptime: Hunter's Mark 100%, Serpent Sting 90%
+- casts per minute: Arcane Shot 9.0, Aimed Shot 9.0, Sniper Shot 5.0, Hunter's Mark 1.0, Rapid Fire 1.0, Serpent Sting 1.0
+- busy (global cooldown / casting / channelling): 86%
+- uptime: Hunter's Mark 100%, Serpent Sting 25%
 
 ### Hunter - Marksmanship AOE
 hunter, AoE, 222 characters. no errors
@@ -92,9 +92,9 @@ hunter, AoE, 222 characters. no errors
 
 ### Hunter - Beast Mastery ST
 beastmastery, Single Target, 245 characters. no errors
-- casts per minute: Aimed Shot 9.0, Serpent Sting 4.0, Summon Hawk 3.0, Hunter's Mark 1.0, Rapid Fire 1.0, Bestial Wrath 1.0, Arcane Shot 1.0
-- busy (global cooldown / casting / channelling): 66%
-- uptime: Hunter's Mark 100%, Serpent Sting 93%
+- casts per minute: Aimed Shot 9.0, Summon Hawk 3.0, Hunter's Mark 1.0, Rapid Fire 1.0, Bestial Wrath 1.0, Serpent Sting 1.0, Arcane Shot 1.0
+- busy (global cooldown / casting / channelling): 61%
+- uptime: Hunter's Mark 100%, Serpent Sting 25%
 
 ### Hunter - Beast Mastery AOE
 beastmastery, AoE, 239 characters. no errors
@@ -115,76 +115,76 @@ survival, AoE, 222 characters. no errors
 - uptime: Hunter's Mark 100%
 
 ### Warrior - Protection ST
-protwarrior, Single Target, 243 characters. no errors
+protwarrior, Single Target, 254 characters. no errors
 - warning: Thunder Clap never cast: global cooldown
-- casts per minute: Shield Block 10.8, Revenge 10.8, Sunder Armor 6.4, Demoralizing Shout 2.0, Battle Shout 1.0, Shield Slam 0.6
-- busy (global cooldown / casting / channelling): 51%
-- uptime: Sunder Armor 72%, Thunder Clap 0%, Demoralizing Shout 85%
+- casts per minute: Shield Block 10.8, Revenge 10.0, Sunder Armor 7.6, Demoralizing Shout 1.0, Battle Shout 1.0, Shield Slam 0.4
+- busy (global cooldown / casting / channelling): 50%
+- uptime: Sunder Armor 72%, Thunder Clap 0%, Demoralizing Shout 50%
 
 ### Warrior - Protection AOE
-protwarrior, AoE, 238 characters. no errors
-- casts per minute: Shield Block 12.0, Revenge 11.0, Thunder Clap 11.0, Sunder Armor 5.0, Shield Slam 4.0, Demoralizing Shout 2.0, Battle Shout 1.0, Bloodthirst 1.0
+protwarrior, AoE, 245 characters. no errors
+- casts per minute: Shield Block 12.0, Revenge 11.0, Thunder Clap 11.0, Sunder Armor 6.0, Shield Slam 4.0, Demoralizing Shout 1.0, Battle Shout 1.0, Bloodthirst 1.0
 - busy (global cooldown / casting / channelling): 87%
-- uptime: Thunder Clap 91%, Demoralizing Shout 93%, Sunder Armor 73%
+- uptime: Thunder Clap 91%, Demoralizing Shout 50%, Sunder Armor 73%
 
 ### Paladin - Retribution ST
 retribution, Single Target, 163 characters. no errors
 - warning: Exorcism never cast: target is not Undead/Demon (can never work in this setup)
-- casts per minute: Judgement 6.0, Holy Strike 6.0, Seal of Command 2.0, Hammer of Wrath 2.0
-- busy (global cooldown / casting / channelling): 26%
-- uptime: buff:Seal of Command 100%, Judgement of the Crusader 0%
+- casts per minute: Holy Strike 6.0, Judgement 3.0, Hammer of Wrath 2.0, Seal of Command 1.0
+- busy (global cooldown / casting / channelling): 23%
+- uptime: buff:Seal of Command 50%, Judgement of the Crusader 0%
 
 ### Paladin - Retribution AOE
 retribution, AoE, 182 characters. no errors
 - warning: Exorcism never cast: target is not Undead/Demon (can never work in this setup)
-- casts per minute: Consecration 8.0, Judgement 6.0, Holy Strike 6.0, Seal of Command 2.0, Hammer of Wrath 2.0
-- busy (global cooldown / casting / channelling): 46%
-- uptime: buff:Seal of Command 100%, Judgement of the Crusader 0%
+- casts per minute: Consecration 8.0, Holy Strike 6.0, Judgement 3.0, Hammer of Wrath 2.0, Seal of Command 1.0
+- busy (global cooldown / casting / channelling): 43%
+- uptime: buff:Seal of Command 50%, Judgement of the Crusader 0%
 
 ### Paladin - Shockadin
 shockadin, Single Target, 224 characters. no errors
 - warning: Exorcism never cast: global cooldown
-- casts per minute: Consecration 7.0, Judgement 6.0, Holy Strike 6.0, Holy Shock 6.0, Seal of Righteousness 2.0, Hammer of Wrath 2.0, Divine Favor 1.0
-- busy (global cooldown / casting / channelling): 57%
-- uptime: buff:Seal of Righteousness 100%, Judgement of the Crusader 0%
+- casts per minute: Consecration 7.0, Holy Strike 6.0, Holy Shock 6.0, Judgement 3.0, Hammer of Wrath 2.0, Seal of Righteousness 1.0, Divine Favor 1.0
+- busy (global cooldown / casting / channelling): 55%
+- uptime: buff:Seal of Righteousness 50%, Judgement of the Crusader 0%
 
 ### Paladin - Shockadin AOE
 shockadin, AoE, 224 characters. no errors
 - warning: Exorcism never cast: global cooldown
-- casts per minute: Consecration 8.0, Judgement 6.0, Holy Strike 6.0, Holy Shock 5.0, Seal of Righteousness 2.0, Hammer of Wrath 2.0, Divine Favor 1.0
-- busy (global cooldown / casting / channelling): 58%
-- uptime: buff:Seal of Righteousness 98%, Judgement of the Crusader 0%
+- casts per minute: Consecration 8.0, Holy Strike 6.0, Holy Shock 5.0, Judgement 3.0, Hammer of Wrath 2.0, Divine Favor 1.0, Seal of Righteousness 1.0
+- busy (global cooldown / casting / channelling): 56%
+- uptime: buff:Seal of Righteousness 50%, Judgement of the Crusader 0%
 
 ### Warrior - Fury ST
-fury, Single Target, 151 characters. no errors
+fury, Single Target, 154 characters. no errors
 - casts per minute: Bloodthirst 7.0, Execute 7.0, Whirlwind 5.0, Battle Shout 1.0
 - busy (global cooldown / casting / channelling): 49%
 - uptime: buff:Battle Shout 98%, Sunder Armor 0%
 
 ### Warrior - Fury AOE
-fury, AoE, 144 characters. no errors
+fury, AoE, 147 characters. no errors
 - casts per minute: Bloodthirst 7.0, Whirlwind 6.0, Execute 6.0, Battle Shout 1.0
 - busy (global cooldown / casting / channelling): 49%
 - uptime: buff:Battle Shout 98%, Sunder Armor 0%
 
 ### Warrior - Arms ST
 arms, Single Target, 184 characters. no errors
-- casts per minute: Slam 8.4, Spearing Strike 4.4, Rend 3.0, Mortal Strike 3.0, Execute 2.2, Overpower 2.0
-- busy (global cooldown / casting / channelling): 57%
-- uptime: Rend 96%, Sunder Armor 0%
+- casts per minute: Slam 8.8, Spearing Strike 5.0, Mortal Strike 3.0, Execute 2.6, Overpower 2.0, Rend 1.0
+- busy (global cooldown / casting / channelling): 55%
+- uptime: Rend 35%, Sunder Armor 0%
 
 ### Warrior - Arms AOE
 arms, AoE, 202 characters. no errors
 - warning: Whirlwind never cast: wrong form/stance (can never work in this setup)
-- casts per minute: Slam 5.8, Spearing Strike 5.4, Rend 3.0, Mortal Strike 2.8, Sweeping Strikes 2.0, Overpower 2.0
-- busy (global cooldown / casting / channelling): 47%
-- uptime: Rend 94%, Sunder Armor 0%
+- casts per minute: Slam 6.8, Spearing Strike 5.6, Mortal Strike 3.0, Sweeping Strikes 2.0, Overpower 2.0, Rend 1.0
+- busy (global cooldown / casting / channelling): 45%
+- uptime: Rend 35%, Sunder Armor 0%
 
 ### Warlock - Affliction ST
 affliction, Single Target, 224 characters. no errors
-- casts per minute: Wrack 12.0, Corruption 4.0, Bane of Agony 3.0, Siphon Life 2.0, Amplify Curse 1.0
-- busy (global cooldown / casting / channelling): 97%
-- uptime: Bane of Agony 100%, Corruption 95%, Siphon Life 95%
+- casts per minute: Wrack 11.0, Amplify Curse 1.0, Bane of Agony 1.0, Corruption 1.0, Siphon Life 1.0
+- busy (global cooldown / casting / channelling): 98%
+- uptime: Bane of Agony 40%, Corruption 30%, Siphon Life 50%
 
 ### Warlock - Affliction HELLFIRE
 affliction, AoE, 29 characters. no errors
@@ -194,9 +194,9 @@ affliction, AoE, 29 characters. no errors
 
 ### Warlock - Demonology FIRE
 demonology, Single Target, 198 characters. no errors
-- casts per minute: Searing Pain 29.0, Immolate 4.0, Corruption 3.0, Bane of Doom 1.0
+- casts per minute: Searing Pain 34.0, Bane of Doom 1.0, Immolate 1.0, Corruption 1.0
 - busy (global cooldown / casting / channelling): 92%
-- uptime: Bane of Doom 100%, Immolate 94%, Corruption 90%
+- uptime: Bane of Doom 100%, Immolate 25%, Corruption 30%
 
 ### Warlock - Demonology HELLFIRE
 demonology, AoE, 29 characters. no errors
@@ -206,9 +206,9 @@ demonology, AoE, 29 characters. no errors
 
 ### Warlock - Destruction ST
 destruction, Single Target, 231 characters. no errors
-- casts per minute: Incinerate 15.0, Conflagrate 5.0, Immolate 4.0, Corruption 4.0, Shadowburn 4.0, Bane of Doom 1.0
-- busy (global cooldown / casting / channelling): 94%
-- uptime: Bane of Doom 100%, Immolate 95%, Corruption 90%
+- casts per minute: Incinerate 23.0, Shadowburn 4.0, Bane of Doom 1.0, Immolate 1.0, Corruption 1.0, Conflagrate 1.0
+- busy (global cooldown / casting / channelling): 95%
+- uptime: Bane of Doom 100%, Immolate 25%, Corruption 30%
 
 ### Warlock - Destruction HELLFIRE
 destruction, AoE, 119 characters. no errors
@@ -219,33 +219,33 @@ destruction, AoE, 119 characters. no errors
 ### Paladin - Protection ST
 protpaladin, Single Target, 214 characters. no errors
 - warning: Exorcism never cast: global cooldown
-- casts per minute: Consecration 7.0, Judgement 6.0, Holy Shock 6.0, Holy Shield 6.0, Holy Strike 5.0, Seal of Fury 2.0, Hammer of Wrath 2.0
-- busy (global cooldown / casting / channelling): 70%
-- uptime: buff:Seal of Fury 100%, buff:Holy Shield 85%
+- casts per minute: Consecration 7.0, Holy Shock 6.0, Holy Shield 6.0, Holy Strike 5.0, Judgement 3.0, Hammer of Wrath 2.0, Seal of Fury 1.0
+- busy (global cooldown / casting / channelling): 67%
+- uptime: buff:Seal of Fury 50%, buff:Holy Shield 85%
 
 ### Paladin - Protection AOE
 protpaladin, AoE, 214 characters. no errors
 - warning: Exorcism never cast: global cooldown
-- casts per minute: Consecration 7.0, Judgement 6.0, Holy Shield 6.0, Holy Shock 6.0, Holy Strike 5.0, Seal of Fury 2.0, Hammer of Wrath 2.0
-- busy (global cooldown / casting / channelling): 70%
-- uptime: buff:Seal of Fury 100%, buff:Holy Shield 91%
+- casts per minute: Consecration 7.0, Holy Shield 6.0, Holy Shock 6.0, Holy Strike 5.0, Judgement 3.0, Hammer of Wrath 2.0, Seal of Fury 1.0
+- busy (global cooldown / casting / channelling): 67%
+- uptime: buff:Seal of Fury 50%, buff:Holy Shield 91%
 
 ### Shaman - Enhancement ST
-enhancement, Single Target, 251 characters. no errors
-- casts per minute: Stormstrike 6.0, Flame Shock 5.0, Fire Nova 5.0, Earth Shock 4.0, Magma Totem 3.0, Strength of Earth Totem 1.0, Windfury Totem 1.0
-- busy (global cooldown / casting / channelling): 62%
+enhancement, Single Target, 244 characters. no errors
+- casts per minute: Stormstrike 6.0, Flame Shock 5.0, Fire Nova 5.0, Earth Shock 4.0, Magma Totem 1.0, Strength of Earth Totem 1.0, Windfury Totem 1.0
+- busy (global cooldown / casting / channelling): 57%
 - uptime: Flame Shock 85%, buff:Maelstrom Weapon 0%
 
 ### Shaman - Enhancement AOE
-enhancement, AoE, 251 characters. no errors
-- casts per minute: Fire Nova 6.0, Stormstrike 5.0, Flame Shock 4.0, Earth Shock 4.0, Magma Totem 3.0, Strength of Earth Totem 1.0, Windfury Totem 1.0
-- busy (global cooldown / casting / channelling): 61%
-- uptime: Flame Shock 78%, buff:Maelstrom Weapon 0%
+enhancement, AoE, 244 characters. no errors
+- casts per minute: Fire Nova 6.0, Stormstrike 6.0, Flame Shock 4.0, Earth Shock 4.0, Magma Totem 1.0, Strength of Earth Totem 1.0, Windfury Totem 1.0
+- busy (global cooldown / casting / channelling): 57%
+- uptime: Flame Shock 80%, buff:Maelstrom Weapon 0%
 
 ### Mage - Arcane Fire ST
-arcane, Single Target, 202 characters. no errors
-- casts per minute: Arcane Blast 16.0, Fire Blast 7.0, Arcane Wrath 4.0, Scorch 4.0, Pyroblast 2.0
-- busy (global cooldown / casting / channelling): 95%
+arcane, Single Target, 237 characters. no errors
+- casts per minute: Arcane Blast 12.0, Scorch 8.0, Fire Blast 7.0, Arcane Wrath 5.0, Pyroblast 2.0
+- busy (global cooldown / casting / channelling): 94%
 - uptime: buff:Missile Barrage 0%, buff:Heating Up 0%, buff:Arcane Blast 0%
 
 ### Mage - Arcane AOE
@@ -267,7 +267,7 @@ frost, AoE, 136 characters. no errors
 - uptime: buff:Frigid Power 0%, buff:Fingers of Frost 0%
 
 ### Mage - Fire ST
-fire, Single Target, 223 characters. no errors
+fire, Single Target, 226 characters. no errors
 - casts per minute: Fireball 10.0, Scorch 7.0, Fire Blast 6.0, Pyroblast 5.0
 - busy (global cooldown / casting / channelling): 94%
 - uptime: buff:Heating Up 0%, buff:Missile Barrage 0%, Scorch 0%
@@ -279,13 +279,13 @@ fire, AoE, 94 characters. no errors
 
 ### Priest - Shadow ST
 shadow, Single Target, 237 characters. no errors
-- casts per minute: Mind Flay 9.0, Mind Blast 7.0, Shadow Word: Pain 4.0, Shadow Word: Death 4.0, Vampiric Embrace 4.0, Devouring Plague 1.0
+- casts per minute: Mind Flay 10.0, Mind Blast 7.0, Vampiric Embrace 5.0, Shadow Word: Death 4.0, Shadow Word: Pain 1.0, Devouring Plague 1.0
 - busy (global cooldown / casting / channelling): 94%
-- uptime: Shadow Word: Pain 90%, Devouring Plague 40%, Vampiric Embrace 89%
+- uptime: Shadow Word: Pain 30%, Devouring Plague 40%, Vampiric Embrace 89%
 
 ### Priest - Shadow AOE
 shadow, AoE, 237 characters. no errors
-- casts per minute: Mind Flay 9.0, Mind Blast 7.0, Shadow Word: Pain 4.0, Shadow Word: Death 4.0, Vampiric Embrace 4.0, Devouring Plague 1.0
+- casts per minute: Mind Flay 10.0, Mind Blast 7.0, Vampiric Embrace 5.0, Shadow Word: Death 4.0, Shadow Word: Pain 1.0, Devouring Plague 1.0
 - busy (global cooldown / casting / channelling): 94%
-- uptime: Shadow Word: Pain 90%, Devouring Plague 40%, Vampiric Embrace 89%
+- uptime: Shadow Word: Pain 30%, Devouring Plague 40%, Vampiric Embrace 89%
 

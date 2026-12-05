@@ -48,6 +48,14 @@ note(("%d rotations for %s"):format(#mine, CLASS))
 -- not work on the Forever client (4.47), so no built-in may need it
 for _, p in ipairs(mine) do
     check(WF.plainMacro(p) ~= nil, p.name .. ": needs the /click step button (not a plain macro)")
+    -- 4.64: a castsequence "reset=<seconds>" timer starts again on every press, so a key pressed
+    -- steadily never reaches it: it must also reset on target or combat, or the step never returns
+    for _, line in ipairs(p.lines or {}) do
+        local reset = line:match("^/castsequence.-reset=(%S+)")
+        if reset and reset:find("%d") and not reset:find("target") and not reset:find("combat") then
+            check(false, p.name .. ": reset=" .. reset .. " never resets while the key is pressed: " .. line)
+        end
+    end
 end
 
 -- the spellbook: everything the class's rotations use (max) or that minus later spells (levelling)
