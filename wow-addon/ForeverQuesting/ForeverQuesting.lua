@@ -16,6 +16,52 @@ local refreshHint   -- defined below; updates the hint text under the arrow
 local function say(msg) print(PREFIX .. msg) end
 
 ---------------------------------------------------------------------------
+-- Quest log compatibility: newer clients use C_QuestLog, older ones the
+-- global GetQuestLog* functions. Everything else goes through these three.
+---------------------------------------------------------------------------
+local QL = C_QuestLog
+
+local function logCount()
+    if QL and QL.GetNumQuestLogEntries then return (QL.GetNumQuestLogEntries()) or 0 end
+    if GetNumQuestLogEntries then return (GetNumQuestLogEntries()) or 0 end
+    return 0
+end
+
+-- returns title, level, isHeader, isComplete, questID
+local function logInfo(i)
+    if QL and QL.GetInfo then
+        local q = QL.GetInfo(i)
+        if not q then return end
+        local complete = q.isComplete
+        if complete == nil and q.questID then
+            if QL.ReadyForTurnIn then complete = QL.ReadyForTurnIn(q.questID)
+            elseif QL.IsComplete then complete = QL.IsComplete(q.questID) end
+        end
+        return q.title, q.level, q.isHeader and true or false, complete and true or false, q.questID
+    end
+    if GetQuestLogTitle then
+        local t, lvl, _, isHeader, _, isComplete, _, questID = GetQuestLogTitle(i)
+        return t, lvl, isHeader and true or false, (isComplete and isComplete ~= 0) and true or false, questID
+    end
+end
+
+-- list of { text, kind, done, have } for the quest at log index i
+local function logObjectivesAt(i, questID)
+    local out = {}
+    if QL and QL.GetQuestObjectives and questID then
+        for _, o in ipairs(QL.GetQuestObjectives(questID) or {}) do
+            out[#out + 1] = { text = o.text, kind = o.type, done = o.finished, have = o.numFulfilled }
+        end
+    elseif GetNumQuestLeaderBoards and GetQuestLogLeaderBoard then
+        for o = 1, (GetNumQuestLeaderBoards(i) or 0) do
+            local text, kind, finished = GetQuestLogLeaderBoard(o, i)
+            if text then out[#out + 1] = { text = text, kind = kind, done = finished } end
+        end
+    end
+    return out
+end
+
+---------------------------------------------------------------------------
 -- Position helpers
 ---------------------------------------------------------------------------
 local function playerWorldPos()
@@ -255,12 +301,11 @@ local function hereWaypoint(x, y, title)
 end
 
 local function questLogIndexByQuery(q)
-    local n = GetNumQuestLogEntries()
     local num = tonumber(q)
-    for i = 1, n do
-        local title, _, _, isHeader, _, _, _, questID = GetQuestLogTitle(i)
-        if not isHeader then
-            if (num and (num == questID or num == i)) or (not num and title and title:lower():find(q:lower(), 1, true)) then
+    for i = 1, logCount() do
+        local title, _, isHeader, _, questID = logInfo(i)
+        if not isHeader and title then
+            if (num and (num == questID or num == i)) or (not num and title:lower():find(q:lower(), 1, true)) then
                 return i, title, questID
             end
         end
@@ -275,18 +320,13 @@ end
 local NEARBY_YARDS = 150
 
 local function logObjectives(title)
-    local lines = {}
-    for i = 1, GetNumQuestLogEntries() do
-        local t, _, _, isHeader = GetQuestLogTitle(i)
+    for i = 1, logCount() do
+        local t, _, isHeader, _, questID = logInfo(i)
         if not isHeader and t == title then
-            for o = 1, (GetNumQuestLeaderBoards(i) or 0) do
-                local text, kind, finished = GetQuestLogLeaderBoard(o, i)
-                if text then lines[#lines + 1] = { text = text, kind = kind, done = finished } end
-            end
-            return lines, true
+            return logObjectivesAt(i, questID), true
         end
     end
-    return lines, false
+    return {}, false
 end
 
 local function buildHintText(wp)
@@ -681,27 +721,12 @@ end
 
 local function questState(title)
     -- returns inLog, isComplete
-    for i = 1, GetNumQuestLogEntries() do
-        local t, _, _, isHeader, _, isComplete = GetQuestLogTitle(i)
-        if not isHeader and t == title then
-            return true, (isComplete and isComplete ~= 0)
-        end
+    for i = 1, logCount() do
+        local t, _, isHeader, isComplete = logInfo(i)
+        if not isHeader and t == title then return true, isComplete end
     end
     return false, false
 end
-
----------------------------------------------------------------------------
--- Learning: remember quest data from your quest log and from play
---  * quest log scan  -> level, zone, objectives
---  * quest dialogs   -> giver / turn-in NPC and where they stand
---  * objective gains -> hotspots where kills/items actually happened
--- Stored in SavedVariables, so it carries across characters and sessions.
----------------------------------------------------------------------------
-local MERGE_YARDS = 40
-local MAX_SPOTS = 12
-local snapshot      -- title -> { progress = {...} } from the previous scan
-local lastTurnin
-local pendingGiver  -- set when a quest dialog opens, committed on accept
 
 local function learnedEntry(title)
     local e = db.learned[title]
@@ -746,18 +771,17 @@ end
 -- since the last scan counts as a hotspot at your current position.
 local function scanLog(record)
     local new, zone = {}, nil
-    for i = 1, GetNumQuestLogEntries() do
-        local title, level, _, isHeader = GetQuestLogTitle(i)
+    for i = 1, logCount() do
+        local title, level, isHeader, _, questID = logInfo(i)
         if isHeader then
             zone = title
         elseif title then
             local e = learnedEntry(title)
             e.level, e.zone = level, zone
             local prog, texts = {}, {}
-            for o = 1, (GetNumQuestLeaderBoards(i) or 0) do
-                local text = GetQuestLogLeaderBoard(o, i)
-                texts[o] = text
-                prog[o] = tonumber(text and text:match("(%d+)%s*/%s*%d+")) or 0
+            for o, obj in ipairs(logObjectivesAt(i, questID)) do
+                texts[o] = obj.text
+                prog[o] = obj.have or tonumber(obj.text and obj.text:match("(%d+)%s*/%s*%d+")) or 0
             end
             e.objectives = texts
             local old = snapshot and snapshot[title]
