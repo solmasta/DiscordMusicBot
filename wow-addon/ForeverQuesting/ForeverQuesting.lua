@@ -8,6 +8,7 @@ local ARRIVE_YARDS = 12
 local db            -- saved variables
 local active        -- currently targeted waypoint {map,x,y,title,questID}
 local routeIndex = 0
+local refreshHint   -- defined below; updates the hint text under the arrow
 
 local function say(msg) print(PREFIX .. msg) end
 
@@ -65,6 +66,12 @@ arrow.title:SetPoint("TOP", arrow, "BOTTOM", 0, -2)
 arrow.dist = arrow:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 arrow.dist:SetPoint("TOP", arrow.title, "BOTTOM", 0, -2)
 
+arrow.hint = arrow:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+arrow.hint:SetPoint("TOP", arrow.dist, "BOTTOM", 0, -6)
+arrow.hint:SetWidth(280)
+arrow.hint:SetJustifyH("CENTER")
+arrow.hint:SetTextColor(1, 0.9, 0.5)
+
 local function rotate(tex, angle)
     local c, s = math.cos(angle) / 2, math.sin(angle) / 2
     tex:SetTexCoord(
@@ -76,6 +83,7 @@ end
 
 local function clearActive()
     active = nil
+    arrow.hint:SetText("")
     arrow:Hide()
 end
 
@@ -91,6 +99,7 @@ local function nextInRoute()
     end
     active = route[routeIndex]
     arrow:Show()
+    refreshHint()
     return true
 end
 
@@ -125,6 +134,7 @@ local function setActive(wp)
     routeIndex = 0
     active = wp
     arrow:Show()
+    refreshHint()
     say(string.format("Heading to %s (%.1f, %.1f)", wp.title or "waypoint", wp.x * 100, wp.y * 100))
 end
 
@@ -148,6 +158,77 @@ local function questLogIndexByQuery(q)
 end
 
 ---------------------------------------------------------------------------
+-- Hints
+-- Built from your quest log (objectives + progress), your own notes
+-- (/fq hint) and other saved stops close to the current target.
+---------------------------------------------------------------------------
+local NEARBY_YARDS = 150
+
+local function logObjectives(title)
+    local lines = {}
+    for i = 1, GetNumQuestLogEntries() do
+        local t, _, _, isHeader = GetQuestLogTitle(i)
+        if not isHeader and t == title then
+            for o = 1, (GetNumQuestLeaderBoards(i) or 0) do
+                local text, kind, finished = GetQuestLogLeaderBoard(o, i)
+                if text then lines[#lines + 1] = { text = text, kind = kind, done = finished } end
+            end
+            return lines, true
+        end
+    end
+    return lines, false
+end
+
+local function buildHintText(wp)
+    if not wp or not wp.key then return wp and wp.title or "" end
+    local out = {}
+    local objs, inLog = logObjectives(wp.key)
+
+    if wp.stage == 1 then
+        out[#out + 1] = "Pick up here, then check your log for the objectives."
+    elseif wp.stage == 3 then
+        out[#out + 1] = inLog and "Turn in here. Make sure every objective is done first." or "Turn in here."
+    end
+
+    local kinds = {}
+    for _, o in ipairs(objs) do
+        out[#out + 1] = (o.done and "|cff55ff55done|r " or "|cffffff55todo|r ") .. o.text
+        if not o.done then kinds[o.kind] = true end
+    end
+    if kinds.monster then out[#out + 1] = "Tip: tag every mob in range and kill while moving, don't backtrack." end
+    if kinds.item then out[#out + 1] = "Tip: item drops - check other mobs of the same type nearby, drop rates vary." end
+    if kinds.object then out[#out + 1] = "Tip: interact with glowing/sparkling objects; look at the minimap for tracking dots." end
+    if kinds.reputation then out[#out + 1] = "Tip: reputation gain - turn in related quests together." end
+
+    local note = db.hints[wp.key]
+    if note and note ~= "" then out[#out + 1] = "|cff66ccffNote:|r " .. note end
+
+    -- Other stops that can be done on the same trip.
+    local here = waypointWorldPos(wp)
+    local _, inst = waypointWorldPos(wp)
+    if here then
+        local near = {}
+        for _, other in ipairs(db.stops) do
+            if other.key ~= wp.key or other.stage ~= wp.stage then
+                local w, i2 = waypointWorldPos(other)
+                if w and i2 == inst then
+                    local dx, dy = w.x - here.x, w.y - here.y
+                    if math.sqrt(dx * dx + dy * dy) <= NEARBY_YARDS then
+                        near[#near + 1] = other.key .. " (" .. STAGE_NAME[other.stage] .. ")"
+                    end
+                end
+            end
+        end
+        if #near > 0 then out[#out + 1] = "Also nearby: " .. table.concat(near, ", ") end
+    end
+    return table.concat(out, "\n")
+end
+
+function refreshHint()
+    arrow.hint:SetText(active and buildHintText(active) or "")
+end
+
+---------------------------------------------------------------------------
 -- Slash commands
 ---------------------------------------------------------------------------
 local function usage()
@@ -162,6 +243,7 @@ local function usage()
     print("  /fq add <x> <y> [title]   append a stop to your route")
     print("  /fq route / next / prev   start, advance or rewind the route")
     print("  /fq clearroute | clear    wipe the route | hide the arrow")
+    print("  /fq hint <quest> | <note> save your own tip;  /fq hint <quest> shows hints")
     print("  /fq forget <quest>        remove a quest's saved stops")
     print("  /fq reset                 reset arrow position")
 end
@@ -400,6 +482,31 @@ function handlers.prev()
     if not nextInRoute() then say("No route.") end
 end
 
+-- /fq hint <quest> | <note>   save a note;  /fq hint <quest>  shows hints
+function handlers.hint(args)
+    local q, note = args:match("^(.-)%s*|%s*(.*)$")
+    if not q then q = args end
+    if q == "" then usage() return end
+    local key
+    for _, wp in ipairs(db.stops) do
+        if wp.key:lower():find(q:lower(), 1, true) then key = wp.key break end
+    end
+    if not key then
+        local idx, title = questLogIndexByQuery(q)
+        key = title
+    end
+    if not key then say("No quest matches '" .. q .. "'.") return end
+    if note then
+        db.hints[key] = note ~= "" and note or nil
+        say("Note saved for " .. key .. ".")
+        refreshHint()
+    else
+        local text = buildHintText({ key = key, stage = 2, map = 0, x = 0, y = 0 })
+        say("Hints for " .. key .. ":")
+        for line in text:gmatch("[^\n]+") do print("  " .. line) end
+    end
+end
+
 function handlers.forget(args)
     for i = #db.stops, 1, -1 do
         if db.stops[i].key:lower():find(args:lower(), 1, true) then table.remove(db.stops, i) end
@@ -430,17 +537,21 @@ end
 local f = CreateFrame("Frame")
 f:RegisterEvent("ADDON_LOADED")
 f:RegisterEvent("QUEST_REMOVED")
+f:RegisterEvent("QUEST_LOG_UPDATE")
 f:SetScript("OnEvent", function(_, event, arg1)
     if event == "ADDON_LOADED" and arg1 == ADDON then
         ForeverQuestingDB = ForeverQuestingDB or {}
         db = ForeverQuestingDB
         db.stops = db.stops or {}
         db.route = db.route or {}
+        db.hints = db.hints or {}
         if db.arrowPos then
             arrow:ClearAllPoints()
             arrow:SetPoint(db.arrowPos[1], UIParent, db.arrowPos[2], db.arrowPos[3], db.arrowPos[4])
         end
         say("loaded. Type /fq for commands.")
+    elseif event == "QUEST_LOG_UPDATE" and db and active then
+        refreshHint()
     elseif event == "QUEST_REMOVED" and db then
         -- Quest turned in or abandoned: drop its waypoint.
         for i = #db.stops, 1, -1 do
