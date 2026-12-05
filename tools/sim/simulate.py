@@ -107,7 +107,7 @@ def filter_known(lines, unlearned):
             return name
         opts = [x.strip() for x in name.split("|") if x.strip()]
         for o in opts:
-            if o not in unlearned:
+            if re.sub(r"\(\)$", "", o) not in unlearned:
                 return o
         return opts[0]
     out = []

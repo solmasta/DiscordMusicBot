@@ -340,6 +340,28 @@ if CLASS == "DRUID" then
     end
 end
 
+-- 8e. Faerie Fire: the Feral one once learned, else the normal one (works in every form on Forever)
+if CLASS == "DRUID" then
+    local cat
+    for _, p in ipairs(mine) do if p.name == "Druid - Feral Cat ANYWHERE" then cat = p end end
+    local i
+    for k, n in ipairs(MOCK.learned) do if n == "Faerie Fire (Feral)" then i = k end end
+    if cat and i then
+        local m1 = WF.plainMacro(cat) or ""
+        check(m1:find("Faerie Fire (Feral)()", 1, true), "Cat macro without Faerie Fire (Feral) although it is learned")
+        table.remove(MOCK.learned, i)
+        local hasPlain = false
+        for _, n in ipairs(MOCK.learned) do if n == "Faerie Fire" then hasPlain = true end end
+        if not hasPlain then table.insert(MOCK.learned, "Faerie Fire") end
+        WF.invalidateSpellbook()
+        local m2 = WF.plainMacro(cat) or ""
+        check(m2:find("Faerie Fire,", 1, true) and not m2:find("(Feral)", 1, true),
+            "Cat macro does not use the normal Faerie Fire when the Feral one is not learned: " .. m2)
+        table.insert(MOCK.learned, i, "Faerie Fire (Feral)")
+        WF.invalidateSpellbook()
+    end
+end
+
 -- 9. combat: picking a rotation in combat waits, combat end loads it
 MOCK.combat = true
 if rows[1] then try("click in combat", function() rows[1]:Click() end) end

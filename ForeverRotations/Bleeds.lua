@@ -115,6 +115,12 @@ function WF.setTracked(list, preset)
     list = list or classDefault()
     local use = {}
     for _, spell in ipairs(list) do if known(spell) then use[#use + 1] = spell end end
+    -- Faerie Fire: the rotations use the Feral one once you have it, else the normal one (4.62)
+    local hasFeral = false
+    for _, spell in ipairs(use) do if spell == "Faerie Fire (Feral)" then hasFeral = true end end
+    if hasFeral then
+        for i = #use, 1, -1 do if use[i] == "Faerie Fire" then table.remove(use, i) end end
+    end
     if #use == 0 then
         for _, spell in ipairs(classDefault()) do if known(spell) then use[#use + 1] = spell end end
     end
