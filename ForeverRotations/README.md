@@ -42,7 +42,7 @@ Every rotation uses only abilities from the Forever class guides.
 
 | Spec | Single Target | AoE |
 |---|---|---|
-| **Feral Cat (Druid)** | Prowl, Ravage, then Shred from behind or Claw from the front, Rake, Rip, Shifting Power, Faerie Fire. | Rakes each new target you Tab to, then Claw and Rip, Faerie Fire as filler. Never changes target itself. |
+| **Feral Cat (Druid)** | Prowl, Ravage, then Shred from behind or Claw from the front, Rake, Rip, Shifting Power, Faerie Fire. | Rakes each new target you Tab to, then Claw and Rip, Faerie Fire every 6 s. Never changes target itself. |
 | **Bear Tank (Druid)** | Maul every swing, Primal Bite, Lacerate, Swipe, Demoralizing Roar, Faerie Fire. | Primal Bite, Demoralizing Roar, Lacerate + 3 Swipes, twice. |
 | **Balance (Druid)** | Insect Swarm and Moonfire kept up; Wrath, Starfire, Starfire. | Hurricane at your cursor. 5+ enemies or trash. |
 | **Combat Rogue** | Shank on cooldown; Sinister Strike, SnD, Eviscerate. | Blade Flurry on cooldown + the single-target loop. |
@@ -67,8 +67,8 @@ Every rotation uses only abilities from the Forever class guides.
 
 How to use each rotation (the window shows the same text under **How to use** when you select one):
 
-- **Feral Cat - Single Target:** Cat Form, one target, any position. Start pressing before you reach the target and it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, Rake from the front. Then Shred whenever you are behind and Claw when you are not, Rake kept up, Rip at 5 combo points, and while you wait for Energy: Shifting Power and Faerie Fire (every 6 s; the Feral one once you have it, else the normal one). Nothing in it breaks Prowl before the opener. On the Cat bar it is copied to the same button of the Prowl bar, so the button still works in Prowl.
-- **Feral Cat - AoE:** Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips. While you wait for Energy: Shifting Power and Faerie Fire (every 6 s; the Feral one once you have it, else the normal one). It never changes your target by itself (it only picks one when you have none or yours died).
+- **Feral Cat - Single Target:** Cat Form, one target, any position. Start pressing before you reach the target and it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, Rake from the front. Then Shred whenever you are behind and Claw when you are not, Rake kept up, Rip at 5 combo points, Faerie Fire every 6 s in combat (the Feral one once you have it, else the normal one), Shifting Power while you wait for Energy. Nothing in it breaks Prowl before the opener. On the Cat bar it is copied to the same button of the Prowl bar, so the button still works in Prowl.
+- **Feral Cat - AoE:** Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips. Faerie Fire every 6 s in combat (the Feral one once you have it, else the normal one), Shifting Power while you wait for Energy. It never changes your target by itself (it only picks one when you have none or yours died).
 - **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar on each new target, Faerie Fire every 6 s (the Feral one once you have it, else the normal one), Lacerate and Swipe in turn, Maul on every swing, Swipe with spare Rage. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.
 - **Bear Tank - AoE:** Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack, then Lacerate and three Swipes twice, then Demoralizing Roar again (about every 15-20 seconds). Growl or Challenging Roar yourself when a mob runs at someone else.
 - **Balance - Single Target:** Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps Insect Swarm and Moonfire up (recast every 12 seconds) and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.
@@ -148,11 +148,10 @@ How they were chosen:
   and a combo point for 40), so the front loop Rakes every other cast: Rake, Claw, Rake, Claw, Rake, Rip.
   Shifting Power in combat when the builders are short on Energy (never in Prowl: it would take
   you out of it). Prowl is cast only when nothing else can be (on the way in), so a press in range
-  never goes into Prowl and attacks in the same press. Faerie Fire is the filler (last line, in
-  combat only, so it never pulls from 30 yards or breaks Prowl): cast while you wait for Energy, at
-  most every 6 s. The Feral one once you have it, else the normal one, which works in every form on
-  Forever. It is not inside the loops: a loop stops on a spell that is on cooldown. Ferocious Bite
-  stays on your own key.
+  never goes into Prowl and attacks in the same press. Faerie Fire goes out every 6 s in
+  combat (the line right after Ravage, so it never pulls from 30 yards or breaks Prowl): the Feral
+  one once you have it, else the normal one, which works in every form on Forever. It is not inside
+  the loops: a loop stops on a spell that is on cooldown. Ferocious Bite stays on your own key.
 
 ## Prowl bar (Druid)
 

@@ -6,18 +6,18 @@ Spell numbers are Classic approximations (tools/sim/spells.py), not confirmed Fo
 
 ### Druid - Feral Cat ANYWHERE
 cat, Single Target, 252 characters. no errors
-- casts per minute: Rake 11.4, Shifting Power 7.0, Faerie Fire (Feral) 7.0, Claw 5.4, Shred 3.0, Rip 3.0, Prowl 1.0, Ravage 0.6
-- busy (global cooldown / casting / channelling): 64%
-- rough estimate (druid only, for comparing rotations): 67 damage/s, 61 threat/s
-- uptime: Rake 93%, Rip 51%, Faerie Fire (Feral) 85%, Faerie Fire 0%
-- Rip combo points: 2 cp x3, 5 cp x12
+- casts per minute: Rake 10.0, Faerie Fire (Feral) 9.0, Shifting Power 6.0, Claw 5.0, Shred 3.4, Rip 3.0, Prowl 1.0, Ravage 0.6
+- busy (global cooldown / casting / channelling): 63%
+- rough estimate (druid only, for comparing rotations): 65 damage/s, 63 threat/s
+- uptime: Rake 92%, Rip 47%, Faerie Fire (Feral) 93%, Faerie Fire 0%
+- Rip combo points: 1 cp x3, 3 cp x2, 5 cp x10
 
 ### Druid - Feral Cat MULTI (Rake spread)
 cat, AoE, 155 characters. no errors
-- casts per minute: Claw 17.0, Shifting Power 7.0, Faerie Fire (Feral) 7.0, Rake 5.0, Rip 4.0
-- busy (global cooldown / casting / channelling): 67%
-- rough estimate (druid only, for comparing rotations): 75 damage/s, 66 threat/s
-- uptime: Rake 67%, Rip 69%, Faerie Fire (Feral) 88%, Faerie Fire 0%
+- casts per minute: Claw 17.0, Faerie Fire (Feral) 9.0, Shifting Power 7.0, Rake 5.0, Rip 4.0
+- busy (global cooldown / casting / channelling): 71%
+- rough estimate (druid only, for comparing rotations): 74 damage/s, 69 threat/s
+- uptime: Rake 63%, Rip 67%, Faerie Fire (Feral) 98%, Faerie Fire 0%
 - Rip combo points: 5 cp x20
 
 ### Druid - Bear Tank ALL-IN-ONE (no mods)
