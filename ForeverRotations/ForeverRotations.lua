@@ -104,6 +104,9 @@ local PRESETS = {
     --   /targetenemy [noharm][dead] (you: "targetenemy is how I like"): picks the nearest enemy
     --   when you have none or yours died, never changes a live target.
     --   [noform] Cat Form was here (4.70-4.72); removed in 4.73 at your request. Shift back yourself.
+    --   4.74 (you: "/startattack after target"): /startattack is line 2, right after the target.
+    --   From 8-25 yards it switches auto attack on but no swing lands, so you are not in combat
+    --   and the "[nocombat] Feral Charge" on the last line still goes off.
     --   One loop: Rake, Faerie Fire, Claw x3, Ferocious Bite (4 combo points); it restarts on a
     --   new target and when combat ends, so it can never stick on a mob. "Ferocious Bite|Rip":
     --   Rip until Ferocious Bite is learned, so the combo points are always spent. Faerie Fire
@@ -131,9 +134,9 @@ local PRESETS = {
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Rake", track = { "Rake", "Rip", "Faerie Fire (Feral)", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
+        "/startattack",
         "/castsequence reset=target/combat Rake, Faerie Fire (Feral)()|Faerie Fire, Claw, Claw, Claw, Ferocious Bite|Rip",
         "/cast [nocombat] Feral Charge; Shifting Power",
-        "/startattack",
     } },
     -- AOE (4.56; not from the guide: Cat Form has no AoE ability in Forever, Swipe is Bear only).
     -- YOU press Tab to move to the next enemy; the first press on each new target Rakes it

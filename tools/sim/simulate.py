@@ -462,7 +462,10 @@ class Sim:
                 self.target = alive[(alive.index(self.target) + 1) % len(alive)]
             return None
         if cmd == "startattack":
-            if self.target is not None:
+            # Out of melee range auto attack is switched on but no swing lands, so you are not in
+            # combat yet: "[nocombat] Feral Charge" after it still works (4.74).
+            if self.target is not None and not (self.anywhere and self.g.get("form") == "cat"
+                                                and self.dist() == "ranged"):
                 self.combat = True
                 self.stealth = False
             return None

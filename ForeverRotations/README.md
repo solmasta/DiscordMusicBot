@@ -156,8 +156,9 @@ How they were chosen:
   4.72 moves it to the last cast line ("[nocombat] Feral Charge; Shifting Power"), after the
   loop: a refused charge (too close, cooling down) spends the press like Faerie Fire, and in 4.71
   it came before the attacks, so a press could end with only the target picked. Out of range
-  Rake fails in the game itself and the press goes on to the charge; /startattack is the very
-  last line. No Prowl opener in the macro.
+  Rake fails in the game itself and the press goes on to the charge. 4.74 puts /startattack
+  right after the target line (you asked); from range no swing lands, so you are not in combat
+  and the charge still goes off. No Prowl opener in the macro.
 
 ## Prowl bar (Druid)
 
