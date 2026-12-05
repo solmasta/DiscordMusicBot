@@ -4,10 +4,14 @@ on:
   push:
     paths:
       - "ForeverRotations/**"
+      - "tools/sim/**"
+      - "tools/wowtest/**"
       - ".github/workflows/forever-rotations-lint.yml"
   pull_request:
     paths:
       - "ForeverRotations/**"
+      - "tools/sim/**"
+      - "tools/wowtest/**"
       - ".github/workflows/forever-rotations-lint.yml"
 
 jobs:
@@ -19,3 +23,26 @@ jobs:
         uses: lunarmodules/luacheck@v1
         with:
           args: --config ForeverRotations/.luacheckrc ForeverRotations
+
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: simulate every rotation
+        run: python3 tools/sim/simulate.py --strict --seeds 3 > /dev/null && echo "no errors"
+      - name: events are registered safely (an unknown event must not break loading)
+        run: |
+          if grep -n 'RegisterEvent(' ForeverRotations/*.lua | grep -v 'pcall(frame.RegisterEvent'; then
+            echo "Use WF.listen(frame, ...) instead of frame:RegisterEvent(...)"; exit 1
+          fi
+      - name: all classes, all scenarios (max level, fresh pull, levelling)
+        run: python3 tools/sim/allclasses.py > /dev/null && echo "no rotation gets stuck"
+
+  ingame:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install Lua runtime for the stand-in WoW API
+        run: pip install lupa
+      - name: load the real addon in a stand-in WoW API and play every class
+        run: python3 tools/wowtest/run.py
