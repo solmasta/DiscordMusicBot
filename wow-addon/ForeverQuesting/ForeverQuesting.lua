@@ -257,6 +257,10 @@ local function nextInRoute()
     if routeIndex > #route then
         routeIndex = 0
         clearActive()
+        if db.activeGuide and db.activeGuide.kind == "quest" then
+            say("Guide complete: " .. db.activeGuide.name)
+            db.activeGuide = nil
+        end
         say("Route complete. Looking for what to do next...")
         if C_Timer and FQ_Replan then
             C_Timer.After(1.5, function() if routeIndex == 0 and not active then FQ_Replan(true) end end)
@@ -650,6 +654,7 @@ local function usage()
     print("  /fq style arrow|bar|both  rotating arrow, compass bar, or both")
     print("  /fq minimap [show|hide]   toggle the minimap button")
     print("  /way [zone] x y [name]    guide to any spot;  /fq goto opens the waypoint window")
+    print("  /fq guides                leveling paths and imported quest guides")
     print("  /fq options               open the settings panel (also: shift-click the minimap button)")
     print("  /fq hud [show|hide|lock|unlock|scale n|alpha n|reset]   the info panel")
     print("  /fq reset                 reset arrow position")
@@ -1097,6 +1102,11 @@ local function buildPlan()
 end
 
 local function planRoute(silent)
+    if db.activeGuide and db.activeGuide.kind == "quest" then
+        local msg = "Following the guide '" .. db.activeGuide.name .. "' (Stop guiding to switch back)."
+        if not silent then say(msg) end
+        return false, msg
+    end
     local seq, info = buildPlan()
     if not seq then
         if not silent then say(info) end
@@ -1680,12 +1690,14 @@ local function guideUpdate()
 
     if not step then
         if not db.area then
-            guide.emptyText:SetText("Welcome! Tell me where you want to quest and I'll guide you step by step.")
+            local gs = FQ_GuideStatus and FQ_GuideStatus()
+            guide.emptyText:SetText((gs and (gs .. "\n\n") or "") .. "Welcome! Tell me where you want to quest, or follow a leveling guide, and I'll guide you step by step.")
             setupEmpty(guide.empty1, "Choose where to quest", function() FQ_OpenPicker() end)
-            setupEmpty(guide.empty2, nil)
+            setupEmpty(guide.empty2, "Follow a leveling guide", function() FQ_ToggleGuides() end)
         else
             local ent = areaEntrance()
-            guide.emptyText:SetText("Ready in |cff66ccff" .. db.area .. "|r.\n\nAccept a few quests from nearby NPCs, then build your route and I'll plan the best order.")
+            local gs = FQ_GuideStatus and FQ_GuideStatus()
+            guide.emptyText:SetText((gs and (gs .. "\n\n") or "") .. "Ready in |cff66ccff" .. db.area .. "|r.\n\nAccept a few quests from nearby NPCs, then build your route and I'll plan the best order.")
             setupEmpty(guide.empty1, "Build my route", function()
                 local ok, info = FQ_Replan(true)
                 if not ok then say(info) end
@@ -1861,7 +1873,6 @@ function FQ_RestorePanels()
     end
 end
 
-function handlers.guide() FQ_ToggleGuide() end
 function handlers.pick() FQ_OpenPicker() end
 function handlers.help() usage() end
 
@@ -2061,6 +2072,359 @@ handlers["goto"] = function(args) if args == "" then FQ_ToggleWaypoints() else g
 handlers.way = handlers["goto"]
 function handlers.waypoints() FQ_ToggleWaypoints() end
 
+---------------------------------------------------------------------------
+-- Guides
+--  * Leveling paths: which zone to be in at each level, with its main town.
+--    Built in, approximate, chosen by faction. The area switches for you as
+--    you level.
+--  * Quest guides: step-by-step Accept / Do / Turn in lists with coordinates,
+--    imported as text. The addon follows them and ticks steps off.
+---------------------------------------------------------------------------
+-- { zone, "until level", ... }  zone "RACIAL" = your race's starting zone
+local PATH_A = {
+    { "RACIAL", 10 }, { "Westfall", 14 }, { "Loch Modan", 18 }, { "Redridge Mountains", 22 },
+    { "Duskwood", 26 }, { "Wetlands", 29 }, { "Hillsbrad Foothills", 32 }, { "Arathi Highlands", 36 },
+    { "Stranglethorn Vale", 44 }, { "The Hinterlands", 48 }, { "Un'Goro Crater", 52 },
+    { "Western Plaguelands", 56 }, { "Eastern Plaguelands", 60 },
+}
+local PATH_H = {
+    { "RACIAL", 10 }, { "The Barrens", 20 }, { "Stonetalon Mountains", 24 }, { "Ashenvale", 28 },
+    { "Thousand Needles", 32 }, { "Desolace", 36 }, { "Stranglethorn Vale", 42 }, { "Tanaris", 46 },
+    { "Feralas", 50 }, { "Un'Goro Crater", 53 }, { "Felwood", 56 }, { "Winterspring", 60 },
+}
+local PATH_OUTLAND = {
+    { "Hellfire Peninsula", 61 }, { "Zangarmarsh", 63 }, { "Terokkar Forest", 65 }, { "Nagrand", 67 },
+    { "Blade's Edge Mountains", 68 }, { "Netherstorm", 69 }, { "Shadowmoon Valley", 70 },
+}
+local PATH_NORTHREND = {
+    { "Borean Tundra", 71 }, { "Howling Fjord", 72 }, { "Dragonblight", 74 }, { "Grizzly Hills", 75 },
+    { "Zul'Drak", 77 }, { "Sholazar Basin", 78 }, { "The Storm Peaks", 80 }, { "Icecrown", 81 },
+}
+local PATHS = {
+    { name = "Alliance leveling path 1-60", faction = "A", steps = PATH_A },
+    { name = "Horde leveling path 1-60", faction = "H", steps = PATH_H },
+    { name = "Outland leveling path 58-70", steps = PATH_OUTLAND },
+    { name = "Northrend leveling path 68-80", steps = PATH_NORTHREND },
+}
+
+-- Main towns (approximate; check in game). Faction-specific where they differ.
+local HUB = {
+    ["Elwynn Forest"] = "Goldshire", ["Dun Morogh"] = "Kharanos", ["Teldrassil"] = "Dolanaar",
+    ["Durotar"] = "Razor Hill", ["Mulgore"] = "Bloodhoof Village", ["Tirisfal Glades"] = "Brill",
+    ["Westfall"] = "Sentinel Hill", ["Loch Modan"] = "Thelsamar", ["Redridge Mountains"] = "Lakeshire",
+    ["Duskwood"] = "Darkshire", ["Wetlands"] = "Menethil Harbor", ["The Barrens"] = "The Crossroads",
+    ["Stonetalon Mountains"] = "Sun Rock Retreat", ["Thousand Needles"] = "Freewind Post",
+    ["Stranglethorn Vale"] = "Booty Bay", ["Tanaris"] = "Gadgetzan", ["Un'Goro Crater"] = "Marshal's Refuge",
+    ["Winterspring"] = "Everlook", ["Eastern Plaguelands"] = "Light's Hope Chapel", ["Silithus"] = "Cenarion Hold",
+    ["Darkshore"] = "Auberdine", ["Silverpine Forest"] = "The Sepulcher", ["Hellfire Peninsula"] = "Honor Hold or Thrallmar",
+    ["Nagrand"] = "Telaar or Garadar",
+}
+local HUB_A = {
+    ["Hillsbrad Foothills"] = "Southshore", ["Ashenvale"] = "Astranaar", ["Arathi Highlands"] = "Refuge Pointe",
+    ["The Hinterlands"] = "Aerie Peak", ["Desolace"] = "Nijel's Point", ["Dustwallow Marsh"] = "Theramore Isle",
+    ["Feralas"] = "Feathermoon Stronghold",
+}
+local HUB_H = {
+    ["Hillsbrad Foothills"] = "Tarren Mill", ["Ashenvale"] = "Splintertree Post", ["Arathi Highlands"] = "Hammerfall",
+    ["The Hinterlands"] = "Revantusk Village", ["Desolace"] = "Shadowprey Village", ["Dustwallow Marsh"] = "Brackenwall Village",
+    ["Feralas"] = "Camp Mojache",
+}
+
+local function myFaction()
+    local f = UnitFactionGroup and UnitFactionGroup("player")
+    return f == "Alliance" and "A" or (f == "Horde" and "H" or nil)
+end
+
+local function racialZone()
+    local _, raceFile = UnitRace("player")
+    local byRace = {
+        Human = "Elwynn Forest", Dwarf = "Dun Morogh", Gnome = "Dun Morogh", NightElf = "Teldrassil",
+        Orc = "Durotar", Troll = "Durotar", Tauren = "Mulgore", Scourge = "Tirisfal Glades", Undead = "Tirisfal Glades",
+    }
+    return byRace[raceFile or ""] or (myFaction() == "H" and "Durotar" or "Elwynn Forest")
+end
+
+local function findPath(name)
+    for _, g in ipairs(PATHS) do if g.name == name then return g end end
+end
+
+local function currentPathStep(g)
+    local lvl = UnitLevel("player") or 1
+    for i, st in ipairs(g.steps) do
+        if lvl < st[2] then return i, st end
+    end
+end
+
+local function hubFor(zone)
+    local f = myFaction()
+    return (f == "A" and HUB_A[zone]) or (f == "H" and HUB_H[zone]) or HUB[zone]
+end
+
+function FQ_UpdateGuide(force)
+    local ag = db and db.activeGuide
+    if not ag or ag.kind ~= "path" then return end
+    local g = findPath(ag.name)
+    if not g then return end
+    local i, st = currentPathStep(g)
+    if not st then
+        say("You've finished the '" .. g.name .. "'. Nice work!")
+        db.activeGuide = nil
+        return
+    end
+    if ag.step == i and not force then return end
+    ag.step = i
+    local zone = st[1] == "RACIAL" and racialZone() or st[1]
+    db.area = zone
+    db.seenWizard = true
+    FQ_Replan(true)
+    local hub = hubFor(zone)
+    say(string.format("Guide: quest in |cff66ccff%s|r until level %d.%s", zone, st[2],
+        hub and (" Main town: " .. hub .. ".") or ""))
+end
+
+function FQ_GuideStatus()
+    local ag = db and db.activeGuide
+    if not ag then return nil end
+    if ag.kind == "path" then
+        local g = findPath(ag.name)
+        local i, st = g and currentPathStep(g)
+        if st then
+            local zone = st[1] == "RACIAL" and racialZone() or st[1]
+            local hub = hubFor(zone)
+            return string.format("|cffffd100Guide:|r %s\nNow: %s until level %d%s", ag.name, zone, st[2], hub and (" (town: " .. hub .. ")") or "")
+        end
+    end
+    return "|cffffd100Guide:|r " .. ag.name
+end
+
+-- Quest guide text format, one step per line:
+--   accept Quest Name | Zone 45.3 62.1 | NPC Name
+--   do     Quest Name | Zone 47.0 60.5
+--   turnin Quest Name | Zone 45.3 62.1 | NPC Name
+--   goto   Zone 30 40 | Note shown as the step name
+-- Zone may be left out to reuse the previous step's zone. Lines starting with # are comments.
+local function trim(str) return (str:gsub("^%s+", ""):gsub("%s+$", "")) end
+
+local function parseQuestGuide(text)
+    local steps, lastMap = {}, nil
+    local n = 0
+    for line in (text .. "\n"):gmatch("(.-)\r?\n") do
+        n = n + 1
+        line = trim(line)
+        if line ~= "" and line:sub(1, 1) ~= "#" then
+            local action, rest = line:match("^(%a+)%s+(.+)$")
+            action = action and action:lower()
+            if not action then return nil, "Line " .. n .. ": I can't read '" .. line .. "'." end
+            local parts = {}
+            for part in (rest .. "|"):gmatch("(.-)|") do parts[#parts + 1] = trim(part) end
+            local stage = (action == "accept" and 1) or (action == "do" and 2) or (action == "turnin" and 3) or nil
+            if not stage and action ~= "goto" then
+                return nil, "Line " .. n .. ": start with accept, do, turnin or goto."
+            end
+            local loc = stage and parts[2] or parts[1]
+            local zone, x, y = (loc or ""):match("^(.-)%s*([%d%.]+)[%s,]+([%d%.]+)$")
+            if not x then return nil, "Line " .. n .. ": I need coordinates like 'Zone 45.3 62.1'." end
+            local map
+            if zone ~= "" then
+                map = findMapByName(zone)
+                if not map then return nil, "Line " .. n .. ": I don't know a zone called '" .. zone .. "'." end
+            else
+                map = lastMap
+                if not map then return nil, "Line " .. n .. ": add a zone name (no earlier zone to reuse)." end
+            end
+            lastMap = map
+            x, y = tonumber(x), tonumber(y)
+            if x > 1 or y > 1 then x, y = x / 100, y / 100 end
+            if stage then
+                if not parts[1] or parts[1] == "" then return nil, "Line " .. n .. ": missing the quest name." end
+                steps[#steps + 1] = { map = map, x = x, y = y, key = parts[1], stage = stage, npc = parts[3] ~= "" and parts[3] or nil }
+            else
+                steps[#steps + 1] = { map = map, x = x, y = y, title = (parts[2] and parts[2] ~= "") and parts[2] or "Go here" }
+            end
+        end
+    end
+    if #steps == 0 then return nil, "That guide has no steps." end
+    return steps
+end
+
+local function startQuestGuide(name)
+    local text = db.guides[name]
+    if not text then return end
+    local steps, err = parseQuestGuide(text)
+    if not steps then say(err) return end
+    db.route = {}
+    for i, st in ipairs(steps) do
+        if st.key and st.npc then
+            local field = (st.stage == 1 and "pickup") or (st.stage == 3 and "turnin") or nil
+            if field then learnedEntry(st.key)[field] = { map = st.map, x = st.x, y = st.y, npc = st.npc } end
+        end
+        db.route[i] = {
+            map = st.map, x = st.x, y = st.y, key = st.key, stage = st.stage,
+            title = st.key and (STAGE_NAME[st.stage] .. ": " .. st.key) or st.title,
+        }
+    end
+    db.activeGuide = { kind = "quest", name = name }
+    handlers.route()
+    FQ_CheckProgress()
+    say(string.format("Started '%s' (%d steps).", name, #steps))
+end
+
+local function startPathGuide(g)
+    db.activeGuide = { kind = "path", name = g.name }
+    FQ_UpdateGuide(true)
+    if FQ_GuideStatus then guide:Show() end
+end
+
+-- Guides window
+local gp = makePanel("ForeverQuestingGuides", 380, 420)
+gp:SetPoint("CENTER", -60, 0)
+gp:SetFrameStrata("DIALOG")
+local gpTitle = mkText(gp, "GameFontNormalLarge", 300)
+gpTitle:SetPoint("TOPLEFT", 14, -14)
+gpTitle:SetText("Guides")
+local gpNote = mkText(gp, "GameFontDisableSmall", 350)
+gpNote:SetPoint("TOPLEFT", 14, -40)
+gpNote:SetText("Leveling paths switch your questing area as you level (zone ranges and towns are approximate). Imported quest guides give exact steps and tick off as you play.")
+
+local GP_ROWS = 8
+local gpRows = {}
+for i = 1, GP_ROWS do
+    local y = -90 - (i - 1) * 30
+    local row = {}
+    row.text = mkText(gp, "GameFontHighlight", 220)
+    row.text:SetPoint("TOPLEFT", 16, y - 5)
+    row.text:SetMaxLines(1)
+    row.start = mkButton(gp, "Start", 56)
+    row.start:SetPoint("TOPRIGHT", -62, y)
+    row.del = mkButton(gp, "X", 40)
+    row.del:SetPoint("TOPRIGHT", -16, y)
+    gpRows[i] = row
+end
+
+local refreshGuides
+local importPanel
+
+function refreshGuides()
+    if not db then return end
+    local list = {}
+    local f = myFaction()
+    for _, g in ipairs(PATHS) do
+        if not g.faction or g.faction == f then list[#list + 1] = { name = g.name, path = g } end
+    end
+    local names = {}
+    for name in pairs(db.guides) do names[#names + 1] = name end
+    table.sort(names)
+    for _, name in ipairs(names) do list[#list + 1] = { name = name, imported = true } end
+    local ag = db.activeGuide
+    for i = 1, GP_ROWS do
+        local row, e = gpRows[i], list[i]
+        if e then
+            row.text:SetText((ag and ag.name == e.name and "|cff55ff55> " or "") .. e.name .. (e.imported and "  |cff888888(imported)|r" or ""))
+            row.text:Show(); row.start:Show()
+            row.start:SetScript("OnClick", function()
+                if e.path then startPathGuide(e.path) else startQuestGuide(e.name) end
+                refreshGuides()
+            end)
+            if e.imported then
+                row.del:Show()
+                row.del:SetScript("OnClick", function()
+                    db.guides[e.name] = nil
+                    if ag and ag.name == e.name then db.activeGuide = nil end
+                    refreshGuides()
+                end)
+            else
+                row.del:Hide()
+            end
+        else
+            row.text:Hide(); row.start:Hide(); row.del:Hide()
+        end
+    end
+end
+
+local gpImport = mkButton(gp, "Import a guide...", 140)
+gpImport:SetPoint("BOTTOMLEFT", 14, 14)
+gpImport:SetScript("OnClick", function() importPanel:Show() end)
+local gpStop = mkButton(gp, "Stop guide", 100)
+gpStop:SetPoint("LEFT", gpImport, "RIGHT", 6, 0)
+gpStop:SetScript("OnClick", function()
+    db.activeGuide = nil
+    routeIndex = 0
+    clearActive()
+    refreshGuides()
+    say("Guide stopped.")
+end)
+gp:SetScript("OnShow", refreshGuides)
+
+-- Import window
+importPanel = makePanel("ForeverQuestingImport", 440, 400)
+importPanel:SetPoint("CENTER")
+importPanel:SetFrameStrata("FULLSCREEN_DIALOG")
+local ipTitle = mkText(importPanel, "GameFontNormalLarge", 380)
+ipTitle:SetPoint("TOPLEFT", 14, -14)
+ipTitle:SetText("Import a quest guide")
+local ipHelp = mkText(importPanel, "GameFontDisableSmall", 410)
+ipHelp:SetPoint("TOPLEFT", 14, -40)
+ipHelp:SetText("One step per line:  accept / do / turnin  Quest Name | Zone x y | NPC    or    goto Zone x y | note.  Leave the zone out to reuse the previous one. Lines starting with # are ignored.")
+local ipNameLabel = mkText(importPanel, "GameFontNormalSmall")
+ipNameLabel:SetPoint("TOPLEFT", 16, -86)
+ipNameLabel:SetText("Guide name")
+local ipName = CreateFrame("EditBox", nil, importPanel, "InputBoxTemplate")
+ipName:SetSize(300, 20)
+ipName:SetPoint("TOPLEFT", 20, -102)
+ipName:SetAutoFocus(false)
+ipName:SetMaxLetters(60)
+local ipScroll = CreateFrame("ScrollFrame", "ForeverQuestingImportScroll", importPanel, "UIPanelScrollFrameTemplate")
+ipScroll:SetPoint("TOPLEFT", 16, -136)
+ipScroll:SetSize(380, 190)
+local ipBox = CreateFrame("EditBox", nil, ipScroll)
+ipBox:SetMultiLine(true)
+ipBox:SetFontObject("ChatFontNormal")
+ipBox:SetWidth(370)
+ipBox:SetAutoFocus(false)
+ipBox:SetScript("OnEscapePressed", ipBox.ClearFocus)
+ipScroll:SetScrollChild(ipBox)
+local ipImport = mkButton(importPanel, "Import", 90)
+ipImport:SetPoint("BOTTOMLEFT", 16, 14)
+local ipCancel = mkButton(importPanel, "Cancel", 90)
+ipCancel:SetPoint("LEFT", ipImport, "RIGHT", 6, 0)
+ipCancel:SetScript("OnClick", function() importPanel:Hide() end)
+ipImport:SetScript("OnClick", function()
+    local name = trim(ipName:GetText() or "")
+    if name == "" then say("Give the guide a name first.") return end
+    local steps, err = parseQuestGuide(ipBox:GetText() or "")
+    if not steps then say(err) return end
+    db.guides[name] = ipBox:GetText()
+    say(string.format("Imported '%s' (%d steps). Press Start in the Guides window.", name, #steps))
+    ipName:SetText(""); ipBox:SetText("")
+    importPanel:Hide()
+    refreshGuides()
+end)
+
+function FQ_ToggleGuides()
+    if gp:IsShown() then gp:Hide() else gp:Show() end
+end
+
+-- Guides button on the guide window
+local guidesBtn = mkButton(guide, "Guides", 80)
+guidesBtn:SetPoint("LEFT", stopBtn, "RIGHT", 6, 0)
+guidesBtn:SetScript("OnClick", FQ_ToggleGuides)
+stopBtn:SetScript("OnClick", function()
+    routeIndex = 0
+    db.activeGuide = nil
+    clearActive()
+    guideUpdate()
+end)
+
+function handlers.guides() FQ_ToggleGuides() end
+function handlers.guide(args)
+    if args:lower() == "stop" then
+        db.activeGuide = nil
+        say("Guide stopped.")
+    else
+        FQ_ToggleGuide()
+    end
+end
+
 function handlers.hud(args)
     local c = db.hud
     local cmd, val = args:match("^(%S*)%s*(.-)$")
@@ -2099,6 +2463,7 @@ f:RegisterEvent("QUEST_DETAIL")
 f:RegisterEvent("QUEST_ACCEPTED")
 f:RegisterEvent("QUEST_COMPLETE")
 f:RegisterEvent("PLAYER_ENTERING_WORLD")
+f:RegisterEvent("PLAYER_LEVEL_UP")
 for _, ev in ipairs({ "USER_WAYPOINT_UPDATED", "SUPER_TRACKING_CHANGED" }) do
     pcall(f.RegisterEvent, f, ev)   -- not every client has these events
 end
@@ -2112,6 +2477,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
         db.learned = db.learned or {}
         db.entrances = db.entrances or {}
         db.saved = db.saved or {}
+        db.guides = db.guides or {}
         db.minimap = db.minimap or { angle = 225, hide = false }
         db.done = db.done or {}
         db.hud = db.hud or {}
@@ -2138,6 +2504,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
         if active then refreshHint() end
     elseif event == "PLAYER_ENTERING_WORLD" then
         scanLog(false)
+        if C_Timer then C_Timer.After(5, FQ_UpdateGuide) end
         if not db.seenWizard and C_Timer then
             C_Timer.After(3, function() if not db.seenWizard then FQ_OpenPicker() end end)
         end
@@ -2158,6 +2525,8 @@ f:SetScript("OnEvent", function(_, event, arg1)
         local map, x, y = hereMapPos()
         lastTurnin = GetTitleText()
         recordPoint(lastTurnin, "turnin", UnitName("npc"), map, x, y)
+    elseif event == "PLAYER_LEVEL_UP" then
+        if C_Timer then C_Timer.After(1.5, FQ_UpdateGuide) end
     elseif event == "USER_WAYPOINT_UPDATED" then
         FQ_AdoptMapPin()
     elseif event == "SUPER_TRACKING_CHANGED" then
