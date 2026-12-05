@@ -22,6 +22,7 @@ Usage:
 """
 import argparse
 import os
+EVENT_RESET = os.environ.get("SIM_EVENT_RESET") == "1"
 import random
 import re
 import sys
@@ -494,12 +495,13 @@ class Sim:
             st = self.seq.setdefault(body, dict(idx=0, last=0.0, target=self.target))
             if reset:
                 parts = reset.split("/")
-                if "target" in parts and st["target"] != self.target:
+                if "target" in parts and st["target"] != self.target and not EVENT_RESET:
                     st["idx"] = 0
                 for part in parts:
                     if part.replace(".", "").isdigit() and st["idx"] > 0 and self.t - st["last"] >= float(part):
                         st["idx"] = 0
             st["target"] = self.target
+            st["reset_target"] = bool(reset) and "target" in reset.split("/")
             # As in the game: the reset=N timer starts again every time the line runs (every press),
             # not only when a spell casts, so a key pressed steadily never reaches it.
             st["last"] = self.t
@@ -516,6 +518,7 @@ class Sim:
 
     def press_once(self):
         self._sent = False
+        target_before = self.target
         did, tried = [], []
         self._why = {}
         lines = self.p["lines"]
@@ -532,6 +535,14 @@ class Sim:
             elif r:
                 why = [w for w, n in self.fails.get(r[0], {}).items() if n > before.get(r[0], {}).get(w, 0)]
                 tried.append("%s (%s)" % (r[0], why[0] if why else "null step"))
+        if EVENT_RESET and self.target != target_before:
+            # As in the game's own code: the target change is an event handled after the macro has
+            # run, so a castsequence on a later line of the same press still uses its old place; the
+            # reset comes after it (and drops that cast's step).
+            for k, st in self.seq.items():
+                if st.get("reset_target"):
+                    st["idx"] = 0
+                st["target"] = self.target
         if self.trace:
             res = {"energy": "E%3d" % self.energy, "rage": "R%3d" % self.rage}.get(self.g["res"], "")
             self.log.append("%5.1fs %s cp%d  CAST: %-28s skipped: %s" % (self.t, res, self.cp, ", ".join(did) or "-",

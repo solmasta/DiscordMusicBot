@@ -107,6 +107,14 @@ local PRESETS = {
     --   4.74 (you: "/startattack after target"): /startattack is line 2, right after the target.
     --   From 8-25 yards it switches auto attack on but no swing lands, so you are not in combat
     --   and the "[nocombat] Feral Charge" on the last line still goes off.
+    -- 4.75 (you: "its not resetting after a kill"): the game handles a target change as an event
+    --   AFTER the macro has run, so on the press that picked the next mob the loop still cast its
+    --   old step (Claw, Faerie Fire) on it, and only then reset (simulated with the game's event
+    --   order, SIM_EVENT_RESET=1: Rake first on 116 of 330 new mobs). Now the press that targets
+    --   does nothing else: the casts need a live enemy ([harm,nodead]) and /targetenemy and
+    --   /startattack come after them. With no target or a dead one the press only targets, the
+    --   reset lands before the next press, and that press Rakes (Rake first on 330 of 330). It
+    --   costs one key press per mob, not a global cooldown. Same for the AoE macro.
     --   One loop: Rake, Faerie Fire, Claw x3, Ferocious Bite (4 combo points); it restarts on a
     --   new target and when combat ends, so it can never stick on a mob. "Ferocious Bite|Rip":
     --   Rip until Ferocious Bite is learned, so the combo points are always spent. Faerie Fire
@@ -130,13 +138,13 @@ local PRESETS = {
     --   would skip the charge).
     { name = "Druid - Feral Cat ANYWHERE", group = "cat", profile = "Single Target",
       title = "Feral Cat - Single Target", desc = "Feral Charge in, then Rake, Faerie Fire, Claw x3, Ferocious Bite; Shifting Power for Energy.",
-      howto = "Cat Form, one target, any position. It targets the nearest enemy when you have none (or yours died). From 8-25 yards the first press Feral Charges in (out of combat only); then keep pressing: Rake, Faerie Fire (the Feral one once you have it, else the normal one), three Claws, Ferocious Bite (Rip until you learn Ferocious Bite), and round again; Shifting Power in combat while you wait for Energy. The loop starts again at Rake on a new target and when combat ends. No Prowl opener: Prowl and Ravage yourself if you want one.",
+      howto = "Cat Form, one target, any position. It targets the nearest enemy when you have none (or yours died). From 8-25 yards the first press Feral Charges in (out of combat only); after a kill one press picks the next enemy and the next press Rakes it; then keep pressing: Rake, Faerie Fire (the Feral one once you have it, else the normal one), three Claws, Ferocious Bite (Rip until you learn Ferocious Bite), and round again; Shifting Power in combat while you wait for Energy. The loop starts again at Rake on a new target and when combat ends. No Prowl opener: Prowl and Ravage yourself if you want one.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Rake", track = { "Rake", "Rip", "Faerie Fire (Feral)", "Faerie Fire" }, lines = {
+        "/castsequence [harm,nodead] reset=target/combat Rake, Faerie Fire (Feral)()|Faerie Fire, Claw, Claw, Claw, Ferocious Bite|Rip",
+        "/cast [harm,nodead,nocombat] Feral Charge; [harm,nodead] Shifting Power",
         "/targetenemy [noharm][dead]",
         "/startattack",
-        "/castsequence reset=target/combat Rake, Faerie Fire (Feral)()|Faerie Fire, Claw, Claw, Claw, Ferocious Bite|Rip",
-        "/cast [nocombat] Feral Charge; Shifting Power",
     } },
     -- AOE (4.56; not from the guide: Cat Form has no AoE ability in Forever, Swipe is Bear only).
     -- YOU press Tab to move to the next enemy; the first press on each new target Rakes it
@@ -146,12 +154,12 @@ local PRESETS = {
     -- right after targeting, as in Single Target.
     { name = "Druid - Feral Cat MULTI (Rake spread)", group = "cat", profile = "AoE",
       title = "Feral Cat - AoE", desc = "Rakes each new target you Tab to, then Claw and Rip, Faerie Fire. Never changes target itself.",
-      howto = "Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips, with Faerie Fire after the second Claw (the Feral one once you have it, else the normal one). Shifting Power while you wait for Energy. It never changes your target by itself (it only picks one when you have none or yours died).",
+      howto = "Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips, with Faerie Fire after the second Claw (the Feral one once you have it, else the normal one). Shifting Power while you wait for Energy. It never changes your target by itself (it only picks one when you have none or yours died; that press only targets, so the next one Rakes the new mob).",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Rake", track = { "Rake", "Rip", "Faerie Fire (Feral)", "Faerie Fire" }, lines = {
+        "/castsequence [harm,nodead] reset=target Rake, Claw, Claw, Faerie Fire (Feral)()|Faerie Fire, Claw, Claw, Rip",
+        "/cast [harm,nodead,combat] Shifting Power",
         "/targetenemy [noharm][dead]",
-        "/castsequence reset=target Rake, Claw, Claw, Faerie Fire (Feral)()|Faerie Fire, Claw, Claw, Rip",
-        "/cast [combat] Shifting Power",
     } },
     ------------------------------------------------------------------ BEAR TANK
     -- 4.40 rebuild (priority list, tuned for threat at levels 20-39 and still right at 60): Maul on

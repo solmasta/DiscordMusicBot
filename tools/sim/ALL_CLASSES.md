@@ -6,14 +6,14 @@ Every rotation in four scenarios (see tools/sim/allclasses.py). FAIL = an ERROR,
 ### Druid - Feral Cat ANYWHERE
 - **max level** ok: Claw 15, Shifting Power 7, Rake 5, Faerie Fire (Feral) 5, Ferocious Bite 5, Feral Charge 1; uptime Rake 75%, Rip 0%, Faerie Fire (Feral) 96%, Faerie Fire 0%
 - **fresh pull** ok: Claw 15, Shifting Power 7, Rake 5, Faerie Fire (Feral) 5, Ferocious Bite 5, Feral Charge 1; uptime Rake 75%, Rip 0%, Faerie Fire (Feral) 96%, Faerie Fire 0%
-- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Claw 11, Rake 4, Faerie Fire (Feral) 4, Ferocious Bite 3, Feral Charge 1; uptime Rake 59%, Rip 0%, Faerie Fire (Feral) 96%, Faerie Fire 0%
+- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Claw 11, Rake 4, Faerie Fire (Feral) 4, Ferocious Bite 3, Feral Charge 1; uptime Rake 58%, Rip 0%, Faerie Fire (Feral) 96%, Faerie Fire 0%
 - **no refresh at max stacks** ok: Claw 15, Shifting Power 7, Rake 5, Faerie Fire (Feral) 5, Ferocious Bite 5, Feral Charge 1; uptime Rake 75%, Rip 0%, Faerie Fire (Feral) 96%, Faerie Fire 0%
 
 ### Druid - Feral Cat MULTI (Rake spread)
-- **max level** ok: Claw 17, Shifting Power 7, Rake 5, Faerie Fire (Feral) 4, Rip 4; uptime Rake 66%, Rip 68%, Faerie Fire (Feral) 94%, Faerie Fire 0%
-- **fresh pull** ok: Claw 17, Shifting Power 7, Rake 5, Faerie Fire (Feral) 4, Rip 4; uptime Rake 66%, Rip 68%, Faerie Fire (Feral) 94%, Faerie Fire 0%
-- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Claw 14, Rake 4, Faerie Fire (Feral) 3; uptime Rake 58%, Rip 0%, Faerie Fire (Feral) 94%, Faerie Fire 0%
-- **no refresh at max stacks** ok: Claw 17, Shifting Power 7, Rake 5, Faerie Fire (Feral) 4, Rip 4; uptime Rake 66%, Rip 68%, Faerie Fire (Feral) 94%, Faerie Fire 0%
+- **max level** ok: Claw 17, Shifting Power 7, Rake 5, Faerie Fire (Feral) 4, Rip 4; uptime Rake 65%, Rip 67%, Faerie Fire (Feral) 94%, Faerie Fire 0%
+- **fresh pull** ok: Claw 17, Shifting Power 7, Rake 5, Faerie Fire (Feral) 4, Rip 4; uptime Rake 65%, Rip 67%, Faerie Fire (Feral) 94%, Faerie Fire 0%
+- **levelling** ok (missing Shred, Shifting Power, Rip, Faerie Fire (Feral)()): Claw 13, Rake 4, Faerie Fire (Feral) 3; uptime Rake 58%, Rip 0%, Faerie Fire (Feral) 94%, Faerie Fire 0%
+- **no refresh at max stacks** ok: Claw 17, Shifting Power 7, Rake 5, Faerie Fire (Feral) 4, Rip 4; uptime Rake 65%, Rip 67%, Faerie Fire (Feral) 94%, Faerie Fire 0%
 
 ### Druid - Bear Tank ALL-IN-ONE (no mods)
 - **max level** ok: Primal Bite 10, Lacerate 9, Swipe 9, Faerie Fire (Feral) 8, Enrage 1, Demoralizing Roar 1; uptime Lacerate 95%, Demoralizing Roar 50%, Faerie Fire (Feral) 86%, Faerie Fire 0%

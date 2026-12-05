@@ -67,8 +67,8 @@ Every rotation uses only abilities from the Forever class guides.
 
 How to use each rotation (the window shows the same text under **How to use** when you select one):
 
-- **Feral Cat - Single Target:** Cat Form, one target, any position. It targets the nearest enemy when you have none (or yours died). From 8-25 yards the first press Feral Charges in (out of combat only); then keep pressing: Rake, Faerie Fire (the Feral one once you have it, else the normal one), three Claws, Ferocious Bite (Rip until you learn Ferocious Bite), and round again; Shifting Power in combat while you wait for Energy. The loop starts again at Rake on a new target and when combat ends. No Prowl opener: Prowl and Ravage yourself if you want one.
-- **Feral Cat - AoE:** Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips, with Faerie Fire after the second Claw (the Feral one once you have it, else the normal one). Shifting Power while you wait for Energy. It never changes your target by itself (it only picks one when you have none or yours died).
+- **Feral Cat - Single Target:** Cat Form, one target, any position. It targets the nearest enemy when you have none (or yours died). From 8-25 yards the first press Feral Charges in (out of combat only); after a kill one press picks the next enemy and the next press Rakes it; then keep pressing: Rake, Faerie Fire (the Feral one once you have it, else the normal one), three Claws, Ferocious Bite (Rip until you learn Ferocious Bite), and round again; Shifting Power in combat while you wait for Energy. The loop starts again at Rake on a new target and when combat ends. No Prowl opener: Prowl and Ravage yourself if you want one.
+- **Feral Cat - AoE:** Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips, with Faerie Fire after the second Claw (the Feral one once you have it, else the normal one). Shifting Power while you wait for Energy. It never changes your target by itself (it only picks one when you have none or yours died; that press only targets, so the next one Rakes the new mob).
 - **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar on each new target, Lacerate, Swipe and Faerie Fire in turn (the Feral one once you have it, else the normal one), Swipe with spare Rage, and Maul on every swing until you learn Lacerate. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.
 - **Bear Tank - AoE:** Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack, then Lacerate and three Swipes twice, then Demoralizing Roar again (about every 15-20 seconds). Growl or Challenging Roar yourself when a mob runs at someone else.
 - **Balance - Single Target:** Moonkin Form, one target. Press steadily (Wrath and Starfire have cast times). Keeps Insect Swarm and Moonfire up (recast every 12 seconds) and casts two Starfires after each Wrath. Low on mana? Cast Wrath on its own.
@@ -158,7 +158,10 @@ How they were chosen:
   it came before the attacks, so a press could end with only the target picked. Out of range
   Rake fails in the game itself and the press goes on to the charge. 4.74 puts /startattack
   right after the target line (you asked); from range no swing lands, so you are not in combat
-  and the charge still goes off. No Prowl opener in the macro.
+  and the charge still goes off. 4.75 fixes "not resetting after a kill": the game resets a
+  castsequence on a new target only after the macro has run, so the press that picked the next
+  mob still cast the old step (Claw, Faerie Fire) on it. Now the casts need a live enemy and the
+  target line comes after them: after a kill one press only targets, and the next one Rakes. No Prowl opener in the macro.
 
 ## Prowl bar (Druid)
 
