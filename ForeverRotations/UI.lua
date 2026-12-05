@@ -182,7 +182,10 @@ local function showText(p)
     if isSimple(p) then
         boxMode = "simple"
         currentText = WF.normBlock(WF.toSequence(p).versions.default.steps[1])
-        len = #currentText
+        -- count what goes into the game macro: the addon's own markers ([learned:...],
+        -- "A|B" choices) and spells you have not learned are taken out first (4.69: the meter
+        -- showed 266 / 255 for Cat Single Target, whose game macro is 228)
+        len = #(WF.filterKnown(currentText))
     else
         boxMode = "seq"
         currentText = WF.seqSerialize(p)
@@ -200,7 +203,7 @@ end
 local function boxChanged(text)
     setDirty(text ~= currentText)
     if boxMode == "simple" then
-        setMeter(#WF.normBlock(text))
+        setMeter(#(WF.filterKnown(WF.normBlock(text))))
     else
         local seq, err = WF.seqParse(text)
         if not seq then setMeter(0, "|cffff5555" .. err .. "|r") return end
@@ -592,7 +595,8 @@ local function saveBox()
     if boxMode == "simple" then
         local body = WF.normBlock(text)
         if body == "" then setStatus("|cffff5555The macro is empty.|r") return end
-        if #body > 255 then setStatus(("|cffff5555Too long: %d characters (limit 255).|r"):format(#body)) return end
+        local inGame = #(WF.filterKnown(body))
+        if inGame > 255 then setStatus(("|cffff5555Too long: %d characters in the game (limit 255).|r"):format(inGame)) return end
         seq = WF.seqCopy(selected)
         seq.versions = { default = { fn = "sequential", keypress = "", keyrelease = "", pre = "", post = "",
             steps = { body } } }

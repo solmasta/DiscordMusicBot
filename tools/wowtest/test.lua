@@ -180,6 +180,16 @@ for _, r in ipairs(rows) do
             local want = WF.plainMacro(p) or WF.clickLine(WF.seqButtonName)
             check(body == want, p.name .. ": WFRotation is '" .. tostring(body) .. "', expected '" .. want .. "'")
         end
+        -- the window's macro meter counts what goes into the game, never the raw text with the
+        -- addon's markers (4.69: it showed 266 / 255 for a 228-character macro)
+        for _, f in ipairs(MOCK.frames) do
+            local n = f.__kind == "FontString" and f.__text and tonumber(f.__text:match("^longest press (%d+) / 255$"))
+            if n then
+                check(n <= 255, ("%s: the window shows %d / 255"):format(p.name, n))
+                local pm = WF.plainMacro(p)
+                if pm then check(n == #pm, ("%s: the window shows %d / 255, the game macro has %d"):format(p.name, n, #pm)) end
+            end
+        end
         local before = #MOCK.executed
         for _ = 1, 12 do MOCK.pressMacro(WF.macroName or "WFRotation") end
         local ran = checkRan(p.name .. " (action slot)", before, hasTarget(p))
