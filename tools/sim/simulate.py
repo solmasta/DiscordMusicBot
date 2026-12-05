@@ -759,9 +759,6 @@ def main():
 # Spells that are last in a long priority list and only cast in situations the 60 s test fight
 # does not have. Reviewed in the 4.52 audit.
 RARE_OK = {
-    # "/cast [noform] Cat Form" only shifts you back after you left the form (a heal); the test
-    # fight starts in Cat Form (4.70).
-    ("Druid - Feral Cat ANYWHERE", "Cat Form"),
     # Rage arrives in chunks from hits in the game; the test fight gives a steady trickle, and
     # Sunder (15) spends it before Thunder Clap / Shield Slam (20) can be afforded. Guide order kept.
     ("Warrior - Protection ST", "Shield Slam"), ("Warrior - Protection ST", "Thunder Clap"),

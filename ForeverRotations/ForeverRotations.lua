@@ -103,7 +103,7 @@ local PRESETS = {
     -- 4.70 (YOUR macro, chosen from the simulator comparison, with Shifting Power on the last line):
     --   /targetenemy [noharm][dead] (you: "targetenemy is how I like"): picks the nearest enemy
     --   when you have none or yours died, never changes a live target.
-    --   [noform] Cat Form: a press in caster form (after a heal) shifts you back into Cat Form.
+    --   [noform] Cat Form was here (4.70-4.72); removed in 4.73 at your request. Shift back yourself.
     --   One loop: Rake, Faerie Fire, Claw x3, Ferocious Bite (4 combo points); it restarts on a
     --   new target and when combat ends, so it can never stick on a mob. "Ferocious Bite|Rip":
     --   Rip until Ferocious Bite is learned, so the combo points are always spent. Faerie Fire
@@ -127,11 +127,10 @@ local PRESETS = {
     --   would skip the charge).
     { name = "Druid - Feral Cat ANYWHERE", group = "cat", profile = "Single Target",
       title = "Feral Cat - Single Target", desc = "Feral Charge in, then Rake, Faerie Fire, Claw x3, Ferocious Bite; Shifting Power for Energy.",
-      howto = "Cat Form, one target, any position. It targets the nearest enemy when you have none (or yours died). From 8-25 yards the first press Feral Charges in (out of combat only); then keep pressing: Rake, Faerie Fire (the Feral one once you have it, else the normal one), three Claws, Ferocious Bite (Rip until you learn Ferocious Bite), and round again; Shifting Power in combat while you wait for Energy. A press in caster form puts you back in Cat Form. The loop starts again at Rake on a new target and when combat ends. No Prowl opener: Prowl and Ravage yourself if you want one.",
+      howto = "Cat Form, one target, any position. It targets the nearest enemy when you have none (or yours died). From 8-25 yards the first press Feral Charges in (out of combat only); then keep pressing: Rake, Faerie Fire (the Feral one once you have it, else the normal one), three Claws, Ferocious Bite (Rip until you learn Ferocious Bite), and round again; Shifting Power in combat while you wait for Energy. The loop starts again at Rake on a new target and when combat ends. No Prowl opener: Prowl and Ravage yourself if you want one.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts.",
       icon = "Rake", track = { "Rake", "Rip", "Faerie Fire (Feral)", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
-        "/cast [noform] Cat Form",
         "/castsequence reset=target/combat Rake, Faerie Fire (Feral)()|Faerie Fire, Claw, Claw, Claw, Ferocious Bite|Rip",
         "/cast [nocombat] Feral Charge; Shifting Power",
         "/startattack",

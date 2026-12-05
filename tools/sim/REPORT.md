@@ -1,12 +1,11 @@
 # Forever Rotations simulation
 
-44 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 9 warning(s).
+44 rotations, 60 s fights, a press every 0.30 s, 5 fights each. 0 error(s), 8 warning(s).
 
 Spell numbers are Classic approximations (tools/sim/spells.py), not confirmed Forever values.
 
 ### Druid - Feral Cat ANYWHERE
-cat, Single Target, 206 characters. no errors
-- warning: Cat Form never cast: never reached (an earlier line always used the press)
+cat, Single Target, 182 characters. no errors
 - casts per minute: Claw 15.0, Shifting Power 7.0, Rake 5.0, Faerie Fire (Feral) 5.0, Ferocious Bite 5.0, Feral Charge 1.0
 - busy (global cooldown / casting / channelling): 65%
 - rough estimate (druid only, for comparing rotations): 75 damage/s, 63 threat/s

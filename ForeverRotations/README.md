@@ -67,7 +67,7 @@ Every rotation uses only abilities from the Forever class guides.
 
 How to use each rotation (the window shows the same text under **How to use** when you select one):
 
-- **Feral Cat - Single Target:** Cat Form, one target, any position. It targets the nearest enemy when you have none (or yours died). From 8-25 yards the first press Feral Charges in (out of combat only); then keep pressing: Rake, Faerie Fire (the Feral one once you have it, else the normal one), three Claws, Ferocious Bite (Rip until you learn Ferocious Bite), and round again; Shifting Power in combat while you wait for Energy. A press in caster form puts you back in Cat Form. The loop starts again at Rake on a new target and when combat ends. No Prowl opener: Prowl and Ravage yourself if you want one.
+- **Feral Cat - Single Target:** Cat Form, one target, any position. It targets the nearest enemy when you have none (or yours died). From 8-25 yards the first press Feral Charges in (out of combat only); then keep pressing: Rake, Faerie Fire (the Feral one once you have it, else the normal one), three Claws, Ferocious Bite (Rip until you learn Ferocious Bite), and round again; Shifting Power in combat while you wait for Energy. The loop starts again at Rake on a new target and when combat ends. No Prowl opener: Prowl and Ravage yourself if you want one.
 - **Feral Cat - AoE:** Cat Form, 2+ enemies. Press Tab to move to the next enemy; the first press on each new target Rakes it, so every mob bleeds. Stay on one target and it Claws to 5 combo points and Rips, with Faerie Fire after the second Claw (the Feral one once you have it, else the normal one). Shifting Power while you wait for Energy. It never changes your target by itself (it only picks one when you have none or yours died).
 - **Bear Tank - Single Target:** Bear Form, tanking one target. Press steadily: Enrage before the pull, Primal Bite when ready, Demoralizing Roar on each new target, Lacerate, Swipe and Faerie Fire in turn (the Feral one once you have it, else the normal one), Swipe with spare Rage, and Maul on every swing until you learn Lacerate. Spells you have not learned are skipped (at 20-39: mostly Maul, Swipe and Demoralizing Roar). Barkskin and Frenzied Regeneration when damage spikes. The bar icon is a fixed picture.
 - **Bear Tank - AoE:** Bear Form, tanking a pack. Enrage before the pull, Primal Bite when ready, Demoralizing Roar on the whole pack, then Lacerate and three Swipes twice, then Demoralizing Roar again (about every 15-20 seconds). Growl or Challenging Roar yourself when a mob runs at someone else.
@@ -146,8 +146,7 @@ How they were chosen:
 - **Feral Cat:** your own macro (4.70), picked from a simulator comparison, with Shifting Power
   added on the last line: Rake, Faerie Fire, three Claws, Ferocious Bite (Rip until you learn
   Ferocious Bite), restarting on a new target and when combat ends, so it never sticks on a mob.
-  A press in caster form puts you back in Cat Form. Simulator, normal Faerie Fire: 41% idle and
-  72 damage/s (the 4.69 Shred/Claw loops: 40% and 75; the macro without Shifting Power: 67% and
+  Simulator, normal Faerie Fire: 41% idle and 72 damage/s (the 4.69 Shred/Claw loops: 40% and 75; the macro without Shifting Power: 67% and
   59). Faerie Fire is an item of the loop, never a line of its own before other lines: its 6 s
   cooldown on Forever is unknown to the game client, so during the cooldown the cast is sent, the
   server refuses it, and nothing after it runs on that press (that is what made 4.65 do only
