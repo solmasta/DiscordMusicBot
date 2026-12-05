@@ -226,8 +226,8 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     updateBar(rel, yards)
     self.title:SetText(active.title or "Waypoint")
     self.dist:SetText(string.format("%d yd", yards))
-    if yards <= ARRIVE_YARDS then
-        PlaySound(SOUNDKIT and SOUNDKIT.IG_QUEST_LIST_COMPLETE or 878)
+    if yards <= (db.arrive or ARRIVE_YARDS) then
+        if db.sound ~= false then PlaySound(SOUNDKIT and SOUNDKIT.IG_QUEST_LIST_COMPLETE or 878) end
         if routeIndex > 0 then
             if not nextInRoute() then return end
         else
@@ -341,7 +341,7 @@ local function buildHintText(wp)
                 local w, i2 = waypointWorldPos(other)
                 if w and i2 == inst then
                     local dx, dy = w.x - here.x, w.y - here.y
-                    if math.sqrt(dx * dx + dy * dy) <= NEARBY_YARDS then
+                    if math.sqrt(dx * dx + dy * dy) <= (db.nearby or NEARBY_YARDS) then
                         near[#near + 1] = other.key .. " (" .. STAGE_NAME[other.stage] .. ")"
                     end
                 end
@@ -523,7 +523,9 @@ end)
 mmButton:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
 
 mmButton:SetScript("OnClick", function(_, button)
-    if button == "RightButton" then
+    if IsShiftKeyDown() then
+        if FQ_ToggleOptions then FQ_ToggleOptions() end
+    elseif button == "RightButton" then
         local order = { arrow = "bar", bar = "both", both = "arrow" }
         db.style = order[db.style or "both"]
         applyStyle()
@@ -539,6 +541,7 @@ mmButton:SetScript("OnEnter", function(self)
     GameTooltip:AddLine("Forever Questing")
     GameTooltip:AddLine("Left-click: " .. (db.hud.shown and "hide" or "show") .. " HUD", 1, 1, 1)
     GameTooltip:AddLine("Right-click: guide style (" .. (db.style or "both") .. ")", 1, 1, 1)
+    GameTooltip:AddLine("Shift-click: settings", 1, 1, 1)
     GameTooltip:AddLine("Drag: move button", 0.7, 0.7, 0.7)
     if db.area then GameTooltip:AddLine("Area: " .. db.area, 0.4, 0.8, 1) end
     GameTooltip:Show()
@@ -568,6 +571,7 @@ local function usage()
     print("  /fq entrance here|<x> <y> save where to start in that area")
     print("  /fq style arrow|bar|both  rotating arrow, compass bar, or both")
     print("  /fq minimap [show|hide]   toggle the minimap button")
+    print("  /fq options               open the settings panel (also: shift-click the minimap button)")
     print("  /fq hud [show|hide|lock|unlock|scale n|alpha n|reset]   the info panel")
     print("  /fq reset                 reset arrow position")
 end
@@ -1195,6 +1199,209 @@ function handlers.minimap(args)
     applyMinimapButton()
     say("Minimap button " .. (db.minimap.hide and "hidden" or "shown") .. ".")
 end
+
+---------------------------------------------------------------------------
+-- Settings panel (/fq options, shift-click the minimap button, or the game's
+-- own options list). Every option in one place.
+---------------------------------------------------------------------------
+local opt = CreateFrame("Frame", "ForeverQuestingOptions", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+opt:SetWidth(360)
+opt:SetFrameStrata("DIALOG")
+opt:SetPoint("CENTER")
+opt:SetScale(0.9)
+opt:SetMovable(true)
+opt:EnableMouse(true)
+opt:SetClampedToScreen(true)
+opt:RegisterForDrag("LeftButton")
+opt:SetScript("OnDragStart", opt.StartMoving)
+opt:SetScript("OnDragStop", opt.StopMovingOrSizing)
+if opt.SetBackdrop then
+    opt:SetBackdrop({
+        bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
+        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
+        tile = true, tileSize = 32, edgeSize = 32,
+        insets = { left = 11, right = 12, top = 12, bottom = 11 },
+    })
+end
+opt:Hide()
+table.insert(UISpecialFrames, "ForeverQuestingOptions")
+
+local optTitle = opt:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+optTitle:SetPoint("TOP", 0, -18)
+optTitle:SetText("Forever Questing")
+local optClose = CreateFrame("Button", nil, opt, "UIPanelCloseButton")
+optClose:SetPoint("TOPRIGHT", -6, -6)
+
+local refreshers, refreshing = {}, false
+local oy = -50
+local function refreshOptions()
+    if not db then return end
+    refreshing = true
+    for _, fn in ipairs(refreshers) do fn() end
+    refreshing = false
+end
+
+local function optHeader(text)
+    oy = oy - 6
+    local fs = opt:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    fs:SetPoint("TOPLEFT", 22, oy)
+    fs:SetText(text)
+    oy = oy - 20
+end
+
+local function optCheck(label, get, set)
+    local cb = CreateFrame("CheckButton", nil, opt, "UICheckButtonTemplate")
+    cb:SetSize(24, 24)
+    cb:SetPoint("TOPLEFT", 20, oy)
+    local fs = opt:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    fs:SetPoint("LEFT", cb, "RIGHT", 4, 1)
+    fs:SetText(label)
+    cb:SetScript("OnClick", function(self)
+        set(self:GetChecked() and true or false)
+        refreshOptions()
+    end)
+    refreshers[#refreshers + 1] = function() cb:SetChecked(get()) end
+    oy = oy - 25
+end
+
+local sliderCount = 0
+local function optSlider(label, lo, hi, step, get, set, fmt)
+    sliderCount = sliderCount + 1
+    local name = "ForeverQuestingSlider" .. sliderCount
+    local sl = CreateFrame("Slider", name, opt, "OptionsSliderTemplate")
+    sl:SetPoint("TOPLEFT", 28, oy - 14)
+    sl:SetWidth(300)
+    sl:SetMinMaxValues(lo, hi)
+    sl:SetValueStep(step)
+    if sl.SetObeyStepOnDrag then sl:SetObeyStepOnDrag(true) end
+    local text = _G[name .. "Text"]
+    _G[name .. "Low"]:SetText(fmt(lo))
+    _G[name .. "High"]:SetText(fmt(hi))
+    sl:SetScript("OnValueChanged", function(self, v)
+        v = math.floor(v / step + 0.5) * step
+        text:SetText(label .. ": " .. fmt(v))
+        if not refreshing then set(v) refreshOptions() end
+    end)
+    refreshers[#refreshers + 1] = function()
+        local v = get()
+        sl:SetValue(v)
+        text:SetText(label .. ": " .. fmt(v))
+    end
+    oy = oy - 40
+end
+
+local function optButton(label, width, onClick, x)
+    local b = CreateFrame("Button", nil, opt, "UIPanelButtonTemplate")
+    b:SetSize(width, 22)
+    b:SetPoint("TOPLEFT", x or 22, oy)
+    b:SetText(label)
+    b:SetScript("OnClick", onClick)
+    return b
+end
+
+local function pct(v) return string.format("%d%%", v * 100) end
+local function plain(v) return tostring(v) end
+local function yd(v) return v .. " yd" end
+
+-- HUD
+optHeader("HUD")
+optCheck("Show HUD", function() return db.hud.shown end, function(v) db.hud.shown = v; applyHud() end)
+optCheck("Lock HUD and compass bar (no dragging)", function() return db.hud.locked end, function(v) db.hud.locked = v end)
+optSlider("Scale", 0.5, 2, 0.1, function() return db.hud.scale end, function(v) db.hud.scale = v; applyHud() end, function(v) return string.format("%.1f", v) end)
+optSlider("Opacity", 0.2, 1, 0.1, function() return db.hud.alpha end, function(v) db.hud.alpha = v; applyHud() end, pct)
+
+-- Guide
+optHeader("Waypoint guide")
+local styleBtn
+styleBtn = optButton("", 200, function()
+    local order = { arrow = "bar", bar = "both", both = "arrow" }
+    db.style = order[db.style or "both"]
+    applyStyle()
+    refreshOptions()
+end)
+refreshers[#refreshers + 1] = function() styleBtn:SetText("Guide style: " .. (db.style or "both")) end
+oy = oy - 28
+optSlider("Arrival distance", 5, 40, 1, function() return db.arrive or ARRIVE_YARDS end, function(v) db.arrive = v end, yd)
+optCheck("Play a sound on arrival", function() return db.sound ~= false end, function(v) db.sound = v end)
+optCheck("Show minimap button", function() return not db.minimap.hide end, function(v) db.minimap.hide = not v; applyMinimapButton() end)
+
+-- Planning and hints
+optHeader("Planning and hints")
+optCheck("Add stops from learned quest data", function() return db.autoStops ~= false end, function(v) db.autoStops = v end)
+optSlider("Nearby-stop hint radius", 50, 400, 10, function() return db.nearby or NEARBY_YARDS end, function(v) db.nearby = v end, yd)
+optCheck("Plan for my real level", function() return db.planLevel == nil end,
+    function(v) db.planLevel = (not v) and (UnitLevel("player") or 1) or nil end)
+optSlider("Planning level", 1, 80, 1, function() return planLevel() end, function(v) db.planLevel = v end, plain)
+
+-- Area
+optHeader("Questing area")
+local areaText = opt:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+areaText:SetPoint("TOPLEFT", 26, oy)
+refreshers[#refreshers + 1] = function()
+    areaText:SetText(db.area and ("Current: |cff66ccff" .. db.area .. "|r") or "None chosen (use /fq area)")
+end
+oy = oy - 24
+optButton("Clear area", 100, function() db.area = nil; refreshOptions() end)
+optButton("Clear route", 100, function() if SlashCmdList.FOREVERQUESTING then SlashCmdList.FOREVERQUESTING("clearroute") end end, 130)
+oy = oy - 30
+
+-- Maintenance
+optHeader("Maintenance")
+optButton("Reset positions", 120, function() if SlashCmdList.FOREVERQUESTING then SlashCmdList.FOREVERQUESTING("reset"); SlashCmdList.FOREVERQUESTING("hud reset") end refreshOptions() end)
+local forgetBtn
+forgetBtn = optButton("Forget learned data", 140, function(self)
+    if not self.armed then
+        self.armed = true
+        self:SetText("Click again to confirm")
+        C_Timer.After(4, function() self.armed = false; self:SetText("Forget learned data") end)
+    else
+        db.learned, db.done = {}, {}
+        self.armed = false
+        self:SetText("Forget learned data")
+        say("Learned quest data cleared.")
+    end
+end, 150)
+oy = oy - 30
+optButton("Restore all defaults", 160, function()
+    db.hud = { shown = true, locked = false, scale = 1, alpha = 0.8 }
+    db.style, db.autoStops, db.sound, db.arrive, db.nearby, db.planLevel = nil, nil, nil, nil, nil, nil
+    db.minimap.hide = false
+    applyHud(); applyStyle(); applyMinimapButton()
+    refreshOptions()
+    say("Settings restored (learned data and saved stops kept).")
+end)
+oy = oy - 34
+opt:SetHeight(-oy + 12)
+
+opt:SetScript("OnShow", refreshOptions)
+
+function FQ_ToggleOptions()
+    if opt:IsShown() then opt:Hide() else opt:Show() end
+end
+
+-- Entry in the game's own options list, if this client has one.
+pcall(function()
+    local panel = CreateFrame("Frame")
+    panel.name = "Forever Questing"
+    local b = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
+    b:SetSize(160, 24)
+    b:SetPoint("TOPLEFT", 16, -16)
+    b:SetText("Open settings")
+    b:SetScript("OnClick", function()
+        for _, f in ipairs({ SettingsPanel, InterfaceOptionsFrame, GameMenuFrame }) do
+            if f and f:IsShown() and HideUIPanel then pcall(HideUIPanel, f) end
+        end
+        opt:Show()
+    end)
+    if Settings and Settings.RegisterCanvasLayoutCategory then
+        Settings.RegisterAddOnCategory(Settings.RegisterCanvasLayoutCategory(panel, panel.name))
+    elseif InterfaceOptions_AddCategory then
+        InterfaceOptions_AddCategory(panel)
+    end
+end)
+
+function handlers.options() FQ_ToggleOptions() end
+handlers.config = handlers.options
 
 function handlers.hud(args)
     local c = db.hud
