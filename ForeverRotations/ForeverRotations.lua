@@ -89,6 +89,11 @@ local PRESETS = {
     --   is why Faerie Fire as the last line after it (4.63) was never cast. Inside the loop it is
     --   reached about every 20 s, long after its cooldown, so it never blocks; it lasts 40 s.
     --   RULE: Faerie Fire / Shifting Power only inside a loop or on the last line (tools/wowtest).
+    --   4.68 (you: take the reset out): the loops restart at Rake when combat ends (reset=combat),
+    --   not on every target change. With no reset at all the loops kept their place from mob to
+    --   mob: a loop waiting at Rip on a new mob (no combo points) or at Shred from the front never
+    --   moved again (test: 3 of 4 solo fights stuck). reset=combat: one mob at a time never sticks;
+    --   if the next mob is on you before combat ends it can stick on that mob until combat ends.
     --   4.65: moved up to the line after Ravage (you: "no Faerie Fire every 6 s"): as the last line
     --   it only came when every attack and Shifting Power failed, so in a fight it was rare. Now it
     --   goes out whenever its 6 s cooldown is ready; its 1 s global cooldown costs little, Energy
@@ -97,13 +102,13 @@ local PRESETS = {
     --   Cat bar to the same button there (WF.mirrorProwlBar), so the button keeps working.
     { name = "Druid - Feral Cat ANYWHERE", group = "cat", profile = "Single Target",
       title = "Feral Cat - Single Target", desc = "Prowl, Ravage, then Shred from behind or Claw from the front, Rake, Rip, Shifting Power, Faerie Fire.",
-      howto = "Cat Form, one target, any position. Start pressing before you reach the target and it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, Rake from the front. Then Shred whenever you are behind and Claw when you are not, Rake kept up, Rip at 5 combo points, Faerie Fire once per front loop (the Feral one once you have it, else the normal one; it lasts 40 s, so it stays up), Shifting Power while you wait for Energy. Nothing in it breaks Prowl before the opener. On the Cat bar it is copied to the same button of the Prowl bar, so the button still works in Prowl.",
+      howto = "Cat Form, one target, any position. Start pressing before you reach the target and it puts you in Prowl; walk up and keep pressing: Ravage if you are behind, Rake from the front. Then Shred whenever you are behind and Claw when you are not, Rake kept up, Rip at 5 combo points, Faerie Fire once per front loop (the Feral one once you have it, else the normal one; it lasts 40 s, so it stays up), Shifting Power while you wait for Energy. Nothing in it breaks Prowl before the opener. Both loops start again at Rake when combat ends; if you pull the next mob before combat ends and it only auto-attacks, let combat end (or cast Claw yourself once). On the Cat bar it is copied to the same button of the Prowl bar, so the button still works in Prowl.",
       speed = "Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loops only move on when a spell actually casts.",
       icon = "Prowl", track = { "Rake", "Rip", "Faerie Fire (Feral)", "Faerie Fire" }, lines = {
         "/targetenemy [noharm][dead]",
         "/cast [stealth] Ravage",
-        "/castsequence [learned:Shred] reset=target Rake, Shred, Shred, Rake, Shred, Rip",
-        "/castsequence reset=target Rake, Claw, Faerie Fire (Feral)()|Faerie Fire, Rake, Claw, Rake, Rip",
+        "/castsequence [learned:Shred] reset=combat Rake, Shred, Shred, Rake, Shred, Rip",
+        "/castsequence reset=combat Rake, Claw, Faerie Fire (Feral)()|Faerie Fire, Rake, Claw, Rake, Rip",
         "/cast [nocombat] !Prowl; Shifting Power",
     } },
     -- AOE (4.56; not from the guide: Cat Form has no AoE ability in Forever, Swipe is Bear only).
