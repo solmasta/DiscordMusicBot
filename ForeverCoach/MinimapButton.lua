@@ -47,6 +47,8 @@ b:SetScript("OnClick", function(self, arg1, arg2)
     FC.opts.hints = not FC.opts.hints
     ForeverCoachDB.hints = FC.opts.hints
     FC.Print("Live hints " .. (FC.opts.hints and "on." or "off."))
+  elseif IsAltKeyDown() then
+    FC.LogToggle()
   elseif IsShiftKeyDown() then
     FC.UI.Open("Stats")
   elseif IsControlKeyDown() then
@@ -62,6 +64,7 @@ b:SetScript("OnEnter", function(self, arg1, arg2)
   GameTooltip:AddLine("Left-click: open window", 1, 1, 1)
   GameTooltip:AddLine("Ctrl-click: gear advice", 1, 1, 1)
   GameTooltip:AddLine("Shift-click: stats", 1, 1, 1)
+  GameTooltip:AddLine("Alt-click: combat log", 1, 1, 1)
   GameTooltip:AddLine("Right-click: hints " .. (FC.opts.hints and "(on)" or "(off)"), 1, 1, 1)
   GameTooltip:AddLine("Drag to move", 0.6, 0.6, 0.6)
   GameTooltip:Show()

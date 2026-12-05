@@ -92,3 +92,12 @@ The Build tab now starts with your talents: points per tree, the guide build tha
 - Weapons are scored with a Weapon DPS weight (`/fc weight dps <n>` to tune). One-hand and two-hand weapons are not compared. A weapon type your class could not use in Vanilla gets a "check your class can use this weapon type" warning, because Forever's rules may differ.
 - `/fc score` followed by a shift-clicked item shows exactly which stats were read, what each is worth, and the score against what you wear. Use it to check the parsing.
 - Tooltip parsing reads English text only. The Weapon DPS weights are my estimates.
+
+## 0.6.0: live combat log
+
+A small movable window that shows what is happening during a fight, with timestamps from the start of the fight.
+
+- Open it with `/fc log`, Alt-click the minimap button, or the Log button in the main window. Settings has an option to open it automatically when a fight starts.
+- It shows your casts, damage you and your pet deal (with crits and misses), damage you take and who from, healing, your buffs and debuffs on targets, debuffs applied to you, your death, and the coach's hints. A header line shows live DPS, HPS and damage taken per second.
+- Filter buttons turn each type on or off. Clear empties it. The last fight stays visible until the next one starts. Mouse wheel scrolls (Shift for faster).
+- On clients that restrict the combat log to Blizzard's UI (where the addon uses the damage meter instead), the log can show your casts and hints, but not individual hits, and the header totals may be hidden during combat.

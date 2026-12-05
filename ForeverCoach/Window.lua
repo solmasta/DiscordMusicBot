@@ -102,6 +102,9 @@ end
 local close = flatButton(header, 26, 26, "x")
 close:SetPoint("TOPRIGHT", header, "TOPRIGHT", -10, -10)
 close:SetScript("OnClick", function() f:Hide() end)
+local logBtn = flatButton(header, 44, 26, "Log")
+logBtn:SetPoint("RIGHT", close, "LEFT", -6, 0)
+logBtn:SetScript("OnClick", function() if FC.LogToggle then FC.LogToggle() end end)
 
 -- ------------------------------------------------------------ tabs
 local tabButtons = {}
@@ -219,12 +222,16 @@ local cbMini = checkbox(-46, "Show minimap button", "Left-click opens this windo
   function() return not ForeverCoachDB.hideMinimap end,
   function(v) ForeverCoachDB.hideMinimap = not v; if FC.ApplyMinimapVisibility then FC.ApplyMinimapVisibility() end end)
 
+local cbLog = checkbox(-92, "Open the combat log when a fight starts", "Shows what you cast, hit and take as it happens. Also /fc log.",
+  function() return ForeverCoachDB.logAuto == true end,
+  function(v) ForeverCoachDB.logAuto = v end)
+
 local resetBtn = flatButton(settings, 200, 28, "Reset minimap button position")
-resetBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -102)
+resetBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -148)
 resetBtn:SetScript("OnClick", function() if FC.MinimapReset then FC.MinimapReset() end end)
 
 local clearBtn = flatButton(settings, 200, 28, "Clear learned data")
-clearBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -140)
+clearBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -186)
 clearBtn:SetScript("OnClick", function(self)
   if GetTime() - clearArmed < 5 then
     ForeverCoachDB.baselines = {}; ForeverCoachDB.export = {}; ForeverCoachDB.exportBaselines = {}
@@ -240,11 +247,11 @@ clearBtn:SetScript("OnClick", function(self)
 end)
 
 local info = settings:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-info:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -188)
+info:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -232)
 info:SetWidth(440); info:SetJustifyH("LEFT")
 info:SetTextColor(0.6, 0.65, 0.7)
 info:SetText("Drag the title bar to move the window. Escape does not close it; use the x or the minimap button.\n\n"
-  .. "Chat commands: /fc advice, /fc gear, /fc build, /fc weights, /fc weight <stat> <n>, /fc stats, /fc minimap, /fc hints on|off")
+  .. "Chat commands: /fc advice, /fc gear, /fc build, /fc weights, /fc weight <stat> <n>, /fc stats, /fc log, /fc minimap, /fc hints on|off")
 
 -- ------------------------------------------------------------ pages
 local function pageText(name)
@@ -279,7 +286,7 @@ function FC.UI.Refresh()
   if current == "Settings" then
     blurb:SetText("Options")
     view:Hide(); track:Hide(); settings:Show()
-    cbHints.refresh(); cbMini.refresh()
+    cbHints.refresh(); cbMini.refresh(); cbLog.refresh()
     clearBtn:SetLabel("Clear learned data")
     return
   end
