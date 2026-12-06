@@ -237,9 +237,8 @@ local function updateBar(rel, yards, note)
 end
 
 local function applyStyle()
-    local st = db.style or "both"
-    arrow.tex:SetShown(st ~= "bar")
-    bar:SetShown(arrow:IsShown() and st ~= "arrow")
+    arrow.tex:SetShown(true)
+    bar:Hide()   -- the compass bar has been removed; the arrow is the guide
 end
 arrow:SetScript("OnShow", applyStyle)
 arrow:SetScript("OnHide", function() bar:Hide() end)
@@ -694,7 +693,6 @@ local function usage()
     print("  /fq auto [on|off]         use learned data for stops automatically;  /fq unlearn <quest>")
     print("  /fq area [level N]        list areas for your level;  /fq area <n|name> picks one;  off clears")
     print("  /fq entrance here|<x> <y> save where to start in that area")
-    print("  /fq style arrow|bar|both  rotating arrow, compass bar, or both")
     print("  /fq minimap [show|hide]   toggle the minimap button")
     print("  /way [zone] x y [name]    guide to any spot;  /fq goto opens the waypoint window")
     print("  /fq guides                leveling paths and imported quest guides")
@@ -1565,15 +1563,7 @@ function handlers.entrance(args)
     say("Entrance saved for " .. db.area .. ".")
 end
 
-function handlers.style(args)
-    local v = args:lower()
-    if v ~= "arrow" and v ~= "bar" and v ~= "both" then
-        say("/fq style arrow | bar | both   (current: " .. (db.style or "both") .. ")") return
-    end
-    db.style = v
-    applyStyle()
-    say("Guide style: " .. v)
-end
+function handlers.style() say("The compass bar has been removed. The rotating arrow is the guide.") end
 
 function handlers.minimap(args)
     local v = args:lower()
@@ -1698,22 +1688,11 @@ optSlider("Arrow size (arrow and its text)", 0.5, 3, 0.1, function() return db.a
     function(v) db.arrowScale = v; FQ_ApplyScales() end, sizeFmt)
 optCheck("Show tips under the arrow (off = just name and distance)", function() return db.arrowTips == true end,
     function(v) db.arrowTips = v; applyHud() end)
-optSlider("Compass bar size", 0.5, 3, 0.1, function() return db.barScale or 1.25 end,
-    function(v) db.barScale = v; FQ_ApplyScales() end, sizeFmt)
 optSlider("Guide window size", 0.7, 2, 0.1, function() return db.guideScale or 1.15 end,
     function(v) db.guideScale = v; FQ_ApplyScales() end, sizeFmt)
 
 -- Guide
-optHeader("Waypoint guide")
-local styleBtn
-styleBtn = optButton("", 200, function()
-    local order = { arrow = "bar", bar = "both", both = "arrow" }
-    db.style = order[db.style or "both"]
-    applyStyle()
-    refreshOptions()
-end)
-refreshers[#refreshers + 1] = function() styleBtn:SetText("Guide style: " .. (db.style or "both")) end
-oy = oy - 28
+optHeader("Arrow and sound")
 optSlider("Arrival distance", 5, 40, 1, function() return db.arrive or ARRIVE_YARDS end, function(v) db.arrive = v end, yd)
 optCheck("Play a sound on arrival", function() return db.sound ~= false end, function(v) db.sound = v end)
 optCheck("Show minimap button", function() return not db.minimap.hide end, function(v) db.minimap.hide = not v; applyMinimapButton() end)

@@ -3,7 +3,7 @@
 Waypoint addon for questing on Classic-style WoW clients. Copy `ForeverQuesting/`
 into `World of Warcraft/_<client>_/Interface/AddOns/` and `/reload`.
 
-Draggable on-screen arrow (turns to point at the target) and a compass bar with a target mark (`/fq style`) with distance, quest stops (pickup, objective, turn-in) with an optimizer (`/fq plan`) that orders them for the shortest trip, honouring quest order, (removed when
+Draggable on-screen arrow (turns to point at the target) with distance, quest stops (pickup, objective, turn-in) with an optimizer (`/fq plan`) that orders them for the shortest trip, honouring quest order, (removed when
 the quest is completed or abandoned), and ordered custom routes that auto-advance
 on arrival. Type `/fq` in game for commands.
 
