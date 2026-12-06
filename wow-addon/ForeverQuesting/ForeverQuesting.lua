@@ -570,7 +570,7 @@ updateHudNow = function() updateHud() end
 function FQ_ShowHud()
     if db and db.autoHud ~= false and not db.hud.shown then
         db.hud.shown = true
-        applyHud()
+        if FQ_ApplyHud then FQ_ApplyHud() end
     end
 end
 
@@ -587,6 +587,7 @@ local function applyHud()
     arrow.hint:SetShown(not c.shown)
     updateHud()
 end
+FQ_ApplyHud = applyHud
 
 ---------------------------------------------------------------------------
 -- Minimap button: left-click toggles the HUD, right-click cycles the guide style,
@@ -798,6 +799,18 @@ local function questState(title)
     end
     return false, false
 end
+
+---------------------------------------------------------------------------
+-- Learning: remember quest data from your quest log and from play
+--  * quest log scan  -> level, zone, objectives
+--  * quest dialogs   -> giver / turn-in NPC and where they stand
+--  * objective gains -> hotspots where kills/items actually happened
+---------------------------------------------------------------------------
+local MERGE_YARDS = 40
+local MAX_SPOTS = 12
+local snapshot       -- title -> { progress = {...} } from the previous scan
+local lastTurnin     -- title of the quest whose turn-in dialog was last open
+local pendingGiver   -- set when a quest dialog opens, committed on accept
 
 local function learnedEntry(title)
     local e = db.learned[title]
