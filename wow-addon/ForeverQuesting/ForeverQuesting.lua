@@ -391,6 +391,22 @@ local function buildHintText(wp)
         end
     end
 
+    if wp.stage == 1 and wp.npc then out[#out + 1] = "Quest giver: " .. wp.npc end
+    local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(wp.key)
+    if qi then
+        if wp.stage == 3 and qi.finisher and qi.finisher.npc and not (L and L.turnin and L.turnin.npc) then
+            out[#out + 1] = "Turn in to: " .. qi.finisher.npc
+        end
+        if wp.stage == 2 and qi.description then
+            local d = table.concat(qi.description, " ")
+            if #d > 0 then
+                if #d > 180 then d = d:sub(1, 177) .. "..." end
+                out[#out + 1] = "Objective: " .. d
+            end
+        end
+        if qi.group then out[#out + 1] = "|cffff6666Group or dungeon quest: bring help.|r" end
+    end
+
     local kinds = {}
     for _, o in ipairs(objs) do
         out[#out + 1] = (o.done and "|cff55ff55done|r " or "|cffffff55todo|r ") .. o.text
@@ -655,6 +671,7 @@ local function usage()
     print("  /fq minimap [show|hide]   toggle the minimap button")
     print("  /way [zone] x y [name]    guide to any spot;  /fq goto opens the waypoint window")
     print("  /fq guides                leveling paths and imported quest guides")
+    print("  /fq questie               show whether Questie's quest data is connected")
     print("  /fq options               open the settings panel (also: shift-click the minimap button)")
     print("  /fq hud [show|hide|lock|unlock|scale n|alpha n|reset]   the info panel")
     print("  /fq reset                 reset arrow position")
@@ -948,6 +965,174 @@ local function gameQuestPos(questID)
     end
 end
 
+---------------------------------------------------------------------------
+-- Questie bridge
+-- If Questie (with its QuestieDB addon) is installed, read its quest database
+-- while the game runs: who gives a quest, where they stand, where the
+-- objectives and turn-in are. Nothing from Questie is copied into this addon.
+---------------------------------------------------------------------------
+local QB = { infoCache = {} }
+
+local function questieModules()
+    if db and db.useQuestie == false then return end
+    if not (Questie and Questie.API and Questie.API.isReady and QuestieLoader) then return end
+    if not QB.qdb then
+        local ok = pcall(function()
+            QB.qdb = QuestieLoader:ImportModule("QuestieDB")
+            QB.zdb = QuestieLoader:ImportModule("ZoneDB")
+            QB.avail = QuestieLoader:ImportModule("AvailableQuests")
+        end)
+        if not ok then QB.qdb = nil return end
+    end
+    if not (QB.qdb and QB.qdb.GetQuest and QB.qdb.GetNPC and QB.zdb and QB.zdb.GetUiMapIdByAreaId) then return end
+    return QB.qdb, QB.zdb, QB.avail
+end
+
+function FQ_QuestieStatus()
+    if not Questie then return "not found (install Questie and QuestieDB)" end
+    if not (Questie.API and Questie.API.isReady) then return "found, still loading" end
+    if db and db.useQuestie == false then return "turned off in settings" end
+    if not questieModules() then return "found, but its data isn't in a form I can read" end
+    return "connected"
+end
+
+local function uiMapName(id)
+    local info = C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(id)
+    return info and info.name
+end
+
+-- every spawn point of an NPC or object as { map, x, y } (0-1 map coordinates)
+local function entityPoints(ent, zdb, into)
+    into = into or {}
+    if not (ent and type(ent.spawns) == "table") then return into end
+    for areaId, list in pairs(ent.spawns) do
+        local map = zdb:GetUiMapIdByAreaId(areaId)
+        if map and type(list) == "table" then
+            for _, c in ipairs(list) do
+                if c[1] and c[2] and c[1] >= 0 and c[2] >= 0 then
+                    into[#into + 1] = { map = map, x = c[1] / 100, y = c[2] / 100 }
+                end
+            end
+        end
+    end
+    return into
+end
+
+local function nearestPoint(pts)
+    if #pts == 0 then return end
+    local pm, ppos = playerWorldPos()
+    local best, bestD
+    if pm then
+        local me = { map = pm, x = ppos.x, y = ppos.y }
+        for _, pt in ipairs(pts) do
+            local d = legYards(pt, me)
+            if d and (not bestD or d < bestD) then best, bestD = pt, d end
+        end
+    end
+    return best or pts[1]
+end
+
+local function npcNames(ids, qdb, zdb, pts)
+    local who
+    for _, id in ipairs(ids or {}) do
+        local npc = qdb:GetNPC(id)
+        if npc then
+            who = who or npc.name
+            entityPoints(npc, zdb, pts)
+        end
+    end
+    return who
+end
+
+-- Facts about a quest from Questie: turn-in NPC and spot, nearest objective spot,
+-- objective text, whether it is a group/dungeon quest.
+function FQ_QuestieInfo(questId)
+    local qdb, zdb = questieModules()
+    if not (qdb and questId) then return end
+    local cached = QB.infoCache[questId]
+    if cached and GetTime() - cached.t < 5 then return cached.info end
+    local info
+    local ok = pcall(function()
+        local q = qdb.GetQuest(questId)
+        if not q then return end
+        info = { name = q.name, description = type(q.Description) == "table" and q.Description or nil }
+        local group = false
+        for _, fn in ipairs({ "IsGroupQuest", "IsDungeonQuest", "IsRaidQuest" }) do
+            if qdb[fn] and qdb[fn](questId) then group = true end
+        end
+        info.group = group
+
+        local fin = q.Finisher and q.Finisher.NPC or (q.finishedBy and q.finishedBy[1])
+        if type(fin) == "table" then
+            local pts = {}
+            local who = npcNames(fin, qdb, zdb, pts)
+            local pt = nearestPoint(pts)
+            if pt then info.finisher = { map = pt.map, x = pt.x, y = pt.y, npc = who } end
+        end
+
+        local pts, objs = {}, q.objectives
+        if type(objs) == "table" then
+            for _, c in ipairs(objs[1] or {}) do
+                local npc = c and c[1] and qdb:GetNPC(c[1])
+                if npc then entityPoints(npc, zdb, pts) end
+            end
+            for _, o in ipairs(objs[2] or {}) do
+                local obj = o and o[1] and qdb:GetObject(o[1])
+                if obj then entityPoints(obj, zdb, pts) end
+            end
+        end
+        local pt = nearestPoint(pts)
+        if pt then info.objective = { map = pt.map, x = pt.x, y = pt.y } end
+    end)
+    if not ok then info = nil end
+    QB.infoCache[questId] = { t = GetTime(), info = info }
+    return info
+end
+
+function FQ_QuestieInfoByTitle(title)
+    local id = title and logQuestID(title)
+    return id and FQ_QuestieInfo(id) or nil
+end
+
+-- Quests you could pick up in an area at your level, nearest first.
+function FQ_QuestieAvailable(area, lvl)
+    local qdb, zdb, avail = questieModules()
+    if not (qdb and avail and type(avail.__availableQuests) == "table") then return end
+    local key = area .. ":" .. lvl
+    if QB.availKey == key and QB.availList and GetTime() - QB.availT < 8 then return QB.availList end
+    local out = {}
+    local pm, ppos = playerWorldPos()
+    local me = pm and { map = pm, x = ppos.x, y = ppos.y }
+    pcall(function()
+        for questId in pairs(avail.__availableQuests) do
+            local q = qdb.GetQuest(questId)
+            local qlevel = q and (q.level or q.questLevel)
+            if q and not q.isHidden and qlevel and qlevel >= lvl - 6 and qlevel <= lvl + 2
+               and not (qdb.IsDailyQuest and qdb.IsDailyQuest(questId))
+               and not (qdb.IsDungeonQuest and qdb.IsDungeonQuest(questId))
+               and not (qdb.IsRaidQuest and qdb.IsRaidQuest(questId))
+               and not (qdb.IsPvPQuest and qdb.IsPvPQuest(questId))
+               and not (qdb.IsGroupQuest and qdb.IsGroupQuest(questId))
+               and q.Starts and type(q.Starts.NPC) == "table" then
+                local pts = {}
+                local who = npcNames(q.Starts.NPC, qdb, zdb, pts)
+                local inArea = {}
+                for _, pt in ipairs(pts) do
+                    if uiMapName(pt.map) == area then inArea[#inArea + 1] = pt end
+                end
+                local pt = nearestPoint(inArea)
+                if pt then
+                    local d = me and legYards(pt, me) or 1e9
+                    out[#out + 1] = { name = q.name, map = pt.map, x = pt.x, y = pt.y, npc = who, level = qlevel, d = d or 1e9 }
+                end
+            end
+        end
+    end)
+    table.sort(out, function(a, b) return a.d < b.d end)
+    QB.availKey, QB.availList, QB.availT = key, out, GetTime()
+    return out
+end
+
 -- Manual stops plus stops inferred from what has been learned.
 local function effectiveStops()
     local out = {}
@@ -960,22 +1145,31 @@ local function effectiveStops()
             local d = me and legYards({ map = select(1, playerWorldPos()), x = me.x, y = me.y }, ent)
             if not d or d > 600 then out[#out + 1] = ent end   -- only when you're not already there
         end
-        -- Learned pickups in this area that suit your level and aren't done.
+        -- Pickups in this area that suit your level: Questie's database if available,
+        -- otherwise quests learned from your own play.
         local cands = {}
-        for title, L in pairs(db.learned) do
-            local inLog = questState(title)
-            if L.zone == db.area and L.pickup and not inLog and not db.done[title] and not manualHas(title, 1)
-               and (not L.level or (L.level >= lvl - 6 and L.level <= lvl + 2)) then
-                local _, me = playerWorldPos()
-                local d = me and legYards({ map = select(1, playerWorldPos()), x = me.x, y = me.y }, L.pickup) or 0
-                cands[#cands + 1] = { title = title, L = L, d = d or 1e9 }
+        local pm, ppos = playerWorldPos()
+        local me = pm and { map = pm, x = ppos.x, y = ppos.y }
+        local qc = FQ_QuestieAvailable and FQ_QuestieAvailable(db.area, lvl)
+        if qc and #qc > 0 then
+            for _, c in ipairs(qc) do
+                if not db.done[c.name] and not manualHas(c.name, 1) and not questState(c.name) then
+                    cands[#cands + 1] = { title = c.name, pt = c, npc = c.npc, d = c.d }
+                end
             end
+        else
+            for title, L in pairs(db.learned) do
+                if L.zone == db.area and L.pickup and not questState(title) and not db.done[title]
+                   and not manualHas(title, 1) and (not L.level or (L.level >= lvl - 6 and L.level <= lvl + 2)) then
+                    local d = me and legYards(L.pickup, me) or 1e9
+                    cands[#cands + 1] = { title = title, pt = L.pickup, npc = L.pickup.npc, d = d or 1e9 }
+                end
+            end
+            table.sort(cands, function(a, b) return a.d < b.d end)
         end
-        table.sort(cands, function(a, b) return a.d < b.d end)
         for i = 1, math.min(12, #cands) do
             local c = cands[i]
-            out[#out + 1] = { map = c.L.pickup.map, x = c.L.pickup.x, y = c.L.pickup.y, stage = 1,
-                              key = c.title, title = c.title }
+            out[#out + 1] = { map = c.pt.map, x = c.pt.x, y = c.pt.y, stage = 1, key = c.title, title = c.title, npc = c.npc }
         end
     end
     if db.autoStops == false then return out end
@@ -983,27 +1177,33 @@ local function effectiveStops()
         local inLog, complete = questState(title)
         if inLog then
             local spot = bestSpot(e)
+            local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(title)
             local gm, gx, gy
-            if (not spot) or complete then gm, gx, gy = gameQuestPos(logQuestID(title)) end
+            if (not spot and not (qi and qi.objective)) or (complete and not (qi and qi.finisher)) then
+                gm, gx, gy = gameQuestPos(logQuestID(title))
+            end
             local hasDo = manualHas(title, 2)
             if not complete and not hasDo then
-                if spot then
-                    out[#out + 1] = { map = spot.map, x = spot.x, y = spot.y, stage = 2, key = title, title = title }
+                local o = spot or (qi and qi.objective)
+                if o then
+                    out[#out + 1] = { map = o.map, x = o.x, y = o.y, stage = 2, key = title, title = title }
                     hasDo = true
                 elseif gm then
                     out[#out + 1] = { map = gm, x = gx, y = gy, stage = 2, key = title, title = title }
                     hasDo = true
                 end
             end
-            local t, assumed = e.turnin, false
-            if not t and complete and gm then
+            local t, assumed, npc = e.turnin, false, e.turnin and e.turnin.npc
+            if not t and qi and qi.finisher then
+                t, npc = qi.finisher, qi.finisher.npc
+            elseif not t and complete and gm then
                 t = { map = gm, x = gx, y = gy }
             elseif not t then
                 t, assumed = e.pickup, true
             end
             if t and not manualHas(title, 3) and (complete or hasDo) then
                 out[#out + 1] = { map = t.map, x = t.x, y = t.y, stage = 3, key = title, title = title,
-                                  guess = assumed }
+                                  guess = assumed, npc = npc }
             end
         end
     end
@@ -1117,7 +1317,7 @@ local function planRoute(silent)
         local wp = st.wp
         db.route[i] = {
             map = wp.map, x = wp.x, y = wp.y, questID = wp.questID, key = wp.key, stage = wp.stage,
-            entrance = wp.entrance, guess = wp.guess,
+            entrance = wp.entrance, guess = wp.guess, npc = wp.npc,
             title = string.format("%s: %s%s", STAGE_NAME[wp.stage], wp.key, wp.guess and " (assumed)" or ""),
         }
         if not silent then print(string.format("  %d. %s", i, db.route[i].title)) end
@@ -1449,6 +1649,11 @@ optCheck("Show minimap button", function() return not db.minimap.hide end, funct
 
 -- Planning and hints
 optHeader("Planning and hints")
+local questieStatus = opt:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+questieStatus:SetPoint("TOPLEFT", 26, oy)
+refreshers[#refreshers + 1] = function() questieStatus:SetText("Questie data: " .. FQ_QuestieStatus()) end
+oy = oy - 18
+optCheck("Use Questie's quest data when it's installed", function() return db.useQuestie ~= false end, function(v) db.useQuestie = v end)
 optCheck("Add stops from learned quest data", function() return db.autoStops ~= false end, function(v) db.autoStops = v end)
 optSlider("Nearby-stop hint radius", 50, 400, 10, function() return db.nearby or NEARBY_YARDS end, function(v) db.nearby = v end, yd)
 optCheck("Plan for my real level", function() return db.planLevel == nil end,
@@ -1727,6 +1932,7 @@ local function guideUpdate()
         elseif step.stage == 3 then who = (L.turnin or L.pickup) and (L.turnin or L.pickup).npc end
         if who then parts[#parts + 1] = who end
     end
+    if #parts == 0 and step.npc then parts[1] = step.npc end
     local yards = vectorToWaypoint(step)
     parts[#parts + 1] = yards and fmtYards(yards) .. " away" or "in another zone"
     if step.guess then parts[#parts + 1] = "assumed turn-in spot" end
@@ -2422,6 +2628,17 @@ function handlers.guide(args)
         say("Guide stopped.")
     else
         FQ_ToggleGuide()
+    end
+end
+
+function handlers.questie()
+    say("Questie data: " .. FQ_QuestieStatus())
+    if db.area then
+        local list = FQ_QuestieAvailable(db.area, planLevel())
+        say(string.format("%s: %d quests you could pick up at level %d.", db.area, list and #list or 0, planLevel()))
+        for i = 1, math.min(5, list and #list or 0) do
+            print(string.format("  %s (lv %d) from %s", list[i].name, list[i].level, list[i].npc or "?"))
+        end
     end
 end
 

@@ -3,6 +3,7 @@
 ## Notes: Quest waypoints with an on-screen arrow, quest-linked waypoints and custom routes.
 ## Author: solmasta
 ## Version: 0.1.0
+## OptionalDeps: Questie, QuestieDB
 ## SavedVariables: ForeverQuestingDB
 
 ForeverQuesting.lua
