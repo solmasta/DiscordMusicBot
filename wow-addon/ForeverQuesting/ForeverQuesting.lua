@@ -574,11 +574,16 @@ end)
 
 updateHudNow = function() updateHud() end
 
--- Whenever there is a destination, make sure the HUD is up (unless turned off in settings).
+-- Whenever there is a destination, make sure ONE info panel is up: the guide window,
+-- or the compact HUD if that's the one the player chose. Never both.
 function FQ_ShowHud()
-    if db and db.autoHud ~= false and not db.hud.shown then
+    if not db or db.autoHud == false then return end
+    if db.hud.shown or (FQ_GuideShown and FQ_GuideShown()) then return end
+    if db.preferMini then
         db.hud.shown = true
         if FQ_ApplyHud then FQ_ApplyHud() end
+    elseif FQ_OpenGuide then
+        FQ_OpenGuide()
     end
 end
 
@@ -593,6 +598,7 @@ local function applyHud()
     end
     -- The HUD carries the hint text, so keep the arrow compact when it's shown.
     arrow.hint:SetShown(not c.shown)
+    if c.shown and FQ_HideGuide then FQ_HideGuide() end
     updateHud()
 end
 FQ_ApplyHud = applyHud
@@ -644,6 +650,7 @@ mmButton:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) 
 mmButton:SetScript("OnClick", function(_, button)
     if IsShiftKeyDown() then
         db.hud.shown = not db.hud.shown
+        if db.hud.shown then db.preferMini = true end
         applyHud()
     elseif button == "RightButton" then
         if FQ_ToggleOptions then FQ_ToggleOptions() end
@@ -657,7 +664,7 @@ mmButton:SetScript("OnEnter", function(self)
     GameTooltip:AddLine("Forever Questing")
     GameTooltip:AddLine("Left-click: open the guide", 1, 1, 1)
     GameTooltip:AddLine("Right-click: settings", 1, 1, 1)
-    GameTooltip:AddLine("Shift-click: " .. (db.hud.shown and "hide" or "show") .. " mini HUD", 1, 1, 1)
+    GameTooltip:AddLine("Shift-click: " .. (db.hud.shown and "hide" or "show") .. " compact view", 1, 1, 1)
     GameTooltip:AddLine("Drag: move button", 0.7, 0.7, 0.7)
     if db.area then GameTooltip:AddLine("Area: " .. db.area, 0.4, 0.8, 1) end
     GameTooltip:Show()
@@ -1678,8 +1685,8 @@ local function yd(v) return v .. " yd" end
 
 -- HUD
 optHeader("HUD")
-optCheck("Show HUD", function() return db.hud.shown end, function(v) db.hud.shown = v; applyHud() end)
-optCheck("Open the HUD automatically when I have a destination", function() return db.autoHud ~= false end, function(v) db.autoHud = v end)
+optCheck("Compact view (replaces the guide window)", function() return db.hud.shown end, function(v) db.hud.shown = v; applyHud() end)
+optCheck("Open the guide (or compact view) automatically when I have a destination", function() return db.autoHud ~= false end, function(v) db.autoHud = v end)
 optCheck("Lock HUD and compass bar (no dragging)", function() return db.hud.locked end, function(v) db.hud.locked = v end)
 optSlider("Scale", 0.5, 2, 0.1, function() return db.hud.scale end, function(v) db.hud.scale = v; applyHud() end, function(v) return string.format("%.1f", v) end)
 optSlider("Opacity", 0.2, 1, 0.1, function() return db.hud.alpha end, function(v) db.hud.alpha = v; applyHud() end, pct)
@@ -1910,7 +1917,7 @@ guide.areasBtn = mkButton(guide, "Choose area", 90)
 guide.areasBtn:SetPoint("TOPLEFT", 14, -380)
 guide.settingsBtn = mkButton(guide, "Settings", 90)
 guide.settingsBtn:SetPoint("LEFT", guide.areasBtn, "RIGHT", 6, 0)
-guide.hudBtn = mkButton(guide, "Mini HUD", 96)
+guide.hudBtn = mkButton(guide, "Compact view", 96)
 guide.hudBtn:SetPoint("LEFT", guide.settingsBtn, "RIGHT", 6, 0)
 
 -- Shown instead of a step when there is no route yet.
@@ -2031,7 +2038,14 @@ guide:SetScript("OnUpdate", function(self, elapsed)
     FQ_CheckProgress()
     guideUpdate()
 end)
-guide:SetScript("OnShow", guideUpdate)
+guide:SetScript("OnShow", function()
+    db.preferMini = false
+    if db.hud.shown then db.hud.shown = false; applyHud() end
+    guideUpdate()
+end)
+function FQ_HideGuide() guide:Hide() end
+function FQ_GuideShown() return guide:IsShown() end
+function FQ_OpenGuide() guide:Show() end
 
 guide.back:SetScript("OnClick", function() handlers.prev(); guideUpdate() end)
 guide.skip:SetScript("OnClick", function() handlers.next(); guideUpdate() end)
@@ -2042,7 +2056,7 @@ guide.replan:SetScript("OnClick", function()
 end)
 guide.areasBtn:SetScript("OnClick", function() FQ_OpenPicker() end)
 guide.settingsBtn:SetScript("OnClick", function() FQ_ToggleOptions() end)
-guide.hudBtn:SetScript("OnClick", function() db.hud.shown = not db.hud.shown; applyHud() end)
+guide.hudBtn:SetScript("OnClick", function() db.hud.shown = true; db.preferMini = true; applyHud() end)
 
 function FQ_ToggleGuide()
     if guide:IsShown() then guide:Hide() else guide:Show() end
@@ -3027,7 +3041,11 @@ f:SetScript("OnEvent", function(_, event, arg1)
         db.minimap = db.minimap or { angle = 225, hide = false }
         db.done = db.done or {}
         db.hud = db.hud or {}
-        for k, v in pairs({ shown = true, locked = false, scale = 1, alpha = 0.8 }) do
+        if not db.singleUi then   -- earlier versions showed both panels
+            db.hud.shown = false
+            db.singleUi = true
+        end
+        for k, v in pairs({ shown = false, locked = false, scale = 1, alpha = 0.8 }) do
             if db.hud[k] == nil then db.hud[k] = v end
         end
         if db.arrowPos then
