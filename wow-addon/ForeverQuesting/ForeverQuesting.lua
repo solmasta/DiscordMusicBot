@@ -465,7 +465,7 @@ end
 ---------------------------------------------------------------------------
 local HUD_LINES = 6
 local hud = CreateFrame("Frame", "ForeverQuestingHUD", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-hud:SetSize(300, 60)
+hud:SetSize(340, 60)
 hud:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -40, -220)
 hud:SetMovable(true)
 hud:EnableMouse(true)
@@ -486,21 +486,21 @@ hud:SetScript("OnDragStop", function(self)
     db.hud.pos = { pt, rp, x, y }
 end)
 
-hud.title = hud:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+hud.title = hud:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 hud.title:SetPoint("TOPLEFT", 10, -8)
-hud.progress = hud:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+hud.progress = hud:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 hud.progress:SetPoint("TOPRIGHT", -10, -9)
 hud.lines = {}
 for i = 1, HUD_LINES do
-    local fs = hud:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    local fs = hud:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     fs:SetJustifyH("LEFT")
-    fs:SetWidth(280)
-    fs:SetPoint("TOPLEFT", 10, -10 - i * 14)
+    fs:SetWidth(320)
+    fs:SetPoint("TOPLEFT", 10, -10 - i * 17)
     hud.lines[i] = fs
 end
-hud.hint = hud:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+hud.hint = hud:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 hud.hint:SetJustifyH("LEFT")
-hud.hint:SetWidth(280)
+hud.hint:SetWidth(320)
 hud.hint:SetTextColor(1, 0.9, 0.5)
 
 local function legYards(a, b)
@@ -550,7 +550,7 @@ local function updateHud()
 
     for i = 1, HUD_LINES do hud.lines[i]:SetText(lines[i] or "") end
 
-    local top = -10 - (#lines + 1) * 14 - 2
+    local top = -10 - (#lines + 1) * 17 - 4
     hud.hint:ClearAllPoints()
     hud.hint:SetPoint("TOPLEFT", 10, top)
     local hint = active and buildHintText(active) or ""
@@ -597,7 +597,7 @@ local function applyHud()
         hud:SetPoint(c.pos[1], UIParent, c.pos[2], c.pos[3], c.pos[4])
     end
     -- The HUD carries the hint text, so keep the arrow compact when it's shown.
-    arrow.hint:SetShown(not c.shown)
+    arrow.hint:SetShown(db.arrowTips == true)
     if c.shown and FQ_HideGuide then FQ_HideGuide() end
     updateHud()
 end
@@ -1688,11 +1688,13 @@ optHeader("HUD")
 optCheck("Compact view (replaces the guide window)", function() return db.hud.shown end, function(v) db.hud.shown = v; applyHud() end)
 optCheck("Open the guide (or compact view) automatically when I have a destination", function() return db.autoHud ~= false end, function(v) db.autoHud = v end)
 optCheck("Lock HUD and compass bar (no dragging)", function() return db.hud.locked end, function(v) db.hud.locked = v end)
-optSlider("Scale", 0.5, 2, 0.1, function() return db.hud.scale end, function(v) db.hud.scale = v; applyHud() end, function(v) return string.format("%.1f", v) end)
+optSlider("Compact view size", 0.5, 3, 0.1, function() return db.hud.scale end, function(v) db.hud.scale = v; applyHud() end, function(v) return string.format("%.1f", v) end)
 optSlider("Opacity", 0.2, 1, 0.1, function() return db.hud.alpha end, function(v) db.hud.alpha = v; applyHud() end, pct)
 local function sizeFmt(v) return string.format("%.1fx", v) end
 optSlider("Arrow size (arrow and its text)", 0.5, 3, 0.1, function() return db.arrowScale or 1.5 end,
     function(v) db.arrowScale = v; FQ_ApplyScales() end, sizeFmt)
+optCheck("Show tips under the arrow (off = just name and distance)", function() return db.arrowTips == true end,
+    function(v) db.arrowTips = v; applyHud() end)
 optSlider("Compass bar size", 0.5, 3, 0.1, function() return db.barScale or 1.25 end,
     function(v) db.barScale = v; FQ_ApplyScales() end, sizeFmt)
 optSlider("Guide window size", 0.7, 2, 0.1, function() return db.guideScale or 1.15 end,
@@ -1757,7 +1759,7 @@ forgetBtn = optButton("Forget learned data", 140, function(self)
 end, 150)
 oy = oy - 30
 optButton("Restore all defaults", 160, function()
-    db.hud = { shown = true, locked = false, scale = 1, alpha = 0.8 }
+    db.hud = { shown = false, locked = false, scale = 1.5, alpha = 0.8 }
     db.style, db.autoStops, db.sound, db.arrive, db.nearby, db.planLevel = nil, nil, nil, nil, nil, nil
     db.minimap.hide = false
     db.arrowScale, db.barScale, db.guideScale = nil, nil, nil
@@ -2992,9 +2994,9 @@ function handlers.hud(args)
     elseif cmd == "hide" then c.shown = false
     elseif cmd == "lock" then c.locked = true; say("HUD locked.")
     elseif cmd == "unlock" then c.locked = false; say("HUD unlocked: drag to move.")
-    elseif cmd == "scale" and tonumber(val) then c.scale = math.max(0.5, math.min(2, tonumber(val)))
+    elseif cmd == "scale" and tonumber(val) then c.scale = math.max(0.5, math.min(3, tonumber(val)))
     elseif cmd == "alpha" and tonumber(val) then c.alpha = math.max(0.2, math.min(1, tonumber(val)))
-    elseif cmd == "reset" then c.pos = nil; c.scale = 1; c.alpha = 0.8; c.shown = true
+    elseif cmd == "reset" then c.pos = nil; c.scale = 1.5; c.alpha = 0.8; c.shown = false
         hud:ClearAllPoints(); hud:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -40, -220)
     else say("/fq hud [show|hide|lock|unlock|scale <0.5-2>|alpha <0.2-1>|reset]") return end
     applyHud()
@@ -3045,8 +3047,12 @@ f:SetScript("OnEvent", function(_, event, arg1)
             db.hud.shown = false
             db.singleUi = true
         end
-        for k, v in pairs({ shown = false, locked = false, scale = 1, alpha = 0.8 }) do
+        for k, v in pairs({ shown = false, locked = false, scale = 1.5, alpha = 0.8 }) do
             if db.hud[k] == nil then db.hud[k] = v end
+        end
+        if not db.hudBigger then   -- earlier versions defaulted the compact view too small
+            db.hud.scale = math.max(db.hud.scale or 1, 1.5)
+            db.hudBigger = true
         end
         if db.arrowPos then
             arrow:ClearAllPoints()
