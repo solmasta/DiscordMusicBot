@@ -374,6 +374,8 @@ local function buildHintText(wp)
     end
     local out = {}
     if flight then out[#out + 1] = flight end
+    local caution = FQ_LevelCaution and FQ_LevelCaution(wp)
+    if caution then out[#out + 1] = caution end
     local objs, inLog = logObjectives(wp.key)
 
     if wp.stage == 1 then
@@ -1139,7 +1141,7 @@ end
 function FQ_QuestieAvailable(area, lvl)
     local qdb, zdb, avail = questieModules()
     if not (qdb and avail and type(avail.__availableQuests) == "table") then return end
-    local key = area .. ":" .. lvl
+    local key = area .. ":" .. lvl .. ":" .. tostring(db.allowHigh)
     if QB.availKey == key and QB.availList and GetTime() - QB.availT < 8 then return QB.availList end
     local out = {}
     local pm, ppos = playerWorldPos()
@@ -1148,7 +1150,7 @@ function FQ_QuestieAvailable(area, lvl)
         for questId in pairs(avail.__availableQuests) do
             local q = qdb.GetQuest(questId)
             local qlevel = q and (q.level or q.questLevel)
-            if q and not q.isHidden and qlevel and qlevel >= lvl - 6 and qlevel <= lvl + 2
+            if q and not q.isHidden and qlevel and qlevel >= lvl - 6 and qlevel <= lvl + (db.allowHigh and 4 or 1)
                and not (qdb.IsDailyQuest and qdb.IsDailyQuest(questId))
                and not (qdb.IsDungeonQuest and qdb.IsDungeonQuest(questId))
                and not (qdb.IsRaidQuest and qdb.IsRaidQuest(questId))
@@ -1195,22 +1197,22 @@ local function effectiveStops()
         if qc and #qc > 0 then
             for _, c in ipairs(qc) do
                 if not db.done[c.name] and not manualHas(c.name, 1) and not questState(c.name) then
-                    cands[#cands + 1] = { title = c.name, pt = c, npc = c.npc, d = c.d }
+                    cands[#cands + 1] = { title = c.name, pt = c, npc = c.npc, d = c.d, level = c.level }
                 end
             end
         else
             for title, L in pairs(db.learned) do
                 if L.zone == db.area and L.pickup and not questState(title) and not db.done[title]
-                   and not manualHas(title, 1) and (not L.level or (L.level >= lvl - 6 and L.level <= lvl + 2)) then
+                   and not manualHas(title, 1) and (not L.level or (L.level >= lvl - 6 and L.level <= lvl + (db.allowHigh and 4 or 1))) then
                     local d = me and legYards(L.pickup, me) or 1e9
-                    cands[#cands + 1] = { title = title, pt = L.pickup, npc = L.pickup.npc, d = d or 1e9 }
+                    cands[#cands + 1] = { title = title, pt = L.pickup, npc = L.pickup.npc, d = d or 1e9, level = L.level }
                 end
             end
             table.sort(cands, function(a, b) return a.d < b.d end)
         end
         for i = 1, math.min(12, #cands) do
             local c = cands[i]
-            out[#out + 1] = { map = c.pt.map, x = c.pt.x, y = c.pt.y, stage = 1, key = c.title, title = c.title, npc = c.npc }
+            out[#out + 1] = { map = c.pt.map, x = c.pt.x, y = c.pt.y, stage = 1, key = c.title, title = c.title, npc = c.npc, level = c.level }
         end
     end
     if db.autoStops == false then return out end
@@ -1376,8 +1378,9 @@ local function planRoute(silent)
         local wp = st.wp
         db.route[i] = {
             map = wp.map, x = wp.x, y = wp.y, questID = wp.questID, key = wp.key, stage = wp.stage,
-            entrance = wp.entrance, guess = wp.guess, npc = wp.npc, late = wp.late,
-            title = string.format("%s: %s%s", STAGE_NAME[wp.stage], wp.key, wp.guess and " (assumed)" or ""),
+            entrance = wp.entrance, guess = wp.guess, npc = wp.npc, late = wp.late, level = wp.level,
+            title = string.format("%s: %s%s%s", STAGE_NAME[wp.stage], wp.key, wp.guess and " (assumed)" or "",
+                (FQ_LevelCaution and FQ_LevelCaution({ key = wp.key, stage = wp.stage, level = wp.level })) and " |cffff6666(!)|r" or ""),
         }
         if not silent then print(string.format("  %d. %s", i, db.route[i].title)) end
     end
@@ -1725,6 +1728,8 @@ optCheck("Use Questie's quest data when it's installed", function() return db.us
 optCheck("Plan flights for long trips", function() return db.flightPlans ~= false end, function(v) db.flightPlans = v end)
 optCheck("Add stops from learned quest data", function() return db.autoStops ~= false end, function(v) db.autoStops = v end)
 optSlider("Nearby-stop hint radius", 50, 400, 10, function() return db.nearby or NEARBY_YARDS end, function(v) db.nearby = v end, yd)
+optCheck("Also suggest quests 2-4 levels above me (shown with a warning)", function() return db.allowHigh == true end,
+    function(v) db.allowHigh = v end)
 optCheck("Plan for my real level", function() return db.planLevel == nil end,
     function(v) db.planLevel = (not v) and (UnitLevel("player") or 1) or nil end)
 optSlider("Planning level", 1, 80, 1, function() return planLevel() end, function(v) db.planLevel = v end, plain)
@@ -2923,6 +2928,19 @@ local function objectiveList(title)
     return items, unfinished, inLog
 end
 
+-- Quests more than 1 level above the player get a clear warning on every step.
+function FQ_LevelCaution(step)
+    if not (step and step.key and step.stage and db) then return end
+    local L = db.learned[step.key]
+    local lvl = step.level or (L and L.level)
+    local me = UnitLevel("player") or 1
+    if not lvl or lvl < me + 2 then return end
+    local gap = lvl - me
+    local label = (gap >= 4 and "|cffff3333VERY DANGEROUS") or (gap == 3 and "|cffff6666DANGEROUS") or "|cffff9933CAUTION"
+    return string.format("%s: this is a level %d quest, %d levels above you (you are %d). Expect hard fights; bring a group or skip it.|r",
+        label, lvl, gap, me)
+end
+
 function FQ_DescribeStep(step, withNext)
     if not (step and db) then return "" end
     local q = step.key and ('"' .. step.key .. '"') or nil
@@ -2935,6 +2953,10 @@ function FQ_DescribeStep(step, withNext)
     local where, zone = dirPhrase(step), zonePhrase(step)
     local here = where == "right here"
     local out = {}
+    local caution = FQ_LevelCaution(step)
+    if caution then
+        out[1] = step.stage == 1 and (caution .. " Think before you accept it.") or caution
+    end
 
     if step.entrance then
         out[#out + 1] = "Travel to " .. (db.area or "your quest area") .. ": the quest hub is " .. where .. "."
