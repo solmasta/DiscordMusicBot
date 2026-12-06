@@ -380,6 +380,11 @@ local function buildHintText(wp)
         out[#out + 1] = "Pick up here, then check your log for the objectives."
     elseif wp.stage == 3 then
         out[#out + 1] = inLog and "Turn in here. Make sure every objective is done first." or "Turn in here."
+        if inLog then
+            local unfinished = false
+            for _, o in ipairs(objs) do if not o.done then unfinished = true end end
+            if unfinished then out[#out + 1] = "|cffff9966Objectives aren't finished yet.|r" end
+        end
     end
 
     local L = db.learned and db.learned[wp.key]
@@ -855,8 +860,9 @@ end
 -- since the last scan counts as a hotspot at your current position.
 local function scanLog(record)
     local new, zone = {}, nil
+    local newlyComplete = false
     for i = 1, logCount() do
-        local title, level, isHeader, _, questID = logInfo(i)
+        local title, level, isHeader, isComplete, questID = logInfo(i)
         if isHeader then
             zone = title
         elseif title then
@@ -874,7 +880,8 @@ local function scanLog(record)
                     if v > (old.progress[o] or 0) then recordSpot(title) break end
                 end
             end
-            new[title] = { progress = prog }
+            new[title] = { progress = prog, complete = isComplete }
+            if old and isComplete and not old.complete then newlyComplete = true end
         end
     end
     if snapshot then
@@ -883,6 +890,7 @@ local function scanLog(record)
         end
     end
     snapshot = new
+    return newlyComplete
 end
 
 local function bestSpot(e)
@@ -1224,9 +1232,11 @@ local function effectiveStops()
             elseif not t then
                 t, assumed = e.pickup, true
             end
-            if t and not manualHas(title, 3) and (complete or hasDo) then
+            if t and not manualHas(title, 3) then
+                -- Turn-in always gets a step. If the objectives aren't done and I don't know
+                -- where they are, it goes at the end of the route ("late") instead of first.
                 out[#out + 1] = { map = t.map, x = t.x, y = t.y, stage = 3, key = title, title = title,
-                                  guess = assumed, npc = npc }
+                                  guess = assumed, npc = npc, late = not (complete or hasDo) }
             end
         end
     end
@@ -1242,6 +1252,7 @@ local function buildPlan()
     -- Relevant stops: skip pickups already done and objectives already complete.
     local stops, needs = {}, {}
     local entranceSt
+    local lateStops = {}
     for _, wp in ipairs(effectiveStops()) do
         local inLog, complete = questState(wp.key)
         local skip = (wp.stage == 1 and inLog) or (wp.stage == 2 and complete)
@@ -1250,6 +1261,8 @@ local function buildPlan()
             local st = { wp = wp, key = wp.key, stage = wp.stage, wx = w.x, wy = w.y, instance = inst }
             if wp.entrance then
                 entranceSt = st
+            elseif wp.late then
+                lateStops[#lateStops + 1] = st
             else
                 stops[#stops + 1] = st
                 needs[wp.key] = needs[wp.key] or {}
@@ -1258,7 +1271,7 @@ local function buildPlan()
         end
     end
     if entranceSt then start = entranceSt end   -- travel to the entrance first, plan from there
-    if #stops == 0 and not entranceSt then return nil, "No stops to plan yet. Play a quest once (I learn as you go) or add some with /fq stop." end
+    if #stops == 0 and #lateStops == 0 and not entranceSt then return nil, "No stops to plan yet. Play a quest once (I learn as you go) or add some with /fq stop." end
     for _, st in ipairs(stops) do st.needs = needs[st.key] end
 
     -- Nearest-neighbour among stops whose prerequisites are done.
@@ -1315,6 +1328,19 @@ local function buildPlan()
             end
         end
     end
+    -- Turn-ins whose objectives are still unknown go last, nearest first.
+    do
+        local cur = seq[#seq] or start
+        while #lateStops > 0 do
+            local bi, bd
+            for i, st in ipairs(lateStops) do
+                local d = dist(cur, st)
+                if not bd or d < bd then bi, bd = i, d end
+            end
+            cur = table.remove(lateStops, bi)
+            seq[#seq + 1] = cur
+        end
+    end
     local total = pathLength(start, seq)
     if entranceSt then
         table.insert(seq, 1, entranceSt)
@@ -1340,7 +1366,7 @@ local function planRoute(silent)
         local wp = st.wp
         db.route[i] = {
             map = wp.map, x = wp.x, y = wp.y, questID = wp.questID, key = wp.key, stage = wp.stage,
-            entrance = wp.entrance, guess = wp.guess, npc = wp.npc,
+            entrance = wp.entrance, guess = wp.guess, npc = wp.npc, late = wp.late,
             title = string.format("%s: %s%s", STAGE_NAME[wp.stage], wp.key, wp.guess and " (assumed)" or ""),
         }
         if not silent then print(string.format("  %d. %s", i, db.route[i].title)) end
@@ -2899,8 +2925,12 @@ f:SetScript("OnEvent", function(_, event, arg1)
     elseif not db then
         return
     elseif event == "QUEST_LOG_UPDATE" then
-        scanLog(true)
+        local nowComplete = scanLog(true)
         FQ_CheckProgress()
+        if nowComplete and C_Timer and (routeIndex > 0 or db.area) then
+            say("Quest objectives complete: updating your route.")
+            C_Timer.After(1, function() FQ_Replan(true) end)
+        end
         if active then refreshHint() end
     elseif event == "PLAYER_ENTERING_WORLD" then
         scanLog(false)
