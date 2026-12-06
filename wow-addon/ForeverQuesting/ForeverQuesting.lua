@@ -554,6 +554,9 @@ local function updateHud()
     hud.hint:ClearAllPoints()
     hud.hint:SetPoint("TOPLEFT", 10, top)
     local hint = active and buildHintText(active) or ""
+    if active and FQ_DescribeStep then
+        hint = "|cffffffff" .. FQ_DescribeStep(active, true) .. "|r" .. (hint ~= "" and ("\n\n" .. hint) or "")
+    end
     if active then
         local y, _, why = vectorToWaypoint(active)
         if not y and why then hint = "|cffff9966" .. why .. "|r" .. (hint ~= "" and ("\n" .. hint) or "") end
@@ -1875,33 +1878,36 @@ guide.action:SetPoint("TOPLEFT", 14, -60)
 guide.name = mkText(guide, "GameFontHighlightLarge", GW)
 guide.name:SetPoint("TOPLEFT", 14, -82)
 guide.name:SetMaxLines(2)
+guide.how = mkText(guide, "GameFontHighlight", GW)
+guide.how:SetPoint("TOPLEFT", 14, -122)
+guide.how:SetMaxLines(5)
 guide.sub = mkText(guide, "GameFontDisableSmall", GW)
-guide.sub:SetPoint("TOPLEFT", 14, -122)
+guide.sub:SetPoint("TOPLEFT", 14, -192)
 guide.hint = mkText(guide, "GameFontNormalSmall", GW)
-guide.hint:SetPoint("TOPLEFT", 14, -140)
+guide.hint:SetPoint("TOPLEFT", 14, -208)
 guide.hint:SetTextColor(1, 0.9, 0.5)
 guide.hint:SetMaxLines(5)
 
 guide.upLabel = mkText(guide, "GameFontNormalSmall", GW)
-guide.upLabel:SetPoint("TOPLEFT", 14, -216)
+guide.upLabel:SetPoint("TOPLEFT", 14, -278)
 guide.upLabel:SetText("Coming up")
 guide.up = {}
 for i = 1, 4 do
     local fs = mkText(guide, "GameFontHighlightSmall", GW)
-    fs:SetPoint("TOPLEFT", 14, -230 - (i - 1) * 13)
+    fs:SetPoint("TOPLEFT", 14, -292 - (i - 1) * 13)
     fs:SetMaxLines(1)
     guide.up[i] = fs
 end
 
 guide.back = mkButton(guide, "< Back", 90)
-guide.back:SetPoint("TOPLEFT", 14, -292)
+guide.back:SetPoint("TOPLEFT", 14, -354)
 guide.skip = mkButton(guide, "Skip >", 90)
 guide.skip:SetPoint("LEFT", guide.back, "RIGHT", 6, 0)
 guide.replan = mkButton(guide, "Rebuild", 96)
 guide.replan:SetPoint("LEFT", guide.skip, "RIGHT", 6, 0)
 
 guide.areasBtn = mkButton(guide, "Choose area", 90)
-guide.areasBtn:SetPoint("TOPLEFT", 14, -318)
+guide.areasBtn:SetPoint("TOPLEFT", 14, -380)
 guide.settingsBtn = mkButton(guide, "Settings", 90)
 guide.settingsBtn:SetPoint("LEFT", guide.areasBtn, "RIGHT", 6, 0)
 guide.hudBtn = mkButton(guide, "Mini HUD", 96)
@@ -1915,7 +1921,7 @@ guide.empty1:SetPoint("TOP", guide, "TOP", 0, -170)
 guide.empty2 = mkButton(guide, "", 220, 24)
 guide.empty2:SetPoint("TOP", guide, "TOP", 0, -206)
 
-local stepEls = { guide.stepNo, guide.action, guide.name, guide.sub, guide.hint, guide.upLabel,
+local stepEls = { guide.stepNo, guide.action, guide.name, guide.how, guide.sub, guide.hint, guide.upLabel,
                   guide.back, guide.skip, guide.replan, guide.barBG, guide.barFill }
 for _, fs in ipairs(guide.up) do stepEls[#stepEls + 1] = fs end
 local emptyEls = { guide.emptyText, guide.empty1, guide.empty2 }
@@ -1996,6 +2002,7 @@ local function guideUpdate()
     parts[#parts + 1] = yards and fmtYards(yards) .. " away" or "in another zone"
     if step.guess then parts[#parts + 1] = "assumed turn-in spot" end
     guide.sub:SetText(table.concat(parts, "   |   "))
+    guide.how:SetText(FQ_DescribeStep and FQ_DescribeStep(step, true) or "")
 
     if step.entrance then
         local ft = FQ_FlightText and FQ_FlightText(step)
@@ -2328,9 +2335,9 @@ function FQ_ToggleWaypoints()
 end
 
 -- More buttons on the guide window
-guide:SetHeight(382)
+guide:SetHeight(444)
 local wpBtn = mkButton(guide, "Go to...", 90)
-wpBtn:SetPoint("TOPLEFT", 14, -344)
+wpBtn:SetPoint("TOPLEFT", 14, -406)
 wpBtn:SetScript("OnClick", FQ_ToggleWaypoints)
 local stopBtn = mkButton(guide, "Stop guiding", 106)
 stopBtn:SetPoint("LEFT", wpBtn, "RIGHT", 6, 0)
@@ -2863,6 +2870,103 @@ function handlers.flight()
     for _, nodes in pairs(mine or {}) do for _ in pairs(nodes) do n = n + 1 end end
     local added = FQ_CaptureTaxi()
     say(string.format("I know %d of your flight paths%s.", n, added and (added > 0 and (" (+" .. added .. " just now)") or "") or " (couldn't read them out here: open a flight master's map)"))
+end
+
+---------------------------------------------------------------------------
+-- Plain-language instructions: where to go, what to do there, what happens next
+---------------------------------------------------------------------------
+local COMPASS8 = { "north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west" }
+
+-- "about 340 yards to the north-east (to your right)"
+local function dirPhrase(step)
+    local yards, bearing, why = vectorToWaypoint(step)
+    if not yards then return why or "somewhere I can't measure from here" end
+    if yards < 40 then return "right here" end
+    local idx = math.floor((bearing + math.pi / 8) / (math.pi / 4)) % 8
+    local rel = normAngle(bearing + (GetPlayerFacing() or 0))
+    local a = math.abs(rel)
+    local side = (a < 0.5 and "straight ahead") or (a > 2.6 and "behind you") or (rel > 0 and "to your right" or "to your left")
+    local dist = yards >= 1000 and string.format("%.1f thousand yards", yards / 1000) or string.format("%d yards", yards)
+    return string.format("about %s to the %s (%s)", dist, COMPASS8[idx + 1], side)
+end
+
+local function zonePhrase(step)
+    local z = step.map and mapName(step.map)
+    local here = C_Map.GetBestMapForUnit("player")
+    if z and z ~= "?" and step.map ~= here then return " in " .. z end
+    return ""
+end
+
+local function objectiveList(title)
+    local objs, inLog = logObjectives(title)
+    local items, unfinished = {}, false
+    for _, o in ipairs(objs) do
+        if o.text then items[#items + 1] = (o.done and "done - " or "still to do - ") .. o.text end
+        if not o.done then unfinished = true end
+    end
+    return items, unfinished, inLog
+end
+
+function FQ_DescribeStep(step, withNext)
+    if not (step and db) then return "" end
+    local q = step.key and ('"' .. step.key .. '"') or nil
+    local L = step.key and db.learned[step.key]
+    local npc = step.npc
+    if not npc and L then
+        if step.stage == 1 then npc = L.pickup and L.pickup.npc
+        elseif step.stage == 3 then local t = L.turnin or L.pickup; npc = t and t.npc end
+    end
+    local where, zone = dirPhrase(step), zonePhrase(step)
+    local here = where == "right here"
+    local out = {}
+
+    if step.entrance then
+        out[#out + 1] = "Travel to " .. (db.area or "your quest area") .. ": the quest hub is " .. where .. "."
+        out[#out + 1] = "Look for NPCs with a yellow ! above their head."
+    elseif not step.key then
+        out[#out + 1] = (step.title or "The waypoint") .. (here and " is right here." or (" is " .. where .. zone .. "."))
+    elseif step.stage == 1 then
+        local who = npc or "the quest giver"
+        if here then
+            out[#out + 1] = "You're at the quest giver. Talk to " .. who .. " (yellow ! above their head) and accept " .. q .. "."
+        else
+            out[#out + 1] = "Go to " .. who .. zone .. ": " .. where .. ". Talk to them (look for the yellow !) and accept " .. q .. "."
+        end
+        out[#out + 1] = "I'll move on as soon as it's in your quest log."
+    elseif step.stage == 2 then
+        out[#out + 1] = (here and ("You're in the objective area for " .. q .. ".")
+            or ("Go to the objective area for " .. q .. zone .. ": " .. where .. ".")) 
+        local items = objectiveList(step.key)
+        if #items > 0 then out[#out + 1] = "Objectives: " .. table.concat(items, "; ") .. "." end
+        local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(step.key)
+        local t = L and (L.turnin or L.pickup)
+        local turnNpc = (qi and qi.finisher and qi.finisher.npc) or (t and t.npc)
+        out[#out + 1] = "When every objective is complete I'll send you to turn it in" .. (turnNpc and (" to " .. turnNpc) or "") .. "."
+    else
+        local items, unfinished, inLog = objectiveList(step.key)
+        local who = npc or "the quest giver"
+        if unfinished and inLog then
+            out[#out + 1] = "Not ready to turn in yet. Finish your objectives first: " .. table.concat(items, "; ") .. "."
+            out[#out + 1] = "Then go to " .. who .. zone .. " (" .. where .. ") and hand in " .. q .. "."
+        else
+            out[#out + 1] = (here and ("You're at the turn-in. Talk to " .. who .. " (yellow ? above their head).")
+                or ("Go to " .. who .. zone .. ": " .. where .. ". Talk to them (look for the yellow ?)."))
+            out[#out + 1] = "Turn in " .. q .. ": pick a reward if you're offered one, then click Complete Quest."
+        end
+        out[#out + 1] = "I'll move on once it leaves your quest log."
+    end
+
+    if withNext and db.route and routeIndex > 0 then
+        local n = db.route[routeIndex + 1]
+        if n then
+            local a = actionFor(n)
+            out[#out + 1] = "|cffbbbbbbAfter that: " .. a[3] .. " " ..
+                (n.entrance and (db.area or "the area") or (n.key and ('"' .. n.key .. '"') or n.title or "the next stop")) .. ".|r"
+        else
+            out[#out + 1] = "|cffbbbbbbThat's the last step of this route.|r"
+        end
+    end
+    return table.concat(out, " ")
 end
 
 function handlers.hud(args)
