@@ -844,12 +844,12 @@ local function recordPoint(title, field, npc, map, x, y)
     learnedEntry(title)[field] = { map = map, x = x, y = y, npc = npc }
 end
 
-local function recordSpot(title)
+local function recordSpot(title, obj)
     local map, x, y = hereMapPos()
     if not map then return end
     local e = learnedEntry(title)
     for _, sp in ipairs(e.spots) do
-        if sp.map == map then
+        if sp.map == map and sp.obj == obj then
             local d = legYards(sp, { map = map, x = x, y = y })
             if d and d <= MERGE_YARDS then
                 sp.x = (sp.x * sp.n + x) / (sp.n + 1)
@@ -863,7 +863,7 @@ local function recordSpot(title)
         table.sort(e.spots, function(a, b) return a.n > b.n end)
         table.remove(e.spots)
     end
-    e.spots[#e.spots + 1] = { map = map, x = x, y = y, n = 1 }
+    e.spots[#e.spots + 1] = { map = map, x = x, y = y, n = 1, obj = obj }
 end
 
 -- Read the whole log. With record=true, any objective that gained progress
@@ -878,19 +878,24 @@ local function scanLog(record)
         elseif title then
             local e = learnedEntry(title)
             e.level, e.zone = level, zone
-            local prog, texts = {}, {}
+            local prog, texts, dones = {}, {}, {}
             for o, obj in ipairs(logObjectivesAt(i, questID)) do
                 texts[o] = obj.text
+                dones[o] = obj.done and true or false
                 prog[o] = obj.have or tonumber(obj.text and obj.text:match("(%d+)%s*/%s*%d+")) or 0
             end
             e.objectives = texts
             local old = snapshot and snapshot[title]
             if record and old then
                 for o, v in ipairs(prog) do
-                    if v > (old.progress[o] or 0) then recordSpot(title) break end
+                    -- progress on this objective, or it just finished (e.g. "find where X is held")
+                    if v > (old.progress[o] or 0) or (dones[o] and not (old.done and old.done[o])) then
+                        recordSpot(title, o)
+                        break
+                    end
                 end
             end
-            new[title] = { progress = prog, complete = isComplete }
+            new[title] = { progress = prog, done = dones, complete = isComplete }
             if old and isComplete and not old.complete then newlyComplete = true end
         end
     end
@@ -903,10 +908,24 @@ local function scanLog(record)
     return newlyComplete
 end
 
-local function bestSpot(e)
+-- Best remembered spot for an objective that is STILL TO DO. Spots from objectives you've
+-- already finished (or old spots that don't say which objective) are ignored once any
+-- objective is done, so the arrow never sends you back to where you already finished.
+local function bestSpot(e, title)
+    local open, anyDone
+    if title then
+        local objs, inLog = logObjectives(title)
+        if inLog and #objs > 0 then
+            open = {}
+            for o, ob in ipairs(objs) do
+                if ob.done then anyDone = true else open[o] = true end
+            end
+        end
+    end
     local best
     for _, sp in ipairs(e.spots or {}) do
-        if not best or sp.n > best.n then best = sp end
+        local ok = (not open) or (sp.obj and open[sp.obj]) or (sp.obj == nil and not anyDone)
+        if ok and (not best or sp.n > best.n) then best = sp end
     end
     return best
 end
@@ -1111,17 +1130,48 @@ function FQ_QuestieInfo(questId)
             if pt then info.finisher = { map = pt.map, x = pt.x, y = pt.y, npc = who } end
         end
 
-        local pts, objs = {}, q.objectives
-        if type(objs) == "table" then
+        -- Only objectives still to do (matched by name); all of them if the names don't match.
+        local needles = {}
+        local lobjs = logObjectives(q.name)
+        for _, ob in ipairs(lobjs) do
+            if not ob.done and ob.text then needles[#needles + 1] = ob.text:lower() end
+        end
+        local function wanted(name)
+            if #needles == 0 or not name then return true end
+            name = name:lower()
+            for _, nd in ipairs(needles) do
+                if nd:find(name, 1, true) then return true end
+            end
+            return false
+        end
+        local function gather(filter)
+            local pts, objs = {}, q.objectives
+            if type(objs) ~= "table" then return pts end
             for _, c in ipairs(objs[1] or {}) do
                 local npc = c and c[1] and qdb:GetNPC(c[1])
-                if npc then entityPoints(npc, zdb, pts) end
+                if npc and (not filter or wanted(c[2] or npc.name)) then entityPoints(npc, zdb, pts) end
             end
             for _, o in ipairs(objs[2] or {}) do
-                local obj = o and o[1] and qdb:GetObject(o[1])
-                if obj then entityPoints(obj, zdb, pts) end
+                local ob = o and o[1] and qdb:GetObject(o[1])
+                if ob and (not filter or wanted(o[2] or ob.name)) then entityPoints(ob, zdb, pts) end
             end
+            for _, it in ipairs(objs[3] or {}) do
+                local item = it and it[1] and qdb:GetItem(it[1])
+                if item and (not filter or wanted(it[2] or item.name)) then
+                    for _, id in ipairs(item.npcDrops or {}) do
+                        local npc = qdb:GetNPC(id)
+                        if npc then entityPoints(npc, zdb, pts) end
+                    end
+                    for _, id in ipairs(item.objectDrops or {}) do
+                        local ob = qdb:GetObject(id)
+                        if ob then entityPoints(ob, zdb, pts) end
+                    end
+                end
+            end
+            return pts
         end
+        local pts = gather(true)
+        if #pts == 0 then pts = gather(false) end
         local pt = nearestPoint(pts)
         if pt then info.objective = { map = pt.map, x = pt.x, y = pt.y } end
     end)
@@ -1217,20 +1267,22 @@ local function effectiveStops()
     for title, e in pairs(db.learned) do
         local inLog, complete = questState(title)
         if inLog then
-            local spot = bestSpot(e)
+            local spot = bestSpot(e, title)
             local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(title)
             local gm, gx, gy
-            if (not spot and not (qi and qi.objective)) or (complete and not (qi and qi.finisher)) then
+            if (not spot) or (complete and not (qi and qi.finisher)) then
                 gm, gx, gy = gameQuestPos(logQuestID(title))
             end
             local hasDo = manualHas(title, 2)
             if not complete and not hasDo then
-                local o = spot or (qi and qi.objective)
-                if o then
-                    out[#out + 1] = { map = o.map, x = o.x, y = o.y, stage = 2, key = title, title = title }
+                if spot then
+                    out[#out + 1] = { map = spot.map, x = spot.x, y = spot.y, stage = 2, key = title, title = title }
                     hasDo = true
                 elseif gm then
                     out[#out + 1] = { map = gm, x = gx, y = gy, stage = 2, key = title, title = title }
+                    hasDo = true
+                elseif qi and qi.objective then
+                    out[#out + 1] = { map = qi.objective.map, x = qi.objective.x, y = qi.objective.y, stage = 2, key = title, title = title }
                     hasDo = true
                 end
             end
@@ -3050,6 +3102,10 @@ f:SetScript("OnEvent", function(_, event, arg1)
         end
         for k, v in pairs({ shown = false, locked = false, scale = 1.5, alpha = 0.8 }) do
             if db.hud[k] == nil then db.hud[k] = v end
+        end
+        if not db.spotsPerObjective then   -- old spots didn't say which objective they were for
+            for _, e in pairs(db.learned) do e.spots = {} end
+            db.spotsPerObjective = true
         end
         if not db.hudBigger then   -- earlier versions defaulted the compact view too small
             db.hud.scale = math.max(db.hud.scale or 1, 1.5)
