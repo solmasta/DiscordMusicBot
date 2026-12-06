@@ -1680,6 +1680,13 @@ optCheck("Open the HUD automatically when I have a destination", function() retu
 optCheck("Lock HUD and compass bar (no dragging)", function() return db.hud.locked end, function(v) db.hud.locked = v end)
 optSlider("Scale", 0.5, 2, 0.1, function() return db.hud.scale end, function(v) db.hud.scale = v; applyHud() end, function(v) return string.format("%.1f", v) end)
 optSlider("Opacity", 0.2, 1, 0.1, function() return db.hud.alpha end, function(v) db.hud.alpha = v; applyHud() end, pct)
+local function sizeFmt(v) return string.format("%.1fx", v) end
+optSlider("Arrow size (arrow and its text)", 0.5, 3, 0.1, function() return db.arrowScale or 1.5 end,
+    function(v) db.arrowScale = v; FQ_ApplyScales() end, sizeFmt)
+optSlider("Compass bar size", 0.5, 3, 0.1, function() return db.barScale or 1.25 end,
+    function(v) db.barScale = v; FQ_ApplyScales() end, sizeFmt)
+optSlider("Guide window size", 0.7, 2, 0.1, function() return db.guideScale or 1.15 end,
+    function(v) db.guideScale = v; FQ_ApplyScales() end, sizeFmt)
 
 -- Guide
 optHeader("Waypoint guide")
@@ -1743,6 +1750,8 @@ optButton("Restore all defaults", 160, function()
     db.hud = { shown = true, locked = false, scale = 1, alpha = 0.8 }
     db.style, db.autoStops, db.sound, db.arrive, db.nearby, db.planLevel = nil, nil, nil, nil, nil, nil
     db.minimap.hide = false
+    db.arrowScale, db.barScale, db.guideScale = nil, nil, nil
+    FQ_ApplyScales()
     applyHud(); applyStyle(); applyMinimapButton()
     refreshOptions()
     say("Settings restored (learned data and saved stops kept).")
@@ -2674,6 +2683,13 @@ stopBtn:SetScript("OnClick", function()
     guideUpdate()
 end)
 
+function FQ_ApplyScales()
+    if not db then return end
+    arrow:SetScale(db.arrowScale or 1.5)
+    bar:SetScale(db.barScale or 1.25)
+    guide:SetScale(db.guideScale or 1.15)
+end
+
 function handlers.guides() FQ_ToggleGuides() end
 function handlers.guide(args)
     if args:lower() == "stop" then
@@ -2921,6 +2937,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
         applyHud()
         applyMinimapButton()
         FQ_RestorePanels()
+        FQ_ApplyScales()
         say("loaded. Click the minimap button or type /fq to open the guide.")
     elseif not db then
         return
