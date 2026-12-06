@@ -9,6 +9,10 @@ on arrival. Type `/fq` in game for commands.
 
 The addon learns from your quest log and quest dialogs (giver, turn-in, objective hotspots) and `/fq plan` uses it. Untested in-game: please report API errors for your client version.
 
+## Flight paths
+
+On long trips the HUD shows a numbered flight plan from the flight paths your character has discovered (remembered whenever the game lets the addon read them, e.g. when you open a flight master map): walk to the flight master, fly to the landing point, then walk to the destination. The arrow and compass bar point at each leg in turn. Turn off in Settings. `/fq flight` shows how many flight paths are known.
+
 ## Questie integration
 
 If [Questie](https://github.com/Questie/Questie) and its QuestieDB addon are installed, Forever Questing reads

@@ -278,9 +278,12 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     self.t = (self.t or 0) + elapsed
     if self.t < 0.03 or not active then return end
     self.t = 0
-    local yards, bearing, why = vectorToWaypoint(active)
+    -- On long trips the arrow points at the flight master / landing point first.
+    local target, legLabel = active, nil
+    if FQ_SteerTarget then target, legLabel = FQ_SteerTarget(active) end
+    local yards, bearing, why = vectorToWaypoint(target)
     if not yards then
-        self.title:SetText(active.title or "Waypoint")
+        self.title:SetText(legLabel or active.title or "Waypoint")
         self.dist:SetText(why or "No direction available")
         self.tex:SetVertexColor(1, 0.6, 0.3)
         updateBar(nil, nil, why and (why:find("continent") and "other continent" or "no position") or "")
@@ -293,9 +296,10 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     local aligned = math.abs(normAngle(rel)) < 0.17
     self.tex:SetVertexColor(aligned and 0.3 or 1, 1, aligned and 0.5 or 1)
     updateBar(rel, yards)
-    self.title:SetText(active.title or "Waypoint")
+    self.title:SetText(legLabel or active.title or "Waypoint")
     self.dist:SetText(string.format("%d yd", yards))
-    if yards <= (db.arrive or ARRIVE_YARDS) then
+    local realYards = (target == active) and yards or (vectorToWaypoint(active))
+    if realYards and realYards <= (db.arrive or ARRIVE_YARDS) then
         local questStep = routeIndex > 0 and active.key and not active.entrance
         local function chime()
             if db.sound ~= false then PlaySound(SOUNDKIT and SOUNDKIT.IG_QUEST_LIST_COMPLETE or 878) end
@@ -363,8 +367,13 @@ local function logObjectives(title)
 end
 
 local function buildHintText(wp)
-    if not wp or not wp.key then return wp and wp.title or "" end
+    local flight = wp and FQ_FlightText and FQ_FlightText(wp)
+    if not wp or not wp.key then
+        local base = wp and wp.title or ""
+        return flight and (flight .. (base ~= "" and ("\n" .. base) or "")) or base
+    end
     local out = {}
+    if flight then out[#out + 1] = flight end
     local objs, inLog = logObjectives(wp.key)
 
     if wp.stage == 1 then
@@ -672,6 +681,7 @@ local function usage()
     print("  /way [zone] x y [name]    guide to any spot;  /fq goto opens the waypoint window")
     print("  /fq guides                leveling paths and imported quest guides")
     print("  /fq questie               show whether Questie's quest data is connected")
+    print("  /fq flight                how many of your flight paths I know")
     print("  /fq options               open the settings panel (also: shift-click the minimap button)")
     print("  /fq hud [show|hide|lock|unlock|scale n|alpha n|reset]   the info panel")
     print("  /fq reset                 reset arrow position")
@@ -1654,6 +1664,7 @@ questieStatus:SetPoint("TOPLEFT", 26, oy)
 refreshers[#refreshers + 1] = function() questieStatus:SetText("Questie data: " .. FQ_QuestieStatus()) end
 oy = oy - 18
 optCheck("Use Questie's quest data when it's installed", function() return db.useQuestie ~= false end, function(v) db.useQuestie = v end)
+optCheck("Plan flights for long trips", function() return db.flightPlans ~= false end, function(v) db.flightPlans = v end)
 optCheck("Add stops from learned quest data", function() return db.autoStops ~= false end, function(v) db.autoStops = v end)
 optSlider("Nearby-stop hint radius", 50, 400, 10, function() return db.nearby or NEARBY_YARDS end, function(v) db.nearby = v end, yd)
 optCheck("Plan for my real level", function() return db.planLevel == nil end,
@@ -1938,9 +1949,12 @@ local function guideUpdate()
     if step.guess then parts[#parts + 1] = "assumed turn-in spot" end
     guide.sub:SetText(table.concat(parts, "   |   "))
 
-    guide.hint:SetText(step.entrance
-        and "Head to the main quest hub. Look for NPCs with a yellow ! above their head."
-        or buildHintText(step))
+    if step.entrance then
+        local ft = FQ_FlightText and FQ_FlightText(step)
+        guide.hint:SetText((ft and (ft .. "\n") or "") .. "Head to the main quest hub. Look for NPCs with a yellow ! above their head.")
+    else
+        guide.hint:SetText(buildHintText(step))
+    end
 
     for i = 1, 4 do
         local nxt = route[routeIndex + i]
@@ -2642,6 +2656,160 @@ function handlers.questie()
     end
 end
 
+---------------------------------------------------------------------------
+-- Flight planning: for long trips, which flight path to take.
+-- Uses the flight paths YOUR character has discovered (remembered whenever the
+-- game lets us read them, e.g. when you open a flight master's map). The
+-- arrow/bar point at the flight master, then at where you land, then at the
+-- destination. The numbered plan shows in the hints.
+---------------------------------------------------------------------------
+local function charKey() return (UnitName("player") or "?") .. "-" .. (GetRealmName() or "?") end
+
+local function continentOf(map)
+    local m, guard = map, 0
+    local continentType = (Enum and Enum.UIMapType and Enum.UIMapType.Continent) or 2
+    while m and guard < 10 do
+        local info = C_Map.GetMapInfo(m)
+        if not info then return end
+        if info.mapType == continentType then return m end
+        m, guard = info.parentMapID, guard + 1
+    end
+end
+
+-- Remember the discovered flight paths of the continent you're on.
+function FQ_CaptureTaxi()
+    if not (db and C_TaxiMap and C_TaxiMap.GetAllTaxiNodes and C_Map) then return end
+    local map = C_Map.GetBestMapForUnit("player")
+    local c = map and continentOf(map)
+    if not c then return end
+    local ok, nodes = pcall(C_TaxiMap.GetAllTaxiNodes, c)
+    if not ok or type(nodes) ~= "table" then return end
+    local unreachable = (Enum and Enum.FlightPathState and Enum.FlightPathState.Unreachable) or 2
+    local mine = db.taxiByChar[charKey()]
+    if not mine then mine = {}; db.taxiByChar[charKey()] = mine end
+    mine[c] = mine[c] or {}
+    local added = 0
+    for _, n in ipairs(nodes) do
+        if n.nodeID and n.name and n.position and n.state ~= unreachable and not mine[c][n.nodeID] then
+            mine[c][n.nodeID] = { name = n.name, x = n.position.x, y = n.position.y }
+            added = added + 1
+        end
+    end
+    return added
+end
+
+-- Discovered nodes on a continent with cached world coordinates.
+local taxiWorld = {}
+local function taxiNodes(c)
+    local mine = db.taxiByChar and db.taxiByChar[charKey()]
+    local src = mine and mine[c]
+    if not src then return {} end
+    local cache = taxiWorld[c]
+    local count = 0
+    for _ in pairs(src) do count = count + 1 end
+    if cache and cache.count == count then return cache.list end
+    local list = {}
+    for id, n in pairs(src) do
+        local w = waypointWorldPos({ map = c, x = n.x, y = n.y })
+        if w then list[#list + 1] = { id = id, name = n.name, map = c, x = n.x, y = n.y, wx = w.x, wy = w.y } end
+    end
+    taxiWorld[c] = { count = count, list = list }
+    return list
+end
+
+local function d2(ax, ay, bx, by) return math.sqrt((ax - bx) ^ 2 + (ay - by) ^ 2) end
+
+local FLIGHT_MIN_TRIP = 900     -- yards; shorter trips aren't worth a flight
+local planCache = setmetatable({}, { __mode = "k" })
+
+local function flightPlanFor(wp)
+    if not db or db.flightPlans == false or not wp then return end
+    local c = planCache[wp]
+    if c and GetTime() - c.t < 2 then return c.plan end
+    local plan
+    local pm, ppos, me = playerWorldPos()
+    local dest = waypointWorldPos(wp)
+    if pm and me and dest then
+        local pc, wc = continentOf(pm), continentOf(wp.map)
+        local D = d2(me.x, me.y, dest.x, dest.y)
+        if pc and pc == wc and D >= FLIGHT_MIN_TRIP then
+            local nodes = taxiNodes(pc)
+            if #nodes >= 2 then
+                local best, bestCost
+                for _, a in ipairs(nodes) do
+                    local dMe = d2(me.x, me.y, a.wx, a.wy)
+                    for _, b in ipairs(nodes) do
+                        if a ~= b then
+                            -- walk to a, fly a->b at ~2x ground speed, walk b->destination
+                            local cost = dMe + d2(a.wx, a.wy, b.wx, b.wy) / 2 + d2(b.wx, b.wy, dest.x, dest.y)
+                            if not bestCost or cost < bestCost then best, bestCost = { a, b }, cost end
+                        end
+                    end
+                end
+                if best and bestCost < D * 0.8 then
+                    plan = { from = best[1], to = best[2], toStart = d2(me.x, me.y, best[1].wx, best[1].wy),
+                             final = d2(best[2].wx, best[2].wy, dest.x, dest.y) }
+                end
+            elseif #nodes == 0 then
+                plan = { unknown = true }
+            end
+        end
+    end
+    planCache[wp] = { t = GetTime(), plan = plan }
+    return plan
+end
+
+-- "toStart" (walk to the flight master), "board" (you're there), "flying", "landed" (go direct)
+local function flightPhase(plan)
+    if UnitOnTaxi and UnitOnTaxi("player") then return "flying" end
+    local _, _, me = playerWorldPos()
+    if not me then return "toStart" end
+    if d2(me.x, me.y, plan.to.wx, plan.to.wy) < 60 then return "landed" end
+    if d2(me.x, me.y, plan.from.wx, plan.from.wy) < 60 then return "board" end
+    return "toStart"
+end
+
+-- What the arrow and compass bar should point at right now.
+function FQ_SteerTarget(wp)
+    local plan = flightPlanFor(wp)
+    if not plan or plan.unknown then return wp end
+    local phase = flightPhase(plan)
+    if phase == "landed" then return wp end
+    if phase == "toStart" or phase == "board" then
+        return { map = plan.from.map, x = plan.from.x, y = plan.from.y }, "Flight master: " .. plan.from.name
+    end
+    return { map = plan.to.map, x = plan.to.x, y = plan.to.y }, "Flying to " .. plan.to.name
+end
+
+-- Numbered plan for the hint area, current step highlighted.
+function FQ_FlightText(wp)
+    local plan = flightPlanFor(wp)
+    if not plan then return end
+    if plan.unknown then
+        return "|cff888888Long trip: open a flight master's map once and I can plan flights for you.|r"
+    end
+    local phase = flightPhase(plan)
+    local function step(n, active, text)
+        return (active and "|cff55ff55" or "|cffbbbbbb") .. n .. ". " .. text .. "|r"
+    end
+    local lines = {
+        "|cff66ccffFlight plan|r",
+        step(1, phase == "toStart" or phase == "board",
+            "Fly from " .. plan.from.name .. (phase == "toStart" and (" (" .. fmtYards(plan.toStart) .. " away)") or "")),
+        step(2, phase == "flying", "Fly to " .. plan.to.name),
+        step(3, phase == "landed", "Then " .. fmtYards(plan.final) .. " to your destination"),
+    }
+    return table.concat(lines, "\n")
+end
+
+function handlers.flight()
+    local mine = db.taxiByChar[charKey()]
+    local n = 0
+    for _, nodes in pairs(mine or {}) do for _ in pairs(nodes) do n = n + 1 end end
+    local added = FQ_CaptureTaxi()
+    say(string.format("I know %d of your flight paths%s.", n, added and (added > 0 and (" (+" .. added .. " just now)") or "") or " (couldn't read them out here: open a flight master's map)"))
+end
+
 function handlers.hud(args)
     local c = db.hud
     local cmd, val = args:match("^(%S*)%s*(.-)$")
@@ -2681,6 +2849,7 @@ f:RegisterEvent("QUEST_ACCEPTED")
 f:RegisterEvent("QUEST_COMPLETE")
 f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:RegisterEvent("PLAYER_LEVEL_UP")
+pcall(f.RegisterEvent, f, "TAXIMAP_OPENED")
 for _, ev in ipairs({ "USER_WAYPOINT_UPDATED", "SUPER_TRACKING_CHANGED" }) do
     pcall(f.RegisterEvent, f, ev)   -- not every client has these events
 end
@@ -2695,6 +2864,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
         db.entrances = db.entrances or {}
         db.saved = db.saved or {}
         db.guides = db.guides or {}
+        db.taxiByChar = db.taxiByChar or {}
         db.minimap = db.minimap or { angle = 225, hide = false }
         db.done = db.done or {}
         db.hud = db.hud or {}
@@ -2721,7 +2891,10 @@ f:SetScript("OnEvent", function(_, event, arg1)
         if active then refreshHint() end
     elseif event == "PLAYER_ENTERING_WORLD" then
         scanLog(false)
-        if C_Timer then C_Timer.After(5, FQ_UpdateGuide) end
+        if C_Timer then
+            C_Timer.After(5, FQ_UpdateGuide)
+            C_Timer.After(4, FQ_CaptureTaxi)
+        end
         if not db.seenWizard and C_Timer then
             C_Timer.After(3, function() if not db.seenWizard then FQ_OpenPicker() end end)
         end
@@ -2742,6 +2915,8 @@ f:SetScript("OnEvent", function(_, event, arg1)
         local map, x, y = hereMapPos()
         lastTurnin = GetTitleText()
         recordPoint(lastTurnin, "turnin", UnitName("npc"), map, x, y)
+    elseif event == "TAXIMAP_OPENED" then
+        FQ_CaptureTaxi()
     elseif event == "PLAYER_LEVEL_UP" then
         if C_Timer then C_Timer.After(1.5, FQ_UpdateGuide) end
     elseif event == "USER_WAYPOINT_UPDATED" then
