@@ -1004,6 +1004,21 @@ function FQ_InArea()
     return false
 end
 
+-- The zone planning works on: the one you chose, otherwise the zone you're standing in.
+function FQ_PlanArea()
+    if db.area then return db.area, true end
+    if not (C_Map and C_Map.GetBestMapForUnit and C_Map.GetMapInfo) then return end
+    local m, guard = C_Map.GetBestMapForUnit("player"), 0
+    while m and guard < 6 do
+        local info = C_Map.GetMapInfo(m)
+        if not info then return end
+        for _, z in ipairs(ZONES) do
+            if info.name and z[1]:lower() == info.name:lower() then return z[1], false end
+        end
+        m, guard = info.parentMapID, guard + 1
+    end
+end
+
 -- Entrance: the spot you saved, else the busiest learned quest-giver hub in the zone.
 local function areaEntrance()
     local area = db.area
@@ -1259,9 +1274,10 @@ local NEAR_PICKUP = 150   -- yards: pickups this close to you are taken before a
 local function effectiveStops()
     local out = {}
     for _, w in ipairs(db.stops) do out[#out + 1] = w end
-    if db.area then
+    local area, chosen = FQ_PlanArea()
+    if area then
         local lvl = planLevel()
-        local ent = areaEntrance()
+        local ent = chosen and areaEntrance()
         -- Only send you to the area's hub when you're not in the area yet. Inside a big zone
         -- (Stranglethorn, Barrens...) the nearest quest givers beat walking to a far hub.
         if ent and not FQ_InArea() then out[#out + 1] = ent end
@@ -1270,7 +1286,7 @@ local function effectiveStops()
         local cands = {}
         local pm, ppos = playerWorldPos()
         local me = pm and { map = pm, x = ppos.x, y = ppos.y }
-        local qc = FQ_QuestieAvailable and FQ_QuestieAvailable(db.area, lvl)
+        local qc = FQ_QuestieAvailable and FQ_QuestieAvailable(area, lvl)
         if qc and #qc > 0 then
             for _, c in ipairs(qc) do
                 if not db.done[c.name] and not manualHas(c.name, 1) and not questState(c.name) then
@@ -1279,7 +1295,7 @@ local function effectiveStops()
             end
         else
             for title, L in pairs(db.learned) do
-                if L.zone == db.area and L.pickup and not questState(title) and not db.done[title]
+                if L.zone == area and L.pickup and not questState(title) and not db.done[title]
                    and not manualHas(title, 1) and (not L.level or (L.level >= lvl - 6 and L.level <= lvl + (db.allowHigh and 4 or 1))) then
                     local d = me and legYards(L.pickup, me) or 1e9
                     cands[#cands + 1] = { title = title, pt = L.pickup, npc = L.pickup.npc, d = d or 1e9, level = L.level }
@@ -2050,9 +2066,12 @@ local function guideUpdate()
     if not step then
         if not db.area then
             local gs = FQ_GuideStatus and FQ_GuideStatus()
-            guide.emptyText:SetText((gs and (gs .. "\n\n") or "") .. "Welcome! Tell me where you want to quest, or follow a leveling guide, and I'll guide you step by step.")
-            setupEmpty(guide.empty1, "Choose where to quest", function() FQ_OpenPicker() end)
-            setupEmpty(guide.empty2, "Follow a leveling guide", function() FQ_ToggleGuides() end)
+            guide.emptyText:SetText((gs and (gs .. "\n\n") or "") .. "Welcome! I'll plan quests around where you are standing, or pick a zone yourself (Choose where to quest). Guides are under Guides.")
+            setupEmpty(guide.empty1, "Plan quests around me", function()
+                local ok, info = FQ_Replan(true)
+                if not ok then say(info) end
+            end)
+            setupEmpty(guide.empty2, "Choose where to quest", function() FQ_OpenPicker() end)
         else
             local ent = areaEntrance()
             local gs = FQ_GuideStatus and FQ_GuideStatus()
