@@ -1798,6 +1798,7 @@ questieStatus:SetPoint("TOPLEFT", 26, oy)
 refreshers[#refreshers + 1] = function() questieStatus:SetText("Questie data: " .. FQ_QuestieStatus()) end
 oy = oy - 18
 optCheck("Use Questie's quest data when it's installed", function() return db.useQuestie ~= false end, function(v) db.useQuestie = v end)
+optCheck("Leveling path switches my area automatically", function() return db.pathAutoSwitch == true end, function(v) db.pathAutoSwitch = v end)
 optCheck("Plan flights for long trips", function() return db.flightPlans ~= false end, function(v) db.flightPlans = v end)
 optCheck("Add stops from learned quest data", function() return db.autoStops ~= false end, function(v) db.autoStops = v end)
 optSlider("Nearby-stop hint radius", 50, 400, 10, function() return db.nearby or NEARBY_YARDS end, function(v) db.nearby = v end, yd)
@@ -2547,8 +2548,19 @@ function FQ_UpdateGuide(force)
         return
     end
     if ag.step == i and not force then return end
+    local firstStart = (ag.step == nil)
     ag.step = i
     local zone = st[1] == "RACIAL" and racialZone() or st[1]
+    -- Zones are the player's choice. Starting a path picks its current zone once; when you
+    -- level into the next one it only suggests it, unless "switch automatically" is on.
+    if not (force or firstStart) and not db.pathAutoSwitch then
+        if zone ~= db.area then
+            local hub = hubFor(zone)
+            say(string.format("Guide suggests |cff66ccff%s|r for your level%s. Use Choose area to switch (or turn on automatic switching in Settings).",
+                zone, hub and (" (main town: " .. hub .. ")") or ""))
+        end
+        return
+    end
     db.area = zone
     db.seenWizard = true
     FQ_Replan(true)
@@ -2754,7 +2766,7 @@ dgTitle:SetPoint("TOPLEFT", 14, -14)
 dgTitle:SetText("Optional dungeons")
 local dgNote = mkText(dgp, "GameFontDisableSmall", 370)
 dgNote:SetPoint("TOPLEFT", 14, -40)
-dgNote:SetText("Green = right for your level. Go sets the nearest questing area; the entrance is not marked, so use the note.")
+dgNote:SetText("Green = right for your level. The entrance is not marked, so use the note. Go shows the details in chat (it never changes your area).")
 local dgRows = {}
 for i = 1, #DUNGEONS do
     local y = -76 - (i - 1) * 40
@@ -2765,7 +2777,7 @@ for i = 1, #DUNGEONS do
     r.info = mkText(dgp, "GameFontDisableSmall", 290)
     r.info:SetPoint("TOPLEFT", 16, y - 14)
     r.info:SetMaxLines(2)
-    r.go = mkButton(dgp, "Go", 50)
+    r.go = mkButton(dgp, "Info", 50)
     r.go:SetPoint("TOPRIGHT", -16, y - 4)
     dgRows[i] = r
 end
@@ -2781,9 +2793,7 @@ local function refreshDungeons()
             r.info:SetText(d[6])
             r.name:Show(); r.info:Show(); r.go:Show()
             r.go:SetScript("OnClick", function()
-                if d[5] then db.area = d[5] end
-                say(string.format("%s (%d-%d): %s%s", d[1], d[2], d[3], d[6], d[5] and (" Area set to " .. d[5] .. ".") or ""))
-                if FQ_Replan then FQ_Replan() end
+                say(string.format("%s (%d-%d): %s%s", d[1], d[2], d[3], d[6], d[5] and (" Nearest questing zone: " .. d[5] .. " (use Choose area if you want it).") or ""))
             end)
         end
     end
