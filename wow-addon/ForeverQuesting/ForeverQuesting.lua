@@ -1274,8 +1274,10 @@ local NEAR_PICKUP = 150   -- yards: pickups this close to you are taken before a
 local function effectiveStops()
     local out = {}
     for _, w in ipairs(db.stops) do out[#out + 1] = w end
+    -- New pickups are suggested only for a zone the player chose. Otherwise the route is
+    -- built from the quest log alone, ordered from where the player stands.
     local area, chosen = FQ_PlanArea()
-    if area then
+    if area and chosen then
         local lvl = planLevel()
         local ent = chosen and areaEntrance()
         -- Only send you to the area's hub when you're not in the area yet. Inside a big zone
@@ -2066,8 +2068,8 @@ local function guideUpdate()
     if not step then
         if not db.area then
             local gs = FQ_GuideStatus and FQ_GuideStatus()
-            guide.emptyText:SetText((gs and (gs .. "\n\n") or "") .. "Welcome! I'll plan quests around where you are standing, or pick a zone yourself (Choose where to quest). Guides are under Guides.")
-            setupEmpty(guide.empty1, "Plan quests around me", function()
+            guide.emptyText:SetText((gs and (gs .. "\n\n") or "") .. "Welcome! I'll order the quests in your log starting from where you are standing. To get new quests suggested, pick a zone (Choose where to quest). Guides are under Guides.")
+            setupEmpty(guide.empty1, "Plan my quest log", function()
                 local ok, info = FQ_Replan(true)
                 if not ok then say(info) end
             end)
