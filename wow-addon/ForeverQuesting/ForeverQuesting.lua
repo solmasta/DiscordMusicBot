@@ -74,6 +74,7 @@ local function playerWorldPos()
 end
 
 local function waypointWorldPos(wp)
+    if wp.wx then return { x = wp.wx, y = wp.wy }, wp.instance end   -- a steering point already in world coords
     local instance, world = C_Map.GetWorldPosFromMapPos(wp.map, CreateVector2D(wp.x, wp.y))
     return world, instance
 end
@@ -289,6 +290,8 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     end
     local target, legLabel = active, nil
     if FQ_SteerTarget then target, legLabel = FQ_SteerTarget(active) end
+    -- On the ground: steer round water and mountains along ground you've travelled before.
+    if target == active and FQ_TrailSteer then target = FQ_TrailSteer(active) or active end
     local yards, bearing, why = vectorToWaypoint(target)
     if not yards then
         self.title:SetText(legLabel or active.title or "Waypoint")
@@ -305,7 +308,9 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     self.tex:SetVertexColor(aligned and 0.3 or 1, 1, aligned and 0.5 or 1)
     updateBar(rel, yards)
     self.title:SetText(legLabel or active.title or "Waypoint")
-    self.dist:SetText(string.format("%d yd", yards))
+    local shownYards = yards
+    if target ~= active and not legLabel then shownYards = (vectorToWaypoint(active)) or yards end
+    self.dist:SetText(string.format("%d yd", shownYards))
     local realYards = (target == active) and yards or (vectorToWaypoint(active))
     if realYards and realYards <= (db.arrive or ARRIVE_YARDS) then
         local questStep = routeIndex > 0 and active.key and not active.entrance
@@ -1846,6 +1851,7 @@ refreshers[#refreshers + 1] = function() questieStatus:SetText("Questie data: " 
 oy = oy - 18
 optCheck("Use Questie's quest data when it's installed", function() return db.useQuestie ~= false end, function(v) db.useQuestie = v end)
 optCheck("Leveling path switches my area automatically", function() return db.pathAutoSwitch == true end, function(v) db.pathAutoSwitch = v end)
+optCheck("Steer round water and mountains along ground I have travelled", function() return db.trailRoute ~= false end, function(v) db.trailRoute = v end)
 optCheck("Plan flights for long trips", function() return db.flightPlans ~= false end, function(v) db.flightPlans = v end)
 optCheck("Add stops from learned quest data", function() return db.autoStops ~= false end, function(v) db.autoStops = v end)
 optSlider("Nearby-stop hint radius", 50, 400, 10, function() return db.nearby or NEARBY_YARDS end, function(v) db.nearby = v end, yd)
@@ -3354,6 +3360,236 @@ SlashCmdList.FOREVERQUESTING = function(msg)
     if cmd == "" then FQ_ToggleGuide() return end
     local fn = handlers[cmd]
     if fn then fn(rest) else usage() end
+end
+
+---------------------------------------------------------------------------
+-- Getting round obstacles: the game gives addons no terrain data, so the addon learns
+-- the ground you've actually travelled (a coarse trail grid, shared by all your
+-- characters). When the straight line is a big detour compared with a trail you've
+-- walked, the arrow follows the trail. Where you've never been, it points straight.
+---------------------------------------------------------------------------
+do
+    local CELL, OFF, SPAN, MAX_CELLS = 30, 4096, 8192, 60000
+    local function cellOf(x, y) return math.floor(x / CELL), math.floor(y / CELL) end
+    local function keyOf(ix, iy) return (ix + OFF) * SPAN + (iy + OFF) end
+    local function unkey(k) local ix = math.floor(k / SPAN); return ix - OFF, k - ix * SPAN - OFF end
+    local function mark(set, ix, iy)
+        local k = keyOf(ix, iy)
+        if not set[k] and (db.trailCount or 0) < MAX_CELLS then
+            set[k] = true
+            db.trailCount = (db.trailCount or 0) + 1
+        end
+    end
+
+    local last, acc = nil, 0
+    local rec = CreateFrame("Frame")
+    rec:SetScript("OnUpdate", function(_, el)
+        acc = acc + el
+        if acc < 1 or not db or db.trailRoute == false then return end
+        acc = 0
+        if UnitOnTaxi and UnitOnTaxi("player") then last = nil return end
+        local _, _, me, inst = playerWorldPos()
+        if not me or not inst then last = nil return end
+        db.trail = db.trail or {}
+        local set = db.trail[inst]
+        if not set then set = {}; db.trail[inst] = set end
+        if last and last.inst == inst then
+            local d = math.sqrt((me.x - last.x) ^ 2 + (me.y - last.y) ^ 2)
+            if d < 120 then
+                local steps = math.ceil(d / (CELL / 2))
+                for i = 1, steps - 1 do
+                    mark(set, cellOf(last.x + (me.x - last.x) * i / steps, last.y + (me.y - last.y) * i / steps))
+                end
+            end
+        end
+        mark(set, cellOf(me.x, me.y))
+        last = { x = me.x, y = me.y, inst = inst }
+    end)
+
+    local function nearestCell(set, ix, iy, maxR)
+        if set[keyOf(ix, iy)] then return ix, iy end
+        for r = 1, maxR do
+            local best, bx, by
+            for dx = -r, r do
+                for dy = -r, r do
+                    if math.max(math.abs(dx), math.abs(dy)) == r and set[keyOf(ix + dx, iy + dy)] then
+                        local d = dx * dx + dy * dy
+                        if not best or d < best then best, bx, by = d, ix + dx, iy + dy end
+                    end
+                end
+            end
+            if best then return bx, by end
+        end
+    end
+
+    -- A* over visited cells; returns a list of cell keys from start to target, or nil.
+    local function astar(set, sx, sy, tx, ty)
+        local g, came, closed = {}, {}, {}
+        local heap, n = {}, 0
+        local function push(k, f)
+            n = n + 1; heap[n] = { k, f }
+            local i = n
+            while i > 1 do
+                local p = math.floor(i / 2)
+                if heap[p][2] <= heap[i][2] then break end
+                heap[p], heap[i] = heap[i], heap[p]; i = p
+            end
+        end
+        local function pop()
+            local top = heap[1]
+            heap[1] = heap[n]; heap[n] = nil; n = n - 1
+            local i = 1
+            while true do
+                local l, r, m = i * 2, i * 2 + 1, i
+                if l <= n and heap[l][2] < heap[m][2] then m = l end
+                if r <= n and heap[r][2] < heap[m][2] then m = r end
+                if m == i then break end
+                heap[m], heap[i] = heap[i], heap[m]; i = m
+            end
+            return top
+        end
+        local sk, tk = keyOf(sx, sy), keyOf(tx, ty)
+        g[sk] = 0
+        push(sk, math.sqrt((sx - tx) ^ 2 + (sy - ty) ^ 2))
+        local expanded = 0
+        while n > 0 and expanded < 5000 do
+            local cur = pop()[1]
+            if cur == tk then
+                local path, k = {}, cur
+                while k do table.insert(path, 1, k); k = came[k] end
+                return path
+            end
+            if not closed[cur] then
+                closed[cur] = true
+                expanded = expanded + 1
+                local cx, cy = unkey(cur)
+                for dx = -1, 1 do
+                    for dy = -1, 1 do
+                        if dx ~= 0 or dy ~= 0 then
+                            local nx, ny = cx + dx, cy + dy
+                            local nk = keyOf(nx, ny)
+                            if set[nk] and not closed[nk] then
+                                local ng = g[cur] + ((dx ~= 0 and dy ~= 0) and 1.414 or 1)
+                                if not g[nk] or ng < g[nk] then
+                                    g[nk], came[nk] = ng, cur
+                                    push(nk, ng + math.sqrt((nx - tx) ^ 2 + (ny - ty) ^ 2))
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    local cache = {}
+    function FQ_TrailSteer(wp)
+        if not db or db.trailRoute == false or not wp or wp.wx then return end
+        if UnitOnTaxi and UnitOnTaxi("player") then return end
+        local now = GetTime()
+        if cache.wp == wp and now - cache.t < 1.5 then return cache.pt end
+        cache.wp, cache.t, cache.pt = wp, now, nil
+        local _, _, me, inst = playerWorldPos()
+        local dest, dinst = waypointWorldPos(wp)
+        if not (me and inst and dest and dinst == inst) then return end
+        local D = math.sqrt((me.x - dest.x) ^ 2 + (me.y - dest.y) ^ 2)
+        if D < 200 then return end
+        local set = db.trail and db.trail[inst]
+        if not set then return end
+        local ax, ay = cellOf(me.x, me.y)
+        local bx, by = cellOf(dest.x, dest.y)
+        local sx, sy = nearestCell(set, ax, ay, 4)
+        local tx, ty = nearestCell(set, bx, by, 4)
+        if not (sx and tx) then return end
+        local path = astar(set, sx, sy, tx, ty)
+        if not path or #path < 2 then return end
+        if (#path - 1) * CELL < D * 1.25 then return end   -- the straight line is fine
+        -- aim at a cell about 80 yards along the trail
+        local pick
+        for i = 2, #path do
+            local cx, cy = unkey(path[i])
+            local wx, wy = (cx + 0.5) * CELL, (cy + 0.5) * CELL
+            pick = { wx = wx, wy = wy }
+            if math.sqrt((wx - me.x) ^ 2 + (wy - me.y) ^ 2) >= 80 then break end
+        end
+        pick.instance, pick.map, pick.x, pick.y = inst, wp.map, wp.x, wp.y
+        cache.pt = pick
+        return pick
+    end
+end
+
+---------------------------------------------------------------------------
+-- Route markers on the world map (including dungeon maps): numbered pins for the
+-- steps of your route that are on the map you're looking at.
+---------------------------------------------------------------------------
+do
+    local pins, acc = {}, 0
+    local STAGE_COLOR = { [1] = { 1, 0.85, 0.1 }, [2] = { 0.3, 0.6, 1 }, [3] = { 0.3, 1, 0.4 } }
+    local function canvas()
+        if not WorldMapFrame then return end
+        return (WorldMapFrame.GetCanvas and WorldMapFrame:GetCanvas())
+            or (WorldMapFrame.ScrollContainer and WorldMapFrame.ScrollContainer.Child)
+    end
+    local function pin(cv, i)
+        local p = pins[i]
+        if not p then
+            p = CreateFrame("Frame", nil, cv)
+            p:SetFrameLevel(cv:GetFrameLevel() + 60)
+            p.bg = p:CreateTexture(nil, "ARTWORK")
+            p.bg:SetAllPoints()
+            p.bg:SetTexture("Interface\\Buttons\\WHITE8X8")
+            p.txt = p:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+            p.txt:SetPoint("CENTER")
+            p:EnableMouse(true)
+            p:SetScript("OnEnter", function(self)
+                GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                GameTooltip:SetText(self.tip or "", 1, 1, 1)
+                GameTooltip:Show()
+            end)
+            p:SetScript("OnLeave", function() GameTooltip:Hide() end)
+            pins[i] = p
+        end
+        if p:GetParent() ~= cv then p:SetParent(cv) end
+        return p
+    end
+    local function update()
+        local cv = canvas()
+        if not (db and cv and WorldMapFrame:IsShown() and WorldMapFrame.GetMapID) then return end
+        local mapID = WorldMapFrame:GetMapID()
+        local w, h = cv:GetWidth(), cv:GetHeight()
+        local scale = 1 / math.max(cv:GetScale() or 1, 0.1)
+        local n = 0
+        local route = db.route or {}
+        local from = math.max(routeIndex, 1)
+        local function put(label, st, current)
+            if st.map ~= mapID or not st.x then return end
+            n = n + 1
+            local p = pin(cv, n)
+            local size = current and 26 or 18
+            p:SetSize(size, size)
+            p:SetScale(scale)
+            p:ClearAllPoints()
+            p:SetPoint("CENTER", cv, "TOPLEFT", st.x * w, -st.y * h)
+            local c = STAGE_COLOR[st.stage or 2] or STAGE_COLOR[2]
+            p.bg:SetVertexColor(c[1], c[2], c[3], current and 1 or 0.8)
+            p.txt:SetText(label)
+            p.tip = (st.title or st.key or "Waypoint")
+            p:Show()
+        end
+        if #route > 0 then
+            for i = from, #route do put(tostring(i), route[i], i == routeIndex) end
+        elseif active then
+            put("*", active, true)
+        end
+        for i = n + 1, #pins do pins[i]:Hide() end
+    end
+    local f2 = CreateFrame("Frame")
+    f2:SetScript("OnUpdate", function(_, el)
+        acc = acc + el
+        if acc < 0.5 then return end
+        acc = 0
+        if WorldMapFrame and WorldMapFrame:IsShown() then pcall(update) end
+    end)
 end
 
 ---------------------------------------------------------------------------

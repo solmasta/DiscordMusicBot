@@ -22,3 +22,8 @@ objective text. No Questie data is copied into this addon. Check with `/fq quest
 ## Optional dungeons
 
 Guides window > "Dungeons...": Forever's new dungeons (Hall of Thanes, Ruins of Lordaeron, Excavation Site, City of Dalaran, The Drowned City, Krol'dok Stronghold, Alcaz Prison, Blackmaw Hold, Shaper's Terrace) with level ranges and where to find them. Entrance coordinates are not bundled; "Info" prints the details; "Quests" plans that dungeon's quests (Questie or quests you learned there); "Map" opens the game's own map of it. The panel also shows your live position.
+
+## Map markers and going round obstacles
+
+- Open the world map (or a dungeon map) and your route steps on that map show as numbered pins (yellow pickup, blue objective, green turn-in; the current step is larger).
+- The game gives addons no terrain data, so the arrow cannot know where mountains or water are. Instead the addon remembers the ground you have actually travelled (account-wide). When the straight line is a big detour compared with a trail you've walked, the arrow follows the trail. Where you have not been, it points straight. Toggle in Settings.
