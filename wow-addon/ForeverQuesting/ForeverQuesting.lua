@@ -2413,16 +2413,25 @@ function handlers.waypoints() FQ_ToggleWaypoints() end
 --    imported as text. The addon follows them and ticks steps off.
 ---------------------------------------------------------------------------
 -- { zone, "until level", ... }  zone "RACIAL" = your race's starting zone
+-- Order follows the wowforeverleveling.com Forever guides (fan-made; zones above 30 were
+-- untested at the time, so treat as a good plan rather than gospel). Revisits are folded in.
 local PATH_A = {
-    { "RACIAL", 10 }, { "Westfall", 14 }, { "Loch Modan", 18 }, { "Redridge Mountains", 22 },
-    { "Duskwood", 26 }, { "Wetlands", 29 }, { "Hillsbrad Foothills", 32 }, { "Arathi Highlands", 36 },
-    { "Stranglethorn Vale", 44 }, { "The Hinterlands", 48 }, { "Un'Goro Crater", 52 },
-    { "Western Plaguelands", 56 }, { "Eastern Plaguelands", 60 },
+    { "RACIAL", 10 }, { "Loch Modan", 12 }, { "Westfall", 14 }, { "Darkshore", 18 },
+    { "Redridge Mountains", 21 }, { "Ashenvale", 24 }, { "Wetlands", 27 }, { "Duskwood", 29 },
+    { "Hillsbrad Foothills", 31 }, { "Thousand Needles", 34 }, { "Desolace", 36 },
+    { "Stranglethorn Vale", 38 }, { "Swamp of Sorrows", 39 }, { "Arathi Highlands", 40 },
+    { "Dustwallow Marsh", 41 }, { "Badlands", 43 }, { "Riverglades", 45 }, { "Tanaris", 46 },
+    { "Feralas", 48 }, { "The Hinterlands", 50 }, { "Searing Gorge", 51 }, { "Blasted Lands", 52 },
+    { "Felwood", 53 }, { "Azshara", 54 }, { "Un'Goro Crater", 55 }, { "Winterspring", 56 },
+    { "Burning Steppes", 57 }, { "Western Plaguelands", 58 }, { "Silithus", 59 }, { "Mount Hyjal", 60 },
 }
 local PATH_H = {
-    { "RACIAL", 10 }, { "The Barrens", 20 }, { "Stonetalon Mountains", 24 }, { "Ashenvale", 28 },
-    { "Thousand Needles", 32 }, { "Desolace", 36 }, { "Stranglethorn Vale", 42 }, { "Tanaris", 46 },
-    { "Feralas", 50 }, { "Un'Goro Crater", 53 }, { "Felwood", 56 }, { "Winterspring", 60 },
+    { "RACIAL", 10 }, { "Silverpine Forest", 14 }, { "The Barrens", 20 }, { "Hillsbrad Foothills", 24 },
+    { "Ashenvale", 28 }, { "Thousand Needles", 32 }, { "Desolace", 36 }, { "Stranglethorn Vale", 38 },
+    { "Dustwallow Marsh", 39 }, { "Arathi Highlands", 40 }, { "Badlands", 41 }, { "Swamp of Sorrows", 42 },
+    { "Riverglades", 45 }, { "Tanaris", 46 }, { "Feralas", 48 }, { "The Hinterlands", 50 },
+    { "Blasted Lands", 51 }, { "Searing Gorge", 52 }, { "Azshara", 54 }, { "Felwood", 55 },
+    { "Un'Goro Crater", 56 }, { "Eastern Plaguelands", 57 }, { "Silithus", 58 }, { "Mount Hyjal", 60 },
 }
 local PATH_OUTLAND = {
     { "Hellfire Peninsula", 61 }, { "Zangarmarsh", 63 }, { "Terokkar Forest", 65 }, { "Nagrand", 67 },
@@ -2454,12 +2463,12 @@ local HUB = {
 local HUB_A = {
     ["Hillsbrad Foothills"] = "Southshore", ["Ashenvale"] = "Astranaar", ["Arathi Highlands"] = "Refuge Pointe",
     ["The Hinterlands"] = "Aerie Peak", ["Desolace"] = "Nijel's Point", ["Dustwallow Marsh"] = "Theramore Isle",
-    ["Feralas"] = "Feathermoon Stronghold",
+    ["Feralas"] = "Feathermoon Stronghold", ["Riverglades"] = "Farholde Keep",
 }
 local HUB_H = {
     ["Hillsbrad Foothills"] = "Tarren Mill", ["Ashenvale"] = "Splintertree Post", ["Arathi Highlands"] = "Hammerfall",
     ["The Hinterlands"] = "Revantusk Village", ["Desolace"] = "Shadowprey Village", ["Dustwallow Marsh"] = "Brackenwall Village",
-    ["Feralas"] = "Camp Mojache",
+    ["Feralas"] = "Camp Mojache", ["Riverglades"] = "Rog'mar",
 }
 
 local function myFaction()
