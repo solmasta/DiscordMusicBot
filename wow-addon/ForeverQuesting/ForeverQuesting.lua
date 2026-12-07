@@ -938,24 +938,29 @@ end
 
 ---------------------------------------------------------------------------
 -- Areas: pick where to quest for your level
--- Level ranges are approximate and differ a little between client versions.
+-- Starting levels follow the Warcraft Tavern "WoW Forever" zone table; the top of each
+-- range is approximate. Zephras Isle, Riverglades, Shen'dralas and Mount Hyjal are Forever
+-- additions (faction/hub not confirmed, so shown for both).
 -- faction: "A" Alliance, "H" Horde, nil both.
 ---------------------------------------------------------------------------
 local ZONES = {
     { "Elwynn Forest", 1, 10, "A" }, { "Dun Morogh", 1, 10, "A" }, { "Teldrassil", 1, 10, "A" },
+    { "Zephras Isle", 1, 10 },
     { "Durotar", 1, 10, "H" }, { "Mulgore", 1, 10, "H" }, { "Tirisfal Glades", 1, 10, "H" },
     { "Darkshore", 10, 20, "A" }, { "Loch Modan", 10, 20, "A" }, { "Westfall", 10, 20, "A" },
     { "Silverpine Forest", 10, 20, "H" }, { "The Barrens", 10, 25 },
     { "Redridge Mountains", 15, 25, "A" }, { "Stonetalon Mountains", 15, 27 },
-    { "Duskwood", 18, 30, "A" }, { "Ashenvale", 18, 30 }, { "Hillsbrad Foothills", 20, 30 },
+    { "Ashenvale", 18, 30 }, { "Duskwood", 20, 30, "A" }, { "Hillsbrad Foothills", 20, 30 },
     { "Wetlands", 20, 30, "A" }, { "Thousand Needles", 25, 35 },
     { "Arathi Highlands", 30, 40 }, { "Alterac Mountains", 30, 40 }, { "Desolace", 30, 40 },
     { "Stranglethorn Vale", 30, 45 }, { "Dustwallow Marsh", 35, 45 }, { "Badlands", 35, 45 },
-    { "Swamp of Sorrows", 35, 45 }, { "The Hinterlands", 40, 50 }, { "Feralas", 40, 50 },
-    { "Tanaris", 40, 50 }, { "Searing Gorge", 43, 50 }, { "Azshara", 45, 55 },
-    { "Blasted Lands", 45, 55 }, { "Un'Goro Crater", 48, 55 }, { "Felwood", 48, 55 },
-    { "Burning Steppes", 50, 58 }, { "Western Plaguelands", 51, 58 },
+    { "Swamp of Sorrows", 35, 45 }, { "Feralas", 35, 50 }, { "Riverglades", 35, 45 },
+    { "The Hinterlands", 40, 50 }, { "Tanaris", 40, 50 }, { "Shen'dralas", 40, 50 },
+    { "Searing Gorge", 43, 50 }, { "Azshara", 45, 55 }, { "Felwood", 45, 55 },
+    { "Blasted Lands", 45, 55 }, { "Un'Goro Crater", 48, 55 },
+    { "Burning Steppes", 50, 58 }, { "Western Plaguelands", 50, 58 },
     { "Eastern Plaguelands", 53, 60 }, { "Winterspring", 53, 60 }, { "Silithus", 55, 60 },
+    { "Deadwind Pass", 55, 60 }, { "Mount Hyjal", 60, 65 },
     { "Hellfire Peninsula", 58, 63 }, { "Zangarmarsh", 60, 64 }, { "Terokkar Forest", 62, 65 },
     { "Nagrand", 64, 67 }, { "Blade's Edge Mountains", 65, 68 }, { "Netherstorm", 67, 70 },
     { "Shadowmoon Valley", 67, 70 },
