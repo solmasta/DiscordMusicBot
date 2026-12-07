@@ -2867,7 +2867,9 @@ local function continentOf(map)
     end
 end
 
--- Remember the discovered flight paths of the continent you're on.
+-- Remember the flight paths you've discovered, and which ones you can fly to from each
+-- flight master. Only read while a flight master's map is open: that's the one moment the
+-- game tells us truthfully which nodes are discovered and connected (state "Reachable").
 function FQ_CaptureTaxi()
     if not (db and C_TaxiMap and C_TaxiMap.GetAllTaxiNodes and C_Map) then return end
     local map = C_Map.GetBestMapForUnit("player")
@@ -2875,17 +2877,38 @@ function FQ_CaptureTaxi()
     if not c then return end
     local ok, nodes = pcall(C_TaxiMap.GetAllTaxiNodes, c)
     if not ok or type(nodes) ~= "table" then return end
-    local unreachable = (Enum and Enum.FlightPathState and Enum.FlightPathState.Unreachable) or 2
-    local mine = db.taxiByChar[charKey()]
-    if not mine then mine = {}; db.taxiByChar[charKey()] = mine end
-    mine[c] = mine[c] or {}
+    local FS = (Enum and Enum.FlightPathState) or {}
+    local CURRENT, REACHABLE = FS.Current or 0, FS.Reachable or 1
+    local here
+    for _, n in ipairs(nodes) do if n.state == CURRENT then here = n end end
+    if not here then return end   -- map not open at a flight master: states can't be trusted
+    local fac = UnitFactionGroup and UnitFactionGroup("player")
+    local FF = (Enum and Enum.FlightPathFaction) or {}
+    local function mine(n)   -- skip the other faction's nodes
+        if not n.faction or n.faction == (FF.Neutral or 0) then return true end
+        return (fac == "Horde" and n.faction == (FF.Horde or 1)) or (fac == "Alliance" and n.faction == (FF.Alliance or 2))
+    end
+    local key = charKey()
+    db.taxiByChar[key] = db.taxiByChar[key] or {}
+    db.taxiReach[key] = db.taxiReach[key] or {}
+    local known, reach = db.taxiByChar[key], db.taxiReach[key]
+    known[c], reach[c] = known[c] or {}, reach[c] or {}
     local added = 0
-    for _, n in ipairs(nodes) do
-        if n.nodeID and n.name and n.position and n.state ~= unreachable and not mine[c][n.nodeID] then
-            mine[c][n.nodeID] = { name = n.name, x = n.position.x, y = n.position.y }
+    local function remember(n)
+        if n.nodeID and n.name and n.position and not known[c][n.nodeID] then
+            known[c][n.nodeID] = { name = n.name, x = n.position.x, y = n.position.y }
             added = added + 1
         end
     end
+    remember(here)
+    local list = {}
+    for _, n in ipairs(nodes) do
+        if n.state == REACHABLE and n.nodeID and mine(n) then
+            remember(n)
+            list[n.nodeID] = true
+        end
+    end
+    reach[c][here.nodeID] = list
     return added
 end
 
@@ -2913,8 +2936,12 @@ local function d2(ax, ay, bx, by) return math.sqrt((ax - bx) ^ 2 + (ay - by) ^ 2
 local FLIGHT_MIN_TRIP = 900     -- yards; shorter trips aren't worth a flight
 local planCache = setmetatable({}, { __mode = "k" })
 
+local committed   -- { wp =, plan = }: the plan in use; never re-planned in mid-air
 local function flightPlanFor(wp)
     if not db or db.flightPlans == false or not wp then return end
+    if UnitOnTaxi and UnitOnTaxi("player") then
+        return committed and committed.wp == wp and committed.plan or nil
+    end
     local c = planCache[wp]
     if c and GetTime() - c.t < 2 then return c.plan end
     local plan
@@ -2925,21 +2952,33 @@ local function flightPlanFor(wp)
         local D = d2(me.x, me.y, dest.x, dest.y)
         if pc and pc == wc and D >= FLIGHT_MIN_TRIP then
             local nodes = taxiNodes(pc)
+            local reach = db.taxiReach and db.taxiReach[charKey()] and db.taxiReach[charKey()][pc] or {}
             if #nodes >= 2 then
+                local byId = {}
+                for _, n in ipairs(nodes) do byId[n.id] = n end
+                -- Riders (level 40+) cover ground faster, so flying has to beat that.
+                local walk = ((UnitLevel("player") or 1) >= 40) and 0.65 or 1
+                local OVERHEAD = 250   -- talking to the flight master, loading, landing
                 local best, bestCost
                 for _, a in ipairs(nodes) do
-                    local dMe = d2(me.x, me.y, a.wx, a.wy)
-                    for _, b in ipairs(nodes) do
-                        if a ~= b then
-                            -- walk to a, fly a->b at ~2x ground speed, walk b->destination
-                            local cost = dMe + d2(a.wx, a.wy, b.wx, b.wy) / 2 + d2(b.wx, b.wy, dest.x, dest.y)
-                            if not bestCost or cost < bestCost then best, bestCost = { a, b }, cost end
+                    local links = reach[a.id]     -- only flights I have actually seen offered from a
+                    if links then
+                        local dMe = d2(me.x, me.y, a.wx, a.wy) * walk
+                        for id in pairs(links) do
+                            local b = byId[id]
+                            if b and b ~= a then
+                                -- walk to a, fly a->b at ~2x ground speed, ride/walk b->destination
+                                local cost = dMe + OVERHEAD + d2(a.wx, a.wy, b.wx, b.wy) / 2
+                                    + d2(b.wx, b.wy, dest.x, dest.y) * walk
+                                if not bestCost or cost < bestCost then best, bestCost = { a, b }, cost end
+                            end
                         end
                     end
                 end
-                if best and bestCost < D * 0.8 then
+                if best and bestCost < D * walk * 0.8 then
                     plan = { from = best[1], to = best[2], toStart = d2(me.x, me.y, best[1].wx, best[1].wy),
                              final = d2(best[2].wx, best[2].wy, dest.x, dest.y) }
+                    committed = { wp = wp, plan = plan }
                 end
             elseif #nodes == 0 then
                 plan = { unknown = true }
@@ -2986,8 +3025,9 @@ function FQ_FlightText(wp)
     local lines = {
         "|cff66ccffFlight plan|r",
         step(1, phase == "toStart" or phase == "board",
-            "Fly from " .. plan.from.name .. (phase == "toStart" and (" (" .. fmtYards(plan.toStart) .. " away)") or "")),
-        step(2, phase == "flying", "Fly to " .. plan.to.name),
+            "Go to the flight master at " .. plan.from.name .. (phase == "toStart" and (" (" .. fmtYards(plan.toStart) .. " away)") or "")
+            .. ", then pick " .. plan.to.name .. " on the flight map"),
+        step(2, phase == "flying", "Fly to " .. plan.to.name .. " (sit back, the game flies you)"),
         step(3, phase == "landed", "Then " .. fmtYards(plan.final) .. " to your destination"),
     }
     return table.concat(lines, "\n")
@@ -2998,7 +3038,7 @@ function handlers.flight()
     local n = 0
     for _, nodes in pairs(mine or {}) do for _ in pairs(nodes) do n = n + 1 end end
     local added = FQ_CaptureTaxi()
-    say(string.format("I know %d of your flight paths%s.", n, added and (added > 0 and (" (+" .. added .. " just now)") or "") or " (couldn't read them out here: open a flight master's map)"))
+    say(string.format("I know %d of your flight paths%s.", n, added and (added > 0 and (" (+" .. added .. " just now)") or "") or " (I can only learn new ones while a flight master's map is open, so talk to a flight master)"))
 end
 
 ---------------------------------------------------------------------------
@@ -3170,6 +3210,10 @@ f:SetScript("OnEvent", function(_, event, arg1)
         db.saved = db.saved or {}
         db.guides = db.guides or {}
         db.taxiByChar = db.taxiByChar or {}
+        db.taxiReach = db.taxiReach or {}
+        if not db.taxiV2 then   -- earlier versions saved unreliable flight data
+            db.taxiByChar, db.taxiReach, db.taxiV2 = {}, {}, true
+        end
         db.minimap = db.minimap or { angle = 225, hide = false }
         db.done = db.done or {}
         db.hud = db.hud or {}
