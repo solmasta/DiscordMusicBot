@@ -2817,7 +2817,7 @@ local DUNGEONS = {
     { "Hall of Thanes", 13, 18, "A", "Dun Morogh", "Beneath Ironforge." },
     { "Ruins of Lordaeron", 15, 20, nil, "Tirisfal Glades", "Undercity area (Horde territory; Alliance guides list it too)." },
     { "Excavation Site", 24, 29, nil, "Wetlands", "In the Wetlands." },
-    { "City of Dalaran", 28, 33, nil, "Hillsbrad Foothills", "Attunement first. Alliance: Emissary Jacques in Southshore (\"An Alarming Request\"). Horde: Magus Wordeen Voidglare in Tarren Mill (\"Key to the City\", \"Prison Break-In\")." },
+    { "City of Dalaran", 28, 33, nil, "Alterac Mountains", "Attunement first. Alliance: Emissary Jacques in Southshore (\"An Alarming Request\"). Horde: Magus Wordeen Voidglare in Tarren Mill (\"Key to the City\", \"Prison Break-In\")." },
     { "The Drowned City", 35, 40, nil, "Stranglethorn Vale", "West of Grom'gol, off Stranglethorn Vale." },
     { "Krol'dok Stronghold", 40, 45, nil, nil, "Entrance not confirmed in my sources; check the Forever guides." },
     { "Alcaz Prison", 48, 53, nil, "Dustwallow Marsh", "Near Theramore." },
@@ -2837,7 +2837,7 @@ dgTitle:SetPoint("TOPLEFT", 14, -14)
 dgTitle:SetText("Optional dungeons")
 local dgNote = mkText(dgp, "GameFontDisableSmall", 430)
 dgNote:SetPoint("TOPLEFT", 14, -40)
-dgNote:SetText("Green = right for your level. Quests: plan that dungeon's quests (replaces your last pick). Map: opens the game's own map of it, with your position when the game provides one.")
+dgNote:SetText("Green = right for your level. Quests: plan that dungeon's quests (replaces your last pick). Map: opens the game's map if it has one; otherwise tells you about the free Forever Dungeon Atlas addon.")
 local dgWhere = mkText(dgp, "GameFontHighlightSmall", 430)
 dgWhere:SetPoint("BOTTOMLEFT", 14, 44)
 local dgRows = {}
@@ -2880,7 +2880,11 @@ end
 local function openDungeonMap(d)
     local id = findDungeonMap(d[1])
     if not id then
-        say(d[1] .. ": this client has no map of it that I can find." .. (d[5] and (" Try the " .. d[5] .. " zone map.") or ""))
+        local hasMap = (d[1] ~= "Krol'dok Stronghold" and d[1] ~= "Alcaz Prison" and d[1] ~= "Blackmaw Hold" and d[1] ~= "Shaper's Terrace")
+        say(d[1] .. ": the game itself has no map of it." .. (hasMap
+            and (" The free addon \"Forever Dungeon Atlas\" (CurseForge) has one: install it, press M inside the dungeon, or type /fdm guide " .. d[1] .. ".")
+            or " Forever Dungeon Atlas has no map for this one yet.")
+            .. (d[5] and (" Zone map: " .. d[5] .. ".") or ""))
         return
     end
     if OpenWorldMap then OpenWorldMap(id)

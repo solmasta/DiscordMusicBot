@@ -27,3 +27,5 @@ Guides window > "Dungeons...": Forever's new dungeons (Hall of Thanes, Ruins of 
 
 - Open the world map (or a dungeon map) and your route steps on that map show as numbered pins (yellow pickup, blue objective, green turn-in; the current step is larger).
 - The game gives addons no terrain data, so the arrow cannot know where mountains or water are. Instead the addon remembers the ground you have actually travelled (account-wide). When the straight line is a big detour compared with a trail you've walked, the arrow follows the trail. Where you have not been, it points straight. Toggle in Settings.
+
+Dungeon maps: the game has no maps for Forever's new dungeons. The free community addon "Forever Dungeon Atlas" (CurseForge, GPL-3) has maps for Hall of Thanes, Ruins of Lordaeron, City of Dalaran, Excavation Site and The Drowned City, but not yet Krol'dok Stronghold, Alcaz Prison, Blackmaw Hold or Shaper's Terrace. ForeverQuesting does not bundle its maps; the Map button points you to it.
