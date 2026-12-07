@@ -346,6 +346,7 @@ local function setActive(wp)
     if FQ_ShowHud then FQ_ShowHud() end
     say(string.format("Heading to %s (%.1f, %.1f)", wp.title or "waypoint", wp.x * 100, wp.y * 100))
 end
+FQ_SetActive = setActive
 
 local function hereWaypoint(x, y, title)
     local map = C_Map.GetBestMapForUnit("player")
@@ -2813,16 +2814,31 @@ do
 -- Optional dungeons (levels and notes from the wowforeverleveling.com Forever guides).
 -- No coordinates are bundled, so "Go" sets the nearest questing area and tells you where
 -- to look. faction: "A", "H" or nil for both.
+-- 7th field: entrance { zone map name, x, y } as given by community guides (they disagree a
+-- little, so treat as a good starting point), plus a plain-language note.
 local DUNGEONS = {
-    { "Hall of Thanes", 13, 18, "A", "Dun Morogh", "Beneath Ironforge." },
-    { "Ruins of Lordaeron", 15, 20, nil, "Tirisfal Glades", "Undercity area (Horde territory; Alliance guides list it too)." },
-    { "Excavation Site", 24, 29, nil, "Wetlands", "In the Wetlands." },
-    { "City of Dalaran", 28, 33, nil, "Alterac Mountains", "Attunement first. Alliance: Emissary Jacques in Southshore (\"An Alarming Request\"). Horde: Magus Wordeen Voidglare in Tarren Mill (\"Key to the City\", \"Prison Break-In\")." },
-    { "The Drowned City", 35, 40, nil, "Stranglethorn Vale", "West of Grom'gol, off Stranglethorn Vale." },
-    { "Krol'dok Stronghold", 40, 45, nil, nil, "Entrance not confirmed in my sources; check the Forever guides." },
-    { "Alcaz Prison", 48, 53, nil, "Dustwallow Marsh", "Near Theramore." },
-    { "Blackmaw Hold", 55, 60, nil, "Azshara", "In Azshara." },
-    { "Shaper's Terrace", 58, 60, nil, "Un'Goro Crater", "In Un'Goro Crater." },
+    { "Hall of Thanes", 13, 18, "A", "Dun Morogh",
+      "Under Ironforge: go down from The High Seat (throne room) to the bottom of Old Ironforge. Guarded; risky for Horde.",
+      { "Ironforge", 39.4, 55.8 } },
+    { "Ruins of Lordaeron", 15, 20, nil, "Tirisfal Glades",
+      "Portal up the stairs past the front gate of the ruined keep, above the Undercity.",
+      { "Tirisfal Glades", 71.6, 11.4 } },
+    { "Excavation Site", 24, 29, nil, "Wetlands",
+      "Whelgar's Excavation Site, NE of Menethil Harbor. Meeting Stone near the Dun Algaz entrance; the path up starts south of Thelgen Rock. Guides disagree on exact coordinates." },
+    { "City of Dalaran", 28, 33, nil, "Alterac Mountains",
+      "Sewer grate on the western wall of Dalaran (Alterac Mountains). Horde swim across Lordamere Lake from Silverpine. Attunement first: Alliance: Emissary Jacques in Southshore (An Alarming Request). Horde: Magus Wordeen Voidglare in Tarren Mill (Key to the City, Prison Break-In).",
+      { "Alterac Mountains", 8, 61 } },
+    { "The Drowned City", 35, 40, nil, "Stranglethorn Vale",
+      "Underwater entrance south of the Haunted isle, due west of Grom'gol Base Camp. Dive to reach it.",
+      { "Stranglethorn Vale", 21, 28 } },
+    { "Krol'dok Stronghold", 40, 45, nil, "The Riverglades",
+      "In the Riverglades (unconfirmed). No entrance location published yet." },
+    { "Alcaz Prison", 48, 53, nil, "Dustwallow Marsh",
+      "Alcaz Island, near Theramore (unconfirmed). No entrance coordinates published yet." },
+    { "Blackmaw Hold", 55, 60, nil, "Azshara",
+      "Azshara. No entrance location published yet." },
+    { "Shaper's Terrace", 58, 60, nil, "Un'Goro Crater",
+      "Un'Goro Crater (unconfirmed). No entrance coordinates published yet." },
 }
 
 function FQ_FindDungeon(name)
@@ -2844,38 +2860,47 @@ local dgRows = {}
 for i = 1, #DUNGEONS do
     local y = -86 - (i - 1) * 40
     local r = {}
-    r.name = mkText(dgp, "GameFontHighlight", 240)
+    r.name = mkText(dgp, "GameFontHighlight", 190)
     r.name:SetPoint("TOPLEFT", 16, y)
     r.name:SetMaxLines(1)
-    r.info = mkText(dgp, "GameFontDisableSmall", 250)
+    r.info = mkText(dgp, "GameFontDisableSmall", 190)
     r.info:SetPoint("TOPLEFT", 16, y - 14)
-    r.info:SetMaxLines(2)
+    r.info:SetMaxLines(3)
     r.map = mkButton(dgp, "Map", 54)
     r.map:SetPoint("TOPRIGHT", -16, y - 4)
     r.quests = mkButton(dgp, "Quests", 62)
     r.quests:SetPoint("RIGHT", r.map, "LEFT", -4, 0)
     r.go = mkButton(dgp, "Info", 50)
     r.go:SetPoint("RIGHT", r.quests, "LEFT", -4, 0)
+    r.walk = mkButton(dgp, "Go", 44)
+    r.walk:SetPoint("RIGHT", r.go, "LEFT", -4, 0)
     dgRows[i] = r
 end
 
 -- Find the game's map for a dungeon by name (the client knows its own dungeon maps).
-local function findDungeonMap(name)
+local function findMapByName(name)
     if not (C_Map and C_Map.GetMapChildrenInfo) then return end
     local roots = {}
     if C_Map.GetFallbackWorldMapID then roots[#roots + 1] = C_Map.GetFallbackWorldMapID() end
     roots[#roots + 1] = 947
     roots[#roots + 1] = 946
     local want = name:lower()
+    local zoneType = (Enum and Enum.UIMapType and Enum.UIMapType.Zone) or 3
+    local fallback
     for _, root in ipairs(roots) do
         local ok, kids = pcall(C_Map.GetMapChildrenInfo, root, nil, true)
         if ok and type(kids) == "table" then
             for _, k in ipairs(kids) do
-                if k.name and k.name:lower() == want then return k.mapID end
+                if k.name and k.name:lower() == want then
+                    if k.mapType == zoneType then return k.mapID end
+                    fallback = fallback or k.mapID
+                end
             end
         end
     end
+    return fallback
 end
+local function findDungeonMap(name) return findMapByName(name) end
 
 local function openDungeonMap(d)
     local id = findDungeonMap(d[1])
@@ -2904,7 +2929,7 @@ local function refreshDungeons()
             local col = (lvl >= d[2] and lvl <= d[3] + 2) and "|cff55ff55" or (lvl < d[2] and "|cffaaaaaa" or "|cffffff55")
             r.name:SetText((db.dungeon == d[1] and "|cff55ff55> |r" or "") .. col .. d[1] .. "  (" .. d[2] .. "-" .. d[3] .. ")|r")
             r.info:SetText(d[6])
-            r.name:Show(); r.info:Show(); r.go:Show(); r.quests:Show(); r.map:Show()
+            r.name:Show(); r.info:Show(); r.go:Show(); r.quests:Show(); r.map:Show(); r.walk:Show()
             r.quests:SetText(db.dungeon == d[1] and "Clear" or "Quests")
             r.go:SetScript("OnClick", function()
                 say(string.format("%s (%d-%d): %s%s", d[1], d[2], d[3], d[6], d[5] and (" Nearest questing zone: " .. d[5] .. ".") or ""))
@@ -2921,11 +2946,24 @@ local function refreshDungeons()
                 refreshDungeons()
             end)
             r.map:SetScript("OnClick", function() openDungeonMap(d) end)
+            r.walk:SetScript("OnClick", function()
+                local e = d[7]
+                if not e then
+                    say(d[1] .. ": no entrance location is published yet. " .. d[6])
+                    return
+                end
+                local id = findMapByName(e[1])
+                if not id then say("Couldn't find the " .. e[1] .. " map in this client.") return end
+                if FQ_SetActive then
+                    FQ_SetActive({ map = id, x = e[2] / 100, y = e[3] / 100, title = d[1] .. " entrance" })
+                    say(d[6] .. " (Coordinates come from community guides; check them in the game.)")
+                end
+            end)
         end
     end
     for i = n + 1, #dgRows do
         local r = dgRows[i]
-        r.name:Hide(); r.info:Hide(); r.go:Hide(); r.quests:Hide(); r.map:Hide()
+        r.name:Hide(); r.info:Hide(); r.go:Hide(); r.quests:Hide(); r.map:Hide(); r.walk:Hide()
     end
 end
 
