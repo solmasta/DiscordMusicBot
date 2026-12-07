@@ -1253,6 +1253,8 @@ function FQ_QuestieAvailable(area, lvl)
     return out
 end
 
+local NEAR_PICKUP = 150   -- yards: pickups this close to you are taken before anything else
+
 -- Manual stops plus stops inferred from what has been learned.
 local function effectiveStops()
     local out = {}
@@ -1416,6 +1418,19 @@ local function buildPlan()
                 end
             end
         end
+    end
+    -- Start from where you stand: quests to pick up right next to you come first, nearest
+    -- first (a pickup never has to wait for anything, so moving it forward is always valid).
+    do
+        local near = {}
+        for i = #seq, 1, -1 do
+            local st = seq[i]
+            if st.stage == 1 and dist(start, st) <= NEAR_PICKUP then
+                near[#near + 1] = table.remove(seq, i)
+            end
+        end
+        table.sort(near, function(a, b) return dist(start, a) < dist(start, b) end)
+        for i = #near, 1, -1 do table.insert(seq, 1, near[i]) end
     end
     -- Turn-ins whose objectives are still unknown go last, nearest first.
     do
