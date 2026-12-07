@@ -2415,7 +2415,8 @@ function handlers.waypoints() FQ_ToggleWaypoints() end
 -- { zone, "until level", ... }  zone "RACIAL" = your race's starting zone
 -- Order follows the wowforeverleveling.com Forever guides (fan-made; zones above 30 were
 -- untested at the time, so treat as a good plan rather than gospel). Revisits are folded in.
-local PATH_A = {
+local PATHS = {
+    { name = "Alliance leveling path 1-60", faction = "A", steps = {
     { "RACIAL", 10 }, { "Loch Modan", 12 }, { "Westfall", 14 }, { "Darkshore", 18 },
     { "Redridge Mountains", 21 }, { "Ashenvale", 24 }, { "Wetlands", 27 }, { "Duskwood", 29 },
     { "Hillsbrad Foothills", 31 }, { "Thousand Needles", 34 }, { "Desolace", 36 },
@@ -2424,28 +2425,23 @@ local PATH_A = {
     { "Feralas", 48 }, { "The Hinterlands", 50 }, { "Searing Gorge", 51 }, { "Blasted Lands", 52 },
     { "Felwood", 53 }, { "Azshara", 54 }, { "Un'Goro Crater", 55 }, { "Winterspring", 56 },
     { "Burning Steppes", 57 }, { "Western Plaguelands", 58 }, { "Silithus", 59 }, { "Mount Hyjal", 60 },
-}
-local PATH_H = {
+} },
+    { name = "Horde leveling path 1-60", faction = "H", steps = {
     { "RACIAL", 10 }, { "Silverpine Forest", 14 }, { "The Barrens", 20 }, { "Hillsbrad Foothills", 24 },
     { "Ashenvale", 28 }, { "Thousand Needles", 32 }, { "Desolace", 36 }, { "Stranglethorn Vale", 38 },
     { "Dustwallow Marsh", 39 }, { "Arathi Highlands", 40 }, { "Badlands", 41 }, { "Swamp of Sorrows", 42 },
     { "Riverglades", 45 }, { "Tanaris", 46 }, { "Feralas", 48 }, { "The Hinterlands", 50 },
     { "Blasted Lands", 51 }, { "Searing Gorge", 52 }, { "Azshara", 54 }, { "Felwood", 55 },
     { "Un'Goro Crater", 56 }, { "Eastern Plaguelands", 57 }, { "Silithus", 58 }, { "Mount Hyjal", 60 },
-}
-local PATH_OUTLAND = {
+} },
+    { name = "Outland leveling path 58-70", steps = {
     { "Hellfire Peninsula", 61 }, { "Zangarmarsh", 63 }, { "Terokkar Forest", 65 }, { "Nagrand", 67 },
     { "Blade's Edge Mountains", 68 }, { "Netherstorm", 69 }, { "Shadowmoon Valley", 70 },
-}
-local PATH_NORTHREND = {
+} },
+    { name = "Northrend leveling path 68-80", steps = {
     { "Borean Tundra", 71 }, { "Howling Fjord", 72 }, { "Dragonblight", 74 }, { "Grizzly Hills", 75 },
     { "Zul'Drak", 77 }, { "Sholazar Basin", 78 }, { "The Storm Peaks", 80 }, { "Icecrown", 81 },
-}
-local PATHS = {
-    { name = "Alliance leveling path 1-60", faction = "A", steps = PATH_A },
-    { name = "Horde leveling path 1-60", faction = "H", steps = PATH_H },
-    { name = "Outland leveling path 58-70", steps = PATH_OUTLAND },
-    { name = "Northrend leveling path 68-80", steps = PATH_NORTHREND },
+} },
 }
 
 -- Main towns (approximate; check in game). Faction-specific where they differ.
@@ -2696,6 +2692,7 @@ gpStop:SetScript("OnClick", function()
 end)
 gp:SetScript("OnShow", refreshGuides)
 
+do
 -- Optional dungeons (levels and notes from the wowforeverleveling.com Forever guides).
 -- No coordinates are bundled, so "Go" sets the nearest questing area and tells you where
 -- to look. faction: "A", "H" or nil for both.
@@ -2759,6 +2756,8 @@ dgp:SetScript("OnShow", refreshDungeons)
 local gpDungeons = mkButton(gp, "Dungeons...", 100)
 gpDungeons:SetPoint("LEFT", gpStop, "RIGHT", 6, 0)
 gpDungeons:SetScript("OnClick", function() if dgp:IsShown() then dgp:Hide() else dgp:Show() end end)
+
+end
 
 -- Import window
 importPanel = makePanel("ForeverQuestingImport", 440, 400)
