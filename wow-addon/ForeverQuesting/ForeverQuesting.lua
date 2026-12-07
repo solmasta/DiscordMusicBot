@@ -143,12 +143,14 @@ local function rotate(tex, rel)
     if tex.SetRotation then tex:SetRotation(-rel) else rotateCoords(tex, -rel) end
 end
 
+local bar, normAngle, applyStyle, clearActive, nextInRoute
+do
 ---------------------------------------------------------------------------
 -- Compass bar: a strip showing your heading (N/E/S/W) with a mark for the target
 ---------------------------------------------------------------------------
 local BAR_W, BAR_H = 360, 20
 local BAR_HALF = BAR_W / 2 - 8
-local bar = CreateFrame("Frame", "ForeverQuestingBar", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+bar = CreateFrame("Frame", "ForeverQuestingBar", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
 bar:SetSize(BAR_W, BAR_H)
 bar:SetPoint("TOP", UIParent, "TOP", 0, -60)
 bar:SetMovable(true)
@@ -197,7 +199,7 @@ bar.mark:SetSize(6, BAR_H + 8)
 bar.markText = bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 bar.markText:SetPoint("BOTTOM", bar.mark, "TOP", 0, 1)
 
-local function normAngle(a) return (a + math.pi) % (2 * math.pi) - math.pi end
+function normAngle(a) return (a + math.pi) % (2 * math.pi) - math.pi end
 
 local function updateBar(rel, yards, note)
     if not bar:IsShown() then return end
@@ -237,20 +239,20 @@ local function updateBar(rel, yards, note)
     bar.markText:SetText(arrowTxt .. (yards and string.format("%d yd", yards) or "") .. arrowTxtR)
 end
 
-local function applyStyle()
+function applyStyle()
     arrow.tex:SetShown(true)
     bar:Hide()   -- the compass bar has been removed; the arrow is the guide
 end
 arrow:SetScript("OnShow", applyStyle)
 arrow:SetScript("OnHide", function() bar:Hide() end)
 
-local function clearActive()
+function clearActive()
     active = nil
     arrow.hint:SetText("")
     arrow:Hide()
 end
 
-local function nextInRoute()
+function nextInRoute()
     local route = db.route
     if #route == 0 then clearActive() return false end
     routeIndex = routeIndex + 1
@@ -332,6 +334,7 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     end
 end)
 
+end
 ---------------------------------------------------------------------------
 -- Waypoint management
 ---------------------------------------------------------------------------
@@ -475,11 +478,13 @@ function refreshHint()
     if db and db.hud then updateHudNow() end
 end
 
+local hud, legYards, fmtYards, applyHud, applyMinimapButton
+do
 ---------------------------------------------------------------------------
 -- HUD: route progress, upcoming stops, distance left, objectives and hints
 ---------------------------------------------------------------------------
 local HUD_LINES = 6
-local hud = CreateFrame("Frame", "ForeverQuestingHUD", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+hud = CreateFrame("Frame", "ForeverQuestingHUD", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
 hud:SetSize(340, 60)
 hud:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -40, -220)
 hud:SetMovable(true)
@@ -518,14 +523,14 @@ hud.hint:SetJustifyH("LEFT")
 hud.hint:SetWidth(320)
 hud.hint:SetTextColor(1, 0.9, 0.5)
 
-local function legYards(a, b)
+function legYards(a, b)
     local wa, ia = waypointWorldPos(a)
     local wb, ib = waypointWorldPos(b)
     if not wa or not wb or ia ~= ib then return nil end
     return math.sqrt((wa.x - wb.x) ^ 2 + (wa.y - wb.y) ^ 2)
 end
 
-local function fmtYards(y)
+function fmtYards(y)
     if not y then return "?" end
     if y >= 1000 then return string.format("%.1fk yd", y / 1000) end
     return string.format("%d yd", y)
@@ -602,7 +607,7 @@ function FQ_ShowHud()
     end
 end
 
-local function applyHud()
+function applyHud()
     local c = db.hud
     hud:SetScale(c.scale)
     hud:SetAlpha(c.alpha)
@@ -646,7 +651,7 @@ local function placeMinimapButton()
     mmButton:SetPoint("CENTER", Minimap, "CENTER", math.cos(angle) * radius, math.sin(angle) * radius)
 end
 
-local function applyMinimapButton()
+function applyMinimapButton()
     placeMinimapButton()
     mmButton:SetShown(not db.minimap.hide)
 end
@@ -686,10 +691,13 @@ mmButton:SetScript("OnEnter", function(self)
 end)
 mmButton:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
+end
+local usage, handlers, dist, lastTurnin, pendingGiver, learnedEntry, hereMapPos, recordPoint, scanLog, ZONES, planLevel, gameQuestPos, actionFor, makePanel, mkButton, mkText, guide, guideUpdate
+do
 ---------------------------------------------------------------------------
 -- Slash commands
 ---------------------------------------------------------------------------
-local function usage()
+function usage()
     say("commands:")
     print("  /fq way <x> <y> [title]   waypoint in current zone (coords 0-100)")
     print("  /fq pin                   waypoint at your current position")
@@ -717,7 +725,7 @@ local function usage()
     print("  /fq reset                 reset arrow position")
 end
 
-local handlers = {}
+handlers = {}
 
 function handlers.way(args)
     local x, y, title = args:match("^([%d%.]+)[%s,]+([%d%.]+)%s*(.*)$")
@@ -797,7 +805,7 @@ end
 ---------------------------------------------------------------------------
 local FAR = 1e6  -- cost between different continents/instances
 
-local function dist(a, b)
+function dist(a, b)
     if a.instance ~= b.instance then return FAR end
     local dx, dy = a.wx - b.wx, a.wy - b.wy
     return math.sqrt(dx * dx + dy * dy)
@@ -838,22 +846,22 @@ end
 local MERGE_YARDS = 40
 local MAX_SPOTS = 12
 local snapshot       -- title -> { progress = {...} } from the previous scan
-local lastTurnin     -- title of the quest whose turn-in dialog was last open
-local pendingGiver   -- set when a quest dialog opens, committed on accept
+-- (declared above)
+-- (declared above)
 
-local function learnedEntry(title)
+function learnedEntry(title)
     local e = db.learned[title]
     if not e then e = { spots = {} }; db.learned[title] = e end
     e.spots = e.spots or {}
     return e
 end
 
-local function hereMapPos()
+function hereMapPos()
     local map, pos = playerWorldPos()
     if map then return map, pos.x, pos.y end
 end
 
-local function recordPoint(title, field, npc, map, x, y)
+function recordPoint(title, field, npc, map, x, y)
     if not (title and title ~= "" and map) then return end
     learnedEntry(title)[field] = { map = map, x = x, y = y, npc = npc }
 end
@@ -882,7 +890,7 @@ end
 
 -- Read the whole log. With record=true, any objective that gained progress
 -- since the last scan counts as a hotspot at your current position.
-local function scanLog(record)
+function scanLog(record)
     local new, zone = {}, nil
     local newlyComplete = false
     for i = 1, logCount() do
@@ -957,7 +965,7 @@ end
 -- additions (faction/hub not confirmed, so shown for both).
 -- faction: "A" Alliance, "H" Horde, nil both.
 ---------------------------------------------------------------------------
-local ZONES = {
+ZONES = {
     { "Elwynn Forest", 1, 10, "A" }, { "Dun Morogh", 1, 10, "A" }, { "Teldrassil", 1, 10, "A" },
     { "Zephras Isle", 1, 10 },
     { "Durotar", 1, 10, "H" }, { "Mulgore", 1, 10, "H" }, { "Tirisfal Glades", 1, 10, "H" },
@@ -984,7 +992,7 @@ local ZONES = {
 }
 
 local lastAreaList = {}
-local function planLevel() return db.planLevel or UnitLevel("player") or 1 end
+function planLevel() return db.planLevel or UnitLevel("player") or 1 end
 
 local function findZone(q)
     local n = tonumber(q)
@@ -1057,7 +1065,7 @@ local function logQuestID(title)
     end
 end
 
-local function gameQuestPos(questID)
+function gameQuestPos(questID)
     if not (QL and questID) then return end
     if QL.GetNextWaypoint then
         local ok, map, x, y = pcall(function() local m, a, b = QL.GetNextWaypoint(questID) return m, a, b end)
@@ -1944,12 +1952,12 @@ local ACTION = {
     [3] = { "TURN IN", "|cff55ff55", "Turn in" },
 }
 local TRAVEL = { "TRAVEL", "|cffff9933", "Travel" }
-local function actionFor(step)
+function actionFor(step)
     if step.entrance then return TRAVEL end
     return ACTION[step.stage] or TRAVEL
 end
 
-local function makePanel(name, w, h)
+function makePanel(name, w, h)
     local f = CreateFrame("Frame", name, UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
     f:SetSize(w, h)
     f:SetFrameStrata("MEDIUM")
@@ -1978,14 +1986,14 @@ local function makePanel(name, w, h)
     return f
 end
 
-local function mkButton(parent, label, w, h)
+function mkButton(parent, label, w, h)
     local b = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
     b:SetSize(w, h or 22)
     b:SetText(label)
     return b
 end
 
-local function mkText(parent, template, w, justify)
+function mkText(parent, template, w, justify)
     local fs = parent:CreateFontString(nil, "OVERLAY", template)
     if w then fs:SetWidth(w) end
     fs:SetJustifyH(justify or "LEFT")
@@ -1994,7 +2002,7 @@ local function mkText(parent, template, w, justify)
 end
 
 local GW = 292
-local guide = makePanel("ForeverQuestingGuide", 320, 350)
+guide = makePanel("ForeverQuestingGuide", 320, 350)
 guide:SetPoint("LEFT", UIParent, "LEFT", 30, 60)
 
 guide.title = mkText(guide, "GameFontNormal")
@@ -2092,7 +2100,7 @@ end
 guide.empty1:SetScript("OnClick", function(self) if self.fn then self.fn() end end)
 guide.empty2:SetScript("OnClick", function(self) if self.fn then self.fn() end end)
 
-local function guideUpdate()
+function guideUpdate()
     if not guide:IsShown() or not db then return end
     guide.areaText:SetText(db.area and ("|cff66ccff" .. db.area .. "|r") or "no area chosen")
     local route = db.route
@@ -2200,6 +2208,9 @@ function FQ_ToggleGuide()
     if guide:IsShown() then guide:Hide() else guide:Show() end
 end
 
+end
+local mapName
+do
 ---------------------------------------------------------------------------
 -- Area picker: click where you want to quest
 ---------------------------------------------------------------------------
@@ -2329,7 +2340,7 @@ local function findMapByName(name)
     end
 end
 
-local function mapName(id)
+function mapName(id)
     local info = C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(id)
     return info and info.name or "?"
 end
@@ -3221,6 +3232,8 @@ function handlers.flight()
     say(string.format("I know %d of your flight paths%s.", n, added and (added > 0 and (" (+" .. added .. " just now)") or "") or " (I can only learn new ones while a flight master's map is open, so talk to a flight master)"))
 end
 
+end
+do
 ---------------------------------------------------------------------------
 -- Plain-language instructions: where to go, what to do there, what happens next
 ---------------------------------------------------------------------------
@@ -3592,6 +3605,7 @@ do
     end)
 end
 
+end
 ---------------------------------------------------------------------------
 -- Init / events
 ---------------------------------------------------------------------------
