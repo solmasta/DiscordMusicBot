@@ -278,6 +278,15 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     if self.t < 0.03 or not active then return end
     self.t = 0
     -- On long trips the arrow points at the flight master / landing point first.
+    self.zt = (self.zt or 0) + elapsed
+    if self.zt > 1 then
+        self.zt = 0
+        if active.entrance and FQ_InArea() then
+            -- you're there: plan from where you stand (or just move on if there's nothing to plan)
+            if not (FQ_Replan and FQ_Replan(true)) and active and active.entrance then nextInRoute() end
+            return
+        end
+    end
     local target, legLabel = active, nil
     if FQ_SteerTarget then target, legLabel = FQ_SteerTarget(active) end
     local yards, bearing, why = vectorToWaypoint(target)
@@ -980,6 +989,21 @@ local function findZone(q)
     for _, z in ipairs(ZONES) do if z[1]:lower():find(q, 1, true) then return z end end
 end
 
+-- Are you already inside the chosen area (zone)? Then there's nothing to "travel" to.
+function FQ_InArea()
+    local area = db and db.area
+    if not area or not (C_Map and C_Map.GetBestMapForUnit and C_Map.GetMapInfo) then return false end
+    local m, guard = C_Map.GetBestMapForUnit("player"), 0
+    area = area:lower()
+    while m and guard < 6 do
+        local info = C_Map.GetMapInfo(m)
+        if not info then return false end
+        if info.name and info.name:lower() == area then return true end
+        m, guard = info.parentMapID, guard + 1
+    end
+    return false
+end
+
 -- Entrance: the spot you saved, else the busiest learned quest-giver hub in the zone.
 local function areaEntrance()
     local area = db.area
@@ -1236,11 +1260,9 @@ local function effectiveStops()
     if db.area then
         local lvl = planLevel()
         local ent = areaEntrance()
-        if ent then
-            local _, me = playerWorldPos()
-            local d = me and legYards({ map = select(1, playerWorldPos()), x = me.x, y = me.y }, ent)
-            if not d or d > 600 then out[#out + 1] = ent end   -- only when you're not already there
-        end
+        -- Only send you to the area's hub when you're not in the area yet. Inside a big zone
+        -- (Stranglethorn, Barrens...) the nearest quest givers beat walking to a far hub.
+        if ent and not FQ_InArea() then out[#out + 1] = ent end
         -- Pickups in this area that suit your level: Questie's database if available,
         -- otherwise quests learned from your own play.
         local cands = {}
@@ -1978,7 +2000,8 @@ local emptyEls = { guide.emptyText, guide.empty1, guide.empty2 }
 
 -- A step is done when the quest log says so: accepted, objectives complete, turned in.
 local function stepDone(step)
-    if not step.key or step.entrance then return false end
+    if step.entrance then return FQ_InArea() end
+    if not step.key then return false end
     local inLog, complete = questState(step.key)
     if step.stage == 1 then return inLog
     elseif step.stage == 2 then return complete or not inLog
