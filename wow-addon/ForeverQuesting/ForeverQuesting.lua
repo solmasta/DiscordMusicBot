@@ -1230,10 +1230,10 @@ function FQ_QuestieInfoByTitle(title)
 end
 
 -- Quests you could pick up in an area at your level, nearest first.
-function FQ_QuestieAvailable(area, lvl)
+function FQ_QuestieAvailable(area, lvl, dg)
     local qdb, zdb, avail = questieModules()
     if not (qdb and avail and type(avail.__availableQuests) == "table") then return end
-    local key = area .. ":" .. lvl .. ":" .. tostring(db.allowHigh)
+    local key = area .. ":" .. lvl .. ":" .. tostring(db.allowHigh) .. ":" .. (dg and dg[1] or "")
     if QB.availKey == key and QB.availList and GetTime() - QB.availT < 8 then return QB.availList end
     local out = {}
     local pm, ppos = playerWorldPos()
@@ -1242,18 +1242,21 @@ function FQ_QuestieAvailable(area, lvl)
         for questId in pairs(avail.__availableQuests) do
             local q = qdb.GetQuest(questId)
             local qlevel = q and (q.level or q.questLevel)
-            if q and not q.isHidden and qlevel and qlevel >= lvl - 6 and qlevel <= lvl + (db.allowHigh and 4 or 1)
+            local lo, hi = lvl - 6, lvl + (db.allowHigh and 4 or 1)
+            if dg then lo, hi = dg[2] - 2, dg[3] + 2 end   -- a dungeon's quests suit the dungeon's levels
+            local isDg = (qdb.IsDungeonQuest and qdb.IsDungeonQuest(questId)) or (qdb.IsGroupQuest and qdb.IsGroupQuest(questId))
+            if q and not q.isHidden and qlevel and qlevel >= lo and qlevel <= hi
                and not (qdb.IsDailyQuest and qdb.IsDailyQuest(questId))
-               and not (qdb.IsDungeonQuest and qdb.IsDungeonQuest(questId))
                and not (qdb.IsRaidQuest and qdb.IsRaidQuest(questId))
                and not (qdb.IsPvPQuest and qdb.IsPvPQuest(questId))
-               and not (qdb.IsGroupQuest and qdb.IsGroupQuest(questId))
+               and (dg and true or not isDg)
                and q.Starts and type(q.Starts.NPC) == "table" then
                 local pts = {}
                 local who = npcNames(q.Starts.NPC, qdb, zdb, pts)
                 local inArea = {}
                 for _, pt in ipairs(pts) do
-                    if uiMapName(pt.map) == area then inArea[#inArea + 1] = pt end
+                    local mn = uiMapName(pt.map)
+                    if mn == area or (dg and mn == dg[1]) then inArea[#inArea + 1] = pt end
                 end
                 local pt = nearestPoint(inArea)
                 if pt then
@@ -1301,6 +1304,32 @@ local function effectiveStops()
                    and not manualHas(title, 1) and (not L.level or (L.level >= lvl - 6 and L.level <= lvl + (db.allowHigh and 4 or 1))) then
                     local d = me and legYards(L.pickup, me) or 1e9
                     cands[#cands + 1] = { title = title, pt = L.pickup, npc = L.pickup.npc, d = d or 1e9, level = L.level }
+                end
+            end
+            table.sort(cands, function(a, b) return a.d < b.d end)
+        end
+        for i = 1, math.min(12, #cands) do
+            local c = cands[i]
+            out[#out + 1] = { map = c.pt.map, x = c.pt.x, y = c.pt.y, stage = 1, key = c.title, title = c.title, npc = c.npc, level = c.level }
+        end
+    end
+    local dg = db.dungeon and FQ_FindDungeon and FQ_FindDungeon(db.dungeon)
+    if dg then
+        local pm, ppos = playerWorldPos()
+        local me = pm and { map = pm, x = ppos.x, y = ppos.y }
+        local cands = {}
+        local qc = FQ_QuestieAvailable and FQ_QuestieAvailable(dg[5] or dg[1], planLevel(), dg)
+        if qc and #qc > 0 then
+            for _, c in ipairs(qc) do
+                if not db.done[c.name] and not manualHas(c.name, 1) and not questState(c.name) then
+                    cands[#cands + 1] = { title = c.name, pt = c, npc = c.npc, d = c.d, level = c.level }
+                end
+            end
+        else
+            for title, L in pairs(db.learned) do
+                if (L.zone == dg[1] or L.zone == dg[5]) and L.pickup and not questState(title) and not db.done[title]
+                   and not manualHas(title, 1) and (not L.level or (L.level >= dg[2] - 2 and L.level <= dg[3] + 2)) then
+                    cands[#cands + 1] = { title = title, pt = L.pickup, npc = L.pickup.npc, d = me and legYards(L.pickup, me) or 1e9, level = L.level }
                 end
             end
             table.sort(cands, function(a, b) return a.d < b.d end)
@@ -2779,29 +2808,71 @@ local DUNGEONS = {
     { "Shaper's Terrace", 58, 60, nil, "Un'Goro Crater", "In Un'Goro Crater." },
 }
 
-local dgp = makePanel("ForeverQuestingDungeons", 400, 440)
+function FQ_FindDungeon(name)
+    for _, d in ipairs(DUNGEONS) do if d[1] == name then return d end end
+end
+
+local dgp = makePanel("ForeverQuestingDungeons", 460, 480)
 dgp:SetPoint("CENTER", 40, 0)
 dgp:SetFrameStrata("DIALOG")
-local dgTitle = mkText(dgp, "GameFontNormalLarge", 340)
+local dgTitle = mkText(dgp, "GameFontNormalLarge", 400)
 dgTitle:SetPoint("TOPLEFT", 14, -14)
 dgTitle:SetText("Optional dungeons")
-local dgNote = mkText(dgp, "GameFontDisableSmall", 370)
+local dgNote = mkText(dgp, "GameFontDisableSmall", 430)
 dgNote:SetPoint("TOPLEFT", 14, -40)
-dgNote:SetText("Green = right for your level. The entrance is not marked, so use the note. Go shows the details in chat (it never changes your area).")
+dgNote:SetText("Green = right for your level. Quests: plan that dungeon's quests (replaces your last pick). Map: opens the game's own map of it, with your position when the game provides one.")
+local dgWhere = mkText(dgp, "GameFontHighlightSmall", 430)
+dgWhere:SetPoint("BOTTOMLEFT", 14, 44)
 local dgRows = {}
 for i = 1, #DUNGEONS do
-    local y = -76 - (i - 1) * 40
+    local y = -86 - (i - 1) * 40
     local r = {}
-    r.name = mkText(dgp, "GameFontHighlight", 280)
+    r.name = mkText(dgp, "GameFontHighlight", 240)
     r.name:SetPoint("TOPLEFT", 16, y)
     r.name:SetMaxLines(1)
-    r.info = mkText(dgp, "GameFontDisableSmall", 290)
+    r.info = mkText(dgp, "GameFontDisableSmall", 250)
     r.info:SetPoint("TOPLEFT", 16, y - 14)
     r.info:SetMaxLines(2)
+    r.map = mkButton(dgp, "Map", 54)
+    r.map:SetPoint("TOPRIGHT", -16, y - 4)
+    r.quests = mkButton(dgp, "Quests", 62)
+    r.quests:SetPoint("RIGHT", r.map, "LEFT", -4, 0)
     r.go = mkButton(dgp, "Info", 50)
-    r.go:SetPoint("TOPRIGHT", -16, y - 4)
+    r.go:SetPoint("RIGHT", r.quests, "LEFT", -4, 0)
     dgRows[i] = r
 end
+
+-- Find the game's map for a dungeon by name (the client knows its own dungeon maps).
+local function findDungeonMap(name)
+    if not (C_Map and C_Map.GetMapChildrenInfo) then return end
+    local roots = {}
+    if C_Map.GetFallbackWorldMapID then roots[#roots + 1] = C_Map.GetFallbackWorldMapID() end
+    roots[#roots + 1] = 947
+    roots[#roots + 1] = 946
+    local want = name:lower()
+    for _, root in ipairs(roots) do
+        local ok, kids = pcall(C_Map.GetMapChildrenInfo, root, nil, true)
+        if ok and type(kids) == "table" then
+            for _, k in ipairs(kids) do
+                if k.name and k.name:lower() == want then return k.mapID end
+            end
+        end
+    end
+end
+
+local function openDungeonMap(d)
+    local id = findDungeonMap(d[1])
+    if not id then
+        say(d[1] .. ": this client has no map of it that I can find." .. (d[5] and (" Try the " .. d[5] .. " zone map.") or ""))
+        return
+    end
+    if OpenWorldMap then OpenWorldMap(id)
+    elseif WorldMapFrame then
+        if WorldMapFrame.SetMapID then WorldMapFrame:SetMapID(id) end
+        if ShowUIPanel then ShowUIPanel(WorldMapFrame) else WorldMapFrame:Show() end
+    end
+end
+
 local function refreshDungeons()
     local f, lvl = myFaction(), UnitLevel("player") or 1
     local n = 0
@@ -2810,16 +2881,50 @@ local function refreshDungeons()
             n = n + 1
             local r = dgRows[n]
             local col = (lvl >= d[2] and lvl <= d[3] + 2) and "|cff55ff55" or (lvl < d[2] and "|cffaaaaaa" or "|cffffff55")
-            r.name:SetText(col .. d[1] .. "  (" .. d[2] .. "-" .. d[3] .. ")|r")
+            r.name:SetText((db.dungeon == d[1] and "|cff55ff55> |r" or "") .. col .. d[1] .. "  (" .. d[2] .. "-" .. d[3] .. ")|r")
             r.info:SetText(d[6])
-            r.name:Show(); r.info:Show(); r.go:Show()
+            r.name:Show(); r.info:Show(); r.go:Show(); r.quests:Show(); r.map:Show()
+            r.quests:SetText(db.dungeon == d[1] and "Clear" or "Quests")
             r.go:SetScript("OnClick", function()
-                say(string.format("%s (%d-%d): %s%s", d[1], d[2], d[3], d[6], d[5] and (" Nearest questing zone: " .. d[5] .. " (use Choose area if you want it).") or ""))
+                say(string.format("%s (%d-%d): %s%s", d[1], d[2], d[3], d[6], d[5] and (" Nearest questing zone: " .. d[5] .. ".") or ""))
             end)
+            r.quests:SetScript("OnClick", function()
+                if db.dungeon == d[1] then
+                    db.dungeon = nil
+                    say("Dungeon quests cleared.")
+                else
+                    db.dungeon = d[1]
+                    say(d[1] .. ": planning its quests (needs Questie, or quests you've learned there). Pick up from the givers listed in your route.")
+                end
+                if FQ_Replan then FQ_Replan(true) end
+                refreshDungeons()
+            end)
+            r.map:SetScript("OnClick", function() openDungeonMap(d) end)
         end
     end
-    for i = n + 1, #dgRows do dgRows[i].name:Hide(); dgRows[i].info:Hide(); dgRows[i].go:Hide() end
+    for i = n + 1, #dgRows do
+        local r = dgRows[i]
+        r.name:Hide(); r.info:Hide(); r.go:Hide(); r.quests:Hide(); r.map:Hide()
+    end
 end
+
+-- Where am I? Shown live while the panel is open.
+local dgAcc = 0
+dgp:SetScript("OnUpdate", function(_, el)
+    dgAcc = dgAcc + el
+    if dgAcc < 0.5 then return end
+    dgAcc = 0
+    local m = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+    local info = m and C_Map.GetMapInfo(m)
+    local pos = m and C_Map.GetPlayerMapPosition(m, "player")
+    if pos then
+        dgWhere:SetText(string.format("You are in |cff66ccff%s|r at %.1f, %.1f", info and info.name or "?", pos.x * 100, pos.y * 100))
+    elseif info then
+        dgWhere:SetText("You are in |cff66ccff" .. (info.name or "?") .. "|r (the game gives no position here, so the map can't show you)")
+    else
+        dgWhere:SetText("No position available here.")
+    end
+end)
 dgp:SetScript("OnShow", refreshDungeons)
 
 local gpDungeons = mkButton(gp, "Dungeons...", 100)

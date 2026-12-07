@@ -21,4 +21,4 @@ objective text. No Questie data is copied into this addon. Check with `/fq quest
 
 ## Optional dungeons
 
-Guides window > "Dungeons...": Forever's new dungeons (Hall of Thanes, Ruins of Lordaeron, Excavation Site, City of Dalaran, The Drowned City, Krol'dok Stronghold, Alcaz Prison, Blackmaw Hold, Shaper's Terrace) with level ranges and where to find them. Entrance coordinates are not bundled; "Info" prints the details.
+Guides window > "Dungeons...": Forever's new dungeons (Hall of Thanes, Ruins of Lordaeron, Excavation Site, City of Dalaran, The Drowned City, Krol'dok Stronghold, Alcaz Prison, Blackmaw Hold, Shaper's Terrace) with level ranges and where to find them. Entrance coordinates are not bundled; "Info" prints the details; "Quests" plans that dungeon's quests (Questie or quests you learned there); "Map" opens the game's own map of it. The panel also shows your live position.
