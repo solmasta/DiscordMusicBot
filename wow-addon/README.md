@@ -18,3 +18,7 @@ On long trips the HUD shows a numbered flight plan from the flight paths your ch
 If [Questie](https://github.com/Questie/Questie) and its QuestieDB addon are installed, Forever Questing reads
 Questie's quest database at runtime for pickup NPCs and spots, objective locations, turn-in NPCs and
 objective text. No Questie data is copied into this addon. Check with `/fq questie`; toggle in Settings.
+
+## Optional dungeons
+
+Guides window > "Dungeons...": Forever's new dungeons (Hall of Thanes, Ruins of Lordaeron, Excavation Site, City of Dalaran, The Drowned City, Krol'dok Stronghold, Alcaz Prison, Blackmaw Hold, Shaper's Terrace) with level ranges and where to find them. Entrance coordinates are not bundled; "Go" sets the nearest questing area.

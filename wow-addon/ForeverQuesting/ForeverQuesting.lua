@@ -2696,6 +2696,70 @@ gpStop:SetScript("OnClick", function()
 end)
 gp:SetScript("OnShow", refreshGuides)
 
+-- Optional dungeons (levels and notes from the wowforeverleveling.com Forever guides).
+-- No coordinates are bundled, so "Go" sets the nearest questing area and tells you where
+-- to look. faction: "A", "H" or nil for both.
+local DUNGEONS = {
+    { "Hall of Thanes", 13, 18, "A", "Dun Morogh", "Beneath Ironforge." },
+    { "Ruins of Lordaeron", 15, 20, nil, "Tirisfal Glades", "Undercity area (Horde territory; Alliance guides list it too)." },
+    { "Excavation Site", 24, 29, nil, "Wetlands", "In the Wetlands." },
+    { "City of Dalaran", 28, 33, nil, "Hillsbrad Foothills", "Attunement first. Alliance: Emissary Jacques in Southshore (\"An Alarming Request\"). Horde: Magus Wordeen Voidglare in Tarren Mill (\"Key to the City\", \"Prison Break-In\")." },
+    { "The Drowned City", 35, 40, nil, "Stranglethorn Vale", "West of Grom'gol, off Stranglethorn Vale." },
+    { "Krol'dok Stronghold", 40, 45, nil, nil, "Entrance not confirmed in my sources; check the Forever guides." },
+    { "Alcaz Prison", 48, 53, nil, "Dustwallow Marsh", "Near Theramore." },
+    { "Blackmaw Hold", 55, 60, nil, "Azshara", "In Azshara." },
+    { "Shaper's Terrace", 58, 60, nil, "Un'Goro Crater", "In Un'Goro Crater." },
+}
+
+local dgp = makePanel("ForeverQuestingDungeons", 400, 440)
+dgp:SetPoint("CENTER", 40, 0)
+dgp:SetFrameStrata("DIALOG")
+local dgTitle = mkText(dgp, "GameFontNormalLarge", 340)
+dgTitle:SetPoint("TOPLEFT", 14, -14)
+dgTitle:SetText("Optional dungeons")
+local dgNote = mkText(dgp, "GameFontDisableSmall", 370)
+dgNote:SetPoint("TOPLEFT", 14, -40)
+dgNote:SetText("Green = right for your level. Go sets the nearest questing area; the entrance is not marked, so use the note.")
+local dgRows = {}
+for i = 1, #DUNGEONS do
+    local y = -76 - (i - 1) * 40
+    local r = {}
+    r.name = mkText(dgp, "GameFontHighlight", 280)
+    r.name:SetPoint("TOPLEFT", 16, y)
+    r.name:SetMaxLines(1)
+    r.info = mkText(dgp, "GameFontDisableSmall", 290)
+    r.info:SetPoint("TOPLEFT", 16, y - 14)
+    r.info:SetMaxLines(2)
+    r.go = mkButton(dgp, "Go", 50)
+    r.go:SetPoint("TOPRIGHT", -16, y - 4)
+    dgRows[i] = r
+end
+local function refreshDungeons()
+    local f, lvl = myFaction(), UnitLevel("player") or 1
+    local n = 0
+    for _, d in ipairs(DUNGEONS) do
+        if not d[4] or d[4] == f then
+            n = n + 1
+            local r = dgRows[n]
+            local col = (lvl >= d[2] and lvl <= d[3] + 2) and "|cff55ff55" or (lvl < d[2] and "|cffaaaaaa" or "|cffffff55")
+            r.name:SetText(col .. d[1] .. "  (" .. d[2] .. "-" .. d[3] .. ")|r")
+            r.info:SetText(d[6])
+            r.name:Show(); r.info:Show(); r.go:Show()
+            r.go:SetScript("OnClick", function()
+                if d[5] then db.area = d[5] end
+                say(string.format("%s (%d-%d): %s%s", d[1], d[2], d[3], d[6], d[5] and (" Area set to " .. d[5] .. ".") or ""))
+                if FQ_Replan then FQ_Replan() end
+            end)
+        end
+    end
+    for i = n + 1, #dgRows do dgRows[i].name:Hide(); dgRows[i].info:Hide(); dgRows[i].go:Hide() end
+end
+dgp:SetScript("OnShow", refreshDungeons)
+
+local gpDungeons = mkButton(gp, "Dungeons...", 100)
+gpDungeons:SetPoint("LEFT", gpStop, "RIGHT", 6, 0)
+gpDungeons:SetScript("OnClick", function() if dgp:IsShown() then dgp:Hide() else dgp:Show() end end)
+
 -- Import window
 importPanel = makePanel("ForeverQuestingImport", 440, 400)
 importPanel:SetPoint("CENTER")
