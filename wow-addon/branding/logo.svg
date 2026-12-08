@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#2b3a55"/>
+      <stop offset="1" stop-color="#0d1220"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#c8891d"/>
+    </linearGradient>
+    <linearGradient id="arrowL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd25e"/>
+      <stop offset="1" stop-color="#ffb62e"/>
+    </linearGradient>
+    <linearGradient id="arrowR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9891a"/>
+      <stop offset="1" stop-color="#a8650c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="72" fill="url(#bg)"/>
+  <!-- compass ring -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#gold)" stroke-width="14"/>
+  <circle cx="256" cy="256" r="172" fill="none" stroke="#3d5075" stroke-width="3"/>
+  <g stroke="url(#gold)" stroke-width="8" stroke-linecap="round">
+    <line x1="256" y1="48" x2="256" y2="76"/><line x1="256" y1="436" x2="256" y2="464"/>
+    <line x1="48" y1="256" x2="76" y2="256"/><line x1="436" y1="256" x2="464" y2="256"/>
+  </g>
+  <g stroke="#6d84ad" stroke-width="4" stroke-linecap="round">
+    <line x1="109" y1="109" x2="124" y2="124"/><line x1="403" y1="109" x2="388" y2="124"/>
+    <line x1="109" y1="403" x2="124" y2="388"/><line x1="403" y1="403" x2="388" y2="388"/>
+  </g>
+  <!-- dotted route -->
+  <path d="M150 380 C 190 330, 140 290, 200 250" fill="none" stroke="#7fd0ff" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18"/>
+  <!-- navigation arrow pointing up-right -->
+  <g transform="rotate(35 256 256)">
+    <polygon points="256,92 330,372 256,320" fill="url(#arrowR)"/>
+    <polygon points="256,92 182,372 256,320" fill="url(#arrowL)"/>
+    <polygon points="256,92 256,320 182,372" fill="none" stroke="#fff3c9" stroke-width="3" stroke-linejoin="round" opacity=".6"/>
+  </g>
+  <!-- quest mark -->
+  <circle cx="388" cy="372" r="46" fill="#0d1220" stroke="url(#gold)" stroke-width="8"/>
+  <rect x="380" y="342" width="16" height="36" rx="7" fill="url(#gold)"/>
+  <circle cx="388" cy="398" r="9" fill="url(#gold)"/>
+  <!-- wordmark -->
+  <text x="256" y="486" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" letter-spacing="6" fill="#ffd978">FOREVER QUESTING</text>
+</svg>
