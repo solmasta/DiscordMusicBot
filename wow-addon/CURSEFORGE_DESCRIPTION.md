@@ -1,4 +1,4 @@
-# Forever Questing (beta)
+# QUESTright (beta)
 
 A Zygor-style questing helper for **WoW Forever**. A rotating arrow and plain-language steps tell you where to go, what to do, when to turn in and what comes next, with your quests ordered from your quest log and where you are standing.
 
@@ -14,4 +14,4 @@ A Zygor-style questing helper for **WoW Forever**. A rotating arrow and plain-la
 
 **Beta notes:** this is an early test version. Please report Lua errors (first line of the message) and anything that points the wrong way, with your zone, level and what the arrow showed.
 
-**Install:** extract the `ForeverQuesting` folder into your AddOns folder and `/reload`. Type `/fq`.
+**Install:** extract the `QUESTright` folder into your AddOns folder and `/reload`. Type `/fq`.

@@ -42,5 +42,5 @@
   <rect x="380" y="342" width="16" height="36" rx="7" fill="url(#gold)"/>
   <circle cx="388" cy="398" r="9" fill="url(#gold)"/>
   <!-- wordmark -->
-  <text x="256" y="486" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" letter-spacing="6" fill="#ffd978">FOREVER QUESTING</text>
+  <text x="256" y="486" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" letter-spacing="3" fill="#ffd978">QUESTright</text>
 </svg>

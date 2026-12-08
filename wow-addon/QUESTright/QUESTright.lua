@@ -1,4 +1,4 @@
--- Forever Questing: waypoints for questing on Classic-style clients.
+-- QUESTright: waypoints for questing on Classic-style clients.
 -- Uses only C_Map APIs available in Classic Era and later clients.
 
 local ADDON = "ForeverQuesting"
@@ -539,7 +539,7 @@ end
 
 local function updateHud()
     if not db or not hud:IsShown() then return end
-    hud.title:SetText("Forever Questing" .. (db.area and ("  |cff66ccff" .. db.area .. "|r") or ""))
+    hud.title:SetText("QUESTright" .. (db.area and ("  |cff66ccff" .. db.area .. "|r") or ""))
     local lines = {}
     local route = db.route
 
@@ -682,7 +682,7 @@ end)
 
 mmButton:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-    GameTooltip:AddLine("Forever Questing")
+    GameTooltip:AddLine("QUESTright")
     GameTooltip:AddLine("Left-click: open the guide", 1, 1, 1)
     GameTooltip:AddLine("Right-click: settings", 1, 1, 1)
     GameTooltip:AddLine("Shift-click: " .. (db.hud.shown and "hide" or "show") .. " compact view", 1, 1, 1)
@@ -1756,7 +1756,7 @@ table.insert(UISpecialFrames, "ForeverQuestingOptions")
 
 local optTitle = opt:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 optTitle:SetPoint("TOP", 0, -18)
-optTitle:SetText("Forever Questing")
+optTitle:SetText("QUESTright")
 local optClose = CreateFrame("Button", nil, opt, "UIPanelCloseButton")
 optClose:SetPoint("TOPRIGHT", -6, -6)
 
@@ -1921,7 +1921,7 @@ end
 -- Entry in the game's own options list, if this client has one.
 pcall(function()
     local panel = CreateFrame("Frame")
-    panel.name = "Forever Questing"
+    panel.name = "QUESTright"
     local b = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
     b:SetSize(160, 24)
     b:SetPoint("TOPLEFT", 16, -16)
@@ -2008,7 +2008,7 @@ guide:SetPoint("LEFT", UIParent, "LEFT", 30, 60)
 
 guide.title = mkText(guide, "GameFontNormal")
 guide.title:SetPoint("TOPLEFT", 14, -12)
-guide.title:SetText("Forever Questing")
+guide.title:SetText("QUESTright")
 guide.areaText = mkText(guide, "GameFontHighlightSmall", 150, "RIGHT")
 guide.areaText:SetPoint("TOPRIGHT", -30, -14)
 
@@ -3666,8 +3666,8 @@ for _, ev in ipairs({ "USER_WAYPOINT_UPDATED", "SUPER_TRACKING_CHANGED" }) do
 end
 f:SetScript("OnEvent", function(_, event, arg1)
     if event == "ADDON_LOADED" and arg1 == ADDON then
-        ForeverQuestingDB = ForeverQuestingDB or {}
-        db = ForeverQuestingDB
+        QUESTrightDB = QUESTrightDB or ForeverQuestingDB or {}   -- picks up data from the pre-release name
+        db = QUESTrightDB
         db.stops = db.stops or {}
         db.route = db.route or {}
         db.hints = db.hints or {}

@@ -1,7 +1,7 @@
-# Forever Questing (beta)
+# QUESTright (beta)
 
 A questing helper for **WoW Forever** (Interface 16001; also lists Classic-era/TBC/WotLK TOC numbers).
-Install: copy the `ForeverQuesting` folder into `World of Warcraft/_classic_*/Interface/AddOns/` and `/reload`.
+Install: copy the `QUESTright` folder into `World of Warcraft/_classic_*/Interface/AddOns/` and `/reload`.
 Open it with the minimap button or `/fq`.
 
 ## What it does
