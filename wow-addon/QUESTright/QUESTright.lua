@@ -1,7 +1,7 @@
 -- QUESTright: waypoints for questing on Classic-style clients.
 -- Uses only C_Map APIs available in Classic Era and later clients.
 
-local ADDON = "ForeverQuesting"
+local ADDON = "QUESTright"
 local PREFIX = "|cff33ccffFQ|r "
 local ARRIVE_YARDS = 12
 
