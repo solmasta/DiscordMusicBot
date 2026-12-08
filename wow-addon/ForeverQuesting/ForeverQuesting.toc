@@ -1,8 +1,9 @@
 ## Interface: 16001, 11507, 20504, 30403, 40402, 50503
 ## Title: Forever Questing
-## Notes: Quest waypoints with an on-screen arrow, quest-linked waypoints and custom routes.
+## Notes: Zygor-style questing helper: arrow, step-by-step guide, quest order from your log and location, flight plans, leveling paths, dungeons.
 ## Author: solmasta
-## Version: 0.1.0
+## Category: Quests
+## Version: 0.9.0-beta
 ## OptionalDeps: Questie, QuestieDB
 ## SavedVariables: ForeverQuestingDB
 
