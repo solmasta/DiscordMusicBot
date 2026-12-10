@@ -2151,7 +2151,7 @@ function guideUpdate()
 
     if step.entrance then
         local ft = FQ_FlightText and FQ_FlightText(step)
-        guide.hint:SetText((ft and (ft .. "\n") or "") .. "Head to the main quest hub. Look for NPCs with a yellow ! above their head.")
+        guide.hint:SetText((ft and (ft .. "\n") or "") .. "At the quest hub, look for NPCs with a yellow ! above their head.")
     else
         guide.hint:SetText(buildHintText(step))
     end
@@ -3323,9 +3323,9 @@ local function travelAdvice(step)
     if CITY_MAPS[pn] then t = t .. " Leave the city first." end
     if pi and si and pi ~= si then
         local horde = UnitFactionGroup and UnitFactionGroup("player") == "Horde"
-        t = t .. " That is another continent, so you can't fly there. " ..
-            (horde and "Take the zeppelin from Orgrimmar to Undercity, or a boat from Ratchet to Booty Bay, then fly or ride on."
-                      or "Take the boat from Auberdine to Menethil Harbor (or from Ratchet to Booty Bay), or a mage portal, then fly or ride on.")
+        t = t .. " Another continent, so no flying there. " ..
+            (horde and "Take the Orgrimmar zeppelin to Undercity, or a boat to Booty Bay."
+                      or "Take the Auberdine boat to Menethil, or a mage portal.")
         return t
     end
     local hub = FQ_HubFor and FQ_HubFor(sn)
@@ -3384,7 +3384,7 @@ function FQ_DescribeStep(step, withNext)
 
     if step.entrance then
         if not trav then out[#out + 1] = "Travel to " .. (db.area or "your quest area") .. ": the quest hub is " .. where .. "." end
-        out[#out + 1] = "At the quest hub, look for NPCs with a yellow ! above their head."
+        if not trav then out[#out + 1] = "Look for NPCs with a yellow ! above their head." end
     elseif not step.key then
         out[#out + 1] = (step.title or "The waypoint") .. (here and " is right here." or (" is " .. where .. zone .. "."))
     elseif step.stage == 1 then

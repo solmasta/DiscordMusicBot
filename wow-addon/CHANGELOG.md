@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.6-beta
+- Shorter travel text so it fits the guide panel; removed a duplicated quest-hub line.
+
 ## 0.9.5-beta
 - Travel advice now knows about continents: if the stop is on another continent it says flights can't get you there and suggests a boat, zeppelin or portal.
 - Shorter quest-hub text when travel advice is already shown.
