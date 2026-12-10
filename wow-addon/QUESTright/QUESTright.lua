@@ -87,7 +87,7 @@ local function vectorToWaypoint(wp)
     local target, targetInstance = waypointWorldPos(wp)
     if not target then return nil, nil, "That destination has no known position." end
     if myInstance and targetInstance and myInstance ~= targetInstance then
-        return nil, nil, "Different continent: use a boat, zeppelin, portal or flight path."
+        return nil, nil, "Different continent: use a boat, zeppelin or portal (flight paths cannot cross the sea)."
     end
     -- World coords: x grows north, y grows west.
     local dx, dy = target.x - me.x, target.y - me.y
@@ -3314,11 +3314,19 @@ local function travelAdvice(step)
     if not pm or pm == step.map then return end
     local pn, sn = mapName(pm), mapName(step.map)
     if not pn or not sn or pn == "?" or sn == "?" or pn == sn then return end
-    local t
-    if CITY_MAPS[pn] then
-        t = "You're in " .. pn .. "; this stop is in " .. sn .. ". Leave the city first."
-    else
-        t = "You're in " .. pn .. "; this stop is in " .. sn .. "."
+    local function inst(m)
+        local i = C_Map.GetWorldPosFromMapPos and C_Map.GetWorldPosFromMapPos(m, CreateVector2D(0.5, 0.5))
+        return i
+    end
+    local pi, si = inst(pm), inst(step.map)
+    local t = "You're in " .. pn .. "; this stop is in " .. sn .. "."
+    if CITY_MAPS[pn] then t = t .. " Leave the city first." end
+    if pi and si and pi ~= si then
+        local horde = UnitFactionGroup and UnitFactionGroup("player") == "Horde"
+        t = t .. " That is another continent, so you can't fly there. " ..
+            (horde and "Take the zeppelin from Orgrimmar to Undercity, or a boat from Ratchet to Booty Bay, then fly or ride on."
+                      or "Take the boat from Auberdine to Menethil Harbor (or from Ratchet to Booty Bay), or a mage portal, then fly or ride on.")
+        return t
     end
     local hub = FQ_HubFor and FQ_HubFor(sn)
     t = t .. (hub and (" Head for " .. hub .. " (use a flight path if you have one).") or " Use a flight path if you have one.")
@@ -3375,8 +3383,8 @@ function FQ_DescribeStep(step, withNext)
     end
 
     if step.entrance then
-        out[#out + 1] = "Travel to " .. (db.area or "your quest area") .. ": the quest hub is " .. where .. "."
-        out[#out + 1] = "Look for NPCs with a yellow ! above their head."
+        if not trav then out[#out + 1] = "Travel to " .. (db.area or "your quest area") .. ": the quest hub is " .. where .. "." end
+        out[#out + 1] = "At the quest hub, look for NPCs with a yellow ! above their head."
     elseif not step.key then
         out[#out + 1] = (step.title or "The waypoint") .. (here and " is right here." or (" is " .. where .. zone .. "."))
     elseif step.stage == 1 then

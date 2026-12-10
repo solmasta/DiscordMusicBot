@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.5-beta
+- Travel advice now knows about continents: if the stop is on another continent it says flights can't get you there and suggests a boat, zeppelin or portal.
+- Shorter quest-hub text when travel advice is already shown.
+
 ## 0.9.4-beta
 - Removed the compact view (the guide panel is the only panel). Its button, settings and /fq hud options are gone.
 - The addon version now shows next to "QUESTright" at the top left of the guide panel.
