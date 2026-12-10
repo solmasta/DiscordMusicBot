@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.8-beta
+- Guide panel now lays itself out to fit its text: nothing is cut off or overlaps, and the panel grows or shrinks to match.
+- Shorter flight plan lines (the last line used to be clipped).
+- Hint box no longer says "Turn in here" / "Pick up here" when you are far away.
+- Fixed a contradicting double "Turn in to:" line.
+
 ## 0.9.7-beta
 - No more flight-path advice for nearby stops (e.g. Thunder Bluff to Mulgore): it tells you to walk instead.
 - Trimmed the step text further so it fits the guide panel.

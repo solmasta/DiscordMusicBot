@@ -396,9 +396,9 @@ local function buildHintText(wp)
     local objs, inLog = logObjectives(wp.key)
 
     if wp.stage == 1 then
-        out[#out + 1] = "Pick up here, then check your log for the objectives."
+        out[#out + 1] = "Pick it up at the waypoint, then check your log for the objectives."
     elseif wp.stage == 3 then
-        out[#out + 1] = inLog and "Turn in here. Make sure every objective is done first." or "Turn in here."
+        out[#out + 1] = inLog and "Turn in at the waypoint once every objective is done." or "Turn in at the waypoint."
         if inLog then
             local unfinished = false
             for _, o in ipairs(objs) do if not o.done then unfinished = true end end
@@ -412,6 +412,8 @@ local function buildHintText(wp)
             out[#out + 1] = "Quest giver: " .. L.pickup.npc
         elseif wp.stage == 3 then
             local t = L.turnin or L.pickup
+            local qf = not L.turnin and FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(wp.key)
+            if qf and qf.finisher and qf.finisher.npc then t = nil end   -- Questie knows the real one; shown below
             if t and t.npc then
                 out[#out + 1] = "Turn in to: " .. t.npc .. (L.turnin and "" or " (assumed, same as giver)")
             end
@@ -2023,13 +2025,13 @@ guide.name:SetPoint("TOPLEFT", 14, -82)
 guide.name:SetMaxLines(2)
 guide.how = mkText(guide, "GameFontHighlight", GW)
 guide.how:SetPoint("TOPLEFT", 14, -122)
-guide.how:SetMaxLines(5)
+guide.how:SetMaxLines(9)
 guide.sub = mkText(guide, "GameFontDisableSmall", GW)
 guide.sub:SetPoint("TOPLEFT", 14, -192)
 guide.hint = mkText(guide, "GameFontNormalSmall", GW)
 guide.hint:SetPoint("TOPLEFT", 14, -208)
 guide.hint:SetTextColor(1, 0.9, 0.5)
-guide.hint:SetMaxLines(5)
+guide.hint:SetMaxLines(12)
 
 guide.upLabel = mkText(guide, "GameFontNormalSmall", GW)
 guide.upLabel:SetPoint("TOPLEFT", 14, -278)
@@ -2092,6 +2094,24 @@ end
 guide.empty1:SetScript("OnClick", function(self) if self.fn then self.fn() end end)
 guide.empty2:SetScript("OnClick", function(self) if self.fn then self.fn() end end)
 
+-- Stack the text blocks under each other so nothing overlaps or gets clipped, and size the
+-- panel to the content (the old fixed positions cut off long travel/turn-in text).
+local function layoutGuide()
+    local y = 122
+    local function put(el, h, gap) el:ClearAllPoints(); el:SetPoint("TOPLEFT", guide, "TOPLEFT", 14, -y); y = y + (h or 0) + (gap or 0) end
+    put(guide.how, math.max(guide.how:GetStringHeight() or 0, 14), 8)
+    put(guide.sub, math.max(guide.sub:GetStringHeight() or 0, 12), 6)
+    local hh = (guide.hint:GetText() or "") ~= "" and guide.hint:GetStringHeight() or 0
+    put(guide.hint, hh, 10)
+    put(guide.upLabel, 12, 2)
+    for i = 1, 4 do put(guide.up[i], 12, 1) end
+    y = y + 8
+    guide.back:ClearAllPoints(); guide.back:SetPoint("TOPLEFT", guide, "TOPLEFT", 14, -y)
+    guide.areasBtn:ClearAllPoints(); guide.areasBtn:SetPoint("TOPLEFT", guide, "TOPLEFT", 14, -(y + 26))
+    if guide.wpBtn then guide.wpBtn:ClearAllPoints(); guide.wpBtn:SetPoint("TOPLEFT", guide, "TOPLEFT", 14, -(y + 52)) end
+    guide:SetHeight(y + 52 + 22 + 14)
+end
+
 function guideUpdate()
     if not guide:IsShown() or not db then return end
     guide.areaText:SetText(db.area and ("|cff66ccff" .. db.area .. "|r") or "no area chosen")
@@ -2099,6 +2119,7 @@ function guideUpdate()
     local step = routeIndex > 0 and route[routeIndex] or nil
     for _, el in ipairs(stepEls) do el:SetShown(step ~= nil) end
     for _, el in ipairs(emptyEls) do el:SetShown(step == nil) end
+    if not step then guide:SetHeight(444) end
 
     if not step then
         if not db.area then
@@ -2167,6 +2188,7 @@ function guideUpdate()
         end
     end
     guide.back:SetEnabled(routeIndex > 1)
+    layoutGuide()
 end
 
 guide:SetScript("OnUpdate", function(self, elapsed)
@@ -2492,6 +2514,7 @@ end
 guide:SetHeight(444)
 local wpBtn = mkButton(guide, "Go to...", 90)
 wpBtn:SetPoint("TOPLEFT", 14, -406)
+guide.wpBtn = wpBtn
 wpBtn:SetScript("OnClick", FQ_ToggleWaypoints)
 local stopBtn = mkButton(guide, "Stop guiding", 106)
 stopBtn:SetPoint("LEFT", wpBtn, "RIGHT", 6, 0)
@@ -3251,12 +3274,11 @@ function FQ_FlightText(wp)
         return (active and "|cff55ff55" or "|cffbbbbbb") .. n .. ". " .. text .. "|r"
     end
     local lines = {
-        "|cff66ccffFlight plan|r",
         step(1, phase == "toStart" or phase == "board",
-            "Go to the flight master at " .. plan.from.name .. (phase == "toStart" and (" (" .. fmtYards(plan.toStart) .. " away)") or "")
-            .. ", then pick " .. plan.to.name .. " on the flight map"),
-        step(2, phase == "flying", "Fly to " .. plan.to.name .. " (sit back, the game flies you)"),
-        step(3, phase == "landed", "Then " .. fmtYards(plan.final) .. " to your destination"),
+            "Flight master at " .. plan.from.name .. (phase == "toStart" and (" (" .. fmtYards(plan.toStart) .. ")") or "")
+            .. ": fly to " .. plan.to.name),
+        step(2, phase == "flying", "Ride the flight"),
+        step(3, phase == "landed", "Then " .. fmtYards(plan.final) .. " on foot"),
     }
     return table.concat(lines, "\n")
 end

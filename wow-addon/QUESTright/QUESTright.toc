@@ -3,7 +3,7 @@
 ## Notes: Zygor-style questing helper: arrow, step-by-step guide, quest order from your log and location, flight plans, leveling paths, dungeons.
 ## Author: solmasta
 ## Category: Quests
-## Version: 0.9.7-beta
+## Version: 0.9.8-beta
 ## OptionalDeps: Questie, QuestieDB
 ## SavedVariables: QUESTrightDB, ForeverQuestingDB
 
