@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.4-beta
+- Removed the compact view (the guide panel is the only panel). Its button, settings and /fq hud options are gone.
+- The addon version now shows next to "QUESTright" at the top left of the guide panel.
+
 ## 0.9.3-beta
 - Trips into another zone now get a fair look for a flight (the straight-line distance is treated as optimistic across zones).
 - Alterac Mountains now names Tarren Mill / Southshore as the town to head for.

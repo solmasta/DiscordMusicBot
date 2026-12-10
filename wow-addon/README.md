@@ -5,7 +5,7 @@ Install: copy the `QUESTright` folder into `World of Warcraft/_classic_*/Interfa
 Open it with the minimap button or `/fq`.
 
 ## What it does
-- **Arrow + step-by-step guide.** A rotating arrow and plain-language steps: where to go, what to do, when to turn in, what's next. One panel at a time (full guide or compact view).
+- **Arrow + step-by-step guide.** A rotating arrow and plain-language steps: where to go, what to do, when to turn in, what's next. One guide panel.
 - **Quest order from your log and your location.** Pickups next to you first, then objectives and turn-ins in the shortest order. Quests more than 1 level above you are not suggested (and flagged in your log).
 - **Choose an area (optional).** Pick a zone for your level and it also suggests nearby pickups. Zones only change when you pick them; leveling-path guides suggest the next zone instead of switching (optional auto-switch in Settings).
 - **Learns as you play.** Remembers quest givers, turn-ins and objective spots from your quest log, per objective.
@@ -25,4 +25,4 @@ Open it with the minimap button or `/fq`.
 - Flight times are straight-line estimates.
 
 ## Slash commands
-`/fq` guide - `/fq hud` compact view - `/fq options` settings - `/fq area` choose area - `/fq flight` flight paths known - `/fq questie` data status - `/way x y` waypoint.
+`/fq` guide - `/fq options` settings - `/fq area` choose area - `/fq flight` flight paths known - `/fq questie` data status - `/way x y` waypoint.

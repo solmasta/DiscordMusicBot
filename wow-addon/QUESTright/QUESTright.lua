@@ -599,20 +599,14 @@ updateHudNow = function() updateHud() end
 -- or the compact HUD if that's the one the player chose. Never both.
 function FQ_ShowHud()
     if not db or db.autoHud == false then return end
-    if db.hud.shown or (FQ_GuideShown and FQ_GuideShown()) then return end
-    if db.preferMini then
-        db.hud.shown = true
-        if FQ_ApplyHud then FQ_ApplyHud() end
-    elseif FQ_OpenGuide then
-        FQ_OpenGuide()
-    end
+    if FQ_GuideShown and FQ_GuideShown() then return end
+    if FQ_OpenGuide then FQ_OpenGuide() end
 end
 
 function applyHud()
     local c = db.hud
-    hud:SetScale(c.scale)
-    hud:SetAlpha(c.alpha)
-    hud:SetShown(c.shown)
+    c.shown = false          -- the compact view was removed; only the guide panel is used
+    hud:SetShown(false)
     if c.pos then
         hud:ClearAllPoints()
         hud:SetPoint(c.pos[1], UIParent, c.pos[2], c.pos[3], c.pos[4])
@@ -669,11 +663,7 @@ end)
 mmButton:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
 
 mmButton:SetScript("OnClick", function(_, button)
-    if IsShiftKeyDown() then
-        db.hud.shown = not db.hud.shown
-        if db.hud.shown then db.preferMini = true end
-        applyHud()
-    elseif button == "RightButton" then
+    if button == "RightButton" then
         if FQ_ToggleOptions then FQ_ToggleOptions() end
     else
         if FQ_ToggleGuide then FQ_ToggleGuide() end
@@ -685,7 +675,6 @@ mmButton:SetScript("OnEnter", function(self)
     GameTooltip:AddLine("QUESTright")
     GameTooltip:AddLine("Left-click: open the guide", 1, 1, 1)
     GameTooltip:AddLine("Right-click: settings", 1, 1, 1)
-    GameTooltip:AddLine("Shift-click: " .. (db.hud.shown and "hide" or "show") .. " compact view", 1, 1, 1)
     GameTooltip:AddLine("Drag: move button", 0.7, 0.7, 0.7)
     if db.area then GameTooltip:AddLine("Area: " .. db.area, 0.4, 0.8, 1) end
     GameTooltip:Show()
@@ -723,7 +712,6 @@ function usage()
     print("  /fq flight                how many of your flight paths I know")
     print("  /fq why                   where the current step's location came from (for bug reports)")
     print("  /fq options               open the settings panel (also: shift-click the minimap button)")
-    print("  /fq hud [show|hide|lock|unlock|scale n|alpha n|reset]   the info panel")
     print("  /fq reset                 reset arrow position")
 end
 
@@ -1834,12 +1822,8 @@ local function plain(v) return tostring(v) end
 local function yd(v) return v .. " yd" end
 
 -- HUD
-optHeader("HUD")
-optCheck("Compact view (replaces the guide window)", function() return db.hud.shown end, function(v) db.hud.shown = v; applyHud() end)
-optCheck("Open the guide (or compact view) automatically when I have a destination", function() return db.autoHud ~= false end, function(v) db.autoHud = v end)
-optCheck("Lock HUD and compass bar (no dragging)", function() return db.hud.locked end, function(v) db.hud.locked = v end)
-optSlider("Compact view size", 0.5, 3, 0.1, function() return db.hud.scale end, function(v) db.hud.scale = v; applyHud() end, function(v) return string.format("%.1f", v) end)
-optSlider("Opacity", 0.2, 1, 0.1, function() return db.hud.alpha end, function(v) db.hud.alpha = v; applyHud() end, pct)
+optHeader("Guide")
+optCheck("Open the guide automatically when I have a destination", function() return db.autoHud ~= false end, function(v) db.autoHud = v end)
 local function sizeFmt(v) return string.format("%.1fx", v) end
 optSlider("Arrow size (arrow and its text)", 0.5, 3, 0.1, function() return db.arrowScale or 1.5 end,
     function(v) db.arrowScale = v; FQ_ApplyScales() end, sizeFmt)
@@ -1886,7 +1870,7 @@ oy = oy - 30
 
 -- Maintenance
 optHeader("Maintenance")
-optButton("Reset positions", 120, function() if SlashCmdList.FOREVERQUESTING then SlashCmdList.FOREVERQUESTING("reset"); SlashCmdList.FOREVERQUESTING("hud reset") end refreshOptions() end)
+optButton("Reset positions", 120, function() if SlashCmdList.FOREVERQUESTING then SlashCmdList.FOREVERQUESTING("reset") end refreshOptions() end)
 local forgetBtn
 forgetBtn = optButton("Forget learned data", 140, function(self)
     if not self.armed then
@@ -2011,6 +1995,13 @@ guide:SetPoint("LEFT", UIParent, "LEFT", 30, 60)
 guide.title = mkText(guide, "GameFontNormal")
 guide.title:SetPoint("TOPLEFT", 14, -12)
 guide.title:SetText("QUESTright")
+guide.ver = mkText(guide, "GameFontDisableSmall")
+do
+    local getMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+    local v = getMeta and getMeta(ADDON, "Version")
+    guide.ver:SetText(v and ("v" .. v) or "")
+    guide.ver:SetPoint("TOPLEFT", 14 + guide.title:GetStringWidth() + 6, -15)
+end
 guide.areaText = mkText(guide, "GameFontHighlightSmall", 150, "RIGHT")
 guide.areaText:SetPoint("TOPRIGHT", -30, -14)
 
@@ -2062,8 +2053,6 @@ guide.areasBtn = mkButton(guide, "Choose area", 90)
 guide.areasBtn:SetPoint("TOPLEFT", 14, -380)
 guide.settingsBtn = mkButton(guide, "Settings", 90)
 guide.settingsBtn:SetPoint("LEFT", guide.areasBtn, "RIGHT", 6, 0)
-guide.hudBtn = mkButton(guide, "Compact view", 96)
-guide.hudBtn:SetPoint("LEFT", guide.settingsBtn, "RIGHT", 6, 0)
 
 -- Shown instead of a step when there is no route yet.
 guide.emptyText = mkText(guide, "GameFontHighlight", GW, "CENTER")
@@ -2205,7 +2194,6 @@ guide.replan:SetScript("OnClick", function()
 end)
 guide.areasBtn:SetScript("OnClick", function() FQ_OpenPicker() end)
 guide.settingsBtn:SetScript("OnClick", function() FQ_ToggleOptions() end)
-guide.hudBtn:SetScript("OnClick", function() db.hud.shown = true; db.preferMini = true; applyHud() end)
 
 function FQ_ToggleGuide()
     if guide:IsShown() then guide:Hide() else guide:Show() end
@@ -3046,7 +3034,7 @@ end
 
 -- Guides button on the guide window
 local guidesBtn = mkButton(guide, "Guides", 80)
-guidesBtn:SetPoint("LEFT", stopBtn, "RIGHT", 6, 0)
+guidesBtn:SetPoint("LEFT", guide.settingsBtn, "RIGHT", 6, 0)
 guidesBtn:SetScript("OnClick", FQ_ToggleGuides)
 stopBtn:SetScript("OnClick", function()
     routeIndex = 0
@@ -3435,21 +3423,8 @@ function FQ_DescribeStep(step, withNext)
     return table.concat(out, " ")
 end
 
-function handlers.hud(args)
-    local c = db.hud
-    local cmd, val = args:match("^(%S*)%s*(.-)$")
-    cmd = cmd:lower()
-    if cmd == "" then c.shown = not c.shown
-    elseif cmd == "show" then c.shown = true
-    elseif cmd == "hide" then c.shown = false
-    elseif cmd == "lock" then c.locked = true; say("HUD locked.")
-    elseif cmd == "unlock" then c.locked = false; say("HUD unlocked: drag to move.")
-    elseif cmd == "scale" and tonumber(val) then c.scale = math.max(0.5, math.min(3, tonumber(val)))
-    elseif cmd == "alpha" and tonumber(val) then c.alpha = math.max(0.2, math.min(1, tonumber(val)))
-    elseif cmd == "reset" then c.pos = nil; c.scale = 1.5; c.alpha = 0.8; c.shown = false
-        hud:ClearAllPoints(); hud:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -40, -220)
-    else say("/fq hud [show|hide|lock|unlock|scale <0.5-2>|alpha <0.2-1>|reset]") return end
-    applyHud()
+function handlers.hud()
+    say("The compact view was removed. Use /fq for the guide.")
 end
 
 SLASH_FOREVERQUESTING1 = "/fq"
