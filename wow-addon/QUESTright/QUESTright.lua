@@ -721,6 +721,7 @@ function usage()
     print("  /fq guides                leveling paths and imported quest guides")
     print("  /fq questie               show whether Questie's quest data is connected")
     print("  /fq flight                how many of your flight paths I know")
+    print("  /fq why                   where the current step's location came from (for bug reports)")
     print("  /fq options               open the settings panel (also: shift-click the minimap button)")
     print("  /fq hud [show|hide|lock|unlock|scale n|alpha n|reset]   the info panel")
     print("  /fq reset                 reset arrow position")
@@ -1366,28 +1367,29 @@ local function effectiveStops()
             local hasDo = manualHas(title, 2)
             if not complete and not hasDo then
                 if spot then
-                    out[#out + 1] = { map = spot.map, x = spot.x, y = spot.y, stage = 2, key = title, title = title }
+                    out[#out + 1] = { map = spot.map, x = spot.x, y = spot.y, stage = 2, key = title, title = title, src = "where you made progress" }
                     hasDo = true
                 elseif gm then
-                    out[#out + 1] = { map = gm, x = gx, y = gy, stage = 2, key = title, title = title }
+                    out[#out + 1] = { map = gm, x = gx, y = gy, stage = 2, key = title, title = title, src = "the game's quest marker" }
                     hasDo = true
                 elseif qi and qi.objective then
-                    out[#out + 1] = { map = qi.objective.map, x = qi.objective.x, y = qi.objective.y, stage = 2, key = title, title = title }
+                    out[#out + 1] = { map = qi.objective.map, x = qi.objective.x, y = qi.objective.y, stage = 2, key = title, title = title, src = "Questie data" }
                     hasDo = true
                 end
             end
             local t, assumed, npc = e.turnin, false, e.turnin and e.turnin.npc
+            local tsrc = "a turn-in you did before"
             if not t and qi and qi.finisher then
-                t, npc = qi.finisher, qi.finisher.npc
+                t, npc, tsrc = qi.finisher, qi.finisher.npc, "Questie data"
             elseif not t and complete and gm then
-                t = { map = gm, x = gx, y = gy }
+                t, tsrc = { map = gm, x = gx, y = gy }, "the game's quest marker"
             elseif not t then
-                t, assumed = e.pickup, true
+                t, assumed, tsrc = e.pickup, true, "a guess: where you picked it up"
             end
             if t and not manualHas(title, 3) then
                 -- Turn-in always gets a step. If the objectives aren't done and I don't know
                 -- where they are, it goes at the end of the route ("late") instead of first.
-                out[#out + 1] = { map = t.map, x = t.x, y = t.y, stage = 3, key = title, title = title,
+                out[#out + 1] = { map = t.map, x = t.x, y = t.y, stage = 3, key = title, title = title, src = tsrc,
                                   guess = assumed, npc = npc, late = not (complete or hasDo) }
             end
         end
@@ -1531,7 +1533,7 @@ local function planRoute(silent)
         local wp = st.wp
         db.route[i] = {
             map = wp.map, x = wp.x, y = wp.y, questID = wp.questID, key = wp.key, stage = wp.stage,
-            entrance = wp.entrance, guess = wp.guess, npc = wp.npc, late = wp.late, level = wp.level,
+            entrance = wp.entrance, guess = wp.guess, npc = wp.npc, late = wp.late, level = wp.level, src = wp.src,
             title = string.format("%s: %s%s%s", STAGE_NAME[wp.stage], wp.key, wp.guess and " (assumed)" or "",
                 (FQ_LevelCaution and FQ_LevelCaution({ key = wp.key, stage = wp.stage, level = wp.level })) and " |cffff6666(!)|r" or ""),
         }
@@ -3267,6 +3269,20 @@ function FQ_FlightText(wp)
     return table.concat(lines, "\n")
 end
 
+-- /fq why: where did the current step's location come from? (for bug reports)
+function handlers.why()
+    local st = active
+    if not st then say("No active step.") return end
+    local pm = C_Map.GetBestMapForUnit("player")
+    local pp = pm and C_Map.GetPlayerMapPosition(pm, "player")
+    local yards = vectorToWaypoint(st)
+    say(string.format("Step: %s", st.title or st.key or "?"))
+    say(string.format("  location from: %s", st.src or "a saved/manual point"))
+    say(string.format("  target map: %s (id %s) at %.1f, %.1f", mapName(st.map) or "?", tostring(st.map), (st.x or 0) * 100, (st.y or 0) * 100))
+    say(string.format("  you: %s (id %s) at %s", pm and mapName(pm) or "?", tostring(pm), pp and string.format("%.1f, %.1f", pp.x * 100, pp.y * 100) or "no position"))
+    say("  straight-line distance: " .. (yards and string.format("%d yards", yards) or "unknown"))
+end
+
 function handlers.flight()
     local mine = db.taxiByChar[charKey()]
     local n = 0
@@ -3308,13 +3324,13 @@ local function travelAdvice(step)
     if not pn or not sn or pn == "?" or sn == "?" or pn == sn then return end
     local t
     if CITY_MAPS[pn] then
-        t = "You're inside " .. pn .. " and this stop is in " .. sn .. ". Leave the city first (nearest exit, or a flight path or zeppelin that goes that way)."
+        t = "You're in " .. pn .. "; this stop is in " .. sn .. ". Leave the city first."
     else
-        t = "You're in " .. pn .. " and this stop is in " .. sn .. ", a different zone."
+        t = "You're in " .. pn .. "; this stop is in " .. sn .. "."
     end
     local hub = FQ_HubFor and FQ_HubFor(sn)
-    if hub then t = t .. " Head for " .. hub .. " first, then follow the arrow." end
-    t = t .. " If you have a flight path near it, use that. The arrow points as the crow flies and can't see roads, tunnels or water, so the distance is a minimum."
+    t = t .. (hub and (" Head for " .. hub .. " (use a flight path if you have one).") or " Use a flight path if you have one.")
+    t = t .. " Distance is as the crow flies."
     return t
 end
 

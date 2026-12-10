@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.2-beta
+- Shorter travel advice so it no longer gets cut off in the guide panel.
+- New /fq why: shows where the current step's location came from (your progress, the game's quest marker, Questie or a guess), the target and your map, and the straight-line distance. Use it when an arrow points somewhere that looks wrong.
+
 ## 0.9.1-beta
 - Fixed a start-up error (saved data not loading after the rename).
 - Steps in another zone, or when you are inside a city, now say so plainly: where you are, where the stop is, the nearest town to head for, and that distance/direction is as the crow flies.
