@@ -2566,12 +2566,12 @@ local HUB = {
     ["Nagrand"] = "Telaar or Garadar",
 }
 local HUB_A = {
-    ["Hillsbrad Foothills"] = "Southshore", ["Ashenvale"] = "Astranaar", ["Arathi Highlands"] = "Refuge Pointe",
+    ["Hillsbrad Foothills"] = "Southshore", ["Alterac Mountains"] = "Southshore (Hillsbrad Foothills)", ["Ashenvale"] = "Astranaar", ["Arathi Highlands"] = "Refuge Pointe",
     ["The Hinterlands"] = "Aerie Peak", ["Desolace"] = "Nijel's Point", ["Dustwallow Marsh"] = "Theramore Isle",
     ["Feralas"] = "Feathermoon Stronghold", ["Riverglades"] = "Farholde Keep",
 }
 local HUB_H = {
-    ["Hillsbrad Foothills"] = "Tarren Mill", ["Ashenvale"] = "Splintertree Post", ["Arathi Highlands"] = "Hammerfall",
+    ["Hillsbrad Foothills"] = "Tarren Mill", ["Alterac Mountains"] = "Tarren Mill (Hillsbrad Foothills)", ["Ashenvale"] = "Splintertree Post", ["Arathi Highlands"] = "Hammerfall",
     ["The Hinterlands"] = "Revantusk Village", ["Desolace"] = "Shadowprey Village", ["Dustwallow Marsh"] = "Brackenwall Village",
     ["Feralas"] = "Camp Mojache", ["Riverglades"] = "Rog'mar",
 }
@@ -3186,6 +3186,10 @@ local function flightPlanFor(wp)
     if pm and me and dest then
         local pc, wc = continentOf(pm), continentOf(wp.map)
         local D = d2(me.x, me.y, dest.x, dest.y)
+        -- Crossing into another zone is rarely a straight walk (lakes, mountains, city exits):
+        -- treat the straight-line distance as optimistic so a flight gets a fair look.
+        local pn, wn = mapName(pm), mapName(wp.map)
+        if pn and wn and pn ~= "?" and wn ~= "?" and pn ~= wn then D = D * 1.6 end
         if pc and pc == wc and D >= FLIGHT_MIN_TRIP then
             local nodes = taxiNodes(pc)
             local reach = db.taxiReach and db.taxiReach[charKey()] and db.taxiReach[charKey()][pc] or {}
@@ -3330,7 +3334,6 @@ local function travelAdvice(step)
     end
     local hub = FQ_HubFor and FQ_HubFor(sn)
     t = t .. (hub and (" Head for " .. hub .. " (use a flight path if you have one).") or " Use a flight path if you have one.")
-    t = t .. " Distance is as the crow flies."
     return t
 end
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.3-beta
+- Trips into another zone now get a fair look for a flight (the straight-line distance is treated as optimistic across zones).
+- Alterac Mountains now names Tarren Mill / Southshore as the town to head for.
+- Travel advice no longer repeats "as the crow flies".
+
 ## 0.9.2-beta
 - Shorter travel advice so it no longer gets cut off in the guide panel.
 - New /fq why: shows where the current step's location came from (your progress, the game's quest marker, Questie or a guess), the target and your map, and the straight-line distance. Use it when an arrow points somewhere that looks wrong.
