@@ -3328,8 +3328,12 @@ local function travelAdvice(step)
                       or "Take the Auberdine boat to Menethil, or a mage portal.")
         return t
     end
+    local yards = vectorToWaypoint(step)
+    if yards and yards < 2500 then
+        return t .. " It's close: walk there, no flight needed."
+    end
     local hub = FQ_HubFor and FQ_HubFor(sn)
-    t = t .. (hub and (" Head for " .. hub .. " (use a flight path if you have one).") or " Use a flight path if you have one.")
+    t = t .. (hub and (" Head for " .. hub .. " (fly if there's a flight master you know).") or " Fly if there's a flight master you know.")
     return t
 end
 
@@ -3390,11 +3394,10 @@ function FQ_DescribeStep(step, withNext)
     elseif step.stage == 1 then
         local who = npc or "the quest giver"
         if here then
-            out[#out + 1] = "You're at the quest giver. Talk to " .. who .. " (yellow ! above their head) and accept " .. q .. "."
+            out[#out + 1] = "You're at the quest giver. Talk to " .. who .. " (yellow !) and accept " .. q .. "."
         else
-            out[#out + 1] = "Go to " .. who .. zone .. ": " .. where .. ". Talk to them (look for the yellow !) and accept " .. q .. "."
+            out[#out + 1] = "Go to " .. who .. zone .. ": " .. where .. ". Accept " .. q .. "."
         end
-        out[#out + 1] = "I'll move on as soon as it's in your quest log."
     elseif step.stage == 2 then
         out[#out + 1] = (here and ("You're in the objective area for " .. q .. ".")
             or ("Go to the objective area for " .. q .. zone .. ": " .. where .. ".")) 
@@ -3403,7 +3406,7 @@ function FQ_DescribeStep(step, withNext)
         local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(step.key)
         local t = L and (L.turnin or L.pickup)
         local turnNpc = (qi and qi.finisher and qi.finisher.npc) or (t and t.npc)
-        out[#out + 1] = "When every objective is complete I'll send you to turn it in" .. (turnNpc and (" to " .. turnNpc) or "") .. "."
+        out[#out + 1] = "Then turn it in" .. (turnNpc and (" to " .. turnNpc) or "") .. "."
     else
         local items, unfinished, inLog = objectiveList(step.key)
         local who = npc or "the quest giver"
@@ -3412,10 +3415,9 @@ function FQ_DescribeStep(step, withNext)
             out[#out + 1] = "Then go to " .. who .. zone .. " (" .. where .. ") and hand in " .. q .. "."
         else
             out[#out + 1] = (here and ("You're at the turn-in. Talk to " .. who .. " (yellow ? above their head).")
-                or ("Go to " .. who .. zone .. ": " .. where .. ". Talk to them (look for the yellow ?)."))
-            out[#out + 1] = "Turn in " .. q .. ": pick a reward if you're offered one, then click Complete Quest."
+                or ("Go to " .. who .. zone .. ": " .. where .. ". Talk to them (yellow ?)."))
+            out[#out + 1] = "Turn in " .. q .. " (pick a reward if offered)."
         end
-        out[#out + 1] = "I'll move on once it leaves your quest log."
     end
 
     if withNext and db.route and routeIndex > 0 then
