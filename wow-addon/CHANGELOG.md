@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.7-beta
+- No more flight-path advice for nearby stops (e.g. Thunder Bluff to Mulgore): it tells you to walk instead.
+- Trimmed the step text further so it fits the guide panel.
+
 ## 0.9.6-beta
 - Shorter travel text so it fits the guide panel; removed a duplicated quest-hub line.
 
