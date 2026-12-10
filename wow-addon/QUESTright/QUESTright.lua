@@ -2603,6 +2603,7 @@ local function hubFor(zone)
     local f = myFaction()
     return (f == "A" and HUB_A[zone]) or (f == "H" and HUB_H[zone]) or HUB[zone]
 end
+FQ_HubFor = hubFor
 
 function FQ_UpdateGuide(force)
     local ag = db and db.activeGuide
@@ -3282,7 +3283,7 @@ do
 local COMPASS8 = { "north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west" }
 
 -- "about 340 yards to the north-east (to your right)"
-local function dirPhrase(step)
+local function dirPhrase(step, crow)
     local yards, bearing, why = vectorToWaypoint(step)
     if not yards then return why or "somewhere I can't measure from here" end
     if yards < 40 then return "right here" end
@@ -3291,7 +3292,30 @@ local function dirPhrase(step)
     local a = math.abs(rel)
     local side = (a < 0.5 and "straight ahead") or (a > 2.6 and "behind you") or (rel > 0 and "to your right" or "to your left")
     local dist = yards >= 1000 and string.format("%.1f thousand yards", yards / 1000) or string.format("%d yards", yards)
+    if crow then return string.format("about %s to the %s as the crow flies", dist, COMPASS8[idx + 1]) end
     return string.format("about %s to the %s (%s)", dist, COMPASS8[idx + 1], side)
+end
+
+-- When the stop is in another zone (or you're inside a city), say so plainly and tell the
+-- player how to get there instead of pretending it's a straight walk.
+local CITY_MAPS = { ["Undercity"] = true, ["Orgrimmar"] = true, ["Stormwind City"] = true, ["Ironforge"] = true,
+                    ["Darnassus"] = true, ["Thunder Bluff"] = true }
+local function travelAdvice(step)
+    if not (step and step.map and C_Map and C_Map.GetBestMapForUnit) then return end
+    local pm = C_Map.GetBestMapForUnit("player")
+    if not pm or pm == step.map then return end
+    local pn, sn = mapName(pm), mapName(step.map)
+    if not pn or not sn or pn == "?" or sn == "?" or pn == sn then return end
+    local t
+    if CITY_MAPS[pn] then
+        t = "You're inside " .. pn .. " and this stop is in " .. sn .. ". Leave the city first (nearest exit, or a flight path or zeppelin that goes that way)."
+    else
+        t = "You're in " .. pn .. " and this stop is in " .. sn .. ", a different zone."
+    end
+    local hub = FQ_HubFor and FQ_HubFor(sn)
+    if hub then t = t .. " Head for " .. hub .. " first, then follow the arrow." end
+    t = t .. " If you have a flight path near it, use that. The arrow points as the crow flies and can't see roads, tunnels or water, so the distance is a minimum."
+    return t
 end
 
 local function zonePhrase(step)
@@ -3333,12 +3357,14 @@ function FQ_DescribeStep(step, withNext)
         if step.stage == 1 then npc = L.pickup and L.pickup.npc
         elseif step.stage == 3 then local t = L.turnin or L.pickup; npc = t and t.npc end
     end
-    local where, zone = dirPhrase(step), zonePhrase(step)
+    local trav = travelAdvice(step)
+    local where, zone = dirPhrase(step, trav ~= nil), zonePhrase(step)
     local here = where == "right here"
     local out = {}
+    if trav then out[1] = trav end
     local caution = FQ_LevelCaution(step)
     if caution then
-        out[1] = step.stage == 1 and (caution .. " Think before you accept it.") or caution
+        out[#out + 1] = step.stage == 1 and (caution .. " Think before you accept it.") or caution
     end
 
     if step.entrance then
