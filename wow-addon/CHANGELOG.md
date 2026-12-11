@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.26-beta
+- Quest lists for the classic dungeons (Ragefire Chasm to Upper Blackrock Spire). They list quest names only; the Quests button and Plan these work for them like the others.
+
 ## 0.9.25-beta
 - The Dungeons window now also lists the classic dungeons (Ragefire Chasm to Scholomance), on two extra pages. Use the Switch list button. Levels and zones are listed; entrance spots are approximate and no quest lists are included for them yet.
 

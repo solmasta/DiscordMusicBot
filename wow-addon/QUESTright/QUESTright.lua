@@ -3079,6 +3079,142 @@ local DUNGEON_QUESTS = {
         { "Essence of Seeping Slimes", 55, "H", "Chemist Fuely", "Undercity, Apothecarium" },
         { "The Dark Crystal", 55, "H", "Master Apothecary Faranell", "Undercity, Apothecarium" },
     },
+    ["Ragefire Chasm"] = {
+        { "Slaying the Beast", nil, nil },
+        { "The Power to Destroy...", nil, nil },
+        { "Testing an Enemy's Strength", nil, nil },
+        { "Searching for the Lost Satchel", nil, nil },
+        { "Hidden Enemies", nil, nil },
+    },
+    ["Wailing Caverns"] = {
+        { "Deviate Hides", nil, nil },
+        { "Smart Drinks", nil, nil },
+        { "Leaders of the Fang", nil, nil },
+        { "Trouble at the Docks", nil, nil },
+        { "The Glowing Shard", nil, nil },
+        { "Serpentbloom", nil, nil },
+    },
+    ["The Deadmines"] = {
+        { "The Defias Brotherhood", nil, nil },
+        { "Underground Assault", nil, nil },
+        { "Collecting Memories", nil, nil },
+        { "Red Silk Bandanas", nil, nil },
+        { "Oh Brother...", nil, nil },
+    },
+    ["Shadowfang Keep"] = {
+        { "Arugal Must Die", nil, nil },
+        { "Deathstalkers in Shadowfang", nil, nil },
+        { "The Book of Ur", nil, nil },
+        { "The Orb of Soran'ruk", nil, nil },
+        { "Doom Weed", nil, nil },
+    },
+    ["Blackfathom Deeps"] = {
+        { "Twilight Falls", nil, nil },
+        { "In Search of Thaelrid", nil, nil },
+        { "Allegiance to the Old Gods", nil, nil },
+        { "Knowledge in the Deeps", nil, nil },
+        { "Researching the Corruption", nil, nil },
+    },
+    ["The Stockade"] = {
+        { "The Color of Blood", nil, nil },
+        { "Quell The Uprising", nil, nil },
+        { "What Comes Around...", nil, nil },
+        { "Crime and Punishment", nil, nil },
+    },
+    ["Gnomeregan"] = {
+        { "The Grand Betrayal", nil, nil },
+        { "Data Rescue", nil, nil },
+        { "Essential Artificials", nil, nil },
+        { "Rig Wars", nil, nil },
+        { "Tinkmaster Overspark", nil, nil },
+        { "Save Techbot's Brain!", nil, nil },
+    },
+    ["Razorfen Kraul"] = {
+        { "Going, Going, Guano!", nil, nil },
+        { "Willix the Importer", nil, nil },
+        { "Blueleaf Tubers", nil, nil },
+        { "Mortality Wanes", nil, nil },
+        { "A Vengeful Fate", nil, nil },
+        { "Agamaggan's Charge", nil, nil },
+    },
+    ["Scarlet Monastery"] = {
+        { "In the Name of the Light", nil, nil },
+        { "Mythology of the Titans", nil, nil },
+        { "Brother Anton", nil, nil },
+        { "Down the Scarlet Path", nil, nil },
+        { "Compendium of the Fallen", nil, nil },
+        { "Vorrel's Revenge", nil, nil },
+    },
+    ["Razorfen Downs"] = {
+        { "Bring the End", nil, nil },
+        { "Bring the Light", nil, nil },
+        { "The Dead Heroes", nil, nil },
+        { "Agamaggan's Blood", nil, nil },
+    },
+    ["Uldaman"] = {
+        { "Reclaimed Treasures", nil, nil },
+        { "The Lost Dwarves", nil, nil },
+        { "Power Stones", nil, nil },
+        { "Solution to Doom", nil, nil },
+        { "The Hidden Chamber", nil, nil },
+    },
+    ["Zul'Farrak"] = {
+        { "Divino-matic Rod", nil, nil },
+        { "Troll Temper", nil, nil },
+        { "The Prophecy of Mosh'aru", nil, nil },
+        { "Nekrum's Medallion", nil, nil },
+        { "Tiara of the Deep", nil, nil },
+    },
+    ["Maraudon"] = {
+        { "Corruption of Earth and Seed", nil, nil },
+        { "Vyletongue Corruption", nil, nil },
+        { "The Pariah's Instructions", nil, nil },
+        { "Shadowshard Fragments", nil, nil },
+        { "Seed of Life", nil, nil },
+    },
+    ["The Temple of Atal'Hakkar"] = {
+        { "The God Hakkar", nil, nil },
+        { "The Prophecy of Mosh'aru", nil, nil },
+        { "Into the Depths", nil, nil },
+        { "Jammal'an the Prophet", nil, nil },
+        { "Haze of Evil", nil, nil },
+    },
+    ["Blackrock Depths"] = {
+        { "The Challenge", nil, nil },
+        { "The Love Potion", nil, nil },
+        { "A Crumpled Up Note", nil, nil },
+        { "A Taste of Flame", nil, nil },
+        { "The Princess Saved?", nil, nil },
+        { "Dark Iron Legacy", nil, nil },
+    },
+    ["Dire Maul"] = {
+        { "Libram of Focus", nil, nil },
+        { "Libram of Rapidity", nil, nil },
+        { "Falrin's Vendetta", nil, nil },
+        { "Elven Legends", nil, nil },
+        { "The Instigator's Enchantment", nil, nil },
+    },
+    ["Scholomance"] = {
+        { "Kirtonos the Herald", nil, nil },
+        { "Doctor Theolen Krastinov, the Butcher", nil, nil },
+        { "Dawn's Gambit", nil, nil },
+        { "Viewing Room", nil, nil },
+        { "Barov Family Fortune", nil, nil },
+    },
+    ["Stratholme"] = {
+        { "Of Love and Family", nil, nil },
+        { "Dead Man's Plea", nil, nil },
+        { "The Archivist", nil, nil },
+        { "Houses of the Holy", nil, nil },
+        { "The Restless Souls", nil, nil },
+    },
+    ["Upper Blackrock Spire"] = {
+        { "Warlord's Command", nil, nil },
+        { "General Drakkisath's Demise", nil, nil },
+        { "For The Horde!", nil, "H" },
+        { "Seal of Ascension", nil, nil },
+        { "Dragonkin Menace", nil, nil },
+    },
 }
 
 -- Quest list window for one dungeon.
@@ -3089,7 +3225,7 @@ local dqTitle = mkText(dqp, "GameFontNormalLarge", 400)
 dqTitle:SetPoint("TOPLEFT", 14, -14)
 local dqNote = mkText(dqp, "GameFontDisableSmall", 430)
 dqNote:SetPoint("TOPLEFT", 14, -40)
-dqNote:SetText("|cff66ccffblue|r = in your log, |cff55ff55green|r = done, white = not picked up yet. From Method.gg; levels and givers may differ a little in game. Questie shows exact spots if you have it.")
+dqNote:SetText("|cff66ccffblue|r = in your log, |cff55ff55green|r = done, white = not picked up yet. Forever dungeons from Method.gg; classic lists are quest names only (no level or giver). Questie shows exact spots if you have it.")
 local dqBody = mkText(dqp, "GameFontHighlightSmall", 430)
 dqBody:SetMaxLines(0)
 dqBody:SetSpacing(3)
@@ -3107,7 +3243,8 @@ local function showDungeonQuests(d)
             n = n + 1
             local inLog = questState and questState(q[1])
             local col = db.done[q[1]] and "|cff55ff55" or (inLog and "|cff66ccff" or "|cffffffff")
-            out[#out + 1] = string.format("%s[%d] %s|r  -  %s, %s", col, q[2], q[1], q[4], q[5])
+            out[#out + 1] = col .. (q[2] and ("[" .. q[2] .. "] ") or "") .. q[1] .. "|r"
+                .. (q[4] and ("  -  " .. q[4] .. (q[5] and (", " .. q[5]) or "")) or "")
         end
     end
     if n == 0 then out[1] = "No quests listed for this dungeon yet." end
