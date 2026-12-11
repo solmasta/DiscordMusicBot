@@ -1336,6 +1336,17 @@ do
                 end
             end
         end
+        -- Forever-only dungeon quests that QuestieDB lacks (placed at their giver's spawn)
+        for name, r in pairs(QUESTRIGHT_EXTRA or {}) do
+            if (r[2] == "" or r[2] == fac) and ((dg and r[5] == dg[1]) or (not dg and r[1] >= lo and r[1] <= hi)) then
+                local pts = parse(r[4])
+                local pt = nearestPoint(pts)
+                if pt and (dg or uiMapName(pt.map) == area) then
+                    local d = me and legYards(pt, me) or 1e9
+                    out[#out + 1] = { name = name, map = pt.map, x = pt.x, y = pt.y, npc = r[3], level = r[1], d = d or 1e9 }
+                end
+            end
+        end
         table.sort(out, function(a, b) return a.d < b.d end)
         cacheKey, cacheList, cacheT = key, out, GetTime()
         return out

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.31-beta
+- Added 19 Forever-only dungeon quests that Questie's data lacks (Excavation Site, City of Dalaran, Drowned City, Blackmaw Hold, Shaper's Terrace), placed at their quest giver. Plan these can now point to their givers.
+
 ## 0.9.30-beta
 - Built-in quest data for WoW Forever (4,000+ quests: givers, turn-ins and objective spots), so Questie is no longer needed. It is derived from QuestieDB/Questie under the GPL v3. Questie is still used if you have it.
 
