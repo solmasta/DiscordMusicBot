@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.13-beta
+- Guide redesign: colour-coded action bar, quest name with NPC and distance right underneath, instructions and hints in their own tidy boxes.
+- Big Back / Skip buttons; Area, Go to, Guides and Settings in one row; Rebuild and Stop guiding below.
+
 ## 0.9.12-beta
 - Windows are now solid (no see-through text from behind).
 - Only one side window (area picker, Go to, Guides, Dungeons, Settings) is open at a time, and it opens beside the guide instead of on top of it. Drag a window and it stays where you put it.

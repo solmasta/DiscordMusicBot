@@ -2030,9 +2030,9 @@ guide.barFill:SetPoint("TOPLEFT", guide.barBG, "TOPLEFT")
 guide.stepNo = mkText(guide, "GameFontDisableSmall", GW)
 guide.stepNo:SetPoint("TOPLEFT", 14, -46)
 guide.action = mkText(guide, "GameFontNormalLarge", GW)
-guide.action:SetPoint("TOPLEFT", 14, -60)
+guide.action:SetPoint("TOPLEFT", 18, -60)
 guide.name = mkText(guide, "GameFontHighlightLarge", GW)
-guide.name:SetPoint("TOPLEFT", 14, -82)
+guide.name:SetPoint("TOPLEFT", 18, -78)
 guide.name:SetMaxLines(2)
 guide.how = mkText(guide, "GameFontHighlight", GW)
 guide.how:SetPoint("TOPLEFT", 14, -122)
@@ -2044,6 +2044,14 @@ guide.hint:SetPoint("TOPLEFT", 14, -208)
 guide.hint:SetTextColor(1, 0.9, 0.5)
 guide.hint:SetMaxLines(12)
 
+-- soft panels behind the instruction and hint text, and a colour accent for the action type
+guide.howBG = guide:CreateTexture(nil, "BACKGROUND", nil, -7)
+guide.howBG:SetColorTexture(0.11, 0.14, 0.24, 1)
+guide.hintBG = guide:CreateTexture(nil, "BACKGROUND", nil, -7)
+guide.hintBG:SetColorTexture(0.20, 0.16, 0.07, 1)
+guide.accent = guide:CreateTexture(nil, "ARTWORK")
+guide.accent:SetSize(4, 34)
+guide.accent:SetPoint("TOPLEFT", 8, -60)
 guide.upLabel = mkText(guide, "GameFontNormalSmall", GW)
 guide.upLabel:SetPoint("TOPLEFT", 14, -278)
 guide.upLabel:SetText("Coming up")
@@ -2062,7 +2070,7 @@ guide.skip:SetPoint("LEFT", guide.back, "RIGHT", 6, 0)
 guide.replan = mkButton(guide, "Rebuild", 96)
 guide.replan:SetPoint("LEFT", guide.skip, "RIGHT", 6, 0)
 
-guide.areasBtn = mkButton(guide, "Choose area", 90)
+guide.areasBtn = mkButton(guide, "Area", 70)
 guide.areasBtn:SetPoint("TOPLEFT", 14, -380)
 guide.settingsBtn = mkButton(guide, "Settings", 90)
 guide.settingsBtn:SetPoint("LEFT", guide.areasBtn, "RIGHT", 6, 0)
@@ -2075,7 +2083,7 @@ guide.empty1:SetPoint("TOP", guide, "TOP", 0, -170)
 guide.empty2 = mkButton(guide, "", 220, 24)
 guide.empty2:SetPoint("TOP", guide, "TOP", 0, -206)
 
-local stepEls = { guide.stepNo, guide.action, guide.name, guide.how, guide.sub, guide.hint, guide.upLabel,
+local stepEls = { guide.accent, guide.howBG, guide.stepNo, guide.action, guide.name, guide.how, guide.sub, guide.hint, guide.upLabel,
                   guide.back, guide.skip, guide.replan, guide.barBG, guide.barFill }
 for _, fs in ipairs(guide.up) do stepEls[#stepEls + 1] = fs end
 local emptyEls = { guide.emptyText, guide.empty1, guide.empty2 }
@@ -2107,20 +2115,58 @@ guide.empty2:SetScript("OnClick", function(self) if self.fn then self.fn() end e
 
 -- Stack the text blocks under each other so nothing overlaps or gets clipped, and size the
 -- panel to the content (the old fixed positions cut off long travel/turn-in text).
+local function placeButtons(y, withNav)
+    local function at(b, x, yy, w, h) b:ClearAllPoints(); b:SetPoint("TOPLEFT", guide, "TOPLEFT", x, -yy); b:SetSize(w, h) end
+    if withNav then
+        at(guide.back, 14, y, 144, 28)
+        at(guide.skip, 162, y, 144, 28)
+        y = y + 34
+    end
+    at(guide.areasBtn, 14, y, 70, 22)
+    if guide.wpBtn then at(guide.wpBtn, 88, y, 70, 22) end
+    if guide.guidesBtn then at(guide.guidesBtn, 162, y, 70, 22) end
+    at(guide.settingsBtn, 236, y, 70, 22)
+    y = y + 26
+    if withNav then at(guide.replan, 14, y, 144, 22) end
+    if guide.stopBtn then at(guide.stopBtn, withNav and 162 or 14, y, withNav and 144 or 292, 22) end
+    return y + 22
+end
+
+-- Stack the blocks under each other so nothing overlaps or gets clipped, and size the panel
+-- to the content.
 local function layoutGuide()
-    local y = 122
-    local function put(el, h, gap) el:ClearAllPoints(); el:SetPoint("TOPLEFT", guide, "TOPLEFT", 14, -y); y = y + (h or 0) + (gap or 0) end
-    put(guide.how, math.max(guide.how:GetStringHeight() or 0, 14), 8)
-    put(guide.sub, math.max(guide.sub:GetStringHeight() or 0, 12), 6)
-    local hh = (guide.hint:GetText() or "") ~= "" and guide.hint:GetStringHeight() or 0
-    put(guide.hint, hh, 10)
+    local y = 78
+    local function put(el, h, gap) el:ClearAllPoints(); el:SetPoint("TOPLEFT", guide, "TOPLEFT", 18, -y); y = y + (h or 0) + (gap or 0) end
+    put(guide.name, math.max(guide.name:GetStringHeight() or 0, 18), 4)
+    put(guide.sub, math.max(guide.sub:GetStringHeight() or 0, 12), 10)
+    -- instruction box
+    local hy = y
+    y = y + 6
+    guide.how:ClearAllPoints(); guide.how:SetPoint("TOPLEFT", guide, "TOPLEFT", 20, -y)
+    local hh = math.max(guide.how:GetStringHeight() or 0, 14)
+    guide.howBG:ClearAllPoints()
+    guide.howBG:SetPoint("TOPLEFT", guide, "TOPLEFT", 14, -hy)
+    guide.howBG:SetPoint("BOTTOMRIGHT", guide, "TOPLEFT", 14 + GW, -(y + hh + 6))
+    y = y + hh + 6 + 10
+    -- hint box (only when there is something to say)
+    local hint = guide.hint:GetText() or ""
+    if hint ~= "" then
+        local ty = y
+        y = y + 6
+        guide.hint:ClearAllPoints(); guide.hint:SetPoint("TOPLEFT", guide, "TOPLEFT", 20, -y)
+        local th = guide.hint:GetStringHeight() or 0
+        guide.hintBG:ClearAllPoints()
+        guide.hintBG:SetPoint("TOPLEFT", guide, "TOPLEFT", 14, -ty)
+        guide.hintBG:SetPoint("BOTTOMRIGHT", guide, "TOPLEFT", 14 + GW, -(y + th + 6))
+        guide.hintBG:Show()
+        y = y + th + 6 + 10
+    else
+        guide.hintBG:Hide()
+    end
     put(guide.upLabel, 12, 2)
     for i = 1, 4 do put(guide.up[i], 12, 1) end
     y = y + 8
-    guide.back:ClearAllPoints(); guide.back:SetPoint("TOPLEFT", guide, "TOPLEFT", 14, -y)
-    guide.areasBtn:ClearAllPoints(); guide.areasBtn:SetPoint("TOPLEFT", guide, "TOPLEFT", 14, -(y + 26))
-    if guide.wpBtn then guide.wpBtn:ClearAllPoints(); guide.wpBtn:SetPoint("TOPLEFT", guide, "TOPLEFT", 14, -(y + 52)) end
-    guide:SetHeight(y + 52 + 22 + 14)
+    guide:SetHeight(placeButtons(y, true) + 14)
 end
 
 function guideUpdate()
@@ -2130,7 +2176,10 @@ function guideUpdate()
     local step = routeIndex > 0 and route[routeIndex] or nil
     for _, el in ipairs(stepEls) do el:SetShown(step ~= nil) end
     for _, el in ipairs(emptyEls) do el:SetShown(step == nil) end
-    if not step then guide:SetHeight(444) end
+    if not step then
+        guide.hintBG:Hide()
+        guide:SetHeight(placeButtons(270, false) + 16)
+    end
 
     if not step then
         if not db.area then
@@ -2164,6 +2213,11 @@ function guideUpdate()
     guide.stepNo:SetText(string.format("Step %d of %d", routeIndex, #route))
     guide.barFill:SetWidth(math.max(1, GW * (routeIndex - 1) / #route))
     guide.action:SetText(act[2] .. act[1] .. "|r")
+    do
+        local hx = act[2]:sub(5, 10)
+        guide.accent:SetColorTexture((tonumber(hx:sub(1, 2), 16) or 255) / 255, (tonumber(hx:sub(3, 4), 16) or 255) / 255,
+            (tonumber(hx:sub(5, 6), 16) or 255) / 255, 1)
+    end
     guide.name:SetText(step.entrance and (db.area or "your quest area") or (step.key or step.title or "Waypoint"))
 
     local parts = {}
@@ -2528,6 +2582,7 @@ wpBtn:SetPoint("TOPLEFT", 14, -406)
 guide.wpBtn = wpBtn
 wpBtn:SetScript("OnClick", FQ_ToggleWaypoints)
 local stopBtn = mkButton(guide, "Stop guiding", 106)
+guide.stopBtn = stopBtn
 stopBtn:SetPoint("LEFT", wpBtn, "RIGHT", 6, 0)
 stopBtn:SetScript("OnClick", function() routeIndex = 0; clearActive(); guideUpdate() end)
 
@@ -3059,6 +3114,7 @@ end
 
 -- Guides button on the guide window
 local guidesBtn = mkButton(guide, "Guides", 80)
+guide.guidesBtn = guidesBtn
 guidesBtn:SetPoint("LEFT", guide.settingsBtn, "RIGHT", 6, 0)
 guidesBtn:SetScript("OnClick", FQ_ToggleGuides)
 stopBtn:SetScript("OnClick", function()
