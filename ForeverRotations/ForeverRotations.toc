@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Forever Rotations
-## Notes: GSE-style one-button rotations and sequences for Druids, Rogues, Hunters, Warriors, Paladins, Warlocks, Shamans, Mages and Priests in WoW: Forever.
+## Notes: One-button rotation macros and step sequences for Druids, Rogues, Hunters, Warriors, Paladins, Warlocks, Shamans, Mages and Priests in WoW: Forever.
 ## Author: solmasta
 ## Version: 4.76.0
 ## IconTexture: Interface\Icons\Ability_Druid_Disembowel
