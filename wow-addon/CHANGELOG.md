@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.24-beta
+- Rough background outlines for Blackmaw Hold, The Shaper's Terrace and Scholomance, as well as Stratholme. Fit them with /fq dmap shape.
+
 ## 0.9.23-beta
 - Stratholme now shows a faint rough outline behind the map so it is not blank at first. It is a crude, hand-drawn guide; fit it with /fq dmap shape (scale, rot, flip, off).
 
