@@ -712,6 +712,7 @@ function usage()
     print("  /fq guides                leveling paths and imported quest guides")
     print("  /fq questie               show whether Questie's quest data is connected")
     print("  /fq suggest [on|off]      suggest new quests to pick up in your chosen area/dungeon")
+    print("  /fq dmap                  dungeon map drawn as you explore it (and /fq pin <name> to mark a spot)")
     print("  /fq flight                how many of your flight paths I know")
     print("  /fq why                   where the current step's location came from (for bug reports)")
     print("  /fq options               open the settings panel (also: shift-click the minimap button)")
@@ -3128,6 +3129,8 @@ end
 local function findDungeonMap(name) return findMapByName(name) end
 
 local function openDungeonMap(d)
+    -- our own map (drawn from where you've walked) comes first
+    if FQ_OpenDungeonMap and FQ_OpenDungeonMap(d) then return end
     local id = findDungeonMap(d[1])
     if not id then
         -- The community addon "Forever Dungeon Atlas" has maps for some dungeons: ask it to open one.
@@ -3138,7 +3141,7 @@ local function openDungeonMap(d)
             end
         end
         local hasMap = (d[1] ~= "Krol'dok Stronghold" and d[1] ~= "Alcaz Prison" and d[1] ~= "Blackmaw Hold" and d[1] ~= "Shaper's Terrace")
-        say(d[1] .. ": the game itself has no map of it." .. (hasMap
+        say(d[1] .. ": the game itself has no map of it. QUESTright draws its own as you walk through it (inside, use /fq dmap)." .. (hasMap
             and (" The free addon \"Forever Dungeon Atlas\" (CurseForge) has one: install it, press M inside the dungeon, or type /fdm guide " .. d[1] .. ".")
             or " Forever Dungeon Atlas has no map for this one yet.")
             .. (d[5] and (" Zone map: " .. d[5] .. ".") or ""))
@@ -3932,7 +3935,7 @@ end
 -- on top of it (or of another window).
 do
     local names = { "ForeverQuestingPicker", "ForeverQuestingWaypoints", "ForeverQuestingGuides",
-                    "ForeverQuestingDungeons", "ForeverQuestingDungeonQuests", "ForeverQuestingOptions" }
+                    "ForeverQuestingDungeons", "ForeverQuestingDungeonQuests", "ForeverQuestingDungeonMap", "ForeverQuestingOptions" }
     local function place(f)
         local g = _G["ForeverQuestingGuide"]
         if f.fqMoved or not g then return end
@@ -3959,6 +3962,225 @@ do
             end)
         end
     end
+end
+
+-- Dungeon maps drawn by QUESTright itself. The game has no map for the new dungeons, but it does
+-- report where you stand inside one. So the addon records the ground you walk (fog-of-war style),
+-- draws it as a map and shows you on it. Pins mark entrance and your own spots.
+do
+    local CELL, MAXC, OFF, SPAN = 6, 15000, 5000, 10000
+    local function keyOf(ix, iy) return (ix + OFF) * SPAN + (iy + OFF) end
+    local function unkey(k) local ix = math.floor(k / SPAN); return ix - OFF, k - ix * SPAN - OFF end
+
+    local function instNow()
+        local inInst, itype = IsInInstance()
+        if not inInst or (itype ~= "party" and itype ~= "raid") then return end
+        local a, b = UnitPosition("player")
+        if not a then return end
+        local name, _, _, _, _, _, _, iid = GetInstanceInfo()
+        db.imap = db.imap or {}
+        local key = tostring(iid or name)
+        local m = db.imap[key]
+        if not m then m = { name = name or "Dungeon", cells = {}, n = 0, pins = {} }; db.imap[key] = m end
+        return m, a, b, key
+    end
+    -- screen space: east is right, north is up. UnitPosition gives (west-grows, north-grows).
+    local function toGrid(a, b) return -a / CELL, b / CELL end
+
+    local function mark(m, ix, iy)
+        local k = keyOf(ix, iy)
+        if not m.cells[k] and m.n < MAXC then m.cells[k] = true; m.n = m.n + 1; m.dirty = true end
+    end
+
+    local panel = makePanel("ForeverQuestingDungeonMap", 440, 480)
+    panel:SetPoint("CENTER", 40, 0)
+    panel:SetFrameStrata("DIALOG")
+    local title = mkText(panel, "GameFontNormalLarge", 380)
+    title:SetPoint("TOPLEFT", 14, -14)
+    local status = mkText(panel, "GameFontDisableSmall", 410)
+    status:SetPoint("TOPLEFT", 14, -40)
+    local canvas = CreateFrame("Frame", nil, panel)
+    local CW, CH = 412, 350
+    canvas:SetSize(CW, CH)
+    canvas:SetPoint("TOPLEFT", 14, -78)
+    canvas:SetClipsChildren(true)
+    local cbg = canvas:CreateTexture(nil, "BACKGROUND")
+    cbg:SetAllPoints()
+    cbg:SetColorTexture(0.02, 0.03, 0.06, 1)
+    local tiles, pinTex, pinLbl = {}, {}, {}
+    local me = canvas:CreateTexture(nil, "OVERLAY")
+    me:SetTexture("Interface\\Minimap\\ROTATING-MINIMAPARROW")
+    me:SetSize(22, 22)
+    me:Hide()
+    local viewing   -- the map table being shown
+    local live      -- true when it is the dungeon you are standing in
+
+    local view
+    local function placeMe()
+        if not (live and view) then me:Hide() return end
+        local _, a, b = instNow()
+        if not a then me:Hide() return end
+        local gx, gy = toGrid(a, b)
+        me:ClearAllPoints()
+        me:SetPoint("CENTER", canvas, "TOPLEFT", CW / 2 + (gx - view.cx) * view.scale, -(CH / 2 - (gy - view.cy) * view.scale))
+        if me.SetRotation then me:SetRotation(GetPlayerFacing() or 0) end
+        me:Show()
+    end
+
+    local function render()
+        local m = viewing
+        if not m then return end
+        title:SetText(m.name or "Dungeon map")
+        local pa, pb
+        if live then
+            local _, a, b = instNow()
+            if a then pa, pb = toGrid(a, b) end
+        end
+        local minx, maxx, miny, maxy
+        local function grow(x, y)
+            if not minx then minx, maxx, miny, maxy = x, x, y, y return end
+            if x < minx then minx = x elseif x > maxx then maxx = x end
+            if y < miny then miny = y elseif y > maxy then maxy = y end
+        end
+        for k in pairs(m.cells) do local ix, iy = unkey(k); grow(ix, iy) end
+        for _, p in ipairs(m.pins) do local gx, gy = toGrid(p.a, p.b); grow(gx, gy) end
+        if pa then grow(pa, pb) end
+        if not minx then
+            status:SetText("Nothing explored yet. Walk around inside the dungeon and the map fills in.")
+            for _, t in ipairs(tiles) do t:Hide() end
+            me:Hide()
+            return
+        end
+        local w, h = math.max(maxx - minx + 3, 20), math.max(maxy - miny + 3, 14)
+        local scale = math.min(CW / w, CH / h)           -- pixels per cell
+        local cx, cy = (minx + maxx) / 2, (miny + maxy) / 2
+        local function px(x, y) return CW / 2 + (x - cx) * scale, -(CH / 2 - (y - cy) * scale) end
+        view = { cx = cx, cy = cy, scale = scale }
+        local i = 0
+        for k in pairs(m.cells) do
+            local ix, iy = unkey(k)
+            i = i + 1
+            local t = tiles[i]
+            if not t then t = canvas:CreateTexture(nil, "ARTWORK"); t:SetColorTexture(0.30, 0.45, 0.75, 1); tiles[i] = t end
+            local x, y = px(ix, iy + 1)
+            t:ClearAllPoints()
+            t:SetPoint("TOPLEFT", canvas, "TOPLEFT", x, y)
+            t:SetSize(scale + 0.5, scale + 0.5)
+            t:Show()
+        end
+        for j = i + 1, #tiles do tiles[j]:Hide() end
+        for j, p in ipairs(m.pins) do
+            local t = pinTex[j]
+            if not t then
+                t = canvas:CreateTexture(nil, "OVERLAY"); t:SetTexture("Interface\\Buttons\\WHITE8X8"); pinTex[j] = t
+                pinLbl[j] = canvas:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+            end
+            local gx, gy = toGrid(p.a, p.b)
+            local x, y = px(gx, gy)
+            t:SetVertexColor(p.entrance and 0.3 or 1, p.entrance and 1 or 0.8, p.entrance and 0.4 or 0.2, 1)
+            t:SetSize(9, 9)
+            t:ClearAllPoints(); t:SetPoint("CENTER", canvas, "TOPLEFT", x, y); t:Show()
+            pinLbl[j]:ClearAllPoints(); pinLbl[j]:SetPoint("LEFT", t, "RIGHT", 3, 0)
+            pinLbl[j]:SetText(p.label or ""); pinLbl[j]:Show()
+        end
+        for j = #m.pins + 1, #pinTex do pinTex[j]:Hide(); pinLbl[j]:Hide() end
+        placeMe()
+        status:SetText(string.format("%s%d areas explored. |cffffd100Yellow|r = your marks, |cff55ff55green|r = entrance. The map fills in as you walk.",
+            live and "You are the arrow.  " or "Saved map (you are not inside).  ", m.n))
+    end
+
+    local function showLive()
+        local m = instNow()
+        if not m then return false end
+        viewing, live = m, true
+        panel:Show(); render()
+        return true
+    end
+
+    function FQ_OpenDungeonMap(d)
+        if showLive() then return true end
+        -- not inside: show a saved map for that dungeon if we have one
+        local want = d and d[1]:lower()
+        for _, m in pairs(db.imap or {}) do
+            local n = (m.name or ""):lower()
+            if want and (n:find(want, 1, true) or want:find(n, 1, true)) and m.n > 0 then
+                viewing, live = m, false
+                panel:Show(); render()
+                return true
+            end
+        end
+        return false
+    end
+
+    local markBtn = mkButton(panel, "Mark this spot", 120)
+    markBtn:SetPoint("TOPLEFT", 14, -440)
+    local clearBtn = mkButton(panel, "Clear this map", 120)
+    clearBtn:SetPoint("LEFT", markBtn, "RIGHT", 8, 0)
+    local function addPin(label)
+        local m, a, b = instNow()
+        if not m then say("Walk into the dungeon first: marks go on its map.") return end
+        m.pins[#m.pins + 1] = { a = a, b = b, label = (label and label ~= "") and label or ("Spot " .. (#m.pins + 1)) }
+        say("Marked: " .. m.pins[#m.pins].label)
+        if panel:IsShown() then render() end
+    end
+    markBtn:SetScript("OnClick", function() addPin() end)
+    clearBtn:SetScript("OnClick", function(self)
+        if not viewing then return end
+        if not self.armed then
+            self.armed = true; self:SetText("Click again")
+            C_Timer.After(3, function() self.armed = false; self:SetText("Clear this map") end)
+            return
+        end
+        self.armed = false; self:SetText("Clear this map")
+        viewing.cells, viewing.n, viewing.pins = {}, 0, {}
+        render()
+    end)
+
+    -- Recorder: runs all the time so the map is already there when you open it.
+    local rec = CreateFrame("Frame")
+    local acc, lastIx, lastIy, lastKey, told = 0, nil, nil, nil, {}
+    rec:SetScript("OnUpdate", function(_, el)
+        acc = acc + el
+        if acc < 0.25 or not db then return end
+        acc = 0
+        local m, a, b, key = instNow()
+        if not m then lastIx = nil; lastKey = nil; if panel:IsShown() and live then live = false end return end
+        if key ~= lastKey then
+            lastKey, lastIx = key, nil
+            if not told[key] then
+                told[key] = true
+                say("Dungeon map: " .. (m.name or "this dungeon") .. " is being mapped as you walk. Open it with /fq dmap.")
+            end
+        end
+        local gx, gy = toGrid(a, b)
+        local ix, iy = math.floor(gx), math.floor(gy)
+        if m.n == 0 and #m.pins == 0 then
+            m.pins[1] = { a = a, b = b, label = "Entrance", entrance = true }
+        end
+        if ix ~= lastIx or iy ~= lastIy then
+            local fx, fy = lastIx or ix, lastIy or iy
+            local steps = math.min(math.max(math.abs(ix - fx), math.abs(iy - fy)), 40)
+            for s2 = 0, steps do
+                local t = steps == 0 and 1 or s2 / steps
+                local cx, cy = math.floor(fx + (ix - fx) * t + 0.5), math.floor(fy + (iy - fy) * t + 0.5)
+                for dx = -1, 1 do for dy = -1, 1 do mark(m, cx + dx, cy + dy) end end
+            end
+            lastIx, lastIy = ix, iy
+        end
+        if panel:IsShown() then
+            if viewing ~= m then viewing, live = m, true; render()
+            elseif m.dirty then m.dirty = false; render()
+            else placeMe() end
+        end
+    end)
+
+    function handlers.dmap()
+        if not showLive() then
+            if panel:IsShown() then panel:Hide() return end
+            say("You're not inside a dungeon. Go in and the map starts filling as you walk. Saved maps open from the Map button in Dungeons.")
+        end
+    end
+    function handlers.pin(rest) addPin((rest or ""):match("^%s*(.-)%s*$")) end
 end
 
 ---------------------------------------------------------------------------

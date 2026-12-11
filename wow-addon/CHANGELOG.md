@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.16-beta
+- QUESTright's own dungeon maps: inside a dungeon it draws the ground you explore (fog-of-war style) and shows you on it as an arrow. Open with the Map button in Dungeons or /fq dmap. The entrance is marked automatically; mark your own spots with the Mark this spot button or /fq pin <name>.
+- Maps are saved and can be reopened from the Map button later.
+
 ## 0.9.15-beta
 - Built-in dungeon quest lists for all nine WoW Forever dungeons (quest, level, faction, who gives it, where). The Quests button opens the list, marking quests in your log or done; Plan these sends them to your route.
 - Map button opens Forever Dungeon Atlas's map for that dungeon when that addon is installed.
