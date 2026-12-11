@@ -1,0 +1,152 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Forever Rotations window</title>
+<style>
+  body { margin: 0; background: #1b2430; font-family: "Liberation Sans", Arial, sans-serif; }
+  #stage { position: relative; }
+  .o { position: absolute; box-sizing: border-box; }
+  .fs { white-space: pre-wrap; overflow: hidden; line-height: 1.15; }
+  .nowrap { white-space: pre; text-overflow: ellipsis; }
+  .clip { outline: 2px solid #ff3b3b; outline-offset: 1px; }
+  .frame { background: rgba(14,14,16,.96); border: 2px solid #6b6b6b; border-radius: 6px; }
+  .titlebar { background: linear-gradient(#3a3a3a, #202020); border-bottom: 1px solid #555; }
+  .btn { background: linear-gradient(#a3160f, #5c0905); border: 1px solid #c79c3d; border-radius: 3px;
+         color: #ffd100; font: 11px "Liberation Sans"; letter-spacing: .3px; display: flex; align-items: center;
+         justify-content: center; white-space: nowrap; overflow: hidden; }
+  .btn.off { filter: grayscale(1) brightness(.6); }
+  .chk { border: 1px solid #c8a24a; background: #111; border-radius: 2px; color: #ffd100; font: bold 15px sans-serif;
+         display: flex; align-items: center; justify-content: center; }
+  .scrollbar { background: #222; border-left: 1px solid #444; }
+  .scrollbar::after { content: ""; position: absolute; left: 3px; right: 3px; top: 18px; height: 30%; background: #777; border-radius: 3px; }
+  .icon { background: linear-gradient(135deg, #5a4a2a, #2a2a3a); border: 1px solid #000; color: #ddd;
+          font: 9px "Liberation Sans"; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+  .input { border: 1px solid #777; background: #000; color: #fff; font: 12px "Liberation Sans"; padding: 2px 4px; }
+  .close { color: #ddd; background: #7a1010; border: 1px solid #c79c3d; border-radius: 3px; font: bold 11px sans-serif;
+           display: flex; align-items: center; justify-content: center; }
+</style></head>
+<body><div id="stage"></div>
+<script>
+const DATA = __DATA__;
+const FONTS = {  // WoW font objects, approximated (Friz Quadrata -> Liberation Sans, slightly spaced)
+  GameFontNormal:        { size: 12, color: "#ffd100", ls: .35 },
+  GameFontNormalSmall:   { size: 10, color: "#ffd100", ls: .3 },
+  GameFontNormalLarge:   { size: 16, color: "#ffd100", ls: .4 },
+  GameFontHighlightSmall:{ size: 10, color: "#ffffff", ls: .3 },
+  GameFontDisableSmall:  { size: 10, color: "#808080", ls: .3 },
+  ChatFontNormal:        { size: 14, color: "#ffffff", ls: -.35 },
+};
+const LAYER = { BACKGROUND: 0, BORDER: 1, ARTWORK: 2, OVERLAY: 3 };
+const byId = {}; DATA.forEach(o => byId[o.id] = o);
+const ROOT = { x: 0, y: 0, w: 1100, h: 860 };
+const stage = document.getElementById("stage");
+stage.style.width = ROOT.w + "px"; stage.style.height = ROOT.h + "px";
+
+function colorText(t) {  // |cffRRGGBB ... |r  and  |n
+  let out = "", i = 0, open = 0;
+  t = t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  while (i < t.length) {
+    if (t[i] === "|" && t[i + 1] === "c") { out += `<span style="color:#${t.substr(i + 4, 6)}">`; open++; i += 10; }
+    else if (t[i] === "|" && t[i + 1] === "r") { if (open) { out += "</span>"; open--; } i += 2; }
+    else { out += t[i]; i++; }
+  }
+  return out + "</span>".repeat(open);
+}
+function font(o) { return FONTS[o.font || o.fontObj] || FONTS.GameFontHighlightSmall; }
+function measure(o, width) {
+  const f = font(o), d = document.createElement("div");
+  const lh = o.spacing ? (f.size * 1.15 + o.spacing) + "px" : "1.15";
+  d.style.cssText = `position:absolute;visibility:hidden;font-size:${f.size}px;letter-spacing:${f.ls}px;line-height:${lh};` +
+    (width ? `width:${width}px;white-space:pre-wrap;` : "white-space:pre;");
+  d.innerHTML = colorText(o.text || ""); document.body.appendChild(d);
+  const r = { w: d.scrollWidth, h: d.scrollHeight }; d.remove(); return r;
+}
+const rects = {};
+function anchor(r, p) {
+  const x = p.includes("LEFT") ? r.x : p.includes("RIGHT") ? r.x + r.w : r.x + r.w / 2;
+  const y = p.includes("TOP") ? r.y : p.includes("BOTTOM") ? r.y + r.h : r.y + r.h / 2;
+  return [x, y];
+}
+function rect(o) {
+  if (rects[o.id]) return rects[o.id];
+  const parentRect = o.parent ? rect(byId[o.parent]) : ROOT;
+  let w = o.w, h = o.h;
+  if (o.kind === "FontString" && o.text !== undefined) {
+    const twoPoint = (o.points || []).length > 1;
+    const m = measure(o, twoPoint ? 0 : (w || 0));
+    if (!w && !twoPoint) { w = m.w + 1; o.__auto = true; }
+    if (!h) h = (o.wordwrap === false) ? font(o).size * 1.15 + 1 : m.h;
+  }
+  const pts = o.points || (o.role === "title" ? [["TOP", null, "TOP", 0, -5]] : o.role === "close" ? [["TOPRIGHT", null, "TOPRIGHT", -4, -4]] : null);
+  if (o.role === "close") { w = 18; h = 18; }
+  if (!pts) { const r = { x: parentRect.x, y: parentRect.y, w, h }; return rects[o.id] = r; }
+  if (pts[0][0] === "ALLPOINTS") {
+    const rel = pts[0][1] && pts[0][1].ref ? rect(byId[pts[0][1].ref]) : parentRect;
+    return rects[o.id] = { ...rel };
+  }
+  let L, R, T, B, CX, CY;
+  for (const raw of pts) {
+    let [point, a, b, c, d] = raw, relR = parentRect, relP = point, x = 0, y = 0;
+    if (typeof a === "number") { x = a; y = b || 0; }
+    else if (a && typeof a === "object") { relR = a.ref === 0 ? ROOT : rect(byId[a.ref]); relP = (typeof b === "string") ? b : point; x = (typeof b === "string" ? c : b) || 0; y = (typeof b === "string" ? d : c) || 0; }
+    else if (typeof a === "string") { relP = a; }
+    const [ax, ay] = anchor(relR, relP);
+    const px = ax + x, py = ay - y;
+    if (point.includes("LEFT")) L = px; else if (point.includes("RIGHT")) R = px; else CX = px;
+    if (point.includes("TOP")) T = py; else if (point.includes("BOTTOM")) B = py; else CY = py;
+  }
+  if (L !== undefined && R !== undefined) w = R - L;
+  if (T !== undefined && B !== undefined) h = B - T;
+  const x = L !== undefined ? L : R !== undefined ? R - w : CX - w / 2;
+  const y = T !== undefined ? T : B !== undefined ? B - h : CY - h / 2;
+  return rects[o.id] = { x, y, w, h };
+}
+function visible(o) { let x = o; while (x) { if (!x.shown) return false; x = x.parent ? byId[x.parent] : null; } return true; }
+function depth(o) { let n = 0, x = o; while (x && x.parent) { n++; x = byId[x.parent]; } return n; }
+
+const clipped = [];
+const order = DATA.filter(visible).sort((a, b) => (depth(a) - depth(b)) || ((LAYER[a.layer] ?? (a.kind === "FontString" ? 3 : 4)) - (LAYER[b.layer] ?? (b.kind === "FontString" ? 3 : 4))) || a.id - b.id);
+function clipBox(o) {  // nearest scroll frame above: children are clipped to it
+  let x = o.parent ? byId[o.parent] : null;
+  while (x) { if (x.scrollChild) return rect(x); x = x.parent ? byId[x.parent] : null; }
+  return null;
+}
+for (const o of order) {
+  const r = rect(o), el = document.createElement("div");
+  el.className = "o";
+  el.style.left = r.x + "px"; el.style.top = r.y + "px"; el.style.width = Math.max(0, r.w) + "px"; el.style.height = Math.max(0, r.h) + "px";
+  const cb = clipBox(o);
+  if (cb) el.style.clipPath = `inset(${Math.max(0, cb.y - r.y)}px ${Math.max(0, r.x + r.w - cb.x - cb.w)}px ${Math.max(0, r.y + r.h - cb.y - cb.h)}px ${Math.max(0, cb.x - r.x)}px)`;
+  const t = o.template || "";
+  if (t.includes("BasicFrameTemplate")) { el.classList.add("frame"); const tb = document.createElement("div"); tb.className = "titlebar o"; tb.style.cssText = "left:0;top:0;right:0;height:24px"; el.appendChild(tb); }
+  else if (o.role === "close") { el.classList.add("close"); el.textContent = "x"; }
+  else if (t.includes("UIPanelButtonTemplate")) { el.classList.add("btn"); if (o.enabled === false) el.classList.add("off"); el.innerHTML = colorText(o.text || ""); }
+  else if (t.includes("CheckButton")) { el.classList.add("chk"); el.textContent = o.checked ? "✓" : ""; }
+  else if (t.includes("InputBoxTemplate")) { el.classList.add("input"); el.textContent = o.text || ""; }
+  else if (o.kind === "Texture") {
+    if (o.color) el.style.background = `rgba(${o.color[0] * 255},${o.color[1] * 255},${o.color[2] * 255},${o.color[3]})`;
+    else if (o.tex !== undefined && !String(o.tex).includes("\\")) { el.classList.add("icon"); el.textContent = ""; }
+    else continue;
+  } else if (o.kind === "FontString" || (o.kind === "EditBox")) {
+    if (o.text === undefined || o.text === "") continue;
+    const f = font(o);
+    el.classList.add("fs"); if (o.wordwrap === false || o.__auto) el.classList.add("nowrap");
+    el.style.fontSize = f.size + "px"; el.style.letterSpacing = f.ls + "px"; el.style.color = o.textColor ? `rgb(${o.textColor.map(c => c * 255)})` : f.color;
+    el.style.textAlign = (o.justifyH || (o.kind === "EditBox" ? "LEFT" : "LEFT")).toLowerCase();
+    if (o.spacing) el.style.lineHeight = (f.size * 1.15 + o.spacing) + "px";
+    el.innerHTML = colorText(o.text);
+    stage.appendChild(el);
+    const cut = (o.kind === "FontString") && (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2);
+    const inRow = (() => { let x = o; while (x) { if (x.row) return true; x = x.parent ? byId[x.parent] : null; } return false; })();
+    if (cut && inRow && o.wordwrap === false && o.textColor) continue;  // row description: shortened on purpose (full text in header + tooltip)
+    if (cut) { el.classList.add("clip"); clipped.push((o.text || "").replace(/\|c\w{8}|\|r/g, "").slice(0, 90)); }
+    continue;
+  } else if (o.kind === "ScrollFrame" && o.scrollChild) {
+    const child = byId[o.scrollChild], cr = rect(child);
+    let contentH = cr.h;  // a frame child: as tall as what is inside it
+    if (child.kind !== "EditBox") for (const k of DATA) if (k.parent === child.id && visible(k)) { const kr = rect(k); contentH = Math.max(contentH, kr.y + kr.h - cr.y); }
+    if (contentH > r.h + 2 || (child.kind === "EditBox")) { const sb = document.createElement("div"); sb.className = "o scrollbar"; sb.style.cssText = `left:${r.x + r.w + 4}px;top:${r.y}px;width:16px;height:${r.h}px`; stage.appendChild(sb); }
+    continue;
+  } else continue;
+  stage.appendChild(el);
+}
+window.__clipped = clipped;
+</script></body></html>

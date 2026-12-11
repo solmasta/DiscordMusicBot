@@ -12,16 +12,21 @@ ignore = {
 globals = {
     "ForeverRotationsDB",
     "SLASH_FOREVERROTATIONS1", "SLASH_FOREVERROTATIONS2",
-    "SlashCmdList",
+    "SlashCmdList", "StaticPopupDialogs", "BINDING_HEADER_FOREVERROTATIONS",
 }
 
 -- WoW API this addon reads. Anything else is reported, which catches typos.
 read_globals = {
+    "GetActionInfo", "GetActionText", "PlaceAction", "GetCursorInfo", "ClearCursor", "C_Timer",
     "AuraUtil", "C_Spell", "C_UnitAuras", "ChatFontNormal", "CreateFrame", "CreateMacro",
     "EditMacro", "GameTooltip", "GameTooltip_Hide", "GetBindingKey", "GetCVar",
     "GetCurrentBindingSet", "GetCursorPosition", "GetMacroIndexByName", "GetMacroInfo",
     "GetSpellInfo", "GetTime", "InCombatLockdown", "IsAltKeyDown", "IsControlKeyDown",
     "IsShiftKeyDown", "Minimap", "PickupMacro", "RAID_CLASS_COLORS", "SaveBindings",
     "SetBinding", "SetCVar", "UIParent", "UISpecialFrames", "UnitCanAttack", "UnitClass",
-    "UnitDebuff", "UnitExists", "UnitIsDead", "tinsert",
+    "UnitBuff", "UnitDebuff", "UnitExists", "UnitIsDead", "tinsert",
+    "IsInInstance", "GetCVarBool", "SecureHandlerWrapScript", "StaticPopup_Show", "YES", "NO",
+    "C_AddOns", "GetAddOnMetadata", "IsPlayerSpell", "IsSpellKnown", "C_SpellBook",
+    "Enum", "GetNumSpellTabs", "GetSpellTabInfo", "GetSpellBookItemName", "GetSpellName",
+    "GetSpellBookItemInfo", "BOOKTYPE_SPELL", "AddonCompartmentFrame", "GetBindingAction",
 }
