@@ -2934,7 +2934,7 @@ for i = 1, #DUNGEONS do
     r.name = mkText(dgp, "GameFontHighlight", 190)
     r.name:SetPoint("TOPLEFT", 16, y)
     r.name:SetMaxLines(1)
-    r.info = mkText(dgp, "GameFontDisableSmall", 190)
+    r.info = mkText(dgp, "GameFontDisableSmall", 428)
     r.info:SetPoint("TOPLEFT", 16, y - 14)
     r.info:SetMaxLines(3)
     r.map = mkButton(dgp, "Map", 54)
@@ -3032,6 +3032,17 @@ local function refreshDungeons()
             end)
         end
     end
+    -- Stack the rows by their real text height so nothing overlaps: buttons sit on the name line,
+    -- the description runs full width underneath.
+    local y = 86
+    for i = 1, n do
+        local r = dgRows[i]
+        r.name:ClearAllPoints(); r.name:SetPoint("TOPLEFT", dgp, "TOPLEFT", 16, -y)
+        r.map:ClearAllPoints(); r.map:SetPoint("TOPRIGHT", dgp, "TOPRIGHT", -16, -(y - 3))
+        r.info:ClearAllPoints(); r.info:SetPoint("TOPLEFT", dgp, "TOPLEFT", 16, -(y + 22))
+        y = y + 22 + math.max(r.info:GetStringHeight() or 10, 10) + 12
+    end
+    dgp:SetHeight(y + 44)
     for i = n + 1, #dgRows do
         local r = dgRows[i]
         r.name:Hide(); r.info:Hide(); r.go:Hide(); r.quests:Hide(); r.map:Hide(); r.walk:Hide()

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.14-beta
+- Dungeons window: rows are laid out by their real text height, so descriptions no longer overlap the next dungeon.
+
 ## 0.9.13-beta
 - Guide redesign: colour-coded action bar, quest name with NPC and distance right underneath, instructions and hints in their own tidy boxes.
 - Big Back / Skip buttons; Area, Go to, Guides and Settings in one row; Rebuild and Stop guiding below.
