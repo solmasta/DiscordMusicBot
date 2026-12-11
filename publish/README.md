@@ -6,6 +6,7 @@ Everything needed for the CurseForge upload. Nothing in this folder goes into th
 |---|---|
 | `build.sh` | Builds the upload zip: `publish/dist/ForeverRotations-<version>.zip` (game files only) |
 | `description.md` | The project page text (paste into the project's Description, Markdown mode) |
+| `logo/logo-512.png` | The project logo (512x512 PNG); `logo/logo.svg` is its source |
 | `changelog.md` | Release notes for this version (paste into the file's Changelog, Markdown mode) |
 
 ## Each release
@@ -29,7 +30,7 @@ On curseforge.com, signed in: **Create a Project**, then:
 - **Main category:** Combat. Other categories: Class, Action Bars.
 - **License:** your choice. CurseForge lists them. All Rights Reserved keeps every right; MIT lets others reuse the code.
 - **Description:** `description.md`.
-- **Logo:** a square image of at least 400x400 pixels.
+- **Logo:** `publish/logo/logo-512.png` (512x512; `logo.svg` is the source, so it can be rendered at any size).
 - **Screenshots:** a few in-game shots help a lot: the window with a rotation selected, the debuff timer box, the minimap button.
 
 The project is reviewed by CurseForge moderation before it becomes public, which usually takes a few days.
