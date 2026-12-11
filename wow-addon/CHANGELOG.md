@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.27-beta
+- Dungeon quest lists that are not fully confirmed now say so at the top ("Unverified" or "Partly verified").
+
 ## 0.9.26-beta
 - Quest lists for the classic dungeons (Ragefire Chasm to Upper Blackrock Spire). They list quest names only; the Quests button and Plan these work for them like the others.
 

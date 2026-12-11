@@ -3232,6 +3232,13 @@ dqBody:SetSpacing(3)
 local dqBack = mkButton(dqp, "< Back", 80)
 local dqPlan = mkButton(dqp, "Plan these", 110)
 local dqCur
+local UNVERIFIED = {}
+for _, n in ipairs({ "Wailing Caverns", "The Deadmines", "Shadowfang Keep", "The Stockade", "Excavation Site", "City of Dalaran",
+    "Gnomeregan", "Razorfen Kraul", "Scarlet Monastery", "Razorfen Downs", "Uldaman", "Zul'Farrak", "Maraudon",
+    "The Temple of Atal'Hakkar" }) do UNVERIFIED[n] = "|cffff8040Unverified:|r quest names and levels in this list are not confirmed yet." end
+for _, n in ipairs({ "Blackrock Depths", "Dire Maul", "Scholomance", "Stratholme", "Upper Blackrock Spire" }) do
+    UNVERIFIED[n] = "|cffffd040Partly verified:|r quest givers and locations in this list are mostly unconfirmed."
+end
 local function showDungeonQuests(d)
     dqCur = d
     local f = myFaction()
@@ -3248,6 +3255,7 @@ local function showDungeonQuests(d)
         end
     end
     if n == 0 then out[1] = "No quests listed for this dungeon yet." end
+    if UNVERIFIED[d[1]] then table.insert(out, 1, UNVERIFIED[d[1]] .. "\n") end
     dqBody:SetText(table.concat(out, "\n"))
     dqBody:ClearAllPoints(); dqBody:SetPoint("TOPLEFT", dqp, "TOPLEFT", 14, -80)
     local h = math.max(dqBody:GetStringHeight() or 0, 20)
