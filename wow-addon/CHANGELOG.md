@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.23-beta
+- Stratholme now shows a faint rough outline behind the map so it is not blank at first. It is a crude, hand-drawn guide; fit it with /fq dmap shape (scale, rot, flip, off).
+
 ## 0.9.22-beta
 - Boss lists for Blackmaw Hold, The Shaper's Terrace, Stratholme, Scholomance and all three Dire Maul wings, so Mark boss works there too.
 

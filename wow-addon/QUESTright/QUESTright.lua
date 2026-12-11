@@ -4027,6 +4027,43 @@ do
         me:Show()
     end
 
+    -- Crude background outlines (rough blobs, drawn by eye) so a map is not blank at first.
+    -- Rects are {centre x, centre y, width, height} in picture pixels from the dungeon entrance
+    -- (x right, y down). Scale/rotation are only guesses: tune with /fq dmap shape.
+    local SHAPES = {
+        stratholme = { {-357,-128,130,190}, {-222,-173,110,110}, {-102,-123,70,65}, {-177,-33,100,110},
+                       {-47,27,180,130}, {-127,112,210,100}, {-177,202,100,80}, {-382,-53,70,90} },
+    }
+    local function shapeFor(m)
+        local n = (m.name or ""):lower()
+        for k, v in pairs(SHAPES) do if n:find(k, 1, true) then return v end end
+    end
+    local function shapeCfg()
+        db.shapeCfg = db.shapeCfg or { on = true, scale = 1.0, rot = 0, flip = false }
+        return db.shapeCfg
+    end
+    local shapeTex = {}
+    -- returns shape rects in grid cells: list of {gx, gy, wCells, hCells}
+    local function shapeCells(m)
+        local sh = shapeFor(m)
+        local cfg = shapeCfg()
+        if not sh or not cfg.on then return end
+        local ent
+        for _, p in ipairs(m.pins) do if p.entrance then ent = p break end end
+        if not ent then return end
+        local ax, ay = toGrid(ent.a, ent.b)
+        local r = math.rad(cfg.rot or 0)
+        local c, sn = math.cos(r), math.sin(r)
+        local out = {}
+        for _, q in ipairs(sh) do
+            local east, north = q[1] * cfg.scale, -q[2] * cfg.scale        -- yards
+            if cfg.flip then east = -east end
+            local e2, n2 = east * c - north * sn, east * sn + north * c
+            out[#out + 1] = { ax + e2 / CELL, ay + n2 / CELL, q[3] * cfg.scale / CELL, q[4] * cfg.scale / CELL }
+        end
+        return out
+    end
+
     local function render()
         local m = viewing
         if not m then return end
@@ -4045,6 +4082,8 @@ do
         for k in pairs(m.cells) do local ix, iy = unkey(k); grow(ix, iy) end
         for _, p in ipairs(m.pins) do local gx, gy = toGrid(p.a, p.b); grow(gx, gy) end
         if pa then grow(pa, pb) end
+        local shp = shapeCells(m)
+        if shp then for _, q in ipairs(shp) do grow(q[1] - q[3] / 2, q[2] - q[4] / 2); grow(q[1] + q[3] / 2, q[2] + q[4] / 2) end end
         if not minx then
             status:SetText("Nothing explored yet. Walk around inside the dungeon and the map fills in.")
             for _, t in ipairs(tiles) do t:Hide() end
@@ -4056,6 +4095,25 @@ do
         local cx, cy = (minx + maxx) / 2, (miny + maxy) / 2
         local function px(x, y) return CW / 2 + (x - cx) * scale, -(CH / 2 - (y - cy) * scale) end
         view = { cx = cx, cy = cy, scale = scale }
+        local si = 0
+        if shp then
+            local rad = math.rad(shapeCfg().rot or 0)
+            for _, q in ipairs(shp) do
+                si = si + 1
+                local t = shapeTex[si]
+                if not t then
+                    t = canvas:CreateTexture(nil, "BACKGROUND", nil, 1)
+                    t:SetColorTexture(0.55, 0.5, 0.25, 0.28)
+                    shapeTex[si] = t
+                end
+                local x, y = px(q[1], q[2])
+                t:ClearAllPoints(); t:SetPoint("CENTER", canvas, "TOPLEFT", x, y)
+                t:SetSize(q[3] * scale, q[4] * scale)
+                if t.SetRotation then t:SetRotation(rad) end
+                t:Show()
+            end
+        end
+        for j = si + 1, #shapeTex do shapeTex[j]:Hide() end
         local i = 0
         for k in pairs(m.cells) do
             local ix, iy = unkey(k)
@@ -4254,7 +4312,20 @@ do
         end
     end)
 
-    function handlers.dmap()
+    function handlers.dmap(arg)
+        local sub, val = (arg or ""):match("^shape%s*(%S*)%s*(%S*)")
+        if sub then
+            local cfg = shapeCfg()
+            if sub == "off" then cfg.on = false elseif sub == "on" then cfg.on = true
+            elseif sub == "flip" then cfg.flip = not cfg.flip
+            elseif sub == "scale" and tonumber(val) then cfg.scale = math.max(0.1, tonumber(val))
+            elseif sub == "rot" and tonumber(val) then cfg.rot = tonumber(val)
+            elseif sub == "reset" then cfg.on, cfg.scale, cfg.rot, cfg.flip = true, 1.0, 0, false
+            else say("/fq dmap shape on|off|flip|reset|scale <n>|rot <degrees>  (outline is a rough guess; scale 1 = 1 yard per picture pixel)") return end
+            say(string.format("Outline: %s, scale %.2f, rotation %d, flipped %s", cfg.on and "on" or "off", cfg.scale, cfg.rot or 0, tostring(cfg.flip)))
+            if panel:IsShown() then render() end
+            return
+        end
         if not showLive() then
             if panel:IsShown() then panel:Hide() return end
             say("You're not inside a dungeon. Go in and the map starts filling as you walk. Saved maps open from the Map button in Dungeons.")
