@@ -5561,6 +5561,34 @@ accept A Donation of Wool | Undercity 71.7 29.2 | Ralston Farnsley
 accept Additional Runecloth | Undercity 71.7 29.2 | Ralston Farnsley
 accept The Source Revealed | Undercity 71.3 28.3 | Mara Rennick
 ]==] },
+{ name = "Hall of Thanes quests 9-10 (Alliance)", faction = "A", text = [==[
+# Pickup route for Hall of Thanes (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Ironforge 39.4 55.8 | Hall of Thanes entrance
+# Not placed (no giver position known): Important Heirlooms; The Restless Dead; Old Ironforge Incursion; The Treaty of Understanding; An Ancient Grudge
+]==] },
+{ name = "Hall of Thanes quests 9-10 (Horde)", faction = "H", text = [==[
+# Pickup route for Hall of Thanes (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Ironforge 39.4 55.8 | Hall of Thanes entrance
+# Not placed (no giver position known): The Restless Dead; An Ancient Grudge
+]==] },
+{ name = "Ruins of Lordaeron quests 16-16 (Alliance)", faction = "A", text = [==[
+# Pickup route for Ruins of Lordaeron (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Tirisfal Glades 71.6 11.4 | Ruins of Lordaeron entrance
+# Not placed (no giver position known): Abominable Creatures; Crest of Lordaeron; Bloodied Insignia; Remember That I Love You
+]==] },
+{ name = "Ruins of Lordaeron quests 16-16 (Horde)", faction = "H", text = [==[
+# Pickup route for Ruins of Lordaeron (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Tirisfal Glades 71.6 11.4 | Ruins of Lordaeron entrance
+# Not placed (no giver position known): Crest of Lordaeron; The Wrath of Rath'mael; A Frightened Request; Light's Justice; The New Plague; Unending Torment
+]==] },
 { name = "Excavation Site quests 24-24 (Alliance)", faction = "A", text = [==[
 # Pickup route for Excavation Site (Alliance). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
@@ -5570,10 +5598,18 @@ accept Lost in the Thicket Things | Wetlands 11.9 58.8 | Caitlin Grassman
 accept Highland Hides | Wetlands 8.6 55.7 | James Halloran
 # Not placed (no giver position known): Horrors in the Highland; Lost Relic Carry
 ]==] },
+{ name = "Excavation Site quests 24-24 (Horde)", faction = "H", text = [==[
+# Pickup route for Excavation Site (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Changing Tastes | Orgrimmar 57.2 53.3 | Borstan
+# Not placed (no giver position known): Open the Maw; Elder Knowledge
+]==] },
 { name = "City of Dalaran quests 24-24 (Alliance)", faction = "A", text = [==[
 # Pickup route for City of Dalaran (Alliance). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Alterac Mountains 8.0 61.0 | City of Dalaran entrance
 accept Power Overwhelming | Stormwind City 48.7 87.6 | High Sorcerer Andromath
 accept A Green Sample | Stormwind City 31.5 62.6 | Shylamiir
 # Not placed (no giver position known): An Alarming Request; Heart of Disruption; Starving Arcane
@@ -5582,6 +5618,7 @@ accept A Green Sample | Stormwind City 31.5 62.6 | Shylamiir
 # Pickup route for City of Dalaran (Horde). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Alterac Mountains 8.0 61.0 | City of Dalaran entrance
 accept The Grave Knight | Hillsbrad Foothills 62.6 20.6 | Melisara
 accept Source of Power | Undercity 46.6 74.1 | Doctor Martin Felben
 # Not placed (no giver position known): Heart of Disruption; Key to the City; Opportunistic Education
@@ -5590,6 +5627,7 @@ accept Source of Power | Undercity 46.6 74.1 | Doctor Martin Felben
 # Pickup route for The Drowned City (Alliance). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Stranglethorn Vale 21.0 28.0 | The Drowned City entrance
 accept Magics of the Drowned City | Hillsbrad Foothills 50.6 57.1 | Loremaster Dibbs
 accept Take Two With Water | Hillsbrad Foothills 50.6 57.1 | Loremaster Dibbs
 accept Shady Saltseers | Stranglethorn Vale 26.9 77.2 | Krazek
@@ -5600,11 +5638,26 @@ accept The Saltseer Captain | Stranglethorn Vale 26.9 77.2 | Krazek
 # Pickup route for The Drowned City (Horde). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Stranglethorn Vale 21.0 28.0 | The Drowned City entrance
 accept The Only Good Brinescale... | Stranglethorn Vale 32.2 28.9 | Commander Aggro'gosh
 accept The Drowned City | Stranglethorn Vale 32.3 27.7 | Kin'weelay
 accept Shady Saltseers | Stranglethorn Vale 26.9 77.2 | Krazek
 accept The Saltseer Captain | Stranglethorn Vale 26.9 77.2 | Krazek
 # Not placed (no giver position known): Ancient Gurubashi Idol
+]==] },
+{ name = "Blackmaw Hold quests 45-45 (Alliance)", faction = "A", text = [==[
+# Pickup route for Blackmaw Hold (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Claws that Rend, Tusks that Gore | Azshara 42.4 42.6 | Ogtinc
+# Not placed (no giver position known): Get to the Roots of It; Blackmaw Magic; Blackmaw Pouches; A Lost Memento; The Twin Bears; Blackmaw Reclamation
+]==] },
+{ name = "Blackmaw Hold quests 45-45 (Horde)", faction = "H", text = [==[
+# Pickup route for Blackmaw Hold (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Claws that Rend, Tusks that Gore | Azshara 42.4 42.6 | Ogtinc
+# Not placed (no giver position known): Blackmaw Pouches; A Lost Memento; The Twin Bears; Blackmaw Reclamation; Get to the Roots of It; Blackmaw Magic; The Reliquary of Tyr
 ]==] },
 { name = "Shaper's Terrace quests 55-55 (Alliance)", faction = "A", text = [==[
 # Pickup route for Shaper's Terrace (Alliance). Where to pick up each quest.
@@ -5636,6 +5689,7 @@ accept The Power to Destroy... | Undercity 56.2 92.2 | Varimathras
 # Pickup route for Wailing Caverns (Alliance). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto The Barrens 46.0 36.0 | Wailing Caverns entrance
 accept Deviate Hides | The Barrens 46.0 35.7 | Nalpak
 accept Smart Drinks | The Barrens 62.4 37.6 | Mebok Mizzyrix
 accept Trouble at the Docks | The Barrens 63.1 37.6 | Crane Operator Bigglefuzz
@@ -5645,6 +5699,7 @@ accept Trouble at the Docks | The Barrens 63.1 37.6 | Crane Operator Bigglefuzz
 # Pickup route for Wailing Caverns (Horde). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto The Barrens 46.0 36.0 | Wailing Caverns entrance
 accept Deviate Hides | The Barrens 46.0 35.7 | Nalpak
 accept Smart Drinks | The Barrens 62.4 37.6 | Mebok Mizzyrix
 accept Trouble at the Docks | The Barrens 63.1 37.6 | Crane Operator Bigglefuzz
@@ -5656,16 +5711,33 @@ accept Leaders of the Fang | Thunder Bluff 75.6 31.6 | Nara Wildmane
 # Pickup route for The Deadmines (Alliance). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Westfall 43.0 73.0 | The Deadmines entrance
 accept Red Silk Bandanas | Westfall 56.7 47.4 | Scout Riell
 accept The Defias Brotherhood | Westfall 56.3 47.5 | Gryan Stoutmantle
 accept Collecting Memories | Stormwind City 70.3 40.8 | Wilder Thistlenettle
 accept Underground Assault | Stormwind City 62.6 34.1 | Shoni the Shilent
 # Not placed (no giver position known): Oh Brother...
 ]==] },
+{ name = "The Deadmines quests 0-0 (Horde)", faction = "H", text = [==[
+# Pickup route for The Deadmines (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Westfall 43.0 73.0 | The Deadmines entrance
+# Not placed (no giver position known): The Defias Brotherhood; Underground Assault; Collecting Memories; Red Silk Bandanas; Oh Brother...
+]==] },
+{ name = "Shadowfang Keep quests 25-25 (Alliance)", faction = "A", text = [==[
+# Pickup route for Shadowfang Keep (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Silverpine Forest 44.0 67.0 | Shadowfang Keep entrance
+accept The Orb of Soran'ruk | The Barrens 49.3 57.2 | Doan Karhan
+# Not placed (no giver position known): Arugal Must Die; Deathstalkers in Shadowfang; The Book of Ur; Doom Weed
+]==] },
 { name = "Shadowfang Keep quests 6-27 (Horde)", faction = "H", text = [==[
 # Pickup route for Shadowfang Keep (Horde). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Silverpine Forest 44.0 67.0 | Shadowfang Keep entrance
 accept Doom Weed | Tirisfal Glades 57.4 48.8 | Junior Apothecary Holland
 accept The Orb of Soran'ruk | The Barrens 49.3 57.2 | Doan Karhan
 accept Deathstalkers in Shadowfang | Silverpine Forest 43.4 40.9 | High Executor Hadrec
@@ -5676,31 +5748,64 @@ accept The Book of Ur | Undercity 53.7 54.5 | Keeper Bel'dugur
 # Pickup route for Blackfathom Deeps (Alliance). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Ashenvale 14.0 14.0 | Blackfathom Deeps entrance
 accept Knowledge in the Deeps | Ironforge 50.8 5.6 | Gerrig Bonegrip
 accept Researching the Corruption | Darkshore 38.3 43.0 | Gershala Nightwhisper
 accept In Search of Thaelrid | Darnassus 55.4 25.0 | Dawnwatcher Shaedlass
 accept Twilight Falls | Darnassus 55.2 24.0 | Argent Guard Manados
 # Not placed (no giver position known): Allegiance to the Old Gods
 ]==] },
+{ name = "Blackfathom Deeps quests 26-26 (Horde)", faction = "H", text = [==[
+# Pickup route for Blackfathom Deeps (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Ashenvale 14.0 14.0 | Blackfathom Deeps entrance
+accept Allegiance to the Old Gods | Ashenvale 11.6 34.3 | Je'neu Sancrea
+# Not placed (no giver position known): Twilight Falls; In Search of Thaelrid; Knowledge in the Deeps; Researching the Corruption
+]==] },
 { name = "The Stockade quests 25-26 (Alliance)", faction = "A", text = [==[
 # Pickup route for The Stockade (Alliance). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Stormwind City 41.0 58.0 | The Stockade entrance
 accept What Comes Around... | Redridge Mountains 21.2 46.6 | Guard Berton
 accept Crime and Punishment | Duskwood 71.9 47.8 | Councilman Millstipe
 accept The Color of Blood | Stormwind City 73.8 54.6 | Nikova Raskol
 accept Quell The Uprising | Stormwind City 51.5 69.4 | Warden Thelwater
 ]==] },
+{ name = "The Stockade quests 0-0 (Horde)", faction = "H", text = [==[
+# Pickup route for The Stockade (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Stormwind City 41.0 58.0 | The Stockade entrance
+# Not placed (no giver position known): The Color of Blood; Quell The Uprising; What Comes Around...; Crime and Punishment
+]==] },
 { name = "Gnomeregan quests 26-35 (Alliance)", faction = "A", text = [==[
 # Pickup route for Gnomeregan (Alliance). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Dun Morogh 24.0 38.0 | Gnomeregan entrance
 accept Tinkmaster Overspark | Stormwind City 51.0 48.4 | Brother Sarno
 accept Save Techbot's Brain! | Ironforge 69.6 50.3 | Tinkmaster Overspark
 accept Data Rescue | Ironforge 69.8 48.1 | Master Mechanic Castpipe
 accept Essential Artificials | Ironforge 67.9 46.1 | Klockmort Spannerspan
 accept The Grand Betrayal | Ironforge 68.8 49.0 | High Tinker Mekkatorque
 # Not placed (no giver position known): Rig Wars
+]==] },
+{ name = "Gnomeregan quests 35-35 (Horde)", faction = "H", text = [==[
+# Pickup route for Gnomeregan (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Dun Morogh 24.0 38.0 | Gnomeregan entrance
+accept Rig Wars | Orgrimmar 76.0 25.4 | Nogg
+# Not placed (no giver position known): The Grand Betrayal; Data Rescue; Essential Artificials; Tinkmaster Overspark; Save Techbot's Brain!
+]==] },
+{ name = "Razorfen Kraul quests 26-26 (Alliance)", faction = "A", text = [==[
+# Pickup route for Razorfen Kraul (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Blueleaf Tubers | The Barrens 62.4 37.6 | Mebok Mizzyrix
+# Not placed (no giver position known): Going, Going, Guano!; Willix the Importer; Mortality Wanes; A Vengeful Fate; Agamaggan's Charge
 ]==] },
 { name = "Razorfen Kraul quests 26-34 (Horde)", faction = "H", text = [==[
 # Pickup route for Razorfen Kraul (Horde). Where to pick up each quest.
@@ -5715,16 +5820,40 @@ accept A Vengeful Fate | Thunder Bluff 36.0 59.9 | Auld Stonespire
 # Pickup route for Scarlet Monastery (Alliance). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Tirisfal Glades 85.0 32.0 | Scarlet Monastery entrance
 accept Mythology of the Titans | Ironforge 75.0 12.5 | Librarian Mae Paledust
 accept Down the Scarlet Path | Desolace 66.5 7.9 | Brother Anton
 accept Brother Anton | Stormwind City 52.6 43.2 | Brother Crowley
 accept In the Name of the Light | Hillsbrad Foothills 51.5 58.4 | Raleigh the Devout
 # Not placed (no giver position known): Compendium of the Fallen; Vorrel's Revenge
 ]==] },
+{ name = "Scarlet Monastery quests 38-38 (Horde)", faction = "H", text = [==[
+# Pickup route for Scarlet Monastery (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Tirisfal Glades 85.0 32.0 | Scarlet Monastery entrance
+accept Compendium of the Fallen | Thunder Bluff 34.4 46.9 | Sage Truthseeker
+# Not placed (no giver position known): In the Name of the Light; Mythology of the Titans; Brother Anton; Down the Scarlet Path; Vorrel's Revenge
+]==] },
+{ name = "Razorfen Downs quests 42-42 (Alliance)", faction = "A", text = [==[
+# Pickup route for Razorfen Downs (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Bring the Light | Stormwind City 50.3 45.5 | Archbishop Benedictus
+# Not placed (no giver position known): Bring the End; The Dead Heroes; Agamaggan's Blood
+]==] },
+{ name = "Razorfen Downs quests 42-42 (Horde)", faction = "H", text = [==[
+# Pickup route for Razorfen Downs (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Bring the End | Undercity 74.0 33.3 | Andrew Brownell
+# Not placed (no giver position known): Bring the Light; The Dead Heroes; Agamaggan's Blood
+]==] },
 { name = "Uldaman quests 36-43 (Alliance)", faction = "A", text = [==[
 # Pickup route for Uldaman (Alliance). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Badlands 42.0 12.0 | Uldaman entrance
 accept Power Stones | Badlands 42.4 52.9 | Rigglefuzz
 accept Solution to Doom | Badlands 51.4 76.9 | Theldurin the Lost
 accept The Lost Dwarves | Ironforge 74.6 11.7 | Prospector Stormpike
@@ -5735,6 +5864,7 @@ accept Reclaimed Treasures | Ironforge 74.2 9.4 | Krom Stoutarm
 # Pickup route for Uldaman (Horde). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Badlands 42.0 12.0 | Uldaman entrance
 accept Power Stones | Badlands 42.4 52.9 | Rigglefuzz
 accept Solution to Doom | Badlands 51.4 76.9 | Theldurin the Lost
 accept Reclaimed Treasures | Undercity 62.3 48.6 | Patrick Garrett
@@ -5744,6 +5874,7 @@ accept Reclaimed Treasures | Undercity 62.3 48.6 | Patrick Garrett
 # Pickup route for Zul'Farrak (Alliance). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Tanaris 39.0 21.0 | Zul'Farrak entrance
 accept Troll Temper | Tanaris 51.4 28.8 | Trenton Lighthammer
 accept Divino-matic Rod | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
 accept The Prophecy of Mosh'aru | Tanaris 67.0 22.4 | Yeh'kinya
@@ -5754,6 +5885,7 @@ accept Nekrum's Medallion | Blasted Lands 66.9 19.5 | Thadius Grimshade
 # Pickup route for Zul'Farrak (Horde). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Tanaris 39.0 21.0 | Zul'Farrak entrance
 accept Troll Temper | Tanaris 51.4 28.8 | Trenton Lighthammer
 accept Divino-matic Rod | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
 accept The Prophecy of Mosh'aru | Tanaris 67.0 22.4 | Yeh'kinya
@@ -5764,6 +5896,7 @@ accept Tiara of the Deep | Dustwallow Marsh 46.1 57.1 | Tabetha
 # Pickup route for Maraudon (Alliance). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Desolace 29.0 62.0 | Maraudon entrance
 accept Shadowshard Fragments | Dustwallow Marsh 66.4 49.3 | Archmage Tervosh
 accept Vyletongue Corruption | Desolace 68.5 8.9 | Talendria
 accept The Pariah's Instructions | Desolace 50.4 86.6 | Centaur Pariah
@@ -5774,6 +5907,7 @@ accept Corruption of Earth and Seed | Desolace 63.8 10.7 | Keeper Marandis
 # Pickup route for Maraudon (Horde). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Desolace 29.0 62.0 | Maraudon entrance
 accept Shadowshard Fragments | Orgrimmar 39.2 86.3 | Uthel'nay
 accept Vyletongue Corruption | Desolace 23.2 70.3 | Vark Battlescar
 accept The Pariah's Instructions | Desolace 50.4 86.6 | Centaur Pariah
@@ -5784,6 +5918,7 @@ accept Corruption of Earth and Seed | Desolace 26.9 77.7 | Selendra
 # Pickup route for The Temple of Atal'Hakkar (Alliance). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Swamp of Sorrows 70.0 54.0 | The Temple of Atal'Hakkar entrance
 accept The Prophecy of Mosh'aru | Tanaris 67.0 22.4 | Yeh'kinya
 accept The God Hakkar | Tanaris 67.0 22.4 | Yeh'kinya
 accept Into the Depths | Tanaris 52.7 45.9 | Marvon Rivetseeker
@@ -5794,16 +5929,50 @@ accept Jammal'an the Prophet | The Hinterlands 33.8 75.2 | Atal'ai Exile
 # Pickup route for The Temple of Atal'Hakkar (Horde). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Swamp of Sorrows 70.0 54.0 | The Temple of Atal'Hakkar entrance
 accept The Prophecy of Mosh'aru | Tanaris 67.0 22.4 | Yeh'kinya
 accept The God Hakkar | Tanaris 67.0 22.4 | Yeh'kinya
 accept Into the Depths | Tanaris 52.7 45.9 | Marvon Rivetseeker
 accept Jammal'an the Prophet | The Hinterlands 33.8 75.2 | Atal'ai Exile
 # Not placed (no giver position known): Haze of Evil
 ]==] },
+{ name = "Blackrock Depths quests 54-54 (Alliance)", faction = "A", text = [==[
+# Pickup route for Blackrock Depths (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Searing Gorge 35.0 84.0 | Blackrock Depths entrance
+accept A Taste of Flame | Burning Steppes 95.1 31.6 | Cyrus Therepentous
+# Not placed (no giver position known): The Challenge; The Love Potion; A Crumpled Up Note; The Princess Saved?; Dark Iron Legacy
+]==] },
+{ name = "Blackrock Depths quests 54-54 (Horde)", faction = "H", text = [==[
+# Pickup route for Blackrock Depths (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Searing Gorge 35.0 84.0 | Blackrock Depths entrance
+accept A Taste of Flame | Burning Steppes 95.1 31.6 | Cyrus Therepentous
+# Not placed (no giver position known): The Challenge; The Love Potion; A Crumpled Up Note; The Princess Saved?; Dark Iron Legacy
+]==] },
+{ name = "Dire Maul quests 60-60 (Alliance)", faction = "A", text = [==[
+# Pickup route for Dire Maul (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Feralas 59.0 44.0 | Dire Maul entrance
+accept Elven Legends | Feralas 31.6 43.4 | Scholar Runethorn
+# Not placed (no giver position known): Libram of Focus; Libram of Rapidity; Falrin's Vendetta; The Instigator's Enchantment
+]==] },
+{ name = "Dire Maul quests 60-60 (Horde)", faction = "H", text = [==[
+# Pickup route for Dire Maul (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Feralas 59.0 44.0 | Dire Maul entrance
+accept Elven Legends | Feralas 75.2 43.8 | Sage Korolusk
+# Not placed (no giver position known): Libram of Focus; Libram of Rapidity; Falrin's Vendetta; The Instigator's Enchantment
+]==] },
 { name = "Scholomance quests 60-60 (Alliance)", faction = "A", text = [==[
 # Pickup route for Scholomance (Alliance). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Western Plaguelands 69.0 73.0 | Scholomance entrance
 accept Doctor Theolen Krastinov, the Butcher | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
 accept Kirtonos the Herald | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
 accept Barov Family Fortune | Western Plaguelands 43.4 83.7 | Weldon Barov
@@ -5814,6 +5983,7 @@ accept Dawn's Gambit | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
 # Pickup route for Scholomance (Horde). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Western Plaguelands 69.0 73.0 | Scholomance entrance
 accept Barov Family Fortune | Tirisfal Glades 83.1 71.6 | Alexi Barov
 accept Doctor Theolen Krastinov, the Butcher | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
 accept Kirtonos the Herald | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
@@ -5824,6 +5994,7 @@ accept Dawn's Gambit | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
 # Pickup route for Stratholme (Alliance). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Eastern Plaguelands 31.0 14.0 | Stratholme entrance
 accept Of Love and Family | Western Plaguelands 65.8 75.4 | Artist Renfray
 accept Dead Man's Plea | Eastern Plaguelands 26.1 11.3 | Anthion Harmon
 accept The Restless Souls | Eastern Plaguelands 11.4 26.6 | Egan
@@ -5834,6 +6005,7 @@ accept The Archivist | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
 # Pickup route for Stratholme (Horde). Where to pick up each quest.
 # The dungeon steps themselves are not included: do the quests and turn them in as usual.
 # Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+goto Eastern Plaguelands 31.0 14.0 | Stratholme entrance
 accept Of Love and Family | Western Plaguelands 65.8 75.4 | Artist Renfray
 accept Dead Man's Plea | Eastern Plaguelands 26.1 11.3 | Anthion Harmon
 accept The Restless Souls | Eastern Plaguelands 11.4 26.6 | Egan

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.36-beta
+- Dungeon routes now also cover Hall of Thanes, Ruins of Lordaeron, Blackmaw Hold, Razorfen Downs, Blackrock Depths and Dire Maul. Routes start at the dungeon entrance where one is known; quests whose giver position is unknown are listed at the end. Krol'dok Stronghold and Alcaz Prison still have none (no giver or entrance data).
+
 ## 0.9.35-beta
 - Pickup routes for the capital cities (Stormwind, Orgrimmar, Ironforge, Thunder Bluff, Darnassus, Undercity) and for dungeons: where to pick up each dungeon's quests, ordered by zone and level. Quests whose giver position is unknown are listed at the end of the route.
 

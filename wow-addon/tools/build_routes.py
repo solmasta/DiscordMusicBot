@@ -120,6 +120,10 @@ extra_map = {}
 for nm in extra.keys():
     r = extra[nm]; m = re.match(r"(\d+):(\d+):(\d+)", r[4])
     if m: extra_map[nm] = (int(m.group(1)), int(m.group(2)) / 10, int(m.group(3)) / 10, r[3], int(r[1]), r[2] or "B")
+# dungeon entrances (zone name, x, y) from the DUNGEONS / CLASSIC tables in QUESTright.lua
+ent = {}
+for m in re.finditer(r'\{ "([^"]+)", \d+, \d+, (?:nil|"[AH]"), "[^"]*",\s*"(?:[^"\\]|\\.)*",\s*\{ "([^"]+)", ([\d.]+), ([\d.]+) \} \}', src):
+    ent[m.group(1)] = (m.group(2), float(m.group(3)), float(m.group(4)))
 cur, dq = None, {}
 for line in blk.splitlines():
     m = re.match(r'\s*\["(.+?)"\] = \{', line)
@@ -136,20 +140,23 @@ for dname, qs in dq.items():
             elif name in extra_map and extra_map[name][5] in ("B", fac): c = extra_map[name]
             else: missing.append(name); continue
             placed.append((c[0], c[1], c[2], c[3], c[4] or lvl, name))
-        if len(placed) < 2: continue
+        if len(placed) < 1 and dname not in ent: continue
         zlevel = {}
         for z, x, y, g, l, nm in placed: zlevel[z] = min(zlevel.get(z, 99), l)
         lines = ["# Pickup route for %s (%s). Where to pick up each quest." % (dname, label),
                  "# The dungeon steps themselves are not included: do the quests and turn them in as usual.",
                  "# Giver data: QuestieDB (GPL v3) and community guides. Unverified."]
+        if dname in ent:
+            ez, ex, ey = ent[dname]
+            lines.append("goto %s %.1f %.1f | %s entrance" % (ez, ex, ey, dname))
         for z in sorted(zlevel, key=lambda z: (zlevel[z], z)):
             rows = [(nm, l, "B", g, x, y) for zz, x, y, g, l, nm in placed if zz == z]
             for st in route(rows, "B"):
                 for nm, l in st["q"]:
                     lines.append("accept %s | %s %.1f %.1f | %s" % (nm, ZN[z], st["x"], st["y"], st["giver"]))
         if missing: lines.append("# Not placed (no giver position known): " + "; ".join(missing))
-        lvs = sorted(p[4] for p in placed)
-        gname = "%s quests %d-%d (%s)" % (dname, lvs[0], lvs[-1], label)
+        lvs = sorted(p[4] for p in placed) or sorted(l for _, l, f in qs if l)
+        gname = "%s quests %d-%d (%s)" % (dname, lvs[0] if lvs else 0, lvs[-1] if lvs else 0, label)
         out.append('{ name = "%s", faction = "%s", text = [==[\n%s\n]==] },' % (gname.replace('"', ""), fac, "\n".join(lines)))
         print(gname, len(placed), "placed,", len(missing), "not placed")
 out.append("}")
