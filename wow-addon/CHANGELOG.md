@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.25-beta
+- The Dungeons window now also lists the classic dungeons (Ragefire Chasm to Scholomance), on two extra pages. Use the Switch list button. Levels and zones are listed; entrance spots are approximate and no quest lists are included for them yet.
+
 ## 0.9.24-beta
 - Rough background outlines for Blackmaw Hold, The Shaper's Terrace and Scholomance, as well as Stratholme. Fit them with /fq dmap shape.
 

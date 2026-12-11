@@ -2913,14 +2913,46 @@ local DUNGEONS = {
       "Un'Goro Crater (unconfirmed). No entrance coordinates published yet." },
 }
 
+-- Classic dungeons: levels and zones are the standard ones; entrance coordinates are approximate
+-- (omitted when unsure). No quest lists are bundled for these yet.
+local CLASSIC_A = {
+    { "Ragefire Chasm", 13, 18, nil, "Durotar", "Inside Orgrimmar, down the cleft in the Cleft of Shadow area." },
+    { "Wailing Caverns", 15, 25, nil, "The Barrens", "Northern Barrens, west of the Crossroads. Approximate entrance.", { "The Barrens", 46, 36 } },
+    { "The Deadmines", 17, 26, nil, "Westfall", "Westfall, in the Gold Coast Quarry by Moonbrook. Approximate entrance.", { "Westfall", 43, 73 } },
+    { "Shadowfang Keep", 22, 30, nil, "Silverpine Forest", "Silverpine Forest, on the hill above the Sepulcher road. Approximate entrance.", { "Silverpine Forest", 44, 67 } },
+    { "Blackfathom Deeps", 24, 32, nil, "Ashenvale", "Ashenvale's coast, by Zoram Strand. Approximate entrance.", { "Ashenvale", 14, 14 } },
+    { "The Stockade", 24, 32, nil, "Elwynn Forest", "Stormwind City, Mage Quarter canal area. Approximate entrance.", { "Stormwind City", 41, 58 } },
+    { "Gnomeregan", 29, 38, nil, "Dun Morogh", "Dun Morogh, the irradiated gnome city by Kharanos. Approximate entrance.", { "Dun Morogh", 24, 38 } },
+    { "Razorfen Kraul", 30, 40, nil, "The Barrens", "Southern Barrens, near Razorfen Kraul's thorny gate." },
+    { "Scarlet Monastery", 34, 45, nil, "Tirisfal Glades", "Northeast Tirisfal Glades: four wings (Graveyard, Library, Armory, Cathedral). Approximate entrance.", { "Tirisfal Glades", 85, 32 } },
+}
+local CLASSIC_B = {
+    { "Razorfen Downs", 40, 50, nil, "The Barrens", "Southern Barrens, near the Razorfen Downs entrance." },
+    { "Uldaman", 41, 51, nil, "Badlands", "The Badlands, north of Kargath. Approximate entrance.", { "Badlands", 42, 12 } },
+    { "Zul'Farrak", 44, 54, nil, "Tanaris", "Tanaris, the troll city to the northwest of Gadgetzan. Approximate entrance.", { "Tanaris", 39, 21 } },
+    { "Maraudon", 46, 55, nil, "Desolace", "Desolace, the Maraudon valley. Approximate entrance.", { "Desolace", 29, 62 } },
+    { "The Temple of Atal'Hakkar", 50, 60, nil, "Swamp of Sorrows", "Swamp of Sorrows, on the island in the northeast. Approximate entrance.", { "Swamp of Sorrows", 70, 54 } },
+    { "Blackrock Depths", 52, 60, nil, "Searing Gorge", "Blackrock Mountain, between Searing Gorge and Burning Steppes. Approximate entrance.", { "Searing Gorge", 35, 84 } },
+    { "Lower Blackrock Spire", 55, 60, nil, "Burning Steppes", "Blackrock Mountain, through the Spire entrance." },
+    { "Upper Blackrock Spire", 58, 60, nil, "Burning Steppes", "Blackrock Mountain, above Lower Blackrock Spire." },
+    { "Dire Maul", 58, 60, nil, "Feralas", "Feralas, the ruined elven city, with East, West and North wings. Approximate entrance.", { "Feralas", 59, 44 } },
+    { "Stratholme", 58, 60, nil, "Eastern Plaguelands", "Eastern Plaguelands, the burning city. Approximate entrance.", { "Eastern Plaguelands", 31, 14 } },
+    { "Scholomance", 58, 60, nil, "Western Plaguelands", "Western Plaguelands, the school of necromancy. Approximate entrance.", { "Western Plaguelands", 69, 73 } },
+}
+local dgSets = { DUNGEONS, CLASSIC_A, CLASSIC_B }
+local dgSetNames = { "Forever dungeons", "Classic dungeons 13-45", "Classic dungeons 40-60" }
+local dgPage = 1
+
 function FQ_FindDungeon(name)
-    for _, d in ipairs(DUNGEONS) do if d[1] == name then return d end end
+    for _, set in ipairs(dgSets) do
+        for _, d in ipairs(set) do if d[1] == name then return d end end
+    end
 end
 
 local dgp = makePanel("ForeverQuestingDungeons", 460, 480)
 dgp:SetPoint("CENTER", 40, 0)
 dgp:SetFrameStrata("DIALOG")
-local dgTitle = mkText(dgp, "GameFontNormalLarge", 400)
+local dgTitle = mkText(dgp, "GameFontNormalLarge", 270)
 dgTitle:SetPoint("TOPLEFT", 14, -14)
 dgTitle:SetText("Optional dungeons")
 local dgNote = mkText(dgp, "GameFontDisableSmall", 430)
@@ -2929,7 +2961,7 @@ dgNote:SetText("Green = right for your level. Quests: plan that dungeon's quests
 local dgWhere = mkText(dgp, "GameFontHighlightSmall", 430)
 dgWhere:SetPoint("BOTTOMLEFT", 14, 44)
 local dgRows = {}
-for i = 1, #DUNGEONS do
+for i = 1, math.max(#DUNGEONS, #CLASSIC_A, #CLASSIC_B) do
     local y = -86 - (i - 1) * 40
     local r = {}
     r.name = mkText(dgp, "GameFontHighlight", 190)
@@ -3157,7 +3189,8 @@ end
 local function refreshDungeons()
     local f, lvl = myFaction(), UnitLevel("player") or 1
     local n = 0
-    for _, d in ipairs(DUNGEONS) do
+    dgTitle:SetText(dgSetNames[dgPage])
+    for _, d in ipairs(dgSets[dgPage]) do
         if not d[4] or d[4] == f then
             n = n + 1
             local r = dgRows[n]
@@ -3202,6 +3235,13 @@ local function refreshDungeons()
         r.name:Hide(); r.info:Hide(); r.go:Hide(); r.quests:Hide(); r.map:Hide(); r.walk:Hide()
     end
 end
+
+local dgPageBtn = mkButton(dgp, "Switch list", 150)
+dgPageBtn:SetPoint("TOPRIGHT", dgp, "TOPRIGHT", -16, -12)
+dgPageBtn:SetScript("OnClick", function()
+    dgPage = dgPage % #dgSets + 1
+    refreshDungeons()
+end)
 
 -- Where am I? Shown live while the panel is open.
 local dgAcc = 0
