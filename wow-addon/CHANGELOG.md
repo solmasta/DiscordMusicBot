@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.34-beta
+- Pickup routes for every zone, both factions (74 routes, about 4,000 quest pickups) in the Guides window, built from the built-in quest data in level order. The Guides window now has pages (Prev / Next). City and dungeon quests are not part of the zone routes.
+
 ## 0.9.33-beta
 - Built-in pickup routes for Zephras Isle, Riverglades, Shen'dralas and Mount Hyjal (both factions), in the Guides window. Our own ordering, built from quest giver positions compiled from public community guides (wowforeveraddon.com, bindonforever.com). They guide pickups only; do and turn in quests as usual.
 - The Guides window is taller to fit the extra routes.

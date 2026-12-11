@@ -2904,7 +2904,7 @@ local function startPathGuide(g)
 end
 
 -- Guides window
-local gp = makePanel("ForeverQuestingGuides", 380, 650)
+local gp = makePanel("ForeverQuestingGuides", 380, 670)
 gp:SetPoint("CENTER", -60, 0)
 gp:SetFrameStrata("DIALOG")
 local gpTitle = mkText(gp, "GameFontNormalLarge", 300)
@@ -2912,7 +2912,7 @@ gpTitle:SetPoint("TOPLEFT", 14, -14)
 gpTitle:SetText("Guides")
 local gpNote = mkText(gp, "GameFontDisableSmall", 350)
 gpNote:SetPoint("TOPLEFT", 14, -40)
-gpNote:SetText("Leveling paths switch your questing area as you level (zone ranges and towns are approximate). Imported quest guides give exact steps and tick off as you play. Built-in pickup routes for the Forever-only zones use giver data compiled from wowforeveraddon.com and bindonforever.com.")
+gpNote:SetText("Leveling paths switch your questing area as you level (zone ranges and towns are approximate). Imported quest guides give exact steps and tick off as you play. Built-in pickup routes (one per zone) are built from quest giver data: QuestieDB (GPL) and, for the Forever-only zones, wowforeveraddon.com and bindonforever.com.")
 
 local GP_ROWS = 15
 local gpRows = {}
@@ -2931,6 +2931,7 @@ end
 
 local refreshGuides
 local importPanel
+local gpPage, gpPageText = 1, nil
 
 function refreshGuides()
     if not db then return end
@@ -2947,8 +2948,11 @@ function refreshGuides()
     table.sort(names)
     for _, name in ipairs(names) do list[#list + 1] = { name = name, imported = true } end
     local ag = db.activeGuide
+    local pages = math.max(1, math.ceil(#list / GP_ROWS))
+    if gpPage > pages then gpPage = pages end
+    if gpPageText then gpPageText:SetText(string.format("Page %d of %d", gpPage, pages)) end
     for i = 1, GP_ROWS do
-        local row, e = gpRows[i], list[i]
+        local row, e = gpRows[i], list[(gpPage - 1) * GP_ROWS + i]
         if e then
             row.text:SetText((ag and ag.name == e.name and "|cff55ff55> " or "") .. e.name .. (e.imported and "  |cff888888(imported)|r" or (e.builtin and "  |cff888888(pickups)|r" or "")))
             row.text:Show(); row.start:Show()
@@ -2972,6 +2976,14 @@ function refreshGuides()
     end
 end
 
+local gpPrev = mkButton(gp, "< Prev", 70)
+gpPrev:SetPoint("BOTTOMLEFT", 14, 46)
+local gpNext = mkButton(gp, "Next >", 70)
+gpNext:SetPoint("LEFT", gpPrev, "RIGHT", 6, 0)
+gpPageText = mkText(gp, "GameFontDisableSmall", 150)
+gpPageText:SetPoint("LEFT", gpNext, "RIGHT", 10, 0)
+gpPrev:SetScript("OnClick", function() if gpPage > 1 then gpPage = gpPage - 1 end refreshGuides() end)
+gpNext:SetScript("OnClick", function() gpPage = gpPage + 1 refreshGuides() end)
 local gpImport = mkButton(gp, "Import a guide...", 140)
 gpImport:SetPoint("BOTTOMLEFT", 14, 14)
 gpImport:SetScript("OnClick", function() importPanel:Show() end)
