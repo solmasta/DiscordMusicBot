@@ -711,6 +711,7 @@ function usage()
     print("  /way [zone] x y [name]    guide to any spot;  /fq goto opens the waypoint window")
     print("  /fq guides                leveling paths and imported quest guides")
     print("  /fq questie               show whether Questie's quest data is connected")
+    print("  /fq suggest [on|off]      suggest new quests to pick up in your chosen area/dungeon")
     print("  /fq flight                how many of your flight paths I know")
     print("  /fq why                   where the current step's location came from (for bug reports)")
     print("  /fq options               open the settings panel (also: shift-click the minimap button)")
@@ -1848,7 +1849,7 @@ optCheck("Plan flights for long trips", function() return db.flightPlans ~= fals
 optCheck("Add stops from learned quest data", function() return db.autoStops ~= false end, function(v) db.autoStops = v end)
 optSlider("Nearby-stop hint radius", 50, 400, 10, function() return db.nearby or NEARBY_YARDS end, function(v) db.nearby = v end, yd)
 optCheck("Also suggest NEW quests to pick up in my chosen area/dungeon (off: only your quest log)", function() return db.suggestPickups == true end,
-    function(v) db.suggestPickups = v and true or nil end)
+    function(v) db.suggestPickups = v and true or nil; if FQ_Replan and db.route and #db.route > 0 then FQ_Replan(true) end end)
 optCheck("Also suggest quests 2-4 levels above me (shown with a warning)", function() return db.allowHigh == true end,
     function(v) db.allowHigh = v end)
 optCheck("Plan for my real level", function() return db.planLevel == nil end,
@@ -3441,6 +3442,14 @@ function FQ_DescribeStep(step, withNext)
         end
     end
     return table.concat(out, " ")
+end
+
+function handlers.suggest(arg)
+    arg = (arg or ""):lower()
+    if arg == "on" then db.suggestPickups = true elseif arg == "off" then db.suggestPickups = nil
+    else db.suggestPickups = (db.suggestPickups ~= true) and true or nil end
+    say("Suggesting new quests to pick up: " .. (db.suggestPickups and "ON (in your chosen area/dungeon)" or "OFF (only your quest log)"))
+    if FQ_Replan then FQ_Replan(true) end
 end
 
 function handlers.hud()
