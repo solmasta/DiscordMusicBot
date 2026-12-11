@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.18-beta
+- Boss lists for the Excavation Site and City of Dalaran maps (Mark next boss).
+
 ## 0.9.17-beta
 - Dungeon map pins: Mark next boss (Ruins of Lordaeron and Hall of Thanes boss lists, orange), quest pins added automatically where you accept or hand in a quest inside the dungeon (purple), plus your own marks (yellow).
 
