@@ -4125,6 +4125,7 @@ do
     -- Boss names are public; their positions are not, so you mark each one when you reach it.
     local BOSSES = {
         ["lordaeron"] = { "Witherfang", "The Butcher", "The Abandoned", "Rath'mael", "Bjork", "Viktor the Vile", "Lordaeron Captain" },
+        ["drowned"] = { "Zul'Alai", "Captain Dreadrise", "Pyromancer Braxton", "Gill", "Primeval Elemental", "Var'Taka", "Deathless Guardians", "Min'loth the Serpent" },
         ["excavation"] = { "Saltspine", "Shadetooth", "Relic Guardian", "Highland Horror" },
         ["dalaran"] = { "Mana Elemental", "Unstable Sentinel", "Lyn the Ignored", "Fel Ancient", "Arcane Anomaly", "Mana Devourer", "Atrexis the Grave Knight", "Shade of the Archmage" },
         ["hall of thanes"] = { "Durgen Dirgehammer", "Plunder", "Faldrim Anvilmar", "Infumus" },

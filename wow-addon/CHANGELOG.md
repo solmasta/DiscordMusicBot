@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.19-beta
+- Boss list for The Drowned City map (Mark next boss).
+
 ## 0.9.18-beta
 - Boss lists for the Excavation Site and City of Dalaran maps (Mark next boss).
 
