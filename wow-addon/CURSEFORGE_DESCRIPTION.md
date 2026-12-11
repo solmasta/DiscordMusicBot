@@ -18,3 +18,5 @@ A Zygor-style questing helper for **WoW Forever**. A rotating arrow and plain-la
 **Install:** extract the `QUESTright` folder into your AddOns folder and `/reload`. Type `/fq`.
 
 **License:** GPL-3.0 (free and open source).
+
+**Quest data:** built in, derived from QuestieDB/Questie (GPL-3), so Questie is optional.

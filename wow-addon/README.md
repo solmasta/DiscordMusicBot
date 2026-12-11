@@ -30,3 +30,7 @@ Open it with the minimap button or `/fq`.
 ## License
 
 QUESTright is free software, licensed under the GNU General Public License v3 (see `QUESTright/LICENSE.md`).
+
+## Quest data and credits
+
+QUESTright includes its own quest data for WoW Forever (`QUESTrightData.lua`), so Questie is not required. It is derived from [QuestieDB](https://github.com/Questie/QuestieDB) and [Questie](https://github.com/Questie/Questie) and their many contributors, used under the GPL v3. `tools/build_data.py` regenerates it. Quests that are new in Forever and not in that data are not included; QUESTright still learns them from your quest log as you play.

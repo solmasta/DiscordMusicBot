@@ -1098,10 +1098,13 @@ local function questieModules()
 end
 
 function FQ_QuestieStatus()
-    if not Questie then return "not found (install Questie and QuestieDB)" end
+    local own = FQ_OwnDataCount and FQ_OwnDataCount() or 0
+    if not Questie then
+        return own > 0 and (own .. " quests of built-in data in use (Questie not needed)") or "not found (install Questie and QuestieDB)"
+    end
     if not (Questie.API and Questie.API.isReady) then return "found, still loading" end
     if db and db.useQuestie == false then return "turned off in settings" end
-    if not questieModules() then return "found, but its data isn't in a form I can read" end
+    if not questieModules() then return "found, but its data isn't in a form I can read (using built-in data)" end
     return "connected"
 end
 
@@ -1157,7 +1160,7 @@ end
 -- objective text, whether it is a group/dungeon quest.
 function FQ_QuestieInfo(questId)
     local qdb, zdb = questieModules()
-    if not (qdb and questId) then return end
+    if not (qdb and questId) then return FQ_OwnInfo and FQ_OwnInfo(questId) end
     local cached = QB.infoCache[questId]
     if cached and GetTime() - cached.t < 5 then return cached.info end
     local info
@@ -1237,7 +1240,9 @@ end
 -- Quests you could pick up in an area at your level, nearest first.
 function FQ_QuestieAvailable(area, lvl, dg)
     local qdb, zdb, avail = questieModules()
-    if not (qdb and avail and type(avail.__availableQuests) == "table") then return end
+    if not (qdb and avail and type(avail.__availableQuests) == "table") then
+        return FQ_OwnAvailable and FQ_OwnAvailable(area, lvl, dg)
+    end
     local key = area .. ":" .. lvl .. ":" .. tostring(db.allowHigh) .. ":" .. (dg and dg[1] or "")
     if QB.availKey == key and QB.availList and GetTime() - QB.availT < 8 then return QB.availList end
     local out = {}
@@ -1274,6 +1279,67 @@ function FQ_QuestieAvailable(area, lvl, dg)
     table.sort(out, function(a, b) return a.d < b.d end)
     QB.availKey, QB.availList, QB.availT = key, out, GetTime()
     return out
+end
+
+-- QUESTright's own quest data (QUESTrightData.lua, built from QuestieDB's Forever data under the
+-- GPL). Used when Questie is not installed, so players do not need it.
+do
+    local D = QUESTRIGHT_DATA
+    local function parse(str)
+        local pts = {}
+        if not str or str == "" then return pts end
+        for m, x, y in str:gmatch("(%d+):(%d+):(%d+)") do
+            pts[#pts + 1] = { map = tonumber(m), x = tonumber(x) / 1000, y = tonumber(y) / 1000 }
+        end
+        return pts
+    end
+    function FQ_OwnDataCount()
+        if not D then return 0 end
+        local n = 0
+        for _ in pairs(D) do n = n + 1 end
+        return n
+    end
+    function FQ_OwnInfo(questId)
+        local r = D and questId and D[questId]
+        if not r then return end
+        local info = { name = r[1], group = false }
+        local fp = parse(r[8])
+        if #fp == 0 then fp = parse(r[7]) end
+        local pt = nearestPoint(fp)
+        if pt and r[6] ~= "" then info.finisher = { map = pt.map, x = pt.x, y = pt.y, npc = r[6] } end
+        local op = nearestPoint(parse(r[9]))
+        if op then info.objective = { map = op.map, x = op.x, y = op.y } end
+        return info
+    end
+    local cacheKey, cacheList, cacheT
+    function FQ_OwnAvailable(area, lvl, dg)
+        if not D then return end
+        local key = area .. ":" .. lvl .. ":" .. tostring(db.allowHigh) .. ":" .. (dg and dg[1] or "")
+        if cacheKey == key and cacheList and GetTime() - cacheT < 8 then return cacheList end
+        local fac = (UnitFactionGroup("player") == "Horde") and "H" or "A"
+        local lo, hi = lvl - 6, lvl + (db.allowHigh and 4 or 1)
+        if dg then lo, hi = dg[2] - 2, dg[3] + 2 end
+        local pm, ppos = playerWorldPos()
+        local me = pm and { map = pm, x = ppos.x, y = ppos.y }
+        local out = {}
+        for _, r in pairs(D) do
+            if r[2] >= lo and r[2] <= hi and (r[4] == "" or r[4] == fac) and r[7] ~= "" then
+                local inArea = {}
+                for _, pt in ipairs(parse(r[7])) do
+                    local mn = uiMapName(pt.map)
+                    if mn == area or (dg and mn == dg[1]) then inArea[#inArea + 1] = pt end
+                end
+                local pt = nearestPoint(inArea)
+                if pt then
+                    local d = me and legYards(pt, me) or 1e9
+                    out[#out + 1] = { name = r[1], map = pt.map, x = pt.x, y = pt.y, npc = r[5], level = r[2], d = d or 1e9 }
+                end
+            end
+        end
+        table.sort(out, function(a, b) return a.d < b.d end)
+        cacheKey, cacheList, cacheT = key, out, GetTime()
+        return out
+    end
 end
 
 local NEAR_PICKUP = 150   -- yards: pickups this close to you are taken before anything else
