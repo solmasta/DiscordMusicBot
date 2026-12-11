@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.20-beta
+- Boss lists for the Krol'dok Stronghold and Alcaz Prison maps (Mark next boss).
+
 ## 0.9.19-beta
 - Boss list for The Drowned City map (Mark next boss).
 
