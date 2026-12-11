@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.37-beta
+- Removed the dungeon map feature: the map window, its player arrow, boss and quest pins, boss lists, route lines, background outlines, the Map button in the Dungeons window and the /fq dmap command. Saved map data is deleted. Dungeon quest lists, routes and everything else are unchanged.
+
 ## 0.9.36-beta
 - Dungeon routes now also cover Hall of Thanes, Ruins of Lordaeron, Blackmaw Hold, Razorfen Downs, Blackrock Depths and Dire Maul. Routes start at the dungeon entrance where one is known; quests whose giver position is unknown are listed at the end. Krol'dok Stronghold and Alcaz Prison still have none (no giver or entrance data).
 

@@ -716,7 +716,6 @@ function usage()
     print("  /fq guides                leveling paths and imported quest guides")
     print("  /fq questie               show whether Questie's quest data is connected")
     print("  /fq suggest [on|off]      suggest new quests to pick up in your chosen area/dungeon")
-    print("  /fq dmap                  dungeon map drawn as you explore it (and /fq pin <name> to mark a spot)")
     print("  /fq flight                how many of your flight paths I know")
     print("  /fq why                   where the current step's location came from (for bug reports)")
     print("  /fq options               open the settings panel (also: shift-click the minimap button)")
@@ -3073,7 +3072,7 @@ dgTitle:SetPoint("TOPLEFT", 14, -14)
 dgTitle:SetText("Optional dungeons")
 local dgNote = mkText(dgp, "GameFontDisableSmall", 430)
 dgNote:SetPoint("TOPLEFT", 14, -40)
-dgNote:SetText("Green = right for your level. Quests: plan that dungeon's quests (replaces your last pick). Map: opens the game's map if it has one; otherwise tells you about the free Forever Dungeon Atlas addon.")
+dgNote:SetText("Green = right for your level. Quests: see and plan that dungeon's quests (replaces your last pick). Info: where it is. Go: waypoint to the entrance.")
 local dgWhere = mkText(dgp, "GameFontHighlightSmall", 430)
 dgWhere:SetPoint("BOTTOMLEFT", 14, 44)
 local dgRows = {}
@@ -3086,10 +3085,8 @@ for i = 1, math.max(#DUNGEONS, #CLASSIC_A, #CLASSIC_B) do
     r.info = mkText(dgp, "GameFontDisableSmall", 428)
     r.info:SetPoint("TOPLEFT", 16, y - 14)
     r.info:SetMaxLines(3)
-    r.map = mkButton(dgp, "Map", 54)
-    r.map:SetPoint("TOPRIGHT", -16, y - 4)
     r.quests = mkButton(dgp, "Quests", 62)
-    r.quests:SetPoint("RIGHT", r.map, "LEFT", -4, 0)
+    r.quests:SetPoint("TOPRIGHT", -16, y - 4)
     r.go = mkButton(dgp, "Info", 50)
     r.go:SetPoint("RIGHT", r.quests, "LEFT", -4, 0)
     r.walk = mkButton(dgp, "Go", 44)
@@ -3419,34 +3416,7 @@ local function findMapByName(name)
     end
     return fallback
 end
-local function findDungeonMap(name) return findMapByName(name) end
 FQ_FindMapByName = findMapByName
-
-local function openDungeonMap(d)
-    -- our own map (drawn from where you've walked) comes first
-    if FQ_OpenDungeonMap and FQ_OpenDungeonMap(d) then return end
-    local id = findDungeonMap(d[1])
-    if not id then
-        -- The community addon "Forever Dungeon Atlas" has maps for some dungeons: ask it to open one.
-        for k, fn in pairs(SlashCmdList) do
-            if _G["SLASH_" .. k .. "1"] == "/fdm" then
-                fn("guide " .. d[1])
-                return
-            end
-        end
-        local hasMap = (d[1] ~= "Krol'dok Stronghold" and d[1] ~= "Alcaz Prison" and d[1] ~= "Blackmaw Hold" and d[1] ~= "Shaper's Terrace")
-        say(d[1] .. ": the game itself has no map of it. QUESTright draws its own as you walk through it (inside, use /fq dmap)." .. (hasMap
-            and (" The free addon \"Forever Dungeon Atlas\" (CurseForge) has one: install it, press M inside the dungeon, or type /fdm guide " .. d[1] .. ".")
-            or " Forever Dungeon Atlas has no map for this one yet.")
-            .. (d[5] and (" Zone map: " .. d[5] .. ".") or ""))
-        return
-    end
-    if OpenWorldMap then OpenWorldMap(id)
-    elseif WorldMapFrame then
-        if WorldMapFrame.SetMapID then WorldMapFrame:SetMapID(id) end
-        if ShowUIPanel then ShowUIPanel(WorldMapFrame) else WorldMapFrame:Show() end
-    end
-end
 
 local function refreshDungeons()
     local f, lvl = myFaction(), UnitLevel("player") or 1
@@ -3459,13 +3429,12 @@ local function refreshDungeons()
             local col = (lvl >= d[2] and lvl <= d[3] + 2) and "|cff55ff55" or (lvl < d[2] and "|cffaaaaaa" or "|cffffff55")
             r.name:SetText((db.dungeon == d[1] and "|cff55ff55> |r" or "") .. col .. d[1] .. "  (" .. d[2] .. "-" .. d[3] .. ")|r")
             r.info:SetText(d[6])
-            r.name:Show(); r.info:Show(); r.go:Show(); r.quests:Show(); r.map:Show(); r.walk:Show()
+            r.name:Show(); r.info:Show(); r.go:Show(); r.quests:Show(); r.walk:Show()
             r.quests:SetText("Quests")
             r.go:SetScript("OnClick", function()
                 say(string.format("%s (%d-%d): %s%s", d[1], d[2], d[3], d[6], d[5] and (" Nearest questing zone: " .. d[5] .. ".") or ""))
             end)
             r.quests:SetScript("OnClick", function() showDungeonQuests(d) end)
-            r.map:SetScript("OnClick", function() openDungeonMap(d) end)
             r.walk:SetScript("OnClick", function()
                 local e = d[7]
                 if not e then
@@ -3487,14 +3456,14 @@ local function refreshDungeons()
     for i = 1, n do
         local r = dgRows[i]
         r.name:ClearAllPoints(); r.name:SetPoint("TOPLEFT", dgp, "TOPLEFT", 16, -y)
-        r.map:ClearAllPoints(); r.map:SetPoint("TOPRIGHT", dgp, "TOPRIGHT", -16, -(y - 3))
+        r.quests:ClearAllPoints(); r.quests:SetPoint("TOPRIGHT", dgp, "TOPRIGHT", -16, -(y - 3))
         r.info:ClearAllPoints(); r.info:SetPoint("TOPLEFT", dgp, "TOPLEFT", 16, -(y + 22))
         y = y + 22 + math.max(r.info:GetStringHeight() or 10, 10) + 12
     end
     dgp:SetHeight(y + 44)
     for i = n + 1, #dgRows do
         local r = dgRows[i]
-        r.name:Hide(); r.info:Hide(); r.go:Hide(); r.quests:Hide(); r.map:Hide(); r.walk:Hide()
+        r.name:Hide(); r.info:Hide(); r.go:Hide(); r.quests:Hide(); r.walk:Hide()
     end
 end
 
@@ -4237,7 +4206,7 @@ end
 -- on top of it (or of another window).
 do
     local names = { "ForeverQuestingPicker", "ForeverQuestingWaypoints", "ForeverQuestingGuides",
-                    "ForeverQuestingDungeons", "ForeverQuestingDungeonQuests", "ForeverQuestingDungeonMap", "ForeverQuestingOptions" }
+                    "ForeverQuestingDungeons", "ForeverQuestingDungeonQuests", "ForeverQuestingOptions" }
     local function place(f)
         local g = _G["ForeverQuestingGuide"]
         if f.fqMoved or not g then return end
@@ -4264,433 +4233,6 @@ do
             end)
         end
     end
-end
-
--- Dungeon maps drawn by QUESTright itself. The game has no map for the new dungeons, but it does
--- report where you stand inside one. So the addon records the ground you walk (fog-of-war style),
--- draws it as a map and shows you on it. Pins mark entrance and your own spots.
-do
-    local CELL, MAXC, OFF, SPAN = 6, 15000, 5000, 10000
-    local function keyOf(ix, iy) return (ix + OFF) * SPAN + (iy + OFF) end
-    local function unkey(k) local ix = math.floor(k / SPAN); return ix - OFF, k - ix * SPAN - OFF end
-
-    local function instNow()
-        local inInst, itype = IsInInstance()
-        if not inInst or (itype ~= "party" and itype ~= "raid") then return end
-        local a, b = UnitPosition("player")
-        if not a then return end
-        local name, _, _, _, _, _, _, iid = GetInstanceInfo()
-        db.imap = db.imap or {}
-        local key = tostring(iid or name)
-        local m = db.imap[key]
-        if not m then m = { name = name or "Dungeon", cells = {}, n = 0, pins = {} }; db.imap[key] = m end
-        return m, a, b, key
-    end
-    -- screen space: east is right, north is up. UnitPosition gives (west-grows, north-grows).
-    local function toGrid(a, b) return -a / CELL, b / CELL end
-
-    local function mark(m, ix, iy)
-        local k = keyOf(ix, iy)
-        if not m.cells[k] and m.n < MAXC then m.cells[k] = true; m.n = m.n + 1; m.dirty = true end
-    end
-
-    local panel = makePanel("ForeverQuestingDungeonMap", 440, 480)
-    panel:SetPoint("CENTER", 40, 0)
-    panel:SetFrameStrata("DIALOG")
-    local title = mkText(panel, "GameFontNormalLarge", 380)
-    title:SetPoint("TOPLEFT", 14, -14)
-    local status = mkText(panel, "GameFontDisableSmall", 410)
-    status:SetPoint("TOPLEFT", 14, -40)
-    local canvas = CreateFrame("Frame", nil, panel)
-    local CW, CH = 412, 350
-    canvas:SetSize(CW, CH)
-    canvas:SetPoint("TOPLEFT", 14, -78)
-    canvas:SetClipsChildren(true)
-    local cbg = canvas:CreateTexture(nil, "BACKGROUND")
-    cbg:SetAllPoints()
-    cbg:SetColorTexture(0.02, 0.03, 0.06, 1)
-    local tiles, pinTex, pinLbl = {}, {}, {}
-    local me = canvas:CreateTexture(nil, "OVERLAY")
-    me:SetTexture("Interface\\Minimap\\ROTATING-MINIMAPARROW")
-    me:SetSize(22, 22)
-    me:Hide()
-    panel:SetHeight(510)
-    local routeText = mkText(panel, "GameFontHighlightSmall", 410)
-    routeText:SetPoint("TOPLEFT", 14, -470)
-    routeText:SetMaxLines(2)
-    local routeFn, lineTex = nil, {}
-    local viewing   -- the map table being shown
-    local live      -- true when it is the dungeon you are standing in
-
-    local view
-    local function placeMe()
-        if not (live and view) then me:Hide() return end
-        local _, a, b = instNow()
-        if not a then me:Hide() return end
-        local gx, gy = toGrid(a, b)
-        me:ClearAllPoints()
-        me:SetPoint("CENTER", canvas, "TOPLEFT", CW / 2 + (gx - view.cx) * view.scale, -(CH / 2 - (gy - view.cy) * view.scale))
-        if me.SetRotation then me:SetRotation(GetPlayerFacing() or 0) end
-        me:Show()
-    end
-
-    -- Crude background outlines (rough blobs, drawn by eye) so a map is not blank at first.
-    -- Rects are {centre x, centre y, width, height} in picture pixels from the dungeon entrance
-    -- (x right, y down). Scale/rotation are only guesses: tune with /fq dmap shape.
-    local SHAPES = {
-        stratholme = { {-357,-128,130,190}, {-222,-173,110,110}, {-102,-123,70,65}, {-177,-33,100,110},
-                       {-47,27,180,130}, {-127,112,210,100}, {-177,202,100,80}, {-382,-53,70,90} },
-        blackmaw = { {-15,0,130,110}, {20,-145,300,140}, {-170,-125,100,60}, {90,-285,180,100},
-                     {0,-415,120,180}, {120,-505,220,70}, {285,-455,110,80} },
-        shaper = { {5,48,200,120}, {-225,38,160,80}, {-75,-92,280,180}, {25,-212,260,200},
-                   {105,-312,200,140}, {205,-372,160,80} },
-        scholomance = { {-8,-82,300,200}, {142,58,250,200}, {342,188,230,100}, {-198,98,110,120}, {142,-242,120,90} },
-    }
-    local function shapeFor(m)
-        local n = (m.name or ""):lower()
-        for k, v in pairs(SHAPES) do if n:find(k, 1, true) then return v end end
-    end
-    local function shapeCfg()
-        db.shapeCfg = db.shapeCfg or { on = true, scale = 1.0, rot = 0, flip = false }
-        return db.shapeCfg
-    end
-    local shapeTex = {}
-    -- returns shape rects in grid cells: list of {gx, gy, wCells, hCells}
-    local function shapeCells(m)
-        local sh = shapeFor(m)
-        local cfg = shapeCfg()
-        if not sh or not cfg.on then return end
-        local ent
-        for _, p in ipairs(m.pins) do if p.entrance then ent = p break end end
-        if not ent then return end
-        local ax, ay = toGrid(ent.a, ent.b)
-        local r = math.rad(cfg.rot or 0)
-        local c, sn = math.cos(r), math.sin(r)
-        local out = {}
-        for _, q in ipairs(sh) do
-            local east, north = q[1] * cfg.scale, -q[2] * cfg.scale        -- yards
-            if cfg.flip then east = -east end
-            local e2, n2 = east * c - north * sn, east * sn + north * c
-            out[#out + 1] = { ax + e2 / CELL, ay + n2 / CELL, q[3] * cfg.scale / CELL, q[4] * cfg.scale / CELL }
-        end
-        return out
-    end
-
-    local function render()
-        local m = viewing
-        if not m then return end
-        title:SetText(m.name or "Dungeon map")
-        local pa, pb
-        if live then
-            local _, a, b = instNow()
-            if a then pa, pb = toGrid(a, b) end
-        end
-        local minx, maxx, miny, maxy
-        local function grow(x, y)
-            if not minx then minx, maxx, miny, maxy = x, x, y, y return end
-            if x < minx then minx = x elseif x > maxx then maxx = x end
-            if y < miny then miny = y elseif y > maxy then maxy = y end
-        end
-        for k in pairs(m.cells) do local ix, iy = unkey(k); grow(ix, iy) end
-        for _, p in ipairs(m.pins) do local gx, gy = toGrid(p.a, p.b); grow(gx, gy) end
-        if pa then grow(pa, pb) end
-        local shp = shapeCells(m)
-        if shp then for _, q in ipairs(shp) do grow(q[1] - q[3] / 2, q[2] - q[4] / 2); grow(q[1] + q[3] / 2, q[2] + q[4] / 2) end end
-        if not minx then
-            status:SetText("Nothing explored yet. Walk around inside the dungeon and the map fills in.")
-            for _, t in ipairs(tiles) do t:Hide() end
-            me:Hide()
-            return
-        end
-        local w, h = math.max(maxx - minx + 3, 20), math.max(maxy - miny + 3, 14)
-        local scale = math.min(CW / w, CH / h)           -- pixels per cell
-        local cx, cy = (minx + maxx) / 2, (miny + maxy) / 2
-        local function px(x, y) return CW / 2 + (x - cx) * scale, -(CH / 2 - (y - cy) * scale) end
-        view = { cx = cx, cy = cy, scale = scale }
-        local si = 0
-        if shp then
-            local rad = math.rad(shapeCfg().rot or 0)
-            for _, q in ipairs(shp) do
-                si = si + 1
-                local t = shapeTex[si]
-                if not t then
-                    t = canvas:CreateTexture(nil, "BACKGROUND", nil, 1)
-                    t:SetColorTexture(0.55, 0.5, 0.25, 0.28)
-                    shapeTex[si] = t
-                end
-                local x, y = px(q[1], q[2])
-                t:ClearAllPoints(); t:SetPoint("CENTER", canvas, "TOPLEFT", x, y)
-                t:SetSize(q[3] * scale, q[4] * scale)
-                if t.SetRotation then t:SetRotation(rad) end
-                t:Show()
-            end
-        end
-        for j = si + 1, #shapeTex do shapeTex[j]:Hide() end
-        local i = 0
-        for k in pairs(m.cells) do
-            local ix, iy = unkey(k)
-            i = i + 1
-            local t = tiles[i]
-            if not t then t = canvas:CreateTexture(nil, "ARTWORK"); t:SetColorTexture(0.30, 0.45, 0.75, 1); tiles[i] = t end
-            local x, y = px(ix, iy + 1)
-            t:ClearAllPoints()
-            t:SetPoint("TOPLEFT", canvas, "TOPLEFT", x, y)
-            t:SetSize(scale + 0.5, scale + 0.5)
-            t:Show()
-        end
-        for j = i + 1, #tiles do tiles[j]:Hide() end
-        for j, p in ipairs(m.pins) do
-            local t = pinTex[j]
-            if not t then
-                t = canvas:CreateTexture(nil, "OVERLAY"); t:SetTexture("Interface\\Buttons\\WHITE8X8"); pinTex[j] = t
-                pinLbl[j] = canvas:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-            end
-            local gx, gy = toGrid(p.a, p.b)
-            local x, y = px(gx, gy)
-            local r, g, bl = 1, 0.8, 0.2                      -- your own marks: yellow
-            if p.entrance then r, g, bl = 0.3, 1, 0.4        -- entrance: green
-            elseif p.kind == "boss" then r, g, bl = 1, 0.5, 0.15   -- boss: orange
-            elseif p.kind == "quest" then r, g, bl = 0.75, 0.4, 0.95 end -- quest: purple
-            t:SetVertexColor(r, g, bl, 1)
-            t:SetSize(9, 9)
-            t:ClearAllPoints(); t:SetPoint("CENTER", canvas, "TOPLEFT", x, y); t:Show()
-            pinLbl[j]:ClearAllPoints(); pinLbl[j]:SetPoint("LEFT", t, "RIGHT", 3, 0)
-            pinLbl[j]:SetText(p.label or ""); pinLbl[j]:Show()
-        end
-        for j = #m.pins + 1, #pinTex do pinTex[j]:Hide(); pinLbl[j]:Hide() end
-        if routeFn then routeFn(m, px) end
-        placeMe()
-        status:SetText(string.format("%s%d areas explored. |cff55ff55green|r entrance, |cffff8026orange|r boss, |cffbf66f2purple|r quest, |cffffd100yellow|r your marks. The map fills in as you walk.",
-            live and "You are the arrow.  " or "Saved map (you are not inside).  ", m.n))
-    end
-
-    local function showLive()
-        local m = instNow()
-        if not m then return false end
-        viewing, live = m, true
-        panel:Show(); render()
-        return true
-    end
-
-    function FQ_OpenDungeonMap(d)
-        if showLive() then return true end
-        -- not inside: show a saved map for that dungeon if we have one
-        local want = d and d[1]:lower()
-        for _, m in pairs(db.imap or {}) do
-            local n = (m.name or ""):lower()
-            if want and (n:find(want, 1, true) or want:find(n, 1, true)) and m.n > 0 then
-                viewing, live = m, false
-                panel:Show(); render()
-                return true
-            end
-        end
-        return false
-    end
-
-    local markBtn = mkButton(panel, "Mark this spot", 126)
-    markBtn:SetPoint("TOPLEFT", 14, -440)
-    local bossBtn = mkButton(panel, "Mark boss", 126)
-    bossBtn:SetPoint("LEFT", markBtn, "RIGHT", 8, 0)
-    local clearBtn = mkButton(panel, "Clear this map", 126)
-    clearBtn:SetPoint("LEFT", bossBtn, "RIGHT", 8, 0)
-    -- Boss names are public; their positions are not, so you mark each one when you reach it.
-    local BOSSES = {
-        ["lordaeron"] = { "Witherfang", "The Butcher", "The Abandoned", "Rath'mael", "Bjork", "Viktor the Vile", "Lordaeron Captain" },
-        -- classic dungeons (names read from the community dungeon atlas screenshots)
-        ["wailing"] = { "Lord Pythas", "Skum", "Lord Serpentis", "Deviate Faerie Dragon", "Verdan the Everliving", "Lady Anacondra", "Mutanus the Devourer", "Kresh", "Lord Cobrahn" },
-        ["deadmines"] = { "Captain Greenskin", "Cookie", "Edwin VanCleef", "Mr. Smite", "Gilnid", "Miner Johnson", "Rhahk'Zor", "Sneed's Shredder" },
-        ["shadowfang"] = { "Archmage Arugal", "Deathsworn Captain", "Fenrus the Devourer", "Odo the Blindwatcher", "Rethilgore", "Wolf Master Nandos", "Commander Springvale", "Razorclaw the Butcher", "Baron Silverlaine" },
-        ["stockade"] = { "Bazil Thredd", "Hamhock", "Kam Deepfury", "Targorr the Dread", "Bruegal Ironknuckle", "Dextren Ward" },
-        ["blackfathom"] = { "Aku'mai", "Twilight Lord Kelris", "Old Serra'kis", "Lorgus Jett", "Gelihast", "Baron Aquanis", "Ghamoo-ra", "Lady Sarevess" },
-        ["gnomeregan"] = { "Grubbis", "Viscous Fallout", "Crowd Pummeler 9-60", "Electrocutioner 6000", "Mekgineer Thermaplugg", "Dark Iron Ambassador" },
-        ["kraul"] = { "Death Speaker Jargba", "Aggem Thorncurse", "Roogug", "Overlord Ramtusk", "Razorfen Spearhide", "Earthcaller Halmgar", "Charlga Razorflank", "Blind Hunter", "Agathelos the Raging" },
-        ["razorfen downs"] = { "Mordresh Fire Eye", "Tuten'kash", "Plaguemaw the Rotting", "Ragglesnout", "Amnennar the Coldbringer", "Glutton" },
-        ["graveyard"] = { "Interrogator Vishas", "Ironspine", "Azshir the Sleepless", "Bloodmage Thalnos", "Fallen Champion" },
-        ["library"] = { "Arcanist Doan", "Houndmaster Loksey" },
-        ["armory"] = { "Herod" },
-        ["cathedral"] = { "High Inquisitor Fairbanks", "Scarlet Commander Mograine" },
-        ["uldaman"] = { "Revelosh", "The Lost Dwarves", "Ironaya", "Obsidian Sentinel", "Ancient Stone Keeper", "Galgann Firehammer", "Grimlok", "Archaedas" },
-        ["zul'farrak"] = { "Antu'sul", "Theka the Martyr", "Zerillis", "Witch Doctor Zum'rah", "Sandarr Dunereaver", "Chief Ukorz Sandscalp", "Shadowpriest Sezz'ziz", "Gahz'rilla", "Nekrum Gutchewer", "Sergeant Bly", "Hydromancer Velratha", "Dustwraith" },
-        ["maraudon"] = { "Noxxion", "Razorlash", "Meshlok the Harvester", "Celebras the Cursed", "Lord Vyletongue", "Landslide", "Tinkerer Gizlock", "Rotgrip", "Princess Theradras" },
-        ["sunken temple"] = { "Atal'alarion", "Weaver", "Dreamscythe", "Jammal'an the Prophet", "Morphaz", "Hazzas", "Shade of Eranikus", "Avatar of Hakkar" },
-        ["blackrock depths"] = { "High Interrogator Gerstahn", "Lord Roccor", "Houndmaster Grebmar", "Pyromancer Loregrain", "Warder Stilgiss & Verek", "Ribbly Screwspigot", "Plugger Spazzring", "Fineous Darkvire", "Phalanx", "Lord Incendius", "Panzor the Invincible", "Golem Lord Argelmach", "Hurley Blackbreath", "Bael'Gar", "General Angerforge", "The Seven", "Ambassador Flamelash", "Magmus", "Princess Moira Bronzebeard", "Emperor Dagran Thaurissan" },
-        ["lower blackrock"] = { "Highlord Omokk", "Spirestone Butcher", "Spirestone Battle Lord", "Spirestone Lord Magus", "Shadow Hunter Vosh'gajin", "War Master Voone", "Mor Grayhoof", "Bijou", "Mother Smolderweb", "Urok Doomhowl", "Quartermaster Zigris", "Halycon", "Gizrul the Slavener", "Ghok Bashguud", "Overlord Wyrmthalak", "Crystal Fang", "Bannok Grimaxe" },
-        ["upper blackrock"] = { "Pyroguard Emberseer", "Solakar Flamewreath", "Jed Runewatcher", "Goraluk Anvilcrack", "Warchief Rend Blackhand", "The Beast", "General Drakkisath", "Lord Valthalak" },
-        ["dire maul"] = { "Pusillin", "Zevrim Thornhoof", "Lethtendris", "Hydrospawn", "Alzzin the Wildshaper", "Old Ironbark",
-            "Tendris Warpwood", "Magister Kalendris", "Tsu'zee", "Illyanna Ravenoak", "Prince Tortheldrin", "Immol'thar", "Lord Hel'nurath",
-            "Guard Mol'dar", "Stomper Kreeg", "Guard Fengus", "Guard Slip'kik", "Captain Kromcrush", "Knot Thimblejack", "Cho'Rush the Observer", "King Gordok" },
-        ["stratholme"] = { "Skul", "Hearthsinger Forresten", "The Unforgiven", "Timmy the Cruel", "Cannon Master Willey", "Archivist Galford", "Balnazzar", "Malor the Zealous", "Crimson Hammersmith", "Black Guard Swordsmith", "Baroness Anastari", "Nerub'enkan", "Maleki the Pallid", "Magistrate Barthilas", "Ramstein the Gorger", "Postmaster Malown", "Stonespine", "Ezra Grimm", "Baron Rivendare" },
-        ["scholomance"] = { "Kirtonos the Herald", "Jandice Barov", "Rattlegore", "Marduk Blackpool", "Vectus", "Ras Frostwhisper", "Instructor Malicia", "Doctor Theolen Krastinov", "Lorekeeper Polkelt", "The Ravenian", "Lord Alexei Barov", "Lady Illucia Barov", "Darkmaster Gandling", "Kormok" },
-        ["blackmaw"] = { "Elder Shaman Bloodmane", "Gortek the Apprentice", "Unbound Spirit", "Blackmaw Behemoth", "Varrox Bleakhoof", "Moontouched Wanderer", "Bonesnout the Unbroken", "Withermaw", "Impaan the Imprisoner" },
-        ["shaper"] = { "King Op", "Direhorn Matriarch", "Nanaya", "Ravasaur Hunters", "Vitrix", "Thunderhoof", "Bolt", "Venomridge", "Titanosaur", "Snowtalon", "Cinder" },
-        ["krol"] = { "Slavecrusher Grox", "Nar'gurk", "Zallan Moonshadow", "Twilight Commander Zarmok", "Handler Ashka", "Bossman Tool", "Tunk", "Overseer Mugg" },
-        ["alcaz"] = { "The Questioner", "Overseer Wrex", "Katerina the Cleaner", "Tidemistress Ca'zass", "Commander Folkar", "Blazeroar" },
-        ["drowned"] = { "Zul'Alai", "Captain Dreadrise", "Pyromancer Braxton", "Gill", "Primeval Elemental", "Var'Taka", "Deathless Guardians", "Min'loth the Serpent" },
-        ["excavation"] = { "Saltspine", "Shadetooth", "Relic Guardian", "Highland Horror" },
-        ["dalaran"] = { "Mana Elemental", "Unstable Sentinel", "Lyn the Ignored", "Fel Ancient", "Arcane Anomaly", "Mana Devourer", "Atrexis the Grave Knight", "Shade of the Archmage" },
-        ["hall of thanes"] = { "Durgen Dirgehammer", "Plunder", "Faldrim Anvilmar", "Infumus" },
-    }
-    local function bossList(m)
-        local n = (m.name or ""):lower()
-        for k, list in pairs(BOSSES) do if n:find(k, 1, true) then return list end end
-    end
-    -- Boss-order route: the suggested order is the boss list order. Lines join the bosses you
-    -- have marked, in that order; the text says which one is next.
-    routeFn = function(m, px)
-        for _, t in ipairs(lineTex) do t:Hide() end
-        local list = bossList(m)
-        if not list then routeText:SetText("") return end
-        local idx, have = {}, {}
-        for i, n in ipairs(list) do idx[n] = i end
-        local marked = {}
-        for _, p in ipairs(m.pins) do
-            if p.kind == "boss" and idx[p.label] then have[p.label] = true; marked[#marked + 1] = { i = idx[p.label], p = p } end
-        end
-        table.sort(marked, function(a, b) return a.i < b.i end)
-        for k = 1, #marked - 1 do
-            local ax, ay = px(toGrid(marked[k].p.a, marked[k].p.b))
-            local bx, by = px(toGrid(marked[k + 1].p.a, marked[k + 1].p.b))
-            local t = lineTex[k]
-            if not t then
-                t = canvas:CreateTexture(nil, "ARTWORK", nil, 2)
-                t:SetTexture("Interface\\Buttons\\WHITE8X8")
-                t:SetVertexColor(1, 0.5, 0.15, 0.7)
-                lineTex[k] = t
-            end
-            local dx, dy = bx - ax, by - ay
-            t:ClearAllPoints()
-            t:SetPoint("CENTER", canvas, "TOPLEFT", (ax + bx) / 2, (ay + by) / 2)
-            t:SetSize(math.max(math.sqrt(dx * dx + dy * dy), 1), 2)
-            if t.SetRotation then t:SetRotation(math.atan2(dy, dx)) end
-            t:Show()
-        end
-        local nextName
-        for _, n in ipairs(list) do if not have[n] then nextName = n break end end
-        routeText:SetText(string.format("Boss route: %d of %d marked. %s  (/fq dmap route lists the order)",
-            #marked, #list, nextName and ("Next on the list: |cffff8026" .. nextName .. "|r.") or "All bosses marked."))
-    end
-    local function addPin(label, kind)
-        local m, a, b = instNow()
-        if not m then say("Walk into the dungeon first: marks go on its map.") return end
-        m.pins[#m.pins + 1] = { a = a, b = b, kind = kind, label = (label and label ~= "") and label or ("Spot " .. (#m.pins + 1)) }
-        say("Marked: " .. m.pins[#m.pins].label)
-        if panel:IsShown() then render() end
-    end
-    markBtn:SetScript("OnClick", function() addPin() end)
-    bossBtn:SetScript("OnClick", function()
-        local m = instNow()
-        if not m then say("Walk into the dungeon first.") return end
-        local list = bossList(m)
-        if not list then say("I don't have a boss list for " .. (m.name or "this dungeon") .. ". Use Mark this spot and name it with /fq pin <name>.") return end
-        local have = {}
-        for _, p in ipairs(m.pins) do if p.kind == "boss" then have[p.label] = true end end
-        -- if you are targeting one of the bosses, mark that one
-        local tn = UnitName and UnitName("target")
-        if tn then
-            for _, name in ipairs(list) do
-                if not have[name] and (name:lower() == tn:lower() or name:lower():find(tn:lower(), 1, true)) then
-                    addPin(name, "boss") return
-                end
-            end
-        end
-        for _, name in ipairs(list) do
-            if not have[name] then addPin(name, "boss") return end
-        end
-        say("Every boss on my list is already marked.")
-    end)
-    -- Quest pins: where you accept or hand in a quest inside the dungeon.
-    local qev = CreateFrame("Frame")
-    qev:RegisterEvent("QUEST_ACCEPTED")
-    qev:RegisterEvent("QUEST_TURNED_IN")
-    qev:SetScript("OnEvent", function(_, ev, a1, a2)
-        if not db or not instNow() then return end
-        local qid = (ev == "QUEST_ACCEPTED") and (a2 or a1) or a1
-        local title
-        if qid and C_QuestLog and C_QuestLog.GetTitleForQuestID then title = C_QuestLog.GetTitleForQuestID(qid) end
-        if not title and ev == "QUEST_ACCEPTED" and GetQuestLogTitle and type(a1) == "number" then title = GetQuestLogTitle(a1) end
-        addPin((ev == "QUEST_ACCEPTED" and "Quest: " or "Turn in: ") .. (title or "?"), "quest")
-    end)
-    clearBtn:SetScript("OnClick", function(self)
-        if not viewing then return end
-        if not self.armed then
-            self.armed = true; self:SetText("Click again")
-            C_Timer.After(3, function() self.armed = false; self:SetText("Clear this map") end)
-            return
-        end
-        self.armed = false; self:SetText("Clear this map")
-        viewing.cells, viewing.n, viewing.pins = {}, 0, {}
-        render()
-    end)
-
-    -- Recorder: runs all the time so the map is already there when you open it.
-    local rec = CreateFrame("Frame")
-    local acc, lastIx, lastIy, lastKey, told = 0, nil, nil, nil, {}
-    rec:SetScript("OnUpdate", function(_, el)
-        acc = acc + el
-        if acc < 0.25 or not db then return end
-        acc = 0
-        local m, a, b, key = instNow()
-        if not m then lastIx = nil; lastKey = nil; if panel:IsShown() and live then live = false end return end
-        if key ~= lastKey then
-            lastKey, lastIx = key, nil
-            if not told[key] then
-                told[key] = true
-                say("Dungeon map: " .. (m.name or "this dungeon") .. " is being mapped as you walk. Open it with /fq dmap.")
-            end
-        end
-        local gx, gy = toGrid(a, b)
-        local ix, iy = math.floor(gx), math.floor(gy)
-        if m.n == 0 and #m.pins == 0 then
-            m.pins[1] = { a = a, b = b, label = "Entrance", entrance = true }
-        end
-        if ix ~= lastIx or iy ~= lastIy then
-            local fx, fy = lastIx or ix, lastIy or iy
-            local steps = math.min(math.max(math.abs(ix - fx), math.abs(iy - fy)), 40)
-            for s2 = 0, steps do
-                local t = steps == 0 and 1 or s2 / steps
-                local cx, cy = math.floor(fx + (ix - fx) * t + 0.5), math.floor(fy + (iy - fy) * t + 0.5)
-                for dx = -1, 1 do for dy = -1, 1 do mark(m, cx + dx, cy + dy) end end
-            end
-            lastIx, lastIy = ix, iy
-        end
-        if panel:IsShown() then
-            if viewing ~= m then viewing, live = m, true; render()
-            elseif m.dirty then m.dirty = false; render()
-            else placeMe() end
-        end
-    end)
-
-    function handlers.dmap(arg)
-        if (arg or ""):match("^route") then
-            local m = instNow() or viewing
-            local list = m and bossList(m)
-            if not list then say("No boss route for this dungeon yet. Go inside one that has a boss list.") return end
-            local have = {}
-            for _, p in ipairs(m.pins) do if p.kind == "boss" then have[p.label] = true end end
-            local out = {}
-            for i, n in ipairs(list) do out[#out + 1] = string.format("%d %s%s", i, n, have[n] and " (done)" or "") end
-            say((m.name or "Dungeon") .. " boss order: " .. table.concat(out, ", "))
-            return
-        end
-        local sub, val = (arg or ""):match("^shape%s*(%S*)%s*(%S*)")
-        if sub then
-            local cfg = shapeCfg()
-            if sub == "off" then cfg.on = false elseif sub == "on" then cfg.on = true
-            elseif sub == "flip" then cfg.flip = not cfg.flip
-            elseif sub == "scale" and tonumber(val) then cfg.scale = math.max(0.1, tonumber(val))
-            elseif sub == "rot" and tonumber(val) then cfg.rot = tonumber(val)
-            elseif sub == "reset" then cfg.on, cfg.scale, cfg.rot, cfg.flip = true, 1.0, 0, false
-            else say("/fq dmap shape on|off|flip|reset|scale <n>|rot <degrees>  (outline is a rough guess; scale 1 = 1 yard per picture pixel)") return end
-            say(string.format("Outline: %s, scale %.2f, rotation %d, flipped %s", cfg.on and "on" or "off", cfg.scale, cfg.rot or 0, tostring(cfg.flip)))
-            if panel:IsShown() then render() end
-            return
-        end
-        if not showLive() then
-            if panel:IsShown() then panel:Hide() return end
-            say("You're not inside a dungeon. Go in and the map starts filling as you walk. Saved maps open from the Map button in Dungeons.")
-        end
-    end
-    function handlers.pin(rest) addPin((rest or ""):match("^%s*(.-)%s*$")) end
 end
 
 ---------------------------------------------------------------------------
@@ -4726,6 +4268,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
             db.taxiByChar, db.taxiReach, db.taxiV2 = {}, {}, true
         end
         db.minimap = db.minimap or { angle = 225, hide = false }
+        db.imap, db.shapeCfg = nil, nil   -- the dungeon map feature was removed
         db.done = db.done or {}
         db.hud = db.hud or {}
         if not db.singleUi then   -- earlier versions showed both panels
