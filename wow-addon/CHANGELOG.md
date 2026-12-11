@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.22-beta
+- Boss lists for Blackmaw Hold, The Shaper's Terrace, Stratholme, Scholomance and all three Dire Maul wings, so Mark boss works there too.
+
 ## 0.9.21-beta
 - The dungeon map works in classic dungeons too, with boss lists for them (Wailing Caverns through Dire Maul East).
 - Mark boss now marks the boss you have targeted; with nothing targeted it takes the next unmarked boss on the list.
