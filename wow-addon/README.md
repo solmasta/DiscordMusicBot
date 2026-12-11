@@ -26,3 +26,7 @@ Open it with the minimap button or `/fq`.
 
 ## Slash commands
 `/fq` guide - `/fq options` settings - `/fq area` choose area - `/fq flight` flight paths known - `/fq questie` data status - `/way x y` waypoint.
+
+## License
+
+QUESTright is free software, licensed under the GNU General Public License v3 (see `QUESTright/LICENSE.md`).

@@ -16,3 +16,5 @@ A Zygor-style questing helper for **WoW Forever**. A rotating arrow and plain-la
 **Beta notes:** this is an early test version. Please report Lua errors (first line of the message) and anything that points the wrong way, with your zone, level and what the arrow showed.
 
 **Install:** extract the `QUESTright` folder into your AddOns folder and `/reload`. Type `/fq`.
+
+**License:** GPL-3.0 (free and open source).

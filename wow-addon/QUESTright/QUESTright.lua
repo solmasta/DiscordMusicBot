@@ -1,3 +1,7 @@
+-- QUESTright: a questing guide for WoW Forever.
+-- Copyright (C) solmasta. Licensed under the GNU General Public License, version 3 (see LICENSE.md).
+-- This program is free software: you can redistribute it and/or modify it under the terms of the
+-- GPL v3 as published by the Free Software Foundation. It is distributed WITHOUT ANY WARRANTY.
 -- QUESTright: waypoints for questing on Classic-style clients.
 -- Uses only C_Map APIs available in Classic Era and later clients.
 
