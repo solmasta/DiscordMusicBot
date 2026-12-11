@@ -20,7 +20,6 @@ Open it with the minimap button or `/fq`.
 ## Known limits (beta)
 - Written without access to a game client: expect bugs. Please report any Lua error (the first line) with your client version.
 - Dungeon entrance coordinates come from community guides and may be a little off; four dungeons have no published entrance yet.
-- Dungeon maps are not included (the game has none for new dungeons). The free Forever Dungeon Atlas addon covers most.
 - Level ranges, hubs and route order are approximations from community guides; zones above 30 were barely tested at the time.
 - Flight times are straight-line estimates.
 
