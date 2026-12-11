@@ -6,7 +6,7 @@ A Zygor-style questing helper for **WoW Forever**. A rotating arrow and plain-la
 - Arrow + step-by-step guide, minimap button, full settings panel
 - Quest order built from your quest log and location; nearby pickups first
 - No suggestions for quests more than 1 level above you
-- Optional area picker; leveling paths for Alliance, Horde, Outland and Northrend
+- Optional area picker; leveling paths for Alliance and Horde (1-60)
 - Flight plans from the flight paths you've discovered
 - Forever's new dungeons: levels, directions, entrance waypoints and quests
 - Route pins on the world map; arrow learns ground you have travelled to go round mountains and water

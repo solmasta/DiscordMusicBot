@@ -11,7 +11,7 @@ Open it with the minimap button or `/fq`.
 - **Learns as you play.** Remembers quest givers, turn-ins and objective spots from your quest log, per objective.
 - **Go to anywhere.** `/way x y`, map pins, tracked quests, saved waypoints and flight paths.
 - **Flight plans.** Uses flight paths you have discovered and the connections you've seen at flight masters (open each master once).
-- **Leveling paths** for Alliance and Horde 1-60 (order from community Forever guides), plus Outland and Northrend; **importable quest guides** (see `GUIDE_FORMAT.md`).
+- **Leveling paths** for Alliance and Horde 1-60 (order from community Forever guides); **importable quest guides** (see `GUIDE_FORMAT.md`).
 - **Optional dungeons.** Forever's nine new dungeons with levels, directions, entrance waypoint where guides publish one, and their quests (needs Questie data or quests you've learned).
 - **Map pins** for your route on the world map.
 - **Arrow steers round obstacles** along ground you have travelled before (the game gives addons no terrain data).

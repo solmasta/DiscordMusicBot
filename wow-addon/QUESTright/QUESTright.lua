@@ -975,12 +975,6 @@ ZONES = {
     { "Burning Steppes", 50, 58 }, { "Western Plaguelands", 50, 58 },
     { "Eastern Plaguelands", 53, 60 }, { "Winterspring", 53, 60 }, { "Silithus", 55, 60 },
     { "Deadwind Pass", 55, 60 }, { "Mount Hyjal", 60, 65 },
-    { "Hellfire Peninsula", 58, 63 }, { "Zangarmarsh", 60, 64 }, { "Terokkar Forest", 62, 65 },
-    { "Nagrand", 64, 67 }, { "Blade's Edge Mountains", 65, 68 }, { "Netherstorm", 67, 70 },
-    { "Shadowmoon Valley", 67, 70 },
-    { "Borean Tundra", 68, 72 }, { "Howling Fjord", 68, 72 }, { "Dragonblight", 71, 75 },
-    { "Grizzly Hills", 73, 75 }, { "Zul'Drak", 74, 76 }, { "Sholazar Basin", 76, 78 },
-    { "The Storm Peaks", 77, 79 }, { "Icecrown", 77, 80 },
 }
 
 local lastAreaList = {}
@@ -2554,14 +2548,6 @@ local PATHS = {
     { "Blasted Lands", 51 }, { "Searing Gorge", 52 }, { "Azshara", 54 }, { "Felwood", 55 },
     { "Un'Goro Crater", 56 }, { "Eastern Plaguelands", 57 }, { "Silithus", 58 }, { "Mount Hyjal", 60 },
 } },
-    { name = "Outland leveling path 58-70", steps = {
-    { "Hellfire Peninsula", 61 }, { "Zangarmarsh", 63 }, { "Terokkar Forest", 65 }, { "Nagrand", 67 },
-    { "Blade's Edge Mountains", 68 }, { "Netherstorm", 69 }, { "Shadowmoon Valley", 70 },
-} },
-    { name = "Northrend leveling path 68-80", steps = {
-    { "Borean Tundra", 71 }, { "Howling Fjord", 72 }, { "Dragonblight", 74 }, { "Grizzly Hills", 75 },
-    { "Zul'Drak", 77 }, { "Sholazar Basin", 78 }, { "The Storm Peaks", 80 }, { "Icecrown", 81 },
-} },
 }
 
 -- Main towns (approximate; check in game). Faction-specific where they differ.
@@ -2573,8 +2559,7 @@ local HUB = {
     ["Stonetalon Mountains"] = "Sun Rock Retreat", ["Thousand Needles"] = "Freewind Post",
     ["Stranglethorn Vale"] = "Booty Bay", ["Tanaris"] = "Gadgetzan", ["Un'Goro Crater"] = "Marshal's Refuge",
     ["Winterspring"] = "Everlook", ["Eastern Plaguelands"] = "Light's Hope Chapel", ["Silithus"] = "Cenarion Hold",
-    ["Darkshore"] = "Auberdine", ["Silverpine Forest"] = "The Sepulcher", ["Hellfire Peninsula"] = "Honor Hold or Thrallmar",
-    ["Nagrand"] = "Telaar or Garadar",
+    ["Darkshore"] = "Auberdine", ["Silverpine Forest"] = "The Sepulcher",
 }
 local HUB_A = {
     ["Hillsbrad Foothills"] = "Southshore", ["Alterac Mountains"] = "Southshore (Hillsbrad Foothills)", ["Ashenvale"] = "Astranaar", ["Arathi Highlands"] = "Refuge Pointe",

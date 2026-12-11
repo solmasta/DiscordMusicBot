@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.9-beta
+- Removed the Outland and Northrend leveling paths and their zones; WoW Forever only needs 1-60 (plus Mount Hyjal).
+
 ## 0.9.8-beta
 - Guide panel now lays itself out to fit its text: nothing is cut off or overlaps, and the panel grows or shrinks to match.
 - Shorter flight plan lines (the last line used to be clipped).
