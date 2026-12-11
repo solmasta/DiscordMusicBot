@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds QUESTright/QUESTrightRoutes.lua: our own pickup routes for the Forever-only zones.
 
-Usage: build_routes.py <out.lua> <QUESTrightData.lua>
+Usage: build_routes.py <out.lua> <QUESTrightData.lua> <QUESTright.lua> <QUESTrightExtra.lua>
 Input: tools/zone_quests/*.txt and QUESTrightData.lua (giver facts compiled from public community guides).
 Method: group quests by giver, bucket givers by level (2-level steps), and inside a bucket
 walk to the nearest unvisited giver. No guide's own route or text is used.
@@ -72,7 +72,8 @@ ZN = {1411: "Durotar", 1412: "Mulgore", 1413: "The Barrens", 1416: "Alterac Moun
       1435: "Swamp of Sorrows", 1436: "Westfall", 1437: "Wetlands", 1438: "Teldrassil", 1439: "Darkshore",
       1440: "Ashenvale", 1441: "Thousand Needles", 1442: "Stonetalon Mountains", 1443: "Desolace", 1444: "Feralas",
       1445: "Dustwallow Marsh", 1446: "Tanaris", 1447: "Azshara", 1448: "Felwood", 1449: "Un'Goro Crater",
-      1450: "Moonglade", 1451: "Silithus", 1452: "Winterspring"}
+      1450: "Moonglade", 1451: "Silithus", 1452: "Winterspring",
+      1453: "Stormwind City", 1454: "Orgrimmar", 1455: "Ironforge", 1456: "Thunder Bluff", 1457: "Darnassus", 1458: "Undercity"}
 L = lp.LuaRuntime()
 L.execute(open(sys.argv[2], encoding="utf-8").read())
 D = L.eval("QUESTRIGHT_DATA")
@@ -101,5 +102,55 @@ for mp in sorted(bymap):
         gname = "%s %d-%d pickups (%s)" % (zone, lv[len(lv) // 20], lv[len(lv) * 19 // 20], label)
         out.append('{ name = "%s", faction = "%s", text = [==[\n%s\n]==] },' % (gname.replace('"', ""), fac, "\n".join(lines)))
         print(gname, n, "steps")
+
+# Dungeon routes: quests from the DUNGEON_QUESTS lists in QUESTright.lua, placed at their giver
+# using the quest data (by name). Quests we cannot place are listed in a comment.
+src = open(sys.argv[3], encoding="utf-8").read()
+blk = src[src.index("local DUNGEON_QUESTS = {"):src.index("-- Quest list window for one dungeon")]
+byname = {}
+for k in D.keys():
+    r = D[k]
+    m = re.match(r"(\d+):(\d+):(\d+)", r[7] or "")
+    if m and int(m.group(1)) in ZN:
+        byname.setdefault(r[1], []).append((int(m.group(1)), int(m.group(2)) / 10, int(m.group(3)) / 10, r[5].split(", ")[0], int(r[2]), r[4] or "B"))
+EX = lp.LuaRuntime(); EX.execute(open(sys.argv[4], encoding="utf-8").read())
+extra = EX.eval("QUESTRIGHT_EXTRA")
+# the same numeric map ids the addon resolves at runtime for extras
+extra_map = {}
+for nm in extra.keys():
+    r = extra[nm]; m = re.match(r"(\d+):(\d+):(\d+)", r[4])
+    if m: extra_map[nm] = (int(m.group(1)), int(m.group(2)) / 10, int(m.group(3)) / 10, r[3], int(r[1]), r[2] or "B")
+cur, dq = None, {}
+for line in blk.splitlines():
+    m = re.match(r'\s*\["(.+?)"\] = \{', line)
+    if m: cur = m.group(1); dq[cur] = []; continue
+    q = re.match(r'\s*\{ "((?:[^"\\]|\\.)*)", (\d+|nil), (nil|"[AH]")', line)
+    if q and cur: dq[cur].append((q.group(1).replace('\\"', '"'), int(q.group(2)) if q.group(2) != "nil" else 0, q.group(3).strip('"') if q.group(3) != "nil" else "B"))
+for dname, qs in dq.items():
+    for fac, label in (("A", "Alliance"), ("H", "Horde")):
+        placed, missing = [], []
+        for name, lvl, f in qs:
+            if f not in ("B", fac): continue
+            cands = [c for c in byname.get(name, []) if c[5] in ("B", fac)]
+            if cands: c = cands[0]
+            elif name in extra_map and extra_map[name][5] in ("B", fac): c = extra_map[name]
+            else: missing.append(name); continue
+            placed.append((c[0], c[1], c[2], c[3], c[4] or lvl, name))
+        if len(placed) < 2: continue
+        zlevel = {}
+        for z, x, y, g, l, nm in placed: zlevel[z] = min(zlevel.get(z, 99), l)
+        lines = ["# Pickup route for %s (%s). Where to pick up each quest." % (dname, label),
+                 "# The dungeon steps themselves are not included: do the quests and turn them in as usual.",
+                 "# Giver data: QuestieDB (GPL v3) and community guides. Unverified."]
+        for z in sorted(zlevel, key=lambda z: (zlevel[z], z)):
+            rows = [(nm, l, "B", g, x, y) for zz, x, y, g, l, nm in placed if zz == z]
+            for st in route(rows, "B"):
+                for nm, l in st["q"]:
+                    lines.append("accept %s | %s %.1f %.1f | %s" % (nm, ZN[z], st["x"], st["y"], st["giver"]))
+        if missing: lines.append("# Not placed (no giver position known): " + "; ".join(missing))
+        lvs = sorted(p[4] for p in placed)
+        gname = "%s quests %d-%d (%s)" % (dname, lvs[0], lvs[-1], label)
+        out.append('{ name = "%s", faction = "%s", text = [==[\n%s\n]==] },' % (gname.replace('"', ""), fac, "\n".join(lines)))
+        print(gname, len(placed), "placed,", len(missing), "not placed")
 out.append("}")
 open(sys.argv[1], "w", encoding="utf-8").write("\n".join(out) + "\n")

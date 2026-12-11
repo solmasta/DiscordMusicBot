@@ -4701,4 +4701,1159 @@ accept Wrath of the Blue Flight | Winterspring 54.6 51.2 | Haleh
 accept Lorax's Tale | Winterspring 63.8 73.8 | Lorax
 accept The Demon Forge | Winterspring 63.8 73.8 | Lorax
 ]==] },
+{ name = "Stormwind City 10-60 pickups (Alliance)", faction = "A", text = [==[
+# Pickup route for Stormwind City (Alliance). Where to pick up each quest, in a sensible order.
+# Do the quests and turn them in as you normally would; this guide only guides pickups.
+# Giver data: derived from QuestieDB (GPL v3). Our own ordering.
+accept Stormwind Library | Stormwind City 75.0 30.1 | Donyal Tovald
+accept Harlan Needs a Resupply | Stormwind City 62.3 68.0 | Harlan Bagley
+accept Package for Thurman | Stormwind City 58.1 67.5 | Rema Schneider
+accept Wine Shop Advert | Stormwind City 63.8 73.6 | Renato Gallina
+accept Investigate the Scourge of Stormwind | Stormwind City 69.0 82.8 | Lieutenant Orrin
+accept Return to Lewis | Stormwind City 71.0 72.5 | Dungar Longdrink
+accept Snatch and Grab | Stormwind City 78.3 70.7 | Master Mathias Shaw
+accept The Defias Brotherhood | Stormwind City 78.3 70.7 | Master Mathias Shaw
+accept Mathias and the Defias | Stormwind City 78.3 70.7 | Master Mathias Shaw
+accept The Touch of Zanzil | Stormwind City 78.3 70.7 | Master Mathias Shaw
+accept Brotherhood's End | Stormwind City 78.3 70.7 | Master Mathias Shaw
+accept Look to an Old Friend | Stormwind City 78.3 70.7 | Master Mathias Shaw
+accept Flint Shadowmore | Stormwind City 78.3 70.7 | Master Mathias Shaw
+accept Honor the Dead | Stormwind City 78.3 70.7 | Master Mathias Shaw
+accept Dungar Longdrink | Stormwind City 77.2 61.0 | Osric Strang
+accept Bartleby the Drunk | Stormwind City 77.1 53.3 | Harry Burlguard
+accept Marshal Haggard | Stormwind City 77.1 53.3 | Harry Burlguard
+accept Bartleby's Mug | Stormwind City 76.8 52.6 | Bartleby
+accept Beat Bartleby | Stormwind City 76.8 52.6 | Bartleby
+accept The Hunter's Path | Stormwind City 67.4 36.2 | Einris Brightspear
+accept Returning Home | Stormwind City 49.5 45.2 | Brother Joshua
+accept Arcane Feedback | Stormwind City 49.5 45.2 | Brother Joshua
+accept Desperate Prayer | Stormwind City 35.7 63.2 | Nara Meideros
+accept Returning Home | Stormwind City 35.7 63.2 | Nara Meideros
+accept Surena Caledon | Stormwind City 39.2 85.2 | Gakin the Darkbinder
+accept The Binding | Stormwind City 39.2 85.2 | Gakin the Darkbinder
+accept Devourer of Souls | Stormwind City 39.2 85.2 | Gakin the Darkbinder
+accept The Binding | Stormwind City 39.2 85.2 | Gakin the Darkbinder
+accept Seeking Strahad | Stormwind City 39.2 85.2 | Gakin the Darkbinder
+accept Mirror Lake | Stormwind City 49.6 85.8 | Jennea Cannon
+accept Gathering Materials | Stormwind City 49.6 85.8 | Jennea Cannon
+accept Investigate the Blue Recluse | Stormwind City 49.6 85.8 | Jennea Cannon
+accept High Sorcerer Andromath | Stormwind City 49.6 85.8 | Jennea Cannon
+accept Journey to the Marsh | Stormwind City 49.6 85.8 | Jennea Cannon
+accept The Tome of Divinity | Stormwind City 63.8 72.2 | Stephanie Turner
+accept Tome of Divinity | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
+accept Chillwind Point | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
+accept Again Into the Great Ossuary | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
+accept Ancient Equine Spirit | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
+accept Emphasis on Sacrifice | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
+accept Exorcising Terrordale | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
+accept Judgment and Redemption | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
+accept The Divination Scryer | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
+accept The Work of Grimand Elmore | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
+accept The Symbol of Life | Stormwind City 50.5 47.5 | Duthorian Rall
+accept The Tome of Divinity | Stormwind City 50.5 47.5 | Duthorian Rall
+accept The Tome of Divinity | Stormwind City 50.5 47.5 | Duthorian Rall
+accept The Tome of Valor | Stormwind City 50.5 47.5 | Duthorian Rall
+accept The Test of Righteousness | Stormwind City 50.5 47.5 | Duthorian Rall
+accept The Tome of Valor | Stormwind City 50.5 47.5 | Duthorian Rall
+accept The Tome of Nobility | Stormwind City 50.5 47.5 | Duthorian Rall
+accept Lord Grayson Shadowbreaker | Stormwind City 50.5 47.5 | Duthorian Rall
+accept The Tome of Divinity | Stormwind City 49.5 45.0 | Gazin Tenorm
+accept Humble Beginnings | Stormwind City 57.7 47.9 | Baros Alexston
+accept Bazil Thredd | Stormwind City 57.7 47.9 | Baros Alexston
+accept Shadow of the Past | Stormwind City 57.7 47.9 | Baros Alexston
+accept An Audience with the King | Stormwind City 57.7 47.9 | Baros Alexston
+accept Stormpike's Delivery | Stormwind City 59.7 33.8 | Grimand Elmore
+accept Burning Blood | Stormwind City 59.7 33.8 | Grimand Elmore
+accept Armed and Ready | Stormwind City 59.7 33.8 | Grimand Elmore
+accept Grimand's Armor | Stormwind City 59.7 33.8 | Grimand Elmore
+accept Collection of Goods | Stormwind City 59.7 33.8 | Grimand Elmore
+accept Grimand's Finest Work | Stormwind City 59.7 33.8 | Grimand Elmore
+accept Messenger to Stormwind | Stormwind City 69.2 82.7 | General Marcus Jonathan
+accept Manaweave Robe | Stormwind City 51.8 83.5 | Wynne Larson
+accept Astral Knot Garment | Stormwind City 51.8 83.5 | Wynne Larson
+accept Redridge Rendezvous | Stormwind City 78.3 71.1 | Renzik "The Shiv"
+accept Collecting Memories | Stormwind City 70.3 40.8 | Wilder Thistlenettle
+accept Oh Brother. . . | Stormwind City 70.3 40.8 | Wilder Thistlenettle
+accept Underground Assault | Stormwind City 62.6 34.1 | Shoni the Shilent
+accept Gyrodrillmatic Excavationators | Stormwind City 62.6 34.1 | Shoni the Shilent
+accept A Lack of Fear | Stormwind City 49.5 44.6 | High Priestess Laurena
+accept Elune's Grace | Stormwind City 49.5 44.6 | High Priestess Laurena
+accept Cenarion Aid | Stormwind City 49.5 44.6 | High Priestess Laurena
+accept Yorus Barleybrew | Stormwind City 80.6 59.9 | Wu Shen
+accept The Touch of Zanzil | Stormwind City 80.1 69.9 | Doc Mixilpixil
+accept Devils in Westfall | Stormwind City 53.0 86.6 | Collin Mauren
+accept Special Delivery for Gaxim | Stormwind City 53.0 86.6 | Collin Mauren
+accept Retrieval for Mauren | Stormwind City 53.0 86.6 | Collin Mauren
+accept The Corruption Abroad | Stormwind City 36.2 67.6 | Argos Nightwhisper
+accept Speaking of Fortitude | Stormwind City 55.0 54.2 | Brother Kristoff
+accept Brother Paxton | Stormwind City 77.1 30.2 | Milton Sheaf
+accept Southshore | Stormwind City 77.1 30.2 | Milton Sheaf
+accept The Color of Blood | Stormwind City 73.8 54.6 | Nikova Raskol
+accept Tinkmaster Overspark | Stormwind City 51.0 48.4 | Brother Sarno
+accept Quell The Uprising | Stormwind City 51.5 69.4 | Warden Thelwater
+accept The Curious Visitor | Stormwind City 51.5 69.4 | Warden Thelwater
+accept The Stockade Riots | Stormwind City 51.5 69.4 | Warden Thelwater
+accept Pristine Spider Silk | Stormwind City 48.7 87.6 | High Sorcerer Andromath
+accept Ur's Treatise on Shadow Magic | Stormwind City 48.7 87.6 | High Sorcerer Andromath
+accept Vital Supplies | Stormwind City 48.7 87.6 | High Sorcerer Andromath
+accept The Legend of Stalvan | Stormwind City 42.5 72.4 | Caretaker Folsom
+accept The Legend of Stalvan | Stormwind City 42.5 72.0 | Sealed Crate
+accept The Missing Diplomat | Stormwind City 66.0 74.1 | Elling Trias
+accept Infiltrating the Castle | Stormwind City 66.0 74.1 | Elling Trias
+accept The Head of the Beast | Stormwind City 66.0 74.1 | Elling Trias
+accept The Missing Diplomat | Stormwind City 66.0 74.1 | Elling Trias
+accept The Missing Diplomat | Stormwind City 66.0 74.1 | Elling Trias
+accept The Missing Diplomat | Stormwind City 76.3 85.1 | Jorgen
+accept The Missing Diplomat | Stormwind City 80.2 44.1 | Bishop DeLavey
+accept Fire Hardened Mail | Stormwind City 64.6 37.2 | Furen Longbeard
+accept Furen's Armor | Stormwind City 64.6 37.2 | Furen Longbeard
+accept Grimand Elmore | Stormwind City 64.6 37.2 | Furen Longbeard
+accept Klockmort Spannerspan | Stormwind City 64.6 37.2 | Furen Longbeard
+accept Mathiel | Stormwind City 64.6 37.2 | Furen Longbeard
+accept The Missing Diplomat | Stormwind City 49.6 44.5 | Thomas
+accept The Doomed Fleet | Stormwind City 49.9 46.0 | Bishop Farthing
+accept Items of Some Consequence | Stormwind City 73.2 35.6 | Tyrion
+accept The Attack! | Stormwind City 73.2 35.6 | Tyrion
+accept The Missing Diplomat | Stormwind City 74.3 59.2 | Dashel Stonefist
+accept A Noble Brew | Stormwind City 40.1 85.3 | Zardeth of the Black Claw
+accept You Have Served Us Well | Stormwind City 40.1 85.3 | Zardeth of the Black Claw
+accept In Search of Menara Voidrender | Stormwind City 39.2 85.0 | Demisette Cloyce
+accept Summon Felsteed | Stormwind City 39.2 85.0 | Demisette Cloyce
+accept An Imp's Request | Stormwind City 39.2 85.0 | Demisette Cloyce
+accept Malin's Request | Stormwind City 50.5 87.5 | Archmage Malin
+accept James Hyal | Stormwind City 51.1 95.5 | Connor Rivers
+accept Feast at the Blue Recluse | Stormwind City 51.8 93.6 | Angus Stern
+accept Morgan Stern | Stormwind City 51.8 93.6 | Angus Stern
+accept A Meal Served Cold | Stormwind City 51.8 93.6 | Angus Stern
+accept Brother Anton | Stormwind City 52.6 43.2 | Brother Crowley
+accept The Tome of Nobility | Stormwind City 49.6 49.8 | Arthur the Faithful
+accept In Search of Galvan | Stormwind City 62.8 36.8 | Hank the Hammer
+accept The Origins of Smithing | Stormwind City 62.8 36.8 | Hank the Hammer
+accept The Perenolde Tiara | Stormwind City 76.9 47.8 | Count Remington Ridgewell
+accept Mayara Brightwing | Stormwind City 76.9 47.8 | Count Remington Ridgewell
+accept Mazen's Behest | Stormwind City 51.4 73.8 | Acolyte Dellis
+accept Mazen's Behest | Stormwind City 51.8 74.2 | Mazen Mac'Nadir
+accept Bring the Light | Stormwind City 50.3 45.5 | Archbishop Benedictus
+accept In Search of The Temple | Stormwind City 69.4 40.4 | Brohann Caskbelly
+accept To The Hinterlands | Stormwind City 69.4 40.4 | Brohann Caskbelly
+accept Into The Temple of Atal'Hakkar | Stormwind City 69.4 40.4 | Brohann Caskbelly
+accept Gnome Engineering | Stormwind City 62.1 30.3 | Lilliam Sparkspindle
+accept Goblin Engineering | Stormwind City 62.1 30.3 | Lilliam Sparkspindle
+accept Light's Hope Chapel | Stormwind City 62.2 72.3 | Argent Recruiter
+accept Assisting Arch Druid Staghelm | Stormwind City 60.4 75.3 | Innkeeper Allison
+accept Flexing for Nougat | Stormwind City 60.4 75.3 | Innkeeper Allison
+accept Tracing the Source | Stormwind City 60.4 75.3 | Innkeeper Allison
+accept A Call to Arms: The Plaguelands! | Stormwind City 56.4 74.1 | Crier Goodman
+accept The New Frontier | Stormwind City 56.4 74.1 | Crier Goodman
+accept Feathermoon Stronghold | Stormwind City 56.4 74.1 | Crier Goodman
+accept Jonespyre's Request | Stormwind City 54.3 84.1 | Tannysa
+accept Good Luck Charm | Stormwind City 60.2 57.0 | Ol' Emma
+accept Good Natured Emma | Stormwind City 57.2 48.1 | Royal Factor Bathrilor
+accept The True Masters | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
+accept Celebrating Good Times | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
+accept Order Must Be Restored | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
+accept The Dragon's Eye | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
+accept The First and the Last | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
+accept The Lord of Blackrock | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
+accept Mor'zul Bloodbringer | Stormwind City 39.5 84.5 | Spackle Thornberry
+accept A Donation of Mageweave | Stormwind City 53.9 81.7 | Clavicus Knavingham
+accept A Donation of Runecloth | Stormwind City 53.9 81.7 | Clavicus Knavingham
+accept A Donation of Silk | Stormwind City 53.9 81.7 | Clavicus Knavingham
+accept A Donation of Wool | Stormwind City 53.9 81.7 | Clavicus Knavingham
+accept Additional Runecloth | Stormwind City 53.9 81.7 | Clavicus Knavingham
+accept Aristan's Hunch | Stormwind City 61.9 75.0 | Aristan Mottar
+accept Dangerous Love | Stormwind City 61.9 75.0 | Aristan Mottar
+accept Tracing the Source | Stormwind City 61.9 75.0 | Aristan Mottar
+accept One Commendation Signet | Stormwind City 62.4 74.5 | Officer Maloof
+accept Ten Commendation Signets | Stormwind City 62.4 74.5 | Officer Maloof
+accept Morgan's Discovery | Stormwind City 63.2 74.4 | Morgan Pestle
+accept Dearest Colara, | Stormwind City 63.8 70.6 | Lieutenant Jocryn Heldric
+accept The Alliance Needs Your Help! | Stormwind City 61.5 70.6 | Master Sergeant Maclure
+accept The Source Revealed | Stormwind City 50.8 60.1 | Evert Sorisam
+accept Children's Week | Stormwind City 56.3 54.0 | Orphan Matron Nightingale
+accept Hallow's End Treats for Jesper! | Stormwind City 56.5 51.8 | Jesper
+accept The Lunar Festival | Stormwind City 37.1 64.7 | Lunar Festival Emissary
+accept Hammershout the Elder | Stormwind City 36.3 66.1 | Elder Hammershout
+accept The Journey Has Just Begun | Stormwind City 67.2 85.5 | Major Mattingly
+]==] },
+{ name = "Orgrimmar 31-60 pickups (Alliance)", faction = "A", text = [==[
+# Pickup route for Orgrimmar (Alliance). Where to pick up each quest, in a sensible order.
+# Do the quests and turn them in as you normally would; this guide only guides pickups.
+# Giver data: derived from QuestieDB (GPL v3). Our own ordering.
+accept Investigate the Scourge of Orgrimmar | Orgrimmar 51.6 81.4 | Lieutenant Dagel
+accept In Search of Menara Voidrender | Orgrimmar 48.5 45.4 | Zevrost
+accept Knowledge of the Orb of Orahil | Orgrimmar 48.5 45.4 | Zevrost
+accept A Simple Request | Orgrimmar 43.9 54.6 | Ormok
+accept The Horde Needs More Tin Bars! | Orgrimmar 31.2 65.0 | Grunt Maug
+accept The Horde Needs Tin Bars! | Orgrimmar 31.2 65.0 | Grunt Maug
+accept The Horde Needs Mithril Bars! | Orgrimmar 31.3 66.1 | Senior Sergeant T'kelah
+accept The Horde Needs More Mithril Bars! | Orgrimmar 31.3 66.1 | Senior Sergeant T'kelah
+accept The Horde Needs Copper Bars! | Orgrimmar 31.6 66.7 | Miner Cromwell
+accept The Horde Needs More Copper Bars! | Orgrimmar 31.6 66.7 | Miner Cromwell
+accept The Horde Needs More Purple Lotus! | Orgrimmar 32.9 68.5 | Apothecary Jezel
+accept The Horde Needs Purple Lotus! | Orgrimmar 32.9 68.5 | Apothecary Jezel
+accept The Horde Needs Firebloom! | Orgrimmar 33.4 69.3 | Batrider Pele'keiki
+accept The Horde Needs More Firebloom! | Orgrimmar 33.4 69.3 | Batrider Pele'keiki
+accept The Horde Needs Peacebloom! | Orgrimmar 33.2 70.4 | Herbalist Proudfeather
+accept The Horde Needs More Thick Leather! | Orgrimmar 34.1 72.8 | Sergeant Umala
+accept The Horde Needs Thick Leather! | Orgrimmar 34.1 72.8 | Sergeant Umala
+accept The Horde Needs More Rugged Leather! | Orgrimmar 35.2 72.5 | Doctor Serratus
+accept The Horde Needs Rugged Leather! | Orgrimmar 35.2 72.5 | Doctor Serratus
+accept The Horde Needs Heavy Leather! | Orgrimmar 35.6 73.3 | Skinner Jamani
+accept The Horde Needs More Heavy Leather! | Orgrimmar 35.6 73.3 | Skinner Jamani
+accept The Horde Needs More Wool Bandages! | Orgrimmar 31.0 74.2 | Healer Longrunner
+accept The Horde Needs Wool Bandages! | Orgrimmar 31.0 74.2 | Healer Longrunner
+accept The Horde Needs Mageweave Bandages! | Orgrimmar 31.2 75.1 | Lady Callow
+accept The Horde Needs More Mageweave Bandages! | Orgrimmar 31.2 75.1 | Lady Callow
+accept The Horde Needs More Runecloth Bandages! | Orgrimmar 31.6 75.8 | Stoneguard Clayhoof
+accept The Horde Needs Runecloth Bandages! | Orgrimmar 31.6 75.8 | Stoneguard Clayhoof
+accept The Horde Needs More Spotted Yellowtail! | Orgrimmar 29.1 68.9 | Fisherman Lin'do
+accept The Horde Needs Spotted Yellowtail! | Orgrimmar 29.1 68.9 | Fisherman Lin'do
+accept The Horde Needs Baked Salmon! | Orgrimmar 28.8 68.4 | Chief Sharpclaw
+accept The Horde Needs More Baked Salmon! | Orgrimmar 28.8 68.4 | Chief Sharpclaw
+accept The Horde Needs Lean Wolf Steaks! | Orgrimmar 28.8 67.4 | Bloodguard Rawtar
+accept The Horde Needs More Lean Wolf Steaks! | Orgrimmar 28.8 67.4 | Bloodguard Rawtar
+accept Could I get a Fishing Flier? | Orgrimmar 53.2 70.6 | Grinkle
+accept Darkhorn the Elder | Orgrimmar 41.1 33.8 | Elder Darkhorn
+]==] },
+{ name = "Orgrimmar 10-60 pickups (Horde)", faction = "H", text = [==[
+# Pickup route for Orgrimmar (Horde). Where to pick up each quest, in a sensible order.
+# Do the quests and turn them in as you normally would; this guide only guides pickups.
+# Giver data: derived from QuestieDB (GPL v3). Our own ordering.
+accept The New Horde | Orgrimmar 34.3 39.4 | Eitrigg
+accept Wolf Swapping - Arctic Wolf | Orgrimmar 69.4 12.2 | Ogunaro Wolfrunner
+accept Wolf Swapping - Red Wolf | Orgrimmar 69.4 12.2 | Ogunaro Wolfrunner
+accept Finding the Antidote | Orgrimmar 47.2 53.6 | Kor'ghan
+accept Creature of the Void | Orgrimmar 48.2 45.3 | Gan'rul Bloodeye
+accept The Binding | Orgrimmar 48.2 45.3 | Gan'rul Bloodeye
+accept Devourer of Souls | Orgrimmar 48.2 45.3 | Gan'rul Bloodeye
+accept The Binding | Orgrimmar 48.2 45.3 | Gan'rul Bloodeye
+accept Seeking Strahad | Orgrimmar 48.2 45.3 | Gan'rul Bloodeye
+accept Call of Fire | Orgrimmar 38.0 37.7 | Searn Firewarder
+accept Call of Water | Orgrimmar 38.0 37.7 | Searn Firewarder
+accept Call of Air | Orgrimmar 38.0 37.7 | Searn Firewarder
+accept Return to the Crossroads. | Orgrimmar 45.1 63.9 | Doras
+accept Doras the Wind Rider Master | Orgrimmar 54.1 68.4 | Innkeeper Gryshka
+accept Assisting Arch Druid Runetotem | Orgrimmar 54.1 68.4 | Innkeeper Gryshka
+accept Flexing for Nougat | Orgrimmar 54.1 68.4 | Innkeeper Gryshka
+accept Investigate the Scourge of Orgrimmar | Orgrimmar 51.6 81.4 | Lieutenant Dagel
+accept Speak with Un'thuwa | Orgrimmar 39.2 86.3 | Uthel'nay
+accept Report to Anastasia | Orgrimmar 39.2 86.3 | Uthel'nay
+accept Shadowshard Fragments | Orgrimmar 39.2 86.3 | Uthel'nay
+accept Hex of Weakness | Orgrimmar 35.6 87.8 | Ur'kyo
+accept Touch of Weakness | Orgrimmar 35.6 87.8 | Ur'kyo
+accept The Hunter's Path | Orgrimmar 68.0 17.8 | Sian'dur
+accept Ak'Zeloth | Orgrimmar 49.5 50.6 | Neeru Fireblade
+accept Hidden Enemies | Orgrimmar 49.5 50.6 | Neeru Fireblade
+accept Slaying the Beast | Orgrimmar 49.5 50.6 | Neeru Fireblade
+accept Return to Witch Doctor Uzer'i | Orgrimmar 49.5 50.6 | Neeru Fireblade
+accept The Shattered Hand | Orgrimmar 42.7 53.6 | Therzok
+accept Hidden Enemies | Orgrimmar 31.7 37.8 | Thrall
+accept Hidden Enemies | Orgrimmar 31.7 37.8 | Thrall
+accept Hidden Enemies | Orgrimmar 31.7 37.8 | Thrall
+accept The Eastern Kingdom | Orgrimmar 31.7 37.8 | Thrall
+accept The Royal Rescue | Orgrimmar 31.7 37.8 | Thrall
+accept For All To See | Orgrimmar 31.7 37.8 | Thrall
+accept For The Horde! | Orgrimmar 31.7 37.8 | Thrall
+accept The Champion of the Horde | Orgrimmar 31.7 37.8 | Thrall
+accept The Lord of Blackrock | Orgrimmar 31.7 37.8 | Thrall
+accept What the Wind Carries | Orgrimmar 31.7 37.8 | Thrall
+accept The Spirits of Stonetalon | Orgrimmar 38.9 38.4 | Zor Lonetree
+accept Service to the Horde | Orgrimmar 38.9 38.4 | Zor Lonetree
+accept Wrenix of Ratchet | Orgrimmar 42.7 53.0 | Zando'zan
+accept Zando'zan | Orgrimmar 43.0 53.7 | Shenthul
+accept Deep Cover | Orgrimmar 43.0 53.7 | Shenthul
+accept The Shattered Salute | Orgrimmar 43.0 53.7 | Shenthul
+accept Hinott's Assistance | Orgrimmar 43.0 53.7 | Shenthul
+accept Five Signets for War Supplies | Orgrimmar 34.9 74.9 | Warlord Gorchuk
+accept Ten Signets for War Supplies | Orgrimmar 34.9 74.9 | Warlord Gorchuk
+accept Fifteen Signets for War Supplies | Orgrimmar 34.9 74.9 | Warlord Gorchuk
+accept Twenty Signets for War Supplies | Orgrimmar 34.9 74.9 | Warlord Gorchuk
+accept Thirty Signets for War Supplies | Orgrimmar 34.9 74.9 | Warlord Gorchuk
+accept Samophlange Manual | Orgrimmar 76.5 24.4 | Rilli Greasygob
+accept Speak with Ruga | Orgrimmar 80.4 32.4 | Sorek
+accept Blind Cazul | Orgrimmar 47.1 46.4 | Cazul
+accept News of Dogran | Orgrimmar 37.0 59.4 | Zankaja
+accept The Ashenvale Hunt | Orgrimmar 37.6 75.4 | Warcaller Gorlach
+accept A Call to Arms: The Plaguelands! | Orgrimmar 37.6 75.4 | Warcaller Gorlach
+accept The New Frontier | Orgrimmar 37.6 75.4 | Warcaller Gorlach
+accept Camp Mojache | Orgrimmar 37.6 75.4 | Warcaller Gorlach
+accept Devouring Plague | Orgrimmar 35.7 86.9 | Zayus
+accept Shadowguard | Orgrimmar 35.7 86.9 | Zayus
+accept Laughing Sisters | Orgrimmar 38.4 86.1 | Deino
+accept Waters of Xavian | Orgrimmar 38.4 86.1 | Deino
+accept Alliance Relations | Orgrimmar 22.6 52.6 | Keldran
+accept Alliance Relations | Orgrimmar 51.3 45.9 | Craven Drok
+accept The Swarm Grows | Orgrimmar 75.2 34.2 | Belgrom Rockmaul
+accept A Threat in Feralas | Orgrimmar 75.2 34.2 | Belgrom Rockmaul
+accept Betrayed | Orgrimmar 75.2 34.2 | Belgrom Rockmaul
+accept Barbaric Battlements | Orgrimmar 79.2 22.4 | Orokk Omosh
+accept On Iron Pauldrons | Orgrimmar 79.2 22.4 | Orokk Omosh
+accept Horns of Frenzy | Orgrimmar 79.2 22.4 | Orokk Omosh
+accept Joys of Omosh | Orgrimmar 79.2 22.4 | Orokk Omosh
+accept Trampled Under Foot | Orgrimmar 79.2 22.4 | Orokk Omosh
+accept Nogg's Ring Redo | Orgrimmar 76.0 25.4 | Nogg
+accept Rig Wars | Orgrimmar 76.0 25.4 | Nogg
+accept Chief Engineer Scooty | Orgrimmar 75.5 25.4 | Sovik
+accept The Way of the Weaponsmith | Orgrimmar 79.4 23.7 | Borgosh Corebender
+accept The Art of the Armorsmith | Orgrimmar 79.8 24.1 | Okothos Ironrager
+accept Booty Bay or Bust! | Orgrimmar 80.4 23.5 | Ox
+accept The Old Ways | Orgrimmar 80.9 23.3 | Aturk the Anvil
+accept Necklace Recovery | Orgrimmar 59.5 36.6 | Dran Droffers
+accept Necklace Recovery, Take 2 | Orgrimmar 59.5 36.6 | Dran Droffers
+accept Necklace Recovery, Take 3 | Orgrimmar 59.5 36.6 | Dran Droffers
+accept Ripple Recovery | Orgrimmar 59.5 36.6 | Dran Droffers
+accept Summon Felsteed | Orgrimmar 48.5 45.4 | Zevrost
+accept To Gadgetzan You Go! | Orgrimmar 57.4 54.0 | Zamja
+accept You Too Good. | Orgrimmar 69.8 29.2 | Lumak
+accept Horde Trauma | Orgrimmar 34.2 84.6 | Arnok
+accept Ripple Recovery | Orgrimmar 59.6 36.9 | Malton Droffers
+accept Bone-Bladed Weapons | Orgrimmar 55.5 34.1 | Jes'rimon
+accept Jes'rimon's Payment to Jediga | Orgrimmar 55.5 34.1 | Jes'rimon
+accept March of the Silithid | Orgrimmar 56.3 46.7 | Zilzibin Drumlore
+accept Calm Before the Storm | Orgrimmar 56.3 46.7 | Zilzibin Drumlore
+accept A Simple Request | Orgrimmar 43.9 54.6 | Ormok
+accept Taking Back Silithus | Orgrimmar 47.6 65.8 | Cenarion Emissary Blackhoof
+accept The Reason for the Season | Orgrimmar 50.8 65.3 | Furmund
+accept The Horde Needs Your Help! | Orgrimmar 51.6 66.4 | Senior Sergeant Kai'jin
+accept The Darkmoon Faire | Orgrimmar 52.9 66.6 | Kruban Darkblade
+accept A Smokywood Pastures Thank You! | Orgrimmar 53.3 66.5 | Kaymard Copperpinch
+accept Great-father Winter is Here! | Orgrimmar 53.3 66.5 | Kaymard Copperpinch
+accept Metzen the Reindeer | Orgrimmar 53.3 66.5 | Kaymard Copperpinch
+accept Stolen Winter Veil Treats | Orgrimmar 53.3 66.5 | Kaymard Copperpinch
+accept The Hero of the Day | Orgrimmar 53.3 66.5 | Kaymard Copperpinch
+accept Treats for Great-father Winter | Orgrimmar 52.5 69.2 | Great-father Winter
+accept Dearest Elenia, | Orgrimmar 51.3 70.2 | Orok Deathbane
+accept In Defense of Frostwolf | Orgrimmar 49.6 71.2 | Frostwolf Ambassador Rokhstrom
+accept The Journey Has Just Begun | Orgrimmar 51.7 75.5 | Overlord Runthak
+accept The Horde Needs Heavy Leather! | Orgrimmar 35.6 73.3 | Skinner Jamani
+accept The Horde Needs More Heavy Leather! | Orgrimmar 35.6 73.3 | Skinner Jamani
+accept The Horde Needs More Rugged Leather! | Orgrimmar 35.2 72.5 | Doctor Serratus
+accept The Horde Needs Rugged Leather! | Orgrimmar 35.2 72.5 | Doctor Serratus
+accept The Horde Needs More Thick Leather! | Orgrimmar 34.1 72.8 | Sergeant Umala
+accept The Horde Needs Thick Leather! | Orgrimmar 34.1 72.8 | Sergeant Umala
+accept One Commendation Signet | Orgrimmar 33.0 71.6 | Thunder Bluff Commendation Officer
+accept Ten Commendation Signets | Orgrimmar 33.0 71.6 | Thunder Bluff Commendation Officer
+accept The Horde Needs Peacebloom! | Orgrimmar 33.2 70.4 | Herbalist Proudfeather
+accept The Horde Needs Firebloom! | Orgrimmar 33.4 69.3 | Batrider Pele'keiki
+accept The Horde Needs More Firebloom! | Orgrimmar 33.4 69.3 | Batrider Pele'keiki
+accept The Horde Needs More Purple Lotus! | Orgrimmar 32.9 68.5 | Apothecary Jezel
+accept The Horde Needs Purple Lotus! | Orgrimmar 32.9 68.5 | Apothecary Jezel
+accept The Horde Needs Copper Bars! | Orgrimmar 31.6 66.7 | Miner Cromwell
+accept The Horde Needs More Copper Bars! | Orgrimmar 31.6 66.7 | Miner Cromwell
+accept The Horde Needs Mithril Bars! | Orgrimmar 31.3 66.1 | Senior Sergeant T'kelah
+accept The Horde Needs More Mithril Bars! | Orgrimmar 31.3 66.1 | Senior Sergeant T'kelah
+accept One Commendation Signet | Orgrimmar 30.4 65.6 | Undercity Commendation Officer
+accept Ten Commendation Signets | Orgrimmar 30.4 65.6 | Undercity Commendation Officer
+accept The Horde Needs More Tin Bars! | Orgrimmar 31.2 65.0 | Grunt Maug
+accept The Horde Needs Tin Bars! | Orgrimmar 31.2 65.0 | Grunt Maug
+accept The Horde Needs Lean Wolf Steaks! | Orgrimmar 28.8 67.4 | Bloodguard Rawtar
+accept The Horde Needs More Lean Wolf Steaks! | Orgrimmar 28.8 67.4 | Bloodguard Rawtar
+accept The Horde Needs Baked Salmon! | Orgrimmar 28.8 68.4 | Chief Sharpclaw
+accept The Horde Needs More Baked Salmon! | Orgrimmar 28.8 68.4 | Chief Sharpclaw
+accept The Horde Needs More Spotted Yellowtail! | Orgrimmar 29.1 68.9 | Fisherman Lin'do
+accept The Horde Needs Spotted Yellowtail! | Orgrimmar 29.1 68.9 | Fisherman Lin'do
+accept One Commendation Signet | Orgrimmar 30.0 70.1 | Darkspear Commendation Officer
+accept Ten Commendation Signets | Orgrimmar 30.0 70.1 | Darkspear Commendation Officer
+accept One Commendation Signet | Orgrimmar 30.8 73.7 | Orgrimmar Commendation Officer
+accept Ten Commendation Signets | Orgrimmar 30.8 73.7 | Orgrimmar Commendation Officer
+accept The Horde Needs More Wool Bandages! | Orgrimmar 31.0 74.2 | Healer Longrunner
+accept The Horde Needs Wool Bandages! | Orgrimmar 31.0 74.2 | Healer Longrunner
+accept The Horde Needs Mageweave Bandages! | Orgrimmar 31.2 75.1 | Lady Callow
+accept The Horde Needs More Mageweave Bandages! | Orgrimmar 31.2 75.1 | Lady Callow
+accept The Horde Needs More Runecloth Bandages! | Orgrimmar 31.6 75.8 | Stoneguard Clayhoof
+accept The Horde Needs Runecloth Bandages! | Orgrimmar 31.6 75.8 | Stoneguard Clayhoof
+accept A Donation of Mageweave | Orgrimmar 37.7 87.9 | Vehena
+accept A Donation of Runecloth | Orgrimmar 37.7 87.9 | Vehena
+accept A Donation of Silk | Orgrimmar 37.7 87.9 | Vehena
+accept A Donation of Wool | Orgrimmar 37.7 87.9 | Vehena
+accept Additional Runecloth | Orgrimmar 37.7 87.9 | Vehena
+accept A Donation of Mageweave | Orgrimmar 63.6 51.2 | Rashona Straglash
+accept A Donation of Runecloth | Orgrimmar 63.6 51.2 | Rashona Straglash
+accept A Donation of Silk | Orgrimmar 63.6 51.2 | Rashona Straglash
+accept A Donation of Wool | Orgrimmar 63.6 51.2 | Rashona Straglash
+accept Additional Runecloth | Orgrimmar 63.6 51.2 | Rashona Straglash
+accept One Commendation Signet | Orgrimmar 46.3 35.1 | Officer Vu'Shalay
+accept Ten Commendation Signets | Orgrimmar 46.3 35.1 | Officer Vu'Shalay
+accept One Commendation Signet | Orgrimmar 42.5 38.7 | Officer Redblade
+accept Ten Commendation Signets | Orgrimmar 42.5 38.7 | Officer Redblade
+accept Material Assistance | Orgrimmar 38.7 35.9 | Sagorne Creststrider
+accept The Darkreaver Menace | Orgrimmar 38.7 35.9 | Sagorne Creststrider
+accept The Feast of Winter Veil | Orgrimmar 38.7 35.9 | Sagorne Creststrider
+accept Darkhorn the Elder | Orgrimmar 41.1 33.8 | Elder Darkhorn
+accept A Supernatural Device | Orgrimmar 35.0 38.3 | Mokvar
+accept An Earnest Proposition | Orgrimmar 35.0 38.3 | Mokvar
+accept Bodley's Unfortunate Fate | Orgrimmar 35.0 38.3 | Mokvar
+accept In Search of Anthion | Orgrimmar 35.0 38.3 | Mokvar
+accept Just Compensation | Orgrimmar 35.0 38.3 | Mokvar
+accept Saving the Best for Last | Orgrimmar 35.0 38.3 | Mokvar
+accept Children's Week | Orgrimmar 70.7 25.2 | Orphan Matron Battlewail
+accept Hallow's End Treats for Spoops! | Orgrimmar 71.4 22.8 | Spoops
+accept A Fair Trade | Orgrimmar 75.0 23.1 | Bounty Hunter Kolark
+]==] },
+{ name = "Ironforge 10-60 pickups (Alliance)", faction = "A", text = [==[
+# Pickup route for Ironforge (Alliance). Where to pick up each quest, in a sensible order.
+# Do the quests and turn them in as you normally would; this guide only guides pickups.
+# Giver data: derived from QuestieDB (GPL v3). Our own ordering.
+accept A Carefully Wrapped Present | Ironforge 33.9 65.7 | Carefully Wrapped Present
+accept A Gently Shaken Gift | Ironforge 33.5 65.6 | Gently Shaken Gift
+accept A Festive Gift | Ironforge 34.0 65.9 | Festive Gift
+accept Grey Iron Weapons | Ironforge 48.6 42.5 | Tormus Deepforge
+accept Ironband's Compound | Ironforge 48.6 42.5 | Tormus Deepforge
+accept Supplying the Front | Ironforge 48.6 42.5 | Tormus Deepforge
+accept Gearing Redridge | Ironforge 48.6 42.5 | Tormus Deepforge
+accept Return to Brock | Ironforge 55.5 47.7 | Gryth Thurden
+accept Gryth Thurden | Ironforge 51.5 26.3 | Golnir Bouldertoe
+accept Simple Subterfugin' | Ironforge 52.0 14.8 | Hulfdan Blackbeard
+accept Kingly Shakedown | Ironforge 52.0 14.8 | Hulfdan Blackbeard
+accept The Slaughtered Lamb | Ironforge 47.6 9.3 | Lago Blackwrench
+accept Gakin's Summons | Ironforge 47.6 9.3 | Lago Blackwrench
+accept Mage-tastic Gizmonitor | Ironforge 27.2 8.3 | Bink
+accept Desperate Prayer | Ironforge 24.7 8.2 | High Priest Rohan
+accept Arcane Feedback | Ironforge 24.7 8.2 | High Priest Rohan
+accept Elune's Grace | Ironforge 24.7 8.2 | High Priest Rohan
+accept To Show Due Judgment | Ironforge 24.7 8.2 | High Priest Rohan
+accept Returning Home | Ironforge 24.4 9.2 | Braenna Flintcrag
+accept The Hunter's Path | Ironforge 69.9 82.9 | Regnus Thundergranite
+accept Tormus Deepforge | Ironforge 70.8 90.3 | Muren Stormpike
+accept Vejrek | Ironforge 70.8 90.3 | Muren Stormpike
+accept The Tome of Divinity | Ironforge 23.3 61.9 | John Turner
+accept The Symbol of Life | Ironforge 27.6 12.2 | Tiza Battleforge
+accept The Tome of Divinity | Ironforge 27.6 12.2 | Tiza Battleforge
+accept The Tome of Divinity | Ironforge 27.6 12.2 | Tiza Battleforge
+accept The Tome of Divinity | Ironforge 23.5 8.3 | Muiredon Battleforge
+accept Tome of Divinity | Ironforge 23.1 6.1 | Brandur Ironhammer
+accept The Tome of Valor | Ironforge 23.1 6.1 | Brandur Ironhammer
+accept The Tome of Nobility | Ironforge 23.1 6.1 | Brandur Ironhammer
+accept Report to Jennea | Ironforge 27.2 8.6 | Dink
+accept Powder to Ironband | Ironforge 74.6 11.7 | Prospector Stormpike
+accept Further Mysteries | Ironforge 74.6 11.7 | Prospector Stormpike
+accept Ironband Wants You! | Ironforge 74.6 11.7 | Prospector Stormpike
+accept The Lost Dwarves | Ironforge 74.6 11.7 | Prospector Stormpike
+accept Find Bingles | Ironforge 69.2 50.6 | Gnoarn
+accept Speak with Shoni | Ironforge 69.2 50.6 | Gnoarn
+accept The Day After | Ironforge 69.2 50.6 | Gnoarn
+accept Five Signets for War Supplies | Ironforge 61.0 73.8 | Field Marshal Snowfall
+accept Ten Signets for War Supplies | Ironforge 61.0 73.8 | Field Marshal Snowfall
+accept Fifteen Signets for War Supplies | Ironforge 61.0 73.8 | Field Marshal Snowfall
+accept Twenty Signets for War Supplies | Ironforge 61.0 73.8 | Field Marshal Snowfall
+accept Thirty Signets for War Supplies | Ironforge 61.0 73.8 | Field Marshal Snowfall
+accept Ineptitude + Chemicals = Fun | Ironforge 72.1 51.9 | Lomac Gearstrip
+accept A Gaily Wrapped Present | Ironforge 33.8 66.4 | Gaily Wrapped Present
+accept A Lack of Fear | Ironforge 25.2 10.8 | Toldren Deepiron
+accept Knowledge in the Deeps | Ironforge 50.8 5.6 | Gerrig Bonegrip
+accept Forbidden Knowledge | Ironforge 50.8 5.6 | Gerrig Bonegrip
+accept Theldurin the Lost | Ironforge 50.8 5.6 | Gerrig Bonegrip
+accept The Star, the Hand and the Heart | Ironforge 50.8 5.6 | Gerrig Bonegrip
+accept Save Techbot's Brain! | Ironforge 69.6 50.3 | Tinkmaster Overspark
+accept Membership Card Renewal | Ironforge 69.6 50.3 | Tinkmaster Overspark
+accept Show Your Work | Ironforge 69.6 50.3 | Tinkmaster Overspark
+accept The Pledge of Secrecy | Ironforge 69.6 50.3 | Tinkmaster Overspark
+accept Iron Coral | Ironforge 67.9 46.1 | Klockmort Spannerspan
+accept Essential Artificials | Ironforge 67.9 46.1 | Klockmort Spannerspan
+accept Klockmort's Creation | Ironforge 67.9 46.1 | Klockmort Spannerspan
+accept The Brassbolts Brothers | Ironforge 67.9 46.1 | Klockmort Spannerspan
+accept Data Rescue | Ironforge 69.8 48.1 | Master Mechanic Castpipe
+accept Sara Balloo's Plea | Ironforge 63.5 67.3 | Sara Balloo
+accept A King's Tribute | Ironforge 39.1 56.2 | King Magni Bronzebeard
+accept Kharan Mighthammer | Ironforge 39.1 56.2 | King Magni Bronzebeard
+accept The Fate of the Kingdom | Ironforge 39.1 56.2 | King Magni Bronzebeard
+accept A King's Tribute | Ironforge 39.0 88.0 | Grand Mason Marblesten
+accept The Brassbolts Brothers | Ironforge 72.7 94.0 | Pilot Longbeard
+accept Tome of the Cabal | Ironforge 74.2 9.4 | Krom Stoutarm
+accept Reclaimed Treasures | Ironforge 74.2 9.4 | Krom Stoutarm
+accept Reclaimers' Business in Desolace | Ironforge 70.0 21.3 | Roetten Stonehammer
+accept Knowledge of the Orb of Orahil | Ironforge 50.4 5.7 | Briarthorn
+accept Summon Felsteed | Ironforge 50.4 5.7 | Briarthorn
+accept Gnome Improvement | Ironforge 36.4 3.6 | Talvash del Kissel
+accept Lore for a Price | Ironforge 36.4 3.6 | Talvash del Kissel
+accept Back to Uldaman | Ironforge 36.4 3.6 | Talvash del Kissel
+accept Replacement Phial | Ironforge 36.4 3.6 | Talvash del Kissel
+accept Restoring the Necklace | Ironforge 36.4 3.6 | Talvash del Kissel
+accept Incoming Gumdrop | Ironforge 36.4 3.6 | Talvash del Kissel
+accept The Grand Betrayal | Ironforge 68.8 49.0 | High Tinker Mekkatorque
+accept Mythology of the Titans | Ironforge 75.0 12.5 | Librarian Mae Paledust
+accept Passing Word of a Threat | Ironforge 77.5 11.8 | Historian Karnik
+accept An Ambassador of Evil | Ironforge 77.5 11.8 | Historian Karnik
+accept A Future Task | Ironforge 77.5 11.8 | Historian Karnik
+accept Seeing What Happens | Ironforge 77.5 11.8 | Historian Karnik
+accept Passing the Burden | Ironforge 77.5 11.8 | Historian Karnik
+accept The Feast of Winter Veil | Ironforge 77.5 11.8 | Historian Karnik
+accept Passing Word of a Threat | Ironforge 77.3 9.7 | Advisor Belgrum
+accept The Lost Tablets of Will | Ironforge 77.3 9.7 | Advisor Belgrum
+accept The Art of the Armorsmith | Ironforge 50.0 42.8 | Grumnus Steelshaper
+accept The Way of the Weaponsmith | Ironforge 50.3 43.6 | Ironus Coldsteel
+accept A Ticking Present | Ironforge 33.9 66.7 | Ticking Present
+accept Alliance Trauma | Ironforge 55.1 58.3 | Nissa Firestone
+accept I Know A Guy... | Ironforge 60.1 36.4 | Daryl Riknussun
+accept I Got Nothin' Left! | Ironforge 48.1 6.9 | Grimnur Stonebrand
+accept The Platinum Discs | Ironforge 69.9 18.6 | High Explorer Magellas
+accept Portents of Uldum | Ironforge 69.9 18.6 | High Explorer Magellas
+accept Gnome Engineering | Ironforge 68.5 43.5 | Springspindle Fizzlegear
+accept Goblin Engineering | Ironforge 68.5 43.5 | Springspindle Fizzlegear
+accept At Last! | Ironforge 71.5 15.7 | Curator Thorius
+accept Dwarven Justice | Ironforge 71.5 15.7 | Curator Thorius
+accept Assisting Arch Druid Staghelm | Ironforge 18.2 51.4 | Innkeeper Firebrew
+accept Chicken Clucking for a Mint | Ironforge 18.2 51.4 | Innkeeper Firebrew
+accept A Call to Arms: The Plaguelands! | Ironforge 55.9 81.4 | Courier Hammerfall
+accept The New Frontier | Ironforge 55.9 81.4 | Courier Hammerfall
+accept Signal for Pickup | Ironforge 70.9 94.6 | Xiggs Fuselighter
+accept A Little Slime Goes a Long Way | Ironforge 75.8 23.4 | Laris Geardawdle
+accept A Little Slime Goes a Long Way | Ironforge 75.8 23.4 | Laris Geardawdle
+accept An Easy Pickup | Ironforge 31.0 4.8 | Tymor
+accept Arcane Runes | Ironforge 31.0 4.8 | Tymor
+accept Taking Back Silithus | Ironforge 58.5 47.3 | Cenarion Emissary Jademoon
+accept The Smoldering Ruins of Thaurissan | Ironforge 38.4 55.3 | Royal Historian Archesonus
+accept A Supernatural Device | Ironforge 43.5 52.6 | Deliana
+accept An Earnest Proposition | Ironforge 43.5 52.6 | Deliana
+accept Bodley's Unfortunate Fate | Ironforge 43.5 52.6 | Deliana
+accept In Search of Anthion | Ironforge 43.5 52.6 | Deliana
+accept Just Compensation | Ironforge 43.5 52.6 | Deliana
+accept Saving the Best for Last | Ironforge 43.5 52.6 | Deliana
+accept One Commendation Signet | Ironforge 43.2 46.5 | Officer Ironbeard
+accept Ten Commendation Signets | Ironforge 43.2 46.5 | Officer Ironbeard
+accept A Donation of Mageweave | Ironforge 43.2 31.6 | Mistina Steelshield
+accept A Donation of Runecloth | Ironforge 43.2 31.6 | Mistina Steelshield
+accept A Donation of Silk | Ironforge 43.2 31.6 | Mistina Steelshield
+accept A Donation of Wool | Ironforge 43.2 31.6 | Mistina Steelshield
+accept Additional Runecloth | Ironforge 43.2 31.6 | Mistina Steelshield
+accept Bronzebeard the Elder | Ironforge 29.2 17.0 | Elder Bronzebeard
+accept Arrows Are For Sissies | Ironforge 19.6 51.8 | Artilleryman Sheldonore
+accept The Reason for the Season | Ironforge 30.3 59.4 | Goli Krumn
+accept The Sovereign Imperative | Ironforge 32.2 63.3 | Lieutenant Rotimer
+accept Treats for Greatfather Winter | Ironforge 33.2 65.4 | Greatfather Winter
+accept Dearest Colara, | Ironforge 32.6 66.2 | Tormek Stoneriver
+accept A Smokywood Pastures Thank You! | Ironforge 33.7 67.2 | Wulmort Jinglepocket
+accept Metzen the Reindeer | Ironforge 33.7 67.2 | Wulmort Jinglepocket
+accept Stolen Winter Veil Treats | Ironforge 33.7 67.2 | Wulmort Jinglepocket
+accept The Hero of the Day | Ironforge 33.7 67.2 | Wulmort Jinglepocket
+accept The Alliance Needs Your Help! | Ironforge 27.5 73.3 | Master Sergeant Fizzlebolt
+accept The Darkmoon Faire | Ironforge 31.6 78.4 | Melnan Darkstone
+accept The Alliance Needs More Runecloth Bandages! | Ironforge 54.2 77.8 | Keeper Moonshade
+accept The Alliance Needs Runecloth Bandages! | Ironforge 54.2 77.8 | Keeper Moonshade
+accept The Alliance Needs More Silk Bandages! | Ironforge 55.1 77.7 | Nurse Stonefield
+accept The Alliance Needs Silk Bandages! | Ironforge 55.1 77.7 | Nurse Stonefield
+accept The Alliance Needs Linen Bandages! | Ironforge 55.4 76.3 | Sentinel Silversky
+accept The Alliance Needs More Linen Bandages! | Ironforge 55.4 76.3 | Sentinel Silversky
+accept The Alliance Needs Light Leather! | Ironforge 57.6 76.4 | Bonnie Stoneflayer
+accept The Alliance Needs More Thick Leather! | Ironforge 59.0 75.9 | Marta Finespindle
+accept The Alliance Needs Thick Leather! | Ironforge 59.0 75.9 | Marta Finespindle
+accept The Alliance Needs Medium Leather! | Ironforge 58.5 75.2 | Private Porter
+accept The Alliance Needs More Medium Leather! | Ironforge 58.5 75.2 | Private Porter
+accept One Commendation Signet | Ironforge 58.6 72.6 | Gnomeregan Commendation Officer
+accept Ten Commendation Signets | Ironforge 58.6 72.6 | Gnomeregan Commendation Officer
+accept One Commendation Signet | Ironforge 61.2 69.4 | Darnassus Commendation Officer
+accept Ten Commendation Signets | Ironforge 61.2 69.4 | Darnassus Commendation Officer
+accept One Commendation Signet | Ironforge 63.3 69.3 | Stormwind Commendation Officer
+accept Ten Commendation Signets | Ironforge 63.3 69.3 | Stormwind Commendation Officer
+accept The Alliance Needs More Thorium Bars! | Ironforge 63.9 68.4 | Dame Twinbraid
+accept The Alliance Needs Thorium Bars! | Ironforge 63.9 68.4 | Dame Twinbraid
+accept The Alliance Needs Copper Bars! | Ironforge 64.4 67.3 | Sergeant Stonebrow
+accept The Alliance Needs More Copper Bars! | Ironforge 64.4 67.3 | Sergeant Stonebrow
+accept The Alliance Needs Iron Bars! | Ironforge 65.0 65.4 | Corporal Carnes
+accept The Alliance Needs More Iron Bars! | Ironforge 65.0 65.4 | Corporal Carnes
+accept The Alliance Needs More Spotted Yellowtail! | Ironforge 71.5 69.1 | Huntress Swiftriver
+accept The Alliance Needs Spotted Yellowtail! | Ironforge 71.5 69.1 | Huntress Swiftriver
+accept The Alliance Needs More Rainbow Fin Albacore! | Ironforge 71.0 69.9 | Slicky Gastronome
+accept The Alliance Needs Rainbow Fin Albacore! | Ironforge 71.0 69.9 | Slicky Gastronome
+accept The Alliance Needs More Roast Raptor! | Ironforge 71.4 70.4 | Sarah Sadwhistle
+accept The Alliance Needs Roast Raptor! | Ironforge 71.4 70.4 | Sarah Sadwhistle
+accept The Alliance Needs More Purple Lotus! | Ironforge 71.9 71.3 | Master Nightsong
+accept The Alliance Needs Purple Lotus! | Ironforge 71.9 71.3 | Master Nightsong
+accept The Alliance Needs Arthas' Tears! | Ironforge 70.9 71.8 | Sergeant Major Germaine
+accept The Alliance Needs More Arthas' Tears! | Ironforge 70.9 71.8 | Sergeant Major Germaine
+accept The Alliance Needs More Stranglekelp! | Ironforge 70.9 72.6 | Private Draxlegauge
+accept The Alliance Needs Stranglekelp! | Ironforge 70.9 72.6 | Private Draxlegauge
+accept One Commendation Signet | Ironforge 61.1 77.0 | Ironforge Commendation Officer
+accept Ten Commendation Signets | Ironforge 61.1 77.0 | Ironforge Commendation Officer
+accept A Donation of Mageweave | Ironforge 74.1 48.2 | Bubulo Acerbus
+accept A Donation of Runecloth | Ironforge 74.1 48.2 | Bubulo Acerbus
+accept A Donation of Silk | Ironforge 74.1 48.2 | Bubulo Acerbus
+accept A Donation of Wool | Ironforge 74.1 48.2 | Bubulo Acerbus
+accept Additional Runecloth | Ironforge 74.1 48.2 | Bubulo Acerbus
+accept One Commendation Signet | Ironforge 69.7 46.0 | Officer Porterhouse
+accept Ten Commendation Signets | Ironforge 69.7 46.0 | Officer Porterhouse
+]==] },
+{ name = "Ironforge 10-60 pickups (Horde)", faction = "H", text = [==[
+# Pickup route for Ironforge (Horde). Where to pick up each quest, in a sensible order.
+# Do the quests and turn them in as you normally would; this guide only guides pickups.
+# Giver data: derived from QuestieDB (GPL v3). Our own ordering.
+accept A Carefully Wrapped Present | Ironforge 33.9 65.7 | Carefully Wrapped Present
+accept A Gently Shaken Gift | Ironforge 33.5 65.6 | Gently Shaken Gift
+accept A Festive Gift | Ironforge 34.0 65.9 | Festive Gift
+accept A Gaily Wrapped Present | Ironforge 33.8 66.4 | Gaily Wrapped Present
+accept In Search of Menara Voidrender | Ironforge 50.4 5.7 | Briarthorn
+accept Forbidden Knowledge | Ironforge 50.8 5.6 | Gerrig Bonegrip
+accept Theldurin the Lost | Ironforge 50.8 5.6 | Gerrig Bonegrip
+accept A Ticking Present | Ironforge 33.9 66.7 | Ticking Present
+accept Membership Card Renewal | Ironforge 69.6 50.3 | Tinkmaster Overspark
+accept The Alliance Needs Iron Bars! | Ironforge 65.0 65.4 | Corporal Carnes
+accept The Alliance Needs More Iron Bars! | Ironforge 65.0 65.4 | Corporal Carnes
+accept The Alliance Needs Copper Bars! | Ironforge 64.4 67.3 | Sergeant Stonebrow
+accept The Alliance Needs More Copper Bars! | Ironforge 64.4 67.3 | Sergeant Stonebrow
+accept The Alliance Needs Thorium Bars! | Ironforge 63.9 68.4 | Dame Twinbraid
+accept The Alliance Needs More Rainbow Fin Albacore! | Ironforge 71.0 69.9 | Slicky Gastronome
+accept The Alliance Needs Rainbow Fin Albacore! | Ironforge 71.0 69.9 | Slicky Gastronome
+accept The Alliance Needs More Roast Raptor! | Ironforge 71.4 70.4 | Sarah Sadwhistle
+accept The Alliance Needs Roast Raptor! | Ironforge 71.4 70.4 | Sarah Sadwhistle
+accept The Alliance Needs More Purple Lotus! | Ironforge 71.9 71.3 | Master Nightsong
+accept The Alliance Needs Purple Lotus! | Ironforge 71.9 71.3 | Master Nightsong
+accept The Alliance Needs Arthas' Tears! | Ironforge 70.9 71.8 | Sergeant Major Germaine
+accept The Alliance Needs More Arthas' Tears! | Ironforge 70.9 71.8 | Sergeant Major Germaine
+accept The Alliance Needs More Stranglekelp! | Ironforge 70.9 72.6 | Private Draxlegauge
+accept The Alliance Needs Stranglekelp! | Ironforge 70.9 72.6 | Private Draxlegauge
+accept The Alliance Needs More Spotted Yellowtail! | Ironforge 71.5 69.1 | Huntress Swiftriver
+accept The Alliance Needs Spotted Yellowtail! | Ironforge 71.5 69.1 | Huntress Swiftriver
+accept The Alliance Needs More Thick Leather! | Ironforge 59.0 75.9 | Marta Finespindle
+accept The Alliance Needs Thick Leather! | Ironforge 59.0 75.9 | Marta Finespindle
+accept The Alliance Needs Medium Leather! | Ironforge 58.5 75.2 | Private Porter
+accept The Alliance Needs More Medium Leather! | Ironforge 58.5 75.2 | Private Porter
+accept The Alliance Needs Light Leather! | Ironforge 57.6 76.4 | Bonnie Stoneflayer
+accept The Alliance Needs Linen Bandages! | Ironforge 55.4 76.3 | Sentinel Silversky
+accept The Alliance Needs More Linen Bandages! | Ironforge 55.4 76.3 | Sentinel Silversky
+accept The Alliance Needs More Silk Bandages! | Ironforge 55.1 77.7 | Nurse Stonefield
+accept The Alliance Needs Silk Bandages! | Ironforge 55.1 77.7 | Nurse Stonefield
+accept The Alliance Needs More Runecloth Bandages! | Ironforge 54.2 77.8 | Keeper Moonshade
+accept The Alliance Needs Runecloth Bandages! | Ironforge 54.2 77.8 | Keeper Moonshade
+accept Could I get a Fishing Flier? | Ironforge 28.2 75.0 | Barrus
+accept The Alliance Needs Your Help! | Ironforge 27.5 73.3 | Master Sergeant Fizzlebolt
+accept Bronzebeard the Elder | Ironforge 29.2 17.0 | Elder Bronzebeard
+]==] },
+{ name = "Thunder Bluff 10-60 pickups (Horde)", faction = "H", text = [==[
+# Pickup route for Thunder Bluff (Horde). Where to pick up each quest, in a sensible order.
+# Do the quests and turn them in as you normally would; this guide only guides pickups.
+# Giver data: derived from QuestieDB (GPL v3). Our own ordering.
+accept Gathering Leather | Thunder Bluff 44.4 44.7 | Veren Tallstrider
+accept Kodo Hide Bag | Thunder Bluff 44.4 44.7 | Veren Tallstrider
+accept Return to Jahan | Thunder Bluff 47.0 49.8 | Tal
+accept Tal the Wind Rider Master | Thunder Bluff 45.8 55.8 | Ahanu
+accept Preparation for Ceremony | Thunder Bluff 37.8 59.6 | Eyahn Eagletalon
+accept Heeding the Call | Thunder Bluff 45.8 64.7 | Innkeeper Pala
+accept Assisting Arch Druid Runetotem | Thunder Bluff 45.8 64.7 | Innkeeper Pala
+accept Dancing for Marzipan | Thunder Bluff 45.8 64.7 | Innkeeper Pala
+accept Investigate the Scourge of Thunder Bluff | Thunder Bluff 31.1 71.4 | Lieutenant Lisande
+accept Sergra Darkthorn | Thunder Bluff 61.5 80.9 | Melor Stonehoof
+accept Steelsnap | Thunder Bluff 61.5 80.9 | Melor Stonehoof
+accept Frostmaw | Thunder Bluff 61.5 80.9 | Melor Stonehoof
+accept Deadmire | Thunder Bluff 61.5 80.9 | Melor Stonehoof
+accept The Hunter's Path | Thunder Bluff 58.5 88.3 | Kary Thunderhorn
+accept The Hunter's Charm | Thunder Bluff 58.5 88.3 | Kary Thunderhorn
+accept The Barrens Oases | Thunder Bluff 78.6 28.6 | Arch Druid Hamuul Runetotem
+accept Nara Wildmane | Thunder Bluff 78.6 28.6 | Arch Druid Hamuul Runetotem
+accept Morrowgrain Research | Thunder Bluff 78.6 28.6 | Arch Druid Hamuul Runetotem
+accept Un'Goro Soil | Thunder Bluff 78.6 28.6 | Arch Druid Hamuul Runetotem
+accept Rabine Saturna | Thunder Bluff 78.6 28.6 | Arch Druid Hamuul Runetotem
+accept Body and Heart | Thunder Bluff 76.5 27.2 | Turak Runetotem
+accept Moonglade | Thunder Bluff 76.5 27.2 | Turak Runetotem
+accept Lessons Anew | Thunder Bluff 76.5 27.2 | Turak Runetotem
+accept A Lesson to Learn | Thunder Bluff 76.5 27.2 | Turak Runetotem
+accept Torwa Pathfinder | Thunder Bluff 76.5 27.2 | Turak Runetotem
+accept Touch of Weakness | Thunder Bluff 25.3 15.3 | Miles Welsh
+accept Shadowguard | Thunder Bluff 25.3 15.3 | Miles Welsh
+accept Call of Fire | Thunder Bluff 22.0 18.8 | Beram Skychaser
+accept Until Death Do Us Part | Thunder Bluff 28.9 26.4 | Clarice Foster
+accept Rites of the Earthmother | Thunder Bluff 60.3 51.7 | Cairne Bloodhoof
+accept Testing an Enemy's Strength | Thunder Bluff 70.1 29.5 | Rahauro
+accept Searching for the Lost Satchel | Thunder Bluff 70.1 29.5 | Rahauro
+accept Forsaken Aid | Thunder Bluff 69.8 30.9 | Magatha Grimtotem
+accept Arikara | Thunder Bluff 69.8 30.9 | Magatha Grimtotem
+accept Magatha's Payment to Jediga | Thunder Bluff 69.8 30.9 | Magatha Grimtotem
+accept Journey to Tarren Mill | Thunder Bluff 22.8 20.9 | Apothecary Zamah
+accept Serpentbloom | Thunder Bluff 22.8 20.9 | Apothecary Zamah
+accept The Flying Machine Airport | Thunder Bluff 22.8 20.9 | Apothecary Zamah
+accept Call of Water | Thunder Bluff 25.2 20.5 | Xanis Flameweaver
+accept Call of Air | Thunder Bluff 25.2 20.5 | Xanis Flameweaver
+accept Devouring Plague | Thunder Bluff 25.6 20.7 | Father Cobb
+accept The Ashenvale Hunt | Thunder Bluff 44.3 58.8 | Bluff Runner Windstrider
+accept A Call to Arms: The Plaguelands! | Thunder Bluff 44.3 58.8 | Bluff Runner Windstrider
+accept The New Frontier | Thunder Bluff 44.3 58.8 | Bluff Runner Windstrider
+accept Leaders of the Fang | Thunder Bluff 75.6 31.6 | Nara Wildmane
+accept A Future Task | Thunder Bluff 75.6 31.6 | Nara Wildmane
+accept Seeing What Happens | Thunder Bluff 75.6 31.6 | Nara Wildmane
+accept The Sacred Flame | Thunder Bluff 55.0 51.4 | Zangen Stonehoof
+accept The Sacred Flame | Thunder Bluff 55.0 51.4 | Zangen Stonehoof
+accept Brutal Helm | Thunder Bluff 39.0 56.0 | Orm Stonehoof
+accept Chimaeric Horn | Thunder Bluff 39.0 56.0 | Orm Stonehoof
+accept The Islander | Thunder Bluff 57.2 87.4 | Torm Ragetotem
+accept A Troubled Spirit | Thunder Bluff 57.2 87.4 | Torm Ragetotem
+accept A Vengeful Fate | Thunder Bluff 36.0 59.9 | Auld Stonespire
+accept Compendium of the Fallen | Thunder Bluff 34.4 46.9 | Sage Truthseeker
+accept The Platinum Discs | Thunder Bluff 34.4 46.9 | Sage Truthseeker
+accept Portents of Uldum | Thunder Bluff 34.4 46.9 | Sage Truthseeker
+accept Tabetha's Task | Thunder Bluff 25.7 14.2 | Ursyn Ghull
+accept Morrowgrain Research | Thunder Bluff 71.1 34.2 | Bashana Runetotem
+accept Morrowgrain to Thunder Bluff | Thunder Bluff 71.1 34.2 | Bashana Runetotem
+accept Magecraft | Thunder Bluff 25.2 21.0 | Thurston Xane
+accept A Donation of Mageweave | Thunder Bluff 43.0 42.7 | Rumstag Proudstrider
+accept A Donation of Runecloth | Thunder Bluff 43.0 42.7 | Rumstag Proudstrider
+accept A Donation of Silk | Thunder Bluff 43.0 42.7 | Rumstag Proudstrider
+accept A Donation of Wool | Thunder Bluff 43.0 42.7 | Rumstag Proudstrider
+accept Additional Runecloth | Thunder Bluff 43.0 42.7 | Rumstag Proudstrider
+accept The Horde Needs Your Help! | Thunder Bluff 39.9 51.6 | Senior Sergeant Taiga
+accept One Commendation Signet | Thunder Bluff 42.4 57.0 | Officer Thunderstrider
+accept Ten Commendation Signets | Thunder Bluff 42.4 57.0 | Officer Thunderstrider
+accept Dearest Elenia, | Thunder Bluff 44.8 60.1 | Temma of the Wells
+accept Proudhorn the Elder | Thunder Bluff 73.0 23.4 | Elder Proudhorn
+]==] },
+{ name = "Darnassus 9-60 pickups (Alliance)", faction = "A", text = [==[
+# Pickup route for Darnassus (Alliance). Where to pick up each quest, in a sensible order.
+# Do the quests and turn them in as you normally would; this guide only guides pickups.
+# Giver data: derived from QuestieDB (GPL v3). Our own ordering.
+accept Frostsaber Replacement | Darnassus 38.3 15.4 | Lelanai
+accept Nightsaber Replacement | Darnassus 38.3 15.4 | Lelanai
+accept Return to Denalan | Darnassus 38.2 21.6 | Rellian Greenspyre
+accept Tumors | Darnassus 38.2 21.6 | Rellian Greenspyre
+accept Destiny Calls | Darnassus 37.0 21.9 | Syurna
+accept Grove of the Ancients | Darnassus 34.8 9.3 | Arch Druid Fandral Staghelm
+accept Morrowgrain Research | Darnassus 34.8 9.3 | Arch Druid Fandral Staghelm
+accept Un'Goro Soil | Darnassus 34.8 9.3 | Arch Druid Fandral Staghelm
+accept The New Frontier | Darnassus 34.8 9.3 | Arch Druid Fandral Staghelm
+accept Body and Heart | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
+accept Moonglade | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
+accept Lessons Anew | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
+accept A Lesson to Learn | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
+accept Morrowgrain Research | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
+accept Morrowgrain to Darnassus | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
+accept Rabine Saturna | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
+accept Heeding the Call | Darnassus 34.8 7.4 | Denatharion
+accept Heeding the Call | Darnassus 33.5 8.4 | Fylerian Nightwing
+accept The Hunter's Path | Darnassus 40.4 8.6 | Jocaste
+accept The Hunter's Path | Darnassus 42.2 7.3 | Dorion
+accept Smith Mathiel | Darnassus 57.3 34.6 | Elanaria
+accept The Shade of Elura | Darnassus 57.3 34.6 | Elanaria
+accept Vorlus Vilehoof | Darnassus 57.3 34.6 | Elanaria
+accept Weapons of Elunite | Darnassus 59.5 45.4 | Mathiel
+accept Klockmort's Essentials | Darnassus 59.5 45.4 | Mathiel
+accept Mathiel's Armor | Darnassus 59.5 45.4 | Mathiel
+accept Sunscorched Shells | Darnassus 59.5 45.4 | Mathiel
+accept Nessa Shadowsong | Darnassus 70.7 45.4 | Mydrannul
+accept Investigate the Scourge of Darnassus | Darnassus 77.8 42.4 | Lieutenant Beitha
+accept The Temple of the Moon | Darnassus 28.9 45.8 | Sister Aquinne
+accept Stars of Elune | Darnassus 39.5 81.2 | Priestess Alathea
+accept Desperate Prayer | Darnassus 40.4 88.7 | Lariia
+accept A Lack of Fear | Darnassus 40.4 88.7 | Lariia
+accept Sathrah's Sacrifice | Darnassus 36.6 85.9 | Priestess A'moora
+accept Tears of the Moon | Darnassus 36.6 85.9 | Priestess A'moora
+accept Trouble In Darkshore? | Darnassus 31.2 84.5 | Chief Archaeologist Greywhisker
+accept The Absent Minded Prospector | Darnassus 31.2 84.5 | Chief Archaeologist Greywhisker
+accept Erion's Behest | Darnassus 34.5 25.9 | Erion Shadewhisper
+accept Moonglow Vest | Darnassus 64.4 22.2 | Lotherias
+accept Elune's Grace | Darnassus 38.3 81.0 | Astarii Starseeker
+accept In Search of Thaelrid | Darnassus 55.4 25.0 | Dawnwatcher Shaedlass
+accept Twilight Falls | Darnassus 55.2 24.0 | Argent Guard Manados
+accept The Barrens Port | Darnassus 61.8 39.2 | Thyn'tel Bladeweaver
+accept Velinde's Effects | Darnassus 61.8 39.2 | Thyn'tel Bladeweaver
+accept Assisting Arch Druid Staghelm | Darnassus 67.4 15.6 | Innkeeper Saelienne
+accept Dancing for Marzipan | Darnassus 67.4 15.6 | Innkeeper Saelienne
+accept A Call to Arms: The Plaguelands! | Darnassus 47.8 82.0 | Herald Moonstalker
+accept The New Frontier | Darnassus 47.8 82.0 | Herald Moonstalker
+accept March of the Silithid | Darnassus 41.8 85.6 | Gracina Spiritmight
+accept Calm Before the Storm | Darnassus 41.8 85.6 | Gracina Spiritmight
+accept Dearest Colara, | Darnassus 42.0 42.3 | Aldris Fourclouds
+accept The Alliance Needs Your Help! | Darnassus 41.9 41.5 | Master Sergeant Moonshadow
+accept One Commendation Signet | Darnassus 38.2 38.6 | Officer Lunalight
+accept Ten Commendation Signets | Darnassus 38.2 38.6 | Officer Lunalight
+accept Bladeswift the Elder | Darnassus 33.5 14.3 | Elder Bladeswift
+accept A Donation of Mageweave | Darnassus 64.0 23.0 | Raedon Duskstriker
+accept A Donation of Runecloth | Darnassus 64.0 23.0 | Raedon Duskstriker
+accept A Donation of Silk | Darnassus 64.0 23.0 | Raedon Duskstriker
+accept A Donation of Wool | Darnassus 64.0 23.0 | Raedon Duskstriker
+accept Additional Runecloth | Darnassus 64.0 23.0 | Raedon Duskstriker
+]==] },
+{ name = "Undercity 10-60 pickups (Horde)", faction = "H", text = [==[
+# Pickup route for Undercity (Horde). Where to pick up each quest, in a sensible order.
+# Do the quests and turn them in as you normally would; this guide only guides pickups.
+# Giver data: derived from QuestieDB (GPL v3). Our own ordering.
+accept Return the Book | Undercity 84.1 17.4 | Bethor Iceshard
+accept The Lich's Identity | Undercity 84.1 17.4 | Bethor Iceshard
+accept Thule Ravenclaw | Undercity 84.1 17.4 | Bethor Iceshard
+accept Investigate the Scourge of the Undercity | Undercity 66.0 22.0 | Lieutenant Rukag
+accept Hex of Weakness | Undercity 49.1 14.6 | Father Lankester
+accept Touch of Weakness | Undercity 49.1 14.6 | Father Lankester
+accept Devouring Plague | Undercity 49.1 14.6 | Father Lankester
+accept Shadowguard | Undercity 49.1 14.6 | Father Lankester
+accept Michael Garrett | Undercity 61.5 41.8 | Gordon Wendham
+accept Return to Podrig | Undercity 63.2 48.6 | Michael Garrett
+accept Creature of the Void | Undercity 85.1 26.0 | Carendin Halgar
+accept The Binding | Undercity 85.1 26.0 | Carendin Halgar
+accept Devourer of Souls | Undercity 85.1 26.0 | Carendin Halgar
+accept The Binding | Undercity 85.1 26.0 | Carendin Halgar
+accept Seeking Strahad | Undercity 85.1 26.0 | Carendin Halgar
+accept The Balnir Farmstead | Undercity 85.1 10.0 | Anastasia Hartwell
+accept Gathering Materials | Undercity 85.1 10.0 | Anastasia Hartwell
+accept Investigate the Alchemist Shop | Undercity 85.1 10.0 | Anastasia Hartwell
+accept Speak with Deino | Undercity 85.1 10.0 | Anastasia Hartwell
+accept Return to the Marsh | Undercity 85.1 10.0 | Anastasia Hartwell
+accept The Deathstalkers | Undercity 83.5 69.1 | Mennet Carkad
+accept Fenwick Thatros | Undercity 83.5 69.1 | Mennet Carkad
+accept Find the Shattered Hand | Undercity 83.5 69.1 | Mennet Carkad
+accept Tools of the Trade | Undercity 83.5 69.1 | Mennet Carkad
+accept The Deathstalkers | Undercity 54.8 76.3 | Andron Gant
+accept Andron's Payment to Jediga | Undercity 54.8 76.3 | Andron Gant
+accept A Recipe For Death | Undercity 48.8 69.3 | Master Apothecary Faranell
+accept Elixir of Agony | Undercity 48.8 69.3 | Master Apothecary Faranell
+accept Going, Going, Guano! | Undercity 48.8 69.3 | Master Apothecary Faranell
+accept Hearts of Zeal | Undercity 48.8 69.3 | Master Apothecary Faranell
+accept Sample for Helbrim | Undercity 50.1 68.0 | Apothecary Zinge
+accept Errand for Apothecary Zinge | Undercity 50.1 68.0 | Apothecary Zinge
+accept Into the Field | Undercity 50.1 68.0 | Apothecary Zinge
+accept Vivian Lagrave | Undercity 50.1 68.0 | Apothecary Zinge
+accept Vivian Lagrave and the Darkstone Tablet | Undercity 50.1 68.0 | Apothecary Zinge
+accept Zinge's Assessment | Undercity 50.1 68.0 | Apothecary Zinge
+accept Spellfire Robes | Undercity 70.8 30.7 | Josef Gregorian
+accept The Power to Destroy... | Undercity 56.2 92.2 | Varimathras
+accept An Unholy Alliance | Undercity 56.2 92.2 | Varimathras
+accept Into The Scarlet Monastery | Undercity 56.2 92.2 | Varimathras
+accept The Crimson Courier | Undercity 56.2 92.2 | Varimathras
+accept A Husband's Revenge | Undercity 62.0 42.8 | Raleigh Andrean
+accept Hearts of the Pure | Undercity 84.8 14.8 | Godrick Farsan
+accept The Book of Ur | Undercity 53.7 54.5 | Keeper Bel'dugur
+accept The Star, the Hand and the Heart | Undercity 53.7 54.5 | Keeper Bel'dugur
+accept Test of Lore | Undercity 57.8 65.4 | Parqual Fintallas
+accept Final Passage | Undercity 57.8 65.4 | Parqual Fintallas
+accept Test of Lore | Undercity 57.8 65.4 | Parqual Fintallas
+accept Brutal Legguards | Undercity 62.1 39.1 | Velora Nitely
+accept Dragonmaw Shinbones | Undercity 62.1 39.1 | Velora Nitely
+accept Tome of the Cabal | Undercity 75.9 37.9 | Jorah Annison
+accept In Search of Menara Voidrender | Undercity 86.2 15.9 | Kaal Soulreaper
+accept Knowledge of the Orb of Orahil | Undercity 86.2 15.9 | Kaal Soulreaper
+accept Summon Felsteed | Undercity 86.2 15.9 | Kaal Soulreaper
+accept To Steal From Thieves | Undercity 63.8 49.4 | Genavie Callow
+accept The Crown of Will | Undercity 57.6 93.8 | Sharlindra
+accept Reclaimed Treasures | Undercity 62.3 48.6 | Patrick Garrett
+accept Bring the End | Undercity 74.0 33.3 | Andrew Brownell
+accept Errand for Apothecary Zinge | Undercity 58.6 54.7 | Alessandro Luca
+accept Gnome Engineering | Undercity 75.3 73.1 | Graham Van Talen
+accept Goblin Engineering | Undercity 75.3 73.1 | Graham Van Talen
+accept Lines of Communication | Undercity 73.1 32.8 | Oran Snakewrithe
+accept Oran's Gratitude | Undercity 73.1 32.8 | Oran Snakewrithe
+accept Assisting Arch Druid Runetotem | Undercity 67.7 37.9 | Innkeeper Norman
+accept Chicken Clucking for a Mint | Undercity 67.7 37.9 | Innkeeper Norman
+accept Tracing the Source | Undercity 67.7 37.9 | Innkeeper Norman
+accept A Call to Arms: The Plaguelands! | Undercity 63.9 44.1 | Harbinger Balthazad
+accept The New Frontier | Undercity 63.9 44.1 | Harbinger Balthazad
+accept The Jeremiah Blues | Undercity 69.8 43.2 | Royal Overseer Bauhaus
+accept Seeping Corruption | Undercity 48.7 71.4 | Chemist Cuely
+accept Testing for Corruption - Felwood | Undercity 47.8 73.5 | Testing Equipment
+accept Testing for Impurities - Un'Goro Crater | Undercity 47.7 73.6 | Testing Equipment
+accept A Sample of Slime... | Undercity 47.4 73.4 | Chemist Fuely
+accept Melding of Influences | Undercity 47.4 73.4 | Chemist Fuely
+accept ... and a Batch of Ooze | Undercity 47.4 73.4 | Chemist Fuely
+accept The Champion of the Banshee Queen | Undercity 58.0 91.8 | Lady Sylvanas Windrunner
+accept Gift Giving | Undercity 55.2 90.0 | Kwee Q. Peddlefeet
+accept The Horde Needs Your Help! | Undercity 62.6 47.7 | Senior Sergeant Grimsford
+accept One Commendation Signet | Undercity 61.9 45.3 | Officer Gothena
+accept Ten Commendation Signets | Undercity 61.9 45.3 | Officer Gothena
+accept Dangerous Love | Undercity 66.7 44.7 | Fenstad Argyle
+accept Fenstad's Hunch | Undercity 66.7 44.7 | Fenstad Argyle
+accept Tracing the Source | Undercity 66.7 44.7 | Fenstad Argyle
+accept Great-father Winter is Here! | Undercity 68.2 38.9 | Nardstrum Copperpinch
+accept Darkcore the Elder | Undercity 66.6 38.2 | Elder Darkcore
+accept A Thief's Reward | Undercity 66.5 37.8 | Festival Talespinner
+accept The Festival of Fire | Undercity 66.5 37.8 | Festival Talespinner
+accept The Lunar Festival | Undercity 66.0 37.5 | Lunar Festival Herald
+accept Lunar Fireworks | Undercity 65.6 36.0 | Lunar Festival Harbinger
+accept Valadar Starsong | Undercity 65.6 36.0 | Lunar Festival Harbinger
+accept A Donation of Mageweave | Undercity 71.7 29.2 | Ralston Farnsley
+accept A Donation of Runecloth | Undercity 71.7 29.2 | Ralston Farnsley
+accept A Donation of Silk | Undercity 71.7 29.2 | Ralston Farnsley
+accept A Donation of Wool | Undercity 71.7 29.2 | Ralston Farnsley
+accept Additional Runecloth | Undercity 71.7 29.2 | Ralston Farnsley
+accept The Source Revealed | Undercity 71.3 28.3 | Mara Rennick
+]==] },
+{ name = "Excavation Site quests 24-24 (Alliance)", faction = "A", text = [==[
+# Pickup route for Excavation Site (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Songblade Search | Redridge Mountains 25.8 46.4 | Dorin Songblade
+accept Lost in the Thicket Things | Wetlands 11.9 58.8 | Caitlin Grassman
+accept Highland Hides | Wetlands 8.6 55.7 | James Halloran
+# Not placed (no giver position known): Horrors in the Highland; Lost Relic Carry
+]==] },
+{ name = "City of Dalaran quests 24-24 (Alliance)", faction = "A", text = [==[
+# Pickup route for City of Dalaran (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Power Overwhelming | Stormwind City 48.7 87.6 | High Sorcerer Andromath
+accept A Green Sample | Stormwind City 31.5 62.6 | Shylamiir
+# Not placed (no giver position known): An Alarming Request; Heart of Disruption; Starving Arcane
+]==] },
+{ name = "City of Dalaran quests 24-24 (Horde)", faction = "H", text = [==[
+# Pickup route for City of Dalaran (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept The Grave Knight | Hillsbrad Foothills 62.6 20.6 | Melisara
+accept Source of Power | Undercity 46.6 74.1 | Doctor Martin Felben
+# Not placed (no giver position known): Heart of Disruption; Key to the City; Opportunistic Education
+]==] },
+{ name = "The Drowned City quests 30-34 (Alliance)", faction = "A", text = [==[
+# Pickup route for The Drowned City (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Magics of the Drowned City | Hillsbrad Foothills 50.6 57.1 | Loremaster Dibbs
+accept Take Two With Water | Hillsbrad Foothills 50.6 57.1 | Loremaster Dibbs
+accept Shady Saltseers | Stranglethorn Vale 26.9 77.2 | Krazek
+accept The Saltseer Captain | Stranglethorn Vale 26.9 77.2 | Krazek
+# Not placed (no giver position known): Ancient Gurubashi Secrets
+]==] },
+{ name = "The Drowned City quests 30-34 (Horde)", faction = "H", text = [==[
+# Pickup route for The Drowned City (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept The Only Good Brinescale... | Stranglethorn Vale 32.2 28.9 | Commander Aggro'gosh
+accept The Drowned City | Stranglethorn Vale 32.3 27.7 | Kin'weelay
+accept Shady Saltseers | Stranglethorn Vale 26.9 77.2 | Krazek
+accept The Saltseer Captain | Stranglethorn Vale 26.9 77.2 | Krazek
+# Not placed (no giver position known): Ancient Gurubashi Idol
+]==] },
+{ name = "Shaper's Terrace quests 55-55 (Alliance)", faction = "A", text = [==[
+# Pickup route for Shaper's Terrace (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Mapping the Way Forward | Ironforge 71.5 15.7 | Curator Thorius
+accept Panic at the Digsite | Ironforge 71.5 15.7 | Curator Thorius
+# Not placed (no giver position known): Digestible Research
+]==] },
+{ name = "Shaper's Terrace quests 55-55 (Horde)", faction = "H", text = [==[
+# Pickup route for Shaper's Terrace (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Essence of Seeping Slimes | Undercity 47.4 73.4 | Chemist Fuely
+accept The Dark Crystal | Undercity 48.8 69.3 | Master Apothecary Faranell
+# Not placed (no giver position known): Crystalline Elements
+]==] },
+{ name = "Ragefire Chasm quests 15-16 (Horde)", faction = "H", text = [==[
+# Pickup route for Ragefire Chasm (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Testing an Enemy's Strength | Thunder Bluff 70.1 29.5 | Rahauro
+accept Searching for the Lost Satchel | Thunder Bluff 70.1 29.5 | Rahauro
+accept Slaying the Beast | Orgrimmar 49.5 50.6 | Neeru Fireblade
+accept Hidden Enemies | Orgrimmar 31.7 37.8 | Thrall
+accept The Power to Destroy... | Undercity 56.2 92.2 | Varimathras
+]==] },
+{ name = "Wailing Caverns quests 17-18 (Alliance)", faction = "A", text = [==[
+# Pickup route for Wailing Caverns (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Deviate Hides | The Barrens 46.0 35.7 | Nalpak
+accept Smart Drinks | The Barrens 62.4 37.6 | Mebok Mizzyrix
+accept Trouble at the Docks | The Barrens 63.1 37.6 | Crane Operator Bigglefuzz
+# Not placed (no giver position known): Leaders of the Fang; The Glowing Shard; Serpentbloom
+]==] },
+{ name = "Wailing Caverns quests 17-22 (Horde)", faction = "H", text = [==[
+# Pickup route for Wailing Caverns (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Deviate Hides | The Barrens 46.0 35.7 | Nalpak
+accept Smart Drinks | The Barrens 62.4 37.6 | Mebok Mizzyrix
+accept Trouble at the Docks | The Barrens 63.1 37.6 | Crane Operator Bigglefuzz
+accept Serpentbloom | Thunder Bluff 22.8 20.9 | Apothecary Zamah
+accept Leaders of the Fang | Thunder Bluff 75.6 31.6 | Nara Wildmane
+# Not placed (no giver position known): The Glowing Shard
+]==] },
+{ name = "The Deadmines quests 17-20 (Alliance)", faction = "A", text = [==[
+# Pickup route for The Deadmines (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Red Silk Bandanas | Westfall 56.7 47.4 | Scout Riell
+accept The Defias Brotherhood | Westfall 56.3 47.5 | Gryan Stoutmantle
+accept Collecting Memories | Stormwind City 70.3 40.8 | Wilder Thistlenettle
+accept Underground Assault | Stormwind City 62.6 34.1 | Shoni the Shilent
+# Not placed (no giver position known): Oh Brother...
+]==] },
+{ name = "Shadowfang Keep quests 6-27 (Horde)", faction = "H", text = [==[
+# Pickup route for Shadowfang Keep (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Doom Weed | Tirisfal Glades 57.4 48.8 | Junior Apothecary Holland
+accept The Orb of Soran'ruk | The Barrens 49.3 57.2 | Doan Karhan
+accept Deathstalkers in Shadowfang | Silverpine Forest 43.4 40.9 | High Executor Hadrec
+accept Arugal Must Die | Silverpine Forest 44.2 39.8 | Dalar Dawnweaver
+accept The Book of Ur | Undercity 53.7 54.5 | Keeper Bel'dugur
+]==] },
+{ name = "Blackfathom Deeps quests 23-25 (Alliance)", faction = "A", text = [==[
+# Pickup route for Blackfathom Deeps (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Knowledge in the Deeps | Ironforge 50.8 5.6 | Gerrig Bonegrip
+accept Researching the Corruption | Darkshore 38.3 43.0 | Gershala Nightwhisper
+accept In Search of Thaelrid | Darnassus 55.4 25.0 | Dawnwatcher Shaedlass
+accept Twilight Falls | Darnassus 55.2 24.0 | Argent Guard Manados
+# Not placed (no giver position known): Allegiance to the Old Gods
+]==] },
+{ name = "The Stockade quests 25-26 (Alliance)", faction = "A", text = [==[
+# Pickup route for The Stockade (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept What Comes Around... | Redridge Mountains 21.2 46.6 | Guard Berton
+accept Crime and Punishment | Duskwood 71.9 47.8 | Councilman Millstipe
+accept The Color of Blood | Stormwind City 73.8 54.6 | Nikova Raskol
+accept Quell The Uprising | Stormwind City 51.5 69.4 | Warden Thelwater
+]==] },
+{ name = "Gnomeregan quests 26-35 (Alliance)", faction = "A", text = [==[
+# Pickup route for Gnomeregan (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Tinkmaster Overspark | Stormwind City 51.0 48.4 | Brother Sarno
+accept Save Techbot's Brain! | Ironforge 69.6 50.3 | Tinkmaster Overspark
+accept Data Rescue | Ironforge 69.8 48.1 | Master Mechanic Castpipe
+accept Essential Artificials | Ironforge 67.9 46.1 | Klockmort Spannerspan
+accept The Grand Betrayal | Ironforge 68.8 49.0 | High Tinker Mekkatorque
+# Not placed (no giver position known): Rig Wars
+]==] },
+{ name = "Razorfen Kraul quests 26-34 (Horde)", faction = "H", text = [==[
+# Pickup route for Razorfen Kraul (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Blueleaf Tubers | The Barrens 62.4 37.6 | Mebok Mizzyrix
+accept Going, Going, Guano! | Undercity 48.8 69.3 | Master Apothecary Faranell
+accept A Vengeful Fate | Thunder Bluff 36.0 59.9 | Auld Stonespire
+# Not placed (no giver position known): Willix the Importer; Mortality Wanes; Agamaggan's Charge
+]==] },
+{ name = "Scarlet Monastery quests 38-40 (Alliance)", faction = "A", text = [==[
+# Pickup route for Scarlet Monastery (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Mythology of the Titans | Ironforge 75.0 12.5 | Librarian Mae Paledust
+accept Down the Scarlet Path | Desolace 66.5 7.9 | Brother Anton
+accept Brother Anton | Stormwind City 52.6 43.2 | Brother Crowley
+accept In the Name of the Light | Hillsbrad Foothills 51.5 58.4 | Raleigh the Devout
+# Not placed (no giver position known): Compendium of the Fallen; Vorrel's Revenge
+]==] },
+{ name = "Uldaman quests 36-43 (Alliance)", faction = "A", text = [==[
+# Pickup route for Uldaman (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Power Stones | Badlands 42.4 52.9 | Rigglefuzz
+accept Solution to Doom | Badlands 51.4 76.9 | Theldurin the Lost
+accept The Lost Dwarves | Ironforge 74.6 11.7 | Prospector Stormpike
+accept Reclaimed Treasures | Ironforge 74.2 9.4 | Krom Stoutarm
+# Not placed (no giver position known): The Hidden Chamber
+]==] },
+{ name = "Uldaman quests 36-43 (Horde)", faction = "H", text = [==[
+# Pickup route for Uldaman (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Power Stones | Badlands 42.4 52.9 | Rigglefuzz
+accept Solution to Doom | Badlands 51.4 76.9 | Theldurin the Lost
+accept Reclaimed Treasures | Undercity 62.3 48.6 | Patrick Garrett
+# Not placed (no giver position known): The Lost Dwarves; The Hidden Chamber
+]==] },
+{ name = "Zul'Farrak quests 45-47 (Alliance)", faction = "A", text = [==[
+# Pickup route for Zul'Farrak (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Troll Temper | Tanaris 51.4 28.8 | Trenton Lighthammer
+accept Divino-matic Rod | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
+accept The Prophecy of Mosh'aru | Tanaris 67.0 22.4 | Yeh'kinya
+accept Tiara of the Deep | Dustwallow Marsh 46.1 57.1 | Tabetha
+accept Nekrum's Medallion | Blasted Lands 66.9 19.5 | Thadius Grimshade
+]==] },
+{ name = "Zul'Farrak quests 45-47 (Horde)", faction = "H", text = [==[
+# Pickup route for Zul'Farrak (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Troll Temper | Tanaris 51.4 28.8 | Trenton Lighthammer
+accept Divino-matic Rod | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
+accept The Prophecy of Mosh'aru | Tanaris 67.0 22.4 | Yeh'kinya
+accept Tiara of the Deep | Dustwallow Marsh 46.1 57.1 | Tabetha
+# Not placed (no giver position known): Nekrum's Medallion
+]==] },
+{ name = "Maraudon quests 42-51 (Alliance)", faction = "A", text = [==[
+# Pickup route for Maraudon (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Shadowshard Fragments | Dustwallow Marsh 66.4 49.3 | Archmage Tervosh
+accept Vyletongue Corruption | Desolace 68.5 8.9 | Talendria
+accept The Pariah's Instructions | Desolace 50.4 86.6 | Centaur Pariah
+accept Corruption of Earth and Seed | Desolace 63.8 10.7 | Keeper Marandis
+# Not placed (no giver position known): Seed of Life
+]==] },
+{ name = "Maraudon quests 42-51 (Horde)", faction = "H", text = [==[
+# Pickup route for Maraudon (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Shadowshard Fragments | Orgrimmar 39.2 86.3 | Uthel'nay
+accept Vyletongue Corruption | Desolace 23.2 70.3 | Vark Battlescar
+accept The Pariah's Instructions | Desolace 50.4 86.6 | Centaur Pariah
+accept Corruption of Earth and Seed | Desolace 26.9 77.7 | Selendra
+# Not placed (no giver position known): Seed of Life
+]==] },
+{ name = "The Temple of Atal'Hakkar quests 47-53 (Alliance)", faction = "A", text = [==[
+# Pickup route for The Temple of Atal'Hakkar (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept The Prophecy of Mosh'aru | Tanaris 67.0 22.4 | Yeh'kinya
+accept The God Hakkar | Tanaris 67.0 22.4 | Yeh'kinya
+accept Into the Depths | Tanaris 52.7 45.9 | Marvon Rivetseeker
+accept Haze of Evil | Feralas 45.1 25.6 | Gregan Brewspewer
+accept Jammal'an the Prophet | The Hinterlands 33.8 75.2 | Atal'ai Exile
+]==] },
+{ name = "The Temple of Atal'Hakkar quests 47-53 (Horde)", faction = "H", text = [==[
+# Pickup route for The Temple of Atal'Hakkar (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept The Prophecy of Mosh'aru | Tanaris 67.0 22.4 | Yeh'kinya
+accept The God Hakkar | Tanaris 67.0 22.4 | Yeh'kinya
+accept Into the Depths | Tanaris 52.7 45.9 | Marvon Rivetseeker
+accept Jammal'an the Prophet | The Hinterlands 33.8 75.2 | Atal'ai Exile
+# Not placed (no giver position known): Haze of Evil
+]==] },
+{ name = "Scholomance quests 60-60 (Alliance)", faction = "A", text = [==[
+# Pickup route for Scholomance (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Doctor Theolen Krastinov, the Butcher | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
+accept Kirtonos the Herald | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
+accept Barov Family Fortune | Western Plaguelands 43.4 83.7 | Weldon Barov
+accept Dawn's Gambit | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
+# Not placed (no giver position known): Viewing Room
+]==] },
+{ name = "Scholomance quests 60-60 (Horde)", faction = "H", text = [==[
+# Pickup route for Scholomance (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Barov Family Fortune | Tirisfal Glades 83.1 71.6 | Alexi Barov
+accept Doctor Theolen Krastinov, the Butcher | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
+accept Kirtonos the Herald | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
+accept Dawn's Gambit | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
+# Not placed (no giver position known): Viewing Room
+]==] },
+{ name = "Stratholme quests 60-60 (Alliance)", faction = "A", text = [==[
+# Pickup route for Stratholme (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Of Love and Family | Western Plaguelands 65.8 75.4 | Artist Renfray
+accept Dead Man's Plea | Eastern Plaguelands 26.1 11.3 | Anthion Harmon
+accept The Restless Souls | Eastern Plaguelands 11.4 26.6 | Egan
+accept Houses of the Holy | Eastern Plaguelands 71.9 48.3 | Leonid Barthalomew the Revered
+accept The Archivist | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
+]==] },
+{ name = "Stratholme quests 60-60 (Horde)", faction = "H", text = [==[
+# Pickup route for Stratholme (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Of Love and Family | Western Plaguelands 65.8 75.4 | Artist Renfray
+accept Dead Man's Plea | Eastern Plaguelands 26.1 11.3 | Anthion Harmon
+accept The Restless Souls | Eastern Plaguelands 11.4 26.6 | Egan
+accept Houses of the Holy | Eastern Plaguelands 71.9 48.3 | Leonid Barthalomew the Revered
+accept The Archivist | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
+]==] },
+{ name = "Upper Blackrock Spire quests 54-60 (Alliance)", faction = "A", text = [==[
+# Pickup route for Upper Blackrock Spire (Alliance). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Dragonkin Menace | Burning Steppes 85.8 69.0 | Helendis Riverhorn
+accept General Drakkisath's Demise | Burning Steppes 84.7 69.0 | Marshal Maxwell
+# Not placed (no giver position known): Warlord's Command; Seal of Ascension
+]==] },
+{ name = "Upper Blackrock Spire quests 60-60 (Horde)", faction = "H", text = [==[
+# Pickup route for Upper Blackrock Spire (Horde). Where to pick up each quest.
+# The dungeon steps themselves are not included: do the quests and turn them in as usual.
+# Giver data: QuestieDB (GPL v3) and community guides. Unverified.
+accept Warlord's Command | Badlands 5.8 47.5 | Warlord Goretooth
+accept For The Horde! | Orgrimmar 31.7 37.8 | Thrall
+# Not placed (no giver position known): General Drakkisath's Demise; Seal of Ascension; Dragonkin Menace
+]==] },
 }

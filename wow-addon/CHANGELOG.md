@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.35-beta
+- Pickup routes for the capital cities (Stormwind, Orgrimmar, Ironforge, Thunder Bluff, Darnassus, Undercity) and for dungeons: where to pick up each dungeon's quests, ordered by zone and level. Quests whose giver position is unknown are listed at the end of the route.
+
 ## 0.9.34-beta
 - Pickup routes for every zone, both factions (74 routes, about 4,000 quest pickups) in the Guides window, built from the built-in quest data in level order. The Guides window now has pages (Prev / Next). City and dungeon quests are not part of the zone routes.
 
