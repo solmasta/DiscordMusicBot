@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.12-beta
+- Windows are now solid (no see-through text from behind).
+- Only one side window (area picker, Go to, Guides, Dungeons, Settings) is open at a time, and it opens beside the guide instead of on top of it. Drag a window and it stays where you put it.
+
 ## 0.9.11-beta
 - Added /fq suggest [on|off] to switch pickup suggestions on or off; turning the Settings checkbox on or off now rebuilds your route.
 

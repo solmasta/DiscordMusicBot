@@ -1739,6 +1739,13 @@ if opt.SetBackdrop then
         insets = { left = 11, right = 12, top = 12, bottom = 11 },
     })
 end
+do
+    local solid = opt:CreateTexture(nil, "BACKGROUND", nil, -8)
+    solid:SetColorTexture(0.08, 0.07, 0.05, 1)
+    solid:SetPoint("TOPLEFT", 8, -8)
+    solid:SetPoint("BOTTOMRIGHT", -8, 8)
+    opt:SetToplevel(true)
+end
 opt:Hide()
 table.insert(UISpecialFrames, "ForeverQuestingOptions")
 
@@ -1965,8 +1972,14 @@ function makePanel(name, w, h)
             edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
             edgeSize = 14, insets = { left = 4, right = 4, top = 4, bottom = 4 },
         })
-        f:SetBackdropColor(0.05, 0.05, 0.1, 0.92)
+        f:SetBackdropColor(0.05, 0.05, 0.1, 1)
     end
+    -- solid fill so nothing behind the window shows through
+    local solid = f:CreateTexture(nil, "BACKGROUND", nil, -8)
+    solid:SetColorTexture(0.05, 0.05, 0.1, 1)
+    solid:SetPoint("TOPLEFT", 3, -3)
+    solid:SetPoint("BOTTOMRIGHT", -3, 3)
+    f:SetToplevel(true)
     local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
     close:SetPoint("TOPRIGHT", -2, -2)
     f:Hide()
@@ -3697,6 +3710,39 @@ do
 end
 
 end
+-- Windows: only one side window is open at a time, and it opens beside the guide instead of
+-- on top of it (or of another window).
+do
+    local names = { "ForeverQuestingPicker", "ForeverQuestingWaypoints", "ForeverQuestingGuides",
+                    "ForeverQuestingDungeons", "ForeverQuestingOptions" }
+    local function place(f)
+        local g = _G["ForeverQuestingGuide"]
+        if f.fqMoved or not g then return end
+        f:ClearAllPoints()
+        local gr, sw = g:GetRight(), (UIParent:GetWidth() or 1024)
+        if gr and gr + (f:GetWidth() * (f:GetScale() or 1)) + 10 < sw then
+            f:SetPoint("TOPLEFT", g, "TOPRIGHT", 8, 0)
+        elseif g:GetLeft() and g:GetLeft() - f:GetWidth() - 10 > 0 then
+            f:SetPoint("TOPRIGHT", g, "TOPLEFT", -8, 0)
+        else
+            f:SetPoint("CENTER")
+        end
+    end
+    for _, n in ipairs(names) do
+        local f = _G[n]
+        if f then
+            f:HookScript("OnDragStop", function(self) self.fqMoved = true end)
+            f:HookScript("OnShow", function(self)
+                for _, o in ipairs(names) do
+                    local of = _G[o]
+                    if of and of ~= self and of:IsShown() then of:Hide() end
+                end
+                place(self)
+            end)
+        end
+    end
+end
+
 ---------------------------------------------------------------------------
 -- Init / events
 ---------------------------------------------------------------------------
