@@ -40,27 +40,6 @@
 | **Fire Mage** | Pyroblast pre-cast, Scorch to 5, Fire Blast, Fireball x2 into Pyroblast. | Flamestrike at the pointer once, Blast Wave, then Arcane Explosion. |
 | **Frost Mage** | Ice Barrier, Frostbolt x5 into Cone of Cold at 5 Winter's Chill. | Ice Barrier, Cone of Cold, Blizzard at the pointer. |
 | **Shadow Priest** | Mind Blast pre-cast, SW: Pain, Devouring Plague, Mind Blast, SW: Death, Vampiric Embrace, Mind Flay. | SW: Pain on every target you Tab to, Devouring Plague, Mind Blast, SW: Death, Mind Flay. |
-| Rotation | Press speed |
-|---|---|
-| Feral Cat - Single Target | Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts. |
-| Feral Cat - AoE | Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts. |
-| Bear Tank - Single Target, Bear Tank - AoE, Combat - Single Target, Combat - AoE, Assassination - Single Target, Assassination - AoE, Protection - Single Target, Protection - AoE | Tap fast, about every 0.25 to 0.5 seconds. Extra presses are ignored: the loop only moves on when a spell actually casts. |
-| Balance - Single Target | Tap steadily, about every 0.25 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell. |
-| Balance - AoE | Press once per Hurricane. Pressing again while it channels does nothing. |
-| Marksmanship - Single Target, Beast Mastery - Single Target | Tap steadily, about every 0.25 to 0.5 seconds. Aimed Shot has a cast time; presses during it are ignored. |
-| Marksmanship - AoE, Beast Mastery - AoE, Survival - AoE | Tap steadily, about every 0.5 seconds. While Volley channels, presses do nothing, so it always runs its full duration. |
-| Survival - Single Target | Tap fast, about every 0.25 to 0.5 seconds. Raptor Strike waits for your next swing, so extra presses are harmless. |
-| Arms - Single Target, Arms - AoE, Fury - Single Target, Fury - AoE, Retribution - Single Target, Retribution - AoE, Shockadin - Single Target, Shockadin - AoE | Tap fast, about every 0.25 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing. |
-| Paladin Tank - Single Target, Paladin Tank - AoE, Enhancement - Single Target, Enhancement - AoE | Tap steadily, about every 0.3 to 0.5 seconds. Abilities on cooldown are skipped, so extra presses cost nothing. |
-| Affliction - Single Target | Tap steadily, about every 0.5 seconds. While Wrack channels a press does nothing unless a DoT is due, which is when the guide says to stop Wrack. |
-| Affliction - AoE, Demonology - AoE | Once per Hellfire. Pressing again while it channels does nothing. |
-| Demonology - Single Target, Destruction - Single Target | Tap steadily, about every 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell. |
-| Destruction - AoE | Once for Havoc, then once per Hellfire. Pressing again while it channels does nothing. |
-| Arcane - Single Target, Fire - Single Target, Fire - AoE, Frost - Single Target | Tap steadily, about every 0.3 to 0.5 seconds. Presses during a cast are ignored; one near the end of a cast queues the next spell. |
-| Arcane - AoE | Tap steadily, about every 0.3 to 0.5 seconds. Arcane Explosion is instant, so it casts on every global cooldown. |
-| Frost - AoE | Tap steadily, about every 0.3 to 0.5 seconds. Presses while Blizzard channels do nothing. |
-| Shadow - Single Target, Shadow - AoE | Tap steadily, about every 0.3 to 0.5 seconds. Presses while Mind Flay channels do nothing (it is never cut short); one near the end of a cast queues the next spell. |
-| Your own multi-step rotations | About once per global cooldown (1 to 1.5 seconds): each press runs the next step even if nothing casts, unless your steps are built for spamming. |
 
 ## How to use
 
