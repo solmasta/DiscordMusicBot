@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.21-beta
+- The dungeon map works in classic dungeons too, with boss lists for them (Wailing Caverns through Dire Maul East).
+- Mark boss now marks the boss you have targeted; with nothing targeted it takes the next unmarked boss on the list.
+
 ## 0.9.20-beta
 - Boss lists for the Krol'dok Stronghold and Alcaz Prison maps (Mark next boss).
 

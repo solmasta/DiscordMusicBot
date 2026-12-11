@@ -4118,13 +4118,34 @@ do
 
     local markBtn = mkButton(panel, "Mark this spot", 126)
     markBtn:SetPoint("TOPLEFT", 14, -440)
-    local bossBtn = mkButton(panel, "Mark next boss", 126)
+    local bossBtn = mkButton(panel, "Mark boss", 126)
     bossBtn:SetPoint("LEFT", markBtn, "RIGHT", 8, 0)
     local clearBtn = mkButton(panel, "Clear this map", 126)
     clearBtn:SetPoint("LEFT", bossBtn, "RIGHT", 8, 0)
     -- Boss names are public; their positions are not, so you mark each one when you reach it.
     local BOSSES = {
         ["lordaeron"] = { "Witherfang", "The Butcher", "The Abandoned", "Rath'mael", "Bjork", "Viktor the Vile", "Lordaeron Captain" },
+        -- classic dungeons (names read from the community dungeon atlas screenshots)
+        ["wailing"] = { "Lord Pythas", "Skum", "Lord Serpentis", "Deviate Faerie Dragon", "Verdan the Everliving", "Lady Anacondra", "Mutanus the Devourer", "Kresh", "Lord Cobrahn" },
+        ["deadmines"] = { "Captain Greenskin", "Cookie", "Edwin VanCleef", "Mr. Smite", "Gilnid", "Miner Johnson", "Rhahk'Zor", "Sneed's Shredder" },
+        ["shadowfang"] = { "Archmage Arugal", "Deathsworn Captain", "Fenrus the Devourer", "Odo the Blindwatcher", "Rethilgore", "Wolf Master Nandos", "Commander Springvale", "Razorclaw the Butcher", "Baron Silverlaine" },
+        ["stockade"] = { "Bazil Thredd", "Hamhock", "Kam Deepfury", "Targorr the Dread", "Bruegal Ironknuckle", "Dextren Ward" },
+        ["blackfathom"] = { "Aku'mai", "Twilight Lord Kelris", "Old Serra'kis", "Lorgus Jett", "Gelihast", "Baron Aquanis", "Ghamoo-ra", "Lady Sarevess" },
+        ["gnomeregan"] = { "Grubbis", "Viscous Fallout", "Crowd Pummeler 9-60", "Electrocutioner 6000", "Mekgineer Thermaplugg", "Dark Iron Ambassador" },
+        ["kraul"] = { "Death Speaker Jargba", "Aggem Thorncurse", "Roogug", "Overlord Ramtusk", "Razorfen Spearhide", "Earthcaller Halmgar", "Charlga Razorflank", "Blind Hunter", "Agathelos the Raging" },
+        ["razorfen downs"] = { "Mordresh Fire Eye", "Tuten'kash", "Plaguemaw the Rotting", "Ragglesnout", "Amnennar the Coldbringer", "Glutton" },
+        ["graveyard"] = { "Interrogator Vishas", "Ironspine", "Azshir the Sleepless", "Bloodmage Thalnos", "Fallen Champion" },
+        ["library"] = { "Arcanist Doan", "Houndmaster Loksey" },
+        ["armory"] = { "Herod" },
+        ["cathedral"] = { "High Inquisitor Fairbanks", "Scarlet Commander Mograine" },
+        ["uldaman"] = { "Revelosh", "The Lost Dwarves", "Ironaya", "Obsidian Sentinel", "Ancient Stone Keeper", "Galgann Firehammer", "Grimlok", "Archaedas" },
+        ["zul'farrak"] = { "Antu'sul", "Theka the Martyr", "Zerillis", "Witch Doctor Zum'rah", "Sandarr Dunereaver", "Chief Ukorz Sandscalp", "Shadowpriest Sezz'ziz", "Gahz'rilla", "Nekrum Gutchewer", "Sergeant Bly", "Hydromancer Velratha", "Dustwraith" },
+        ["maraudon"] = { "Noxxion", "Razorlash", "Meshlok the Harvester", "Celebras the Cursed", "Lord Vyletongue", "Landslide", "Tinkerer Gizlock", "Rotgrip", "Princess Theradras" },
+        ["sunken temple"] = { "Atal'alarion", "Weaver", "Dreamscythe", "Jammal'an the Prophet", "Morphaz", "Hazzas", "Shade of Eranikus", "Avatar of Hakkar" },
+        ["blackrock depths"] = { "High Interrogator Gerstahn", "Lord Roccor", "Houndmaster Grebmar", "Pyromancer Loregrain", "Warder Stilgiss & Verek", "Ribbly Screwspigot", "Plugger Spazzring", "Fineous Darkvire", "Phalanx", "Lord Incendius", "Panzor the Invincible", "Golem Lord Argelmach", "Hurley Blackbreath", "Bael'Gar", "General Angerforge", "The Seven", "Ambassador Flamelash", "Magmus", "Princess Moira Bronzebeard", "Emperor Dagran Thaurissan" },
+        ["lower blackrock"] = { "Highlord Omokk", "Spirestone Butcher", "Spirestone Battle Lord", "Spirestone Lord Magus", "Shadow Hunter Vosh'gajin", "War Master Voone", "Mor Grayhoof", "Bijou", "Mother Smolderweb", "Urok Doomhowl", "Quartermaster Zigris", "Halycon", "Gizrul the Slavener", "Ghok Bashguud", "Overlord Wyrmthalak", "Crystal Fang", "Bannok Grimaxe" },
+        ["upper blackrock"] = { "Pyroguard Emberseer", "Solakar Flamewreath", "Jed Runewatcher", "Goraluk Anvilcrack", "Warchief Rend Blackhand", "The Beast", "General Drakkisath", "Lord Valthalak" },
+        ["dire maul"] = { "Pusillin", "Zevrim Thornhoof", "Lethtendris", "Hydrospawn", "Alzzin the Wildshaper", "Old Ironbark" },
         ["krol"] = { "Slavecrusher Grox", "Nar'gurk", "Zallan Moonshadow", "Twilight Commander Zarmok", "Handler Ashka", "Bossman Tool", "Tunk", "Overseer Mugg" },
         ["alcaz"] = { "The Questioner", "Overseer Wrex", "Katerina the Cleaner", "Tidemistress Ca'zass", "Commander Folkar", "Blazeroar" },
         ["drowned"] = { "Zul'Alai", "Captain Dreadrise", "Pyromancer Braxton", "Gill", "Primeval Elemental", "Var'Taka", "Deathless Guardians", "Min'loth the Serpent" },
@@ -4151,6 +4172,15 @@ do
         if not list then say("I don't have a boss list for " .. (m.name or "this dungeon") .. ". Use Mark this spot and name it with /fq pin <name>.") return end
         local have = {}
         for _, p in ipairs(m.pins) do if p.kind == "boss" then have[p.label] = true end end
+        -- if you are targeting one of the bosses, mark that one
+        local tn = UnitName and UnitName("target")
+        if tn then
+            for _, name in ipairs(list) do
+                if not have[name] and (name:lower() == tn:lower() or name:lower():find(tn:lower(), 1, true)) then
+                    addPin(name, "boss") return
+                end
+            end
+        end
         for _, name in ipairs(list) do
             if not have[name] then addPin(name, "boss") return end
         end
