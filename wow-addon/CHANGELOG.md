@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.10-beta
+- QUESTright now works only from quests you pick up and what is in your quest log. Suggesting new pickups for a chosen zone or dungeon is off by default (new setting to turn it on).
+- Clearer welcome and empty-route text explaining this.
+
 ## 0.9.9-beta
 - Removed the Outland and Northrend leveling paths and their zones; WoW Forever only needs 1-60 (plus Mount Hyjal).
 

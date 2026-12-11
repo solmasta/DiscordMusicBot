@@ -1278,8 +1278,9 @@ local function effectiveStops()
     for _, w in ipairs(db.stops) do out[#out + 1] = w end
     -- New pickups are suggested only for a zone the player chose. Otherwise the route is
     -- built from the quest log alone, ordered from where the player stands.
+    -- QUESTright works from quests YOU pick up. Suggesting new ones is off unless switched on.
     local area, chosen = FQ_PlanArea()
-    if area and chosen then
+    if area and chosen and db.suggestPickups == true then
         local lvl = planLevel()
         local ent = chosen and areaEntrance()
         -- Only send you to the area's hub when you're not in the area yet. Inside a big zone
@@ -1312,7 +1313,7 @@ local function effectiveStops()
             out[#out + 1] = { map = c.pt.map, x = c.pt.x, y = c.pt.y, stage = 1, key = c.title, title = c.title, npc = c.npc, level = c.level }
         end
     end
-    local dg = db.dungeon and FQ_FindDungeon and FQ_FindDungeon(db.dungeon)
+    local dg = db.suggestPickups == true and db.dungeon and FQ_FindDungeon and FQ_FindDungeon(db.dungeon)
     if dg then
         local pm, ppos = playerWorldPos()
         local me = pm and { map = pm, x = ppos.x, y = ppos.y }
@@ -1846,6 +1847,8 @@ optCheck("Steer round water and mountains along ground I have travelled", functi
 optCheck("Plan flights for long trips", function() return db.flightPlans ~= false end, function(v) db.flightPlans = v end)
 optCheck("Add stops from learned quest data", function() return db.autoStops ~= false end, function(v) db.autoStops = v end)
 optSlider("Nearby-stop hint radius", 50, 400, 10, function() return db.nearby or NEARBY_YARDS end, function(v) db.nearby = v end, yd)
+optCheck("Also suggest NEW quests to pick up in my chosen area/dungeon (off: only your quest log)", function() return db.suggestPickups == true end,
+    function(v) db.suggestPickups = v and true or nil end)
 optCheck("Also suggest quests 2-4 levels above me (shown with a warning)", function() return db.allowHigh == true end,
     function(v) db.allowHigh = v end)
 optCheck("Plan for my real level", function() return db.planLevel == nil end,
@@ -2118,7 +2121,7 @@ function guideUpdate()
     if not step then
         if not db.area then
             local gs = FQ_GuideStatus and FQ_GuideStatus()
-            guide.emptyText:SetText((gs and (gs .. "\n\n") or "") .. "Welcome! I'll order the quests in your log starting from where you are standing. To get new quests suggested, pick a zone (Choose where to quest). Guides are under Guides.")
+            guide.emptyText:SetText((gs and (gs .. "\n\n") or "") .. "How it works: pick up quests the way you normally do. I only use the quests you have picked up and what is in your quest log, and put them in the best order (objectives, then turn-ins) from where you stand.")
             setupEmpty(guide.empty1, "Plan my quest log", function()
                 local ok, info = FQ_Replan(true)
                 if not ok then say(info) end
@@ -2127,7 +2130,7 @@ function guideUpdate()
         else
             local ent = areaEntrance()
             local gs = FQ_GuideStatus and FQ_GuideStatus()
-            guide.emptyText:SetText((gs and (gs .. "\n\n") or "") .. "Ready in |cff66ccff" .. db.area .. "|r.\n\nAccept a few quests from nearby NPCs, then build your route and I'll plan the best order.")
+            guide.emptyText:SetText((gs and (gs .. "\n\n") or "") .. "Area: |cff66ccff" .. db.area .. "|r.\n\nPick up quests from the NPCs there. Once they are in your quest log, build your route and I'll plan the best order. I only use quests you have picked up.")
             setupEmpty(guide.empty1, "Build my route", function()
                 local ok, info = FQ_Replan(true)
                 if not ok then say(info) end

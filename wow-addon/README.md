@@ -7,7 +7,7 @@ Open it with the minimap button or `/fq`.
 ## What it does
 - **Arrow + step-by-step guide.** A rotating arrow and plain-language steps: where to go, what to do, when to turn in, what's next. One guide panel.
 - **Quest order from your log and your location.** Pickups next to you first, then objectives and turn-ins in the shortest order. Quests more than 1 level above you are not suggested (and flagged in your log).
-- **Choose an area (optional).** Pick a zone for your level and it also suggests nearby pickups. Zones only change when you pick them; leveling-path guides suggest the next zone instead of switching (optional auto-switch in Settings).
+- **Choose an area (optional).** Pick a zone for your level to get its quest-hub waypoint. QUESTright only plans quests you have picked up; suggesting new pickups is an optional setting (off by default). Zones only change when you pick them; leveling-path guides suggest the next zone instead of switching (optional auto-switch in Settings).
 - **Learns as you play.** Remembers quest givers, turn-ins and objective spots from your quest log, per objective.
 - **Go to anywhere.** `/way x y`, map pins, tracked quests, saved waypoints and flight paths.
 - **Flight plans.** Uses flight paths you have discovered and the connections you've seen at flight masters (open each master once).
