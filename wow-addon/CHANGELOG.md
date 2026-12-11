@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.28-beta
+- Boss-order route on the dungeon map: lines join the bosses you have marked in the suggested order, and a line under the map says which boss is next. /fq dmap route lists the full order.
+
 ## 0.9.27-beta
 - Dungeon quest lists that are not fully confirmed now say so at the top ("Unverified" or "Partly verified").
 

@@ -4197,6 +4197,11 @@ do
     me:SetTexture("Interface\\Minimap\\ROTATING-MINIMAPARROW")
     me:SetSize(22, 22)
     me:Hide()
+    panel:SetHeight(510)
+    local routeText = mkText(panel, "GameFontHighlightSmall", 410)
+    routeText:SetPoint("TOPLEFT", 14, -470)
+    routeText:SetMaxLines(2)
+    local routeFn, lineTex = nil, {}
     local viewing   -- the map table being shown
     local live      -- true when it is the dungeon you are standing in
 
@@ -4336,6 +4341,7 @@ do
             pinLbl[j]:SetText(p.label or ""); pinLbl[j]:Show()
         end
         for j = #m.pins + 1, #pinTex do pinTex[j]:Hide(); pinLbl[j]:Hide() end
+        if routeFn then routeFn(m, px) end
         placeMe()
         status:SetText(string.format("%s%d areas explored. |cff55ff55green|r entrance, |cffff8026orange|r boss, |cffbf66f2purple|r quest, |cffffd100yellow|r your marks. The map fills in as you walk.",
             live and "You are the arrow.  " or "Saved map (you are not inside).  ", m.n))
@@ -4410,6 +4416,41 @@ do
     local function bossList(m)
         local n = (m.name or ""):lower()
         for k, list in pairs(BOSSES) do if n:find(k, 1, true) then return list end end
+    end
+    -- Boss-order route: the suggested order is the boss list order. Lines join the bosses you
+    -- have marked, in that order; the text says which one is next.
+    routeFn = function(m, px)
+        for _, t in ipairs(lineTex) do t:Hide() end
+        local list = bossList(m)
+        if not list then routeText:SetText("") return end
+        local idx, have = {}, {}
+        for i, n in ipairs(list) do idx[n] = i end
+        local marked = {}
+        for _, p in ipairs(m.pins) do
+            if p.kind == "boss" and idx[p.label] then have[p.label] = true; marked[#marked + 1] = { i = idx[p.label], p = p } end
+        end
+        table.sort(marked, function(a, b) return a.i < b.i end)
+        for k = 1, #marked - 1 do
+            local ax, ay = px(toGrid(marked[k].p.a, marked[k].p.b))
+            local bx, by = px(toGrid(marked[k + 1].p.a, marked[k + 1].p.b))
+            local t = lineTex[k]
+            if not t then
+                t = canvas:CreateTexture(nil, "ARTWORK", nil, 2)
+                t:SetTexture("Interface\\Buttons\\WHITE8X8")
+                t:SetVertexColor(1, 0.5, 0.15, 0.7)
+                lineTex[k] = t
+            end
+            local dx, dy = bx - ax, by - ay
+            t:ClearAllPoints()
+            t:SetPoint("CENTER", canvas, "TOPLEFT", (ax + bx) / 2, (ay + by) / 2)
+            t:SetSize(math.max(math.sqrt(dx * dx + dy * dy), 1), 2)
+            if t.SetRotation then t:SetRotation(math.atan2(dy, dx)) end
+            t:Show()
+        end
+        local nextName
+        for _, n in ipairs(list) do if not have[n] then nextName = n break end end
+        routeText:SetText(string.format("Boss route: %d of %d marked. %s  (/fq dmap route lists the order)",
+            #marked, #list, nextName and ("Next on the list: |cffff8026" .. nextName .. "|r.") or "All bosses marked."))
     end
     local function addPin(label, kind)
         local m, a, b = instNow()
@@ -4503,6 +4544,17 @@ do
     end)
 
     function handlers.dmap(arg)
+        if (arg or ""):match("^route") then
+            local m = instNow() or viewing
+            local list = m and bossList(m)
+            if not list then say("No boss route for this dungeon yet. Go inside one that has a boss list.") return end
+            local have = {}
+            for _, p in ipairs(m.pins) do if p.kind == "boss" then have[p.label] = true end end
+            local out = {}
+            for i, n in ipairs(list) do out[#out + 1] = string.format("%d %s%s", i, n, have[n] and " (done)" or "") end
+            say((m.name or "Dungeon") .. " boss order: " .. table.concat(out, ", "))
+            return
+        end
         local sub, val = (arg or ""):match("^shape%s*(%S*)%s*(%S*)")
         if sub then
             local cfg = shapeCfg()
