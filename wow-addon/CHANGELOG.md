@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.17-beta
+- Dungeon map pins: Mark next boss (Ruins of Lordaeron and Hall of Thanes boss lists, orange), quest pins added automatically where you accept or hand in a quest inside the dungeon (purple), plus your own marks (yellow).
+
 ## 0.9.16-beta
 - QUESTright's own dungeon maps: inside a dungeon it draws the ground you explore (fog-of-war style) and shows you on it as an arrow. Open with the Map button in Dungeons or /fq dmap. The entrance is marked automatically; mark your own spots with the Mark this spot button or /fq pin <name>.
 - Maps are saved and can be reopened from the Map button later.

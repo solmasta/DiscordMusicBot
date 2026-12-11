@@ -4077,7 +4077,11 @@ do
             end
             local gx, gy = toGrid(p.a, p.b)
             local x, y = px(gx, gy)
-            t:SetVertexColor(p.entrance and 0.3 or 1, p.entrance and 1 or 0.8, p.entrance and 0.4 or 0.2, 1)
+            local r, g, bl = 1, 0.8, 0.2                      -- your own marks: yellow
+            if p.entrance then r, g, bl = 0.3, 1, 0.4        -- entrance: green
+            elseif p.kind == "boss" then r, g, bl = 1, 0.5, 0.15   -- boss: orange
+            elseif p.kind == "quest" then r, g, bl = 0.75, 0.4, 0.95 end -- quest: purple
+            t:SetVertexColor(r, g, bl, 1)
             t:SetSize(9, 9)
             t:ClearAllPoints(); t:SetPoint("CENTER", canvas, "TOPLEFT", x, y); t:Show()
             pinLbl[j]:ClearAllPoints(); pinLbl[j]:SetPoint("LEFT", t, "RIGHT", 3, 0)
@@ -4085,7 +4089,7 @@ do
         end
         for j = #m.pins + 1, #pinTex do pinTex[j]:Hide(); pinLbl[j]:Hide() end
         placeMe()
-        status:SetText(string.format("%s%d areas explored. |cffffd100Yellow|r = your marks, |cff55ff55green|r = entrance. The map fills in as you walk.",
+        status:SetText(string.format("%s%d areas explored. |cff55ff55green|r entrance, |cffff8026orange|r boss, |cffbf66f2purple|r quest, |cffffd100yellow|r your marks. The map fills in as you walk.",
             live and "You are the arrow.  " or "Saved map (you are not inside).  ", m.n))
     end
 
@@ -4112,18 +4116,53 @@ do
         return false
     end
 
-    local markBtn = mkButton(panel, "Mark this spot", 120)
+    local markBtn = mkButton(panel, "Mark this spot", 126)
     markBtn:SetPoint("TOPLEFT", 14, -440)
-    local clearBtn = mkButton(panel, "Clear this map", 120)
-    clearBtn:SetPoint("LEFT", markBtn, "RIGHT", 8, 0)
-    local function addPin(label)
+    local bossBtn = mkButton(panel, "Mark next boss", 126)
+    bossBtn:SetPoint("LEFT", markBtn, "RIGHT", 8, 0)
+    local clearBtn = mkButton(panel, "Clear this map", 126)
+    clearBtn:SetPoint("LEFT", bossBtn, "RIGHT", 8, 0)
+    -- Boss names are public; their positions are not, so you mark each one when you reach it.
+    local BOSSES = {
+        ["lordaeron"] = { "Witherfang", "The Butcher", "The Abandoned", "Rath'mael", "Bjork", "Viktor the Vile", "Lordaeron Captain" },
+        ["hall of thanes"] = { "Durgen Dirgehammer", "Plunder", "Faldrim Anvilmar", "Infumus" },
+    }
+    local function bossList(m)
+        local n = (m.name or ""):lower()
+        for k, list in pairs(BOSSES) do if n:find(k, 1, true) then return list end end
+    end
+    local function addPin(label, kind)
         local m, a, b = instNow()
         if not m then say("Walk into the dungeon first: marks go on its map.") return end
-        m.pins[#m.pins + 1] = { a = a, b = b, label = (label and label ~= "") and label or ("Spot " .. (#m.pins + 1)) }
+        m.pins[#m.pins + 1] = { a = a, b = b, kind = kind, label = (label and label ~= "") and label or ("Spot " .. (#m.pins + 1)) }
         say("Marked: " .. m.pins[#m.pins].label)
         if panel:IsShown() then render() end
     end
     markBtn:SetScript("OnClick", function() addPin() end)
+    bossBtn:SetScript("OnClick", function()
+        local m = instNow()
+        if not m then say("Walk into the dungeon first.") return end
+        local list = bossList(m)
+        if not list then say("I don't have a boss list for " .. (m.name or "this dungeon") .. ". Use Mark this spot and name it with /fq pin <name>.") return end
+        local have = {}
+        for _, p in ipairs(m.pins) do if p.kind == "boss" then have[p.label] = true end end
+        for _, name in ipairs(list) do
+            if not have[name] then addPin(name, "boss") return end
+        end
+        say("Every boss on my list is already marked.")
+    end)
+    -- Quest pins: where you accept or hand in a quest inside the dungeon.
+    local qev = CreateFrame("Frame")
+    qev:RegisterEvent("QUEST_ACCEPTED")
+    qev:RegisterEvent("QUEST_TURNED_IN")
+    qev:SetScript("OnEvent", function(_, ev, a1, a2)
+        if not db or not instNow() then return end
+        local qid = (ev == "QUEST_ACCEPTED") and (a2 or a1) or a1
+        local title
+        if qid and C_QuestLog and C_QuestLog.GetTitleForQuestID then title = C_QuestLog.GetTitleForQuestID(qid) end
+        if not title and ev == "QUEST_ACCEPTED" and GetQuestLogTitle and type(a1) == "number" then title = GetQuestLogTitle(a1) end
+        addPin((ev == "QUEST_ACCEPTED" and "Quest: " or "Turn in: ") .. (title or "?"), "quest")
+    end)
     clearBtn:SetScript("OnClick", function(self)
         if not viewing then return end
         if not self.armed then
