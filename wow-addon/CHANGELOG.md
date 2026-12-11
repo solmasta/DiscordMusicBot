@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.32-beta
+- Quest givers for the Forever-only zones: Zephras Isle, Riverglades, Shen'dralas and Mount Hyjal (about 410 quests with level, faction and giver position). Compiled from public community guides, so treat positions as approximate. Used for pickup suggestions when you turn them on.
+
 ## 0.9.31-beta
 - Added 19 Forever-only dungeon quests that Questie's data lacks (Excavation Site, City of Dalaran, Drowned City, Blackmaw Hold, Shaper's Terrace), placed at their quest giver. Plan these can now point to their givers.
 

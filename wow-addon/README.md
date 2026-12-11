@@ -34,3 +34,5 @@ QUESTright is free software, licensed under the GNU General Public License v3 (s
 ## Quest data and credits
 
 QUESTright includes its own quest data for WoW Forever (`QUESTrightData.lua`), so Questie is not required. It is derived from [QuestieDB](https://github.com/Questie/QuestieDB) and [Questie](https://github.com/Questie/Questie) and their many contributors, used under the GPL v3. `tools/build_data.py` regenerates it. Quests that are new in Forever and not in that data are not included; QUESTright still learns them from your quest log as you play.
+
+Quest givers for the Forever-only zones (Zephras Isle, Riverglades, Shen'dralas, Mount Hyjal) were compiled by hand from public community guides ([wowforeveraddon.com](https://www.wowforeveraddon.com/), [bindonforever.com](https://bindonforever.com/)) as facts only (quest name, level, giver, position). They are unverified and may be off by a little. `tools/build_zones.py` regenerates `QUESTrightZones.lua`.

@@ -1,0 +1,28 @@
+Khan Jehn | 42 | H | Nerlokh | 20.9, 22.7
+Checking Things Out | 43 | H | Nerlokh | 20.9, 22.7
+Facing the Truth | 38 | B | Nerlokh | 20.9, 22.7
+Ravaging Ravagers | 38 | B | Nerlokh | 20.9, 22.7
+Outing Outcasts | 40 | B | Nerlokh | 20.9, 22.7
+Fragments of the Pylons | 41 | B | Mordent Evenshade | 35.2, 46.6
+Bone Burying | 42 | B | Nerlokh | 20.9, 22.7
+Phantasmal Problems | 42 | B | Vindael | 42.0, 79.0
+Saving Our Own | 42 | B | Nerlokh | 20.9, 22.7
+Spectral Iron Ore | 42 | B | Vindael | 42.0, 79.0
+Tempered Expectations | 42 | B | Vindael | 42.0, 79.0
+A Brief History Lesson | 43 | B | Mordent Evenshade | 35.2, 46.6
+A Heart of Crystal | 43 | B | Historian Biraxas | 46.0, 78.2
+Forlorn Gardens | 43 | B | Mithera | 53.3, 76.0
+Going Home | 43 | B | Rokren | 34.1, 77.9
+Long-Term Solutions | 43 | B | Hagiak | 59.3, 53.9
+Mana Mania | 43 | B | Historian Biraxas | 46.0, 78.2
+Meeting the Magister | 43 | B | Mordent Evenshade | 35.2, 46.6
+Powering the Pylons | 43 | B | Mordent Evenshade | 35.2, 46.6
+Return to Orgrul | 43 | B | Hagiak | 59.3, 53.9
+Strange Pylons | 43 | B | Shen'dralar Pylon | 43.7, 34.4
+Threat of Starvation | 43 | B | Hagiak | 59.3, 53.9
+What They've Done to My Peonies | 43 | B | Mithera | 53.3, 76.0
+Word of the Woods | 43 | B | Mithera | 53.3, 76.0
+Agamaggan's Blood | 45 | B | Kog'thug the Brave | 72.7, 31.2
+Not on Squealing Terms | 45 | B | Kog'thug the Brave | 72.7, 31.2
+Passing the Blame | 45 | B | Woodwyrd | 69.7, 71.8
+Rot and Regret | 49 | B | Woodwyrd | 69.7, 71.8

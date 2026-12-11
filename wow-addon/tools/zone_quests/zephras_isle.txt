@@ -1,0 +1,96 @@
+Embracing the Elements | 2 | H | Rorian the Dayseeker | 42.0, 23.5
+Call of Earth | 4 | H | Windshaper Boro | 42.8, 23.6
+Call of Earth | 4 | H | Minor Manifestation of Earth | 49.7, 23.8
+The Gift of Skysight | 4 | H | Ventaari Brightwish | 42.6, 24.4
+Camping 101: Enchanting | 6 | H | Raan Wildwind | 41.7, 44.8
+Camping 101: Engineering | 6 | H | Strange Hermit | 54.0, 38.9
+Camping 101: Tailoring | 6 | H | Raan Wildwind | 41.7, 44.8
+Meddlesome Mages | 6 | H | Illaya Amberwind | 43.5, 44.8
+The Windshapers | 6 | H | Illaya Amberwind | 43.5, 44.8
+Welcome to Shen'dar Village | 6 | H | Constable Aonda | 45.7, 45.5
+To Valanaar | 8 | H | Constable Aonda | 45.7, 45.5
+A Firm Response | 9 | H | Ayessa Dawnsinger | 59.1, 79.8
+The Broken Construct | 9 | H | Ayessa Dawnsinger | 59.1, 79.8
+The Broken Construct | 9 | H | Riaani Nightwind | 59.1, 73.0
+The Grand Skyseer | 9 | H | Valennia Stormfist | 66.1, 76.6
+Unwelcome Spirits | 9 | H | Endaria Mistgaze | 58.1, 78.3
+Call of Fire | 10 | H | Sessaria Skystride | 58.3, 78.5
+Call of Fire | 10 | H | Olariaan Swiftburn | 51.2, 86.2
+A Student of the Arcane | 2 | A | Rorian the Dayseeker | 42.0, 23.5
+Reading the Leylines | 4 | A | Falorne Fallwind | 43.3, 24.9
+A Magical Affront | 6 | A | Rathiril Sunlance | 45.0, 46.4
+Camping 101: Enchanting | 6 | A | Raan Wildwind | 41.7, 44.8
+Camping 101: Tailoring | 6 | A | Raan Wildwind | 41.7, 44.8
+The High Order | 6 | A | Rathiril Sunlance | 45.0, 46.4
+Welcome to Shen'dar Village | 6 | A | Constable Aonda | 45.7, 45.5
+The Supreme Magister | 9 | A | Valennia Stormfist | 66.1, 76.6
+To Valanaar | 9 | A | Constable Aonda | 45.7, 45.5
+Boughs in the Wind | 10 | A | Belann Windwood | 62.9, 77.4
+Fillion's Mission | 10 | A | Fillion Flamebreeze | 66.2, 79.9
+Speak with Belann | 10 | A | Anathamaas Aetherwind | 65.9, 80.6
+The Missing Scholar | 10 | A | Dondallion Whisperwind | 66.3, 79.8
+The Missing Scholar | 10 | A | Bloodstained Satchel | 53.3, 72.1
+The Missing Scholar | 10 | A | Fillion Flamebreeze | 52.1, 69.4
+Coming of Age | 1 | B | Ailee Farheart | 42.8, 23.4
+Eluvi'ana | 1 | B | Ealaane Nimbuswalker | 66.0, 74.3
+Harmony in Balance | 1 | B | Rorian the Dayseeker | 42.0, 23.5
+The Ancient Hilt | 1 | B | Ancient Hilt | 58.2, 24.0
+A Student of Nature | 2 | B | Rorian the Dayseeker | 42.0, 23.5
+At Home in the Shadows | 2 | B | Rorian the Dayseeker | 42.0, 23.5
+Falling With Style | 2 | B | Myriaal Mistwake | 43.7, 24.1
+Infestation Investigation | 2 | B | Elatrell Featherlight | 43.4, 24.8
+The Anchors of Zephras | 2 | B | Halaan Hawk-Eye | 43.8, 24.1
+The Warrior's Path | 2 | B | Rorian the Dayseeker | 42.0, 23.5
+The Way of the Hunter | 2 | B | Rorian the Dayseeker | 42.0, 23.5
+Agitators | 3 | B | Yala Windwatcher | 47.2, 22.0
+Elemental Unrest | 3 | B | Rorian the Dayseeker | 42.0, 23.5
+The Cirrusfly Queen | 3 | B | Elatrell Featherlight | 43.4, 24.8
+Aetheen of the Gales | 4 | B | Rorian the Dayseeker | 42.0, 23.5
+Aggressive Encroachment | 4 | B | Valreaa Valewind | 42.4, 25.2
+Harvesting Windstones | 4 | B | Dalia the Collector | 43.4, 24.0
+Return to Rorian | 4 | B | Yala Windwatcher | 47.2, 22.0
+Al'Aketh Thugs | 5 | B | Hanaa Nightwind | 38.3, 30.2
+Foul Matriarch | 5 | B | Aetheen of the Gales | 42.8, 23.7
+The Next Step | 5 | B | Aetheen of the Gales | 42.8, 23.7
+Camping 101: Alchemy | 6 | B | Raan Wildwind | 41.7, 44.8
+Camping 101: Blacksmithing | 6 | B | Raan Wildwind | 41.7, 44.8
+Camping 101: Cooking | 6 | B | Raan Wildwind | 41.7, 44.8
+Camping 101: First Aid | 6 | B | Raan Wildwind | 41.7, 44.8
+Camping 101: Fishing | 6 | B | Raan Wildwind | 41.7, 44.8
+Camping 101: Herbalism | 6 | B | Raan Wildwind | 41.7, 44.8
+Camping 101: Leatherworking | 6 | B | Raan Wildwind | 41.7, 44.8
+Camping 101: Mining | 6 | B | Raan Wildwind | 41.7, 44.8
+Camping 101: Skinning | 6 | B | Raan Wildwind | 41.7, 44.8
+Restocking the Larders | 6 | B | Zerril Softbreeze | 43.9, 43.8
+The Adventurer | 6 | B | Aetheen of the Gales | 42.8, 23.7
+The Great Outdoors | 6 | B | Raan Wildwind | 41.7, 44.8
+The Problem With Prideclaws | 6 | B | Indari Sunseam | 44.7, 44.5
+A Little Beauty | 7 | B | Taleen Shimmerthread | 44.9, 44.3
+Hippogryph Harassment | 7 | B | Teeri Wellwind | 44.5, 45.0
+Pilfered Windstones | 7 | B | Teeri Wellwind | 44.5, 45.0
+The Criminal Element | 7 | B | Constable Aonda | 45.7, 45.5
+A Last Request | 8 | B | Peacekeeper Vaaniel | 42.3, 62.0
+Among the Faithful | 8 | B | Missionary Jasaan | 46.9, 56.2
+Bugged | 8 | B | Valennia Stormfist | 66.1, 76.6
+Falaath Village | 8 | B | Sania Silverstream | 44.9, 45.5
+Havoc in the Highlands | 8 | B | Constable Aonda | 45.7, 45.5
+Infiltrating the Cult | 8 | B | Constable Aonda | 45.7, 45.5
+Stolen Supplies | 8 | B | Danarii Bellowveil | 45.2, 45.2
+The Western Watch | 8 | B | Constable Aonda | 45.7, 45.5
+Blood Tithe | 9 | B | Alvarion Windfield | 62.1, 73.3
+Crab Season | 9 | B | Nyalah Brightfire | 60.6, 72.7
+Deliver the News | 9 | B | Aamelia Windfield | 46.7, 82.0
+Deliver the Signet | 9 | B | Constable Aonda | 45.7, 45.5
+Flutterfly Dust | 9 | B | Aamelia Windfield | 46.7, 82.0
+Make Yourself Useful | 9 | B | Aamelia Windfield | 46.7, 82.0
+Ornery Ornery Galestriders | 9 | B | Aamelia Windfield | 46.7, 82.0
+Standing Our Ground | 9 | B | Aamelia Windfield | 46.7, 82.0
+The Hills Have Eyes | 9 | B | Aamelia Windfield | 46.7, 82.0
+WANTED: Vulgara the Insatiable | 9 | B | Bounty notice | 43.4, 45.8
+What Is My Purpose? | 9 | B | Malfunctioning Cyclone Construct | 48.9, 78.2
+Strength and Mercy | 10 | B | Urs'endris | 69.8, 61.7
+Taming the Beast | 10 | B | Elayaa Easewind | 45.3, 44.2
+Taming the Beast | 10 | B | Quel'ana Quickgale | 59.6, 72.6
+The Great Ursera Spirit | 10 | B | Lotheluum Starbreeze | 64.0, 75.1
+The Skybreaker Bulwark | 10 | B | Seena Skybreaker | 59.9, 72.9
+Training the Beast | 10 | B | Quel'ana Quickgale | 59.6, 72.6

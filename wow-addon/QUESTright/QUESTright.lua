@@ -1336,6 +1336,20 @@ do
                 end
             end
         end
+        -- Forever-only zones (Zephras Isle, Riverglades, Shen'dralas, Mount Hyjal): givers compiled from community guides
+        local zq = QUESTRIGHT_ZONEQ and not dg and QUESTRIGHT_ZONEQ[area]
+        if zq and FQ_FindMapByName then
+            local zmap = FQ_FindMapByName(area)
+            if zmap then
+                for _, r in ipairs(zq) do
+                    if r[2] >= lo and r[2] <= hi and (r[3] == "" or r[3] == fac) then
+                        local pt = { map = zmap, x = r[5] / 1000, y = r[6] / 1000 }
+                        local d = me and legYards(pt, me) or 1e9
+                        out[#out + 1] = { name = r[1], map = zmap, x = pt.x, y = pt.y, npc = r[4], level = r[2], d = d or 1e9 }
+                    end
+                end
+            end
+        end
         -- Forever-only dungeon quests that QuestieDB lacks (placed at their giver's spawn)
         for name, r in pairs(QUESTRIGHT_EXTRA or {}) do
             if (r[2] == "" or r[2] == fac) and ((dg and r[5] == dg[1]) or (not dg and r[1] >= lo and r[1] <= hi)) then
@@ -3385,6 +3399,7 @@ local function findMapByName(name)
     return fallback
 end
 local function findDungeonMap(name) return findMapByName(name) end
+FQ_FindMapByName = findMapByName
 
 local function openDungeonMap(d)
     -- our own map (drawn from where you've walked) comes first
