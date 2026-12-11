@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.33-beta
+- Built-in pickup routes for Zephras Isle, Riverglades, Shen'dralas and Mount Hyjal (both factions), in the Guides window. Our own ordering, built from quest giver positions compiled from public community guides (wowforeveraddon.com, bindonforever.com). They guide pickups only; do and turn in quests as usual.
+- The Guides window is taller to fit the extra routes.
+
 ## 0.9.32-beta
 - Quest givers for the Forever-only zones: Zephras Isle, Riverglades, Shen'dralas and Mount Hyjal (about 410 quests with level, faction and giver position). Compiled from public community guides, so treat positions as approximate. Used for pickup suggestions when you turn them on.
 

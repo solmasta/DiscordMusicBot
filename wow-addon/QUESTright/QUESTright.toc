@@ -4,11 +4,12 @@
 ## X-License: GPL-3.0-or-later
 ## Author: solmasta
 ## Category: Quests
-## Version: 0.9.32-beta
+## Version: 0.9.33-beta
 ## OptionalDeps: Questie, QuestieDB
 ## SavedVariables: QUESTrightDB, ForeverQuestingDB
 
 QUESTrightData.lua
 QUESTrightExtra.lua
 QUESTrightZones.lua
+QUESTrightRoutes.lua
 QUESTright.lua

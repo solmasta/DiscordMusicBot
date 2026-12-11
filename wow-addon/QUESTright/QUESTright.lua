@@ -2869,8 +2869,14 @@ local function parseQuestGuide(text)
     return steps
 end
 
+local function builtinRoute(name)
+    for _, g in ipairs(QUESTRIGHT_ROUTES or {}) do
+        if g.name == name then return g.text end
+    end
+end
+
 local function startQuestGuide(name)
-    local text = db.guides[name]
+    local text = db.guides[name] or builtinRoute(name)
     if not text then return end
     local steps, err = parseQuestGuide(text)
     if not steps then say(err) return end
@@ -2898,7 +2904,7 @@ local function startPathGuide(g)
 end
 
 -- Guides window
-local gp = makePanel("ForeverQuestingGuides", 380, 420)
+local gp = makePanel("ForeverQuestingGuides", 380, 650)
 gp:SetPoint("CENTER", -60, 0)
 gp:SetFrameStrata("DIALOG")
 local gpTitle = mkText(gp, "GameFontNormalLarge", 300)
@@ -2906,12 +2912,12 @@ gpTitle:SetPoint("TOPLEFT", 14, -14)
 gpTitle:SetText("Guides")
 local gpNote = mkText(gp, "GameFontDisableSmall", 350)
 gpNote:SetPoint("TOPLEFT", 14, -40)
-gpNote:SetText("Leveling paths switch your questing area as you level (zone ranges and towns are approximate). Imported quest guides give exact steps and tick off as you play.")
+gpNote:SetText("Leveling paths switch your questing area as you level (zone ranges and towns are approximate). Imported quest guides give exact steps and tick off as you play. Built-in pickup routes for the Forever-only zones use giver data compiled from wowforeveraddon.com and bindonforever.com.")
 
-local GP_ROWS = 8
+local GP_ROWS = 15
 local gpRows = {}
 for i = 1, GP_ROWS do
-    local y = -90 - (i - 1) * 30
+    local y = -132 - (i - 1) * 30
     local row = {}
     row.text = mkText(gp, "GameFontHighlight", 220)
     row.text:SetPoint("TOPLEFT", 16, y - 5)
@@ -2933,6 +2939,9 @@ function refreshGuides()
     for _, g in ipairs(PATHS) do
         if not g.faction or g.faction == f then list[#list + 1] = { name = g.name, path = g } end
     end
+    for _, g in ipairs(QUESTRIGHT_ROUTES or {}) do
+        if not g.faction or g.faction == f then list[#list + 1] = { name = g.name, builtin = true } end
+    end
     local names = {}
     for name in pairs(db.guides) do names[#names + 1] = name end
     table.sort(names)
@@ -2941,7 +2950,7 @@ function refreshGuides()
     for i = 1, GP_ROWS do
         local row, e = gpRows[i], list[i]
         if e then
-            row.text:SetText((ag and ag.name == e.name and "|cff55ff55> " or "") .. e.name .. (e.imported and "  |cff888888(imported)|r" or ""))
+            row.text:SetText((ag and ag.name == e.name and "|cff55ff55> " or "") .. e.name .. (e.imported and "  |cff888888(imported)|r" or (e.builtin and "  |cff888888(pickups)|r" or "")))
             row.text:Show(); row.start:Show()
             row.start:SetScript("OnClick", function()
                 if e.path then startPathGuide(e.path) else startQuestGuide(e.name) end
