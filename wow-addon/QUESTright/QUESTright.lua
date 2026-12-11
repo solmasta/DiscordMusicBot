@@ -1314,7 +1314,7 @@ local function effectiveStops()
             out[#out + 1] = { map = c.pt.map, x = c.pt.x, y = c.pt.y, stage = 1, key = c.title, title = c.title, npc = c.npc, level = c.level }
         end
     end
-    local dg = db.suggestPickups == true and db.dungeon and FQ_FindDungeon and FQ_FindDungeon(db.dungeon)
+    local dg = db.dungeon and FQ_FindDungeon and FQ_FindDungeon(db.dungeon)
     if dg then
         local pm, ppos = playerWorldPos()
         local me = pm and { map = pm, x = ppos.x, y = ppos.y }
@@ -2948,6 +2948,160 @@ for i = 1, #DUNGEONS do
     dgRows[i] = r
 end
 
+
+-- Quests tied to each dungeon (quest, level, faction, who gives it, where). Compiled from the
+-- public Method.gg WoW Forever dungeon pages; the game gives addons no such list, and turn-in
+-- NPCs / coordinates weren't published, so this is a checklist, not a waypoint source.
+local DUNGEON_QUESTS = {
+    ["Hall of Thanes"] = {
+        { "Important Heirlooms", 10, "A", "Thom Filch", "Old Ironforge" },
+        { "The Restless Dead", 10, nil, "Afadra Dunwall", "Old Ironforge" },
+        { "Old Ironforge Incursion", 9, "A", "Earthseer Farsen", "Dun Morogh (needs Underground Map, a Dark Iron drop)" },
+        { "The Treaty of Understanding", 9, "A", "inside the Hall of Thanes", "Hall of Thanes" },
+        { "An Ancient Grudge", 10, nil, "inside the Hall of Thanes", "Hall of Thanes" },
+    },
+    ["Ruins of Lordaeron"] = {
+        { "Abominable Creatures", 16, "A", "Captain Truman", "Ruins of Lordaeron" },
+        { "Crest of Lordaeron", 16, nil, "item found in the dungeon", "Ruins of Lordaeron" },
+        { "Bloodied Insignia", 16, "A", "dropped by skeletons", "Ruins of Lordaeron" },
+        { "Remember That I Love You", 16, "A", "Blood-stained Letter near Rath'Mael", "Ruins of Lordaeron" },
+        { "The Wrath of Rath'mael", 16, "H", "Deathguard Kristof (after Rear Guard Patrol)", "Tirisfal Glades" },
+        { "A Frightened Request", 16, "H", "Tabitha Heartweaver", "Silverpine Forest" },
+        { "Light's Justice", 16, "H", "Morbin Lightbane", "Undercity" },
+        { "The New Plague", 16, "H", "Theodore Griffs (after A Recipe For Death)", "Undercity" },
+        { "Unending Torment", 16, "H", "dropped by The Baron", "Ruins of Lordaeron" },
+    },
+    ["Excavation Site"] = {
+        { "Songblade Search", 24, "A", "Dorin Songblade", "Lakeshire, Redridge Mountains" },
+        { "Lost in the Thicket Things", 24, "A", "Caitlin Grassman", "Menethil Harbor" },
+        { "Highland Hides", 24, "A", "James Halloran", "Menethil Harbor" },
+        { "Horrors in the Highland", 24, "A", "The Greenwarden", "Wetlands" },
+        { "Lost Relic Carry", 24, "A", "Relic Guardian", "inside the dungeon" },
+        { "Changing Tastes", 24, "H", "Borstan", "Orgrimmar" },
+        { "Open the Maw", 24, "H", "Deathstalker Agent", "Wetlands" },
+        { "Elder Knowledge", 24, "H", "Relic Guardian", "inside the dungeon" },
+    },
+    ["City of Dalaran"] = {
+        { "An Alarming Request", 24, "A", "Emissary Jacques (attunement)", "Southshore" },
+        { "Heart of Disruption", 24, nil, "Archmage Modera", "Silverpine Forest" },
+        { "Starving Arcane", 24, "A", "Archmage Modera", "Silverpine Forest" },
+        { "Power Overwhelming", 24, "A", "High Sorcerer Andromath", "Stormwind, Mage Quarter" },
+        { "A Green Sample", 24, "A", "Shylamiir", "Stormwind, Park" },
+        { "Key to the City", 24, "H", "Magus Wordeen Voidglare (attunement)", "Tarren Mill" },
+        { "Source of Power", 24, "H", "Doctor Martin Felben", "Undercity, Apothecarium" },
+        { "The Grave Knight", 24, "H", "Melisara", "Tarren Mill" },
+        { "Opportunistic Education", 24, "H", "Rexxie Copperclutch", "inside Dalaran" },
+    },
+    ["The Drowned City"] = {
+        { "Magics of the Drowned City", 30, "A", "Loremaster Dibbs", "Southshore" },
+        { "Take Two With Water", 30, "A", "Loremaster Dibbs", "Southshore" },
+        { "Ancient Gurubashi Secrets", 34, "A", "Archmage Timear", "Dalaran" },
+        { "Shady Saltseers", 34, nil, "Krazek", "Booty Bay" },
+        { "The Saltseer Captain", 34, nil, "Krazek", "Booty Bay" },
+        { "The Drowned City", 30, "H", "Kin'weelay", "Grom'gol Base Camp" },
+        { "The Only Good Brinescale...", 30, "H", "Commander Aggro'gosh", "Grom'gol Base Camp" },
+        { "Ancient Gurubashi Idol", 28, "H", "Mazu'kon", "Skywatcher Plateau, Mulgore" },
+    },
+    ["Krol'dok Stronghold"] = {
+        { "Vengeance of the Highborne", 37, "A", "Ranath Nightstride", "Dalaran" },
+        { "Curios of Curiosity", 38, "A", "Seargant Riftan (after Twilight Mementos)", "Twilight's Shroud" },
+        { "Tome of Twilight", 39, "A", "Ashe Amberhall", "Farholde Keep" },
+        { "Eye of Mugg", 40, "A", "Demar Brant", "Farholde Keep" },
+        { "Key Ingredients", 38, nil, "dropped by Tunk (after Krol'dok Moulding)", "Krol'dok Stronghold" },
+        { "A Token of Vengeance", 38, "H", "Da'grosh", "near the stronghold" },
+        { "Tome of Twilight", 38, "H", "Tran'gul", "Rom'gar" },
+        { "Eye of Mugg", 38, "H", "Krom'rosh", "Rom'gar" },
+    },
+    ["Alcaz Prison"] = {
+        { "The Dragon's Journal", 46, "A", "Archmage Lan'dalock", "Dalaran" },
+        { "A Bit of Wet Work", 48, "A", "Sully McCleary (sent by Master Mathias Shaw, Stormwind)", "Dustwallow Marsh" },
+        { "The Secret Prison", 48, "A", "Sully McCleary", "Dustwallow Marsh" },
+        { "Somber News", 48, "A", "Perfumed Note", "Alcaz Prison" },
+        { "The Man in the Iron Chains", 48, nil, "Mason Connery", "Alcaz Prison" },
+        { "More Valuable than Gold", 48, nil, "Mason Connery", "Alcaz Prison" },
+        { "Blood Red Bandanas", 48, "H", "Sergeant Ulka (sent by Eitrigg, Orgrimmar)", "Dustwallow Marsh" },
+        { "A Little Payback", 48, "H", "Sergeant Ulka", "Dustwallow Marsh" },
+        { "No Orc Left Behind", 48, "H", "Sergeant Ulka", "Dustwallow Marsh" },
+        { "The Honor of the Kor'kron", 48, "H", "Commander Folkar", "Alcaz Prison" },
+        { "Bad News for Folkar", 48, "H", "Perfumed Note", "Alcaz Prison" },
+        { "Thrall Needs to Know", 48, "H", "Commander Folkar", "Alcaz Prison" },
+    },
+    ["Blackmaw Hold"] = {
+        { "Get to the Roots of It", 45, "A", "Mathrengyl Bearwalker (sent by Commander Truesong, Azshara)", "Darnassus" },
+        { "Blackmaw Magic", 52, "A", "Archmage Timear", "Dalaran" },
+        { "Claws that Rend, Tusks that Gore", 45, nil, "Ogtinc", "Azshara" },
+        { "Blackmaw Pouches", 55, nil, "Ekkal", "Azshara" },
+        { "A Lost Memento", 47, nil, "Feathered Charm Necklace (needs Neutral with Timbermaw Hold)", "Blackmaw Hold" },
+        { "The Twin Bears", 47, nil, "Lorekeeper Nok (needs Neutral with Timbermaw Hold)", "Azshara" },
+        { "Blackmaw Reclamation", 47, nil, "Gatekeeper Rageroar (needs Neutral with Timbermaw Hold)", "Azshara" },
+        { "Get to the Roots of It", 45, "H", "Nara Wildmane (sent by Jediga, Azshara)", "Thunder Bluff" },
+        { "Blackmaw Magic", 52, "H", "Muln Earthfury", "Mulgore" },
+        { "The Reliquary of Tyr", 50, "H", "Knight of Mourning (Paladins only)", "Tirisfal Glades" },
+    },
+    ["Shaper's Terrace"] = {
+        { "Panic at the Digsite", 55, "A", "Curator Thorius", "Hall of Explorers, Ironforge" },
+        { "Mapping the Way Forward", 55, "A", "Curator Thorius", "Hall of Explorers, Ironforge" },
+        { "Digestible Research", 55, "A", "inside the dungeon, at the start", "Shaper's Terrace" },
+        { "Crystalline Elements", 55, "H", "Mayena Earthseeker", "Skywatcher Plateau, Mulgore" },
+        { "Essence of Seeping Slimes", 55, "H", "Chemist Fuely", "Undercity, Apothecarium" },
+        { "The Dark Crystal", 55, "H", "Master Apothecary Faranell", "Undercity, Apothecarium" },
+    },
+}
+
+-- Quest list window for one dungeon.
+local dqp = makePanel("ForeverQuestingDungeonQuests", 460, 420)
+dqp:SetPoint("CENTER", 40, 0)
+dqp:SetFrameStrata("DIALOG")
+local dqTitle = mkText(dqp, "GameFontNormalLarge", 400)
+dqTitle:SetPoint("TOPLEFT", 14, -14)
+local dqNote = mkText(dqp, "GameFontDisableSmall", 430)
+dqNote:SetPoint("TOPLEFT", 14, -40)
+dqNote:SetText("|cff66ccffblue|r = in your log, |cff55ff55green|r = done, white = not picked up yet. From Method.gg; levels and givers may differ a little in game. Questie shows exact spots if you have it.")
+local dqBody = mkText(dqp, "GameFontHighlightSmall", 430)
+dqBody:SetMaxLines(0)
+dqBody:SetSpacing(3)
+local dqBack = mkButton(dqp, "< Back", 80)
+local dqPlan = mkButton(dqp, "Plan these", 110)
+local dqCur
+local function showDungeonQuests(d)
+    dqCur = d
+    local f = myFaction()
+    local list = DUNGEON_QUESTS[d[1]] or {}
+    dqTitle:SetText(d[1] .. " quests")
+    local out, n = {}, 0
+    for _, q in ipairs(list) do
+        if not q[3] or q[3] == f then
+            n = n + 1
+            local inLog = questState and questState(q[1])
+            local col = db.done[q[1]] and "|cff55ff55" or (inLog and "|cff66ccff" or "|cffffffff")
+            out[#out + 1] = string.format("%s[%d] %s|r  -  %s, %s", col, q[2], q[1], q[4], q[5])
+        end
+    end
+    if n == 0 then out[1] = "No quests listed for this dungeon yet." end
+    dqBody:SetText(table.concat(out, "\n"))
+    dqBody:ClearAllPoints(); dqBody:SetPoint("TOPLEFT", dqp, "TOPLEFT", 14, -80)
+    local h = math.max(dqBody:GetStringHeight() or 0, 20)
+    dqBack:ClearAllPoints(); dqBack:SetPoint("TOPLEFT", dqp, "TOPLEFT", 14, -(80 + h + 14))
+    dqPlan:ClearAllPoints(); dqPlan:SetPoint("LEFT", dqBack, "RIGHT", 8, 0)
+    dqPlan:SetText(db.dungeon == d[1] and "Stop planning" or "Plan these")
+    dqp:SetHeight(80 + h + 14 + 22 + 16)
+    dqp:Show()
+end
+dqPlan:SetScript("OnClick", function()
+    local d = dqCur
+    if not d then return end
+    if db.dungeon == d[1] then
+        db.dungeon = nil
+        say("Dungeon quests cleared.")
+    else
+        db.dungeon = d[1]
+        say(d[1] .. ": planning its quests. Needs Questie for the spots, or quests you have already picked up there.")
+    end
+    if FQ_Replan then FQ_Replan(true) end
+    showDungeonQuests(d)
+end)
+dqBack:SetScript("OnClick", function() dqp:Hide(); dgp:Show() end)
+
 -- Find the game's map for a dungeon by name (the client knows its own dungeon maps).
 local function findMapByName(name)
     if not (C_Map and C_Map.GetMapChildrenInfo) then return end
@@ -2976,6 +3130,13 @@ local function findDungeonMap(name) return findMapByName(name) end
 local function openDungeonMap(d)
     local id = findDungeonMap(d[1])
     if not id then
+        -- The community addon "Forever Dungeon Atlas" has maps for some dungeons: ask it to open one.
+        for k, fn in pairs(SlashCmdList) do
+            if _G["SLASH_" .. k .. "1"] == "/fdm" then
+                fn("guide " .. d[1])
+                return
+            end
+        end
         local hasMap = (d[1] ~= "Krol'dok Stronghold" and d[1] ~= "Alcaz Prison" and d[1] ~= "Blackmaw Hold" and d[1] ~= "Shaper's Terrace")
         say(d[1] .. ": the game itself has no map of it." .. (hasMap
             and (" The free addon \"Forever Dungeon Atlas\" (CurseForge) has one: install it, press M inside the dungeon, or type /fdm guide " .. d[1] .. ".")
@@ -3001,21 +3162,11 @@ local function refreshDungeons()
             r.name:SetText((db.dungeon == d[1] and "|cff55ff55> |r" or "") .. col .. d[1] .. "  (" .. d[2] .. "-" .. d[3] .. ")|r")
             r.info:SetText(d[6])
             r.name:Show(); r.info:Show(); r.go:Show(); r.quests:Show(); r.map:Show(); r.walk:Show()
-            r.quests:SetText(db.dungeon == d[1] and "Clear" or "Quests")
+            r.quests:SetText("Quests")
             r.go:SetScript("OnClick", function()
                 say(string.format("%s (%d-%d): %s%s", d[1], d[2], d[3], d[6], d[5] and (" Nearest questing zone: " .. d[5] .. ".") or ""))
             end)
-            r.quests:SetScript("OnClick", function()
-                if db.dungeon == d[1] then
-                    db.dungeon = nil
-                    say("Dungeon quests cleared.")
-                else
-                    db.dungeon = d[1]
-                    say(d[1] .. ": planning its quests (needs Questie, or quests you've learned there). Pick up from the givers listed in your route.")
-                end
-                if FQ_Replan then FQ_Replan(true) end
-                refreshDungeons()
-            end)
+            r.quests:SetScript("OnClick", function() showDungeonQuests(d) end)
             r.map:SetScript("OnClick", function() openDungeonMap(d) end)
             r.walk:SetScript("OnClick", function()
                 local e = d[7]
@@ -3781,7 +3932,7 @@ end
 -- on top of it (or of another window).
 do
     local names = { "ForeverQuestingPicker", "ForeverQuestingWaypoints", "ForeverQuestingGuides",
-                    "ForeverQuestingDungeons", "ForeverQuestingOptions" }
+                    "ForeverQuestingDungeons", "ForeverQuestingDungeonQuests", "ForeverQuestingOptions" }
     local function place(f)
         local g = _G["ForeverQuestingGuide"]
         if f.fqMoved or not g then return end
