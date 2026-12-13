@@ -1376,7 +1376,10 @@ local function effectiveStops()
     -- built from the quest log alone, ordered from where the player stands.
     -- QUESTright works from quests YOU pick up. Suggesting new ones is off unless switched on.
     local area, chosen = FQ_PlanArea()
-    if area and chosen and db.suggestPickups == true then
+    -- Choosing an area means "start me there": its starting waypoints (hub, then pickups)
+    -- come first. Your quest log is left out until you are in that area.
+    local areaFirst = area and chosen and not FQ_InArea()
+    if area and chosen and (db.suggestPickups == true or areaFirst) then
         local lvl = planLevel()
         local ent = chosen and areaEntrance()
         -- Only send you to the area's hub when you're not in the area yet. Inside a big zone
@@ -1435,6 +1438,7 @@ local function effectiveStops()
             out[#out + 1] = { map = c.pt.map, x = c.pt.x, y = c.pt.y, stage = 1, key = c.title, title = c.title, npc = c.npc, level = c.level }
         end
     end
+    if areaFirst then return out end
     if db.autoStops == false then return out end
     for title, e in pairs(db.learned) do
         local inLog, complete = questState(title)
@@ -1772,6 +1776,7 @@ function handlers.area(args)
     local z = findZone(args)
     if not z then say("No area matches '" .. args .. "'. Run /fq area to list them.") return end
     db.area = z[1]
+    db.suggestPickups = true
     say(string.format("Area set: %s (%d-%d).", z[1], z[2], z[3]))
     local ent = areaEntrance()
     if ent then
@@ -2439,6 +2444,7 @@ end
 
 local function chooseArea(z)
     db.area = z[1]
+    db.suggestPickups = true
     db.seenWizard = true
     picker:Hide()
     local ok = FQ_Replan(true)

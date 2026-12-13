@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.38-beta
+- Choose area now starts you at that area: the route is the area's hub and quest pickups, and your quest log is left out until you are standing in the area. Choosing an area also switches pickup suggestions on.
+
 ## 0.9.37-beta
 - Removed the dungeon map feature: the map window, its player arrow, boss and quest pins, boss lists, route lines, background outlines, the Map button in the Dungeons window and the /fq dmap command. Saved map data is deleted. Dungeon quest lists, routes and everything else are unchanged.
 
