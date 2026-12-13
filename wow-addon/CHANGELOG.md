@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.39-beta
+- Share quest: `/fq share` shares the quest you're on with your party; `/fq share <quest>` shares a named one; `/fq share all` shares your whole log, one every 1.5 seconds. Also a Share quest button in Settings. Uses the game's own quest sharing, so unshareable quests are skipped.
+
 ## 0.9.38-beta
 - Choose area now starts you at that area: the route is the area's hub and quest pickups, and your quest log is left out until you are standing in the area. Choosing an area also switches pickup suggestions on.
 

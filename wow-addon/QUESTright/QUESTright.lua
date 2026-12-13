@@ -697,6 +697,7 @@ function usage()
     say("commands:")
     print("  /fq way <x> <y> [title]   waypoint in current zone (coords 0-100)")
     print("  /fq pin                   waypoint at your current position")
+    print("  /fq share [quest|all]     share a quest (default: the one you're on) with your party")
     print("  /fq stop <pickup|do|turnin> <quest> <x> <y>   save a quest stop")
     print("  /fq quest <quest> <x> <y> shortcut for a 'do' stop, then go there")
     print("  /fq plan                  build the optimal order for all saved stops")
@@ -1650,6 +1651,57 @@ function handlers.route()
     if not nextInRoute() then say("Route is empty. Use /fq add.") end
 end
 
+-- Share a quest from your log with your party (the game's own "Share" action).
+local function logIndexOf(title)
+    for i = 1, logCount() do
+        local t, _, isHeader = logInfo(i)
+        if not isHeader and t == title then return i end
+    end
+end
+
+local function shareOne(title)
+    local i = logIndexOf(title)
+    if not i then return false, "'" .. title .. "' is not in your quest log." end
+    local inGroup = (IsInGroup and IsInGroup()) or (GetNumPartyMembers and GetNumPartyMembers() > 0) or (GetNumSubgroupMembers and GetNumSubgroupMembers() > 0)
+    if not inGroup then return false, "You are not in a party." end
+    local prev = GetQuestLogSelection and GetQuestLogSelection()
+    SelectQuestLogEntry(i)
+    local ok = GetQuestLogPushable and GetQuestLogPushable()
+    if ok then QuestLogPushQuest() end
+    if prev and prev > 0 then SelectQuestLogEntry(prev) end
+    if not ok then return false, "'" .. title .. "' can't be shared." end
+    return true
+end
+
+function FQ_ShareQuest(arg)
+    if not (SelectQuestLogEntry and QuestLogPushQuest) then say("Sharing isn't available on this client.") return end
+    arg = arg and arg:gsub("^%s+", ""):gsub("%s+$", "") or ""
+    if arg:lower() == "all" then
+        local list = {}
+        for i = 1, logCount() do
+            local t, _, isHeader = logInfo(i)
+            if not isHeader and t then list[#list + 1] = t end
+        end
+        if #list == 0 then say("Your quest log is empty.") return end
+        local n, k = 0, 0
+        for idx, title in ipairs(list) do
+            local function go()
+                local ok, why = shareOne(title)
+                if ok then n = n + 1 elseif why and why:find("party") then if k == 0 then say(why) end k = k + 1 end
+            end
+            if C_Timer and C_Timer.After then C_Timer.After((idx - 1) * 1.5, go) else go() end
+        end
+        say("Sharing " .. #list .. " quests with your party, one every 1.5 seconds. Quests that can't be shared are skipped.")
+        return
+    end
+    local title = arg ~= "" and arg or (active and active.title)
+    if not title then say("Usage: /fq share [quest name | all]  (no name: the quest you're on)") return end
+    local ok, why = shareOne(title)
+    if ok then say("Shared '" .. title .. "' with your party.") else say(why) end
+end
+
+function handlers.share(args) FQ_ShareQuest(args) end
+
 function handlers.next() if not nextInRoute() then say("No more stops.") end end
 
 function handlers.prev()
@@ -1973,6 +2025,7 @@ end
 oy = oy - 24
 optButton("Clear area", 100, function() db.area = nil; refreshOptions() end)
 optButton("Clear route", 100, function() if SlashCmdList.FOREVERQUESTING then SlashCmdList.FOREVERQUESTING("clearroute") end end, 130)
+optButton("Share quest", 100, function() FQ_ShareQuest("") end, 238)
 oy = oy - 30
 
 -- Maintenance
