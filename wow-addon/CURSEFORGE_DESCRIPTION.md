@@ -5,18 +5,20 @@ A Zygor-style questing helper for **WoW Forever**. A rotating arrow and plain-la
 **Features**
 - Arrow + step-by-step guide, minimap button, full settings panel
 - Quest order built from your quest log and location; nearby pickups first
-- Works only from the quests you pick up and what is in your quest log (optional setting to suggest new pickups)
+- **Choose area:** pick a zone and the route starts there (hub, then quest pickups for your level). Your quest log joins in once you are in the area
+- Built-in quest data (givers, turn-ins, locations), so no other addon is needed
+- **Pickup routes:** 133 built-in guides for every zone, the six cities and the dungeons, listed under Guides with faction filter and paging
+- Leveling paths for Alliance and Horde (1-60); importable quest guides
 - No suggestions for quests more than 1 level above you
-- Optional area picker; leveling paths for Alliance and Horde (1-60)
 - Flight plans from the flight paths you've discovered
-- Forever's new dungeons: levels, directions, entrance waypoints and quests
+- Dungeons window: Forever's new dungeons and the classic dungeons, with levels, quest lists (marked Unverified where not confirmed), info and entrance waypoints
 - Route pins on the world map; arrow learns ground you have travelled to go round mountains and water
-- Importable quest guides; optional Questie data (not bundled)
+- Questie is optional; if installed, its data is also used
 
-**Beta notes:** this is an early test version. Please report Lua errors (first line of the message) and anything that points the wrong way, with your zone, level and what the arrow showed.
+**Beta notes:** this is an early test version and has had little in-game testing. Please report Lua errors (first line of the message) and anything that points the wrong way, with your zone, level and what the arrow showed.
 
 **Install:** extract the `QUESTright` folder into your AddOns folder and `/reload`. Type `/fq`.
 
 **License:** GPL-3.0 (free and open source).
 
-**Quest data:** built in, derived from QuestieDB/Questie (GPL-3), so Questie is optional.
+**Credits:** quest data derived from QuestieDB/Questie (GPL-3). Quest facts for Forever-only content from wowforeveraddon.com and bindonforever.com. Routes are QUESTright's own ordering.
