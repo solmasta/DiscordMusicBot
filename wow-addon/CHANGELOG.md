@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.45-beta
+- Fixed the travel advice between continents: it now says which way to go (e.g. from Undercity to Kalimdor: take the zeppelin to Orgrimmar) instead of the same Horde/Alliance line every time.
+- The area step no longer silently points somewhere outside the chosen area: a learned hub in the wrong zone is ignored, and if a saved hub is in another zone the step says so ("Swamp of Sorrows (stop is in Thousand Needles)").
+
 ## 0.9.44-beta
 - Guide window tidied up: the action (GO / DO / TURN IN) sits on a colour band, a % done next to the step count, thin dividers above Coming up and the buttons, and all buttons in a neat grid. Fixed the Share quest button, which sat outside the window's edge and was hard to find.
 

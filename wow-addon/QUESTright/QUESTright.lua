@@ -1065,6 +1065,19 @@ function FQ_PlanArea()
     end
 end
 
+-- Is this map the zone (or a part of it)?
+local function mapIsInZone(map, zone)
+    if not (map and zone and C_Map and C_Map.GetMapInfo) then return true end   -- can't tell: allow
+    local m, guard = map, 0
+    while m and guard < 6 do
+        local info = C_Map.GetMapInfo(m)
+        if not info then return true end
+        if info.name and info.name:lower() == zone:lower() then return true end
+        m, guard = info.parentMapID, guard + 1
+    end
+    return false
+end
+
 -- Entrance: the spot you saved, else the busiest learned quest-giver hub in the zone.
 local function areaEntrance()
     local area = db.area
@@ -1073,10 +1086,10 @@ local function areaEntrance()
     if e then return { map = e.map, x = e.x, y = e.y, title = "Entrance: " .. area, key = "Entrance: " .. area, stage = 1, entrance = true } end
     local best, bestN
     for title, L in pairs(db.learned) do
-        if L.zone == area and L.pickup then
+        if L.zone == area and L.pickup and mapIsInZone(L.pickup.map, area) then
             local n = 0
             for _, M in pairs(db.learned) do
-                if M.zone == area and M.pickup then
+                if M.zone == area and M.pickup and mapIsInZone(M.pickup.map, area) then
                     local d = legYards(L.pickup, M.pickup)
                     if d and d <= 150 then n = n + 1 end
                 end
@@ -2461,7 +2474,15 @@ function guideUpdate()
         guide.band:SetColorTexture((tonumber(hx:sub(1, 2), 16) or 255) / 255, (tonumber(hx:sub(3, 4), 16) or 255) / 255,
             (tonumber(hx:sub(5, 6), 16) or 255) / 255, 0.22)
     end
-    guide.name:SetText(step.entrance and (db.area or "your quest area") or (step.key or step.title or "Waypoint"))
+    do
+        local nm = step.entrance and (db.area or "your quest area") or (step.key or step.title or "Waypoint")
+        if step.entrance and db.area and step.map and not mapIsInZone(step.map, db.area) then
+            local zi = C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(step.map)
+            local zn = zi and zi.name
+            nm = nm .. " (stop is in " .. ((zn and zn ~= "?") and zn or "another zone") .. ")"
+        end
+        guide.name:SetText(nm)
+    end
 
     local parts = {}
     local L = step.key and db.learned[step.key]
@@ -4091,9 +4112,17 @@ local function travelAdvice(step)
     if CITY_MAPS[pn] then t = t .. " Leave the city first." end
     if pi and si and pi ~= si then
         local horde = UnitFactionGroup and UnitFactionGroup("player") == "Horde"
-        t = t .. " Another continent, so no flying there. " ..
-            (horde and "Take the Orgrimmar zeppelin to Undercity, or a boat to Booty Bay."
-                      or "Take the Auberdine boat to Menethil, or a mage portal.")
+        local how
+        if pi == 0 and si == 1 then      -- Eastern Kingdoms -> Kalimdor
+            how = horde and "Take the zeppelin from Undercity to Orgrimmar, or the boat from Booty Bay to Ratchet."
+                         or "Take the boat from Menethil Harbor to Auberdine, or the one from Stormwind harbor to Teldrassil."
+        elseif pi == 1 and si == 0 then  -- Kalimdor -> Eastern Kingdoms
+            how = horde and "Take the zeppelin from Orgrimmar to Undercity, or the boat from Ratchet to Booty Bay."
+                         or "Take the boat from Auberdine to Menethil Harbor, or the one from Teldrassil to Stormwind."
+        else
+            how = "Use a boat, zeppelin or portal."
+        end
+        t = t .. " Another continent, so no flying there. " .. how .. " A mage portal also works."
         return t
     end
     local yards = vectorToWaypoint(step)
