@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.49-beta
+Fixes found by a new stress test (the addon run in a simulated client: six characters, every command and button, hundreds of quest cycles):
+- Fixed: starting any built-in pickup route or imported guide gave a Lua error (since 0.9.40).
+- Fixed: the guide window's Share quest button gave a Lua error (since 0.9.43).
+- Route planning is about 15x faster with a full quest log (about 55 ms down to under 5 ms per rebuild in the test), with exactly the same routes.
+- A damaged saved hint no longer breaks the hint box.
+
 ## 0.9.48-beta
 - Area start point fixed: when you choose an area (or a leveling guide does), the first stop is now that zone's main quest hub, worked out from the built-in quest data (the spot where most quests for your faction and the zone's level start: e.g. Stonard, the Crossroads, Brill, Grom'gol, Goldshire, Auberdine). Before, it could use a quest you had learned elsewhere and send you to the wrong zone.
 - Zone checks now compare map IDs, not names, and an old saved route that points outside the area is rebuilt automatically.

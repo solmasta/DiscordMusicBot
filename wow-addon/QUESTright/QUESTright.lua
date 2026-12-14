@@ -457,7 +457,7 @@ local function buildHintText(wp)
     if kinds.reputation then out[#out + 1] = "Tip: reputation gain - turn in related quests together." end
 
     local note = db.hints[wp.key]
-    if note and note ~= "" then out[#out + 1] = "|cff66ccffNote:|r " .. note end
+    if type(note) == "string" and note ~= "" then out[#out + 1] = "|cff66ccffNote:|r " .. note end
 
     -- Other stops that can be done on the same trip.
     local here = waypointWorldPos(wp)
@@ -836,6 +836,7 @@ local function questState(title)
     end
     return false, false
 end
+FQ_QuestState = questState
 
 -- Completed quests: the game remembers every quest this character has finished. Read that
 -- list, match the IDs to quest names in our data, and remember them as done so they are
@@ -1644,36 +1645,49 @@ local function buildPlan()
         cur = best
     end
 
-    -- Local search: 2-opt reversals and single-stop relocations.
+    -- Local search: 2-opt reversals and single-stop relocations. Each move's change in
+    -- length is worked out from the few legs it touches; only a move that is shorter gets
+    -- built in full and checked for pickup -> objective -> turn-in order.
     local improved = true
     local passes = 0
+    local function D(a, b) if not (a and b) then return 0 end return dist(a, b) end
     while improved and passes < 50 do
         improved, passes = false, passes + 1
-        local len = pathLength(start, seq)
-        for i = 1, #seq - 1 do
-            for j = i + 1, #seq do
-                local trial = {}
-                for k = 1, i - 1 do trial[#trial + 1] = seq[k] end
-                for k = j, i, -1 do trial[#trial + 1] = seq[k] end
-                for k = j + 1, #seq do trial[#trial + 1] = seq[k] end
-                if validOrder(trial) then
-                    local l = pathLength(start, trial)
-                    if l < len - 0.01 then seq, len, improved = trial, l, true end
+        local n = #seq
+        for i = 1, n - 1 do
+            for j = i + 1, n do
+                local prev = (i == 1) and start or seq[i - 1]
+                local nxt = seq[j + 1]
+                local delta = D(prev, seq[j]) + D(seq[i], nxt) - D(prev, seq[i]) - D(seq[j], nxt)
+                if delta < -0.01 then
+                    local trial = {}
+                    for k = 1, i - 1 do trial[#trial + 1] = seq[k] end
+                    for k = j, i, -1 do trial[#trial + 1] = seq[k] end
+                    for k = j + 1, n do trial[#trial + 1] = seq[k] end
+                    if validOrder(trial) then seq, improved = trial, true end
                 end
             end
         end
-        for i = 1, #seq do
-            for j = 1, #seq do
-                if i ~= j then
-                    local trial = {}
-                    for k = 1, #seq do if k ~= i then trial[#trial + 1] = seq[k] end end
-                    table.insert(trial, j, seq[i])
-                    if validOrder(trial) then
-                        local l = pathLength(start, trial)
-                        if l < len - 0.01 then seq, len, improved = trial, l, true end
+        for i = 1, n do
+            local s = seq[i]
+            local pi = (i == 1) and start or seq[i - 1]
+            local ni = seq[i + 1]
+            local gain = D(pi, s) + D(s, ni) - D(pi, ni)
+            -- the route without stop i: index k of it is seq[k] before i, seq[k + 1] after
+            local function tr(k) if k < 1 then return start end if k < i then return seq[k] end return seq[k + 1] end
+            for j = 1, n do
+                if j ~= i then
+                    local a, b = tr(j - 1), (j <= n - 1) and tr(j) or nil
+                    local delta = D(a, s) + D(s, b) - D(a, b) - gain
+                    if delta < -0.01 then
+                        local trial = {}
+                        for k = 1, n do if k ~= i then trial[#trial + 1] = seq[k] end end
+                        table.insert(trial, j, s)
+                        if validOrder(trial) then seq, improved = trial, true break end
                     end
                 end
             end
+            if improved then break end
         end
     end
     -- Start from where you stand: quests to pick up right next to you come first, nearest
@@ -1766,6 +1780,7 @@ local function logIndexOf(title)
         if not isHeader and t == title then return i end
     end
 end
+FQ_LogIndexOf = logIndexOf
 
 local function inParty()
     return (IsInGroup and IsInGroup()) or (GetNumPartyMembers and GetNumPartyMembers() > 0)
@@ -3110,7 +3125,7 @@ local function startQuestGuide(name)
     FQ_SyncCompleted(true)
     local kept, skipped = {}, 0
     for _, st in ipairs(steps) do
-        if st.key and db.done[st.key] and not questState(st.key) then skipped = skipped + 1
+        if st.key and db.done[st.key] and not FQ_QuestState(st.key) then skipped = skipped + 1
         else kept[#kept + 1] = st end
     end
     if #kept == 0 then say("You have already finished every quest in '" .. name .. "'.") return end
@@ -3875,7 +3890,7 @@ shareBtn:SetScript("OnClick", function()
     -- One click shares the quest this step is for; Shift-click (or no quest) opens the list.
     local title = active and (active.key or active.title)
     if IsShiftKeyDown and IsShiftKeyDown() then FQ_ToggleShare() return end
-    if title and logIndexOf(title) then
+    if title and FQ_LogIndexOf(title) then
         local ok, why = FQ_ShareOne(title)
         if ok then say("Shared '" .. title .. "' with your party.") else say(why) end
     else
