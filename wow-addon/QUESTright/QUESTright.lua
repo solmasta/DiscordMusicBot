@@ -2276,6 +2276,15 @@ guide.hintBG:SetColorTexture(0.20, 0.16, 0.07, 1)
 guide.accent = guide:CreateTexture(nil, "ARTWORK")
 guide.accent:SetSize(4, 34)
 guide.accent:SetPoint("TOPLEFT", 8, -60)
+guide.band = guide:CreateTexture(nil, "BACKGROUND", nil, -7)
+guide.band:SetPoint("TOPLEFT", 14, -57)
+guide.band:SetSize(GW, 22)
+guide.sep1 = guide:CreateTexture(nil, "ARTWORK")
+guide.sep1:SetColorTexture(0.35, 0.4, 0.6, 0.55)
+guide.sep1:SetSize(GW, 1)
+guide.sep2 = guide:CreateTexture(nil, "ARTWORK")
+guide.sep2:SetColorTexture(0.35, 0.4, 0.6, 0.55)
+guide.sep2:SetSize(GW, 1)
 guide.upLabel = mkText(guide, "GameFontNormalSmall", GW)
 guide.upLabel:SetPoint("TOPLEFT", 14, -278)
 guide.upLabel:SetText("Coming up")
@@ -2307,7 +2316,7 @@ guide.empty1:SetPoint("TOP", guide, "TOP", 0, -170)
 guide.empty2 = mkButton(guide, "", 220, 24)
 guide.empty2:SetPoint("TOP", guide, "TOP", 0, -206)
 
-local stepEls = { guide.accent, guide.howBG, guide.stepNo, guide.action, guide.name, guide.how, guide.sub, guide.hint, guide.upLabel,
+local stepEls = { guide.accent, guide.band, guide.sep1, guide.howBG, guide.stepNo, guide.action, guide.name, guide.how, guide.sub, guide.hint, guide.upLabel,
                   guide.back, guide.skip, guide.replan, guide.barBG, guide.barFill }
 for _, fs in ipairs(guide.up) do stepEls[#stepEls + 1] = fs end
 local emptyEls = { guide.emptyText, guide.empty1, guide.empty2 }
@@ -2340,19 +2349,25 @@ guide.empty2:SetScript("OnClick", function(self) if self.fn then self.fn() end e
 -- Stack the text blocks under each other so nothing overlaps or gets clipped, and size the
 -- panel to the content (the old fixed positions cut off long travel/turn-in text).
 local function placeButtons(y, withNav)
-    local function at(b, x, yy, w, h) b:ClearAllPoints(); b:SetPoint("TOPLEFT", guide, "TOPLEFT", x, -yy); b:SetSize(w, h) end
+    local function at(b, x, yy, w, h) if b then b:ClearAllPoints(); b:SetPoint("TOPLEFT", guide, "TOPLEFT", x, -yy); b:SetSize(w, h) end end
+    guide.sep2:ClearAllPoints(); guide.sep2:SetPoint("TOPLEFT", guide, "TOPLEFT", 14, -y)
+    y = y + 8
     if withNav then
         at(guide.back, 14, y, 144, 28)
         at(guide.skip, 162, y, 144, 28)
         y = y + 34
+        at(guide.replan, 14, y, 94, 22)
+        at(guide.shareBtn, 112, y, 94, 22)
+        at(guide.stopBtn, 210, y, 96, 22)
+    else
+        at(guide.shareBtn, 14, y, 144, 22)
+        at(guide.stopBtn, 162, y, 144, 22)
     end
-    at(guide.areasBtn, 14, y, 70, 22)
-    if guide.wpBtn then at(guide.wpBtn, 88, y, 70, 22) end
-    if guide.guidesBtn then at(guide.guidesBtn, 162, y, 70, 22) end
-    at(guide.settingsBtn, 236, y, 70, 22)
     y = y + 26
-    if withNav then at(guide.replan, 14, y, 144, 22) end
-    if guide.stopBtn then at(guide.stopBtn, withNav and 162 or 14, y, withNav and 144 or 292, 22) end
+    at(guide.areasBtn, 14, y, 70, 22)
+    at(guide.wpBtn, 88, y, 70, 22)
+    at(guide.guidesBtn, 162, y, 70, 22)
+    at(guide.settingsBtn, 236, y, 70, 22)
     return y + 22
 end
 
@@ -2387,6 +2402,8 @@ local function layoutGuide()
     else
         guide.hintBG:Hide()
     end
+    guide.sep1:ClearAllPoints(); guide.sep1:SetPoint("TOPLEFT", guide, "TOPLEFT", 14, -y)
+    y = y + 8
     put(guide.upLabel, 12, 2)
     for i = 1, 4 do put(guide.up[i], 12, 1) end
     y = y + 8
@@ -2434,13 +2451,15 @@ function guideUpdate()
     end
 
     local act = actionFor(step)
-    guide.stepNo:SetText(string.format("Step %d of %d", routeIndex, #route))
+    guide.stepNo:SetText(string.format("Step %d of %d   |cff888888%d%% done|r", routeIndex, #route, math.floor(100 * (routeIndex - 1) / #route)))
     guide.barFill:SetWidth(math.max(1, GW * (routeIndex - 1) / #route))
     guide.action:SetText(act[2] .. act[1] .. "|r")
     do
         local hx = act[2]:sub(5, 10)
         guide.accent:SetColorTexture((tonumber(hx:sub(1, 2), 16) or 255) / 255, (tonumber(hx:sub(3, 4), 16) or 255) / 255,
             (tonumber(hx:sub(5, 6), 16) or 255) / 255, 1)
+        guide.band:SetColorTexture((tonumber(hx:sub(1, 2), 16) or 255) / 255, (tonumber(hx:sub(3, 4), 16) or 255) / 255,
+            (tonumber(hx:sub(5, 6), 16) or 255) / 255, 0.22)
     end
     guide.name:SetText(step.entrance and (db.area or "your quest area") or (step.key or step.title or "Waypoint"))
 

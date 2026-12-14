@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.44-beta
+- Guide window tidied up: the action (GO / DO / TURN IN) sits on a colour band, a % done next to the step count, thin dividers above Coming up and the buttons, and all buttons in a neat grid. Fixed the Share quest button, which sat outside the window's edge and was hard to find.
+
 ## 0.9.43-beta
 - The Share quest button on the guide window now shares the quest your current step is for with one click. Shift-click it to pick any quest from your log.
 
