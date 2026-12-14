@@ -11,7 +11,7 @@ A Zygor-style questing helper for **WoW Forever**. A rotating arrow and plain-la
 - **Pickup routes:** 133 built-in guides for every zone, the six cities and the dungeons, listed under Guides with faction filter and paging
 - Leveling paths for Alliance and Horde (1-60); importable quest guides
 - No suggestions for quests more than 1 level above you
-- Share quests with your party: `/fq share`, `/fq share <quest>` or `/fq share all`
+- Share quests with your party: Share button on the guide window opens your quest log with a Share button per quest (or `/fq share <quest>` / `/fq share all`)
 - Flight plans from the flight paths you've discovered
 - Dungeons window: Forever's new dungeons and the classic dungeons, with levels, quest lists (marked Unverified where not confirmed), info and entrance waypoints
 - Route pins on the world map; arrow learns ground you have travelled to go round mountains and water

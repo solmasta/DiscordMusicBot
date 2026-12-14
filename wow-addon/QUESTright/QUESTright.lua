@@ -698,7 +698,8 @@ function usage()
     print("  /fq way <x> <y> [title]   waypoint in current zone (coords 0-100)")
     print("  /fq pin                   waypoint at your current position")
     print("  /fq done [sync]           read your finished quests from the game;  /fq done <quest> / undone <quest> by hand")
-    print("  /fq share [quest|all]     share a quest (default: the one you're on) with your party")
+    print("  /fq share                 open the Share window (also the Share button on the guide)")
+    print("  /fq share <quest>|all     send a quest, or your whole log, to your party")
     print("  /fq stop <pickup|do|turnin> <quest> <x> <y>   save a quest stop")
     print("  /fq quest <quest> <x> <y> shortcut for a 'do' stop, then go there")
     print("  /fq plan                  build the optimal order for all saved stops")
@@ -1700,11 +1701,22 @@ local function logIndexOf(title)
     end
 end
 
+local function inParty()
+    return (IsInGroup and IsInGroup()) or (GetNumPartyMembers and GetNumPartyMembers() > 0)
+        or (GetNumSubgroupMembers and GetNumSubgroupMembers() > 0) or false
+end
+
 local function shareOne(title)
     local i = logIndexOf(title)
     if not i then return false, "'" .. title .. "' is not in your quest log." end
-    local inGroup = (IsInGroup and IsInGroup()) or (GetNumPartyMembers and GetNumPartyMembers() > 0) or (GetNumSubgroupMembers and GetNumSubgroupMembers() > 0)
-    if not inGroup then return false, "You are not in a party." end
+    if not inParty() then return false, "You are not in a party." end
+    local _, _, _, _, qid = logInfo(i)
+    if QL and QL.PushQuestToParty and qid then   -- newer clients
+        if QL.IsPushableQuest and not QL.IsPushableQuest(qid) then return false, "'" .. title .. "' can't be shared." end
+        QL.PushQuestToParty(qid)
+        return true
+    end
+    if not (SelectQuestLogEntry and QuestLogPushQuest) then return false, "Sharing isn't available on this client." end
     local prev = GetQuestLogSelection and GetQuestLogSelection()
     SelectQuestLogEntry(i)
     local ok = GetQuestLogPushable and GetQuestLogPushable()
@@ -1713,9 +1725,9 @@ local function shareOne(title)
     if not ok then return false, "'" .. title .. "' can't be shared." end
     return true
 end
+FQ_ShareOne, FQ_InParty = shareOne, inParty
 
 function FQ_ShareQuest(arg)
-    if not (SelectQuestLogEntry and QuestLogPushQuest) then say("Sharing isn't available on this client.") return end
     arg = arg and arg:gsub("^%s+", ""):gsub("%s+$", "") or ""
     if arg:lower() == "all" then
         local list = {}
@@ -1736,7 +1748,7 @@ function FQ_ShareQuest(arg)
         return
     end
     local title = arg ~= "" and arg or (active and active.title)
-    if not title then say("Usage: /fq share [quest name | all]  (no name: the quest you're on)") return end
+    if not title then say("Usage: /fq share <quest name | all>, or /fq share to open the Share window.") return end
     local ok, why = shareOne(title)
     if ok then say("Shared '" .. title .. "' with your party.") else say(why) end
 end
@@ -1760,8 +1772,6 @@ function handlers.undone(args)
     db.done[args] = nil
     say("'" .. args .. "' can be suggested again.")
 end
-
-function handlers.share(args) FQ_ShareQuest(args) end
 
 function handlers.next() if not nextInRoute() then say("No more stops.") end end
 
@@ -2086,7 +2096,7 @@ end
 oy = oy - 24
 optButton("Clear area", 100, function() db.area = nil; refreshOptions() end)
 optButton("Clear route", 100, function() if SlashCmdList.FOREVERQUESTING then SlashCmdList.FOREVERQUESTING("clearroute") end end, 130)
-optButton("Share quest", 100, function() FQ_ShareQuest("") end, 238)
+optButton("Share quests", 100, function() FQ_ToggleShare() end, 238)
 oy = oy - 30
 
 -- Maintenance
@@ -3688,6 +3698,83 @@ stopBtn:SetScript("OnClick", function()
     guideUpdate()
 end)
 
+-- Share window: your quest log with a Share button on each quest.
+local shp = makePanel("ForeverQuestingShare", 340, 540)
+shp:SetPoint("CENTER", 40, 0)
+shp:SetFrameStrata("DIALOG")
+local shTitle = mkText(shp, "GameFontNormalLarge", 280)
+shTitle:SetPoint("TOPLEFT", 14, -14)
+shTitle:SetText("Share quests")
+local shNote = mkText(shp, "GameFontDisableSmall", 312)
+shNote:SetPoint("TOPLEFT", 14, -40)
+local SH_ROWS = 15
+local shRows = {}
+for i = 1, SH_ROWS do
+    local y = -76 - (i - 1) * 26
+    local row = {}
+    row.text = mkText(shp, "GameFontHighlight", 236)
+    row.text:SetPoint("TOPLEFT", 14, y - 4)
+    row.text:SetMaxLines(1)
+    row.btn = mkButton(shp, "Share", 64, 22)
+    row.btn:SetPoint("TOPRIGHT", -16, y)
+    shRows[i] = row
+end
+local shPage, shPageText = 1, mkText(shp, "GameFontNormalSmall", 100, "CENTER")
+local shPrev, shNext = mkButton(shp, "<", 30, 22), mkButton(shp, ">", 30, 22)
+local shAll = mkButton(shp, "Share all", 90, 24)
+shAll:SetPoint("BOTTOMLEFT", 14, 14)
+shPrev:SetPoint("BOTTOM", -50, 16)
+shPageText:SetPoint("BOTTOM", 0, 20)
+shNext:SetPoint("BOTTOM", 50, 16)
+local shRefresh = mkButton(shp, "Refresh", 80, 24)
+shRefresh:SetPoint("BOTTOMRIGHT", -16, 14)
+
+local function refreshShare()
+    if not db then return end
+    local list = {}
+    for i = 1, logCount() do
+        local t, lvl, isHeader = logInfo(i)
+        if t and not isHeader then list[#list + 1] = { title = t, level = lvl } end
+    end
+    shNote:SetText(FQ_InParty() and "Pick a quest to send to everyone in your party. They get the game's normal 'share quest' prompt."
+                                or "|cffff9933You are not in a party.|r Join a party first, then share.")
+    local pages = math.max(1, math.ceil(#list / SH_ROWS))
+    if shPage > pages then shPage = pages end
+    shPageText:SetText(shPage .. " / " .. pages)
+    for i = 1, SH_ROWS do
+        local row, q = shRows[i], list[(shPage - 1) * SH_ROWS + i]
+        if q then
+            row.text:SetText((q.level and q.level > 0 and ("[" .. q.level .. "] ") or "") .. q.title)
+            row.btn:SetScript("OnClick", function()
+                local ok, why = FQ_ShareOne(q.title)
+                if ok then say("Shared '" .. q.title .. "' with your party.") else say(why) end
+            end)
+            row.text:Show(); row.btn:Show()
+        else
+            row.text:Hide(); row.btn:Hide()
+        end
+    end
+    shPrev:SetEnabled(shPage > 1)
+    shNext:SetEnabled(shPage < pages)
+end
+shPrev:SetScript("OnClick", function() shPage = shPage - 1; refreshShare() end)
+shNext:SetScript("OnClick", function() shPage = shPage + 1; refreshShare() end)
+shRefresh:SetScript("OnClick", refreshShare)
+shAll:SetScript("OnClick", function() FQ_ShareQuest("all") end)
+shp:SetScript("OnShow", function() shPage = 1; refreshShare() end)
+
+function FQ_ToggleShare()
+    if shp:IsShown() then shp:Hide() else shp:Show() end
+end
+function handlers.share(args)
+    if args == nil or args:gsub("%s", "") == "" then FQ_ToggleShare() else FQ_ShareQuest(args) end
+end
+
+local shareBtn = mkButton(guide, "Share", 70)
+guide.shareBtn = shareBtn
+shareBtn:SetPoint("LEFT", guide.stopBtn, "RIGHT", 6, 0)
+shareBtn:SetScript("OnClick", FQ_ToggleShare)
+
 function FQ_ApplyScales()
     if not db then return end
     arrow:SetScale(db.arrowScale or 1.5)
@@ -4334,7 +4421,7 @@ end
 -- on top of it (or of another window).
 do
     local names = { "ForeverQuestingPicker", "ForeverQuestingWaypoints", "ForeverQuestingGuides",
-                    "ForeverQuestingDungeons", "ForeverQuestingDungeonQuests", "ForeverQuestingOptions" }
+                    "ForeverQuestingDungeons", "ForeverQuestingDungeonQuests", "ForeverQuestingOptions", "ForeverQuestingShare" }
     local function place(f)
         local g = _G["ForeverQuestingGuide"]
         if f.fqMoved or not g then return end

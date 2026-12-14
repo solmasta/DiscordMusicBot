@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.41-beta
+- Share window: a Share button on the guide window (and /fq share, and Settings) opens your quest log with a Share button on every quest, plus Share all. Needs you to be in a party. /fq share <quest> and /fq share all still send directly. Also works on clients that use the newer quest-sharing call.
+
 ## 0.9.40-beta
 - Finished quests are no longer suggested. QUESTright reads the list of quests your character has completed from the game at login and when you turn one in, and leaves those out of pickup suggestions, area routes and the pickup guides (guides say how many steps they skipped). /fq done re-reads the list; /fq done <quest> and /fq undone <quest> adjust it by hand. Forever-only quests the game's list can't identify are remembered when you turn them in.
 
