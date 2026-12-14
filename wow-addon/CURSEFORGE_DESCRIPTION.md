@@ -14,7 +14,7 @@ A Zygor-style questing helper for **WoW Forever**. A rotating arrow and plain-la
 - Share quests with your party: Share button on the guide window opens your quest log with a Share button per quest (or `/fq share <quest>` / `/fq share all`)
 - Flight plans from the flight paths you've discovered
 - Dungeons window: Forever's new dungeons and the classic dungeons, with levels, quest lists (marked Unverified where not confirmed), info and entrance waypoints
-- Route pins on the world map; arrow learns ground you have travelled to go round mountains and water
+- Route pins on the world map; arrow learns ground you have travelled and points round obstacles when you get stuck
 - Questie is optional; if installed, its data is also used
 
 **Beta notes:** this is an early test version and has had little in-game testing. Please report Lua errors (first line of the message) and anything that points the wrong way, with your zone, level and what the arrow showed.

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.42-beta
+- Arrow now steers round obstacles. If you are running toward the arrow but not moving (a mountain, cliff or wall in the way), it points to one side instead, turns further each time you stay stuck, then switches sides. Places where you got stuck are remembered, so the same approach is steered round next time. /fq detour on|off|now|clear (now = I'm stuck here, point round it), plus a Settings checkbox.
+
 ## 0.9.41-beta
 - Share window: a Share button on the guide window (and /fq share, and Settings) opens your quest log with a Share button on every quest, plus Share all. Needs you to be in a party. /fq share <quest> and /fq share all still send directly. Also works on clients that use the newer quest-sharing call.
 

@@ -698,6 +698,7 @@ function usage()
     print("  /fq way <x> <y> [title]   waypoint in current zone (coords 0-100)")
     print("  /fq pin                   waypoint at your current position")
     print("  /fq done [sync]           read your finished quests from the game;  /fq done <quest> / undone <quest> by hand")
+    print("  /fq detour [on|off|now|clear]   arrow steers round mountains when you are stuck;  now = I am stuck here")
     print("  /fq share                 open the Share window (also the Share button on the guide)")
     print("  /fq share <quest>|all     send a quest, or your whole log, to your party")
     print("  /fq stop <pickup|do|turnin> <quest> <x> <y>   save a quest stop")
@@ -2075,6 +2076,7 @@ oy = oy - 18
 optCheck("Use Questie's quest data when it's installed", function() return db.useQuestie ~= false end, function(v) db.useQuestie = v end)
 optCheck("Leveling path switches my area automatically", function() return db.pathAutoSwitch == true end, function(v) db.pathAutoSwitch = v end)
 optCheck("Steer round water and mountains along ground I have travelled", function() return db.trailRoute ~= false end, function(v) db.trailRoute = v end)
+optCheck("Point the arrow round obstacles when I get stuck", function() return db.detour ~= false end, function(v) db.detour = v end)
 optCheck("Plan flights for long trips", function() return db.flightPlans ~= false end, function(v) db.flightPlans = v end)
 optCheck("Add stops from learned quest data", function() return db.autoStops ~= false end, function(v) db.autoStops = v end)
 optSlider("Nearby-stop hint radius", 50, 400, 10, function() return db.nearby or NEARBY_YARDS end, function(v) db.nearby = v end, yd)
@@ -4307,7 +4309,7 @@ do
     end
 
     local cache = {}
-    function FQ_TrailSteer(wp)
+    local function trailSteer(wp)
         if not db or db.trailRoute == false or not wp or wp.wx then return end
         if UnitOnTaxi and UnitOnTaxi("player") then return end
         local now = GetTime()
@@ -4339,6 +4341,118 @@ do
         pick.instance, pick.map, pick.x, pick.y = inst, wp.map, wp.x, wp.y
         cache.pt = pick
         return pick
+    end
+
+    -- Blocked? The game gives no terrain data, so the addon notices when you are pressing
+    -- forward but not moving (a mountain, cliff or wall in the way) and points the arrow
+    -- to one side instead, turning further each time you stay stuck. Places where you got
+    -- stuck are remembered, so the same approach is steered round next time.
+    local det, hist, lastSide, lastSay, blockAcc = nil, {}, 1, 0, 0
+    local function dist2(a, b) return math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2) end
+
+    local function rememberBlock(inst, me, dest)
+        db.blocked = db.blocked or {}
+        local list = db.blocked[inst]
+        if not list then list = {}; db.blocked[inst] = list end
+        list[#list + 1] = { x = me.x, y = me.y, a = math.atan2(dest.y - me.y, dest.x - me.x) }
+        if #list > 300 then table.remove(list, 1) end
+    end
+
+    local function angDiff(a, b)
+        local d = (a - b) % (2 * math.pi)
+        if d > math.pi then d = d - 2 * math.pi end
+        return math.abs(d)
+    end
+
+    local mon = CreateFrame("Frame")
+    mon:SetScript("OnUpdate", function(_, el)
+        blockAcc = blockAcc + el
+        if blockAcc < 0.5 then return end
+        blockAcc = 0
+        if not db or db.detour == false or not active or active.wx then det, hist = nil, {} return end
+        if (UnitOnTaxi and UnitOnTaxi("player")) or (IsFlying and IsFlying()) or (IsFalling and IsFalling()) then hist = {} return end
+        local _, _, me, inst = playerWorldPos()
+        local dest, dinst = waypointWorldPos(active)
+        if not (me and inst and dest and dinst == inst) then det, hist = nil, {} return end
+        if det and det.wp ~= active then det = nil end
+        local now = GetTime()
+        hist[#hist + 1] = { t = now, x = me.x, y = me.y }
+        while #hist > 1 and now - hist[1].t > 5 do table.remove(hist, 1) end
+        if dist2(me, dest) < 40 then det, hist = nil, {} return end
+        local speed = GetUnitSpeed and GetUnitSpeed("player") or 0
+        local span = now - hist[1].t
+        local stuck = speed and speed > 0 and span >= 3.5 and dist2(me, hist[1]) < 5
+        if det then
+            if dist2(me, { x = det.sx, y = det.sy }) > 100 or now > det.untilT then
+                det = nil          -- got clear (or gave up): try the straight way again
+            elseif stuck then      -- still stuck going round: turn further, then try the other side
+                det.ang = det.ang + math.rad(30)
+                if det.ang > math.rad(150) then det.ang, det.side = math.rad(60), -det.side; lastSide = det.side end
+                det.sx, det.sy, det.untilT = me.x, me.y, now + 12
+                hist = {}
+            end
+        elseif stuck then
+            rememberBlock(inst, me, dest)
+            lastSide = -lastSide
+            det = { wp = active, side = lastSide, ang = math.rad(70), sx = me.x, sy = me.y, untilT = now + 12 }
+            hist = {}
+            if now - lastSay > 15 then lastSay = now; say("Blocked ahead: pointing the arrow round it. (/fq detour off to turn this off)") end
+        end
+    end)
+
+    function FQ_TrailSteer(wp)
+        if db and db.detour ~= false and wp and not wp.wx then
+            local _, _, me, inst = playerWorldPos()
+            local dest, dinst = waypointWorldPos(wp)
+            if me and inst and dest and dinst == inst then
+                local ang, side = nil, nil
+                if det and det.wp == wp then
+                    ang, side = det.ang, det.side
+                else
+                    -- earlier blocked spots: same place, same direction of approach
+                    local list = db.blocked and db.blocked[inst]
+                    if list then
+                        local a = math.atan2(dest.y - me.y, dest.x - me.x)
+                        for _, b in ipairs(list) do
+                            if dist2(me, b) < 50 and angDiff(a, b.a) < 0.6 then ang, side = math.rad(70), (b.a > a) and 1 or -1 break end
+                        end
+                    end
+                end
+                if ang then
+                    local dx, dy = dest.x - me.x, dest.y - me.y
+                    local len = math.sqrt(dx * dx + dy * dy)
+                    if len > 1 then
+                        dx, dy = dx / len, dy / len
+                        local th = side * ang
+                        local rx, ry = dx * math.cos(th) - dy * math.sin(th), dx * math.sin(th) + dy * math.cos(th)
+                        return { wx = me.x + rx * 120, wy = me.y + ry * 120, instance = inst, map = wp.map, x = wp.x, y = wp.y }
+                    end
+                end
+            end
+        end
+        return trailSteer(wp)
+    end
+
+    function handlers.detour(args)
+        args = (args or ""):lower()
+        if args == "off" then db.detour = false; det = nil; say("Detour steering off.")
+        elseif args == "on" then db.detour = true; say("Detour steering on.")
+        elseif args == "clear" then db.blocked = {}; say("Forgot the blocked spots.")
+        elseif args == "now" and active then
+            local _, _, me, inst = playerWorldPos()
+            local dest = waypointWorldPos(active)
+            if me and dest then
+                lastSide = -lastSide
+                det = { wp = active, side = lastSide, ang = math.rad(70), sx = me.x, sy = me.y, untilT = GetTime() + 12 }
+                rememberBlock(inst, me, dest)
+                say("Pointing the arrow round to the side. Run /fq detour now again for the other side.")
+            end
+        else
+            local n = 0
+            for _, l in pairs(db.blocked or {}) do n = n + #l end
+            say(string.format("Detour steering is %s; %d blocked spots remembered. /fq detour on|off|now|clear. 'now' = I'm stuck, point round it.",
+                db.detour == false and "off" or "on", n))
+        end
     end
 end
 
