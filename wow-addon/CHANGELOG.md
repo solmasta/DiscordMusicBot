@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.47-beta
+- /fq why now also shows which map the target is inside and where an area hub came from (saved or learned), to help track down wrong-zone stops.
+
 ## 0.9.46-beta
 - Pickups learned from your own play are only suggested for an area if their location is actually in that area (a quest learned in the wrong zone could appear under, and send you away from, the area the leveling guide picked).
 

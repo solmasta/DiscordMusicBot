@@ -4062,6 +4062,17 @@ function handlers.why()
     say(string.format("  target map: %s (id %s) at %.1f, %.1f", mapName(st.map) or "?", tostring(st.map), (st.x or 0) * 100, (st.y or 0) * 100))
     say(string.format("  you: %s (id %s) at %s", pm and mapName(pm) or "?", tostring(pm), pp and string.format("%.1f, %.1f", pp.x * 100, pp.y * 100) or "no position"))
     say("  straight-line distance: " .. (yards and string.format("%d yards", yards) or "unknown"))
+    local chain, m, guard = {}, st.map, 0
+    while m and guard < 6 do
+        local info = C_Map.GetMapInfo(m)
+        if not info then break end
+        chain[#chain + 1] = info.name .. " (" .. m .. ")"
+        m, guard = info.parentMapID, guard + 1
+    end
+    say("  target map inside: " .. (#chain > 0 and table.concat(chain, " < ") or "unknown"))
+    if st.entrance then
+        say(string.format("  area hub: area=%s, %s", tostring(db.area), db.entrances[db.area or ""] and "a hub you saved (/fq entrance)" or (st.learned and "learned from your play" or "other")))
+    end
 end
 
 function handlers.flight()
