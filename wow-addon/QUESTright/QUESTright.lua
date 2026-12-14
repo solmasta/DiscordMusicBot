@@ -1455,7 +1455,7 @@ local function effectiveStops()
             end
         else
             for title, L in pairs(db.learned) do
-                if L.zone == area and L.pickup and not questState(title) and not db.done[title]
+                if L.zone == area and L.pickup and mapIsInZone(L.pickup.map, area) and not questState(title) and not db.done[title]
                    and not manualHas(title, 1) and (not L.level or (L.level >= lvl - 6 and L.level <= lvl + (db.allowHigh and 4 or 1))) then
                     local d = me and legYards(L.pickup, me) or 1e9
                     cands[#cands + 1] = { title = title, pt = L.pickup, npc = L.pickup.npc, d = d or 1e9, level = L.level }

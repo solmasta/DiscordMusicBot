@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.46-beta
+- Pickups learned from your own play are only suggested for an area if their location is actually in that area (a quest learned in the wrong zone could appear under, and send you away from, the area the leveling guide picked).
+
 ## 0.9.45-beta
 - Fixed the travel advice between continents: it now says which way to go (e.g. from Undercity to Kalimdor: take the zeppelin to Orgrimmar) instead of the same Horde/Alliance line every time.
 - The area step no longer silently points somewhere outside the chosen area: a learned hub in the wrong zone is ignored, and if a saved hub is in another zone the step says so ("Swamp of Sorrows (stop is in Thousand Needles)").
