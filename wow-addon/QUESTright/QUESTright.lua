@@ -697,6 +697,7 @@ function usage()
     say("commands:")
     print("  /fq way <x> <y> [title]   waypoint in current zone (coords 0-100)")
     print("  /fq pin                   waypoint at your current position")
+    print("  /fq done [sync]           read your finished quests from the game;  /fq done <quest> / undone <quest> by hand")
     print("  /fq share [quest|all]     share a quest (default: the one you're on) with your party")
     print("  /fq stop <pickup|do|turnin> <quest> <x> <y>   save a quest stop")
     print("  /fq quest <quest> <x> <y> shortcut for a 'do' stop, then go there")
@@ -833,6 +834,45 @@ local function questState(title)
         if not isHeader and t == title then return true, isComplete end
     end
     return false, false
+end
+
+-- Completed quests: the game remembers every quest this character has finished. Read that
+-- list, match the IDs to quest names in our data, and remember them as done so they are
+-- never suggested or put in a route.
+local lastSync = 0
+function FQ_SyncCompleted(force)
+    if not db then return 0 end
+    local now = GetTime and GetTime() or 0
+    if not force and lastSync > 0 and now - lastSync < 30 then return 0 end
+    lastSync = now
+    local D = QUESTRIGHT_DATA
+    local ids = {}
+    local ok, res = false, nil
+    if C_QuestLog and C_QuestLog.GetAllCompletedQuestIDs then
+        ok, res = pcall(C_QuestLog.GetAllCompletedQuestIDs)
+        if ok and type(res) == "table" then for _, id in ipairs(res) do ids[id] = true end end
+    end
+    if not next(ids) and GetQuestsCompleted then
+        ok, res = pcall(GetQuestsCompleted)
+        if ok and type(res) == "table" then for id, v in pairs(res) do if v then ids[id] = true end end end
+    end
+    local flagged = (C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted) or IsQuestFlaggedCompleted
+    if not next(ids) and flagged and D then
+        for id in pairs(D) do
+            local ok2, v = pcall(flagged, id)
+            if ok2 and v then ids[id] = true end
+        end
+    end
+    local added = 0
+    if D then
+        for id in pairs(ids) do
+            local r = D[id]
+            if r and r[1] and not db.done[r[1]] then db.done[r[1]] = true; added = added + 1 end
+        end
+    end
+    db.doneIds = db.doneIds or {}
+    for id in pairs(ids) do db.doneIds[id] = true end
+    return added
 end
 
 ---------------------------------------------------------------------------
@@ -1372,6 +1412,7 @@ local NEAR_PICKUP = 150   -- yards: pickups this close to you are taken before a
 -- Manual stops plus stops inferred from what has been learned.
 local function effectiveStops()
     local out = {}
+    FQ_SyncCompleted()
     for _, w in ipairs(db.stops) do out[#out + 1] = w end
     -- New pickups are suggested only for a zone the player chose. Otherwise the route is
     -- built from the quest log alone, ordered from where the player stands.
@@ -1698,6 +1739,26 @@ function FQ_ShareQuest(arg)
     if not title then say("Usage: /fq share [quest name | all]  (no name: the quest you're on)") return end
     local ok, why = shareOne(title)
     if ok then say("Shared '" .. title .. "' with your party.") else say(why) end
+end
+
+function handlers.done(args)
+    args = (args or ""):gsub("^%s+", ""):gsub("%s+$", "")
+    if args == "" or args:lower() == "sync" then
+        local n = FQ_SyncCompleted(true)
+        local total = 0
+        for _ in pairs(db.done) do total = total + 1 end
+        say(string.format("Read your completed quests from the game: %d new, %d known in all. Done quests are not suggested or put in guides. /fq done <quest> marks one by hand; /fq undone <quest> takes it back.", n, total))
+    else
+        db.done[args] = true
+        say("Marked '" .. args .. "' as done.")
+    end
+end
+
+function handlers.undone(args)
+    args = (args or ""):gsub("^%s+", ""):gsub("%s+$", "")
+    if args == "" then say("Usage: /fq undone <quest name>") return end
+    db.done[args] = nil
+    say("'" .. args .. "' can be suggested again.")
 end
 
 function handlers.share(args) FQ_ShareQuest(args) end
@@ -2938,6 +2999,14 @@ local function startQuestGuide(name)
     if not text then return end
     local steps, err = parseQuestGuide(text)
     if not steps then say(err) return end
+    FQ_SyncCompleted(true)
+    local kept, skipped = {}, 0
+    for _, st in ipairs(steps) do
+        if st.key and db.done[st.key] and not questState(st.key) then skipped = skipped + 1
+        else kept[#kept + 1] = st end
+    end
+    if #kept == 0 then say("You have already finished every quest in '" .. name .. "'.") return end
+    steps = kept
     db.route = {}
     for i, st in ipairs(steps) do
         if st.key and st.npc then
@@ -2952,7 +3021,7 @@ local function startQuestGuide(name)
     db.activeGuide = { kind = "quest", name = name }
     handlers.route()
     FQ_CheckProgress()
-    say(string.format("Started '%s' (%d steps).", name, #steps))
+    say(string.format("Started '%s' (%d steps%s).", name, #steps, skipped > 0 and (", " .. skipped .. " skipped: already done") or ""))
 end
 
 local function startPathGuide(g)
@@ -4307,6 +4376,8 @@ f:RegisterEvent("QUEST_COMPLETE")
 f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:RegisterEvent("PLAYER_LEVEL_UP")
 pcall(f.RegisterEvent, f, "TAXIMAP_OPENED")
+pcall(f.RegisterEvent, f, "QUEST_TURNED_IN")
+pcall(f.RegisterEvent, f, "QUEST_QUERY_COMPLETE")
 for _, ev in ipairs({ "USER_WAYPOINT_UPDATED", "SUPER_TRACKING_CHANGED" }) do
     pcall(f.RegisterEvent, f, ev)   -- not every client has these events
 end
@@ -4368,8 +4439,15 @@ f:SetScript("OnEvent", function(_, event, arg1)
             C_Timer.After(1, function() FQ_Replan(true) end)
         end
         if active then refreshHint() end
+    elseif event == "QUEST_QUERY_COMPLETE" then
+        FQ_SyncCompleted(true)
+    elseif event == "QUEST_TURNED_IN" then
+        local r = QUESTRIGHT_DATA and QUESTRIGHT_DATA[arg1]
+        if r and r[1] then db.done[r[1]] = true end
     elseif event == "PLAYER_ENTERING_WORLD" then
         scanLog(false)
+        if QueryQuestsCompleted then pcall(QueryQuestsCompleted) end   -- older clients answer with an event
+        FQ_SyncCompleted(true)
         if C_Timer then
             C_Timer.After(5, FQ_UpdateGuide)
             C_Timer.After(4, FQ_CaptureTaxi)

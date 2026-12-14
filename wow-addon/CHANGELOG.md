@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.40-beta
+- Finished quests are no longer suggested. QUESTright reads the list of quests your character has completed from the game at login and when you turn one in, and leaves those out of pickup suggestions, area routes and the pickup guides (guides say how many steps they skipped). /fq done re-reads the list; /fq done <quest> and /fq undone <quest> adjust it by hand. Forever-only quests the game's list can't identify are remembered when you turn them in.
+
 ## 0.9.39-beta
 - Share quest: `/fq share` shares the quest you're on with your party; `/fq share <quest>` shares a named one; `/fq share all` shares your whole log, one every 1.5 seconds. Also a Share quest button in Settings. Uses the game's own quest sharing, so unshareable quests are skipped.
 

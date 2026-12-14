@@ -6,6 +6,7 @@ A Zygor-style questing helper for **WoW Forever**. A rotating arrow and plain-la
 - Arrow + step-by-step guide, minimap button, full settings panel
 - Quest order built from your quest log and location; nearby pickups first
 - **Choose area:** pick a zone and the route starts there (hub, then quest pickups for your level). Your quest log joins in once you are in the area
+- Knows which quests you have already finished and leaves them out of suggestions and guides
 - Built-in quest data (givers, turn-ins, locations), so no other addon is needed
 - **Pickup routes:** 133 built-in guides for every zone, the six cities and the dungeons, listed under Guides with faction filter and paging
 - Leveling paths for Alliance and Horde (1-60); importable quest guides
