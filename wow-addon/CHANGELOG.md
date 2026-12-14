@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.43-beta
+- The Share quest button on the guide window now shares the quest your current step is for with one click. Shift-click it to pick any quest from your log.
+
 ## 0.9.41-beta
 - Share window: a Share button on the guide window (and /fq share, and Settings) opens your quest log with a Share button on every quest, plus Share all. Needs you to be in a party. /fq share <quest> and /fq share all still send directly. Also works on clients that use the newer quest-sharing call.
 

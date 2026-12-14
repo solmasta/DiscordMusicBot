@@ -3770,10 +3770,28 @@ function handlers.share(args)
     if args == nil or args:gsub("%s", "") == "" then FQ_ToggleShare() else FQ_ShareQuest(args) end
 end
 
-local shareBtn = mkButton(guide, "Share", 70)
+local shareBtn = mkButton(guide, "Share quest", 90)
 guide.shareBtn = shareBtn
 shareBtn:SetPoint("LEFT", guide.stopBtn, "RIGHT", 6, 0)
-shareBtn:SetScript("OnClick", FQ_ToggleShare)
+shareBtn:SetScript("OnClick", function()
+    -- One click shares the quest this step is for; Shift-click (or no quest) opens the list.
+    local title = active and (active.key or active.title)
+    if IsShiftKeyDown and IsShiftKeyDown() then FQ_ToggleShare() return end
+    if title and logIndexOf(title) then
+        local ok, why = FQ_ShareOne(title)
+        if ok then say("Shared '" .. title .. "' with your party.") else say(why) end
+    else
+        FQ_ToggleShare()
+    end
+end)
+shareBtn:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:SetText("Share quest", 1, 1, 1)
+    GameTooltip:AddLine("Sends the quest this step is for to your party.", nil, nil, nil, true)
+    GameTooltip:AddLine("Shift-click: pick any quest from your log.", 0.7, 0.7, 0.7, true)
+    GameTooltip:Show()
+end)
+shareBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
 function FQ_ApplyScales()
     if not db then return end
