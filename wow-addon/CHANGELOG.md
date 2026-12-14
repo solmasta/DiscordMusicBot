@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.48-beta
+- Area start point fixed: when you choose an area (or a leveling guide does), the first stop is now that zone's main quest hub, worked out from the built-in quest data (the spot where most quests for your faction and the zone's level start: e.g. Stonard, the Crossroads, Brill, Grom'gol, Goldshire, Auberdine). Before, it could use a quest you had learned elsewhere and send you to the wrong zone.
+- Zone checks now compare map IDs, not names, and an old saved route that points outside the area is rebuilt automatically.
+
 ## 0.9.47-beta
 - /fq why now also shows which map the target is inside and where an area hub came from (saved or learned), to help track down wrong-zone stops.
 

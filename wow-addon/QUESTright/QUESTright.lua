@@ -1065,25 +1065,78 @@ function FQ_PlanArea()
     end
 end
 
--- Is this map the zone (or a part of it)?
+-- Is this map the zone (or a part of it)? Compared by map ID where the zone's map is
+-- known (names can differ between clients), else by name.
 local function mapIsInZone(map, zone)
     if not (map and zone and C_Map and C_Map.GetMapInfo) then return true end   -- can't tell: allow
+    local zmap = FQ_FindMapByName and FQ_FindMapByName(zone)
     local m, guard = map, 0
-    while m and guard < 6 do
+    while m and guard < 8 do
+        if zmap and m == zmap then return true end
         local info = C_Map.GetMapInfo(m)
-        if not info then return true end
-        if info.name and info.name:lower() == zone:lower() then return true end
+        if not info then return not zmap end
+        if not zmap and info.name and info.name:lower() == zone:lower() then return true end
         m, guard = info.parentMapID, guard + 1
     end
     return false
 end
+FQ_MapIsInZone = mapIsInZone
 
--- Entrance: the spot you saved, else the busiest learned quest-giver hub in the zone.
+-- The busiest quest-giver spot in a zone, from the built-in quest data: where most quests
+-- for your faction start. A dependable "quest hub" even before you've played the zone.
+local dataHubCache = {}
+local function dataHub(area)
+    local fac = (UnitFactionGroup and UnitFactionGroup("player") == "Horde") and "H" or "A"
+    local ck = area .. ":" .. fac
+    if dataHubCache[ck] ~= nil then return dataHubCache[ck] or nil end
+    local amap = FQ_FindMapByName and FQ_FindMapByName(area)
+    local pts = {}
+    if amap and QUESTRIGHT_DATA then
+        -- one point per quest (an item-started quest lists every drop spot), and your
+        -- faction's quests count double so its own town wins over a neutral one
+        -- only quests in the zone's own level range (not raid or end-game repeatables),
+        -- each quest name once
+        local lo, hi = 1, 60
+        for _, z in ipairs(ZONES) do if z[1] == area then lo, hi = z[2] - 3, z[3] + 3 break end end
+        local seen = {}
+        for _, r in pairs(QUESTRIGHT_DATA) do
+            if (r[4] == "" or r[4] == fac) and r[7] and r[7] ~= "" and r[2] >= lo and r[2] <= hi and not seen[r[1]] then
+                seen[r[1]] = true
+                for m, x, y in r[7]:gmatch("(%d+):(%d+):(%d+)") do
+                    if tonumber(m) == amap then
+                        pts[#pts + 1] = { x = tonumber(x) / 1000, y = tonumber(y) / 1000, w = (r[4] == fac) and 2 or 1 }
+                        break
+                    end
+                end
+            end
+        end
+        local zq = QUESTRIGHT_ZONEQ and QUESTRIGHT_ZONEQ[area]
+        for _, r in ipairs(zq or {}) do
+            if r[3] == "" or r[3] == fac then pts[#pts + 1] = { x = r[5] / 1000, y = r[6] / 1000, w = (r[3] == fac) and 2 or 1 } end
+        end
+    end
+    local best, bestN
+    for _, p in ipairs(pts) do
+        local n = 0
+        for _, q in ipairs(pts) do
+            if math.abs(p.x - q.x) < 0.03 and math.abs(p.y - q.y) < 0.03 then n = n + q.w end
+        end
+        if not bestN or n > bestN then best, bestN = p, n end
+    end
+    local hub = (best and bestN >= 4) and { map = amap, x = best.x, y = best.y } or false
+    dataHubCache[ck] = hub
+    return hub or nil
+end
+
+-- Entrance: the spot you saved; else the busiest quest-giver spot in the built-in data;
+-- else the busiest quest-giver spot you have learned in the zone. Never outside the zone.
 local function areaEntrance()
     local area = db.area
     if not area then return end
     local e = db.entrances[area]
-    if e then return { map = e.map, x = e.x, y = e.y, title = "Entrance: " .. area, key = "Entrance: " .. area, stage = 1, entrance = true } end
+    if e then return { map = e.map, x = e.x, y = e.y, title = "Entrance: " .. area, key = "Entrance: " .. area, stage = 1, entrance = true, saved = true } end
+    local h = dataHub(area)
+    if h then return { map = h.map, x = h.x, y = h.y, title = "Entrance: " .. area, key = "Entrance: " .. area, stage = 1, entrance = true, src = "built-in quest data" } end
     local best, bestN
     for title, L in pairs(db.learned) do
         if L.zone == area and L.pickup and mapIsInZone(L.pickup.map, area) then
@@ -1098,7 +1151,7 @@ local function areaEntrance()
         end
     end
     if best then
-        return { map = best.map, x = best.x, y = best.y, title = "Entrance: " .. area, key = "Entrance: " .. area, stage = 1, entrance = true, learned = true }
+        return { map = best.map, x = best.x, y = best.y, title = "Entrance: " .. area, key = "Entrance: " .. area, stage = 1, entrance = true, learned = true, src = "quests you picked up there" }
     end
 end
 
@@ -2477,6 +2530,11 @@ function guideUpdate()
     do
         local nm = step.entrance and (db.area or "your quest area") or (step.key or step.title or "Waypoint")
         if step.entrance and db.area and step.map and not mapIsInZone(step.map, db.area) then
+            if not db.entrances[db.area] and guide.fixedStep ~= step then
+                -- an old route (saved from an earlier version) points outside the area: rebuild it
+                guide.fixedStep = step
+                if C_Timer then C_Timer.After(0.1, function() FQ_Replan(true) end) end
+            end
             local zi = C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(step.map)
             local zn = zi and zi.name
             nm = nm .. " (stop is in " .. ((zn and zn ~= "?") and zn or "another zone") .. ")"
