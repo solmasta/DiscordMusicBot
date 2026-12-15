@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.55-beta
+- Fixed: the Team up window could say party members don't have QUESTright when they do (after the leader reloaded, logged in again or went through a loading screen, then started a guide).
+- Opening the Team up window now asks the party who has QUESTright ("checking..." for a few seconds), and party members answer every time the leader sends its area and guide, so the list stays right.
+- The list shows each member's QUESTright version (orange if it differs from yours, "older version" for 0.9.54 and earlier).
+
 ## 0.9.54-beta
 - Team up window now lists everyone in your party, with the party leader marked [Leader], and shows who has QUESTright (level and area) and who doesn't.
 - The party leader can give the lead to anyone in the party who uses QUESTright: a Make leader button next to their name (or /fq team lead <name>). Everyone then follows the new leader's area and guide.

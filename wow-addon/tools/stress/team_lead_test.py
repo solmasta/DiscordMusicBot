@@ -25,6 +25,10 @@ T.logout("Carol")
 T.slash("Alice", "area The Barrens"); T.pump(1)
 T.set_party(["Alice", "Bob", "Carol"], "Alice"); T.pump()
 L, G = T.clients["Alice"]
+L.execute("ForeverQuestingTeam:Show()")
+first = [r[1] for r in text_rows("Alice").values()]
+check(any("Carol" in r and "checking" in r for r in first), "right after opening, unknown members show 'checking...'")
+T.pump(9)
 print("   Alice's window:")
 try:
     rs = text_rows("Alice")
@@ -55,5 +59,18 @@ T.slash("Bob", "area Durotar"); T.pump(6)
 check(T.state("Alice")[0] == "Durotar", "after the handover, Alice follows Bob %s" % (T.state("Alice"),))
 rs = text_rows("Alice")
 check(any("Bob" in r[1] and "[Leader]" in r[1] for r in rs.values()), "Bob is now marked [Leader]")
+
+# Reported bug: the leader reloads (or logs in again) and starts a guide; members WITH the addon
+# must still be listed as having it, without anyone else doing anything.
+L.execute("ForeverQuestingTeam:Hide()")
+T.relog("Bob", in_party_at_login=True)          # Bob is the leader now
+T.pump(3)
+T.slash("Bob", "guide start Horde leveling path 1-60"); T.pump(35)
+rs = [r[1] for r in text_rows("Bob").values()]
+T.pump(9); rs = [r[1] for r in text_rows("Bob").values()]
+for r in rs: print("    ", r)
+check(any("Alice" in r and "lv " in r and "no QUESTright" not in r for r in rs),
+      "after the leader relogs and starts a guide, Alice still shows as having QUESTright")
+check(any("Alice" in r and "|cff999999v" in r for r in rs), "members show their QUESTright version")
 T.finish()
 sys.exit(0 if T.ok else 1)

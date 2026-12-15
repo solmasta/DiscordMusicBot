@@ -4675,6 +4675,13 @@ local sentAt = 0              -- when the leader last sent its state
 local myName = UnitName and UnitName("player") or "?"
 
 local function short(n) return n and (n:gsub("%-.*$", "")) or "?" end
+local MYVER
+do
+    local getMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+    MYVER = (getMeta and getMeta("QUESTright", "Version")) or "?"
+    MYVER = tostring(MYVER):gsub("%-beta", ""):gsub("[~|]", "")
+end
+local askedAt = -100      -- when we last asked the party who has QUESTright
 local function clean(s) return (tostring(s or ""):gsub("[~|\n\r]", ""):sub(1, 60)) end
 
 local function send(msg, channel)
@@ -4755,7 +4762,7 @@ end
 local function hello()
     if not inGroup() then return end
     local area, gname, lv = myState()
-    send(table.concat({ "HI", area, gname, lv, paused and "1" or "0" }, SEP), groupChannel())
+    send(table.concat({ "HI", area, gname, lv, (paused or (db and db.teamFollow == false)) and "1" or "0", MYVER }, SEP), groupChannel())
 end
 
 ---------------------------------------------------------------------------
@@ -4876,10 +4883,14 @@ function FQ_RefreshTeam()
                 info = "  (you)  " .. (area ~= "" and ("|cff66ccff" .. area .. "|r") or "no area")
             elseif e.addon then
                 local m = e.addon
-                info = string.format("  lv %s  %s%s", m.level, m.area ~= "" and ("|cff66ccff" .. m.area .. "|r") or "no area",
-                    m.paused and "  |cffff9933(own route)|r" or "")
+                local v = m.ver and (m.ver == MYVER and ("  |cff999999v" .. m.ver .. "|r") or ("  |cffff9933v" .. m.ver .. "|r"))
+                    or "  |cffff9933(older version)|r"
+                info = string.format("  lv %s  %s%s%s", m.level, m.area ~= "" and ("|cff66ccff" .. m.area .. "|r") or "no area",
+                    m.paused and "  |cffff9933(own route)|r" or "", v)
+            elseif GetTime() - askedAt < 8 then
+                info = "  |cff999999checking...|r"
             else
-                info = "  |cff999999no QUESTright|r"
+                info = "  |cff999999no QUESTright (or offline)|r"
             end
             r.text:SetText("|cffffffff" .. e.name .. "|r" .. tag .. info)
             r.btn.who = e.name
@@ -4890,7 +4901,15 @@ function FQ_RefreshTeam()
         end
     end
 end
-tp:SetScript("OnShow", function() hello(); FQ_RefreshTeam() end)
+tp:SetScript("OnShow", function()
+    if inGroup() then
+        askedAt = GetTime()
+        send("REQ", groupChannel())                  -- everyone with QUESTright answers with a hello
+        hello()
+        if C_Timer then C_Timer.After(3, FQ_RefreshTeam); C_Timer.After(8, FQ_RefreshTeam) end
+    end
+    FQ_RefreshTeam()
+end)
 
 function FQ_TeamFollow()
     paused = false
@@ -4926,11 +4945,6 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
     if not db then return end
     if event ~= "CHAT_MSG_ADDON" then
         if not inGroup() then members, paused, lastLeader, syncedWith = {}, false, nil, nil end
-        for k in pairs(members) do                   -- forget people who left the party
-            local still = false
-            for _, e in ipairs(roster()) do if e.name:lower() == k then still = true end end
-            if not still then members[k] = nil end
-        end
         lastSent = nil                               -- the leader re-sends to newcomers
         reqTries = 0                                 -- followers ask again (see the watcher)
         if C_Timer then C_Timer.After(1, hello) end
@@ -4945,11 +4959,13 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
     for part in (msg .. SEP):gmatch("(.-)" .. SEP) do f[#f + 1] = part end
     local kind = f[1]
     if kind == "HI" then
-        members[from:lower()] = { name = from, area = clean(f[2]), guide = clean(f[3]), level = clean(f[4]), paused = f[5] == "1", t = GetTime() }
+        members[from:lower()] = { name = from, area = clean(f[2]), guide = clean(f[3]), level = clean(f[4]), paused = f[5] == "1",
+                                  ver = f[6] and clean(f[6]) or nil, t = GetTime() }
         -- a member who isn't on my area/guide (just logged in, say): send it again
         if iAmLeader() and f[5] ~= "1" then
             local area, gname = myState()
-            if clean(f[2]) ~= area or clean(f[3]) ~= gname then lastSent = nil end
+            -- (at most every 10 seconds, so a member who can't load my guide doesn't cause a flood)
+            if (clean(f[2]) ~= area or clean(f[3]) ~= gname) and GetTime() - sentAt > 10 then lastSent = nil end
         end
         FQ_RefreshTeam()
     elseif kind == "REQ" then
@@ -4958,9 +4974,12 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
     elseif kind == "STATE" then
         if from ~= leaderName() then return end      -- only the leader decides
         syncedWith = from
-        members[from:lower()] = { name = from, area = clean(f[2]), guide = clean(f[3]), level = clean(f[4]), t = GetTime() }
-        if db.teamFollow == false or paused then FQ_RefreshTeam() return end
-        apply(clean(f[2]), clean(f[3]), from)
+        local old = members[from:lower()]
+        members[from:lower()] = { name = from, area = clean(f[2]), guide = clean(f[3]), level = clean(f[4]),
+                                  ver = f[5] and clean(f[5]) or (old and old.ver), t = GetTime() }
+        if not (db.teamFollow == false or paused) then apply(clean(f[2]), clean(f[3]), from) end
+        hello()                                      -- so the leader always knows who's here (and where)
+        FQ_RefreshTeam()
     end
 end)
 
@@ -4980,7 +4999,7 @@ ev:SetScript("OnUpdate", function(_, el)
         local key = area .. SEP .. gname
         if key ~= lastSent or now - sentAt > 30 then
             lastSent, sentAt = key, now
-            send(table.concat({ "STATE", area, gname, lv }, SEP), groupChannel())
+            send(table.concat({ "STATE", area, gname, lv, MYVER }, SEP), groupChannel())
         end
     elseif leader and syncedWith ~= leader and not paused and db.teamFollow ~= false then
         -- not caught up with this leader yet (logged in, joined, leader changed): ask, every
