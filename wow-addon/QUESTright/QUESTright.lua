@@ -4668,6 +4668,9 @@ local members = {}        -- shortName -> { name, level, area, guide, t }
 local syncing = false     -- true while we apply the leader's choice (not a choice of our own)
 local paused = false      -- this session: you picked your own area/guide
 local lastSent, lastLeader, lastApplied
+local syncedWith              -- the leader whose area/guide we last received
+local reqTries, reqAt = 0, 0  -- asking the leader to catch us up (after logging in, joining...)
+local sentAt = 0              -- when the leader last sent its state
 local myName = UnitName and UnitName("player") or "?"
 
 local function short(n) return n and (n:gsub("%-.*$", "")) or "?" end
@@ -4825,7 +4828,7 @@ tp:SetScript("OnShow", function() hello(); FQ_RefreshTeam() end)
 function FQ_TeamFollow()
     paused = false
     db.teamFollow = true
-    lastApplied = nil
+    lastApplied, syncedWith, reqTries = nil, nil, 0
     if not inGroup() then say("You're not in a party.") return end
     if iAmLeader() then say("You're the party leader; the others follow you.") return end
     send("REQ", groupChannel())
@@ -4848,15 +4851,16 @@ do
     local reg = (C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix) or RegisterAddonMessagePrefix
     if reg then pcall(reg, TPFX) end
 end
-for _, e in ipairs({ "CHAT_MSG_ADDON", "GROUP_ROSTER_UPDATE", "PARTY_MEMBERS_CHANGED", "PARTY_LEADER_CHANGED", "PLAYER_ENTERING_WORLD" }) do
+for _, e in ipairs({ "CHAT_MSG_ADDON", "GROUP_ROSTER_UPDATE", "PARTY_MEMBERS_CHANGED", "PARTY_LEADER_CHANGED",
+                    "PLAYER_ENTERING_WORLD", "PARTY_MEMBER_ENABLE", "UNIT_CONNECTION" }) do
     pcall(ev.RegisterEvent, ev, e)
 end
 ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
     if not db then return end
     if event ~= "CHAT_MSG_ADDON" then
-        if not inGroup() then members, paused, lastLeader = {}, false, nil end
+        if not inGroup() then members, paused, lastLeader, syncedWith = {}, false, nil, nil end
         lastSent = nil                               -- the leader re-sends to newcomers
-        if event == "PLAYER_ENTERING_WORLD" and inGroup() and not iAmLeader() then send("REQ", groupChannel()) end
+        reqTries = 0                                 -- followers ask again (see the watcher)
         if C_Timer then C_Timer.After(1, hello) end
         FQ_RefreshTeam()
         return
@@ -4870,12 +4874,18 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
     local kind = f[1]
     if kind == "HI" then
         members[from:lower()] = { name = from, area = clean(f[2]), guide = clean(f[3]), level = clean(f[4]), paused = f[5] == "1", t = GetTime() }
+        -- a member who isn't on my area/guide (just logged in, say): send it again
+        if iAmLeader() and f[5] ~= "1" then
+            local area, gname = myState()
+            if clean(f[2]) ~= area or clean(f[3]) ~= gname then lastSent = nil end
+        end
         FQ_RefreshTeam()
     elseif kind == "REQ" then
         if iAmLeader() then lastSent = nil end       -- watcher sends the state on its next tick
         hello()
     elseif kind == "STATE" then
         if from ~= leaderName() then return end      -- only the leader decides
+        syncedWith = from
         members[from:lower()] = { name = from, area = clean(f[2]), guide = clean(f[3]), level = clean(f[4]), t = GetTime() }
         if db.teamFollow == false or paused then FQ_RefreshTeam() return end
         apply(clean(f[2]), clean(f[3]), from)
@@ -4890,13 +4900,23 @@ ev:SetScript("OnUpdate", function(_, el)
     acc = 0
     if not db or not inGroup() then return end
     local leader = leaderName()
-    if leader ~= lastLeader then lastLeader, lastSent, paused = leader, nil, false end
+    if leader ~= lastLeader then lastLeader, lastSent, paused, syncedWith, reqTries = leader, nil, false, nil, 0 end
+    local now = GetTime()
     if leader == myName then
+        -- send on every change, and every 30 seconds anyway so anyone who missed it catches up
         local area, gname, lv = myState()
         local key = area .. SEP .. gname
-        if key ~= lastSent then
-            lastSent = key
+        if key ~= lastSent or now - sentAt > 30 then
+            lastSent, sentAt = key, now
             send(table.concat({ "STATE", area, gname, lv }, SEP), groupChannel())
+        end
+    elseif leader and syncedWith ~= leader and not paused and db.teamFollow ~= false then
+        -- not caught up with this leader yet (logged in, joined, leader changed): ask, every
+        -- few seconds, until the leader answers (gives up after a minute if they don't have QUESTright)
+        if reqTries < 15 and now - reqAt >= 4 then
+            reqTries, reqAt = reqTries + 1, now
+            send("REQ", groupChannel())
+            hello()
         end
     end
 end)

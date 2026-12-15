@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.53-beta
+- Team up: coming back now puts you in step. If you log in after the party leader (next day, after a disconnect or a reload), or your first messages got lost, QUESTright keeps asking the leader every few seconds until you're on the same area and guide.
+- The leader also re-sends its area and guide every 30 seconds, and again as soon as a party member who isn't in step comes online.
+
 ## 0.9.52-beta
 - Team up made simple: your party is your team. Invite people the normal way; everyone in the party with QUESTright automatically follows the party leader's area and guide, and switches whenever the leader changes them. No addon invites, no pop-ups, no re-inviting.
 - If you pick your own area or guide you just stop following (you stay in the party); Team up > Follow leader puts you back in step with one click. Players who join later or reload are caught up automatically. If leadership passes to someone else, everyone follows the new leader.
