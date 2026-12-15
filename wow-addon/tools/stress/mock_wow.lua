@@ -296,19 +296,31 @@ C_TaxiMap = { GetAllTaxiNodes = function() return {} end }
 -- Player and quest log
 ---------------------------------------------------------------------------
 MOCK.player = { map = 1411, x = 0.5, y = 0.5, facing = 0, level = 1, faction = "Horde", race = "Orc",
-                group = false, onTaxi = false, speed = 0 }
+                group = false, onTaxi = false, speed = 0, name = "Tester", guild = false }
 MOCK.questLog = {}            -- { title, level, questID, complete, header, objectives = { {text, done} } }
 MOCK.completed = {}           -- questID -> true
 MOCK.selected = 0
 
 function UnitLevel() return MOCK.player.level end
 function UnitFactionGroup() return MOCK.player.faction, MOCK.player.faction end
-function UnitName(u) if u == "npc" then return MOCK.npc or "Test NPC" end return "Tester" end
+function UnitName(u) if u == "npc" then return MOCK.npc or "Test NPC" end return MOCK.player and MOCK.player.name or "Tester" end
 function UnitRace() return MOCK.player.race, (MOCK.player.race:gsub(" ", "")) end
 function UnitOnTaxi() return MOCK.player.onTaxi end
 function GetPlayerFacing() return MOCK.player.facing end
 function GetUnitSpeed() return MOCK.player.speed, 7, 7, 4.7 end
 function IsInGroup() return MOCK.player.group end
+function IsInRaid() return false end
+function IsInGuild() return MOCK.player.guild or false end
+MOCK.outbox, MOCK.invited = {}, {}
+C_ChatInfo = {
+    RegisterAddonMessagePrefix = function() return true end,
+    SendAddonMessage = function(prefix, msg, channel, target)
+        MOCK.outbox[#MOCK.outbox + 1] = { prefix = prefix, msg = msg, channel = channel, target = target }
+        if #MOCK.outbox > 500 then table.remove(MOCK.outbox, 1) end
+        return true
+    end,
+}
+function InviteUnit(name) MOCK.invited[#MOCK.invited + 1] = name end
 function GetNumPartyMembers() return MOCK.player.group and 2 or 0 end
 function GetNumSubgroupMembers() return MOCK.player.group and 2 or 0 end
 function GetTitleText() return MOCK.dialogTitle or "" end

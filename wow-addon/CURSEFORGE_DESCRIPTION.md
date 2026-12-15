@@ -12,6 +12,7 @@ A Zygor-style questing helper for **WoW Forever**. A rotating arrow and plain-la
 - Leveling paths for Alliance and Horde (1-60); importable quest guides
 - No suggestions for quests more than 1 level above you
 - Share quests with your party: a Share quest button on the guide window shares the quest you're on in one click (Shift-click to pick any quest from your log)
+- **Team up:** find party and guild members who use QUESTright, invite players to quest with you (they get a pop-up with your area and guide; accepting sends a party invite), or share your guide with your party
 - Flight plans from the flight paths you've discovered
 - Dungeons window: Forever's new dungeons and the classic dungeons, with levels, quest lists (marked Unverified where not confirmed), info and entrance waypoints
 - Route pins on the world map; arrow learns ground you have travelled to go round mountains and water

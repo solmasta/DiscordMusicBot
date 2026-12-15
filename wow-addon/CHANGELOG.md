@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.51-beta
+- Team up: a new Team up button on the guide window (or /fq team).
+  - Find players: looks in your party and guild for others using QUESTright and lists them with their level and area.
+  - Invite: by name or from the list. They get a pop-up showing your area and guide; if they accept, you send them a party invite and their guide switches to yours. No answer after 8 seconds means they're offline or don't use QUESTright.
+  - Share guide with party: party members with QUESTright get a pop-up to follow your area and guide.
+  - Nothing happens without the other player clicking Accept. /fq team block on (or the Settings checkbox) declines invites automatically. Uses hidden addon messages, so players without QUESTright see nothing.
+- Guide window buttons rearranged to make room: Rebuild / Share quest, then Team up / Stop guiding.
+
 ## 0.9.50-beta
 - The guide window can be made wider or narrower: drag the grip in its bottom-right corner (280 to 640 wide; double-click the grip to reset). Text and buttons stretch to fit, the height still follows the content, and the width is remembered. Settings > Guide window size still scales the whole window.
 
