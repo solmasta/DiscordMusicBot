@@ -303,7 +303,23 @@ MOCK.selected = 0
 
 function UnitLevel() return MOCK.player.level end
 function UnitFactionGroup() return MOCK.player.faction, MOCK.player.faction end
-function UnitName(u) if u == "npc" then return MOCK.npc or "Test NPC" end return MOCK.player and MOCK.player.name or "Tester" end
+-- party: MOCK.party = list of the OTHER members' names; MOCK.leader = leader's name
+MOCK.party, MOCK.leader = {}, nil
+function UnitName(u)
+    if u == "npc" then return MOCK.npc or "Test NPC" end
+    local i = type(u) == "string" and tonumber(u:match("^party(%d)$"))
+    if i then return MOCK.party[i] end
+    return MOCK.player and MOCK.player.name or "Tester"
+end
+function UnitExists(u)
+    if u == "player" then return true end
+    local i = type(u) == "string" and tonumber(u:match("^party(%d)$"))
+    return i ~= nil and MOCK.party[i] ~= nil
+end
+function UnitIsGroupLeader(u)
+    if not MOCK.player.group then return false end
+    return UnitExists(u) and UnitName(u) == MOCK.leader or false
+end
 function UnitRace() return MOCK.player.race, (MOCK.player.race:gsub(" ", "")) end
 function UnitOnTaxi() return MOCK.player.onTaxi end
 function GetPlayerFacing() return MOCK.player.facing end

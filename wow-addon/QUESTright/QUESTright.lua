@@ -698,8 +698,8 @@ function usage()
     print("  /fq way <x> <y> [title]   waypoint in current zone (coords 0-100)")
     print("  /fq pin                   waypoint at your current position")
     print("  /fq done [sync]           read your finished quests from the game;  /fq done <quest> / undone <quest> by hand")
-    print("  /fq team [find|share]     team up with other QUESTright players;  /fq invite <name>")
-    print("  /fq team block on|off     decline team invites automatically")
+    print("  /fq team                  Team up window: your party follows the leader's area and guide")
+    print("  /fq team follow [off]     follow the party leader again (or stop following)")
     print("  /fq share                 open the Share window (also the Share button on the guide)")
     print("  /fq share <quest>|all     send a quest, or your whole log, to your party")
     print("  /fq stop <pickup|do|turnin> <quest> <x> <y>   save a quest stop")
@@ -1954,7 +1954,7 @@ function handlers.area(args)
     local lv = args:match("^level%s+(%d+)$")
     if lv then lvl = tonumber(lv); db.planLevel = lvl; say("Planning for level " .. lvl .. " (/fq area level auto to follow your real level).") end
     if args:lower() == "level auto" then db.planLevel = nil; lvl = UnitLevel("player") or 1 end
-    if args:lower() == "off" then db.area = nil; say("Area cleared.") return end
+    if args:lower() == "off" then db.area = nil; say("Area cleared."); if FQ_TeamLocalChange then FQ_TeamLocalChange() end return end
 
     if args == "" or lv or args:lower() == "level auto" then
         local faction = UnitFactionGroup and UnitFactionGroup("player")
@@ -1983,6 +1983,7 @@ function handlers.area(args)
     if not z then say("No area matches '" .. args .. "'. Run /fq area to list them.") return end
     db.area = z[1]
     db.suggestPickups = true
+    if FQ_TeamLocalChange then FQ_TeamLocalChange() end
     say(string.format("Area set: %s (%d-%d).", z[1], z[2], z[3]))
     local ent = areaEntrance()
     if ent then
@@ -2158,7 +2159,7 @@ oy = oy - 18
 optCheck("Use Questie's quest data when it's installed", function() return db.useQuestie ~= false end, function(v) db.useQuestie = v end)
 optCheck("Leveling path switches my area automatically", function() return db.pathAutoSwitch == true end, function(v) db.pathAutoSwitch = v end)
 optCheck("Steer round water and mountains along ground I have travelled", function() return db.trailRoute ~= false end, function(v) db.trailRoute = v end)
-optCheck("Show team-up invites from other QUESTright players", function() return not db.teamBlock end, function(v) db.teamBlock = (not v) or nil end)
+optCheck("In a party, follow the party leader's area and guide", function() return db.teamFollow ~= false end, function(v) db.teamFollow = v end)
 optCheck("Plan flights for long trips", function() return db.flightPlans ~= false end, function(v) db.flightPlans = v end)
 optCheck("Add stops from learned quest data", function() return db.autoStops ~= false end, function(v) db.autoStops = v end)
 optSlider("Nearby-stop hint radius", 50, 400, 10, function() return db.nearby or NEARBY_YARDS end, function(v) db.nearby = v end, yd)
@@ -2178,7 +2179,7 @@ refreshers[#refreshers + 1] = function()
     areaText:SetText(db.area and ("Current: |cff66ccff" .. db.area .. "|r") or "None chosen (use /fq area)")
 end
 oy = oy - 24
-optButton("Clear area", 100, function() db.area = nil; refreshOptions() end)
+optButton("Clear area", 100, function() db.area = nil; if FQ_TeamLocalChange then FQ_TeamLocalChange() end; refreshOptions() end)
 optButton("Clear route", 100, function() if SlashCmdList.FOREVERQUESTING then SlashCmdList.FOREVERQUESTING("clearroute") end end, 130)
 optButton("Share quests", 100, function() FQ_ToggleShare() end, 238)
 oy = oy - 30
@@ -2743,6 +2744,7 @@ end
 
 local function chooseArea(z)
     db.area = z[1]
+    if FQ_TeamLocalChange then FQ_TeamLocalChange() end
     db.suggestPickups = true
     db.seenWizard = true
     picker:Hide()
@@ -3182,6 +3184,7 @@ end
 local function startQuestGuide(name)
     local text = db.guides[name] or builtinRoute(name)
     if not text then return end
+    if FQ_TeamLocalChange then FQ_TeamLocalChange() end
     local steps, err = parseQuestGuide(text)
     if not steps then say(err) return end
     FQ_SyncCompleted(true)
@@ -3210,6 +3213,7 @@ local function startQuestGuide(name)
 end
 
 local function startPathGuide(g)
+    if FQ_TeamLocalChange then FQ_TeamLocalChange() end
     db.activeGuide = { kind = "path", name = g.name }
     FQ_UpdateGuide(true)
     if FQ_GuideStatus then guide:Show() end
@@ -3878,6 +3882,7 @@ guidesBtn:SetScript("OnClick", FQ_ToggleGuides)
 stopBtn:SetScript("OnClick", function()
     routeIndex = 0
     db.activeGuide = nil
+    if FQ_TeamLocalChange then FQ_TeamLocalChange() end
     clearActive()
     guideUpdate()
 end)
@@ -3960,7 +3965,7 @@ teamBtn:SetScript("OnClick", function() if FQ_ToggleTeam then FQ_ToggleTeam() en
 teamBtn:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
     GameTooltip:SetText("Team up", 1, 1, 1)
-    GameTooltip:AddLine("Find party and guild members who use QUESTright, invite players to quest with you, or share your guide with your party.", nil, nil, nil, true)
+    GameTooltip:AddLine("Your party is your team: everyone with QUESTright follows the party leader's area and guide.", nil, nil, nil, true)
     GameTooltip:Show()
 end)
 teamBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -3999,6 +4004,7 @@ function handlers.guides() FQ_ToggleGuides() end
 function handlers.guide(args)
     if args:lower() == "stop" then
         db.activeGuide = nil
+        if FQ_TeamLocalChange then FQ_TeamLocalChange() end
         say("Guide stopped.")
     else
         FQ_ToggleGuide()
@@ -4650,113 +4656,108 @@ end
 
 end
 ---------------------------------------------------------------------------
--- Team up: find other players who use QUESTright (party, raid, guild), invite them to
--- quest with you, and share your area and guide. Uses hidden addon messages, so only
--- players with QUESTright see anything. Nothing is ever accepted for you: an invite shows
--- a pop-up, and accepting it is what sends the normal party invite.
+-- Team up = your party. Form the party the normal way; QUESTright keeps everyone with the
+-- addon on the party leader's area and guide, automatically, with no invites or pop-ups.
+-- Picking your own area or guide only stops YOU following (you stay in the party);
+-- "Follow leader" puts you back in step. Uses hidden addon messages to the party only.
 ---------------------------------------------------------------------------
 do
 local TPFX = "QUESTright"
 local SEP = "~"
-local found = {}      -- shortName -> { name, level, area, guide, src, t }
-local pending = {}    -- shortName -> time we invited them
-local lastPopup = {}  -- shortName -> time of their last invite pop-up
+local members = {}        -- shortName -> { name, level, area, guide, t }
+local syncing = false     -- true while we apply the leader's choice (not a choice of our own)
+local paused = false      -- this session: you picked your own area/guide
+local lastSent, lastLeader, lastApplied
 local myName = UnitName and UnitName("player") or "?"
 
 local function short(n) return n and (n:gsub("%-.*$", "")) or "?" end
-local function clean(s) return tostring(s or ""):gsub("[~|\n\r]", ""):sub(1, 60) end
+local function clean(s) return (tostring(s or ""):gsub("[~|\n\r]", ""):sub(1, 60)) end
 
-local function send(msg, channel, target)
+local function send(msg, channel)
     local f = (C_ChatInfo and C_ChatInfo.SendAddonMessage) or SendAddonMessage
-    if f then pcall(f, TPFX, msg, channel, target) end
+    if f then pcall(f, TPFX, msg, channel) end
 end
 
-local function myInfo()
+local function inGroup()
+    return (IsInGroup and IsInGroup()) or (GetNumPartyMembers and GetNumPartyMembers() > 0)
+        or (GetNumSubgroupMembers and GetNumSubgroupMembers() > 0) or false
+end
+local function groupChannel() return (IsInRaid and IsInRaid()) and "RAID" or "PARTY" end
+
+local function isLeaderUnit(u)
+    if UnitIsGroupLeader then return UnitIsGroupLeader(u) end
+    if u == "player" and IsPartyLeader then return IsPartyLeader() end
+    return false
+end
+local function leaderName()
+    if not inGroup() then return nil end
+    if isLeaderUnit("player") then return myName end
+    local raid = IsInRaid and IsInRaid()
+    for i = 1, raid and 40 or 4 do
+        local u = (raid and "raid" or "party") .. i
+        if (not UnitExists or UnitExists(u)) and isLeaderUnit(u) then return short(UnitName(u)) end
+    end
+end
+local function iAmLeader() return inGroup() and leaderName() == myName end
+
+local function myState()
     local ag = db and db.activeGuide
-    return clean(UnitLevel and UnitLevel("player") or 0), clean(db and db.area or ""), clean(ag and ag.name or "")
+    return clean(db and db.area or ""), clean(ag and ag.name or ""), clean(UnitLevel and UnitLevel("player") or 0)
 end
-
-local function inParty() return FQ_InParty and FQ_InParty() end
-local function inGuild() return IsInGuild and IsInGuild() end
-local function inRaid() return IsInRaid and IsInRaid() end
 
 local function validArea(a)
     if a == "" then return nil end
     for _, z in ipairs(ZONES) do if z[1] == a then return a end end
 end
 
--- Follow someone's area and guide (only names this addon knows; nothing else is taken).
-local function adopt(area, guideName, from)
-    local a = validArea(area)
-    local started = false
-    if guideName ~= "" and FQ_StartGuideByName then started = FQ_StartGuideByName(guideName) end
-    if a then
-        db.area = a
-        db.suggestPickups = true
-        db.seenWizard = true
+-- The leader's choice, applied here. Only area and guide names this addon knows are used.
+local function apply(area, guideName, from)
+    local key = area .. SEP .. guideName
+    local myArea, myGuide = myState()
+    if myArea == area and myGuide == guideName then lastApplied = key return end
+    syncing = true
+    local ok = pcall(function()
+        local started = false
+        if guideName ~= "" and FQ_StartGuideByName then
+            local cur = db.activeGuide and db.activeGuide.name
+            if cur ~= guideName then started = FQ_StartGuideByName(guideName) else started = true end
+        elseif guideName == "" and db.activeGuide then
+            db.activeGuide = nil
+        end
+        local a = validArea(area)
+        if a then db.area = a; db.suggestPickups = true; db.seenWizard = true end
+        if (a or not started) and FQ_Replan then FQ_Replan(true) end
+    end)
+    syncing = false
+    lastApplied = key
+    if ok then
+        say(string.format("Following %s (party leader)%s%s.", from,
+            area ~= "" and (": area |cff66ccff" .. area .. "|r") or "", guideName ~= "" and (", guide '" .. guideName .. "'") or ""))
     end
-    if not started and a and FQ_Replan then FQ_Replan(true) end
-    if guide and not guide:IsShown() then guide:Show() end
-    say(string.format("Teamed up with %s%s%s.", from, a and (": questing in |cff66ccff" .. a .. "|r") or "",
-        started and (", guide '" .. guideName .. "'") or ""))
+    if FQ_RefreshTeam then FQ_RefreshTeam() end
+end
+
+-- Called by every place where YOU change your area or guide.
+function FQ_TeamLocalChange()
+    if syncing or not db or db.teamFollow == false then return end
+    if inGroup() and not iAmLeader() and not paused then
+        paused = true
+        say("You picked your own area/guide, so you're no longer following the party leader (you're still in the party). " ..
+            "Team up > Follow leader to follow again.")
+        if FQ_RefreshTeam then FQ_RefreshTeam() end
+    end
+end
+
+local function hello()
+    if not inGroup() then return end
+    local area, gname, lv = myState()
+    send(table.concat({ "HI", area, gname, lv, paused and "1" or "0" }, SEP), groupChannel())
 end
 
 ---------------------------------------------------------------------------
--- Invite pop-up
+-- Team window: who in your party uses QUESTright, and whether you follow the leader
 ---------------------------------------------------------------------------
-local pop = makePanel("ForeverQuestingTeamInvite", 330, 150)
-pop:SetPoint("TOP", UIParent, "TOP", 0, -160)
-pop:SetFrameStrata("DIALOG")
-local popTitle = mkText(pop, "GameFontNormalLarge", 290)
-popTitle:SetPoint("TOPLEFT", 16, -14)
-popTitle:SetText("QUESTright: team up?")
-local popText = mkText(pop, "GameFontHighlight", 298)
-popText:SetPoint("TOPLEFT", 16, -42)
-local popYes = mkButton(pop, "Accept", 140, 24)
-popYes:SetPoint("BOTTOMLEFT", 16, 14)
-local popNo = mkButton(pop, "Decline", 140, 24)
-popNo:SetPoint("BOTTOMRIGHT", -16, 14)
-local popData
-
-local function showPopup(kind, from, area, guideName, level)
-    popData = { kind = kind, from = from, area = area, guide = guideName }
-    local what = {}
-    if area ~= "" then what[#what + 1] = "area |cff66ccff" .. area .. "|r" end
-    if guideName ~= "" then what[#what + 1] = "guide '" .. guideName .. "'" end
-    local lv = tonumber(level)
-    local who = "|cffffd100" .. short(from) .. "|r" .. (lv and lv > 0 and (" (level " .. lv .. ")") or "")
-    if kind == "INV" then
-        popText:SetText(who .. " invites you to quest together" .. (#what > 0 and (" (" .. table.concat(what, ", ") .. ")") or "") ..
-            ".\nAccept: you get a party invite, and your guide switches to theirs.")
-    else
-        popText:SetText(who .. " shares their guide with the party" .. (#what > 0 and (": " .. table.concat(what, ", ")) or "") ..
-            ".\nAccept to follow it too.")
-    end
-    pop:Show()
-    pop.shownAt = GetTime()
-end
-popYes:SetScript("OnClick", function()
-    local d = popData
-    pop:Hide()
-    if not d then return end
-    if d.kind == "INV" then send("ACC", "WHISPER", d.from) end
-    adopt(d.area, d.guide, short(d.from))
-    popData = nil
-end)
-popNo:SetScript("OnClick", function()
-    local d = popData
-    pop:Hide()
-    if d and d.kind == "INV" then send("DEC", "WHISPER", d.from) end
-    popData = nil
-end)
-pop:SetScript("OnUpdate", function(self)
-    if self.shownAt and GetTime() - self.shownAt > 90 then self:Hide() end   -- don't leave it up forever
-end)
-
----------------------------------------------------------------------------
--- Team window
----------------------------------------------------------------------------
-local tp = makePanel("ForeverQuestingTeam", 340, 470)
+local tp = makePanel("ForeverQuestingTeam", 340, 330)
 tp:SetPoint("CENTER", 40, 0)
 tp:SetFrameStrata("DIALOG")
 local tTitle = mkText(tp, "GameFontNormalLarge", 290)
@@ -4764,175 +4765,151 @@ tTitle:SetPoint("TOPLEFT", 14, -14)
 tTitle:SetText("Team up")
 local tNote = mkText(tp, "GameFontDisableSmall", 312)
 tNote:SetPoint("TOPLEFT", 14, -40)
-tNote:SetText("Quest with other players who use QUESTright. They get a pop-up with your area and guide; if they accept, they get a party invite and follow the same guide. Players without the addon see nothing.")
-local tMe = mkText(tp, "GameFontHighlightSmall", 312)
-tMe:SetPoint("TOPLEFT", 14, -86)
-
-local nameLabel = mkText(tp, "GameFontNormalSmall", 200)
-nameLabel:SetPoint("TOPLEFT", 14, -110)
-nameLabel:SetText("Invite by name:")
-local nameBox = CreateFrame("EditBox", nil, tp, "InputBoxTemplate")
-nameBox:SetSize(170, 20)
-nameBox:SetPoint("TOPLEFT", 20, -126)
-nameBox:SetAutoFocus(false)
-nameBox:SetMaxLetters(48)
-nameBox:SetScript("OnEscapePressed", nameBox.ClearFocus)
-local nameBtn = mkButton(tp, "Invite", 90, 22)
-nameBtn:SetPoint("TOPLEFT", 200, -125)
-
-local findBtn = mkButton(tp, "Find players", 150, 22)
-findBtn:SetPoint("TOPLEFT", 14, -156)
-local shareBtn = mkButton(tp, "Share guide with party", 160, 22)
-shareBtn:SetPoint("TOPLEFT", 166, -156)
-
+tNote:SetText("Invite friends to your party the normal way. Everyone in the party with QUESTright follows the party leader's area and guide automatically.")
+local tStatus = mkText(tp, "GameFontHighlight", 312)
+tStatus:SetPoint("TOPLEFT", 14, -78)
+local followBtn = mkButton(tp, "Follow leader", 150, 24)
+followBtn:SetPoint("TOPLEFT", 14, -124)
+local followChk = CreateFrame("CheckButton", nil, tp, "UICheckButtonTemplate")
+followChk:SetSize(24, 24)
+followChk:SetPoint("TOPLEFT", 170, -124)
+local followLbl = mkText(tp, "GameFontHighlightSmall", 140)
+followLbl:SetPoint("LEFT", followChk, "RIGHT", 2, 0)
+followLbl:SetText("Always follow the leader")
 local listLabel = mkText(tp, "GameFontNormalSmall", 312)
-listLabel:SetPoint("TOPLEFT", 14, -188)
-local T_ROWS = 9
+listLabel:SetPoint("TOPLEFT", 14, -160)
+local T_ROWS = 5
 local tRows = {}
 for i = 1, T_ROWS do
-    local y = -206 - (i - 1) * 26
-    local row = {}
-    row.text = mkText(tp, "GameFontHighlightSmall", 236)
-    row.text:SetPoint("TOPLEFT", 14, y - 5)
-    row.text:SetMaxLines(1)
-    row.btn = mkButton(tp, "Invite", 64, 22)
-    row.btn:SetPoint("TOPRIGHT", -16, y)
-    tRows[i] = row
+    local fs = mkText(tp, "GameFontHighlightSmall", 312)
+    fs:SetPoint("TOPLEFT", 14, -178 - (i - 1) * 18)
+    fs:SetMaxLines(1)
+    tRows[i] = fs
 end
 
-local refreshTeam
-function refreshTeam()
-    if not db then return end
-    local lv, area, gname = myInfo()
-    tMe:SetText("You: level " .. lv .. (area ~= "" and (", area |cff66ccff" .. area .. "|r") or ", no area chosen") ..
-        (gname ~= "" and (", guide '" .. gname .. "'") or ""))
-    local list = {}
-    for _, p in pairs(found) do
-        if GetTime() - p.t < 600 then list[#list + 1] = p end
+function FQ_RefreshTeam()
+    if not (db and tp:IsShown()) then return end
+    local leader = leaderName()
+    local area, gname = myState()
+    local what = (area ~= "" and ("area |cff66ccff" .. area .. "|r") or "no area") .. (gname ~= "" and (", guide '" .. gname .. "'") or "")
+    if not inGroup() then
+        tStatus:SetText("You're not in a party. Invite someone (right-click their name > Invite); if they use QUESTright they'll follow your " .. what .. ".")
+    elseif leader == myName then
+        tStatus:SetText("|cff55ff55You're the party leader.|r Party members with QUESTright follow your " .. what .. ".")
+    elseif db.teamFollow == false then
+        tStatus:SetText("Following is switched off. Tick 'Always follow the leader' to follow " .. (leader or "the leader") .. ".")
+    elseif paused then
+        tStatus:SetText("|cffff9933Not following " .. (leader or "the leader") .. "|r (you picked your own area or guide). Press Follow leader to follow again.")
+    else
+        tStatus:SetText("|cff55ff55Following " .. (leader or "the party leader") .. ".|r You're on: " .. what .. ".")
     end
+    followBtn:SetShown(inGroup() and leader ~= myName)
+    followChk:SetChecked(db.teamFollow ~= false)
+    local list = {}
+    for _, m in pairs(members) do if GetTime() - m.t < 900 then list[#list + 1] = m end end
     table.sort(list, function(a, b) return a.name < b.name end)
-    listLabel:SetText(#list > 0 and "Players with QUESTright (from your party and guild):"
-        or "Press Find players to look in your party and guild for others using QUESTright.")
+    listLabel:SetText(inGroup() and (#list > 0 and "Party members with QUESTright:" or "No one else in your party is using QUESTright (yet).") or "")
     for i = 1, T_ROWS do
-        local row, p = tRows[i], list[i]
-        if p then
-            row.text:SetText(string.format("|cffffd100%s|r  %s%s%s", p.name, p.level ~= "" and ("lv " .. p.level) or "",
-                p.area ~= "" and ("  |cff66ccff" .. p.area .. "|r") or "", p.src and ("  |cff888888(" .. p.src .. ")|r") or ""))
-            row.btn:SetScript("OnClick", function() FQ_TeamInvite(p.full or p.name) end)
-            row.text:Show(); row.btn:Show()
+        local m = list[i]
+        if m then
+            tRows[i]:SetText(string.format("|cffffd100%s|r%s  lv %s  %s%s", m.name, m.name == leader and " (leader)" or "", m.level,
+                m.area ~= "" and ("|cff66ccff" .. m.area .. "|r") or "no area", m.paused and "  |cffff9933(own route)|r" or ""))
+            tRows[i]:Show()
         else
-            row.text:Hide(); row.btn:Hide()
+            tRows[i]:Hide()
         end
     end
 end
-tp:SetScript("OnShow", refreshTeam)
+tp:SetScript("OnShow", function() hello(); FQ_RefreshTeam() end)
 
-function FQ_TeamInvite(name)
-    name = clean(name):gsub("^%s+", ""):gsub("%s+$", "")
-    if name == "" then say("Type a character name to invite.") return end
-    if short(name):lower() == myName:lower() then say("That's you!") return end
-    local lv, area, gname = myInfo()
-    pending[short(name):lower()] = GetTime()
-    send(table.concat({ "INV", area, gname, lv }, SEP), "WHISPER", name)
-    say("Invite sent to " .. name .. ". Waiting for them to accept...")
-    if C_Timer then
-        C_Timer.After(8, function()
-            if pending[short(name):lower()] then
-                say(name .. " hasn't answered. They may be offline or not use QUESTright; you can still invite them to your party the normal way.")
-            end
-        end)
-    end
+function FQ_TeamFollow()
+    paused = false
+    db.teamFollow = true
+    lastApplied = nil
+    if not inGroup() then say("You're not in a party.") return end
+    if iAmLeader() then say("You're the party leader; the others follow you.") return end
+    send("REQ", groupChannel())
+    say("Following the party leader again.")
+    FQ_RefreshTeam()
 end
-
-function FQ_TeamFind()
-    local n = 0
-    if inRaid() then send("PING", "RAID"); n = n + 1 elseif inParty() then send("PING", "PARTY"); n = n + 1 end
-    if inGuild() then send("PING", "GUILD"); n = n + 1 end
-    if n == 0 then say("You're not in a party or guild. Invite someone by name instead.") return end
-    say("Looking for QUESTright players in your " .. ((inParty() or inRaid()) and "party" or "") ..
-        ((inParty() or inRaid()) and inGuild() and " and " or "") .. (inGuild() and "guild" or "") .. "...")
-    if C_Timer then C_Timer.After(3, function() if tp:IsShown() then refreshTeam() end end) end
-end
-
-function FQ_TeamShareGuide()
-    if not inParty() then say("Join a party first, then share your guide with it.") return end
-    local lv, area, gname = myInfo()
-    if area == "" and gname == "" then say("Choose an area or start a guide first, then share it.") return end
-    send(table.concat({ "FOLLOW", area, gname, lv }, SEP), inRaid() and "RAID" or "PARTY")
-    say("Shared your " .. (gname ~= "" and ("guide '" .. gname .. "'") or ("area " .. area)) .. " with the party.")
-end
-
-nameBtn:SetScript("OnClick", function() FQ_TeamInvite(nameBox:GetText()); nameBox:ClearFocus() end)
-nameBox:SetScript("OnEnterPressed", function(self) FQ_TeamInvite(self:GetText()); self:ClearFocus() end)
-findBtn:SetScript("OnClick", FQ_TeamFind)
-shareBtn:SetScript("OnClick", FQ_TeamShareGuide)
+followBtn:SetScript("OnClick", FQ_TeamFollow)
+followChk:SetScript("OnClick", function(self)
+    db.teamFollow = self:GetChecked() and true or false
+    if db.teamFollow then FQ_TeamFollow() else FQ_RefreshTeam() end
+end)
 
 function FQ_ToggleTeam() if tp:IsShown() then tp:Hide() else tp:Show() end end
 
 ---------------------------------------------------------------------------
--- Messages
+-- Messages and watching for changes
 ---------------------------------------------------------------------------
-local function invitePlayer(name)
-    local inv = (C_PartyInfo and C_PartyInfo.InviteUnit) or InviteUnit
-    if inv then pcall(inv, name) end
-end
-
 local ev = CreateFrame("Frame")
 do
     local reg = (C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix) or RegisterAddonMessagePrefix
     if reg then pcall(reg, TPFX) end
 end
-pcall(ev.RegisterEvent, ev, "CHAT_MSG_ADDON")
-ev:SetScript("OnEvent", function(_, _, prefix, msg, channel, sender)
-    if prefix ~= TPFX or not db or type(msg) ~= "string" or not sender then return end
+for _, e in ipairs({ "CHAT_MSG_ADDON", "GROUP_ROSTER_UPDATE", "PARTY_MEMBERS_CHANGED", "PARTY_LEADER_CHANGED", "PLAYER_ENTERING_WORLD" }) do
+    pcall(ev.RegisterEvent, ev, e)
+end
+ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
+    if not db then return end
+    if event ~= "CHAT_MSG_ADDON" then
+        if not inGroup() then members, paused, lastLeader = {}, false, nil end
+        lastSent = nil                               -- the leader re-sends to newcomers
+        if event == "PLAYER_ENTERING_WORLD" and inGroup() and not iAmLeader() then send("REQ", groupChannel()) end
+        if C_Timer then C_Timer.After(1, hello) end
+        FQ_RefreshTeam()
+        return
+    end
+    if prefix ~= TPFX or type(msg) ~= "string" or not sender then return end
+    if channel ~= "PARTY" and channel ~= "RAID" then return end     -- party only
     local from = short(sender)
     if from == myName then return end
     local f = {}
     for part in (msg .. SEP):gmatch("(.-)" .. SEP) do f[#f + 1] = part end
     local kind = f[1]
-    if kind == "PING" then
-        local lv, area, gname = myInfo()
-        send(table.concat({ "PONG", area, gname, lv }, SEP), "WHISPER", sender)
-    elseif kind == "PONG" then
-        found[from:lower()] = { name = from, full = sender, area = clean(f[2]), guide = clean(f[3]), level = clean(f[4]),
-                                src = (UnitInParty and UnitInParty(from)) and "party" or (UnitInRaid and UnitInRaid(from)) and "raid" or "guild",
-                                t = GetTime() }
-        if tp:IsShown() then refreshTeam() end
-    elseif kind == "INV" or kind == "FOLLOW" then
-        -- a shared guide only counts from your own party or raid
-        if kind == "FOLLOW" and channel ~= "PARTY" and channel ~= "RAID" then return end
-        if db.teamBlock then
-            if kind == "INV" then send("DEC", "WHISPER", sender) end
-            return
-        end
-        local key = from:lower() .. kind
-        local last = lastPopup[key]
-        if last and GetTime() - last < 10 then return end   -- no pop-up spam
-        lastPopup[key] = GetTime()
-        showPopup(kind, sender, clean(f[2]), clean(f[3]), f[4])
-    elseif kind == "ACC" then
-        if pending[from:lower()] then
-            pending[from:lower()] = nil
-            say(from .. " accepted! Sending a party invite.")
-            invitePlayer(sender)
-        end
-    elseif kind == "DEC" then
-        if pending[from:lower()] then
-            pending[from:lower()] = nil
-            say(from .. " declined the invite.")
+    if kind == "HI" then
+        members[from:lower()] = { name = from, area = clean(f[2]), guide = clean(f[3]), level = clean(f[4]), paused = f[5] == "1", t = GetTime() }
+        FQ_RefreshTeam()
+    elseif kind == "REQ" then
+        if iAmLeader() then lastSent = nil end       -- watcher sends the state on its next tick
+        hello()
+    elseif kind == "STATE" then
+        if from ~= leaderName() then return end      -- only the leader decides
+        members[from:lower()] = { name = from, area = clean(f[2]), guide = clean(f[3]), level = clean(f[4]), t = GetTime() }
+        if db.teamFollow == false or paused then FQ_RefreshTeam() return end
+        apply(clean(f[2]), clean(f[3]), from)
+    end
+end)
+
+-- The leader sends its area and guide whenever they change (and to anyone who joins).
+local acc = 0
+ev:SetScript("OnUpdate", function(_, el)
+    acc = acc + el
+    if acc < 1 then return end
+    acc = 0
+    if not db or not inGroup() then return end
+    local leader = leaderName()
+    if leader ~= lastLeader then lastLeader, lastSent, paused = leader, nil, false end
+    if leader == myName then
+        local area, gname, lv = myState()
+        local key = area .. SEP .. gname
+        if key ~= lastSent then
+            lastSent = key
+            send(table.concat({ "STATE", area, gname, lv }, SEP), groupChannel())
         end
     end
 end)
 
 function handlers.team(args)
     args = (args or ""):lower()
-    if args == "find" then FQ_TeamFind()
-    elseif args == "share" then FQ_TeamShareGuide()
-    elseif args == "block on" or args == "off" then db.teamBlock = true; say("Team invites from other QUESTright players are now declined automatically.")
-    elseif args == "block off" or args == "on" then db.teamBlock = nil; say("Team invites are shown again.")
+    if args == "follow" or args == "follow on" then FQ_TeamFollow()
+    elseif args == "follow off" then db.teamFollow = false; say("You won't follow the party leader's guide.")
     else FQ_ToggleTeam() end
 end
-function handlers.invite(args) FQ_TeamInvite(args or "") end
+function handlers.invite()
+    say("Invite players to your party the normal way (right-click their name > Invite). Everyone in the party with QUESTright follows the leader's area and guide.")
+end
 end
 -- Windows: only one side window is open at a time, and it opens beside the guide instead of
 -- on top of it (or of another window).

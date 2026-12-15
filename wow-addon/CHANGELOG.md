@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.52-beta
+- Team up made simple: your party is your team. Invite people the normal way; everyone in the party with QUESTright automatically follows the party leader's area and guide, and switches whenever the leader changes them. No addon invites, no pop-ups, no re-inviting.
+- If you pick your own area or guide you just stop following (you stay in the party); Team up > Follow leader puts you back in step with one click. Players who join later or reload are caught up automatically. If leadership passes to someone else, everyone follows the new leader.
+- Only the party leader's messages are followed, and only through the party. Settings has a checkbox to switch following off.
+- Removed the 0.9.51 invite-by-name, invite pop-ups and guild search.
+
 ## 0.9.51-beta
 - Team up: a new Team up button on the guide window (or /fq team).
   - Find players: looks in your party and guild for others using QUESTright and lists them with their level and area.

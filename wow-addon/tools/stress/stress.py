@@ -36,7 +36,7 @@ SLASH = [
     "minimap", "goto", "goto Durotar 50 50", "way 40 40 Spot", "way Elwynn Forest 32.5 50.1 Goldshire",
     "way garbage", "waypoints", "pin", "guides", "guide", "guide stop", "questie", "suggest on", "suggest off",
     "suggest", "flight", "why", "done", "done sync", "done Test Quest", "undone Test Quest", "undone",
-    "team", "team find", "team share", "invite Bob", "invite", "team block on", "team block off",
+    "team", "team follow", "team follow off", "team follow on", "invite Bob", "invite",
     "share", "share all", "share Test Quest", "share nonexistent", "pick", "pick 1",
     "%s %d %%", "area " + "x" * 500, "go " + "éèê", "  spaces   everywhere  ",
 ]
