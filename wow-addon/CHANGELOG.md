@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.50-beta
+- The guide window can be made wider or narrower: drag the grip in its bottom-right corner (280 to 640 wide; double-click the grip to reset). Text and buttons stretch to fit, the height still follows the content, and the width is remembered. Settings > Guide window size still scales the whole window.
+
 ## 0.9.49-beta
 Fixes found by a new stress test (the addon run in a simulated client: six characters, every command and button, hundreds of quest cycles):
 - Fixed: starting any built-in pickup route or imported guide gave a Lua error (since 0.9.40).

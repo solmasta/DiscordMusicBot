@@ -2201,7 +2201,7 @@ optButton("Restore all defaults", 160, function()
     db.hud = { shown = false, locked = false, scale = 1.5, alpha = 0.8 }
     db.style, db.autoStops, db.sound, db.arrive, db.nearby, db.planLevel = nil, nil, nil, nil, nil, nil
     db.minimap.hide = false
-    db.arrowScale, db.barScale, db.guideScale = nil, nil, nil
+    db.arrowScale, db.barScale, db.guideScale, db.guideWidth = nil, nil, nil, nil
     FQ_ApplyScales()
     applyHud(); applyStyle(); applyMinimapButton()
     refreshOptions()
@@ -2433,22 +2433,25 @@ local function placeButtons(y, withNav)
     local function at(b, x, yy, w, h) if b then b:ClearAllPoints(); b:SetPoint("TOPLEFT", guide, "TOPLEFT", x, -yy); b:SetSize(w, h) end end
     guide.sep2:ClearAllPoints(); guide.sep2:SetPoint("TOPLEFT", guide, "TOPLEFT", 14, -y)
     y = y + 8
+    local half = (GW - 4) / 2
+    local third = (GW - 8) / 3
+    local quarter = (GW - 12) / 4
     if withNav then
-        at(guide.back, 14, y, 144, 28)
-        at(guide.skip, 162, y, 144, 28)
+        at(guide.back, 14, y, half, 28)
+        at(guide.skip, 14 + half + 4, y, half, 28)
         y = y + 34
-        at(guide.replan, 14, y, 94, 22)
-        at(guide.shareBtn, 112, y, 94, 22)
-        at(guide.stopBtn, 210, y, 96, 22)
+        at(guide.replan, 14, y, third, 22)
+        at(guide.shareBtn, 14 + third + 4, y, third, 22)
+        at(guide.stopBtn, 14 + 2 * (third + 4), y, third, 22)
     else
-        at(guide.shareBtn, 14, y, 144, 22)
-        at(guide.stopBtn, 162, y, 144, 22)
+        at(guide.shareBtn, 14, y, half, 22)
+        at(guide.stopBtn, 14 + half + 4, y, half, 22)
     end
     y = y + 26
-    at(guide.areasBtn, 14, y, 70, 22)
-    at(guide.wpBtn, 88, y, 70, 22)
-    at(guide.guidesBtn, 162, y, 70, 22)
-    at(guide.settingsBtn, 236, y, 70, 22)
+    at(guide.areasBtn, 14, y, quarter, 22)
+    at(guide.wpBtn, 14 + (quarter + 4), y, quarter, 22)
+    at(guide.guidesBtn, 14 + 2 * (quarter + 4), y, quarter, 22)
+    at(guide.settingsBtn, 14 + 3 * (quarter + 4), y, quarter, 22)
     return y + 22
 end
 
@@ -2490,6 +2493,59 @@ local function layoutGuide()
     y = y + 8
     guide:SetHeight(placeButtons(y, true) + 14)
 end
+
+-- Width is adjustable: drag the grip in the bottom-right corner (double-click it to reset).
+-- The height always follows the content.
+local GUIDE_MIN_W, GUIDE_MAX_W, GUIDE_DEF_W = 280, 640, 320
+function FQ_SetGuideWidth(w)
+    w = math.floor(math.max(GUIDE_MIN_W, math.min(GUIDE_MAX_W, w or GUIDE_DEF_W)) + 0.5)
+    GW = w - 28
+    guide:SetWidth(w)
+    for _, fs in ipairs({ guide.stepNo, guide.action, guide.name, guide.how, guide.sub, guide.hint, guide.upLabel, guide.emptyText }) do
+        fs:SetWidth(GW)
+    end
+    for _, fs in ipairs(guide.up) do fs:SetWidth(GW) end
+    guide.barBG:SetWidth(GW)
+    guide.band:SetWidth(GW)
+    guide.sep1:SetWidth(GW)
+    guide.sep2:SetWidth(GW)
+    guide.areaText:SetWidth(math.max(110, GW - 150))
+    return w
+end
+
+local grip = CreateFrame("Button", nil, guide)
+guide.grip = grip
+grip:SetSize(16, 16)
+grip:SetPoint("BOTTOMRIGHT", -3, 3)
+grip:SetNormalTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up")
+grip:SetHighlightTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Highlight")
+grip:SetPushedTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down")
+grip:SetScript("OnMouseDown", function(self)
+    local x = GetCursorPosition()
+    self.startX, self.startW = x, guide:GetWidth()
+    self:SetScript("OnUpdate", function()
+        local cx = GetCursorPosition()
+        local scale = guide:GetEffectiveScale() or 1
+        FQ_SetGuideWidth(self.startW + (cx - self.startX) / scale)
+        if guideUpdate then guideUpdate() end
+    end)
+end)
+grip:SetScript("OnMouseUp", function(self)
+    self:SetScript("OnUpdate", nil)
+    if db then db.guideWidth = math.floor(guide:GetWidth() + 0.5) end
+end)
+grip:SetScript("OnDoubleClick", function()
+    if db then db.guideWidth = nil end
+    FQ_SetGuideWidth(GUIDE_DEF_W)
+    if guideUpdate then guideUpdate() end
+end)
+grip:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:SetText("Drag to make the window wider or narrower", 1, 1, 1)
+    GameTooltip:AddLine("Double-click to reset. Settings > Guide window size changes the overall size.", 0.7, 0.7, 0.7, true)
+    GameTooltip:Show()
+end)
+grip:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
 function guideUpdate()
     if not guide:IsShown() or not db then return end
@@ -3911,6 +3967,7 @@ function FQ_ApplyScales()
     arrow:SetScale(db.arrowScale or 1.5)
     bar:SetScale(db.barScale or 1.25)
     guide:SetScale(db.guideScale or 1.15)
+    if FQ_SetGuideWidth then FQ_SetGuideWidth(db.guideWidth) end
 end
 
 function handlers.guides() FQ_ToggleGuides() end
