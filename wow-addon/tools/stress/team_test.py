@@ -114,7 +114,8 @@ check(state("Bob") == state("Alice"), "one click (Follow leader) puts Bob back i
 slash("Alice", "team")
 pump(2)
 txt = clients["Alice"][0].execute("""local out = {} for _, f in ipairs(MOCK.frames) do
-    if f.__parent == ForeverQuestingTeam and f.__kind == "FontString" and f.__shown then out[#out + 1] = f.__text end end
+    local p = f.__parent
+    if (p == ForeverQuestingTeam or (p and p.__parent == ForeverQuestingTeam)) and f.__kind == "FontString" and f:IsShown() then out[#out + 1] = f.__text end end
     return table.concat(out, " / ")""")
 check("Bob" in txt and "Carol" in txt and "party leader" in txt, "Alice's Team window lists Bob and Carol and says she leads: ..." + txt[-150:])
 

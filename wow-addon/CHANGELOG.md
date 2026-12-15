@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.54-beta
+- Team up window now lists everyone in your party, with the party leader marked [Leader], and shows who has QUESTright (level and area) and who doesn't.
+- The party leader can give the lead to anyone in the party who uses QUESTright: a Make leader button next to their name (or /fq team lead <name>). Everyone then follows the new leader's area and guide.
+
 ## 0.9.53-beta
 - Team up: coming back now puts you in step. If you log in after the party leader (next day, after a disconnect or a reload), or your first messages got lost, QUESTright keeps asking the leader every few seconds until you're on the same area and guide.
 - The leader also re-sends its area and guide every 30 seconds, and again as soon as a party member who isn't in step comes online.

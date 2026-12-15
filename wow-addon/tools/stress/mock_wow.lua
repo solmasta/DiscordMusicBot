@@ -337,6 +337,7 @@ C_ChatInfo = {
     end,
 }
 function InviteUnit(name) MOCK.invited[#MOCK.invited + 1] = name end
+function PromoteToLeader(u) MOCK.promoted = UnitName(u) or u end
 function GetNumPartyMembers() return MOCK.player.group and 2 or 0 end
 function GetNumSubgroupMembers() return MOCK.player.group and 2 or 0 end
 function GetTitleText() return MOCK.dialogTitle or "" end

@@ -700,6 +700,7 @@ function usage()
     print("  /fq done [sync]           read your finished quests from the game;  /fq done <quest> / undone <quest> by hand")
     print("  /fq team                  Team up window: your party follows the leader's area and guide")
     print("  /fq team follow [off]     follow the party leader again (or stop following)")
+    print("  /fq team lead <name>      party leader: give the lead to someone in the party with QUESTright")
     print("  /fq share                 open the Share window (also the Share button on the guide)")
     print("  /fq share <quest>|all     send a quest, or your whole log, to your party")
     print("  /fq stop <pickup|do|turnin> <quest> <x> <y>   save a quest stop")
@@ -4784,10 +4785,60 @@ listLabel:SetPoint("TOPLEFT", 14, -160)
 local T_ROWS = 5
 local tRows = {}
 for i = 1, T_ROWS do
-    local fs = mkText(tp, "GameFontHighlightSmall", 312)
-    fs:SetPoint("TOPLEFT", 14, -178 - (i - 1) * 18)
-    fs:SetMaxLines(1)
-    tRows[i] = fs
+    local r = CreateFrame("Frame", nil, tp)
+    r:SetSize(312, 22)
+    r:SetPoint("TOPLEFT", 14, -176 - (i - 1) * 24)
+    r.text = mkText(r, "GameFontHighlightSmall", 216)
+    r.text:SetPoint("LEFT", 0, 0)
+    r.text:SetMaxLines(1)
+    r.btn = mkButton(r, "Make leader", 92, 20)
+    r.btn:SetPoint("RIGHT", 0, 0)
+    r.btn:SetScript("OnClick", function(self) if FQ_TeamPromote then FQ_TeamPromote(self.who) end end)
+    tRows[i] = r
+end
+
+-- Everyone in the party (or raid), the leader first: { name, unit, leader, me, addon (member info or nil) }
+local function roster()
+    local out, raid = {}, IsInRaid and IsInRaid()
+    local function add(unit)
+        if UnitExists and not UnitExists(unit) then return end
+        local n = UnitName(unit)
+        if not n or n == "" or n == UNKNOWNOBJECT then return end
+        n = short(n)
+        local me = unit == "player" or n == myName
+        for _, e in ipairs(out) do if e.name == n then return end end
+        out[#out + 1] = { name = n, unit = unit, leader = isLeaderUnit(unit), me = me, addon = (not me) and members[n:lower()] or nil }
+    end
+    add("player")
+    for i = 1, raid and 40 or 4 do add((raid and "raid" or "party") .. i) end
+    table.sort(out, function(a, b)
+        if a.leader ~= b.leader then return a.leader end
+        if a.me ~= b.me then return a.me end
+        if (a.addon ~= nil) ~= (b.addon ~= nil) then return a.addon ~= nil end
+        return a.name < b.name
+    end)
+    return out
+end
+
+-- Party leader only: hand the lead to someone in the party who uses QUESTright.
+function FQ_TeamPromote(name)
+    if not inGroup() then say("You're not in a party.") return end
+    if not iAmLeader() then say("Only the party leader can give the lead to someone else.") return end
+    local target
+    for _, e in ipairs(roster()) do
+        if name and e.name:lower() == tostring(name):lower() then target = e end
+    end
+    if not target or target.me then say("'" .. tostring(name) .. "' isn't someone else in your party.") return end
+    if not target.addon then say(target.name .. " doesn't seem to use QUESTright, so they can't lead the team.") return end
+    local f = PromoteToLeader or (C_PartyInfo and C_PartyInfo.PromoteToLeader) or PromoteToPartyLeader
+    if not f then say("This game version can't change the party leader from an addon; right-click their portrait > Promote to Party Leader.") return end
+    local ok = pcall(f, target.unit)
+    if not ok then ok = pcall(f, target.name) end
+    if ok then
+        say("Gave the party lead to " .. target.name .. ". Everyone now follows their area and guide.")
+    else
+        say("Couldn't change the leader; right-click " .. target.name .. "'s portrait > Promote to Party Leader.")
+    end
 end
 
 function FQ_RefreshTeam()
@@ -4808,18 +4859,34 @@ function FQ_RefreshTeam()
     end
     followBtn:SetShown(inGroup() and leader ~= myName)
     followChk:SetChecked(db.teamFollow ~= false)
-    local list = {}
-    for _, m in pairs(members) do if GetTime() - m.t < 900 then list[#list + 1] = m end end
-    table.sort(list, function(a, b) return a.name < b.name end)
-    listLabel:SetText(inGroup() and (#list > 0 and "Party members with QUESTright:" or "No one else in your party is using QUESTright (yet).") or "")
+    local list = inGroup() and roster() or {}
+    local amLeader = leader == myName
+    local label = ""
+    if #list > 0 then
+        label = amLeader and "Your party (give the lead to anyone with QUESTright):" or "Your party:"
+        if #list > T_ROWS then label = label .. string.format("  (+%d more)", #list - T_ROWS) end
+    end
+    listLabel:SetText(label)
     for i = 1, T_ROWS do
-        local m = list[i]
-        if m then
-            tRows[i]:SetText(string.format("|cffffd100%s|r%s  lv %s  %s%s", m.name, m.name == leader and " (leader)" or "", m.level,
-                m.area ~= "" and ("|cff66ccff" .. m.area .. "|r") or "no area", m.paused and "  |cffff9933(own route)|r" or ""))
-            tRows[i]:Show()
+        local e, r = list[i], tRows[i]
+        if e then
+            local tag = e.leader and "  |cffffd100[Leader]|r" or ""
+            local info
+            if e.me then
+                info = "  (you)  " .. (area ~= "" and ("|cff66ccff" .. area .. "|r") or "no area")
+            elseif e.addon then
+                local m = e.addon
+                info = string.format("  lv %s  %s%s", m.level, m.area ~= "" and ("|cff66ccff" .. m.area .. "|r") or "no area",
+                    m.paused and "  |cffff9933(own route)|r" or "")
+            else
+                info = "  |cff999999no QUESTright|r"
+            end
+            r.text:SetText("|cffffffff" .. e.name .. "|r" .. tag .. info)
+            r.btn.who = e.name
+            r.btn:SetShown(amLeader and not e.me and e.addon ~= nil)
+            r:Show()
         else
-            tRows[i]:Hide()
+            r:Hide()
         end
     end
 end
@@ -4859,6 +4926,11 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
     if not db then return end
     if event ~= "CHAT_MSG_ADDON" then
         if not inGroup() then members, paused, lastLeader, syncedWith = {}, false, nil, nil end
+        for k in pairs(members) do                   -- forget people who left the party
+            local still = false
+            for _, e in ipairs(roster()) do if e.name:lower() == k then still = true end end
+            if not still then members[k] = nil end
+        end
         lastSent = nil                               -- the leader re-sends to newcomers
         reqTries = 0                                 -- followers ask again (see the watcher)
         if C_Timer then C_Timer.After(1, hello) end
@@ -4925,6 +4997,7 @@ function handlers.team(args)
     args = (args or ""):lower()
     if args == "follow" or args == "follow on" then FQ_TeamFollow()
     elseif args == "follow off" then db.teamFollow = false; say("You won't follow the party leader's guide.")
+    elseif args:match("^lead%s+%S") then FQ_TeamPromote(args:match("^lead%s+(.-)%s*$"))
     else FQ_ToggleTeam() end
 end
 function handlers.invite()
