@@ -713,12 +713,16 @@ SlashCmdList["FOREVERCOACH"] = function(msg)
   msg = string.lower(rawMsg)
   if msg == "" or msg == "ui" or msg == "window" then FC.UI.Toggle()
   elseif msg == "help" then
-    FC.Print("/fc (window) | advice | gear | build | weights | weight <stat> <n> | score <item> | log | stats | minimap | hints on|off | reset")
+    FC.Print("/fc (window) | advice | gear | build | weights | weight <stat> <n> | score <item> | log | button | stats | minimap | hints on|off | reset")
   elseif msg == "advice" then FC.ShowAdvice(true)
   elseif msg == "stats" then FC.Stats()
   elseif msg == "build" then FC.ShowBuild()
   elseif msg == "gear" then FC.ShowGear()
   elseif msg == "log" then FC.LogToggle()
+  elseif msg == "button" then
+    ForeverCoachDB.showFloat = not ForeverCoachDB.showFloat
+    if FC.ApplyFloatVisibility then FC.ApplyFloatVisibility() end
+    FC.Print("On-screen button " .. (ForeverCoachDB.showFloat and "shown. Drag it where you like." or "hidden."))
   elseif msg == "weights" then FC.ShowWeights()
   elseif msg == "score" or string.sub(msg, 1, 6) == "score " then FC.ScoreItem(rawMsg)
   elseif string.sub(msg, 1, 7) == "weight " then

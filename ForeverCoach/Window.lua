@@ -218,20 +218,23 @@ end
 local cbHints = checkbox(0, "Live hints during fights", "Short on-screen prompts like \"Rake is ready\".",
   function() return FC.opts.hints end,
   function(v) FC.opts.hints = v; ForeverCoachDB.hints = v end)
-local cbMini = checkbox(-46, "Show minimap button", "Left-click opens this window. Right-click toggles hints.",
+local cbMini = checkbox(-42, "Show minimap button", "Left-click opens this window. Right-click toggles hints.",
   function() return not ForeverCoachDB.hideMinimap end,
   function(v) ForeverCoachDB.hideMinimap = not v; if FC.ApplyMinimapVisibility then FC.ApplyMinimapVisibility() end end)
 
-local cbLog = checkbox(-92, "Open the combat log when a fight starts", "Shows what you cast, hit and take as it happens. Also /fc log.",
+local cbFloat = checkbox(-84, "Show an on-screen button", "A draggable button anywhere on screen. Use it if you can't see the minimap one.",
+  function() return ForeverCoachDB.showFloat == true end,
+  function(v) ForeverCoachDB.showFloat = v; if FC.ApplyFloatVisibility then FC.ApplyFloatVisibility() end end)
+local cbLog = checkbox(-126, "Open the combat log when a fight starts", "Shows what you cast, hit and take as it happens. Also /fc log.",
   function() return ForeverCoachDB.logAuto == true end,
   function(v) ForeverCoachDB.logAuto = v end)
 
 local resetBtn = flatButton(settings, 200, 28, "Reset minimap button position")
-resetBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -148)
+resetBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -176)
 resetBtn:SetScript("OnClick", function() if FC.MinimapReset then FC.MinimapReset() end end)
 
 local clearBtn = flatButton(settings, 200, 28, "Clear learned data")
-clearBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -186)
+clearBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -212)
 clearBtn:SetScript("OnClick", function(self)
   if GetTime() - clearArmed < 5 then
     ForeverCoachDB.baselines = {}; ForeverCoachDB.export = {}; ForeverCoachDB.exportBaselines = {}
@@ -247,7 +250,7 @@ clearBtn:SetScript("OnClick", function(self)
 end)
 
 local info = settings:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-info:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -232)
+info:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -254)
 info:SetWidth(440); info:SetJustifyH("LEFT")
 info:SetTextColor(0.6, 0.65, 0.7)
 info:SetText("Drag the title bar to move the window. Escape does not close it; use the x or the minimap button.\n\n"
@@ -286,7 +289,7 @@ function FC.UI.Refresh()
   if current == "Settings" then
     blurb:SetText("Options")
     view:Hide(); track:Hide(); settings:Show()
-    cbHints.refresh(); cbMini.refresh(); cbLog.refresh()
+    cbHints.refresh(); cbMini.refresh(); cbFloat.refresh(); cbLog.refresh()
     clearBtn:SetLabel("Clear learned data")
     return
   end

@@ -101,3 +101,9 @@ A small movable window that shows what is happening during a fight, with timesta
 - It shows your casts, damage you and your pet deal (with crits and misses), damage you take and who from, healing, your buffs and debuffs on targets, debuffs applied to you, your death, and the coach's hints. A header line shows live DPS, HPS and damage taken per second.
 - Filter buttons turn each type on or off. Clear empties it. The last fight stays visible until the next one starts. Mouse wheel scrolls (Shift for faster).
 - On clients that restrict the combat log to Blizzard's UI (where the addon uses the damage meter instead), the log can show your casts and hints, but not individual hits, and the header totals may be hidden during combat.
+
+## 0.6.1: new minimap button and on-screen button
+
+- The minimap button is redrawn from plain textures: a dark disc with a cyan "FC" and the standard ring, so it always shows. It turns orange during a fight, and it follows square minimaps too.
+- Left-click opens the window, Ctrl-click Gear, Shift-click Stats, Alt-click the combat log, right-click toggles hints. Drag it around the minimap edge.
+- New optional on-screen button (Settings, or `/fc button`) that you can drag anywhere, for when the minimap button is hidden by another addon or a custom minimap.
