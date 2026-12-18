@@ -349,6 +349,7 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
                 if not nextInRoute() then return end
             else
                 say("Arrived: " .. (active.title or "waypoint"))
+                if FQ_EndDetour and FQ_EndDetour(active) then return end   -- back to the route
                 clearActive()
             end
         end
@@ -2679,10 +2680,15 @@ function guideUpdate()
     end
 
     local pq = (not step) and FQ_PointedQuest and FQ_PointedQuest()
-    if pq and active and active.key == pq.title then
+    if pq and active and active == pq.wp then
         local yards = vectorToWaypoint(active)
-        guide.emptyText:SetText("Pointing at |cffffd100" .. pq.title .. "|r (" .. pq.what .. ")" ..
-            (yards and (", " .. fmtYards(yards) .. " away") or "") .. ". It isn't in your route.")
+        if active.mappin then
+            guide.emptyText:SetText("Heading to |cffffd100your map pin|r" .. (yards and (", " .. fmtYards(yards) .. " away") or "") ..
+                ". Your route is waiting.")
+        else
+            guide.emptyText:SetText("Pointing at |cffffd100" .. pq.title .. "|r (" .. pq.what .. ")" ..
+                (yards and (", " .. fmtYards(yards) .. " away") or "") .. ". It isn't in your route.")
+        end
         setupEmpty(guide.empty1, (db.route and #db.route > 0) and "Back to my route" or "Build my route", function()
             if db.route and #db.route > 0 then FQ_ResumeRoute() else local ok, info = FQ_Replan(true); if not ok then say(info) end end
         end)
@@ -2992,21 +2998,39 @@ SLASH_FQWAY1 = "/way"
 SlashCmdList.FQWAY = function(msg) goTo(msg or "") end
 
 -- Blizzard's own map pin and tracked quest: follow them when the player sets one.
+-- The game sends "map pin changed" and "tracked quest changed" for many reasons (finishing
+-- an objective, other addons, loading screens), not only when you place a pin. Only a pin
+-- that is new (not the one already followed) is taken up, and your route waits for you:
+-- the guide shows "Back to my route".
+local lastPin
 function FQ_AdoptMapPin()
     if C_Map and C_Map.HasUserWaypoint and C_Map.HasUserWaypoint() then
         local pt = C_Map.GetUserWaypoint and C_Map.GetUserWaypoint()
         if pt and pt.uiMapID and pt.position then
-            setActive({ map = pt.uiMapID, x = pt.position.x, y = pt.position.y, title = "Map pin", mappin = true })
+            local key = string.format("%d:%.4f:%.4f", pt.uiMapID, pt.position.x, pt.position.y)
+            if key == lastPin then return end          -- the same pin again: nothing changed
+            lastPin = key
+            local wp = { map = pt.uiMapID, x = pt.position.x, y = pt.position.y, title = "Map pin", mappin = true }
+            if FQ_Detour then FQ_Detour(wp, "your map pin") else setActive(wp) end
         end
-    elseif active and active.mappin then
-        clearActive()
+    else
+        lastPin = nil
+        if active and active.mappin then
+            if FQ_EndDetour and FQ_EndDetour(active) then return end   -- pin removed: back to the route
+            clearActive()
+        end
     end
 end
+FQ_ForgetPin = function() lastPin = nil end
 
+local lastTracked
 function FQ_AdoptSuperTracked()
     if not (C_SuperTrack and C_SuperTrack.GetSuperTrackedQuestID) then return end
     local qid = C_SuperTrack.GetSuperTrackedQuestID()
-    if not qid or qid == 0 then return end
+    if not qid or qid == 0 or qid == lastTracked then return end
+    lastTracked = qid
+    -- with a route running, a tracked-quest change isn't a request to leave it
+    if routeIndex > 0 then return end
     local map, x, y = gameQuestPos(qid)
     if not map then return end
     local title = (QL and QL.GetTitleForQuestID and QL.GetTitleForQuestID(qid)) or ("Quest " .. qid)
@@ -6533,10 +6557,23 @@ function FQ_PointAtQuest(title, quiet)
         if not quiet then say("No known location for '" .. title .. "' yet.") end
         return false
     end
-    pointed = { title = title, what = what, resume = routeIndex > 0 and routeIndex or pointed and pointed.resume }
+    FQ_Detour(wp, what, title)
+    return true
+end
+-- Go somewhere off the route (a quest from the log, a map pin) and keep the route to come back to.
+function FQ_Detour(wp, what, title)
+    pointed = { title = title or wp.title or "your map pin", what = what, wp = wp,
+                resume = routeIndex > 0 and routeIndex or (pointed and pointed.resume) }
     FQ_SetActive(wp)
     if FQ_GuideRefresh then FQ_GuideRefresh() end
-    return true
+end
+-- the detour's target went away (map pin removed): back to the route, if there was one
+function FQ_EndDetour(wp)
+    if pointed and pointed.wp == wp and pointed.resume and db.route and db.route[pointed.resume] then
+        FQ_ResumeRoute()
+        return true
+    end
+    return false
 end
 function FQ_ResumeRoute()
     local r = pointed and pointed.resume

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.66-beta
+- Fixed: the guide kept falling back to "How it works / Choose where to quest", with the arrow on an old "Map pin", when you finished an objective. The game repeats "map pin changed" and "tracked quest changed" for many reasons (finishing objectives, other addons, loading screens), and QUESTright took each one as a new destination and dropped your route. Now only a pin you newly place is followed, a change of tracked quest never replaces a running route, and when you do place a pin your route waits: the guide says "Heading to your map pin. Your route is waiting." with a Back to my route button. Arriving at the pin, or removing it, puts you back on your route.
+
 ## 0.9.65-beta
 - Flights between WoW Forever's own areas and the old continents: some Forever areas count as a separate continent for the game even though a flight path links them (e.g. flying to Swamp of Sorrows). The arrow used to stop with "Different continent: use a boat, zeppelin or portal". Now, once you've opened a flight master's map there, QUESTright learns where it can fly, sends you to that flight master, plans the flight and points at your destination after you land.
 - The travel tip for these areas no longer says flying is impossible.
