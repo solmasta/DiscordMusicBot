@@ -59,6 +59,14 @@ check(T.state("Alice")[1] == "Horde leveling path 1-60", "(setup) Alice is on a 
 check(T.state("Bob") == T.state("Alice"), "Bob (follower) joins the leader's shared guide automatically %s vs %s" % (T.state("Bob"), T.state("Alice")))
 reply = next((m for (who, m) in T.chatlog if who == "Bob"), "")
 check(reply.startswith("[QUESTright] Joined"), "Bob's QUESTright answers in chat: " + reply)
+T.slash("Alice", "team log"); T.slash("Bob", "team log")
+alog = lua(T, "Alice", "for _, c in ipairs(MOCK.frames) do if c.__kind == 'EditBox' and c.__parent == ForeverQuestingTeamLogScroll then return c:GetText() end end")
+blog = lua(T, "Bob", "for _, c in ipairs(MOCK.frames) do if c.__kind == 'EditBox' and c.__parent == ForeverQuestingTeamLogScroll then return c:GetText() end end")
+print("   Alice's log (last lines):"); [print("     " + l) for l in str(alog).splitlines()[-6:]]
+check("chat to PARTY: [QUESTright] Join my guide" in str(alog) and "send PARTY" in str(alog) and "event GROUP_ROSTER_UPDATE" in str(alog),
+      "Alice's Team log shows her sends, the chat share and party events")
+check("chat from Alice-Forever: [QUESTright] Join my guide" in str(blog) and "now following Alice" in str(blog),
+      "Bob's Team log shows the share he received and that he followed")
 T.pump(9)
 r = row(T, "Alice", "Bob")
 check("no QUESTright" not in r and "(chat)" in r and "lv 12" in r and "no area" not in r, "Alice now sees Bob has QUESTright (via chat): " + r)

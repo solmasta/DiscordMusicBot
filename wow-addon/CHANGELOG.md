@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.57-beta
+- Team log: a Log button on the Team up window (or /fq team log) opens a log of every Team up message QUESTright sent and received: hidden party and whisper messages (with the game's answer), the party-chat share lines, party changes, who you followed, and connection test results. Select all, then Ctrl+C to copy it. It keeps the last 400 lines, even over a /reload. /fq team log clear empties it.
+
 ## 0.9.56-beta
 - Team up: new **Share my guide** button (or /fq team share). It posts your guide and area as a normal party-chat line, which always gets through. Party members with QUESTright get a pop-up with **Join**; if it's the party leader sharing, they just follow. When they join, their QUESTright says so in chat, so you see they have it.
 - Team up: new **Test connection** button (or /fq team test). It checks each party member and says whether QUESTright reaches them, and how. If it can't, it tells you to use Share my guide.

@@ -704,6 +704,7 @@ function usage()
     print("  /fq team share            share your guide in party chat (party members with QUESTright get Join)")
     print("  /fq team test             check that QUESTright can reach your party members (and how)")
     print("  /fq team debug            show every QUESTright team message sent and received")
+    print("  /fq team log [clear]      Team log window: every Team up message, to copy (or clear it)")
     print("  /fq share                 open the Share window (also the Share button on the guide)")
     print("  /fq share <quest>|all     send a quest, or your whole log, to your party")
     print("  /fq stop <pickup|do|turnin> <quest> <x> <y>   save a quest stop")
@@ -4688,11 +4689,24 @@ local askedAt = -100      -- when we last asked the party who has QUESTright
 local function clean(s) return (tostring(s or ""):gsub("[~|\n\r]", ""):sub(1, 60)) end
 
 local debugMsgs = false   -- /fq team debug: print every QUESTright team message
+-- Team log: everything QUESTright sends and receives for Team up (kept over /reload, last 400 lines)
+local function tlog(line)
+    if not db then return end
+    db.teamLog = db.teamLog or {}
+    local ts = date and date("%H:%M:%S") or string.format("%.1f", GetTime())
+    local L = db.teamLog
+    L[#L + 1] = ts .. "  " .. tostring(line):gsub("[\r\n]", " ")
+    while #L > 400 do table.remove(L, 1) end
+    if FQ_TeamLogRefresh then FQ_TeamLogRefresh() end
+end
+FQ_TeamLog = tlog
 local function rawSend(msg, channel, target)
     local f = (C_ChatInfo and C_ChatInfo.SendAddonMessage) or SendAddonMessage
-    if not f then return false end
+    if not f then tlog("SEND FAILED (this game has no addon messages): " .. msg) return false end
     local ok, res = pcall(f, TPFX, msg, channel, target)
-    if debugMsgs then say(string.format("|cff999999sent %s %s%s -> %s|r", channel, target and (target .. " ") or "", msg, tostring(res))) end
+    local result = not ok and ("error: " .. tostring(res)) or (res == nil and "sent" or tostring(res))
+    tlog(string.format("send %s%s  %s  -> %s", channel, target and (" to " .. target) or "", msg, result))
+    if debugMsgs then say(string.format("|cff999999sent %s %s%s -> %s|r", channel, target and (target .. " ") or "", msg, result)) end
     return ok
 end
 -- Outgoing messages wait in a short queue (a few per second) so the game's addon-message
@@ -4784,6 +4798,7 @@ local function apply(area, guideName, from)
     end)
     syncing = false
     lastApplied = key
+    tlog(string.format("now following %s: area '%s', guide '%s'%s", from, area, guideName, ok and "" or " (failed)"))
     if ok then
         say(string.format("Following %s%s%s%s.", from, from == leaderName() and " (party leader)" or "",
             area ~= "" and (": area |cff66ccff" .. area .. "|r") or "", guideName ~= "" and (", guide '" .. guideName .. "'") or ""))
@@ -4796,6 +4811,7 @@ function FQ_TeamLocalChange()
     if syncing or not db or db.teamFollow == false then return end
     if inGroup() and not iAmLeader() and not paused then
         paused = true
+        tlog("picked my own area/guide: stopped following the leader")
         say("You picked your own area/guide, so you're no longer following the party leader (you're still in the party). " ..
             "Team up > Follow leader to follow again.")
         if FQ_RefreshTeam then FQ_RefreshTeam() end
@@ -4977,12 +4993,58 @@ end)
 
 function FQ_ToggleTeam() if tp:IsShown() then tp:Hide() else tp:Show() end end
 
+-- Team log window: copyable
+local lp = makePanel("ForeverQuestingTeamLog", 560, 380)
+lp:SetPoint("CENTER", 0, 20)
+lp:SetFrameStrata("DIALOG")
+local lTitle = mkText(lp, "GameFontNormalLarge", 400)
+lTitle:SetPoint("TOPLEFT", 14, -14)
+lTitle:SetText("Team log")
+local lNote = mkText(lp, "GameFontDisableSmall", 530)
+lNote:SetPoint("TOPLEFT", 14, -36)
+lNote:SetText("Every Team up message QUESTright sent and received (newest at the bottom). Select all, then Ctrl+C to copy it.")
+local lScroll = CreateFrame("ScrollFrame", "ForeverQuestingTeamLogScroll", lp, "UIPanelScrollFrameTemplate")
+lScroll:SetPoint("TOPLEFT", 14, -58)
+lScroll:SetSize(506, 270)
+local lBox = CreateFrame("EditBox", nil, lScroll)
+lBox:SetMultiLine(true)
+lBox:SetFontObject("ChatFontSmall")
+lBox:SetWidth(500)
+lBox:SetAutoFocus(false)
+lBox:SetScript("OnEscapePressed", lBox.ClearFocus)
+lScroll:SetScrollChild(lBox)
+function FQ_TeamLogRefresh()
+    if not (db and lp:IsShown()) then return end
+    local lines = {}
+    for i, l in ipairs(db.teamLog or {}) do lines[i] = l:gsub("|", "||") end
+    lBox:SetText(#lines > 0 and table.concat(lines, "\n") or "(nothing yet: join a party, or press Test connection)")
+    if lScroll.SetVerticalScroll and lScroll.GetVerticalScrollRange then
+        lScroll:SetVerticalScroll(lScroll:GetVerticalScrollRange() or 0)
+    end
+end
+lp:SetScript("OnShow", FQ_TeamLogRefresh)
+local lSel = mkButton(lp, "Select all", 100)
+lSel:SetPoint("BOTTOMLEFT", 14, 14)
+lSel:SetScript("OnClick", function() lBox:SetFocus(); lBox:HighlightText() end)
+local lRef = mkButton(lp, "Refresh", 100)
+lRef:SetPoint("LEFT", lSel, "RIGHT", 6, 0)
+lRef:SetScript("OnClick", FQ_TeamLogRefresh)
+local lClr = mkButton(lp, "Clear", 100)
+lClr:SetPoint("LEFT", lRef, "RIGHT", 6, 0)
+lClr:SetScript("OnClick", function() db.teamLog = {}; FQ_TeamLogRefresh() end)
+function FQ_ToggleTeamLog() if lp:IsShown() then lp:Hide() else lp:Show() end end
+local logBtn = mkButton(tp, "Log", 54, 20)
+logBtn:SetPoint("TOPRIGHT", -32, -12)
+logBtn:SetScript("OnClick", FQ_ToggleTeamLog)
+
 ---------------------------------------------------------------------------
 -- Share my guide: a normal party-chat line, which every server passes on. QUESTright on the
 -- other side reads it and offers Join (or just follows, if it came from the leader).
 ---------------------------------------------------------------------------
 local function chatSend(line)
-    if SendChatMessage then pcall(SendChatMessage, line, groupChannel()) end
+    local ok, err = false, "no SendChatMessage"
+    if SendChatMessage then ok, err = pcall(SendChatMessage, line, groupChannel()) end
+    tlog(string.format("chat to %s: %s%s", groupChannel(), line, ok and "" or ("  -> error: " .. tostring(err))))
 end
 local function markMember(from, ver, area, gname, via)
     local k = from:lower()
@@ -5021,6 +5083,7 @@ jNo:SetScript("OnClick", function() jp:Hide() end)
 
 local function joinShare(from, area, gname)
     jp:Hide()
+    tlog(string.format("joined %s's shared guide", from))
     local fromLeader = from == leaderName()
     apply(area, gname, from)
     if fromLeader then
@@ -5057,6 +5120,7 @@ FQ_TeamOnShare = onShare
 function FQ_TeamChatLine(text, sender)
     if type(text) ~= "string" or not sender or text:sub(1, 12) ~= "[QUESTright]" then return end
     local from = short(sender)
+    tlog(string.format("chat from %s: %s", tostring(sender), text))
     if from == myName then return end
     local g, a, v = text:match("^%[QUESTright%] Join my guide: <(.-)> area: <(.-)> %(v([^%)]*)%)")
     if g then onShare(from, clean(a), clean(g), clean(v), "chat") return end
@@ -5088,12 +5152,14 @@ function FQ_TeamPong(from, channel, ver)
 end
 local function testReport()
     testing = false
+    tlog("connection test results:")
     local names = others()
     if #names == 0 then say("No one else is in your party.") return end
     say("Connection test:")
     local anyBad = false
     for _, n in ipairs(names) do
         local p = pong[short(n):lower()]
+        tlog(string.format("  %s: party %s, whisper %s", short(n), p and p.party and "yes" or "no", p and p.whisper and "yes" or "no"))
         if p and p.party then
             say(string.format("  |cff55ff55%s: OK|r (QUESTright v%s)", short(n), p.ver ~= "" and p.ver or "?"))
         elseif p and p.whisper then
@@ -5138,6 +5204,12 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
         return
     end
     if event ~= "CHAT_MSG_ADDON" then
+        if event ~= "UNIT_CONNECTION" or inGroup() then
+            local names = {}
+            for _, n in ipairs(others()) do names[#names + 1] = n end
+            tlog(string.format("event %s: %s, leader %s, others: %s", event, inGroup() and "in a group" or "not in a group",
+                tostring(leaderName() or "-"), #names > 0 and table.concat(names, ", ") or "none"))
+        end
         if not inGroup() then members, paused, lastLeader, syncedWith, heardParty = {}, false, nil, nil, {} end
         lastSent = nil                               -- the leader re-sends to newcomers
         reqTries = 0                                 -- followers ask again (see the watcher)
@@ -5147,13 +5219,15 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
     end
     if prefix ~= TPFX or type(msg) ~= "string" or not sender then return end
     local from = short(sender)
-    if from == myName then return end
+    if from == myName then return end              -- (my own party messages come back to me)
     if debugMsgs then say(string.format("|cff999999got %s from %s: %s|r", tostring(channel), sender, msg)) end
     if channel == "PARTY" or channel == "RAID" then
         heardParty[from:lower()] = true
     elseif channel ~= "WHISPER" or not inMyGroup(from) then
+        tlog(string.format("got %s from %s  %s  (ignored: not from my party)", tostring(channel), sender, msg))
         return                                       -- only from people in my party
     end
+    tlog(string.format("got %s from %s  %s", tostring(channel), sender, msg))
     -- the same message can arrive twice (party + whisper): use it once
     local dk = from .. "\1" .. msg .. ((msg:sub(1, 2) == "PI" or msg:sub(1, 2) == "PO") and channel or "")
     if seen[dk] and GetTime() - seen[dk] < 3 then return end
@@ -5236,6 +5310,8 @@ function handlers.team(args)
     elseif args == "follow off" then db.teamFollow = false; say("You won't follow the party leader's guide.")
     elseif args == "share" then FQ_TeamShareChat()
     elseif args == "test" then FQ_TeamTest()
+    elseif args == "log" then FQ_ToggleTeamLog()
+    elseif args == "log clear" then db.teamLog = {}; say("Team log cleared.")
     elseif args == "debug" then debugMsgs = not debugMsgs; say("Team message debug " .. (debugMsgs and "on" or "off") .. ".")
     elseif args:match("^lead%s+%S") then FQ_TeamPromote(args:match("^lead%s+(.-)%s*$"))
     else FQ_ToggleTeam() end
