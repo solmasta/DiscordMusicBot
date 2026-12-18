@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.65-beta
+- Flights between WoW Forever's own areas and the old continents: some Forever areas count as a separate continent for the game even though a flight path links them (e.g. flying to Swamp of Sorrows). The arrow used to stop with "Different continent: use a boat, zeppelin or portal". Now, once you've opened a flight master's map there, QUESTright learns where it can fly, sends you to that flight master, plans the flight and points at your destination after you land.
+- The travel tip for these areas no longer says flying is impossible.
+
 ## 0.9.64-beta
 - Fixed: the pickup routes for Shen'dralas, Riverglades and Zephras Isle wouldn't start ("Line 4: I don't know a zone called 'Shen'dralas'"). WoW Forever numbers its own zones higher than QUESTright was looking; it now finds them, and knows their map numbers even if the game names them differently. Zone names also match with a curly apostrophe.
 - A guide that can't be read now says so once, instead of filling the chat.

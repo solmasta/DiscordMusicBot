@@ -28,6 +28,7 @@ function FQ_NameKey(n) return (tostring(n or ""):lower():gsub("[^%w]", "")) end
 local FOREVER_BY_KEY = {}
 for k, v in pairs(FOREVER_MAPS) do FOREVER_BY_KEY[FQ_NameKey(k)] = v end
 function FQ_ForeverMap(name) return FOREVER_BY_KEY[FQ_NameKey(name)] end
+function FQ_ForeverMapIds() local t = {} for _, v in pairs(FOREVER_MAPS) do t[#t + 1] = v end return t end
 
 ---------------------------------------------------------------------------
 -- Quest log compatibility: newer clients use C_QuestLog, older ones the
@@ -101,7 +102,7 @@ local function vectorToWaypoint(wp)
     local target, targetInstance = waypointWorldPos(wp)
     if not target then return nil, nil, "That destination has no known position." end
     if myInstance and targetInstance and myInstance ~= targetInstance then
-        return nil, nil, "Different continent: use a boat, zeppelin or portal (flight paths cannot cross the sea)."
+        return nil, nil, "Other side of the world map: take a flight if a flight master flies there (open its flight map once so I learn it), or a boat, zeppelin or portal."
     end
     -- World coords: x grows north, y grows west.
     local dx, dy = target.x - me.x, target.y - me.y
@@ -317,7 +318,7 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
         self.title:SetText(legLabel or active.title or "Waypoint")
         self.dist:SetText(why or "No direction available")
         self.tex:SetVertexColor(1, 0.6, 0.3)
-        updateBar(nil, nil, why and (why:find("continent") and "other continent" or "no position") or "")
+        updateBar(nil, nil, why and ((why:find("continent") or why:find("world map")) and "other continent" or "no position") or "")
         return
     end
     -- bearing is clockwise from north; GetPlayerFacing is counter-clockwise from north,
@@ -4190,12 +4191,16 @@ local function charKey() return (UnitName("player") or "?") .. "-" .. (GetRealmN
 local function continentOf(map)
     local m, guard = map, 0
     local continentType = (Enum and Enum.UIMapType and Enum.UIMapType.Continent) or 2
-    while m and guard < 10 do
+    local top
+    while m and m ~= 0 and guard < 10 do
         local info = C_Map.GetMapInfo(m)
-        if not info then return end
+        if not info then break end
         if info.mapType == continentType then return m end
+        if (info.mapType or 9) > continentType then top = m end   -- highest zone-level map seen
         m, guard = info.parentMapID, guard + 1
     end
+    -- some of Forever's own areas have no continent above them: treat their top map as one
+    return top
 end
 
 -- Remember the flight paths you've discovered, and which ones you can fly to from each
@@ -4240,6 +4245,34 @@ function FQ_CaptureTaxi()
         end
     end
     reach[c][here.nodeID] = list
+    -- Flights that leave this continent (as the game sees it): WoW Forever links some of its
+    -- own areas to the old continents by flight. Ask for the other continents' nodes too and
+    -- keep the ones this flight master can reach.
+    db.taxiCross = db.taxiCross or {}
+    db.taxiCross[key] = db.taxiCross[key] or {}
+    local cross = {}
+    local others, seenC = {}, { [c] = true }
+    local function addC(id) if id and not seenC[id] then seenC[id] = true; others[#others + 1] = id end end
+    addC(1414); addC(1415); addC(1945)
+    if FQ_ForeverMapIds then for _, id in ipairs(FQ_ForeverMapIds()) do addC(continentOf(id)) end end
+    for oc in pairs(known) do addC(oc) end
+    for _, oc in ipairs(others) do
+        local ok2, onodes = pcall(C_TaxiMap.GetAllTaxiNodes, oc)
+        if ok2 and type(onodes) == "table" then
+            known[oc] = known[oc] or {}
+            for _, n in ipairs(onodes) do
+                if n.state == REACHABLE and n.nodeID and n.name and n.position and mine(n) and not list[n.nodeID] then
+                    if not known[oc][n.nodeID] then
+                        known[oc][n.nodeID] = { name = n.name, x = n.position.x, y = n.position.y }
+                        added = added + 1
+                    end
+                    cross[n.nodeID] = oc
+                end
+            end
+        end
+    end
+    db.taxiCross[key][c] = db.taxiCross[key][c] or {}
+    db.taxiCross[key][c][here.nodeID] = next(cross) and cross or nil
     return added
 end
 
@@ -4318,6 +4351,28 @@ local function flightPlanFor(wp)
             elseif #nodes == 0 then
                 plan = { unknown = true }
             end
+        elseif pc and wc and pc ~= wc then
+            -- another continent: a flight from a flight master here that lands over there
+            local xr = db.taxiCross and db.taxiCross[charKey()] and db.taxiCross[charKey()][pc]
+            if xr then
+                local there = {}
+                for _, n in ipairs(taxiNodes(wc)) do there[n.id] = n end
+                local best, bestCost
+                for _, a in ipairs(taxiNodes(pc)) do
+                    for id, oc in pairs(xr[a.id] or {}) do
+                        local b = oc == wc and there[id]
+                        if b then
+                            local cost = d2(me.x, me.y, a.wx, a.wy) + d2(b.wx, b.wy, dest.x, dest.y)
+                            if not bestCost or cost < bestCost then best, bestCost = { a, b }, cost end
+                        end
+                    end
+                end
+                if best then
+                    plan = { from = best[1], to = best[2], toStart = d2(me.x, me.y, best[1].wx, best[1].wy),
+                             final = d2(best[2].wx, best[2].wy, dest.x, dest.y), cross = true }
+                    committed = { wp = wp, plan = plan }
+                end
+            end
         end
     end
     planCache[wp] = { t = GetTime(), plan = plan }
@@ -4327,8 +4382,14 @@ end
 -- "toStart" (walk to the flight master), "board" (you're there), "flying", "landed" (go direct)
 local function flightPhase(plan)
     if UnitOnTaxi and UnitOnTaxi("player") then return "flying" end
-    local _, _, me = playerWorldPos()
+    local pm, _, me = playerWorldPos()
     if not me then return "toStart" end
+    if plan.cross then
+        -- (world coordinates only compare on the same continent)
+        if pm and continentOf(pm) == plan.to.map then return "landed" end
+        if d2(me.x, me.y, plan.from.wx, plan.from.wy) < 60 then return "board" end
+        return "toStart"
+    end
     if d2(me.x, me.y, plan.to.wx, plan.to.wy) < 60 then return "landed" end
     if d2(me.x, me.y, plan.from.wx, plan.from.wy) < 60 then return "board" end
     return "toStart"
@@ -4448,9 +4509,11 @@ local function travelAdvice(step)
             how = horde and "Take the zeppelin from Orgrimmar to Undercity, or the boat from Ratchet to Booty Bay."
                          or "Take the boat from Auberdine to Menethil Harbor, or the one from Teldrassil to Stormwind."
         else
-            how = "Use a boat, zeppelin or portal."
+            -- one of WoW Forever's own areas: these are often linked by flight
+            how = "If a flight master near you flies there, take that flight (open its flight map once and I'll plan it); otherwise a boat, zeppelin or portal."
         end
-        t = t .. " Another continent, so no flying there. " .. how .. " A mage portal also works."
+        if pi == 0 or pi == 1 then if si == 0 or si == 1 then t = t .. " Another continent, so no flying there. " .. how .. " A mage portal also works." return t end end
+        t = t .. " " .. how
         return t
     end
     local yards = vectorToWaypoint(step)
