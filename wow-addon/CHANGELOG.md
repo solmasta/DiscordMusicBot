@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.59-beta
+- Fixed: chat filling with "No player named '<First Last>' is currently playing." while in a party. WoW Forever shows names with a surname ("Circe Cerredwin"), but whispers only work with the first name. QUESTright now whispers the first name only, never whispers someone again after the server says it can't find them (until they come back online), and hides those error lines.
+- Fixed: Team up didn't recognise party members on WoW Forever because of the surname, so members showed as not having QUESTright, and followers could ignore the leader. Names are now matched on the first name, so following, the member list, Make leader and the leader's route all work with surnames.
+
 ## 0.9.58-beta
 - Each character has its own progress: area, guide, route, finished quests and team log are saved per character, so logging into another character no longer shows the first one's guide. Settings, window positions and learned quest spots are still shared. The first character you log in with after updating keeps the existing progress.
 - Team up: followers now see exactly the party leader's route and step (same steps, same order, same step number), even when their own quest history differs. The leader's QUESTright sends its route to the party and moves everyone along when it moves on. The guide window says "<leader>'s route". Pressing Rebuild plans your own route instead (and stops following until you press Follow leader).

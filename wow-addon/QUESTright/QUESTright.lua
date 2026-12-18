@@ -4717,9 +4717,16 @@ local rtSentId, rtIdxSent, rtIdxAt = nil, nil, 0   -- leader: what we last sent
 local rqrAt = 0
 local rtKey
 local rtWant = {}             -- leader: who asked for the route (full names)
-local myName = UnitName and UnitName("player") or "?"
 
-local function short(n) return n and (n:gsub("%-.*$", "")) or "?" end
+-- A character's own name: no realm ("-Realm") and no surname (WoW Forever shows names like
+-- "Circe Cerredwin", but whispers and addon messages only know "Circe").
+local function short(n)
+    if not n then return "?" end
+    return ((tostring(n):gsub("^%s+", ""):gsub("%-.*$", ""):gsub("%s.*$", "")))
+end
+local myName = short(UnitName and UnitName("player") or "?")
+local badWhisper = {}     -- names the server said aren't there: no more whispers to them
+local whisperedAt = {}
 local MYVER
 do
     local getMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
@@ -4741,9 +4748,38 @@ local function tlog(line)
     if FQ_TeamLogRefresh then FQ_TeamLogRefresh() end
 end
 FQ_TeamLog = tlog
+
+-- "No player named 'X' is currently playing." after one of our hidden whispers: hide the line
+-- and don't whisper X again (until they come back online).
+do
+    local fmt = ERR_CHAT_PLAYER_NOT_FOUND_S or "No player named '%s' is currently playing."
+    local function esc(s) return (s:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0")) end
+    local a, b = fmt:match("^(.-)%%s(.*)$")
+    local pat = a and ("^" .. esc(a) .. "(.+)" .. esc(b) .. "$")
+    local function sysFilter(_, _, msg)
+        if not pat or type(msg) ~= "string" then return false end
+        local who = msg:match(pat)
+        if not who then return false end
+        local k = short(who):lower()
+        local at = whisperedAt[k]
+        if at and GetTime() - at < 15 then
+            if not badWhisper[k] then
+                badWhisper[k] = true
+                tlog(string.format("server: no player named '%s': not whispering them again until they come online", who))
+            end
+            return true
+        end
+        return false
+    end
+    if ChatFrame_AddMessageEventFilter then pcall(ChatFrame_AddMessageEventFilter, "CHAT_MSG_SYSTEM", sysFilter) end
+end
 local function rawSend(msg, channel, target)
     local f = (C_ChatInfo and C_ChatInfo.SendAddonMessage) or SendAddonMessage
     if not f then tlog("SEND FAILED (this game has no addon messages): " .. msg) return false end
+    if channel == "WHISPER" then
+        if badWhisper[short(target):lower()] then return false end
+        whisperedAt[short(target):lower()] = GetTime()
+    end
     local ok, res = pcall(f, TPFX, msg, channel, target)
     local result = not ok and ("error: " .. tostring(res)) or (res == nil and "sent" or tostring(res))
     tlog(string.format("send %s%s  %s  -> %s", channel, target and (" to " .. target) or "", msg, result))
@@ -4754,6 +4790,7 @@ end
 -- limit never drops them.
 local outq, bulkq = {}, {}   -- short messages first; route pieces after them
 local function send(msg, channel, target, bulk)
+    if channel == "WHISPER" and (not target or badWhisper[short(target):lower()]) then return end
     local q = bulk and bulkq or outq
     if #q > (bulk and 400 or 60) then table.remove(q, 1) end
     q[#q + 1] = { msg, channel, target }
@@ -4774,8 +4811,8 @@ local function others()
     for i = 1, raid and 40 or 4 do
         local u = (raid and "raid" or "party") .. i
         if not UnitExists or UnitExists(u) then
-            local n = (GetUnitName and GetUnitName(u, true)) or UnitName(u)
-            if n and n ~= "" and n ~= UNKNOWNOBJECT and short(n) ~= myName then out[#out + 1] = n end
+            local n = UnitName(u)
+            if n and n ~= "" and n ~= UNKNOWNOBJECT and short(n) ~= myName then out[#out + 1] = short(n) end
         end
     end
     return out
@@ -5353,8 +5390,9 @@ function FQ_TeamTellOthers()
         local connected = not UnitIsConnected or UnitIsConnected(e.unit)
         if not e.me and not e.addon and connected and not told[e.name:lower()] then
             told[e.name:lower()] = true
-            local target = (GetUnitName and GetUnitName(e.unit, true)) or e.name
+            local target = e.name
             local line = "I'm using the QUESTright addon so we can quest on the same guide together. Get it on CurseForge: " .. link
+            whisperedAt[short(target):lower()] = GetTime()
             local ok = SendChatMessage and pcall(SendChatMessage, line, "WHISPER", nil, target)
             tlog(string.format("told %s about QUESTright%s", target, ok and "" or " (failed)"))
             n = n + 1
@@ -5398,6 +5436,7 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
                 tostring(leaderName() or "-"), #names > 0 and table.concat(names, ", ") or "none"))
         end
         if not inGroup() then members, paused, lastLeader, syncedWith, heardParty, heardWhisper, mirror = {}, false, nil, nil, {}, {}, nil end
+        if event == "UNIT_CONNECTION" or event == "PARTY_MEMBER_ENABLE" then badWhisper = {} end
         lastSent = nil                               -- the leader re-sends to newcomers
         reqTries = 0                                 -- followers ask again (see the watcher)
         if C_Timer then C_Timer.After(1, hello) end

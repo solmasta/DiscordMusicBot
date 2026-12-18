@@ -6,7 +6,8 @@ ADDON = os.environ.get("QR_ADDON") or os.path.join(HERE, "..", "..", "QUESTright
 FILES = [l.strip() for l in open(os.path.join(ADDON, "QUESTright.toc"), encoding="utf-8") if l.strip().endswith(".lua")]
 
 class Team:
-    def __init__(self, names, levels=None):
+    def __init__(self, names, levels=None, surnames=False):
+        self.surnames = surnames
         self.names = list(names)
         self.levels = levels or {n: 12 for n in names}
         self.saved = {}            # name -> saved variables text (survives relog)
@@ -14,6 +15,7 @@ class Team:
         self.party, self.leader = [], None
         self.drop_until = -1
         self.chatlog = []
+        self.whisper_errors = 0
         self.party_addon_ok = True     # does the server pass on hidden PARTY messages?
         self.whisper_addon_ok = True   # ... and hidden whispers?
         self.ok = True
@@ -25,6 +27,7 @@ class Team:
         G = L.globals()
         L.execute(open(os.path.join(HERE, "mock_wow.lua"), encoding="utf-8").read())
         G.MOCK.installQuestAPI("classic")
+        G.MOCK.surnames = getattr(self, "surnames", False)
         p = G.MOCK.player
         p.name, p.faction, p.race, p.level, p.map, p.x, p.y = name, "Horde", "Orc", self.levels[name], 1411, 0.5, 0.5
         if name in self.saved:
@@ -114,9 +117,13 @@ class Team:
                         for t in self.party:
                             if t != n and online(t):
                                 self.clients[t][1].MOCK.event("CHAT_MSG_ADDON", m.prefix, m.msg, m.channel, n + "-Forever")
-                    elif m.channel == "WHISPER" and self.whisper_addon_ok:
+                    elif m.channel == "WHISPER":
                         t = str(m.target).split("-")[0]
-                        if t in self.clients:
+                        if t not in self.clients:
+                            # like the real server: a name it doesn't know gets an error line back
+                            self.whisper_errors += 1
+                            G.MOCK.systemMessage("No player named '%s' is currently playing." % m.target)
+                        elif self.whisper_addon_ok:
                             self.clients[t][1].MOCK.event("CHAT_MSG_ADDON", m.prefix, m.msg, "WHISPER", n + "-Forever")
                 for m in chats:
                     if m.channel in ("PARTY", "RAID") and grouped:

@@ -305,11 +305,25 @@ function UnitLevel() return MOCK.player.level end
 function UnitFactionGroup() return MOCK.player.faction, MOCK.player.faction end
 -- party: MOCK.party = list of the OTHER members' names; MOCK.leader = leader's name
 MOCK.party, MOCK.leader = {}, nil
+-- MOCK.surnames: names show with a surname, like WoW Forever ("Alice Testson")
+local function withSurname(n) if n and MOCK.surnames then return n .. " Testson" end return n end
 function UnitName(u)
     if u == "npc" then return MOCK.npc or "Test NPC" end
     local i = type(u) == "string" and tonumber(u:match("^party(%d)$"))
-    if i then return MOCK.party[i] end
-    return MOCK.player and MOCK.player.name or "Tester"
+    if i then return withSurname(MOCK.party[i]) end
+    return withSurname(MOCK.player and MOCK.player.name or "Tester")
+end
+ERR_CHAT_PLAYER_NOT_FOUND_S = "No player named '%s' is currently playing."
+MOCK.chatFilters, MOCK.systemShown = {}, {}
+function ChatFrame_AddMessageEventFilter(event, fn)
+    MOCK.chatFilters[event] = MOCK.chatFilters[event] or {}
+    table.insert(MOCK.chatFilters[event], fn)
+end
+function MOCK.systemMessage(msg)
+    for _, fn in ipairs(MOCK.chatFilters.CHAT_MSG_SYSTEM or {}) do
+        if fn(nil, "CHAT_MSG_SYSTEM", msg) then return end
+    end
+    MOCK.systemShown[#MOCK.systemShown + 1] = msg
 end
 function UnitExists(u)
     if u == "player" then return true end
@@ -318,7 +332,9 @@ function UnitExists(u)
 end
 function UnitIsGroupLeader(u)
     if not MOCK.player.group then return false end
-    return UnitExists(u) and UnitName(u) == MOCK.leader or false
+    if not UnitExists(u) then return false end
+    local n = (u == "player") and MOCK.player.name or MOCK.party[tonumber(u:match("^party(%d)$"))]
+    return n == MOCK.leader
 end
 function UnitRace() return MOCK.player.race, (MOCK.player.race:gsub(" ", "")) end
 function UnitOnTaxi() return MOCK.player.onTaxi end
