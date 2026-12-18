@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Team up when the server doesn't pass hidden addon messages on: whisper fallback,
+Share my guide (normal party chat) with Join, and Test connection."""
+import os, sys, importlib.util
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location("tt", os.path.join(HERE, "team_harness.py"))
+tt = importlib.util.module_from_spec(spec); spec.loader.exec_module(tt)
+check = None
+
+def lua(T, n, code): return T.clients[n][0].execute(code)
+def said(T, n):
+    return lua(T, n, "return table.concat(MOCK.prints, '\\n')")
+def clear_said(T, n): lua(T, n, "MOCK.prints = {}")
+def rows(T, n):
+    lua(T, n, "ForeverQuestingTeam:Show(); FQ_RefreshTeam()")
+    r = lua(T, n, """local out = {}
+        for _, c in ipairs(MOCK.frames) do
+            if c.__parent == ForeverQuestingTeam and c.text and c.btn and c:IsShown() then out[#out + 1] = c.text:GetText() or "" end
+        end return table.concat(out, "\\n")""")
+    return r.split("\n")
+def row(T, n, who): return next((r for r in rows(T, n) if ("|r" in r and r.split("|r")[0].endswith(who))), "")
+def popup_shown(T, n): return bool(lua(T, n, "return ForeverQuestingTeamJoin and ForeverQuestingTeamJoin:IsShown() or false"))
+def click(T, n, frame, label):
+    lua(T, n, """for _, c in ipairs(MOCK.frames) do
+        if c.__parent == %s and c:GetText() == %r then c.__scripts.OnClick(c) end end""" % (frame, label))
+
+ok = True
+# ---------------- 1. hidden PARTY messages blocked, hidden whispers work ----------------
+T = tt.Team(["Alice", "Bob"]); check = T.check
+T.party_addon_ok = False
+T.slash("Alice", "area The Barrens"); T.pump(1)
+T.set_party(["Alice", "Bob"], "Alice"); T.pump(10)
+check(T.state("Bob")[0] == "The Barrens", "party messages blocked: Bob still follows Alice through whispers %s" % (T.state("Bob"),))
+T.pump(9)
+r = row(T, "Alice", "Bob")
+check("lv " in r and "no QUESTright" not in r, "party messages blocked: Alice sees Bob has QUESTright: " + r)
+clear_said(T, "Alice")
+T.slash("Alice", "team test"); T.pump(8)
+out = said(T, "Alice")
+check("OK through whispers" in out, "Test connection reports 'OK through whispers'")
+T.finish(exit=False); ok = ok and T.ok
+
+# ---------------- 2. ALL hidden messages blocked: Share my guide through party chat ----------------
+T = tt.Team(["Alice", "Bob"]); check = T.check
+T.party_addon_ok = False; T.whisper_addon_ok = False
+T.slash("Alice", "area The Barrens"); T.pump(1)
+T.set_party(["Alice", "Bob"], "Alice"); T.pump(12)
+check(T.state("Bob")[0] != "The Barrens", "(setup) with every hidden message blocked, Bob can't follow on his own")
+clear_said(T, "Alice")
+T.slash("Alice", "team test"); T.pump(8)
+out = said(T, "Alice")
+check("no answer" in out and "Share my guide" in out, "Test connection says no answer and points to Share my guide")
+lua(T, "Alice", 'FQ_StartGuideByName("Horde leveling path 1-60")'); T.pump(2)
+lua(T, "Alice", "ForeverQuestingTeam:Show()")
+click(T, "Alice", "ForeverQuestingTeam", "Share my guide"); T.pump(4)
+line = next((m for (who, m) in T.chatlog if who == "Alice"), "")
+check(line.startswith("[QUESTright] Join my guide:") and "|" not in line, "Share my guide posts a plain party chat line: " + line)
+check(T.state("Alice")[1] == "Horde leveling path 1-60", "(setup) Alice is on a guide")
+check(T.state("Bob") == T.state("Alice"), "Bob (follower) joins the leader's shared guide automatically %s vs %s" % (T.state("Bob"), T.state("Alice")))
+reply = next((m for (who, m) in T.chatlog if who == "Bob"), "")
+check(reply.startswith("[QUESTright] Joined"), "Bob's QUESTright answers in chat: " + reply)
+T.pump(9)
+r = row(T, "Alice", "Bob")
+check("no QUESTright" not in r and "(chat)" in r and "lv 12" in r and "no area" not in r, "Alice now sees Bob has QUESTright (via chat): " + r)
+T.finish(exit=False); ok = ok and T.ok
+
+# ---------------- 3. a non-leader shares: others get a Join pop-up ----------------
+T = tt.Team(["Alice", "Bob", "Carol"]); check = T.check
+T.slash("Alice", "area The Barrens"); T.pump(1)
+T.set_party(["Alice", "Bob", "Carol"], "Alice"); T.pump(8)
+T.slash("Carol", "area Durotar"); T.pump(1)
+T.slash("Carol", "team share"); T.pump(3)
+check(popup_shown(T, "Bob") and popup_shown(T, "Alice"), "Carol (not leader) shares: Alice and Bob get a Join pop-up")
+check(T.state("Bob")[0] == "The Barrens", "nothing changes before Join is clicked")
+click(T, "Bob", "ForeverQuestingTeamJoin", "Join"); T.pump(2)
+check(T.state("Bob")[0] == "Durotar" and not popup_shown(T, "Bob"), "Bob clicks Join: he's on Carol's area %s" % (T.state("Bob"),))
+click(T, "Alice", "ForeverQuestingTeamJoin", "Not now"); T.pump(35)
+check(T.state("Alice")[0] == "The Barrens", "Alice clicks Not now: she stays on her area")
+check(T.state("Bob")[0] == "Durotar", "Bob stays with Carol even when the leader re-sends (he chose to join her)")
+T.slash("Bob", "team follow"); T.pump(4)
+check(T.state("Bob")[0] == "The Barrens", "Follow leader brings Bob back to Alice")
+clear_said(T, "Alice")
+T.slash("Alice", "team test"); T.pump(8)
+out = said(T, "Alice")
+check(out.count(": OK") >= 2, "normal server: Test connection says both are OK")
+T.finish(exit=False); ok = ok and T.ok
+sys.exit(0 if ok else 1)

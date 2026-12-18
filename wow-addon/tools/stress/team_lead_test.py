@@ -65,7 +65,7 @@ check(any("Bob" in r[1] and "[Leader]" in r[1] for r in rs.values()), "Bob is no
 L.execute("ForeverQuestingTeam:Hide()")
 T.relog("Bob", in_party_at_login=True)          # Bob is the leader now
 T.pump(3)
-T.slash("Bob", "guide start Horde leveling path 1-60"); T.pump(35)
+T.clients["Bob"][0].execute('FQ_StartGuideByName("Horde leveling path 1-60")'); T.pump(35)
 rs = [r[1] for r in text_rows("Bob").values()]
 T.pump(9); rs = [r[1] for r in text_rows("Bob").values()]
 for r in rs: print("    ", r)

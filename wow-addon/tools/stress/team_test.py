@@ -130,9 +130,9 @@ check(state("Alice")[0] == "Thousand Needles" and state("Bob")[0] == "Thousand N
 clients["Bob"][1].MOCK.event("CHAT_MSG_ADDON", "QUESTright", "STATE~Westfall~~12", "PARTY", "Alice-Forever")
 pump(1)
 check(state("Bob")[0] == "Thousand Needles", "only the leader can move the party (spoofed non-leader message ignored)")
-clients["Bob"][1].MOCK.event("CHAT_MSG_ADDON", "QUESTright", "STATE~Westfall~~12", "WHISPER", "Carol-Forever")
+clients["Bob"][1].MOCK.event("CHAT_MSG_ADDON", "QUESTright", "STATE~Westfall~~12", "WHISPER", "Mallory-Forever")
 pump(1)
-check(state("Bob")[0] == "Thousand Needles", "whispers are ignored; party channel only")
+check(state("Bob")[0] == "Thousand Needles", "whispers from outside the party are ignored")
 
 # Someone reloads (UI reload = new client): caught up without anything from the leader
 clients["Bob"] = client("Bob")

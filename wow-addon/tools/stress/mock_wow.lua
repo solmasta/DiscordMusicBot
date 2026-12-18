@@ -337,6 +337,12 @@ C_ChatInfo = {
     end,
 }
 function InviteUnit(name) MOCK.invited[#MOCK.invited + 1] = name end
+MOCK.chatOut = {}
+function SendChatMessage(msg, chatType, lang, target)
+    if type(msg) == "string" and msg:find("|", 1, true) then error("chat message with a | character") end
+    MOCK.chatOut[#MOCK.chatOut + 1] = { msg = msg, channel = chatType, target = target }
+end
+function GetUnitName(u, full) local n = UnitName(u); return n end
 function PromoteToLeader(u) MOCK.promoted = UnitName(u) or u end
 function GetNumPartyMembers() return MOCK.player.group and 2 or 0 end
 function GetNumSubgroupMembers() return MOCK.player.group and 2 or 0 end

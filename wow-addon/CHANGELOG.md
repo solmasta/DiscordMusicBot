@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.56-beta
+- Team up: new **Share my guide** button (or /fq team share). It posts your guide and area as a normal party-chat line, which always gets through. Party members with QUESTright get a pop-up with **Join**; if it's the party leader sharing, they just follow. When they join, their QUESTright says so in chat, so you see they have it.
+- Team up: new **Test connection** button (or /fq team test). It checks each party member and says whether QUESTright reaches them, and how. If it can't, it tells you to use Share my guide.
+- Party members now also get hidden whispers when hidden party messages don't arrive (some servers don't pass those on), so following the leader and the "has QUESTright" list work there too. Messages are paced so the game's limit never drops them.
+- /fq team debug shows every QUESTright team message sent and received, to help track down problems.
+- Everyone in the party needs 0.9.56 or newer for these to work.
+
 ## 0.9.55-beta
 - Fixed: the Team up window could say party members don't have QUESTright when they do (after the leader reloaded, logged in again or went through a loading screen, then started a guide).
 - Opening the Team up window now asks the party who has QUESTright ("checking..." for a few seconds), and party members answer every time the leader sends its area and guide, so the list stays right.

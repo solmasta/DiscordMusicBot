@@ -701,6 +701,9 @@ function usage()
     print("  /fq team                  Team up window: your party follows the leader's area and guide")
     print("  /fq team follow [off]     follow the party leader again (or stop following)")
     print("  /fq team lead <name>      party leader: give the lead to someone in the party with QUESTright")
+    print("  /fq team share            share your guide in party chat (party members with QUESTright get Join)")
+    print("  /fq team test             check that QUESTright can reach your party members (and how)")
+    print("  /fq team debug            show every QUESTright team message sent and received")
     print("  /fq share                 open the Share window (also the Share button on the guide)")
     print("  /fq share <quest>|all     send a quest, or your whole log, to your party")
     print("  /fq stop <pickup|do|turnin> <quest> <x> <y>   save a quest stop")
@@ -4684,16 +4687,56 @@ end
 local askedAt = -100      -- when we last asked the party who has QUESTright
 local function clean(s) return (tostring(s or ""):gsub("[~|\n\r]", ""):sub(1, 60)) end
 
-local function send(msg, channel)
+local debugMsgs = false   -- /fq team debug: print every QUESTright team message
+local function rawSend(msg, channel, target)
     local f = (C_ChatInfo and C_ChatInfo.SendAddonMessage) or SendAddonMessage
-    if f then pcall(f, TPFX, msg, channel) end
+    if not f then return false end
+    local ok, res = pcall(f, TPFX, msg, channel, target)
+    if debugMsgs then say(string.format("|cff999999sent %s %s%s -> %s|r", channel, target and (target .. " ") or "", msg, tostring(res))) end
+    return ok
 end
+-- Outgoing messages wait in a short queue (a few per second) so the game's addon-message
+-- limit never drops them.
+local outq = {}
+local function send(msg, channel, target)
+    if #outq > 40 then table.remove(outq, 1) end
+    outq[#outq + 1] = { msg, channel, target }
+end
+local heardParty = {}
+local seen = {}           -- recent messages, to drop the second copy     -- lowercase name -> true once their hidden PARTY messages reach us
 
 local function inGroup()
     return (IsInGroup and IsInGroup()) or (GetNumPartyMembers and GetNumPartyMembers() > 0)
         or (GetNumSubgroupMembers and GetNumSubgroupMembers() > 0) or false
 end
 local function groupChannel() return (IsInRaid and IsInRaid()) and "RAID" or "PARTY" end
+
+-- Names of the other people in the group (full name for whispers, short name to compare)
+local function others()
+    local out, raid = {}, IsInRaid and IsInRaid()
+    for i = 1, raid and 40 or 4 do
+        local u = (raid and "raid" or "party") .. i
+        if not UnitExists or UnitExists(u) then
+            local n = (GetUnitName and GetUnitName(u, true)) or UnitName(u)
+            if n and n ~= "" and n ~= UNKNOWNOBJECT and short(n) ~= myName then out[#out + 1] = n end
+        end
+    end
+    return out
+end
+local function inMyGroup(name)
+    local s = short(name):lower()
+    for _, n in ipairs(others()) do if short(n):lower() == s then return true end end
+    return false
+end
+-- To the whole group: the party channel, plus a hidden whisper to each member we haven't heard
+-- through the party channel (some servers don't pass hidden party messages on).
+local function bcast(msg)
+    if not inGroup() then return end
+    send(msg, groupChannel())
+    for _, n in ipairs(others()) do
+        if not heardParty[short(n):lower()] then send(msg, "WHISPER", n) end
+    end
+end
 
 local function isLeaderUnit(u)
     if UnitIsGroupLeader then return UnitIsGroupLeader(u) end
@@ -4742,7 +4785,7 @@ local function apply(area, guideName, from)
     syncing = false
     lastApplied = key
     if ok then
-        say(string.format("Following %s (party leader)%s%s.", from,
+        say(string.format("Following %s%s%s%s.", from, from == leaderName() and " (party leader)" or "",
             area ~= "" and (": area |cff66ccff" .. area .. "|r") or "", guideName ~= "" and (", guide '" .. guideName .. "'") or ""))
     end
     if FQ_RefreshTeam then FQ_RefreshTeam() end
@@ -4762,13 +4805,13 @@ end
 local function hello()
     if not inGroup() then return end
     local area, gname, lv = myState()
-    send(table.concat({ "HI", area, gname, lv, (paused or (db and db.teamFollow == false)) and "1" or "0", MYVER }, SEP), groupChannel())
+    bcast(table.concat({ "HI", area, gname, lv, (paused or (db and db.teamFollow == false)) and "1" or "0", MYVER }, SEP))
 end
 
 ---------------------------------------------------------------------------
 -- Team window: who in your party uses QUESTright, and whether you follow the leader
 ---------------------------------------------------------------------------
-local tp = makePanel("ForeverQuestingTeam", 340, 330)
+local tp = makePanel("ForeverQuestingTeam", 340, 362)
 tp:SetPoint("CENTER", 40, 0)
 tp:SetFrameStrata("DIALOG")
 local tTitle = mkText(tp, "GameFontNormalLarge", 290)
@@ -4787,14 +4830,18 @@ followChk:SetPoint("TOPLEFT", 170, -124)
 local followLbl = mkText(tp, "GameFontHighlightSmall", 140)
 followLbl:SetPoint("LEFT", followChk, "RIGHT", 2, 0)
 followLbl:SetText("Always follow the leader")
+local shareBtn = mkButton(tp, "Share my guide", 150, 24)
+shareBtn:SetPoint("TOPLEFT", 14, -156)
+local testBtn = mkButton(tp, "Test connection", 150, 24)
+testBtn:SetPoint("TOPLEFT", 176, -156)
 local listLabel = mkText(tp, "GameFontNormalSmall", 312)
-listLabel:SetPoint("TOPLEFT", 14, -160)
+listLabel:SetPoint("TOPLEFT", 14, -192)
 local T_ROWS = 5
 local tRows = {}
 for i = 1, T_ROWS do
     local r = CreateFrame("Frame", nil, tp)
     r:SetSize(312, 22)
-    r:SetPoint("TOPLEFT", 14, -176 - (i - 1) * 24)
+    r:SetPoint("TOPLEFT", 14, -208 - (i - 1) * 24)
     r.text = mkText(r, "GameFontHighlightSmall", 216)
     r.text:SetPoint("LEFT", 0, 0)
     r.text:SetMaxLines(1)
@@ -4885,8 +4932,9 @@ function FQ_RefreshTeam()
                 local m = e.addon
                 local v = m.ver and (m.ver == MYVER and ("  |cff999999v" .. m.ver .. "|r") or ("  |cffff9933v" .. m.ver .. "|r"))
                     or "  |cffff9933(older version)|r"
-                info = string.format("  lv %s  %s%s%s", m.level, m.area ~= "" and ("|cff66ccff" .. m.area .. "|r") or "no area",
-                    m.paused and "  |cffff9933(own route)|r" or "", v)
+                info = string.format("  lv %s  %s%s%s%s", m.level, m.area ~= "" and ("|cff66ccff" .. m.area .. "|r") or "no area",
+                    m.paused and "  |cffff9933(own route)|r" or "", v,
+                    m.via == "chat" and "  |cff999999(chat)|r" or (m.via == "WHISPER" and "  |cff999999(whisper)|r" or ""))
             elseif GetTime() - askedAt < 8 then
                 info = "  |cff999999checking...|r"
             else
@@ -4904,7 +4952,7 @@ end
 tp:SetScript("OnShow", function()
     if inGroup() then
         askedAt = GetTime()
-        send("REQ", groupChannel())                  -- everyone with QUESTright answers with a hello
+        bcast("REQ")                  -- everyone with QUESTright answers with a hello
         hello()
         if C_Timer then C_Timer.After(3, FQ_RefreshTeam); C_Timer.After(8, FQ_RefreshTeam) end
     end
@@ -4917,7 +4965,7 @@ function FQ_TeamFollow()
     lastApplied, syncedWith, reqTries = nil, nil, 0
     if not inGroup() then say("You're not in a party.") return end
     if iAmLeader() then say("You're the party leader; the others follow you.") return end
-    send("REQ", groupChannel())
+    bcast("REQ")
     say("Following the party leader again.")
     FQ_RefreshTeam()
 end
@@ -4930,6 +4978,147 @@ end)
 function FQ_ToggleTeam() if tp:IsShown() then tp:Hide() else tp:Show() end end
 
 ---------------------------------------------------------------------------
+-- Share my guide: a normal party-chat line, which every server passes on. QUESTright on the
+-- other side reads it and offers Join (or just follows, if it came from the leader).
+---------------------------------------------------------------------------
+local function chatSend(line)
+    if SendChatMessage then pcall(SendChatMessage, line, groupChannel()) end
+end
+local function markMember(from, ver, area, gname, via)
+    local k = from:lower()
+    local m = members[k]
+    if not m then
+        m = { name = from, area = "", guide = "", level = "?", t = GetTime() }
+        members[k] = m
+    end
+    if ver and ver ~= "" then m.ver = ver end
+    if area then m.area = area end
+    if gname then m.guide = gname end
+    if via and (not m.via or m.via == "chat") then m.via = via end
+    m.t = GetTime()
+end
+
+function FQ_TeamShareChat()
+    if not inGroup() then say("Join a party first (invite your friend the normal way), then share your guide.") return end
+    local area, gname = myState()
+    if area == "" and gname == "" then say("Choose an area or start a guide first, then share it.") return end
+    chatSend(string.format("[QUESTright] Join my guide: <%s> area: <%s> (v%s)",
+        gname ~= "" and gname or "none", area ~= "" and area or "none", MYVER))
+    bcast(table.concat({ "SHARE", area, gname }, SEP))
+    say("Shared your guide in party chat. Party members with QUESTright get a Join button.")
+end
+
+local jp = makePanel("ForeverQuestingTeamJoin", 320, 130)
+jp:SetPoint("TOP", 0, -140)
+jp:SetFrameStrata("DIALOG")
+local jText = mkText(jp, "GameFontHighlight", 290)
+jText:SetPoint("TOPLEFT", 14, -16)
+local jJoin = mkButton(jp, "Join", 130, 24)
+jJoin:SetPoint("BOTTOMLEFT", 16, 14)
+local jNo = mkButton(jp, "Not now", 130, 24)
+jNo:SetPoint("BOTTOMRIGHT", -16, 14)
+jNo:SetScript("OnClick", function() jp:Hide() end)
+
+local function joinShare(from, area, gname)
+    jp:Hide()
+    local fromLeader = from == leaderName()
+    apply(area, gname, from)
+    if fromLeader then
+        paused, syncedWith = false, from
+    elseif inGroup() and not iAmLeader() then
+        paused = true            -- stay on this guide even if the leader's is different
+    end
+    chatSend(string.format("[QUESTright] Joined %s's guide (v%s, level %s)", from, MYVER, tostring(UnitLevel and UnitLevel("player") or "?")))
+    FQ_RefreshTeam()
+end
+jJoin:SetScript("OnClick", function() if jp.share then joinShare(unpack(jp.share)) end end)
+
+local lastShare = {}
+local function onShare(from, area, gname, ver, via)
+    if area == "none" then area = "" end
+    if gname == "none" then gname = "" end
+    markMember(from, ver, area, gname, via)
+    local key = from .. SEP .. area .. SEP .. gname
+    if lastShare[key] and GetTime() - lastShare[key] < 5 then return end   -- chat + hidden copy
+    lastShare[key] = GetTime()
+    if from == leaderName() and db.teamFollow ~= false and not paused then
+        joinShare(from, area, gname)                  -- the leader's guide: just follow it
+        return
+    end
+    jp.share = { from, area, gname }
+    jText:SetText(string.format("|cffffd100%s|r wants you on their guide:\n%s%s",
+        from, gname ~= "" and ("'" .. gname .. "'") or "no guide", area ~= "" and ("\narea |cff66ccff" .. area .. "|r") or ""))
+    jp:Show()
+    FQ_RefreshTeam()
+end
+FQ_TeamOnShare = onShare
+
+-- Lines in party/raid chat
+function FQ_TeamChatLine(text, sender)
+    if type(text) ~= "string" or not sender or text:sub(1, 12) ~= "[QUESTright]" then return end
+    local from = short(sender)
+    if from == myName then return end
+    local g, a, v = text:match("^%[QUESTright%] Join my guide: <(.-)> area: <(.-)> %(v([^%)]*)%)")
+    if g then onShare(from, clean(a), clean(g), clean(v), "chat") return end
+    local whose
+    whose, v = text:match("^%[QUESTright%] Joined (.-)'s guide %(v([^,%)]*)")
+    if v then
+        local area, gname
+        if whose == myName then area, gname = myState() end     -- they're now on my guide
+        markMember(from, clean(v), area, gname, "chat")
+        local lv = text:match("level (%d+)")
+        if lv then members[from:lower()].level = lv end
+        if whose == myName then say(from .. " joined your guide.") end
+        FQ_RefreshTeam()
+    end
+end
+
+---------------------------------------------------------------------------
+-- Test connection: do hidden messages reach each party member, and by which route?
+---------------------------------------------------------------------------
+local pong, testing = {}, false
+function FQ_TeamPong(from, channel, ver)
+    local k = from:lower()
+    local p = pong[k] or { name = from }
+    pong[k] = p
+    if channel == "WHISPER" then p.whisper = true else p.party = true end
+    p.ver = ver
+    markMember(from, ver, nil, nil, channel)
+    FQ_RefreshTeam()
+end
+local function testReport()
+    testing = false
+    local names = others()
+    if #names == 0 then say("No one else is in your party.") return end
+    say("Connection test:")
+    local anyBad = false
+    for _, n in ipairs(names) do
+        local p = pong[short(n):lower()]
+        if p and p.party then
+            say(string.format("  |cff55ff55%s: OK|r (QUESTright v%s)", short(n), p.ver ~= "" and p.ver or "?"))
+        elseif p and p.whisper then
+            say(string.format("  |cff55ff55%s: OK through whispers|r (v%s). Party messages don't get through on this server; QUESTright uses whispers instead.", short(n), p.ver ~= "" and p.ver or "?"))
+        else
+            anyBad = true
+            say(string.format("  |cffff9933%s: no answer|r: no QUESTright (0.9.56 or later), not loaded, offline, or hidden messages are blocked.", short(n)))
+        end
+    end
+    if anyBad then say("Use |cffffd100Share my guide|r: it goes through normal party chat, which always works.") end
+end
+function FQ_TeamTest()
+    if not inGroup() then say("You're not in a party.") return end
+    if testing then return end
+    testing, pong = true, {}
+    local token = tostring(math.floor(GetTime()))
+    send("PING~" .. token, groupChannel())
+    for _, n in ipairs(others()) do send("PING~" .. token, "WHISPER", n) end
+    say("Testing the connection with your party (6 seconds)...")
+    if C_Timer then C_Timer.After(6, testReport) else testReport() end
+end
+shareBtn:SetScript("OnClick", FQ_TeamShareChat)
+testBtn:SetScript("OnClick", FQ_TeamTest)
+
+---------------------------------------------------------------------------
 -- Messages and watching for changes
 ---------------------------------------------------------------------------
 local ev = CreateFrame("Frame")
@@ -4938,13 +5127,18 @@ do
     if reg then pcall(reg, TPFX) end
 end
 for _, e in ipairs({ "CHAT_MSG_ADDON", "GROUP_ROSTER_UPDATE", "PARTY_MEMBERS_CHANGED", "PARTY_LEADER_CHANGED",
-                    "PLAYER_ENTERING_WORLD", "PARTY_MEMBER_ENABLE", "UNIT_CONNECTION" }) do
+                    "PLAYER_ENTERING_WORLD", "PARTY_MEMBER_ENABLE", "UNIT_CONNECTION",
+                    "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_RAID", "CHAT_MSG_RAID_LEADER" }) do
     pcall(ev.RegisterEvent, ev, e)
 end
 ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
     if not db then return end
+    if event:sub(1, 13) == "CHAT_MSG_PART" or event:sub(1, 12) == "CHAT_MSG_RAI" then
+        FQ_TeamChatLine(prefix, msg)                 -- (text, sender)
+        return
+    end
     if event ~= "CHAT_MSG_ADDON" then
-        if not inGroup() then members, paused, lastLeader, syncedWith = {}, false, nil, nil end
+        if not inGroup() then members, paused, lastLeader, syncedWith, heardParty = {}, false, nil, nil, {} end
         lastSent = nil                               -- the leader re-sends to newcomers
         reqTries = 0                                 -- followers ask again (see the watcher)
         if C_Timer then C_Timer.After(1, hello) end
@@ -4952,15 +5146,24 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
         return
     end
     if prefix ~= TPFX or type(msg) ~= "string" or not sender then return end
-    if channel ~= "PARTY" and channel ~= "RAID" then return end     -- party only
     local from = short(sender)
     if from == myName then return end
+    if debugMsgs then say(string.format("|cff999999got %s from %s: %s|r", tostring(channel), sender, msg)) end
+    if channel == "PARTY" or channel == "RAID" then
+        heardParty[from:lower()] = true
+    elseif channel ~= "WHISPER" or not inMyGroup(from) then
+        return                                       -- only from people in my party
+    end
+    -- the same message can arrive twice (party + whisper): use it once
+    local dk = from .. "\1" .. msg .. ((msg:sub(1, 2) == "PI" or msg:sub(1, 2) == "PO") and channel or "")
+    if seen[dk] and GetTime() - seen[dk] < 3 then return end
+    seen[dk] = GetTime()
     local f = {}
     for part in (msg .. SEP):gmatch("(.-)" .. SEP) do f[#f + 1] = part end
     local kind = f[1]
     if kind == "HI" then
         members[from:lower()] = { name = from, area = clean(f[2]), guide = clean(f[3]), level = clean(f[4]), paused = f[5] == "1",
-                                  ver = f[6] and clean(f[6]) or nil, t = GetTime() }
+                                  ver = f[6] and clean(f[6]) or nil, via = channel, t = GetTime() }
         -- a member who isn't on my area/guide (just logged in, say): send it again
         if iAmLeader() and f[5] ~= "1" then
             local area, gname = myState()
@@ -4968,6 +5171,13 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
             if (clean(f[2]) ~= area or clean(f[3]) ~= gname) and GetTime() - sentAt > 10 then lastSent = nil end
         end
         FQ_RefreshTeam()
+    elseif kind == "SHARE" then
+        if FQ_TeamOnShare then FQ_TeamOnShare(from, clean(f[2]), clean(f[3]), nil, channel) end
+    elseif kind == "PING" then
+        send("PONG~" .. MYVER .. "~" .. (f[2] or ""), channel == "WHISPER" and "WHISPER" or groupChannel(), channel == "WHISPER" and sender or nil)
+        hello()
+    elseif kind == "PONG" then
+        if FQ_TeamPong then FQ_TeamPong(from, channel, clean(f[2])) end
     elseif kind == "REQ" then
         if iAmLeader() then lastSent = nil end       -- watcher sends the state on its next tick
         hello()
@@ -4976,7 +5186,7 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
         syncedWith = from
         local old = members[from:lower()]
         members[from:lower()] = { name = from, area = clean(f[2]), guide = clean(f[3]), level = clean(f[4]),
-                                  ver = f[5] and clean(f[5]) or (old and old.ver), t = GetTime() }
+                                  ver = f[5] and clean(f[5]) or (old and old.ver), via = channel, t = GetTime() }
         if not (db.teamFollow == false or paused) then apply(clean(f[2]), clean(f[3]), from) end
         hello()                                      -- so the leader always knows who's here (and where)
         FQ_RefreshTeam()
@@ -4985,10 +5195,18 @@ end)
 
 -- The leader sends its area and guide whenever they change (and to anyone who joins).
 local acc = 0
+local qacc = 0
 ev:SetScript("OnUpdate", function(_, el)
+    qacc = math.min(qacc + el, 1.2)          -- about 3 messages a second, bursts of up to 4
+    while qacc >= 0.3 and #outq > 0 do
+        qacc = qacc - 0.3
+        local m = table.remove(outq, 1)
+        rawSend(m[1], m[2], m[3])
+    end
     acc = acc + el
     if acc < 1 then return end
     acc = 0
+    for k, v in pairs(seen) do if GetTime() - v > 10 then seen[k] = nil end end
     if not db or not inGroup() then return end
     local leader = leaderName()
     if leader ~= lastLeader then lastLeader, lastSent, paused, syncedWith, reqTries = leader, nil, false, nil, 0 end
@@ -4999,14 +5217,14 @@ ev:SetScript("OnUpdate", function(_, el)
         local key = area .. SEP .. gname
         if key ~= lastSent or now - sentAt > 30 then
             lastSent, sentAt = key, now
-            send(table.concat({ "STATE", area, gname, lv, MYVER }, SEP), groupChannel())
+            bcast(table.concat({ "STATE", area, gname, lv, MYVER }, SEP))
         end
     elseif leader and syncedWith ~= leader and not paused and db.teamFollow ~= false then
         -- not caught up with this leader yet (logged in, joined, leader changed): ask, every
         -- few seconds, until the leader answers (gives up after a minute if they don't have QUESTright)
         if reqTries < 15 and now - reqAt >= 4 then
             reqTries, reqAt = reqTries + 1, now
-            send("REQ", groupChannel())
+            bcast("REQ")
             hello()
         end
     end
@@ -5016,6 +5234,9 @@ function handlers.team(args)
     args = (args or ""):lower()
     if args == "follow" or args == "follow on" then FQ_TeamFollow()
     elseif args == "follow off" then db.teamFollow = false; say("You won't follow the party leader's guide.")
+    elseif args == "share" then FQ_TeamShareChat()
+    elseif args == "test" then FQ_TeamTest()
+    elseif args == "debug" then debugMsgs = not debugMsgs; say("Team message debug " .. (debugMsgs and "on" or "off") .. ".")
     elseif args:match("^lead%s+%S") then FQ_TeamPromote(args:match("^lead%s+(.-)%s*$"))
     else FQ_ToggleTeam() end
 end

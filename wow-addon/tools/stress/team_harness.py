@@ -13,6 +13,9 @@ class Team:
         self.clients = {}
         self.party, self.leader = [], None
         self.drop_until = -1
+        self.chatlog = []
+        self.party_addon_ok = True     # does the server pass on hidden PARTY messages?
+        self.whisper_addon_ok = True   # ... and hidden whispers?
         self.ok = True
         for n in names:
             self.clients[n] = self._client(n, False)
@@ -95,17 +98,33 @@ class Team:
 
     def pump(self, secs=6):
         for tick in range(int(secs * 2)):
-            for n, (L, G) in self.clients.items():
+            for n, (L, G) in list(self.clients.items()):
                 box = G.MOCK.outbox
                 msgs = [box[i] for i in range(1, len(box) + 1)]
-                L.execute("MOCK.outbox = {}")
+                cbox = G.MOCK.chatOut
+                chats = [cbox[i] for i in range(1, len(cbox) + 1)]
+                L.execute("MOCK.outbox = {}; MOCK.chatOut = {}")
                 if self.drop_until > 0:
                     continue
+                grouped = n in self.party and G.MOCK.player.group
+                def online(t):
+                    return t in self.clients and self.clients[t][1].MOCK.player.group and t in self.party
                 for m in msgs:
-                    if m.channel in ("PARTY", "RAID") and n in self.party and G.MOCK.player.group:
+                    if m.channel in ("PARTY", "RAID") and grouped and self.party_addon_ok:
                         for t in self.party:
-                            if t != n and t in self.clients and self.clients[t][1].MOCK.player.group:
+                            if t != n and online(t):
                                 self.clients[t][1].MOCK.event("CHAT_MSG_ADDON", m.prefix, m.msg, m.channel, n + "-Forever")
+                    elif m.channel == "WHISPER" and self.whisper_addon_ok:
+                        t = str(m.target).split("-")[0]
+                        if t in self.clients:
+                            self.clients[t][1].MOCK.event("CHAT_MSG_ADDON", m.prefix, m.msg, "WHISPER", n + "-Forever")
+                for m in chats:
+                    if m.channel in ("PARTY", "RAID") and grouped:
+                        ev = "CHAT_MSG_PARTY_LEADER" if n == self.leader else "CHAT_MSG_PARTY"
+                        self.chatlog.append((n, m.msg))
+                        for t in self.party:
+                            if t != n and online(t):
+                                self.clients[t][1].MOCK.event(ev, m.msg, n + "-Forever")
             if self.drop_until > 0:
                 self.drop_until -= 1
             for L, G in self.clients.values():
@@ -122,10 +141,11 @@ class Team:
         print(("PASS " if cond else "FAIL ") + what)
         self.ok = self.ok and bool(cond)
 
-    def finish(self):
+    def finish(self, exit=True):
         errs = {}
         for n, (L, G) in self.clients.items():
             for k, v in dict(G.MOCK.errors).items():
                 errs[n + " " + k[:500]] = v
         self.check(not errs, "no Lua errors in any client" + ("" if not errs else ": " + str(errs)))
-        sys.exit(0 if self.ok else 1)
+        if exit:
+            sys.exit(0 if self.ok else 1)
