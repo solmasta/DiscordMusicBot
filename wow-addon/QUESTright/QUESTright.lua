@@ -388,6 +388,7 @@ local function logObjectives(title)
     end
     return {}, false
 end
+FQ_LogObjectives = logObjectives
 
 local function buildHintText(wp)
     local flight = wp and FQ_FlightText and FQ_FlightText(wp)
@@ -2115,10 +2116,20 @@ local function optHeader(text)
     oy = oy - 20
 end
 
-local function optCheck(label, get, set)
+-- col: nil = full row; 1 / 2 = left / right half (the row ends after column 2). tip: tooltip text
+local function optCheck(label, get, set, col, tip)
     local cb = CreateFrame("CheckButton", nil, opt, "UICheckButtonTemplate")
     cb:SetSize(24, 24)
-    cb:SetPoint("TOPLEFT", 20, oy)
+    cb:SetPoint("TOPLEFT", col == 2 and 186 or 20, oy)
+    if tip then
+        cb:SetScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:SetText(label, 1, 1, 1)
+            GameTooltip:AddLine(tip, 0.8, 0.8, 0.8, true)
+            GameTooltip:Show()
+        end)
+        cb:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    end
     local fs = opt:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     fs:SetPoint("LEFT", cb, "RIGHT", 4, 1)
     fs:SetText(label)
@@ -2127,7 +2138,7 @@ local function optCheck(label, get, set)
         refreshOptions()
     end)
     refreshers[#refreshers + 1] = function() cb:SetChecked(get()) end
-    oy = oy - 25
+    if col ~= 1 then oy = oy - 25 end
 end
 
 local sliderCount = 0
@@ -2206,6 +2217,17 @@ optCheck("Also suggest quests 2-4 levels above me (shown with a warning)", funct
 optCheck("Plan for my real level", function() return db.planLevel == nil end,
     function(v) db.planLevel = (not v) and (UnitLevel("player") or 1) or nil end)
 optSlider("Planning level", 1, 80, 1, function() return planLevel() end, function(v) db.planLevel = v end, plain)
+
+-- Helpers while questing (two to a row)
+optCheck("Auto accept / turn in", function() return db.autoQuest == true end, function(v) db.autoQuest = v end, 1,
+    "Accepts quests in your route (and quests the team leader shares) and turns in finished ones. Never picks a reward for you when there's a choice. Hold Shift when talking to the NPC to do it yourself.")
+optCheck("Share quests I accept", function() return db.autoShareTeam ~= false end, function(v) db.autoShareTeam = v end, 2,
+    "When you're the team leader, a quest you accept is shared with the party.")
+optCheck("Quest item button", function() return db.itemButton ~= false end,
+    function(v) db.itemButton = v; if FQ_ItemButtonUpdate then FQ_ItemButtonUpdate(db.route and db.route[routeIndex]) end end, 1,
+    "A button beside the guide for the quest item this step needs (also a key binding: Use quest item).")
+optCheck("Trainer / repair reminders", function() return db.reminders ~= false end, function(v) db.reminders = v end, 2,
+    "Reminds you about new spells at your class trainer (every 2 levels), low durability and nearly full bags.")
 
 -- Area
 optHeader("Questing area")
@@ -2388,6 +2410,11 @@ guide.hint = mkText(guide, "GameFontNormalSmall", GW)
 guide.hint:SetPoint("TOPLEFT", 14, -208)
 guide.hint:SetTextColor(1, 0.9, 0.5)
 guide.hint:SetMaxLines(12)
+guide.team = mkText(guide, "GameFontHighlightSmall", GW)   -- party progress on this step
+guide.team:SetMaxLines(4)
+guide.remind = mkText(guide, "GameFontNormalSmall", GW)    -- trainer / repair / bag reminders
+guide.remind:SetTextColor(0.6, 0.85, 1)
+guide.remind:SetMaxLines(3)
 
 -- soft panels behind the instruction and hint text, and a colour accent for the action type
 guide.howBG = guide:CreateTexture(nil, "BACKGROUND", nil, -7)
@@ -2530,6 +2557,14 @@ local function layoutGuide()
     else
         guide.hintBG:Hide()
     end
+    for _, fs in ipairs({ guide.team, guide.remind }) do
+        if (fs:GetText() or "") ~= "" then
+            fs:Show()
+            put(fs, fs:GetStringHeight() or 12, 8)
+        else
+            fs:Hide()
+        end
+    end
     guide.sep1:ClearAllPoints(); guide.sep1:SetPoint("TOPLEFT", guide, "TOPLEFT", 14, -y)
     y = y + 8
     put(guide.upLabel, 12, 2)
@@ -2545,7 +2580,7 @@ function FQ_SetGuideWidth(w)
     w = math.floor(math.max(GUIDE_MIN_W, math.min(GUIDE_MAX_W, w or GUIDE_DEF_W)) + 0.5)
     GW = w - 28
     guide:SetWidth(w)
-    for _, fs in ipairs({ guide.stepNo, guide.action, guide.name, guide.how, guide.sub, guide.hint, guide.upLabel, guide.emptyText }) do
+    for _, fs in ipairs({ guide.stepNo, guide.action, guide.name, guide.how, guide.sub, guide.hint, guide.team, guide.remind, guide.upLabel, guide.emptyText }) do
         fs:SetWidth(GW)
     end
     for _, fs in ipairs(guide.up) do fs:SetWidth(GW) end
@@ -2598,8 +2633,10 @@ function guideUpdate()
     local step = routeIndex > 0 and route[routeIndex] or nil
     for _, el in ipairs(stepEls) do el:SetShown(step ~= nil) end
     for _, el in ipairs(emptyEls) do el:SetShown(step == nil) end
+    if FQ_ItemButtonUpdate then FQ_ItemButtonUpdate(step) end
     if not step then
         guide.hintBG:Hide()
+        guide.team:Hide(); guide.remind:Hide()
         guide:SetHeight(placeButtons(270, false) + 16)
     end
 
@@ -2691,6 +2728,8 @@ function guideUpdate()
             guide.up[i]:SetText(i == 1 and "|cff888888That's the last step.|r" or "")
         end
     end
+    guide.team:SetText(FQ_TeamProgressText and FQ_TeamProgressText(step) or "")
+    guide.remind:SetText(FQ_ReminderText and FQ_ReminderText() or "")
     guide.back:SetEnabled(routeIndex > 1)
     layoutGuide()
 end
@@ -2707,6 +2746,7 @@ guide:SetScript("OnShow", function()
     if db.hud.shown then db.hud.shown = false; applyHud() end
     guideUpdate()
 end)
+function FQ_GuideRefresh() guideUpdate() end
 function FQ_HideGuide() guide:Hide() end
 function FQ_GuideShown() return guide:IsShown() end
 function FQ_OpenGuide() guide:Show() end
@@ -4705,6 +4745,8 @@ do
 local TPFX = "QUESTright"
 local SEP = "~"
 local members = {}        -- shortName -> { name, level, area, guide, t }
+local ixSeen              -- last step update from the team leader: { id, idx, from }
+local prog = {}           -- lower name -> { q, st, obj, t }: quest progress on the current step
 local syncing = false     -- true while we apply the leader's choice (not a choice of our own)
 local paused = false      -- this session: you picked your own area/guide
 local lastSent, lastLeader, lastApplied
@@ -5459,6 +5501,7 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
             tlog(string.format("event %s: %s, leader %s, others: %s", event, inGroup() and "in a group" or "not in a group",
                 tostring(leaderName() or "-"), #names > 0 and table.concat(names, ", ") or "none"))
         end
+        if not inGroup() then prog = {} end
         if not inGroup() then members, paused, lastLeader, syncedWith, heardParty, heardWhisper, mirror, guideLeader = {}, false, nil, nil, {}, {}, nil, nil end
         if event == "UNIT_CONNECTION" or event == "PARTY_MEMBER_ENABLE" then badWhisper = {} end
         lastSent = nil                               -- the leader re-sends to newcomers
@@ -5510,16 +5553,26 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
         if rp.got >= rp.n then
             rtParts[from] = nil
             if db.teamFollow == false or paused then return end
+            -- the pieces carry the step from when they were queued; a step update (IX) heard
+            -- since then is newer
+            local idx = (ixSeen and ixSeen.id == id and ixSeen.from == from) and ixSeen.idx or rp.idx
+            if mirror and mirror.id == id and mirror.from == from and mirror.route and mirror.route == db.route then
+                FQ_SetRouteIndex(idx)                -- same route sent again: only the step can change
+                return
+            end
             local route = decodeRoute(rp.parts, rp.n)
-            mirror = { id = id, from = from }
+            mirror = { id = id, from = from, route = route }
             syncedWith = from
+            rp.idx = idx
             FQ_SetMirroredRoute(route, rp.idx)
             tlog(string.format("showing %s's route: %d stops, step %d", from, #route, rp.idx))
             if guideUpdate then guideUpdate() end
         end
     elseif kind == "IX" then
-        if from ~= followLeader() or db.teamFollow == false or paused then return end
+        if from ~= followLeader() then return end
         local id, idx = f[2], tonumber(f[3]) or 0
+        ixSeen = { id = id, idx = idx, from = from }   -- (kept even while not following)
+        if db.teamFollow == false or paused then return end
         if mirror and mirror.id == id and mirror.from == from then
             FQ_SetRouteIndex(idx)
         elseif GetTime() - rqrAt > 8 then
@@ -5532,6 +5585,9 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
         if f[3] and f[3] ~= "" then markMember(from, clean(f[3]), nil, nil, channel) end
         send("PONG~" .. MYVER .. "~" .. (f[2] or ""), channel == "WHISPER" and "WHISPER" or groupChannel(), channel == "WHISPER" and sender or nil)
         hello()
+    elseif kind == "PG" then
+        prog[from:lower()] = { q = clean(f[2]), st = f[3] or "n", obj = clean(f[4]), t = GetTime() }
+        if guideUpdate then guideUpdate() end
     elseif kind == "PONG" then
         if FQ_TeamPong then FQ_TeamPong(from, channel, clean(f[2])) end
     elseif kind == "REQ" or kind == "RQR" then
@@ -5552,6 +5608,83 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
         FQ_RefreshTeam()
     end
 end)
+
+---------------------------------------------------------------------------
+-- Party quest progress: everyone tells the others how far they are with the quest of the
+-- current step, so the guide shows "Team: Circe 3/8, Bob ready" and the team leader sees
+-- who they are waiting for before moving on.
+---------------------------------------------------------------------------
+local function objSummary(title)
+    local out = {}
+    for _, o in ipairs((FQ_LogObjectives(title))) do
+        local a, b = tostring(o.text or ""):match("(%d+)%s*/%s*(%d+)")
+        if a then out[#out + 1] = a .. "/" .. b end
+        if #out >= 4 then break end
+    end
+    return table.concat(out, " ")
+end
+-- n = not in the log, l = in the log (working on it), c = complete, ready to turn in, d = turned in
+local function myProgress(title)
+    local inLog, complete = FQ_QuestState(title)
+    if inLog then
+        if complete then return "c", "" end
+        return "l", objSummary(title)
+    end
+    if db.done[title] then return "d", "" end
+    return "n", ""
+end
+FQ_TeamMyProgress = myProgress
+local function stepQuest()
+    local st = routeIndex > 0 and db.route and db.route[routeIndex]
+    if st and not st.entrance and st.key then return st.key end
+end
+local pgLast, pgAt = nil, 0
+local function sendProgress(now)
+    if not next(members) then return end          -- nobody else has QUESTright
+    local q = stepQuest()
+    if not q then return end
+    local st, obj = myProgress(q)
+    local msg = table.concat({ "PG", clean(q), st, clean(obj) }, SEP)
+    if msg == pgLast and now - pgAt < 30 then return end
+    pgLast, pgAt = msg, now
+    send(msg, groupChannel())
+    for _, m in pairs(members) do
+        if not heardParty[m.name:lower()] and inMyGroup(m.name) then send(msg, "WHISPER", m.name) end
+    end
+end
+-- what each stage needs before the team can move on
+local NEED = { { l = true, c = true, d = true }, { c = true, d = true }, { d = true } }
+function FQ_TeamProgressText(step)
+    if not (db and step and step.key and not step.entrance and inGroup()) then return nil end
+    local need = NEED[step.stage or 2] or NEED[2]
+    local parts, waiting = {}, {}
+    local now = GetTime()
+    for _, e in ipairs(roster()) do
+        if not e.me then
+            local p = prog[e.name:lower()]
+            local txt
+            if p and p.q == clean(step.key) and now - p.t < 180 then
+                if p.st == "d" then txt = "|cff55ff55turned in|r"
+                elseif p.st == "c" then txt = "|cff55ff55ready|r"
+                elseif p.st == "l" then txt = p.obj ~= "" and p.obj or "has it"
+                else txt = "|cffff9933doesn't have it|r" end
+                if not need[p.st] then
+                    waiting[#waiting + 1] = e.name .. ((p.st == "l" and p.obj ~= "") and (" " .. p.obj) or (p.st == "n" and " (no quest)" or ""))
+                end
+            elseif e.addon then
+                txt = "|cff888888on another step|r"
+            end
+            if txt then parts[#parts + 1] = e.name .. " " .. txt end
+        end
+    end
+    if #parts == 0 then return nil end
+    local s = "Team: " .. table.concat(parts, ",  ")
+    if iLead() and #waiting > 0 then
+        s = s .. "\n|cffff9933Waiting for " .. table.concat(waiting, ", ") .. "|r"
+    end
+    return s
+end
+FQ_TeamILead = function() return iLead() end
 
 -- The leader sends its area and guide whenever they change (and to anyone who joins).
 local acc = 0
@@ -5575,6 +5708,7 @@ ev:SetScript("OnUpdate", function(_, el)
         mirror, rtSentId, rtParts = nil, nil, {}
     end
     local now = GetTime()
+    sendProgress(now)
     if leader == myName then
         -- send on every change, and every 30 seconds anyway so anyone who missed it catches up
         local area, gname, lv = myState()
@@ -5818,3 +5952,295 @@ f:SetScript("OnEvent", function(_, event, arg1)
         if C_Timer then C_Timer.After(0.3, FQ_CheckProgress) end
     end
 end)
+
+---------------------------------------------------------------------------
+-- Helpers while questing: a button for the quest item, auto accept / turn in, auto-sharing
+-- the team leader's new quests, reminders (trainer, repair, bags) and key bindings.
+---------------------------------------------------------------------------
+do
+local function wantedQuest(title)
+    if not (db and title and title ~= "") then return false end
+    for _, st in ipairs(db.route or {}) do if st.key == title then return true end end
+    for _, st in ipairs(db.stops or {}) do if st.title == title or st.key == title then return true end end
+    return false
+end
+FQ_WantedQuest = wantedQuest
+
+---------------------------------------------------------------------------
+-- Quest item button: the usable quest item for the current step (a bag scan: the item
+-- whose name is in the step's objectives, else the only usable quest item). Secure
+-- buttons can't change in combat, so it only updates out of combat.
+---------------------------------------------------------------------------
+local itemBtn = CreateFrame("Button", "QUESTrightItemButton", UIParent, "SecureActionButtonTemplate")
+itemBtn:SetSize(36, 36)
+itemBtn:SetFrameStrata("MEDIUM")
+local useDown = GetCVarBool and GetCVarBool("ActionButtonUseKeyDown")
+itemBtn:RegisterForClicks(useDown and "AnyDown" or "AnyUp")
+itemBtn:SetAttribute("type", "item")
+itemBtn.icon = itemBtn:CreateTexture(nil, "ARTWORK")
+itemBtn.icon:SetAllPoints()
+itemBtn:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square")
+itemBtn.count = itemBtn:CreateFontString(nil, "OVERLAY", "NumberFontNormal")
+itemBtn.count:SetPoint("BOTTOMRIGHT", -2, 2)
+itemBtn.cd = CreateFrame("Cooldown", nil, itemBtn, "CooldownFrameTemplate")
+itemBtn.cd:SetAllPoints()
+itemBtn:Hide()
+itemBtn:SetScript("OnEnter", function(self)
+    if not self.itemID then return end
+    GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+    if GameTooltip.SetItemByID then GameTooltip:SetItemByID(self.itemID) else GameTooltip:SetText(self.itemName or "Quest item") end
+    GameTooltip:AddLine("QUESTright: quest item for this step (key binding: Use quest item).", 0.6, 0.85, 1, true)
+    GameTooltip:Show()
+end)
+itemBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
+
+local function numSlots(b)
+    local CT = C_Container
+    return (CT and CT.GetContainerNumSlots or GetContainerNumSlots or function() return 0 end)(b) or 0
+end
+local function itemAt(b, s)
+    local CT = C_Container
+    if CT and CT.GetContainerItemID then return CT.GetContainerItemID(b, s) end
+    if GetContainerItemID then return GetContainerItemID(b, s) end
+end
+local function usableQuestItems()
+    local out, seenId = {}, {}
+    for b = 0, 4 do
+        for s = 1, numSlots(b) do
+            local id = itemAt(b, s)
+            if id and not seenId[id] then
+                seenId[id] = true
+                local classID = GetItemInfoInstant and select(6, GetItemInfoInstant(id))
+                local spell = GetItemSpell and GetItemSpell(id)
+                if classID == 12 and spell then
+                    local name = GetItemInfo and GetItemInfo(id)
+                    out[#out + 1] = { id = id, name = name }
+                end
+            end
+        end
+    end
+    return out
+end
+local function pickItem(step)
+    if not (step and step.key and not step.entrance and step.stage ~= 1) then return nil end
+    if not FQ_QuestState(step.key) then return nil end
+    local items = usableQuestItems()
+    if #items == 0 then return nil end
+    -- the client knows the quest's own item on newer versions
+    local li = FQ_LogIndexOf and FQ_LogIndexOf(step.key)
+    if li and GetQuestLogSpecialItemInfo then
+        local link = GetQuestLogSpecialItemInfo(li)
+        local id = link and tonumber(tostring(link):match("item:(%d+)"))
+        if id then for _, it in ipairs(items) do if it.id == id then return it end end end
+    end
+    local text = {}
+    for _, o in ipairs((FQ_LogObjectives(step.key))) do text[#text + 1] = (o.text or ""):lower() end
+    text = table.concat(text, " ")
+    for _, it in ipairs(items) do
+        if it.name and text:find(it.name:lower(), 1, true) then return it end
+    end
+    if #items == 1 then return items[1] end
+    return nil
+end
+local pending
+function FQ_ItemButtonUpdate(step)
+    if db and db.itemButton == false then step = nil end
+    if InCombatLockdown and InCombatLockdown() then pending = true return end
+    pending = false
+    local guideF = _G.ForeverQuestingGuide
+    local it = (guideF and guideF:IsShown()) and pickItem(step) or nil
+    if not it then
+        itemBtn.itemID = nil
+        itemBtn:Hide()
+        return
+    end
+    if itemBtn.itemID ~= it.id then
+        itemBtn.itemID, itemBtn.itemName = it.id, it.name
+        itemBtn:SetAttribute("item", it.name or ("item:" .. it.id))
+        local tex = (GetItemIcon and GetItemIcon(it.id)) or (C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(it.id))
+        itemBtn.icon:SetTexture(tex or "Interface\\Icons\\INV_Misc_QuestionMark")
+    end
+    local n = GetItemCount and GetItemCount(it.id) or 0
+    itemBtn.count:SetText(n > 1 and n or "")
+    -- next to the guide (placed on the screen, not anchored to it, so the guide can still
+    -- move and resize in combat)
+    local sc = guideF:GetEffectiveScale() / itemBtn:GetEffectiveScale()
+    local l, t = guideF:GetLeft(), guideF:GetTop()
+    if l and t then
+        itemBtn:ClearAllPoints()
+        itemBtn:SetPoint("TOPRIGHT", UIParent, "BOTTOMLEFT", l * sc - 4, t * sc - 36)
+    end
+    if GetItemCooldown then
+        local st, dur = GetItemCooldown(it.id)
+        if st and dur and dur > 0 then itemBtn.cd:SetCooldown(st, dur) end
+    end
+    itemBtn:Show()
+end
+local ib = CreateFrame("Frame")
+ib:RegisterEvent("PLAYER_REGEN_ENABLED")
+pcall(ib.RegisterEvent, ib, "BAG_UPDATE_DELAYED")
+ib:SetScript("OnEvent", function()
+    local route = db and db.route
+    FQ_ItemButtonUpdate(route and routeIndex > 0 and route[routeIndex] or nil)
+end)
+local ibAcc = 0
+ib:SetScript("OnUpdate", function(_, el)
+    ibAcc = ibAcc + el
+    if ibAcc < 1 then return end
+    ibAcc = 0
+    local guideF = _G.ForeverQuestingGuide
+    if itemBtn:IsShown() and not (guideF and guideF:IsShown()) or pending then
+        FQ_ItemButtonUpdate(nil)
+    end
+end)
+
+---------------------------------------------------------------------------
+-- Auto accept and turn in (Settings; hold Shift to do it yourself). Only quests in your
+-- route, or shared by the team leader; never picks a reward for you when there's a choice.
+---------------------------------------------------------------------------
+local function autoOn() return db and db.autoQuest == true and not (IsShiftKeyDown and IsShiftKeyDown()) end
+local function fromLeader()
+    local n = UnitName and UnitName("npc")
+    local lead = FQ_TeamLeaderName and FQ_TeamLeaderName()
+    n = n and tostring(n):gsub("%-.*$", ""):gsub(" .*$", "")
+    return lead and n == lead and UnitIsPlayer and UnitIsPlayer("npc")
+end
+local function wantPickup(title) return wantedQuest(title) and not FQ_QuestState(title) end
+local function handleGossip()
+    local G = C_GossipInfo
+    if G and G.GetActiveQuests then
+        for _, q in ipairs(G.GetActiveQuests() or {}) do
+            if q.isComplete and q.questID then G.SelectActiveQuest(q.questID) return end
+        end
+        for _, q in ipairs(G.GetAvailableQuests and G.GetAvailableQuests() or {}) do
+            if q.questID and wantPickup(q.title) then G.SelectAvailableQuest(q.questID) return end
+        end
+    end
+end
+local function handleGreeting()
+    for i = 1, (GetNumActiveQuests and GetNumActiveQuests() or 0) do
+        local t, complete = GetActiveTitle(i)
+        if complete or (t and select(2, FQ_QuestState(t))) then SelectActiveQuest(i) return end
+    end
+    for i = 1, (GetNumAvailableQuests and GetNumAvailableQuests() or 0) do
+        if wantPickup(GetAvailableTitle(i)) then SelectAvailableQuest(i) return end
+    end
+end
+local aq = CreateFrame("Frame")
+for _, e in ipairs({ "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE", "GOSSIP_SHOW", "QUEST_GREETING" }) do
+    pcall(aq.RegisterEvent, aq, e)
+end
+aq:SetScript("OnEvent", function(_, event)
+    if not autoOn() then return end
+    if event == "QUEST_DETAIL" then
+        local t = GetTitleText and GetTitleText()
+        if wantPickup(t) or fromLeader() then
+            if AcceptQuest then AcceptQuest() end
+        end
+    elseif event == "QUEST_PROGRESS" then
+        if IsQuestCompletable and IsQuestCompletable() and CompleteQuest then CompleteQuest() end
+    elseif event == "QUEST_COMPLETE" then
+        if GetQuestMoneyToGet and (GetQuestMoneyToGet() or 0) > 0 then return end
+        local n = GetNumQuestChoices and GetNumQuestChoices() or 0
+        if n > 1 then
+            say("Choose your reward for '" .. tostring(GetTitleText and GetTitleText() or "") .. "'.")
+        elseif GetQuestReward then
+            GetQuestReward(n == 1 and 1 or 0)
+        end
+    elseif event == "GOSSIP_SHOW" then
+        handleGossip()
+    elseif event == "QUEST_GREETING" then
+        handleGreeting()
+    end
+end)
+
+---------------------------------------------------------------------------
+-- Auto-share: when the team leader accepts a quest, share it with the party.
+---------------------------------------------------------------------------
+local shareQ = CreateFrame("Frame")
+shareQ:RegisterEvent("QUEST_DETAIL")
+shareQ:RegisterEvent("QUEST_ACCEPTED")
+local lastDetail
+shareQ:SetScript("OnEvent", function(_, event, a1, a2)
+    if event == "QUEST_DETAIL" then
+        lastDetail = { title = GetTitleText and GetTitleText(), shared = UnitIsPlayer and UnitIsPlayer("npc") }
+        return
+    end
+    if not (db and db.autoShareTeam ~= false and FQ_TeamILead and FQ_TeamILead()) then return end
+    local title = lastDetail and lastDetail.title
+    local shared = lastDetail and lastDetail.shared
+    lastDetail = nil
+    if not title and type(a1) == "number" then title = logInfo(a1) end
+    if not title or shared then return end   -- (a quest someone shared with me: they have it already)
+    if C_Timer then
+        C_Timer.After(1.5, function()
+            local ok = FQ_ShareOne(title)
+            if ok then say("Shared '" .. title .. "' with your party.") end
+        end)
+    end
+end)
+
+---------------------------------------------------------------------------
+-- Reminders: new spells at your class trainer (every even level), repair, bags nearly full.
+---------------------------------------------------------------------------
+local trainerDue
+local function durabilityLow()
+    if not GetInventoryItemDurability then return false end
+    local low = 1
+    for slot = 1, 18 do
+        local cur, max = GetInventoryItemDurability(slot)
+        if cur and max and max > 0 then low = math.min(low, cur / max) end
+    end
+    return low < 0.25, math.floor(low * 100 + 0.5)
+end
+local function freeSlots()
+    local free, total = 0, 0
+    for b = 0, 4 do
+        local n = numSlots(b)
+        total = total + n
+        local f
+        local CT = C_Container
+        if CT and CT.GetContainerNumFreeSlots then f = CT.GetContainerNumFreeSlots(b)
+        elseif GetContainerNumFreeSlots then f = GetContainerNumFreeSlots(b) end
+        free = free + (f or 0)
+    end
+    return free, total
+end
+function FQ_ReminderText()
+    if not db or db.reminders == false then return nil end
+    local out = {}
+    if trainerDue then out[#out + 1] = "Level " .. trainerDue .. ": new spells at your class trainer." end
+    local low, pct = durabilityLow()
+    if low then out[#out + 1] = "Gear at " .. pct .. "% durability: repair at a vendor." end
+    local free, total = freeSlots()
+    if total > 0 and free <= 2 then out[#out + 1] = "Bags nearly full (" .. free .. " free): sell at a vendor." end
+    return #out > 0 and table.concat(out, "\n") or nil
+end
+local rm = CreateFrame("Frame")
+rm:RegisterEvent("PLAYER_LEVEL_UP")
+pcall(rm.RegisterEvent, rm, "TRAINER_SHOW")
+rm:SetScript("OnEvent", function(_, event, lvl)
+    if event == "PLAYER_LEVEL_UP" then
+        lvl = tonumber(lvl)
+        if lvl and lvl % 2 == 0 and db and db.reminders ~= false then
+            trainerDue = lvl
+            say("Level " .. lvl .. "! New spells are waiting at your class trainer.")
+        end
+    elseif event == "TRAINER_SHOW" then
+        trainerDue = nil
+    end
+end)
+
+---------------------------------------------------------------------------
+-- Key bindings (Esc > Key Bindings > AddOns > QUESTright); Bindings.xml calls these.
+---------------------------------------------------------------------------
+BINDING_HEADER_QUESTRIGHT = "QUESTright"
+BINDING_NAME_QUESTRIGHT_NEXT = "Next step"
+BINDING_NAME_QUESTRIGHT_PREV = "Previous step"
+BINDING_NAME_QUESTRIGHT_TOGGLE = "Show / hide the guide"
+_G["BINDING_NAME_CLICK QUESTrightItemButton:LeftButton"] = "Use quest item"
+function FQ_BindNext() if handlers.next then handlers.next("") end; if guideUpdate then guideUpdate() end end
+function FQ_BindPrev() if handlers.prev then handlers.prev("") end; if guideUpdate then guideUpdate() end end
+function FQ_BindToggle() if FQ_ToggleGuide then FQ_ToggleGuide() end end
+end
+

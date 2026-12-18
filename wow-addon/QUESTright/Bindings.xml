@@ -1,0 +1,13 @@
+<Bindings>
+    <Binding name="QUESTRIGHT_NEXT" header="QUESTRIGHT" category="ADDONS">
+        FQ_BindNext()
+    </Binding>
+    <Binding name="QUESTRIGHT_PREV" category="ADDONS">
+        FQ_BindPrev()
+    </Binding>
+    <Binding name="QUESTRIGHT_TOGGLE" category="ADDONS">
+        FQ_BindToggle()
+    </Binding>
+    <Binding name="CLICK QUESTrightItemButton:LeftButton" category="ADDONS">
+    </Binding>
+</Bindings>

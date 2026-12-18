@@ -13,6 +13,8 @@ A Zygor-style questing helper for **WoW Forever**. A rotating arrow and plain-la
 - No suggestions for quests more than 1 level above you
 - Share quests with your party: a Share quest button on the guide window shares the quest you're on in one click (Shift-click to pick any quest from your log)
 - **Team up:** your party is your team: everyone in it with QUESTright follows the party leader's area and guide automatically. followers see the leader's exact route and step, whoever shares their guide leads the team, level ranges are shown, **Share my guide** posts it in party chat so friends can Join with one click, and **Test connection** checks who can be reached
+- **Team progress:** the guide shows how far each party member is with the current quest, and the team leader sees who the team is waiting for. The leader's accepted quests are shared with the party automatically
+- **Quest item button** for the step's quest item, **auto accept / turn in** (optional; Shift skips; never picks a reward for you), **key bindings** (next / previous step, show the guide, use quest item), and trainer / repair / full-bag reminders
 - Flight plans from the flight paths you've discovered
 - Dungeons window: Forever's new dungeons and the classic dungeons, with levels, quest lists (marked Unverified where not confirmed), info and entrance waypoints
 - Route pins on the world map; arrow learns ground you have travelled to go round mountains and water

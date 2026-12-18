@@ -131,6 +131,8 @@ function M:GetStringHeight_() return 13 end
 function M:GetMapID() return MOCK.player.map end
 function M:GetCanvas() self.__canvas = self.__canvas or newObj("Frame", nil, self); return self.__canvas end
 function M:IsTruncated() return false end
+function M:SetAttribute(k, v) self.__attr = self.__attr or {}; self.__attr[k] = v end
+function M:GetAttribute(k) return self.__attr and self.__attr[k] end
 function M:GetNumLines() return 1 end
 function M:GetLineHeight() return 13 end
 function M:GetFont() return "Fonts\\FRIZQT__.TTF", 12, "" end
@@ -363,6 +365,7 @@ function PromoteToLeader(u) MOCK.promoted = UnitName(u) or u end
 function GetNumPartyMembers() return MOCK.player.group and 2 or 0 end
 function GetNumSubgroupMembers() return MOCK.player.group and 2 or 0 end
 function GetTitleText() return MOCK.dialogTitle or "" end
+function UnitIsPlayer(u) if u == "npc" then return MOCK.npcIsPlayer or false end return u == "player" or (type(u) == "string" and u:match("^party") ~= nil) end
 function IsFlying() return false end
 function IsFalling() return false end
 

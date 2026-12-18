@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.61-beta
+- Team progress in the guide window: under the step you see how far each party member with QUESTright is with that quest ("Team: Circe 3/8, Bob ready").
+- Waiting-for check: the team leader's guide says who the team is still waiting for before moving on (who hasn't picked up the quest, finished the objectives or turned it in, depending on the step).
+- Auto-share: when you're the team leader, a quest you accept is shared with the party automatically (Settings > Share quests I accept).
+- Quest item button: a button beside the guide for the quest item the current step needs. Click it, or bind a key to it. It only changes out of combat (a game rule).
+- Auto accept / turn in (Settings, off by default): accepts quests in your route, and quests the team leader shares, and turns in finished ones. It never picks a reward for you when there's a choice. Hold Shift when talking to the NPC to do it yourself.
+- Key bindings (Esc > Key Bindings > AddOns > QUESTright): Next step, Previous step, Show / hide the guide, Use quest item.
+- Reminders in the guide window: new spells at your class trainer (every 2 levels, cleared when you visit a trainer), gear durability under 25%, and bags nearly full. Turn them off in Settings.
+- Fixed: a follower could jump back to an earlier step when the leader's route arrived slowly.
+
 ## 0.9.60-beta
 - Team up: whoever shares their guide leads the team. Press Share my guide and you're the team leader: you don't have to be the party leader, get promoted, or join your own share. Party members who are following switch to you automatically and get your area, guide and exact route; anyone leading or on their own route gets the Join pop-up. The Team window marks you [Team lead].
 - Follow leader goes back to following the party leader. If the team leader leaves the party, everyone goes back to the party leader.
