@@ -159,6 +159,7 @@ end
 local TANK = "Tank: keep enemies attacking you instead of your party, and survive the damage."
 local DPS = "Damage dealer: kill enemies quickly without pulling their attention off the tank."
 local HEALER = "Healer: keep your party alive and manage your mana."
+FC.ROLE_TEXT = { TANK = TANK, DPS = DPS, HEALER = HEALER }
 local ROLES = {
   ["WARRIOR|Arms"] = DPS, ["WARRIOR|Fury"] = DPS, ["WARRIOR|Protection"] = TANK,
   ["PALADIN|Holy"] = HEALER, ["PALADIN|Protection"] = TANK, ["PALADIN|Retribution"] = DPS,
@@ -173,6 +174,8 @@ local ROLES = {
   ["DRUID|Feral Combat|Cat Form"] = DPS,
   ["DRUID|Feral Combat"] = "Feral: tank in Bear Form, deal melee damage in Cat Form.",
 }
+FC.ROLES = ROLES
+FC.PRIO = PRIO
 
 local function knownSpell(n) return FC.spellIndex and FC.spellIndex[n] end
 
@@ -269,7 +272,7 @@ function FC.CoachPage()
     end
 
     if g.tips and #g.tips > 0 then
-      FC.Print("Detailed guide (" .. (g.src or "built-in") .. "):")
+      FC.Print((g.general and "General guide for your spec" or "Detailed guide") .. " (" .. (g.src or "built-in") .. "):")
       for i = 1, #g.tips do FC.Print("- " .. g.tips[i]) end
     end
   else

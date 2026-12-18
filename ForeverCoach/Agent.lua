@@ -111,6 +111,154 @@ local function goalStatus()
   return out
 end
 
+
+-- ------------------------------------------------------------ any spec, not just yours
+local CLASSES = {
+  { "WARRIOR", "Warrior", { "warrior", "warr" } },
+  { "PALADIN", "Paladin", { "paladin", "pally", "pala" } },
+  { "HUNTER", "Hunter", { "hunter", "hunt" } },
+  { "ROGUE", "Rogue", { "rogue" } },
+  { "PRIEST", "Priest", { "priest" } },
+  { "SHAMAN", "Shaman", { "shaman", "shammy" } },
+  { "MAGE", "Mage", { "mage" } },
+  { "WARLOCK", "Warlock", { "warlock", "lock" } },
+  { "DRUID", "Druid", { "druid" } },
+}
+local TREES = {
+  WARRIOR = { "Arms", "Fury", "Protection" },
+  PALADIN = { "Holy", "Protection", "Retribution" },
+  HUNTER = { "Beast Mastery", "Marksmanship", "Survival" },
+  ROGUE = { "Assassination", "Combat", "Subtlety" },
+  PRIEST = { "Discipline", "Holy", "Shadow" },
+  SHAMAN = { "Elemental", "Enhancement", "Restoration" },
+  MAGE = { "Arcane", "Fire", "Frost" },
+  WARLOCK = { "Affliction", "Demonology", "Destruction" },
+  DRUID = { "Balance", "Feral Combat", "Restoration" },
+}
+local TREE_WORDS = {
+  ["Arms"] = { "arms" }, ["Fury"] = { "fury" }, ["Protection"] = { "protection", "prot" },
+  ["Holy"] = { "holy" }, ["Retribution"] = { "retribution", "ret" },
+  ["Beast Mastery"] = { "beast mastery", "beastmaster", "bm" }, ["Marksmanship"] = { "marksmanship", "marks", "mm" },
+  ["Survival"] = { "survival", "sv" },
+  ["Assassination"] = { "assassination", "assassin", "assa", "mutilate" }, ["Combat"] = { "combat" }, ["Subtlety"] = { "subtlety", "sub" },
+  ["Discipline"] = { "discipline", "disc" }, ["Shadow"] = { "shadow", "spriest" },
+  ["Elemental"] = { "elemental", "ele" }, ["Enhancement"] = { "enhancement", "enh", "enhance" },
+  ["Restoration"] = { "restoration", "resto" },
+  ["Arcane"] = { "arcane" }, ["Fire"] = { "fire" }, ["Frost"] = { "frost" },
+  ["Affliction"] = { "affliction", "affli", "aff" }, ["Demonology"] = { "demonology", "demo" }, ["Destruction"] = { "destruction", "destro" },
+  ["Balance"] = { "balance", "boomkin", "moonkin", "boomy" }, ["Feral Combat"] = { "feral", "cat", "bear" },
+}
+-- Good leveling picks in Classic-era play (general wisdom, not Forever-specific).
+local LEVEL_PICK = {
+  WARRIOR = "Arms", PALADIN = "Retribution", HUNTER = "Beast Mastery", ROGUE = "Combat", PRIEST = "Shadow",
+  SHAMAN = "Enhancement", MAGE = "Frost", WARLOCK = "Affliction", DRUID = "Feral Combat",
+}
+
+local function hasWord(t, w)
+  return string.find(" " .. t .. " ", "[^%w]" .. w .. "[^%w]") ~= nil
+end
+
+local function roleOf(class, tree, form)
+  local R = FC.ROLES or {}
+  local r = R[class .. "|" .. tree .. (form and ("|" .. form) or "")] or R[class .. "|" .. tree]
+  if not r then return "" end
+  return (string.match(r, "^([^:]+):") or r)
+end
+
+-- Finds the class and spec a question is about. Returns class, tree (tree may be nil).
+local function findSpec(t)
+  local _, myClass = UnitClass("player")
+  local class
+  for _, c in ipairs(CLASSES) do
+    for _, w in ipairs(c[3]) do if hasWord(t, w) then class = c[1] end end
+  end
+  local found = {}
+  for tree, words in pairs(TREE_WORDS) do
+    for _, w in ipairs(words) do
+      if hasWord(t, w) then table.insert(found, tree); break end
+    end
+  end
+  local function inClass(c, tree) for _, x in ipairs(TREES[c] or {}) do if x == tree then return true end end end
+  if class then
+    for _, tree in ipairs(found) do if inClass(class, tree) then return class, tree end end
+    return class, nil
+  end
+  -- no class named: prefer your own class, then the only class that has that tree
+  for _, tree in ipairs(found) do if inClass(myClass, tree) then return myClass, tree end end
+  for _, tree in ipairs(found) do
+    local owners = {}
+    for c, list in pairs(TREES) do if inClass(c, tree) then table.insert(owners, c) end end
+    if #owners == 1 then return owners[1], tree end
+    if #owners > 1 then return nil, tree, owners end
+  end
+end
+
+local function className(c) for _, x in ipairs(CLASSES) do if x[1] == c then return x[2] end end return c end
+
+local function specGuide(class, tree)
+  local G = FC.Guides or {}
+  local out = {}
+  local forms = (class == "DRUID" and tree == "Feral Combat") and { "Cat Form", "Bear Form" } or { false }
+  for _, form in ipairs(forms) do
+    local g = (form and G[class .. "|" .. tree .. "|" .. form]) or G[class .. "|" .. tree]
+    local label = tree .. " " .. className(class) .. (form and (" (" .. form .. ")") or "")
+    local role = roleOf(class, tree, form or nil)
+    table.insert(out, label .. (role ~= "" and (": " .. string.lower(role)) or "") .. ".")
+    if g then
+      table.insert(out, "Source: " .. (g.general and "general Classic-era advice, not Forever's own guide" or g.src) .. ".")
+      for i = 1, math.min(form and 3 or 5, #(g.tips or {})) do table.insert(out, "- " .. g.tips[i]) end
+    else
+      table.insert(out, "I don't have a guide for it yet.")
+    end
+  end
+  local prio = FC.PRIO and FC.PRIO[class] and FC.PRIO[class][tree]
+  if prio then table.insert(out, "Stat priority: " .. prio .. ".") end
+  local b = FC.Builds and FC.Builds[class .. "|" .. tree]
+  if b then table.insert(out, "I also know talent builds for it: ask \"talents\" while playing it.") end
+  return out
+end
+
+local function classOverview(class)
+  local out = { className(class) .. " has three specs:" }
+  for _, tree in ipairs(TREES[class] or {}) do
+    local role = roleOf(class, tree) ; if class == "DRUID" and tree == "Feral Combat" then role = "Tank (Bear) or damage dealer (Cat)" end
+    table.insert(out, "- " .. tree .. ": " .. (role ~= "" and string.lower(role) or "?") .. ".")
+  end
+  if LEVEL_PICK[class] then table.insert(out, "For leveling, " .. LEVEL_PICK[class] .. " is usually the smoothest (general advice).") end
+  table.insert(out, "Ask \"how do I play " .. string.lower(LEVEL_PICK[class] or TREES[class][1]) .. " " .. string.lower(className(class)) .. "\" for details.")
+  return out
+end
+
+-- Returns lines if the question is about a spec or class; nil otherwise.
+local function specQuestion(t)
+  local asking = string.find(t, "how do i play", 1, true) or string.find(t, "how to play", 1, true) or string.find(t, "tell me about", 1, true)
+    or string.find(t, "guide", 1, true) or string.find(t, "what spec", 1, true) or string.find(t, "which spec", 1, true)
+    or string.find(t, "best spec", 1, true) or string.find(t, "should i play", 1, true) or string.find(t, "should i go", 1, true)
+    or string.find(t, "what about", 1, true) or string.find(t, "how does", 1, true) or string.find(t, "explain", 1, true)
+    or string.find(t, "rotation for", 1, true) or string.find(t, "switch to", 1, true) or string.find(t, "respec", 1, true)
+  if string.find(t, "combat log", 1, true) or string.find(t, "resist", 1, true) then return nil end
+  local class, tree, owners = findSpec(t)
+  local _, myClass = UnitClass("player")
+  if asking and owners then
+    local names = {}
+    for _, c in ipairs(owners) do table.insert(names, className(c)) end
+    table.sort(names)
+    return { tree .. " is a spec for " .. table.concat(names, " and ") .. ". Which one? For example: \"how do I play " .. string.lower(tree) .. " " .. string.lower(names[1]) .. "\"." }
+  end
+  if (string.find(t, "what spec", 1, true) or string.find(t, "which spec", 1, true) or string.find(t, "best spec", 1, true)
+      or string.find(t, "should i play", 1, true)) and not tree then
+    return classOverview(class or myClass)
+  end
+  if not asking or not class then return nil end
+  if not tree then return classOverview(class) end
+  local out = specGuide(class, tree)
+  if class == myClass and tree ~= FC.GetSpec() then
+    table.insert(out, "You are " .. FC.GetSpec() .. " right now. Talents decide your spec: put most points in " .. tree .. " to play it.")
+  end
+  return out
+end
+FC.AgentSpecQuestion = specQuestion
+
 -- Answers a message, using the conversation so far.
 local function reply(text)
   local a = db()
@@ -165,6 +313,8 @@ local function reply(text)
     local ok, lines = pcall(FC.AssistantRun[m.topic])
     if ok and lines then return lines end
   end
+  local specLines = specQuestion(t)
+  if specLines then a.lastMeta = { topic = "spec" }; return specLines end
   local about = string.match(t, "^what about (.+)$") or string.match(t, "^and (.+)$") or string.match(t, "^how about (.+)$")
   if about then text = about end
 

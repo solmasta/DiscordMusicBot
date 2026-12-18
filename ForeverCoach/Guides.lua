@@ -161,7 +161,7 @@ FC.ActiveForm = activeForm
 function FC.GetGuide()
   local _, class = UnitClass("player")
   local base = class .. "|" .. FC.GetSpec()
-  return FC.Guides[base .. "|" .. activeForm()] or FC.Guides[base]
+  return FC.Guides[base .. "|" .. activeForm()] or FC.Guides[base] or FC.Guides[(class or "?") .. "|*"]
 end
 
 local function known(name) return FC.spellIndex and FC.spellIndex[name] end
@@ -222,7 +222,11 @@ function FC.GuideStart()
     local anyKnown = false
     for j = 1, #names do if known(names[j]) then anyKnown = true end end
     if anyKnown and not FC.FindAura("player", names, "HELPFUL") then
-      local label = (#names > 1) and "a Seal" or names[1]
+      local label = names[1]
+      if #names > 1 then
+        if string.find(names[1], "^Seal of") then label = "a Seal"
+        else for j = 1, #names do if known(names[j]) then label = names[j]; break end end end
+      end
       FC.Hint("pre" .. names[1], "Buff missing: " .. label .. ". Cast it when you can.", 30, 2, (#names > 1) and nil or names[1])
     end
   end

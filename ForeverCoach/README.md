@@ -146,3 +146,19 @@ A coach that lives inside the addon. It is free, works offline and needs nothing
 - `/fc ask` goes through the same agent.
 
 The agent can't press buttons or play for you. The game blocks addons from casting or moving, and automation is against the rules. It watches, explains and suggests.
+
+## 0.10.0: every spec covered
+- **All 27 specs now have a guide.**
+  - The 8 Forever guides you pasted are unchanged: Feral Bear and Cat, Balance, the three Hunter specs, Protection Paladin and Protection Warrior.
+  - The other 19 specs use **general Classic-era advice**, and the coach always says so. Forever changes some spells and talents, so a pasted Forever guide for a spec will replace its general one.
+  - Characters with no talents yet (levels 1-9) get a class starter guide.
+- Every spec now gets the full set of help: live hints (cooldowns ready, damage-over-time spells missing, buffs missing, low health or mana) plus the "what to press", "before you pull", AoE and emergency answers. Hints only ever name spells you know.
+- **Ask about any spec**, not just your own:
+  - "how do I play frost mage"
+  - "tell me about ret paladin"
+  - "explain resto shaman"
+  - "what about fire"
+  - "what spec should I play"
+  - "which spec is best for a warlock"
+  - It also understands short names like bm, mm, sv, ret, prot, disc, ele, enh, resto, aff, demo, destro, sub and boomkin. If a name fits two classes (for example "holy"), it asks which one.
+- Consumable and profession advice is now available for every class.

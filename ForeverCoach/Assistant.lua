@@ -100,6 +100,11 @@ function A.rotation()
   local out = {}
   for _, l in ipairs(section(lines, "Before you pull")) do table.insert(out, l) end
   for _, l in ipairs(section(lines, "During the fight")) do table.insert(out, l) end
+  local g = FC.GetGuide and FC.GetGuide()
+  if g and g.tips and #out < 3 then
+    for i = 1, math.min(3, #g.tips) do table.insert(out, "- " .. g.tips[i]) end
+    if g.general then table.insert(out, "(General advice, not from Forever's own guide.)") end
+  end
   if #out == 0 then
     local sug = FC.SuggestNext and FC.SuggestNext()
     return { "There is no step-by-step guide for your spec yet.",
@@ -392,6 +397,14 @@ function A.extra(kind)
   local _, class = UnitClass("player")
   local e = EXTRAS[class .. "|" .. FC.GetSpec()]
   if e and e[kind] then return e[kind] end
+  local ce = FC.ClassExtras and FC.ClassExtras[class or ""]
+  if ce and ce[kind] then
+    local out = {}
+    for _, l in ipairs(ce[kind]) do table.insert(out, l) end
+    if kind == "consumable" then table.insert(out, "Well Fed food also gives +5% experience from kills in Forever.") end
+    table.insert(out, "(General advice. Forever's own guide for your spec may differ.)")
+    return out
+  end
   if kind == "consumable" then return { "Eat Well Fed food: in Forever it also gives +5% experience from kills.", "Use elixirs for your main stat and a potion for emergencies." } end
   return { "I don't have " .. kind .. " advice for " .. FC.GetSpec() .. " yet. Paste its Forever guide and it can be added." }
 end
