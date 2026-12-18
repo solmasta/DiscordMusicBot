@@ -2188,8 +2188,13 @@ optSlider("Arrow size (arrow and its text)", 0.5, 3, 0.1, function() return db.a
     function(v) db.arrowScale = v; FQ_ApplyScales() end, sizeFmt)
 optCheck("Show tips under the arrow (off = just name and distance)", function() return db.arrowTips == true end,
     function(v) db.arrowTips = v; applyHud() end)
-optSlider("Guide window size", 0.7, 2, 0.1, function() return db.guideScale or 1.15 end,
-    function(v) db.guideScale = v; FQ_ApplyScales() end, sizeFmt)
+optSlider("Guide window size", 0.4, 2, 0.05, function() return db.guideScale or 1.15 end,
+    function(v) db.guideScale = v; FQ_ApplyScales() end, function(v) return string.format("%.2fx", v) end)
+local function pct(v) return math.floor(v * 100 + 0.5) .. "%" end
+optSlider("Guide background opacity", 0, 1, 0.05, function() return db.guideBg or 1 end,
+    function(v) db.guideBg = v; FQ_ApplyScales() end, pct)
+optSlider("Guide window opacity (text and buttons too)", 0.3, 1, 0.05, function() return db.guideAlpha or 1 end,
+    function(v) db.guideAlpha = v; FQ_ApplyScales() end, pct)
 
 -- Guide
 optHeader("Arrow and sound")
@@ -2263,7 +2268,7 @@ optButton("Restore all defaults", 160, function()
     db.hud = { shown = false, locked = false, scale = 1.5, alpha = 0.8 }
     db.style, db.autoStops, db.sound, db.arrive, db.nearby, db.planLevel = nil, nil, nil, nil, nil, nil
     db.minimap.hide = false
-    db.arrowScale, db.barScale, db.guideScale, db.guideWidth = nil, nil, nil, nil
+    db.arrowScale, db.barScale, db.guideScale, db.guideWidth, db.guideBg, db.guideAlpha = nil, nil, nil, nil, nil, nil
     FQ_ApplyScales()
     applyHud(); applyStyle(); applyMinimapButton()
     refreshOptions()
@@ -2271,8 +2276,14 @@ optButton("Restore all defaults", 160, function()
 end)
 oy = oy - 34
 opt:SetHeight(-oy + 12)
+-- shrink the Settings window to fit small screens / big UI scales
+local function fitOptions(self)
+    local sh = UIParent:GetHeight() or 768
+    local h = self:GetHeight()
+    self:SetScale(math.min(0.9, (sh - 30) / h))
+end
 
-opt:SetScript("OnShow", refreshOptions)
+opt:SetScript("OnShow", function(self) fitOptions(self); refreshOptions() end)
 
 function FQ_ToggleOptions()
     if opt:IsShown() then opt:Hide() else opt:Show() end
@@ -2346,6 +2357,7 @@ function makePanel(name, w, h)
     solid:SetColorTexture(0.05, 0.05, 0.1, 1)
     solid:SetPoint("TOPLEFT", 3, -3)
     solid:SetPoint("BOTTOMRIGHT", -3, 3)
+    f.solid = solid
     f:SetToplevel(true)
     local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
     close:SetPoint("TOPRIGHT", -2, -2)
@@ -4077,6 +4089,16 @@ function FQ_ApplyScales()
     arrow:SetScale(db.arrowScale or 1.5)
     bar:SetScale(db.barScale or 1.25)
     guide:SetScale(db.guideScale or 1.15)
+    -- see-through: the background (and the instruction / hint panels) by db.guideBg, the
+    -- whole window, text included, by db.guideAlpha
+    local bg = db.guideBg or 1
+    if guide.solid then guide.solid:SetAlpha(bg) end
+    if guide.SetBackdropColor then guide:SetBackdropColor(0.05, 0.05, 0.1, bg) end
+    if guide.SetBackdropBorderColor then guide:SetBackdropBorderColor(1, 1, 1, math.max(bg, 0.25)) end
+    guide.howBG:SetAlpha(math.max(bg, 0.15))
+    guide.hintBG:SetAlpha(math.max(bg, 0.15))
+    guide.band:SetAlpha(math.max(bg, 0.3))
+    guide:SetAlpha(db.guideAlpha or 1)
     if FQ_SetGuideWidth then FQ_SetGuideWidth(db.guideWidth) end
 end
 

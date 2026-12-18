@@ -3,7 +3,7 @@
 A Zygor-style questing helper for **WoW Forever**. A rotating arrow and plain-language steps tell you where to go, what to do, when to turn in and what comes next, with your quests ordered from your quest log and where you are standing.
 
 **Features**
-- Arrow + step-by-step guide, minimap button, full settings panel
+- Arrow + step-by-step guide, minimap button, full settings panel; the guide window can be resized (0.4x-2x, plus width) and made see-through
 - Quest order built from your quest log and location; nearby pickups first
 - **Choose area:** pick a zone and the route starts there (hub, then quest pickups for your level). Your quest log joins in once you are in the area
 - Knows which quests you have already finished and leaves them out of suggestions and guides

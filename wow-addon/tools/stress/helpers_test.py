@@ -140,6 +140,21 @@ check("repair" in (A.execute("return ForeverQuestingGuide.remind:GetText()") or 
 A.execute("FQ_DBView().reminders = false")
 check(not A.execute("return FQ_ReminderText()"), "reminders off in Settings")
 
+# ---- 7. guide window size and opacity (0.9.62) ----
+A.execute("ForeverQuestingOptions:Hide(); ForeverQuestingOptions:Show()")
+sl = A.execute("""local o = {} for _, c in ipairs(MOCK.frames) do if c.__kind == 'Slider' then local t = _G[c.__name .. 'Text'] o[#o+1] = c.__name .. '=' .. (t and t:GetText() or '') end end return table.concat(o, ';')""")
+def slider(label):
+    for part in sl.split(";"):
+        if label in part: return part.split("=")[0]
+size, bgs, alp = slider("Guide window size"), slider("Guide background opacity"), slider("Guide window opacity")
+check(size and bgs and alp, "Settings has size, background opacity and window opacity sliders")
+check(A.execute("local lo = %s:GetMinMaxValues() return lo" % size) <= 0.4, "the guide can be made as small as 0.4x")
+A.execute("%s:SetValue(0.4); %s:SetValue(0.2); %s:SetValue(0.6)" % (size, bgs, alp))
+check(abs(A.execute("return ForeverQuestingGuide:GetScale()") - 0.4) < 1e-6, "size 0.4x applied")
+check(abs(A.execute("return ForeverQuestingGuide.solid:GetAlpha()") - 0.2) < 1e-6, "background opacity 20% applied")
+check(abs(A.execute("return ForeverQuestingGuide:GetAlpha()") - 0.6) < 1e-6, "window opacity 60% applied")
+check(abs(A.execute("return FQ_DBView().guideBg") - 0.2) < 1e-6 and abs(A.execute("return FQ_DBView().guideAlpha") - 0.6) < 1e-6, "opacity is saved")
+
 T.pump(5)
 T.finish(exit=False); ok = ok and T.ok
 print("ALL PASS" if ok else "SOME FAILED")

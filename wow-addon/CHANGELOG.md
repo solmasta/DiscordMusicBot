@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.62-beta
+- The guide window can be made much smaller: Settings > Guide window size now goes down to 0.4x (was 0.7x), in finer steps.
+- New Settings > Guide background opacity (0-100%): make the guide's background see-through while the text stays fully readable.
+- New Settings > Guide window opacity (30-100%): fades the whole guide window, text and buttons included.
+- The Settings window shrinks to fit on smaller screens or large UI scales.
+
 ## 0.9.61-beta
 - Team progress in the guide window: under the step you see how far each party member with QUESTright is with that quest ("Team: Circe 3/8, Bob ready").
 - Waiting-for check: the team leader's guide says who the team is still waiting for before moving on (who hasn't picked up the quest, finished the objectives or turned it in, depending on the step).
