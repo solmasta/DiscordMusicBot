@@ -3,9 +3,9 @@
 and writes Advice.lua back into the addon folder (picked up on the next /reload).
 
 The WoW addon sandbox has no network access, so this is the bridge.
-Only stdlib is used. Set ANTHROPIC_API_KEY (and optionally FC_MODEL).
+Only stdlib is used. Free by default: it uses a local Ollama model unless ANTHROPIC_API_KEY is set.
 """
-import argparse, glob, json, os, re, sys, time, urllib.request, urllib.error
+import argparse, glob, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
 
 API = "https://api.anthropic.com/v1/messages"
 MODEL = os.environ.get("FC_MODEL", "claude-sonnet-5-5")
@@ -41,33 +41,81 @@ def find_addon_dir(wow):
     return hits[0] if hits else None
 
 
-def call_claude(prompt, model=None):
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    if not key:
-        sys.exit("Set ANTHROPIC_API_KEY first.")
-    body = json.dumps({
-        "model": model or MODEL, "max_tokens": 1800,
-        "system": ("You are a combat and character coach for Forever WoW, a custom Vanilla-based "
-                   "server (level 60 cap). Class kits and talents are customized and differ from stock "
-                   "1.12 (for example Druids have Wild Growth, Lacerate and Primal Bite, and spells have "
-                   "extra ranks). Do not assume stock 1.12 abilities, numbers or talent trees: trust only "
-                   "the spellbook, talents and fight data you are given, and never name an ability that is "
-                   "not in them. Item stats are hidden on this server until discovered, so judge gear by "
-                   "name, slot, quality, enchants and what you can see, and say when you cannot tell. "
-                   "Be concrete and short. The player also sees a built-in guide for their spec (given as 'guide'); "
-                   "build on it, do not contradict it, and do not repeat it word for word. Prefer advice backed by "
-                   "numbers in the fight data (damage taken by source, idle time, deaths, cast counts versus how often "
-                   "a spell could be used). Reply with JSON only."),
-        "messages": [{"role": "user", "content": prompt}],
-    }).encode()
-    req = urllib.request.Request(API, body, {
-        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+SYSTEM = ("You are a combat and character coach for Forever WoW, a custom Vanilla-based "
+          "server (level 60 cap). Class kits and talents are customized and differ from stock "
+          "1.12 (for example Druids have Wild Growth, Lacerate and Primal Bite, and spells have "
+          "extra ranks). Do not assume stock 1.12 abilities, numbers or talent trees: trust only "
+          "the spellbook, talents and fight data you are given, and never name an ability that is "
+          "not in them. Item stats are hidden on this server until discovered, so judge gear by "
+          "name, slot, quality, enchants and what you can see, and say when you cannot tell. "
+          "Be concrete and short. The player also sees a built-in guide for their spec (given as 'guide'); "
+          "build on it, do not contradict it, and do not repeat it word for word. Prefer advice backed by "
+          "numbers in the fight data (damage taken by source, idle time, deaths, cast counts versus how often "
+          "a spell could be used). Reply with JSON only.")
+
+# Backends: "ollama" is free and runs on your own PC (no key, no account).
+# "openai" talks to any OpenAI-compatible server (LM Studio locally, or a hosted service with a free tier).
+# "anthropic" is Claude (paid API key).
+DEFAULT_URLS = {"ollama": "http://localhost:11434", "openai": "http://localhost:1234/v1"}
+DEFAULT_MODELS = {"ollama": "llama3.1", "openai": "local-model", "anthropic": MODEL}
+
+
+def http_json(url, body, headers, timeout):
+    req = urllib.request.Request(url, json.dumps(body).encode(), dict(headers, **{"content-type": "application/json"}))
+    host = urllib.parse.urlparse(url).hostname or ""
+    # Never send local-server traffic through a system proxy.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({})) if host in ("localhost", "127.0.0.1", "::1") else urllib.request.build_opener()
     try:
-        with urllib.request.urlopen(req, timeout=90) as r:
-            data = json.load(r)
+        with opener.open(req, timeout=timeout) as r:
+            return json.load(r)
     except urllib.error.HTTPError as e:
         sys.exit("API error %s: %s" % (e.code, e.read().decode()[:300]))
-    return "".join(b.get("text", "") for b in data["content"] if b["type"] == "text")
+    except urllib.error.URLError as e:
+        sys.exit("Could not reach %s (%s). Is the server running?" % (url, e.reason))
+
+
+def call_llm(prompt, backend, model=None, base_url=None):
+    model = model or DEFAULT_MODELS[backend]
+    if backend == "anthropic":
+        key = os.environ.get("ANTHROPIC_API_KEY")
+        if not key:
+            sys.exit("Set ANTHROPIC_API_KEY, or use the free local backend: --backend ollama")
+        data = http_json(API, {"model": model, "max_tokens": 1800, "system": SYSTEM,
+                               "messages": [{"role": "user", "content": prompt}]},
+                         {"x-api-key": key, "anthropic-version": "2023-06-01"}, 90)
+        return "".join(b.get("text", "") for b in data["content"] if b["type"] == "text")
+    base = (base_url or DEFAULT_URLS[backend]).rstrip("/")
+    if backend == "ollama":
+        # num_ctx: Ollama's default context is small and silently cuts long prompts.
+        data = http_json(base + "/api/chat", {
+            "model": model, "stream": False, "format": "json",
+            "options": {"num_ctx": 8192, "temperature": 0.3},
+            "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]},
+            {}, 600)
+        return data.get("message", {}).get("content", "")
+    key = os.environ.get("FC_API_KEY", "")
+    hdr = {"authorization": "Bearer " + key} if key else {}
+    data = http_json(base + "/chat/completions", {
+        "model": model, "temperature": 0.3, "max_tokens": 1800,
+        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]}, hdr, 300)
+    return data["choices"][0]["message"]["content"]
+
+
+def pick_backend(arg):
+    if arg:
+        return arg
+    env = os.environ.get("FC_BACKEND")
+    if env:
+        return env
+    return "anthropic" if os.environ.get("ANTHROPIC_API_KEY") else "ollama"
+
+
+def compact_char(char):
+    """Smaller snapshot for local models with short context: skip talents with no points spent."""
+    c = dict(char)
+    c["talents"] = [t for t in c.get("talents", []) if t.get("r", 0) > 0]
+    c["bags"] = c.get("bags", [])[:12]
+    return c
 
 
 def lua_str(s):
@@ -94,8 +142,11 @@ def write_advice(path, advice, answers=None):
                    build, lua_str(advice.get("statpriority", "")), weights, ans))
 
 
-def build_prompt(fights, baselines, state, char=None, questions=None):
+def build_prompt(fights, baselines, state, char=None, questions=None, compact=False):
     prev = state.get("last")
+    if compact:
+        fights = fights[-4:]
+        char = compact_char(char) if char else char
     parts = [
         "Recent fights (newest last). Each has per-spell cast counts / damage / healing, deaths, idle %, "
         "number of live hints shown, and takenBy = the top damage sources that hit the player (name or 'mob: spell'):",
@@ -168,7 +219,7 @@ def clean_advice(advice, char, questions):
     return out
 
 
-def run_once(sv, addon_dir, state_path, force, model=None, dry=False):
+def run_once(sv, addon_dir, state_path, force, model=None, dry=False, backend="anthropic", base_url=None):
     text = open(sv, encoding="utf-8", errors="replace").read()
     fights = read_list(text, "export")
     baselines = read_list(text, "exportBaselines")
@@ -185,16 +236,16 @@ def run_once(sv, addon_dir, state_path, force, model=None, dry=False):
     if not force and state.get("seen") == newest and not pending:
         print("Nothing new since last run.")
         return
-    prompt = build_prompt(fights, baselines, state, char, pending)
+    prompt = build_prompt(fights, baselines, state, char, pending, compact=(backend != "anthropic"))
     if dry:
         print(prompt)
         print("\n(dry run: nothing was sent. %d characters, %d fight(s), %d question(s))" % (len(prompt), len(fights), len(pending)))
         return
-    raw = call_claude(prompt, model)
+    raw = call_llm(prompt, backend, model, base_url)
     try:
         advice = parse_advice(raw)
     except ValueError:
-        raw = call_claude(prompt + "\nYour last reply was not valid JSON. Reply with the JSON object only.", model)
+        raw = call_llm(prompt + "\nYour last reply was not valid JSON. Reply with the JSON object only.", backend, model, base_url)
         try:
             advice = parse_advice(raw)
         except ValueError:
@@ -223,7 +274,10 @@ def main():
     ap.add_argument("--wow", required=True, help="Forever WoW install folder (contains WTF and Interface)")
     ap.add_argument("--watch", action="store_true", help="keep running; re-coach whenever the addon saves new fights")
     ap.add_argument("--force", action="store_true")
-    ap.add_argument("--model", help="Claude model to use (default: FC_MODEL or %s)" % MODEL)
+    ap.add_argument("--backend", choices=["ollama", "openai", "anthropic"],
+                    help="ollama = free, runs on your PC (default if no Anthropic key); openai = any OpenAI-compatible server; anthropic = Claude (paid)")
+    ap.add_argument("--model", help="model name (ollama default: llama3.1; anthropic default: FC_MODEL or %s)" % MODEL)
+    ap.add_argument("--base-url", help="server address (ollama default http://localhost:11434)")
     ap.add_argument("--dry-run", action="store_true", help="print exactly what would be sent to the API, send nothing (no key needed)")
     a = ap.parse_args()
     addon_dir = find_addon_dir(a.wow)
@@ -235,7 +289,7 @@ def main():
         sv = find_sv(a.wow)
         if sv and os.path.getmtime(sv) != last_m:
             last_m = os.path.getmtime(sv)
-            run_once(sv, addon_dir, state_path, a.force, a.model, a.dry_run)
+            run_once(sv, addon_dir, state_path, a.force, a.model, a.dry_run, pick_backend(a.backend), a.base_url)
         elif not sv and not a.watch:
             sys.exit("No ForeverCoach SavedVariables yet: log in with the addon, then /reload.")
         if not a.watch:

@@ -114,3 +114,4 @@ A small movable window that shows what is happening during a fight, with timesta
 - The Coach tab says how old the AI notes are and how many fights happened since.
 - Fights now also record who hurt you most, and how many live hints fired. The AI sees both, plus the built-in guide for your spec so it builds on it instead of repeating it.
 - The companion filters invented spells, can show exactly what it would send (`--dry-run`), retries once on bad JSON, and has a README with setup steps.
+- 0.7.1 (companion only): free by default. It now uses a local Ollama model when no Anthropic key is set, and also supports any OpenAI-compatible server.
