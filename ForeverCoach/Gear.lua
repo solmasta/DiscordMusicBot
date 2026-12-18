@@ -216,8 +216,9 @@ end
 local EQUIPLOC_SLOT = {
   INVTYPE_HEAD = 1, INVTYPE_NECK = 2, INVTYPE_SHOULDER = 3, INVTYPE_CHEST = 5, INVTYPE_ROBE = 5,
   INVTYPE_WAIST = 6, INVTYPE_LEGS = 7, INVTYPE_FEET = 8, INVTYPE_WRIST = 9, INVTYPE_HAND = 10,
-  INVTYPE_FINGER = 11, INVTYPE_CLOAK = 15, INVTYPE_SHIELD = 17,
-  INVTYPE_WEAPON = 16, INVTYPE_2HWEAPON = 16, INVTYPE_WEAPONMAINHAND = 16,
+  INVTYPE_FINGER = 11, INVTYPE_CLOAK = 15, INVTYPE_SHIELD = 17, INVTYPE_HOLDABLE = 17, INVTYPE_WEAPONOFFHAND = 17,
+  INVTYPE_WEAPON = 16, INVTYPE_2HWEAPON = 16, INVTYPE_WEAPONMAINHAND = 16, INVTYPE_TRINKET = 13,
+  INVTYPE_RANGED = 18, INVTYPE_RANGEDRIGHT = 18, INVTYPE_THROWN = 18, INVTYPE_RELIC = 18,
 }
 local ARMOR_SLOTS = { [1] = true, [3] = true, [5] = true, [6] = true, [7] = true, [8] = true, [9] = true, [10] = true }
 local TIER = { Cloth = 1, Leather = 2, Mail = 3, Plate = 4 }
@@ -312,6 +313,196 @@ local function equippedScore(slot, w)
   return score(stats, w), known, link
 end
 
+-- ------------------------------------------------------------ judging one item
+-- One place that decides "is this good for me?". Used by the Gear tab, item tooltips,
+-- loot rolls, quest rewards and the coach agent.
+local DUAL_WIELD = { WARRIOR = true, ROGUE = true, HUNTER = true }
+local PHYS_HIT_CAP = 8   -- % hit from gear and talents that stops special attacks missing a boss
+
+local function wornLink(slot) local l = GetInventoryItemLink("player", slot); return l end
+local function wornLoc(slot)
+  local l = wornLink(slot)
+  if not l then return nil end
+  local _, _, _, _, _, loc = itemInfo(l)
+  return loc
+end
+local function isWeaponLoc(loc)
+  return loc == "INVTYPE_WEAPON" or loc == "INVTYPE_WEAPONOFFHAND" or loc == "INVTYPE_WEAPONMAINHAND"
+end
+
+-- Your hit % from gear/talents, if the game tells us; nil otherwise.
+local function currentHit()
+  if not GetHitModifier then return nil end
+  local ok, v = pcall(GetHitModifier)
+  v = ok and FC.Clean(v) or nil
+  return type(v) == "number" and v or nil
+end
+
+-- Only physical fighters who are not dual wielding get a hard cap here (dual wield keeps gaining).
+local function hitRoom(w, oldHit)
+  if (w.hit or 0) == 0 or not (w.ap or w.agi or w.str) or (w.sp or 0) >= 1 then return nil end
+  if isWeaponLoc(wornLoc(17)) then return nil end
+  local cur = currentHit()
+  if not cur then return nil end
+  return math.max(0, PHYS_HIT_CAP - (cur - (oldHit or 0)))
+end
+
+-- Weights adjusted for the slot: ranged weapon DPS matters to Hunters, a melee weapon less so.
+local function slotWeights(w, slot, loc)
+  local spec = FC.GetSpec()
+  local c = className()
+  local sw = {}
+  for k, v in pairs(w) do sw[k] = v end
+  if slot == 18 then
+    if c == "HUNTER" then sw.dps = math.max(w.dps or 0, 2.5)
+    elseif c == "PRIEST" or c == "MAGE" or c == "WARLOCK" then sw.dps = (UnitLevel("player") < 60) and 1 or 0.3
+    else sw.dps = 0.2 end
+  elseif slot == 16 or slot == 17 then
+    if c == "HUNTER" and spec ~= "Survival" then sw.dps = (w.dps or 0) * 0.2 end
+    if slot == 17 or loc == "INVTYPE_WEAPONOFFHAND" then sw.dps = (sw.dps or 0) * 0.5 end
+  end
+  return sw
+end
+
+local function scoreUseful(stats, w, room)
+  if room and stats.hit and stats.hit > room then
+    local copy = {}
+    for k, v in pairs(stats) do copy[k] = v end
+    copy.hit = room
+    return score(copy, w), true
+  end
+  return score(stats, w), false
+end
+
+local function statsOf(link)
+  if not link then return {}, true end
+  return itemStats(link)
+end
+
+-- Returns a table describing the verdict. status is one of:
+-- upgrade, sidegrade, worse, unknown, cantwear, noslot, special, loading
+function FC.EvaluateItem(link)
+  local name, quality, ilvl, minLevel, subType, equipLoc = itemInfo(link)
+  if not name then return { status = "loading", link = link } end
+  local r = { link = link, name = name, quality = quality or 0, ilvl = ilvl or 0, minLevel = minLevel or 0,
+    subType = subType, equipLoc = equipLoc }
+  local slot = EQUIPLOC_SLOT[equipLoc or ""]
+  r.slot = slot
+  if not slot then r.status = "noslot"; return r end
+  local lvl = UnitLevel("player") or 1
+  r.later = r.minLevel > lvl
+
+  -- armor type
+  if ARMOR_SLOTS[slot] then
+    local t = TIER[subType or ""]
+    local best = bestArmorTier()
+    if t and t > best then
+      r.status = "cantwear"
+      r.reason = subType .. " is heavier armor than your class can wear" .. ((t == best + 1 and (className() == "WARRIOR" or className() == "PALADIN" or className() == "HUNTER" or className() == "SHAMAN") and lvl < 40) and " until level 40" or "") .. "."
+      return r
+    elseif t and t < best then
+      r.lowerTier = true
+    end
+  end
+  if (slot == 16 or slot == 18) and subType and not weaponAllowed(subType) and subType ~= "Miscellaneous" then
+    if slot == 16 then r.check = true end
+  end
+
+  local stats, known = itemStats(link)
+  r.stats, r.known = stats, known
+  if not known then
+    if slot == 13 then r.status = "special"; r.reason = "Its value is in its use or proc effect, so judge it yourself."; return r end
+    r.status = "unknown"; r.reason = "Forever hides its stats until you discover them."; return r
+  end
+
+  local w = slotWeights((FC.GetWeights()), slot, equipLoc)
+
+  -- what it would replace
+  local cmp, curStats, curScore, curLinks = {}, {}, 0, {}
+  local function addWorn(s)
+    local l = wornLink(s)
+    if l then
+      table.insert(curLinks, l)
+      local st = statsOf(l)
+      for k, v in pairs(st) do curStats[k] = (curStats[k] or 0) + v end
+    end
+  end
+  if slot == 11 or slot == 13 then
+    local a, b = slot, slot + 1
+    local wa = slotWeights(w, a)
+    local sa = wornLink(a) and score((statsOf(wornLink(a))), wa) or 0
+    local sb = wornLink(b) and score((statsOf(wornLink(b))), wa) or 0
+    if not wornLink(a) then cmp = { a } elseif not wornLink(b) then cmp = { b } elseif sb < sa then cmp = { b } else cmp = { a } end
+  elseif equipLoc == "INVTYPE_2HWEAPON" then
+    cmp = { 16 }
+    if wornLoc(16) ~= "INVTYPE_2HWEAPON" and wornLink(17) then cmp = { 16, 17 }; r.replacesBoth = true end
+  elseif slot == 17 then
+    if wornLoc(16) == "INVTYPE_2HWEAPON" then
+      r.status = "sidegrade"; r.reason = "You use a two-handed weapon, so an off-hand only helps if you switch to a one-hander."
+      return r
+    end
+    cmp = { 17 }
+  elseif equipLoc == "INVTYPE_WEAPON" and DUAL_WIELD[className()] and isWeaponLoc(wornLoc(17)) then
+    local s16 = score((statsOf(wornLink(16))), slotWeights(w, 16))
+    local s17 = score((statsOf(wornLink(17))), slotWeights(w, 17))
+    cmp = { (s17 < s16) and 17 or 16 }
+  else
+    cmp = { slot }
+    if slot == 16 and wornLoc(16) == "INVTYPE_2HWEAPON" and equipLoc ~= "INVTYPE_2HWEAPON" then
+      r.needsOffhand = true
+    end
+  end
+  for _, s in ipairs(cmp) do addWorn(s) end
+  r.cmpSlot = cmp[1]
+  r.curLink = curLinks[1]
+  r.curLinks = curLinks
+  r.curStats = curStats
+
+  local ww = slotWeights((FC.GetWeights()), r.cmpSlot, equipLoc)
+  local room = hitRoom(ww, curStats.hit)
+  r.score, r.hitCapped = scoreUseful(stats, ww, room)
+  r.curScore = scoreUseful(curStats, ww, room)
+  if #curLinks == 0 then
+    r.gain = 100
+  else
+    r.gain = (r.score - r.curScore) / math.max(r.curScore, 1) * 100
+  end
+  if r.score <= 0 and #curLinks == 0 then
+    r.status = "sidegrade"; r.reason = "None of its stats matter for your spec."
+  elseif r.needsOffhand then
+    r.status = (r.gain >= 8) and "sidegrade" or "worse"
+    r.reason = "You wear a two-hander; this needs an off-hand too, so compare it yourself."
+  elseif r.gain >= 8 then r.status = "upgrade"
+  elseif r.gain > -8 then r.status = "sidegrade"
+  else r.status = "worse" end
+  return r
+end
+
+local function pct(g) return string.format("%+.0f%%", g) end
+
+-- One short line for tooltips and chat. color = true adds colour codes.
+function FC.ItemVerdict(r)
+  if not r then return nil end
+  local s = r.status
+  local slotName = ({ [16] = "weapon", [17] = "off-hand", [18] = "ranged slot", [1] = "head", [2] = "neck", [3] = "shoulders",
+    [5] = "chest", [6] = "waist", [7] = "legs", [8] = "feet", [9] = "wrists", [10] = "hands", [11] = "ring", [12] = "ring",
+    [13] = "trinket", [14] = "trinket", [15] = "back" })[r.cmpSlot or r.slot or 0] or "slot"
+  if s == "upgrade" then
+    local t = (r.curLink and (pct(r.gain) .. " upgrade for your " .. slotName) or ("fills your empty " .. slotName))
+    if r.replacesBoth then t = t .. " (replaces both weapons)" end
+    if r.later then t = t .. ", at level " .. r.minLevel end
+    return "|cff40ff40Upgrade:|r " .. t, "upgrade"
+  elseif s == "sidegrade" then
+    return "|cffffd100About the same|r " .. (r.reason and ("- " .. r.reason) or ("as your " .. slotName .. " (" .. pct(r.gain or 0) .. ")")), "sidegrade"
+  elseif s == "worse" then
+    return "|cff9aa0a6Not an upgrade:|r " .. string.format("%.0f%% worse than your %s", -(r.gain or 0), slotName), "worse"
+  elseif s == "cantwear" then
+    return "|cffff6060Can't use:|r " .. (r.reason or ""), "cantwear"
+  elseif s == "unknown" or s == "special" then
+    return "|cff9aa0a6Can't score:|r " .. (r.reason or ""), s
+  end
+end
+
 -- ------------------------------------------------------------ reports
 local function statLine(stats)
   local parts = {}
@@ -342,6 +533,7 @@ function FC.SetWeight(stat, value)
   if not v then FC.Print("Usage: /fc weight <stat> <number>") return end
   ForeverCoachDB.weights[base] = ForeverCoachDB.weights[base] or {}
   ForeverCoachDB.weights[base][stat] = v
+  if FC.GearCacheReset then FC.GearCacheReset() end
   FC.Print("Weight for " .. STAT_NAMES[stat] .. " set to " .. v .. " (" .. base .. ").")
 end
 
@@ -377,6 +569,33 @@ local function rating(gain)
   return "Small upgrade"
 end
 
+-- Slots to keep an eye on: empty ones first, then the lowest item level for your level.
+local CHECK_SLOTS = { 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18 }
+function FC.WeakestSlots(n)
+  local out = {}
+  local c = className()
+  local twoHand = (function() local l = GetInventoryItemLink("player", 16); if not l then return false end
+    local _, _, _, _, _, loc = itemInfo(l); return loc == "INVTYPE_2HWEAPON" end)()
+  for _, slot in ipairs(CHECK_SLOTS) do
+    local skip = (slot == 17 and twoHand) or (slot == 18 and not (c == "HUNTER" or c == "PRIEST" or c == "MAGE" or c == "WARLOCK"))
+    if not skip then
+      local link = GetInventoryItemLink("player", slot)
+      local name = SLOT_NAMES[slot] or "Slot"
+      if slot == 17 then name = "Off-hand" elseif slot == 18 then name = "Ranged" end
+      if not link then
+        table.insert(out, { slot = slot, name = name, ilvl = -1, text = name .. " (empty)" })
+      else
+        local _, _, ilvl = itemInfo(link)
+        if ilvl then table.insert(out, { slot = slot, name = name, ilvl = ilvl, link = link, text = name .. " (item level " .. ilvl .. ")" }) end
+      end
+    end
+  end
+  table.sort(out, function(a, b) return a.ilvl < b.ilvl end)
+  local res = {}
+  for i = 1, math.min(n or 3, #out) do res[i] = out[i] end
+  return res
+end
+
 function FC.ShowGear()
   if safeInCombat() then FC.Print("Gear scanning only runs out of combat.") return end
   local w, base = FC.GetWeights()
@@ -399,50 +618,28 @@ function FC.ShowGear()
   for i = 1, math.min(6, #tl) do parts[i] = (STAT_NAMES[tl[i][1]] or tl[i][1]) .. " " .. tl[i][3] end
   FC.Print("Your gear (" .. base .. "):")
   if #parts > 0 then FC.Print("- Main stats: " .. table.concat(parts, ", ")) end
+  local hit = currentHit()
+  local room = hitRoom(w, 0)
+  if hit and room ~= nil then
+    if hit >= PHYS_HIT_CAP then
+      FC.Print("- Hit: " .. hit .. "% - you're at the " .. PHYS_HIT_CAP .. "% cap, so more Hit is worth nothing to you now. Items are scored that way.")
+    elseif hit > 0 then
+      FC.Print("- Hit: " .. hit .. "% of the " .. PHYS_HIT_CAP .. "% cap. Hit past the cap isn't counted in scores.")
+    end
+  end
   if unknownEquipped > 0 then FC.Print("- " .. unknownEquipped .. " worn item(s) have undiscovered stats, so these totals are partial.") end
 
-  -- Upgrades from bags
+  -- Bags
   local bags, loading = FC.ScanBags()
-  local tierNeeded = bestArmorTier()
-  local lvl = UnitLevel("player")
-  local ups, unknown, later = {}, {}, {}
+  local ups, unknown, later, sell, side = {}, {}, {}, {}, {}
   for _, it in ipairs(bags) do
-    local slot = it.slot
-    if slot then
-      local armorOk = true
-      if ARMOR_SLOTS[slot] then
-        local t = TIER[it.subType or ""]
-        if t and t ~= tierNeeded then armorOk = false end
-      end
-      if not armorOk then
-        -- wrong armor type for your class: skip silently
-      elseif slot == 16 and twoHandMismatch(it) then
-        -- one-hand vs two-hand: not a like-for-like swap, so not compared
-      elseif it.minLevel > lvl then
-        table.insert(later, it)
-      elseif not it.known then
-        table.insert(unknown, it)
-      else
-        local candScore = score(it.stats, w)
-        local cmpSlot = slot
-        local curScore, curKnown, curLink
-        if slot == 11 then
-          local a, ak, al = equippedScore(11, w); local b2, bk, bl = equippedScore(12, w)
-          if b2 < a then cmpSlot = 12; curScore, curKnown, curLink = b2, bk, bl
-          else curScore, curKnown, curLink = a, ak, al end
-          curKnown = ak and bk
-        else
-          curScore, curKnown, curLink = equippedScore(slot, w)
-        end
-        if curKnown ~= false or curScore == 0 then
-          local gain = (candScore - curScore) / math.max(curScore, 1) * 100
-          if candScore > curScore and gain >= 8 then
-            local oldStats = curLink and itemStats(curLink) or {}
-            table.insert(ups, { it = it, gain = gain, slot = slot, curLink = curLink, oldStats = oldStats,
-              check = (slot == 16 and not weaponAllowed(it.subType)) })
-          end
-        end
-      end
+    local ok, r = pcall(FC.EvaluateItem, it.link)
+    if ok and r then
+      if r.status == "upgrade" then
+        if r.later then table.insert(later, r) else table.insert(ups, r) end
+      elseif r.status == "unknown" then table.insert(unknown, r)
+      elseif (r.status == "worse" or r.status == "cantwear") and r.quality <= 2 then table.insert(sell, r)
+      elseif r.status == "sidegrade" and r.reason then table.insert(side, r) end
     end
   end
   table.sort(ups, function(a, b) return a.gain > b.gain end)
@@ -453,25 +650,50 @@ function FC.ShowGear()
     FC.Print("Upgrades (" .. #ups .. "):")
     for i = 1, math.min(8, #ups) do
       local u = ups[i]
-      local slotName = SLOT_NAMES[u.slot] or "Item"
-      local head = string.format("- %s: %s  (%s)", slotName, u.it.link, rating(u.gain))
+      local slotName = SLOT_NAMES[u.cmpSlot] or "Item"
+      if u.cmpSlot == 17 then slotName = "Off-hand" elseif u.cmpSlot == 18 then slotName = "Ranged" elseif u.cmpSlot == 13 or u.cmpSlot == 14 then slotName = "Trinket" end
+      local head = string.format("- %s: %s  (%s)", slotName, u.link, rating(u.gain))
       if u.check then head = head .. "  |cffffa633check your class can use this weapon type|r" end
       FC.Print(head)
-      if u.curLink then
+      if u.replacesBoth then
+        FC.Print("    replaces both " .. u.curLinks[1] .. " and " .. (u.curLinks[2] or "your off-hand"))
+      elseif u.curLink then
         FC.Print("    replaces " .. u.curLink)
       else
         FC.Print("    fills your empty " .. slotName .. " slot")
       end
-      local d = diffLine(u.it.stats, u.oldStats, w)
+      local d = diffLine(u.stats, u.curStats or {}, w)
       if d ~= "" then FC.Print("    " .. d) end
+      local notes = {}
+      if u.hitCapped then table.insert(notes, "some of its Hit is past your cap and isn't counted") end
+      if u.lowerTier then table.insert(notes, "lighter armor type than you can wear, but still better") end
+      if #notes > 0 then FC.Print("    |cff9aa0a6" .. table.concat(notes, "; ") .. "|r") end
     end
     if #ups > 8 then FC.Print("- ...and " .. (#ups - 8) .. " smaller upgrades.") end
   end
   if #later > 0 then
-    FC.Print("Save for later (level too low):")
+    FC.Print("Save for later (upgrades once you reach the level):")
     for i = 1, math.min(4, #later) do
-      FC.Print(string.format("- %s  (level %d)", later[i].link, later[i].minLevel))
+      FC.Print(string.format("- %s  (level %d, %s)", later[i].link, later[i].minLevel, pct(later[i].gain)))
     end
+  end
+  local weak = FC.WeakestSlots(3)
+  if #weak > 0 then
+    local t = {}
+    for i, s in ipairs(weak) do t[i] = s.text end
+    FC.Print("Weakest slots (look for upgrades here first):")
+    FC.Print("- " .. table.concat(t, ", "))
+  end
+  if #side > 0 then
+    FC.Print("Worth a look:")
+    for i = 1, math.min(3, #side) do FC.Print("- " .. side[i].link .. ": " .. side[i].reason) end
+  end
+  if #sell > 0 then
+    FC.Print("Probably safe to sell (" .. #sell .. "):")
+    FC.Print("- Worse than what you wear, or you can't use it. Keep anything you want for another spec, form or a friend.")
+    local names = {}
+    for i = 1, math.min(6, #sell) do names[i] = sell[i].link end
+    FC.Print("    " .. table.concat(names, " "))
   end
   if #unknown > 0 then
     FC.Print("Can't score yet (" .. #unknown .. "):")
@@ -479,7 +701,7 @@ function FC.ShowGear()
     for i = 1, math.min(5, #unknown) do FC.Print("    " .. unknown[i].link) end
   end
   if loading > 0 then FC.Print(loading .. " item(s) were still loading; open this tab again in a moment.") end
-  FC.Print("Weights are generic starting points. Type /fc weights to see them and /fc weight <stat> <value> to tune. Trinkets and off-hands are not scored. One-hand and two-hand weapons are not compared with each other.")
+  FC.Print("Weights are generic starting points. Type /fc weights to see them and /fc weight <stat> <value> to tune. Hover any item to see its score on the tooltip.")
 end
 
 -- /fc score <item link>: shows how an item was read and scored (to check the parsing).
@@ -506,6 +728,12 @@ function FC.ScoreItem(arg)
   for i, p in ipairs(parts) do txt[i] = string.format("%s (worth %.1f)", p[1], p[2]) end
   FC.Print("- Stats found: " .. table.concat(txt, ", "))
   FC.Print("- Total score: " .. string.format("%.1f", score(stats, w)))
+  local okv, r = pcall(FC.EvaluateItem, link)
+  if okv and r then
+    local v = FC.ItemVerdict(r)
+    if v then FC.Print("- Verdict: " .. v) end
+    if r.hitCapped then FC.Print("- Some of its Hit is past your hit cap, so it isn't counted.") end
+  end
   local slot = EQUIPLOC_SLOT[equipLoc or ""]
   if slot then
     local cur, ck, cl = equippedScore(slot, w)

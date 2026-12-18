@@ -267,27 +267,31 @@ end
 local cbHints = checkbox(0, "Live hints during fights", "Short on-screen prompts like \"Rake is ready\".",
   function() return FC.opts.hints end,
   function(v) FC.opts.hints = v; ForeverCoachDB.hints = v end)
-local cbMini = checkbox(-42, "Show minimap button", "Left-click opens this window. Right-click toggles hints.",
+local cbMini = checkbox(-38, "Show minimap button", "Left-click opens this window. Right-click toggles hints.",
   function() return not ForeverCoachDB.hideMinimap end,
   function(v) ForeverCoachDB.hideMinimap = not v; if FC.ApplyMinimapVisibility then FC.ApplyMinimapVisibility() end end)
 
-local cbFloat = checkbox(-84, "Show an on-screen button", "A draggable button anywhere on screen. Use it if you can't see the minimap one.",
+local cbFloat = checkbox(-76, "Show an on-screen button", "A draggable button anywhere on screen. Use it if you can't see the minimap one.",
   function() return ForeverCoachDB.showFloat == true end,
   function(v) ForeverCoachDB.showFloat = v; if FC.ApplyFloatVisibility then FC.ApplyFloatVisibility() end end)
-local cbLog = checkbox(-126, "Open the combat log when a fight starts", "Shows what you cast, hit and take as it happens. Also /fc log.",
+local cbLog = checkbox(-114, "Open the combat log when a fight starts", "Shows what you cast, hit and take as it happens. Also /fc log.",
   function() return ForeverCoachDB.logAuto == true end,
   function(v) ForeverCoachDB.logAuto = v end)
 
-local cbAgent = checkbox(-168, "Coach speaks up on its own", "After deaths, level-ups, new upgrades, low durability. Never in combat.",
+local cbAgent = checkbox(-152, "Coach speaks up on its own", "After deaths, level-ups, new upgrades, low durability. Never in combat.",
   function() return not FC.AgentSpeaks or FC.AgentSpeaks() end,
   function(v) if FC.AgentSetSpeak then FC.AgentSetSpeak(v) end end)
 
+local cbTip = checkbox(-190, "Gear score on item tooltips", "Hover any item to see if it's an upgrade for you.",
+  function() return ForeverCoachDB.tipScore ~= false end,
+  function(v) ForeverCoachDB.tipScore = v end)
+
 local resetBtn = flatButton(settings, 200, 28, "Reset minimap button position")
-resetBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -214)
+resetBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -232)
 resetBtn:SetScript("OnClick", function() if FC.MinimapReset then FC.MinimapReset() end end)
 
 local clearBtn = flatButton(settings, 200, 28, "Clear learned data")
-clearBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 210, -214)
+clearBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 210, -232)
 clearBtn:SetScript("OnClick", function(self)
   if GetTime() - clearArmed < 5 then
     ForeverCoachDB.baselines = {}; ForeverCoachDB.export = {}; ForeverCoachDB.exportBaselines = {}
@@ -303,7 +307,7 @@ clearBtn:SetScript("OnClick", function(self)
 end)
 
 local info = settings:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-info:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -252)
+info:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -268)
 info:SetWidth(440); info:SetJustifyH("LEFT")
 info:SetTextColor(0.6, 0.65, 0.7)
 info:SetText("Drag the title bar to move the window.\n"
@@ -362,7 +366,7 @@ function FC.UI.Refresh()
   if current == "Settings" then
     blurb:SetText("Options")
     view:Hide(); track:Hide(); askBar:Hide(); settings:Show()
-    cbHints.refresh(); cbMini.refresh(); cbFloat.refresh(); cbLog.refresh(); cbAgent.refresh()
+    cbHints.refresh(); cbMini.refresh(); cbFloat.refresh(); cbLog.refresh(); cbAgent.refresh(); cbTip.refresh()
     clearBtn:SetLabel("Clear learned data")
     return
   end

@@ -162,3 +162,17 @@ The agent can't press buttons or play for you. The game blocks addons from casti
   - "which spec is best for a warlock"
   - It also understands short names like bm, mm, sv, ret, prot, disc, ele, enh, resto, aff, demo, destro, sub and boomkin. If a name fits two classes (for example "holy"), it asks which one.
 - Consumable and profession advice is now available for every class.
+
+## 0.11.0: smarter gear advice
+- **Item tooltips** get a ForeverCoach line when you hover any gear: Upgrade +X% for your slot, About the same, Not an upgrade, Can't use, or Can't score (hidden stats). Turn it off in Settings.
+- **Loot rolls**: the coach tells you Need or Greed for each roll.
+- **Quest rewards**: when you hand in a quest with a choice, the coach says which reward to take. If none are upgrades, it names the one that sells for the most.
+- **Smarter scoring**:
+  - Hit cap aware: Hit past the 8% cap isn't counted for melee and ranged (except when dual wielding).
+  - A two-hander is compared with your main hand and off-hand combined.
+  - Dual wielders compare a new one-hander with their weaker weapon.
+  - Off-hands, shields, held items, ranged weapons, wands and trinkets are now scored. Ranged weapon DPS matters most for Hunters, and wands matter while leveling casters.
+  - Lighter armor than you can wear is still suggested if it's clearly better. Heavier armor than you can wear is marked "Can't use".
+- **Gear tab** additions: your hit vs the cap, your weakest slots, items worth a look, and items that are probably safe to sell.
+- **Ask the coach**: "what can I sell", "what should I upgrade first", "need or greed", "which quest reward". Shift-click an item and ask "is this good?" to get a verdict.
+- It never rolls, picks or equips for you. It only gives advice.

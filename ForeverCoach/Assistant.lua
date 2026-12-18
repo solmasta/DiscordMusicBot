@@ -477,6 +477,39 @@ function A.item(text)
   return trim(lines, 8)
 end
 
+function A.sell()
+  local lines = capture(FC.ShowGear)
+  local out = section(lines, "Probably safe to sell")
+  if #out == 0 then return { "Nothing in your bags looks safe to sell: every piece of gear is either an upgrade, about the same, or has hidden stats." } end
+  return trim(out, 4)
+end
+
+function A.weakest()
+  local w = FC.WeakestSlots and FC.WeakestSlots(4) or {}
+  if #w == 0 then return { "I couldn't read your gear right now. Try again out of combat." } end
+  local t = {}
+  for i, s in ipairs(w) do t[i] = s.text end
+  local out = { "Your weakest slots (look for upgrades here first): " .. table.concat(t, ", ") .. "." }
+  local up = section(capture(FC.ShowGear), "Upgrades")
+  if up[1] and not string.find(up[1], "Nothing", 1, true) then table.insert(out, "You already have upgrades in your bags: open the Gear tab.") end
+  table.insert(out, "Quest rewards and dungeon drops for those slots will help the most.")
+  return out
+end
+
+function A.roll()
+  local r = FC.lastRoll
+  if not r then return { "When a loot roll appears, I'll tell you whether to Need or Greed.",
+    "You can also shift-click any item into this box and ask \"is this good?\"" } end
+  return { "Last loot roll: " .. r.link .. ": " .. (FC.ItemVerdict(r) or "no verdict") }
+end
+
+function A.quest()
+  local q = FC.lastQuest
+  if not q then return { "When you hand in a quest with a choice of rewards, I'll tell you which one to pick." } end
+  if q.best then return { "Pick " .. q.best.link .. ": " .. (FC.ItemVerdict(q.best) or "") } end
+  return { "None of the last quest's rewards were upgrades" .. (q.priciest and ("; " .. q.priciest .. " sold for the most.") or ".") }
+end
+
 function A.addon()
   return { "Coach tab: what to do and answers to your questions. Gear: upgrades in your bags. Build: talents and gear problems.",
     "Combat log: /fc log or Alt-click the minimap button. Live hints: right-click the minimap button to turn them on or off.",
@@ -485,7 +518,7 @@ end
 
 local HELP = {
   "I didn't catch that. I can answer questions about: why you died, your damage, what to press, cooldowns, buffs,",
-  "gear, enchants, repairs, talents (or a talent by name), stats (or a stat by name), mana/rage/energy,",
+  "gear, what to sell, your weakest slots, need or greed, quest rewards, enchants, repairs, talents (or a talent by name), stats (or a stat by name), mana/rage/energy,",
   "leveling, race, professions, consumables, AoE, threat, your pet, your progress, or any spell you name.",
   "Tip: shift-click an item into the box and ask \"is this good?\"",
 }
@@ -527,6 +560,10 @@ local TOPICS = {
   { "enchant", 4, { "enchant" } },
   { "durability", 4, { "repair", "durability", "broken" } },
   { "empty", 2, { "empty slot", "missing gear", "empty" } },
+  { "sell", 4, { "sell", "vendor", "junk", "get rid", "throw away", "delete", "bag space", "trash" } },
+  { "weakest", 4, { "upgrade first", "weakest", "worst slot", "worst item", "which slot", "what slot", "where should i upgrade", "what should i upgrade" } },
+  { "roll", 4, { "need or greed", "need on", "should i need", "should i roll", "greed", "loot roll", "roll on" } },
+  { "quest", 4, { "quest reward", "which reward", "what reward", "reward should", "pick reward" } },
   { "talents", 3, { "talent", "build", "respec", "spec into", "points", "tree" } },
   { "gear", 2, { "gear", "upgrade", "item", "equip", "loot", "weapon", "ring", "bag", "inventory", "wear" } },
   { "stats", 2, { "stat", "weight", "hit cap", "priority" } },
@@ -549,7 +586,7 @@ local RUN = {
   death = A.death, lastfight = A.lastfight, progress = A.progress, idle = A.idle, cooldowns = A.cooldowns,
   buffs = A.buffs, dots = A.dots, aoe = A.aoe, threat = A.threat, healing = A.healing,
   enchant = function() return A.repairs("enchant") end, durability = function() return A.repairs("durability") end,
-  empty = function() return A.repairs("empty") end, talents = A.talents, gear = A.gear, stats = A.stats,
+  empty = function() return A.repairs("empty") end, talents = A.talents, gear = A.gear, sell = A.sell, weakest = A.weakest, roll = A.roll, quest = A.quest, stats = A.stats,
   leveling = A.leveling, resource = A.resource, rotation = A.rotation, dps = A.dps, role = A.role,
   race = function() return A.extra("race") end, profession = function() return A.extra("profession") end,
   consumable = function() return A.extra("consumable") end, pet = A.pet, form = A.form, overview = A.overview, addon = A.addon,
