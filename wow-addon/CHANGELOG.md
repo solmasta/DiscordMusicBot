@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.67-beta
+- Fixed: routes told you to pick up quests that aren't offered yet, e.g. "Accept The Atal'ai Exile" from Fel'zerul while he only offers Pool of Tears. The quest data now knows which quests must be turned in first (for about 2,200 quests). The route skips those for now with a note in chat, and puts them back as soon as they unlock: as your next step if you're standing at the quest giver. Zone suggestions leave them out too. Quests that share a name (part 1 and part 2) are handled.
+
 ## 0.9.66-beta
 - Fixed: the guide kept falling back to "How it works / Choose where to quest", with the arrow on an old "Map pin", when you finished an objective. The game repeats "map pin changed" and "tracked quest changed" for many reasons (finishing objectives, other addons, loading screens), and QUESTright took each one as a new destination and dropped your route. Now only a pin you newly place is followed, a change of tracked quest never replaces a running route, and when you do place a pin your route waits: the guide says "Heading to your map pin. Your route is waiting." with a Back to my route button. Arriving at the pin, or removing it, puts you back on your route.
 

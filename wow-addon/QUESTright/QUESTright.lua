@@ -1460,8 +1460,9 @@ do
         local pm, ppos = playerWorldPos()
         local me = pm and { map = pm, x = ppos.x, y = ppos.y }
         local out = {}
-        for _, r in pairs(D) do
-            if r[2] >= lo and r[2] <= hi and (r[4] == "" or r[4] == fac) and r[7] ~= "" then
+        for qid, r in pairs(D) do
+            if r[2] >= lo and r[2] <= hi and (r[4] == "" or r[4] == fac) and r[7] ~= ""
+                and not (FQ_LockedById and FQ_LockedById(qid)) then
                 local inArea = {}
                 for _, pt in ipairs(parse(r[7])) do
                     local mn = uiMapName(pt.map)
@@ -2512,7 +2513,17 @@ local function stepDone(step)
     if step.entrance then return FQ_InArea() end
     if not step.key then return false end
     local inLog, complete = questState(step.key)
-    if step.stage == 1 then return inLog
+    if step.stage == 1 then
+        if inLog then return true end
+        -- not offered yet (needs an earlier quest turned in): skip it for now
+        if step == active and FQ_QuestLocked then
+            local need = FQ_QuestLocked(step.key)
+            if need then
+                if FQ_RememberLocked then FQ_RememberLocked(step, need) end
+                return true
+            end
+        end
+        return false
     elseif step.stage == 2 then return complete or not inLog
     else return not inLog end
 end
@@ -2520,6 +2531,7 @@ end
 function FQ_CheckProgress()
     if not db then return end
     if FQ_TeamMirroring and FQ_TeamMirroring() then return end   -- the leader moves the steps
+    if FQ_RestoreUnlocked then FQ_RestoreUnlocked() end
     local guard = 0
     while routeIndex > 0 and active and guard < 20 and stepDone(active) do
         guard = guard + 1
@@ -6071,6 +6083,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
     elseif event == "QUEST_TURNED_IN" then
         local r = QUESTRIGHT_DATA and QUESTRIGHT_DATA[arg1]
         if r and r[1] then db.done[r[1]] = true end
+        if type(arg1) == "number" then db.doneIds = db.doneIds or {}; db.doneIds[arg1] = true end
     elseif event == "PLAYER_ENTERING_WORLD" then
         scanLog(false)
         if QueryQuestsCompleted then pcall(QueryQuestsCompleted) end   -- older clients answer with an event
@@ -6454,7 +6467,7 @@ local function questRow(title)
     for _, id in ipairs(idsForName(title) or {}) do
         local r = D[id]
         if r[4] == "" or r[4] == fac then
-            if not best or (r[10] and not best[10]) then best, bestId = r, id end
+            if not best or ((r[10] or "") ~= "" and (best[10] or "") == "") then best, bestId = r, id end
         end
     end
     return best, bestId
@@ -6465,7 +6478,7 @@ function FQ_ObjectiveGroups(title)
     local c = groupCache[title]
     if c == nil then
         local r = questRow(title)
-        c = r and r[10] and parseGroups(r[10]) or false
+        c = r and r[10] and r[10] ~= "" and parseGroups(r[10]) or false
         groupCache[title] = c
     end
     return c or nil
@@ -6513,6 +6526,88 @@ function FQ_ObjectiveTarget(step)
     if st.cur and curD and not st.visited[spotKey(st.cur)] and bestD > curD * 0.75 then return st.cur end
     st.cur = { map = best.map, x = best.x, y = best.y, title = bestG.name, spots = #bestG.pts, objective = bestG.name }
     return st.cur
+end
+
+---------------------------------------------------------------------------
+-- Quest prerequisites: a quest that needs an earlier one turned in isn't offered yet. Routes
+-- skip it for now and put it back as soon as it unlocks.
+---------------------------------------------------------------------------
+local function turnedIn(id)
+    if db.doneIds and db.doneIds[id] then return true end
+    local r = D and D[id]
+    if r and db.done and db.done[r[1]] then return true end
+    local flagged = (C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted) or IsQuestFlaggedCompleted
+    if flagged then local ok, v = pcall(flagged, id); if ok and v then return true end end
+    return false
+end
+-- nil when the quest can be picked up, else the name of a quest still to turn in first
+function FQ_LockedById(id)
+    local r = D and D[id]
+    local pre = r and r[11]
+    if not pre or pre == "" or not db then return nil end
+    local anyS, allS = pre:match("^([^;]*);?(.*)$")
+    local missing
+    if anyS and anyS ~= "" then
+        local okAny = false
+        for x in anyS:gmatch("%d+") do
+            local i = tonumber(x)
+            if turnedIn(i) then okAny = true break end
+            missing = missing or (D[i] and D[i][1])
+        end
+        if okAny then missing = nil elseif missing then return missing end
+    end
+    for x in (allS or ""):gmatch("%d+") do
+        local i = tonumber(x)
+        if not turnedIn(i) then return (D[i] and D[i][1]) or ("quest " .. i) end
+    end
+    return nil
+end
+function FQ_QuestLocked(title)
+    if not title or FQ_QuestState(title) then return nil end   -- in your log: clearly offered
+    -- several quests can share a name (part 1 and part 2): it's locked only if every
+    -- one you haven't turned in yet is locked
+    local need
+    for _, id in ipairs(idsForName(title) or {}) do
+        if not turnedIn(id) then
+            local n = FQ_LockedById(id)
+            if not n then return nil end
+            need = need or n
+        end
+    end
+    return need
+end
+-- remember a skipped pickup on the route itself (so it goes away with the route)
+function FQ_RememberLocked(step, need)
+    local r = db.route
+    if not r then return end
+    r.locked = r.locked or {}
+    for _, e in ipairs(r.locked) do if e.key == step.key then return end end
+    r.locked[#r.locked + 1] = { map = step.map, x = step.x, y = step.y, key = step.key, stage = 1, title = step.title, need = need }
+    say(string.format("Skipped '%s' for now: it's offered after you turn in '%s'. I'll put it back in your route then.", step.key, need))
+end
+function FQ_RestoreUnlocked()
+    local r = db and db.route
+    local lk = r and r.locked
+    if not lk or #lk == 0 or routeIndex < 1 then return end
+    for i = #lk, 1, -1 do
+        local st = lk[i]
+        if not FQ_QuestLocked(st.key) then
+            table.remove(lk, i)
+            if not FQ_QuestState(st.key) and not db.done[st.key] then
+                local step = { map = st.map, x = st.x, y = st.y, key = st.key, stage = 1, title = st.title }
+                local yards = FQ_Yards(step)
+                if yards and yards < 250 then
+                    -- right here (often the NPC you just turned in to): do it next
+                    table.insert(r, routeIndex, step)
+                    routeIndex = routeIndex - 1
+                    nextInRoute()
+                else
+                    table.insert(r, routeIndex + 1, step)
+                end
+                say("'" .. st.key .. "' is offered now: added to your route.")
+            end
+        end
+    end
 end
 
 ---------------------------------------------------------------------------
