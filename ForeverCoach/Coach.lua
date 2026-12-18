@@ -197,9 +197,33 @@ function FC.CoachPage()
   -- AI advice from the optional companion, if present
   local a = ForeverCoachAdvice
   if a and a.tips and #a.tips > 0 then
-    FC.Print("AI coach notes" .. ((a.generated and a.generated ~= "") and (" (" .. a.generated .. ")") or "") .. ":")
+    local age = ""
+    if a.generatedAt and a.generatedAt > 0 then
+      local secs = time() - a.generatedAt
+      local since = 0
+      for _, js in ipairs((ForeverCoachDB and ForeverCoachDB.export) or {}) do
+        local id = tonumber(string.match(js, '"id":(%d+)'))
+        if id and id > a.generatedAt then since = since + 1 end
+      end
+      local when = secs < 3600 and "less than an hour ago" or (secs < 86400 and (math.floor(secs / 3600) .. " hours ago") or (math.floor(secs / 86400) .. " days ago"))
+      age = " (written " .. when .. (since > 0 and (", " .. since .. " fight(s) since") or "") .. ")"
+    end
+    FC.Print("AI coach notes" .. age .. ":")
     if a.focus and a.focus ~= "" then FC.Print("Main focus: " .. a.focus) end
     for i = 1, #a.tips do FC.Print(i .. ". " .. a.tips[i]) end
+  end
+
+  -- Questions you asked the AI coach
+  local qs = ForeverCoachDB and ForeverCoachDB.questions
+  if qs and #qs > 0 then
+    FC.Print("Your questions to the AI coach:")
+    local ans = {}
+    for _, x in ipairs((a and a.answers) or {}) do ans[x.id] = x.a end
+    for i = #qs, 1, -1 do
+      FC.Print("- You asked: " .. qs[i].q)
+      if ans[qs[i].id] then FC.Print("    Answer: " .. ans[qs[i].id])
+      else FC.Print("    Waiting for an answer. Run the companion app, then /reload.") end
+    end
   end
 
   local g = FC.GetGuide and FC.GetGuide()

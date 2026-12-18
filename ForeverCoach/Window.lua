@@ -254,7 +254,7 @@ info:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -254)
 info:SetWidth(440); info:SetJustifyH("LEFT")
 info:SetTextColor(0.6, 0.65, 0.7)
 info:SetText("Drag the title bar to move the window. Escape does not close it; use the x or the minimap button.\n\n"
-  .. "Chat commands: /fc advice, /fc gear, /fc build, /fc weights, /fc weight <stat> <n>, /fc stats, /fc log, /fc minimap, /fc hints on|off")
+  .. "Chat commands: /fc advice, /fc gear, /fc build, /fc weights, /fc weight <stat> <n>, /fc stats, /fc log, /fc ask <question>, /fc minimap, /fc hints on|off")
 
 -- ------------------------------------------------------------ pages
 local function pageText(name)

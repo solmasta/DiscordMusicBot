@@ -84,6 +84,17 @@ function FC.ScanCharacter()
     table.insert(spells, string.format('{"n":"%s","r":"%s"}', q(name), q(info.rank)))
   end
 
+  -- What the built-in guide says for this spec (so the AI builds on it instead of contradicting it)
+  local guideJson = "null"
+  pcall(function()
+    local g = FC.GetGuide and FC.GetGuide()
+    if g and g.tips then
+      local gt = {}
+      for _, t in ipairs(g.tips) do table.insert(gt, '"' .. q(t) .. '"') end
+      guideJson = string.format('{"src":"%s","tips":[%s]}', q(g.src or ""), table.concat(gt, ","))
+    end
+  end)
+
   local _, class = UnitClass("player")
   local ap = 0
   if UnitAttackPower then
@@ -92,12 +103,12 @@ function FC.ScanCharacter()
   end
   local _, armor = UnitArmor("player")
   local json = string.format(
-    '{"class":"%s","race":"%s","level":%d,"hp":%d,"str":%d,"agi":%d,"sta":%d,"int":%d,"spi":%d,"ap":%d,"armor":%d,"free_points":%d,"trees":[%s],"talents":[%s],"spells":[%s],"items":[%s],"weights":%s,"bags":[%s]}',
+    '{"class":"%s","race":"%s","level":%d,"hp":%d,"str":%d,"agi":%d,"sta":%d,"int":%d,"spi":%d,"ap":%d,"armor":%d,"free_points":%d,"trees":[%s],"talents":[%s],"spells":[%s],"items":[%s],"weights":%s,"bags":[%s],"guide":%s}',
     class or "?", q(UnitRace("player")), level, UnitHealthMax("player"),
     (UnitStat("player", 1)), (UnitStat("player", 2)), (UnitStat("player", 3)),
     (UnitStat("player", 4)), (UnitStat("player", 5)), ap, armor or 0, free,
     table.concat(trees, ","), table.concat(talents, ","), table.concat(spells, ","), table.concat(items, ","),
-    (FC.WeightsJson and FC.WeightsJson() or "{}"), (FC.BagJson and FC.BagJson() or ""))
+    (FC.WeightsJson and FC.WeightsJson() or "{}"), (FC.BagJson and FC.BagJson() or ""), guideJson)
   ForeverCoachDB = ForeverCoachDB or {}
   ForeverCoachDB.exportCharacter = { json }
   FC.Char.issues = issues

@@ -208,7 +208,7 @@ function FC.StartFight()
   FC.fight = {
     start = now(), stamp = time(),
     dmg = 0, heal = 0, taken = 0, deaths = 0,
-    idle = 0, spells = {},
+    idle = 0, spells = {}, takenBy = {}, hints = 0,
   }
   FC.lastCast = {}
   FC.lastActivity = now()
@@ -293,9 +293,11 @@ local function onCombatLogRaw()
     local srcName = nm(ev(5))
     if sub == "SWING_DAMAGE" then
       f.taken = f.taken + num(a12)
+      f.takenBy[srcName] = (f.takenBy[srcName] or 0) + num(a12)
       FC.Log("taken", srcName .. " hits you for " .. amt(a12) .. (clean(ev(18)) and " (crit)" or ""))
     elseif sub == "SPELL_DAMAGE" or sub == "RANGE_DAMAGE" or sub == "SPELL_PERIODIC_DAMAGE" then
       f.taken = f.taken + num(a15)
+      f.takenBy[srcName .. ": " .. (a13 or "?")] = (f.takenBy[srcName .. ": " .. (a13 or "?")] or 0) + num(a15)
       FC.Log("taken", srcName .. " hits you with " .. (a13 or "?") .. " for " .. amt(a15) .. (clean(ev(21)) and " (crit)" or ""))
     elseif sub == "ENVIRONMENTAL_DAMAGE" then
       f.taken = f.taken + num(a13)
@@ -365,7 +367,11 @@ function FC.Summarize(f, dur)
   local s = {
     dur = dur, dps = f.dmg / dur, hps = f.heal / dur, dtps = f.taken / dur,
     idle = math.min(100, 100 * f.idle / dur), deaths = f.deaths, casts = casts, spells = {},
+    hints = f.hints or 0, takenBy = {},
   }
+  for who, dmg in pairs(f.takenBy or {}) do table.insert(s.takenBy, { who, dmg }) end
+  table.sort(s.takenBy, function(a, b) return a[2] > b[2] end)
+  while #s.takenBy > 5 do table.remove(s.takenBy) end
   for name, r in pairs(f.spells) do
     s.spells[name] = {
       c = r.c, d = r.d, h = r.h,
@@ -430,11 +436,14 @@ function FC.Export(key, s, stamp)
   for name, r in pairs(s.spells) do
     table.insert(parts, string.format('{"n":"%s","c":%d,"d":%d,"h":%d}', q(name), r.c, r.d, r.h))
   end
+  local tb = {}
+  for _, t in ipairs(s.takenBy or {}) do table.insert(tb, string.format('{"n":"%s","d":%d}', q(t[1]), math.floor(t[2]))) end
+  local takenParts = table.concat(tb, ",")
   local _, class = UnitClass("player")
   table.insert(db.export, string.format(
-    '{"id":%d,"class":"%s","spec":"%s","level":%d,"zone":"%s","dur":%.1f,"dps":%.1f,"hps":%.1f,"dtps":%.1f,"idle":%.1f,"deaths":%d,"spells":[%s]}',
+    '{"id":%d,"class":"%s","spec":"%s","level":%d,"zone":"%s","dur":%.1f,"dps":%.1f,"hps":%.1f,"dtps":%.1f,"idle":%.1f,"deaths":%d,"hints":%d,"takenBy":[%s],"spells":[%s]}',
     stamp, class or "?", q(FC.GetSpec()), UnitLevel("player"), q(GetRealZoneText and GetRealZoneText() or ""),
-    s.dur, s.dps, s.hps, s.dtps, s.idle, s.deaths, table.concat(parts, ",")))
+    s.dur, s.dps, s.hps, s.dtps, s.idle, s.deaths, s.hints or 0, takenParts, table.concat(parts, ",")))
   while #db.export > EXPORT_MAX do table.remove(db.export, 1) end
   db.exportBaselines = {}
   for k, b in pairs(db.baselines or {}) do
@@ -563,6 +572,38 @@ function FC.EndFight()
   if FC.UI and FC.UI.Refresh and FC.UI.IsShown and FC.UI.IsShown() then FC.UI.Refresh() end
 end
 
+-- ------------------------------------------------------------ questions for the AI coach
+-- /fc ask <question> saves a question; the optional companion answers it into Advice.lua.
+local MAX_Q = 5
+local function qjson(s) return (string.gsub(string.gsub(s or "", "\\", "/"), '"', "'")) end
+function FC.AskExport()
+  local db = ForeverCoachDB
+  db.exportQuestions = {}
+  for _, e in ipairs(db.questions or {}) do
+    table.insert(db.exportQuestions, string.format('{"id":%d,"q":"%s"}', e.id, qjson(e.q)))
+  end
+end
+function FC.Ask(text)
+  ForeverCoachDB = ForeverCoachDB or {}
+  local db = ForeverCoachDB
+  text = string.gsub(text or "", "^%s+", "")
+  text = string.gsub(text, "%s+$", "")
+  if text == "" then
+    FC.Print("Usage: /fc ask <your question>, for example /fc ask should I use Rip on adds?")
+    FC.Print("The AI coach answers when the optional companion app runs; then /reload and open the Coach tab.")
+    return
+  end
+  if string.len(text) > 300 then text = string.sub(text, 1, 300) end
+  db.questions = db.questions or {}
+  local id = time()
+  for _, e in ipairs(db.questions) do if e.id >= id then id = e.id + 1 end end
+  table.insert(db.questions, { id = id, q = text })
+  while #db.questions > MAX_Q do table.remove(db.questions, 1) end
+  FC.AskExport()
+  FC.Print("Question saved. Run the companion app, then /reload to see the answer on the Coach tab.")
+  if FC.UI and FC.UI.IsShown and FC.UI.IsShown() then FC.UI.Refresh() end
+end
+
 -- ------------------------------------------------------------ live hints
 -- prio: 1 = urgent (survival), 2 = keep-up (bleeds, stacks, buffs), 3 = ready / info.
 -- A less urgent hint never replaces a more urgent one that is still on screen.
@@ -572,6 +613,7 @@ function FC.Hint(key, msg, cooldown, prio, spell)
   local t = now()
   if FC.hintAt[key] and t - FC.hintAt[key] < (cooldown or 8) then return end
   FC.hintAt[key] = t
+  if FC.fight then FC.fight.hints = (FC.fight.hints or 0) + 1 end
   FC.Log("hint", "|cffffa633Coach: " .. msg .. "|r")
   local last = FC.hintLog[#FC.hintLog]
   if last and last.msg == msg then last.at = t else table.insert(FC.hintLog, { at = t, msg = msg }) end
@@ -713,11 +755,16 @@ SlashCmdList["FOREVERCOACH"] = function(msg)
   msg = string.lower(rawMsg)
   if msg == "" or msg == "ui" or msg == "window" then FC.UI.Toggle()
   elseif msg == "help" then
-    FC.Print("/fc (window) | advice | gear | build | weights | weight <stat> <n> | score <item> | log | button | stats | minimap | hints on|off | reset")
+    FC.Print("/fc (window) | advice | gear | build | weights | weight <stat> <n> | score <item> | ask <question> | log | button | stats | minimap | hints on|off | reset")
   elseif msg == "advice" then FC.ShowAdvice(true)
   elseif msg == "stats" then FC.Stats()
   elseif msg == "build" then FC.ShowBuild()
   elseif msg == "gear" then FC.ShowGear()
+  elseif msg == "ask" or string.sub(msg, 1, 4) == "ask " then
+    local rest = string.sub(rawMsg, 5)
+    if string.lower(string.gsub(rest, "%s", "")) == "clear" then
+      ForeverCoachDB.questions = {}; FC.AskExport(); FC.Print("Questions cleared.")
+    else FC.Ask(rest) end
   elseif msg == "log" then FC.LogToggle()
   elseif msg == "button" then
     ForeverCoachDB.showFloat = not ForeverCoachDB.showFloat

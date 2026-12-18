@@ -107,3 +107,10 @@ A small movable window that shows what is happening during a fight, with timesta
 - The minimap button is redrawn from plain textures: a dark disc with a cyan "FC" and the standard ring, so it always shows. It turns orange during a fight, and it follows square minimaps too.
 - Left-click opens the window, Ctrl-click Gear, Shift-click Stats, Alt-click the combat log, right-click toggles hints. Drag it around the minimap edge.
 - New optional on-screen button (Settings, or `/fc button`) that you can drag anywhere, for when the minimap button is hidden by another addon or a custom minimap.
+
+## 0.7.0: better AI feature (optional companion)
+
+- `/fc ask <question>` saves a question for the AI coach. After the companion runs and you `/reload`, the answer shows on the Coach tab.
+- The Coach tab says how old the AI notes are and how many fights happened since.
+- Fights now also record who hurt you most, and how many live hints fired. The AI sees both, plus the built-in guide for your spec so it builds on it instead of repeating it.
+- The companion filters invented spells, can show exactly what it would send (`--dry-run`), retries once on bad JSON, and has a README with setup steps.
