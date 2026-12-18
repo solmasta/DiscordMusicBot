@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.63-beta
+- Objective spots: on "do" steps the arrow now points at the nearest place to find what you still need (the mobs to kill, the objects to use, or the mobs that drop the item), and says which ("Kul Tiras Sailor (nearest spot)"). Objectives you've finished are skipped. Once you reach a spot it moves on to the next nearest one, so you sweep the camp. The guide shows the distance and how many spots are known. Works for about 1,400 quests with known objective locations. (Settings > Arrow to objective spots)
+- Click a quest in the game's quest log to go to it: the guide jumps to that quest's step in your route, or, if it isn't in your route, the arrow points at its turn-in (when complete) or nearest objective spot, with a "Back to my route" button in the guide. Shift, Ctrl and Alt-clicks work as usual. Followers stay on the leader's step. Also /fq point <quest>. (Settings > Quest log click points)
+- Session summary: /fq summary shows what you got done this session: quests turned in (and which), quests accepted, levels gained, guide steps done, and XP and money from quests. When you log back in, one chat line sums up your last session on that character. (Settings > Show last session at login)
+
 ## 0.9.62-beta
 - The guide window can be made much smaller: Settings > Guide window size now goes down to 0.4x (was 0.7x), in finer steps.
 - New Settings > Guide background opacity (0-100%): make the guide's background see-through while the text stays fully readable.

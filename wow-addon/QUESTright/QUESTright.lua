@@ -97,6 +97,7 @@ local function vectorToWaypoint(wp)
     local dx, dy = target.x - me.x, target.y - me.y
     return math.sqrt(dx * dx + dy * dy), math.atan2(-dy, dx)
 end
+FQ_Yards = vectorToWaypoint
 
 ---------------------------------------------------------------------------
 -- Arrow UI
@@ -296,8 +297,11 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     end
     local target, legLabel = active, nil
     if FQ_SteerTarget then target, legLabel = FQ_SteerTarget(active) end
+    -- "Do" steps: the nearest spot for an objective you haven't finished
+    local spot = (target == active and not legLabel and routeIndex > 0 and FQ_ObjectiveTarget) and FQ_ObjectiveTarget(active) or nil
+    if spot then target, legLabel = spot, (spot.title or "Objective") .. " (nearest spot)" end
     -- On the ground: steer round water and mountains along ground you've travelled before.
-    if target == active and FQ_TrailSteer then target = FQ_TrailSteer(active) or active end
+    if (target == active or spot) and FQ_TrailSteer then target = FQ_TrailSteer(target) or target end
     local yards, bearing, why = vectorToWaypoint(target)
     if not yards then
         self.title:SetText(legLabel or active.title or "Waypoint")
@@ -716,6 +720,8 @@ function usage()
     print("  /fq quest <quest> <x> <y> shortcut for a 'do' stop, then go there")
     print("  /fq plan                  build the optimal order for all saved stops")
     print("  /fq go <quest>            head to a quest's saved stop")
+    print("  /fq point <quest>         guide to a quest in your log (same as clicking it in the quest log)")
+    print("  /fq summary               what you got done this session")
     print("  /fq list                  show saved quest waypoints and route")
     print("  /fq add <x> <y> [title]   append a stop to your route")
     print("  /fq route / next / prev   start, advance or rewind the route")
@@ -1788,6 +1794,8 @@ function FQ_SetMirroredRoute(route, idx)
 end
 function FQ_SetRouteIndex(idx)
     if not db.route or idx < 1 or idx > #db.route or idx == routeIndex then return end
+    -- following the leader: count the steps they moved the team on
+    if FQ_SessionStep and routeIndex > 0 and idx > routeIndex and FQ_TeamMirroring and FQ_TeamMirroring() then FQ_SessionStep(idx - routeIndex) end
     routeIndex = idx - 1
     nextInRoute()
 end
@@ -2233,6 +2241,12 @@ optCheck("Quest item button", function() return db.itemButton ~= false end,
     "A button beside the guide for the quest item this step needs (also a key binding: Use quest item).")
 optCheck("Trainer / repair reminders", function() return db.reminders ~= false end, function(v) db.reminders = v end, 2,
     "Reminds you about new spells at your class trainer (every 2 levels), low durability and nearly full bags.")
+optCheck("Arrow to objective spots", function() return db.objectiveSpots ~= false end, function(v) db.objectiveSpots = v end, 1,
+    "On 'do' steps the arrow points at the nearest place to find what you still need (mobs, objects, drops), and moves on to the next spot once you've been there.")
+optCheck("Quest log click points", function() return db.logClick ~= false end, function(v) db.logClick = v end, 2,
+    "Clicking a quest in the game's quest log moves the guide to that quest (or points the arrow at it if it isn't in your route). Shift, Ctrl and Alt-clicks work as usual.")
+optCheck("Show last session at login", function() return db.sessionSummary ~= false end, function(v) db.sessionSummary = v end, nil,
+    "When you log in, one chat line sums up your last session. /fq summary shows this session any time.")
 
 -- Area
 optHeader("Questing area")
@@ -2497,6 +2511,7 @@ function FQ_CheckProgress()
     local guard = 0
     while routeIndex > 0 and active and guard < 20 and stepDone(active) do
         guard = guard + 1
+        if FQ_SessionStep then FQ_SessionStep() end
         if not nextInRoute() then break end
     end
 end
@@ -2652,6 +2667,17 @@ function guideUpdate()
         guide:SetHeight(placeButtons(270, false) + 16)
     end
 
+    local pq = (not step) and FQ_PointedQuest and FQ_PointedQuest()
+    if pq and active and active.key == pq.title then
+        local yards = vectorToWaypoint(active)
+        guide.emptyText:SetText("Pointing at |cffffd100" .. pq.title .. "|r (" .. pq.what .. ")" ..
+            (yards and (", " .. fmtYards(yards) .. " away") or "") .. ". It isn't in your route.")
+        setupEmpty(guide.empty1, (db.route and #db.route > 0) and "Back to my route" or "Build my route", function()
+            if db.route and #db.route > 0 then FQ_ResumeRoute() else local ok, info = FQ_Replan(true); if not ok then say(info) end end
+        end)
+        setupEmpty(guide.empty2, "Choose where to quest", function() FQ_OpenPicker() end)
+        return
+    end
     if not step then
         if not db.area then
             local gs = FQ_GuideStatus and FQ_GuideStatus()
@@ -2717,8 +2743,14 @@ function guideUpdate()
         if who then parts[#parts + 1] = who end
     end
     if #parts == 0 and step.npc then parts[1] = step.npc end
-    local yards = vectorToWaypoint(step)
-    parts[#parts + 1] = yards and fmtYards(yards) .. " away" or "in another zone"
+    local spot = FQ_ObjectiveTarget and FQ_ObjectiveTarget(step)
+    local yards = vectorToWaypoint(spot or step)
+    if spot then
+        parts[#parts + 1] = (yards and (fmtYards(yards) .. " to the nearest ") or "nearest ") .. spot.title .. " spot" ..
+            (spot.spots > 1 and (" (" .. spot.spots .. " known)") or "")
+    else
+        parts[#parts + 1] = yards and fmtYards(yards) .. " away" or "in another zone"
+    end
     if step.guess then parts[#parts + 1] = "assumed turn-in spot" end
     guide.sub:SetText(table.concat(parts, "   |   "))
     guide.how:SetText(FQ_DescribeStep and FQ_DescribeStep(step, true) or "")
@@ -5842,7 +5874,7 @@ end
 -- Each character has its own progress (area, guide, route, finished quests, team log);
 -- settings, window positions and learned quest spots are shared by the whole account.
 local CHAR_KEYS = { area = true, stops = true, activeGuide = true, route = true, done = true, doneIds = true,
-    suggestPickups = true, planLevel = true, dungeon = true, seenWizard = true, teamLog = true, trailRoute = true }
+    suggestPickups = true, planLevel = true, dungeon = true, seenWizard = true, teamLog = true, trailRoute = true, lastSession = true }
 function FQ_CharKey()
     local n = (UnitName and UnitName("player")) or "?"
     local r = (GetRealmName and GetRealmName()) or ""
@@ -6266,3 +6298,273 @@ function FQ_BindPrev() if handlers.prev then handlers.prev("") end; if guideUpda
 function FQ_BindToggle() if FQ_ToggleGuide then FQ_ToggleGuide() end end
 end
 
+---------------------------------------------------------------------------
+-- Objective spots: on a "do" step the arrow points at the nearest spot (from the quest data)
+-- for an objective you haven't finished. Reach a spot and it moves on to the next nearest
+-- one, so you sweep the camp instead of standing on a single point.
+---------------------------------------------------------------------------
+do
+local D = QUESTRIGHT_DATA
+local VISIT = 30                      -- yards: close enough to count a spot as checked
+local nameIndex
+local function idsForName(title)
+    if not nameIndex then
+        nameIndex = {}
+        for id, r in pairs(D or {}) do
+            local t = nameIndex[r[1]] or {}
+            t[#t + 1] = id
+            nameIndex[r[1]] = t
+        end
+    end
+    return nameIndex[title]
+end
+local function parseGroups(str)
+    local out = {}
+    for part in (str or ""):gmatch("[^|]+") do
+        local name, pts = part:match("^(.-)@(.*)$")
+        if name and pts then
+            local g = { name = name, pts = {} }
+            for m, x, y in pts:gmatch("(%d+):(%d+):(%d+)") do
+                g.pts[#g.pts + 1] = { map = tonumber(m), x = tonumber(x) / 1000, y = tonumber(y) / 1000 }
+            end
+            if #g.pts > 0 then out[#out + 1] = g end
+        end
+    end
+    return out
+end
+-- the quest's row: by the quest ID in your log, else by name (your faction first)
+local function questRow(title)
+    if not D then return end
+    local li = FQ_LogIndexOf and FQ_LogIndexOf(title)
+    if li then
+        local qid = select(5, logInfo(li))
+        if qid and D[qid] then return D[qid], qid end
+    end
+    local fac = (UnitFactionGroup("player") == "Horde") and "H" or "A"
+    local best, bestId
+    for _, id in ipairs(idsForName(title) or {}) do
+        local r = D[id]
+        if r[4] == "" or r[4] == fac then
+            if not best or (r[10] and not best[10]) then best, bestId = r, id end
+        end
+    end
+    return best, bestId
+end
+FQ_QuestRow = questRow
+local groupCache = {}
+function FQ_ObjectiveGroups(title)
+    local c = groupCache[title]
+    if c == nil then
+        local r = questRow(title)
+        c = r and r[10] and parseGroups(r[10]) or false
+        groupCache[title] = c
+    end
+    return c or nil
+end
+
+local st = { key = nil, visited = {}, at = -10 }
+local function spotKey(p) return p.map .. ":" .. p.x .. ":" .. p.y end
+function FQ_ObjectiveTarget(step)
+    if not (db and step and step.stage == 2 and step.key and not step.entrance) or db.objectiveSpots == false then return nil end
+    local now = GetTime()
+    if st.key ~= step.key then st = { key = step.key, visited = {}, at = -10 } end
+    if now - st.at < 2 then return st.cur or nil end
+    st.at = now
+    local groups = FQ_ObjectiveGroups(step.key)
+    if not groups then st.cur = nil return nil end
+    -- only objectives that aren't finished (a group with no matching log line counts as open)
+    local objs = FQ_LogObjectives and FQ_LogObjectives(step.key) or {}
+    local want = {}
+    for _, g in ipairs(groups) do
+        local finished = false
+        local lname = g.name:lower()
+        for _, o in ipairs(objs) do
+            if o.done and (o.text or ""):lower():find(lname, 1, true) then finished = true end
+        end
+        if not finished then want[#want + 1] = g end
+    end
+    if #want == 0 then st.cur = nil return nil end
+    local best, bestD, bestG, curD, total = nil, nil, nil, nil, 0
+    local function pick(skipVisited)
+        best, bestD, bestG, total = nil, nil, nil, 0
+        for _, g in ipairs(want) do
+            for _, p in ipairs(g.pts) do
+                total = total + 1
+                local d = FQ_Yards(p)
+                if d and d < VISIT then st.visited[spotKey(p)] = true end
+                if d and not (skipVisited and st.visited[spotKey(p)]) and (not bestD or d < bestD) then best, bestD, bestG = p, d, g end
+                if st.cur and st.cur.map == p.map and st.cur.x == p.x and st.cur.y == p.y then curD = d end
+            end
+        end
+    end
+    pick(true)
+    if not best then st.visited = {}; pick(true) end   -- checked them all: start over
+    if not best then st.cur = nil return nil end
+    -- keep heading for the current spot unless another is clearly closer (no flip-flopping)
+    if st.cur and curD and not st.visited[spotKey(st.cur)] and bestD > curD * 0.75 then return st.cur end
+    st.cur = { map = best.map, x = best.x, y = best.y, title = bestG.name, spots = #bestG.pts, objective = bestG.name }
+    return st.cur
+end
+
+---------------------------------------------------------------------------
+-- Point the arrow at a quest (also used by clicking a quest in the quest log): its step in
+-- your route if it has one, else its turn-in (complete) or nearest objective spot.
+---------------------------------------------------------------------------
+local pointed
+function FQ_PointedQuest() return pointed end
+function FQ_PointAtQuest(title, quiet)
+    if not (db and title) then return false end
+    if FQ_TeamMirroring and FQ_TeamMirroring() then
+        if not quiet then say("You're following " .. (FQ_TeamMirrorName() or "the leader") .. "'s route, so the guide stays on their step.") end
+        return false
+    end
+    for i, s in ipairs(db.route or {}) do
+        if s.key == title and not s.entrance and i >= 1 then
+            if i ~= routeIndex then
+                FQ_SetRouteIndex(i)
+                if not quiet then say(string.format("Guide: step %d, %s.", i, title)) end
+            end
+            pointed = nil
+            if FQ_GuideRefresh then FQ_GuideRefresh() end
+            return true
+        end
+    end
+    local inLog, complete = FQ_QuestState(title)
+    local r = questRow(title)
+    local L = db.learned and db.learned[title]
+    local wp, what
+    local function pt(str)
+        for m, x, y in (str or ""):gmatch("(%d+):(%d+):(%d+)") do return { map = tonumber(m), x = tonumber(x) / 1000, y = tonumber(y) / 1000 } end
+    end
+    if complete then
+        local t = (L and L.turnin) or (r and pt(r[8]))
+        if t then wp, what = { map = t.map, x = t.x, y = t.y, title = title .. " (turn in)", key = title, stage = 3 }, "turn-in" end
+    elseif inLog then
+        local spot = FQ_ObjectiveTarget({ stage = 2, key = title })
+        local o = spot or (L and L.objective) or (r and pt(r[9]))
+        if o then wp, what = { map = o.map, x = o.x, y = o.y, title = title, key = title, stage = 2 }, spot and (spot.objective .. " spot") or "objective" end
+    end
+    if not wp then
+        if not quiet then say("No known location for '" .. title .. "' yet.") end
+        return false
+    end
+    pointed = { title = title, what = what, resume = routeIndex > 0 and routeIndex or pointed and pointed.resume }
+    FQ_SetActive(wp)
+    if FQ_GuideRefresh then FQ_GuideRefresh() end
+    return true
+end
+function FQ_ResumeRoute()
+    local r = pointed and pointed.resume
+    pointed = nil
+    if r and db.route and db.route[r] then FQ_SetRouteIndex(r) elseif db.route and #db.route > 0 then FQ_SetRouteIndex(1) end
+    if FQ_CheckProgress then FQ_CheckProgress() end
+    if FQ_GuideRefresh then FQ_GuideRefresh() end
+end
+
+-- clicks in the game's quest log (plain left-click; Shift/Ctrl/Alt-clicks keep their usual job)
+local function onLogClick(_, button)
+    if not db or db.logClick == false then return end
+    if button and button ~= "LeftButton" then return end
+    if IsModifierKeyDown and IsModifierKeyDown() then return end
+    local i = GetQuestLogSelection and GetQuestLogSelection()
+    if not i or i < 1 then return end
+    local title, _, isHeader = logInfo(i)
+    if title and not isHeader then FQ_PointAtQuest(title) end
+end
+FQ_QuestLogClick = onLogClick
+if hooksecurefunc and QuestLogTitleButton_OnClick then
+    hooksecurefunc("QuestLogTitleButton_OnClick", onLogClick)
+end
+end
+
+---------------------------------------------------------------------------
+-- Session summary: what you got done this session (/fq summary), and a line about last
+-- session when you log back in.
+---------------------------------------------------------------------------
+do
+local sess
+local function newSession()
+    sess = { start = GetTime(), level = UnitLevel and UnitLevel("player") or 0, turned = {}, accepted = 0, steps = 0, xp = 0, money = 0 }
+end
+newSession()
+function FQ_SessionStep(n) sess.steps = sess.steps + (n or 1) end
+local function money(c)
+    c = math.floor(c or 0)
+    local g, s, cc = math.floor(c / 10000), math.floor(c / 100) % 100, c % 100
+    local out = {}
+    if g > 0 then out[#out + 1] = g .. "g" end
+    if s > 0 then out[#out + 1] = s .. "s" end
+    if cc > 0 or #out == 0 then out[#out + 1] = cc .. "c" end
+    return table.concat(out, " ")
+end
+local function dur(sec)
+    sec = math.floor(sec or 0)
+    local h, m = math.floor(sec / 3600), math.floor(sec / 60) % 60
+    return h > 0 and string.format("%dh %02dm", h, m) or string.format("%dm", m)
+end
+local function snapshot()
+    return { secs = GetTime() - sess.start, from = sess.level, to = UnitLevel and UnitLevel("player") or sess.level, turned = #sess.turned,
+             accepted = sess.accepted, steps = sess.steps, xp = sess.xp, money = sess.money, at = time and time() or 0 }
+end
+local function line(s)
+    local parts = { string.format("%d quest%s turned in", s.turned, s.turned == 1 and "" or "s") }
+    parts[#parts + 1] = s.accepted .. " accepted"
+    if s.to ~= s.from then parts[#parts + 1] = string.format("level %d to %d", s.from, s.to) end
+    parts[#parts + 1] = s.steps .. " guide step" .. (s.steps == 1 and "" or "s") .. " done"
+    if (s.xp or 0) > 0 or (s.money or 0) > 0 then
+        parts[#parts + 1] = string.format("%s XP and %s from quests", tostring(s.xp), money(s.money))
+    end
+    return table.concat(parts, ", ")
+end
+function FQ_SessionSummary()
+    local s = snapshot()
+    local out = { "This session (" .. dur(s.secs) .. "): " .. line(s) .. "." }
+    if #sess.turned > 0 then
+        local names = {}
+        for i = math.max(1, #sess.turned - 9), #sess.turned do names[#names + 1] = sess.turned[i] end
+        out[#out + 1] = (#sess.turned > 10 and "Last 10 turned in: " or "Turned in: ") .. table.concat(names, ", ") .. "."
+    end
+    return out
+end
+function handlers.summary()
+    for _, l in ipairs(FQ_SessionSummary()) do say(l) end
+end
+handlers.session = handlers.summary
+
+local ss = CreateFrame("Frame")
+pcall(ss.RegisterEvent, ss, "QUEST_TURNED_IN")
+ss:RegisterEvent("QUEST_ACCEPTED")
+ss:RegisterEvent("PLAYER_ENTERING_WORLD")
+ss:RegisterEvent("PLAYER_LOGOUT")
+ss:SetScript("OnEvent", function(_, event, a1, a2, a3)
+    if event == "QUEST_TURNED_IN" then
+        local r = QUESTRIGHT_DATA and QUESTRIGHT_DATA[a1]
+        sess.turned[#sess.turned + 1] = (r and r[1]) or lastTurnin or ("quest " .. tostring(a1))
+        sess.xp = sess.xp + (tonumber(a2) or 0)
+        sess.money = sess.money + (tonumber(a3) or 0)
+    elseif event == "QUEST_ACCEPTED" then
+        sess.accepted = sess.accepted + 1
+    elseif event == "PLAYER_LOGOUT" then
+        if db and (#sess.turned > 0 or sess.steps > 0 or sess.accepted > 0) then db.lastSession = snapshot() end
+    elseif event == "PLAYER_ENTERING_WORLD" and a1 then   -- first login (not a /reload)
+        newSession()
+        local s = db and db.lastSession
+        if s and db.sessionSummary ~= false and C_Timer then
+            C_Timer.After(6, function()
+                say("Last session (" .. dur(s.secs) .. "): " .. line(s) .. ". Type /fq summary any time for this one.")
+            end)
+        end
+    end
+end)
+end
+function handlers.point(args)
+    args = (args or ""):gsub("^%s+", ""):gsub("%s+$", "")
+    if args == "" then say("Usage: /fq point <quest name>") return end
+    local hit
+    for i = 1, logCount() do
+        local t, _, isHeader = logInfo(i)
+        if not isHeader and t and t:lower():find(args:lower(), 1, true) then hit = t break end
+    end
+    if not hit then say("No quest in your log matches '" .. args .. "'.") return end
+    FQ_PointAtQuest(hit)
+end

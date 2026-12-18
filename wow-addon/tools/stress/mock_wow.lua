@@ -365,6 +365,15 @@ function PromoteToLeader(u) MOCK.promoted = UnitName(u) or u end
 function GetNumPartyMembers() return MOCK.player.group and 2 or 0 end
 function GetNumSubgroupMembers() return MOCK.player.group and 2 or 0 end
 function GetTitleText() return MOCK.dialogTitle or "" end
+function IsModifierKeyDown() return MOCK.shift or MOCK.ctrl or false end
+function hooksecurefunc(a, b, c)
+    local t, name, fn = _G, a, b
+    if type(a) == "table" then t, name, fn = a, b, c end
+    local old = t[name]
+    t[name] = function(...) local r = { old(...) }; fn(...); return unpack(r) end
+end
+-- the game's quest log title buttons: clicking one selects that quest
+function QuestLogTitleButton_OnClick(self, button) if self and self.index then MOCK.selected = self.index end end
 function UnitIsPlayer(u) if u == "npc" then return MOCK.npcIsPlayer or false end return u == "player" or (type(u) == "string" and u:match("^party") ~= nil) end
 function IsFlying() return false end
 function IsFalling() return false end
