@@ -4864,9 +4864,29 @@ local function leaderName()
 end
 local function iAmLeader() return inGroup() and leaderName() == myName end
 
+-- The team leader: whoever last shared their guide (and you joined), else the party leader.
+-- Sharing your guide makes you the team leader; you don't have to be the party leader.
+local guideLeader
+local function inParty(name)
+    if name == myName then return true end
+    local raid = IsInRaid and IsInRaid()
+    for i = 1, raid and 40 or 4 do
+        local u = (raid and "raid" or "party") .. i
+        if (not UnitExists or UnitExists(u)) and short(UnitName(u)) == name then return true end
+    end
+    return false
+end
+local function followLeader()
+    if not inGroup() then return nil end
+    if guideLeader and inParty(guideLeader) then return guideLeader end
+    return leaderName()
+end
+local function iLead() return inGroup() and followLeader() == myName end
+FQ_TeamLeaderName = function() return followLeader() end
+
 function FQ_TeamMirroring()
-    return mirror ~= nil and db ~= nil and inGroup() and not iAmLeader() and not paused and db.teamFollow ~= false
-        and mirror.from == leaderName()
+    return mirror ~= nil and db ~= nil and inGroup() and not iLead() and not paused and db.teamFollow ~= false
+        and mirror.from == followLeader()
 end
 function FQ_TeamMirrorName() return FQ_TeamMirroring() and mirror.from or nil end
 
@@ -4922,7 +4942,7 @@ local function apply(area, guideName, from)
     lastApplied = key
     tlog(string.format("now following %s: area '%s', guide '%s'%s", from, area, guideName, ok and "" or " (failed)"))
     if ok then
-        say(string.format("Following %s%s%s%s.", from, from == leaderName() and " (party leader)" or "",
+        say(string.format("Following %s%s%s%s.", from, from == leaderName() and " (party leader)" or " (team leader)",
             area ~= "" and (": area |cff66ccff" .. area .. "|r" .. rangeText(area)) or "", guideName ~= "" and (", guide '" .. guideName .. "'") or ""))
         local w = levelWarn(area)
         if w then say("|cffff9933" .. w .. "|r") end
@@ -4933,7 +4953,7 @@ end
 -- Called by every place where YOU change your area or guide.
 function FQ_TeamLocalChange()
     if syncing or not db or db.teamFollow == false then return end
-    if inGroup() and not iAmLeader() and not paused then
+    if inGroup() and not iLead() and not paused then
         paused = true
         tlog("picked my own area/guide: stopped following the leader")
         say("You picked your own area/guide, so you're no longer following the party leader (you're still in the party). " ..
@@ -5096,13 +5116,14 @@ end
 
 function FQ_RefreshTeam()
     if not (db and tp:IsShown()) then return end
-    local leader = leaderName()
+    local leader = followLeader()
     local area, gname = myState()
     local what = (area ~= "" and ("area |cff66ccff" .. area .. "|r" .. rangeText(area)) or "no area") .. (gname ~= "" and (", guide '" .. gname .. "'") or "")
     if not inGroup() then
         tStatus:SetText("You're not in a party. Invite someone (right-click their name > Invite); if they use QUESTright they'll follow your " .. what .. ".")
     elseif leader == myName then
-        tStatus:SetText("|cff55ff55You're the party leader.|r Party members with QUESTright follow your " .. what .. ".")
+        tStatus:SetText((iAmLeader() and "|cff55ff55You're the party leader.|r" or "|cff55ff55You're leading the team|r (you shared your guide).")
+            .. " Party members with QUESTright who follow you get your " .. what .. ".")
     elseif db.teamFollow == false then
         tStatus:SetText("Following is switched off. Tick 'Always follow the leader' to follow " .. (leader or "the leader") .. ".")
     elseif paused then
@@ -5111,7 +5132,7 @@ function FQ_RefreshTeam()
         local w = levelWarn(area)
         tStatus:SetText("|cff55ff55Following " .. (leader or "the party leader") .. ".|r You're on: " .. what .. "." .. (w and ("\n|cffff9933" .. w .. "|r") or ""))
     end
-    followBtn:SetShown(inGroup() and leader ~= myName)
+    followBtn:SetShown(inGroup() and (leader ~= myName or (guideLeader == myName and not iAmLeader())))
     followChk:SetChecked(db.teamFollow ~= false)
     local list = inGroup() and roster() or {}
     local amLeader = leader == myName
@@ -5124,7 +5145,8 @@ function FQ_RefreshTeam()
     for i = 1, T_ROWS do
         local e, r = list[i], tRows[i]
         if e then
-            local tag = e.leader and "  |cffffd100[Leader]|r" or ""
+            local tag = (e.leader and "  |cffffd100[Leader]|r" or "")
+                .. ((e.name == leader and not e.leader) and "  |cff55ff55[Team lead]|r" or "")
             local info
             if e.me then
                 info = "  (you)  " .. (area ~= "" and ("|cff66ccff" .. area .. "|r") or "no area")
@@ -5165,6 +5187,7 @@ end)
 function FQ_TeamFollow()
     paused = false
     db.teamFollow = true
+    guideLeader = nil                       -- back to the party leader
     lastApplied, syncedWith, reqTries, mirror = nil, nil, 0, nil
     if not inGroup() then say("You're not in a party.") return end
     if iAmLeader() then say("You're the party leader; the others follow you.") return end
@@ -5251,6 +5274,9 @@ function FQ_TeamShareChat()
     if not inGroup() then say("Join a party first (invite your friend the normal way), then share your guide.") return end
     local area, gname = myState()
     if area == "" and gname == "" then say("Choose an area or start a guide first, then share it.") return end
+    guideLeader, paused, mirror = myName, false, nil   -- sharing makes you the team leader
+    lastSent, rtSentId = nil, nil
+    tlog("shared my guide: I'm leading the team now")
     chatSend(string.format("[QUESTright] Join my guide: <%s> area: <%s>%s (v%s)",
         gname ~= "" and gname or "none", area ~= "" and area or "none", rangeText(area), MYVER))
     -- party members whose level doesn't fit
@@ -5261,7 +5287,7 @@ function FQ_TeamShareChat()
         end
     end
     bcast(table.concat({ "SHARE", area, gname }, SEP))
-    say("Shared your guide in party chat. Party members with QUESTright get a Join button.")
+    say("Shared your guide: you're leading the team. Party members who follow get your guide and route; the others get a Join button.")
 end
 
 local jp = makePanel("ForeverQuestingTeamJoin", 320, 170)
@@ -5278,13 +5304,10 @@ jNo:SetScript("OnClick", function() jp:Hide() end)
 local function joinShare(from, area, gname)
     jp:Hide()
     tlog(string.format("joined %s's shared guide", from))
-    local fromLeader = from == leaderName()
+    guideLeader = (from ~= leaderName()) and from or nil   -- follow whoever shared
+    paused, mirror, reqTries = false, nil, 0
     apply(area, gname, from)
-    if fromLeader then
-        paused, syncedWith = false, from
-    elseif inGroup() and not iAmLeader() then
-        paused = true            -- stay on this guide even if the leader's is different
-    end
+    syncedWith = nil                                        -- ask them for their route
     chatSend(string.format("[QUESTright] Joined %s's guide (v%s, level %s)", from, MYVER, tostring(UnitLevel and UnitLevel("player") or "?")))
     FQ_RefreshTeam()
 end
@@ -5298,8 +5321,9 @@ local function onShare(from, area, gname, ver, via)
     local key = from .. SEP .. area .. SEP .. gname
     if lastShare[key] and GetTime() - lastShare[key] < 5 then return end   -- chat + hidden copy
     lastShare[key] = GetTime()
-    if from == leaderName() and db.teamFollow ~= false and not paused then
-        joinShare(from, area, gname)                  -- the leader's guide: just follow it
+    -- if you're following (not leading, not on your own route), just follow whoever shared
+    if inParty(from) and db.teamFollow ~= false and not paused and (from == followLeader() or not iLead()) then
+        joinShare(from, area, gname)
         return
     end
     jp.share = { from, area, gname }
@@ -5435,7 +5459,7 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
             tlog(string.format("event %s: %s, leader %s, others: %s", event, inGroup() and "in a group" or "not in a group",
                 tostring(leaderName() or "-"), #names > 0 and table.concat(names, ", ") or "none"))
         end
-        if not inGroup() then members, paused, lastLeader, syncedWith, heardParty, heardWhisper, mirror = {}, false, nil, nil, {}, {}, nil end
+        if not inGroup() then members, paused, lastLeader, syncedWith, heardParty, heardWhisper, mirror, guideLeader = {}, false, nil, nil, {}, {}, nil, nil end
         if event == "UNIT_CONNECTION" or event == "PARTY_MEMBER_ENABLE" then badWhisper = {} end
         lastSent = nil                               -- the leader re-sends to newcomers
         reqTries = 0                                 -- followers ask again (see the watcher)
@@ -5468,14 +5492,14 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
         members[from:lower()] = { name = from, area = clean(f[2]), guide = clean(f[3]), level = clean(f[4]), paused = f[5] == "1",
                                   ver = f[6] and clean(f[6]) or nil, via = channel, t = GetTime() }
         -- a member who isn't on my area/guide (just logged in, say): send it again
-        if iAmLeader() and f[5] ~= "1" then
+        if iLead() and f[5] ~= "1" then
             local area, gname = myState()
             -- (at most every 10 seconds, so a member who can't load my guide doesn't cause a flood)
             if (clean(f[2]) ~= area or clean(f[3]) ~= gname) and GetTime() - sentAt > 10 then lastSent = nil end
         end
         FQ_RefreshTeam()
     elseif kind == "RT" then
-        if from ~= leaderName() then return end
+        if from ~= followLeader() then return end
         local id, p, n, idx = f[2], tonumber(f[3]), tonumber(f[4]), tonumber(f[5]) or 0
         if not (id and p and n) or n > 60 then return end
         local payload = table.concat(f, SEP, 6)
@@ -5494,7 +5518,7 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
             if guideUpdate then guideUpdate() end
         end
     elseif kind == "IX" then
-        if from ~= leaderName() or db.teamFollow == false or paused then return end
+        if from ~= followLeader() or db.teamFollow == false or paused then return end
         local id, idx = f[2], tonumber(f[3]) or 0
         if mirror and mirror.id == id and mirror.from == from then
             FQ_SetRouteIndex(idx)
@@ -5511,14 +5535,14 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
     elseif kind == "PONG" then
         if FQ_TeamPong then FQ_TeamPong(from, channel, clean(f[2])) end
     elseif kind == "REQ" or kind == "RQR" then
-        if iAmLeader() then
+        if iLead() then
             if kind == "REQ" then lastSent = nil end -- watcher sends the state on its next tick
             rtWant[sender] = true                    -- ... and the route, to them
         end
         if kind == "RQR" then return end
         hello()
     elseif kind == "STATE" then
-        if from ~= leaderName() then return end      -- only the leader decides
+        if from ~= followLeader() then return end    -- only the team leader decides
         syncedWith = from
         local old = members[from:lower()]
         members[from:lower()] = { name = from, area = clean(f[2]), guide = clean(f[3]), level = clean(f[4]),
@@ -5545,7 +5569,7 @@ ev:SetScript("OnUpdate", function(_, el)
     acc = 0
     for k, v in pairs(seen) do if GetTime() - v > 10 then seen[k] = nil end end
     if not db or not inGroup() then return end
-    local leader = leaderName()
+    local leader = followLeader()
     if leader ~= lastLeader then
         lastLeader, lastSent, paused, syncedWith, reqTries = leader, nil, false, nil, 0
         mirror, rtSentId, rtParts = nil, nil, {}

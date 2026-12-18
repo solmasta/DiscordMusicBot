@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.60-beta
+- Team up: whoever shares their guide leads the team. Press Share my guide and you're the team leader: you don't have to be the party leader, get promoted, or join your own share. Party members who are following switch to you automatically and get your area, guide and exact route; anyone leading or on their own route gets the Join pop-up. The Team window marks you [Team lead].
+- Follow leader goes back to following the party leader. If the team leader leaves the party, everyone goes back to the party leader.
+
 ## 0.9.59-beta
 - Fixed: chat filling with "No player named '<First Last>' is currently playing." while in a party. WoW Forever shows names with a surname ("Circe Cerredwin"), but whispers only work with the first name. QUESTright now whispers the first name only, never whispers someone again after the server says it can't find them (until they come back online), and hides those error lines.
 - Fixed: Team up didn't recognise party members on WoW Forever because of the surname, so members showed as not having QUESTright, and followers could ignore the leader. Names are now matched on the first name, so following, the member list, Make leader and the leader's route all work with surnames.
