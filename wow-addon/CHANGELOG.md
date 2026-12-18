@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.64-beta
+- Fixed: the pickup routes for Shen'dralas, Riverglades and Zephras Isle wouldn't start ("Line 4: I don't know a zone called 'Shen'dralas'"). WoW Forever numbers its own zones higher than QUESTright was looking; it now finds them, and knows their map numbers even if the game names them differently. Zone names also match with a curly apostrophe.
+- A guide that can't be read now says so once, instead of filling the chat.
+
 ## 0.9.63-beta
 - Objective spots: on "do" steps the arrow now points at the nearest place to find what you still need (the mobs to kill, the objects to use, or the mobs that drop the item), and says which ("Kul Tiras Sailor (nearest spot)"). Objectives you've finished are skipped. Once you reach a spot it moves on to the next nearest one, so you sweep the camp. The guide shows the distance and how many spots are known. Works for about 1,400 quests with known objective locations. (Settings > Arrow to objective spots)
 - Click a quest in the game's quest log to go to it: the guide jumps to that quest's step in your route, or, if it isn't in your route, the arrow points at its turn-in (when complete) or nearest objective spot, with a "Back to my route" button in the guide. Shift, Ctrl and Alt-clicks work as usual. Followers stay on the leader's step. Also /fq point <quest>. (Settings > Quest log click points)
