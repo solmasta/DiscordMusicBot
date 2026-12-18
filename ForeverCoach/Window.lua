@@ -4,14 +4,15 @@
 local FC = ForeverCoach
 local S = FC.UI.Solid
 
-local TABS = { "Coach", "Stats", "Gear", "Build", "Settings" }
+local TABS = { "Agent", "Coach", "Stats", "Gear", "Build", "Settings" }
 local BLURB = {
+  Agent = "Chat with your coach. It remembers the conversation and speaks up after fights.",
   Coach = "What to do, step by step. Ask the coach anything in the box at the bottom.",
   Stats = "How your recent fights compare with your usual numbers.",
   Gear = "Upgrades found in your bags, scored by your stat weights.",
   Build = "Recommended talent build, how yours compares, and gear problems.",
 }
-local current = "Coach"
+local current = "Agent"
 local clearArmed = 0
 
 local ACCENT = { 0.4, 0.8, 1 }
@@ -111,10 +112,11 @@ local tabButtons = {}
 local tabBar = CreateFrame("Frame", nil, f)
 tabBar:SetPoint("TOPLEFT", f, "TOPLEFT", 14, -54)
 tabBar:SetWidth(472); tabBar:SetHeight(26)
-local TW = 90
+local TW = 75
 for i = 1, #TABS do
   local tname = TABS[i]
   local b = flatButton(tabBar, TW, 26, tname)
+  b.name = tname
   b:SetPoint("TOPLEFT", tabBar, "TOPLEFT", (i - 1) * (TW + 4), 0)
   b.under = S(b, "ARTWORK", ACCENT[1], ACCENT[2], ACCENT[3], 1)
   b.under:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 0, 0)
@@ -208,7 +210,7 @@ askBox:SetMaxLetters(300)
 local askHint = askBar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 askHint:SetPoint("LEFT", askBar, "LEFT", 10, 0)
 askHint:SetTextColor(0.5, 0.55, 0.6)
-askHint:SetText("Ask the coach, e.g. why did I die?  what should I press?")
+askHint:SetText("Talk to the coach: why did I die?  is Rake good?  my goal is more damage")
 local function syncHint()
   local t = askBox:GetText()
   if (t == nil or t == "") and not askBox:HasFocus() then askHint:Show() else askHint:Hide() end
@@ -217,8 +219,8 @@ local function submit()
   local t = askBox:GetText()
   askBox:SetText(""); askBox:ClearFocus()
   if t and string.gsub(t, "%s", "") ~= "" then
-    FC.Ask(t)
-    current = "Coach"; FC.UI.Refresh()
+    if FC.AgentAsk then FC.AgentAsk(t) else FC.Ask(t) end
+    current = FC.AgentAsk and "Agent" or "Coach"; FC.UI.Refresh()
   end
   syncHint()
 end
@@ -231,6 +233,12 @@ local askBtn = flatButton(askBar, 48, 20, "Ask")
 askBtn:SetPoint("RIGHT", askBar, "RIGHT", -5, 0)
 askBtn:SetScript("OnClick", submit)
 askBar:SetScript("OnMouseDown", function() askBox:SetFocus() end)
+-- Shift-click an item while the box has focus to drop its link in (e.g. "is this better? [item]").
+if hooksecurefunc and ChatEdit_InsertLink then
+  pcall(hooksecurefunc, "ChatEdit_InsertLink", function(link)
+    if link and askBox:IsVisible() and askBox:HasFocus() then askBox:Insert(link) end
+  end)
+end
 askBar:EnableMouse(true)
 
 -- ------------------------------------------------------------ settings page
@@ -270,12 +278,16 @@ local cbLog = checkbox(-126, "Open the combat log when a fight starts", "Shows w
   function() return ForeverCoachDB.logAuto == true end,
   function(v) ForeverCoachDB.logAuto = v end)
 
+local cbAgent = checkbox(-168, "Coach speaks up on its own", "After deaths, level-ups, new upgrades, low durability. Never in combat.",
+  function() return not FC.AgentSpeaks or FC.AgentSpeaks() end,
+  function(v) if FC.AgentSetSpeak then FC.AgentSetSpeak(v) end end)
+
 local resetBtn = flatButton(settings, 200, 28, "Reset minimap button position")
-resetBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -176)
+resetBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -214)
 resetBtn:SetScript("OnClick", function() if FC.MinimapReset then FC.MinimapReset() end end)
 
 local clearBtn = flatButton(settings, 200, 28, "Clear learned data")
-clearBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -212)
+clearBtn:SetPoint("TOPLEFT", settings, "TOPLEFT", 210, -214)
 clearBtn:SetScript("OnClick", function(self)
   if GetTime() - clearArmed < 5 then
     ForeverCoachDB.baselines = {}; ForeverCoachDB.export = {}; ForeverCoachDB.exportBaselines = {}
@@ -291,15 +303,35 @@ clearBtn:SetScript("OnClick", function(self)
 end)
 
 local info = settings:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-info:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -254)
+info:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -252)
 info:SetWidth(440); info:SetJustifyH("LEFT")
 info:SetTextColor(0.6, 0.65, 0.7)
-info:SetText("Drag the title bar to move the window. Escape does not close it; use the x or the minimap button.\n\n"
-  .. "Chat commands: /fc advice, /fc gear, /fc build, /fc weights, /fc weight <stat> <n>, /fc stats, /fc log, /fc ask <question>, /fc minimap, /fc hints on|off")
+info:SetText("Drag the title bar to move the window.\n"
+  .. "Commands: /fc advice, /fc gear, /fc build, /fc weights, /fc weight <stat> <n>, /fc stats, /fc log, /fc ask <question>, /fc minimap, /fc hints on|off")
 
 -- ------------------------------------------------------------ pages
+local function chatText()
+  local chat = FC.AgentChat and FC.AgentChat() or {}
+  local out = {}
+  for _, m in ipairs(chat) do
+    local when = date and date("%H:%M", m.t) or ""
+    if m.who == "you" then
+      table.insert(out, "\n" .. GREY .. when .. "|r  " .. GOLD .. "You:|r " .. (m.lines[1] or ""))
+    else
+      table.insert(out, "\n" .. GREY .. when .. "|r  " .. BLUE .. "Coach:|r")
+      for _, l in ipairs(m.lines) do
+        if string.sub(l, 1, 2) == "- " then l = "  " .. BLUE .. "-|r " .. string.sub(l, 3) end
+        table.insert(out, "  " .. l)
+      end
+    end
+  end
+  return table.concat(out, "\n")
+end
+
 local function pageText(name)
-  if name == "Coach" then
+  if name == "Agent" then
+    return chatText()
+  elseif name == "Coach" then
     return pretty(capture(function() FC.CoachPage() end))
   elseif name == "Stats" then
     local text = pretty(capture(function() FC.Stats() end))
@@ -330,12 +362,15 @@ function FC.UI.Refresh()
   if current == "Settings" then
     blurb:SetText("Options")
     view:Hide(); track:Hide(); askBar:Hide(); settings:Show()
-    cbHints.refresh(); cbMini.refresh(); cbFloat.refresh(); cbLog.refresh()
+    cbHints.refresh(); cbMini.refresh(); cbFloat.refresh(); cbLog.refresh(); cbAgent.refresh()
     clearBtn:SetLabel("Clear learned data")
     return
   end
   settings:Hide(); view:Show()
-  if current == "Coach" then askBar:Show() else askBar:Hide() end
+  if current == "Agent" or current == "Coach" then askBar:Show() else askBar:Hide() end
+  if current == "Agent" and FC.AgentMarkRead then FC.AgentMarkRead() end
+  local unread = FC.AgentUnread and FC.AgentUnread() or 0
+  if tabButtons.Agent then tabButtons.Agent:SetLabel(unread > 0 and ("Agent (" .. unread .. ")") or "Agent") end
   blurb:SetText(BLURB[current] or "")
   local text = pageText(current)
   if text == "" then text = GREY .. "Nothing here yet. Fight something for 15 seconds or more and check back.|r" end
@@ -347,12 +382,13 @@ function FC.UI.Refresh()
     h = lines * 16 + math.floor(string.len(text) / 60) * 16
   end
   child:SetHeight(h + 12)
-  view:SetVerticalScroll(0)
+  if current == "Agent" then setScroll(scrollRange()) else view:SetVerticalScroll(0) end
   if view.UpdateScrollChildRect then view:UpdateScrollChildRect() end
   syncThumb()
 end
 
 function FC.UI.IsShown() return f:IsShown() end
+function FC.UI.Current() return current end
 function FC.UI.Toggle()
   if f:IsShown() then f:Hide() else FC.UI.Refresh(); f:Show() end
 end

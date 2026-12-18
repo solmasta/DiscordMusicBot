@@ -2,7 +2,7 @@
 ## Title: ForeverCoach
 ## Notes: Learns how you play, gives live hints, and has a built-in coach for your spec. Optional AI companion.
 ## Author: solmasta
-## Version: 0.8.0
+## Version: 0.9.0
 ## SavedVariables: ForeverCoachDB
 Advice.lua
 Core.lua
@@ -13,6 +13,7 @@ Character.lua
 Gear.lua
 Talents.lua
 Assistant.lua
+Agent.lua
 LogWindow.lua
 Window.lua
 MinimapButton.lua

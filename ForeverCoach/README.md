@@ -125,3 +125,24 @@ Everything runs inside the game. No program, no account, no key.
 - The last two questions and answers stay on the Coach tab.
 - It matches keywords and builds the answer from your data. It is not a chat AI, so off-topic questions get a list of what it can answer.
 - The companion app is still optional for anyone who wants extra AI-written notes; the addon never needs it.
+
+## 0.9.0: embedded coach agent
+A coach that lives inside the addon. It is free, works offline and needs nothing installed.
+- **Agent tab** (opens first): a chat with your coach. Type in the box at the bottom. It remembers the conversation:
+  - "why?", "more" and "what about Rake?" follow on from what you just asked.
+  - Long answers are split; say "more" for the rest.
+  - Shift-click an item into the box and ask "is this good?"
+- **Goals**: "my goal is more damage" (or die less, tank better, level faster, gear up). It tracks your progress and reports every 5 fights. "how is my goal" checks it any time.
+- **It speaks up on its own**, only out of combat and never repeating itself:
+  - after you die: what killed you and what to do
+  - cooldowns you didn't use
+  - too much idle time
+  - new personal bests
+  - level-ups: talents and training
+  - new upgrades in your bags
+  - gear below 20% durability
+  - Turn this off in Settings, or say "be quiet" (and "speak up" to turn it back on).
+- It understands more questions, for example "what should I do", "how do I handle multiple mobs", and "is X good" for a spell you haven't learned yet.
+- `/fc ask` goes through the same agent.
+
+The agent can't press buttons or play for you. The game blocks addons from casting or moving, and automation is against the rules. It watches, explains and suggests.

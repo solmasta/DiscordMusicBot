@@ -181,29 +181,461 @@ function A.spell(name)
   return out
 end
 
-local HELP = {
-  "I can answer questions about: why you died, your damage, what to press (rotation), gear upgrades,",
-  "talents, stats, mana/rage/energy, leveling, or any spell you name.",
-  "Examples: /fc ask why did I die  -  /fc ask what should I press  -  /fc ask is Rake good",
+-- ------------------------------------------------------------ more topics
+local function guideTipsMatching(words, n)
+  local out = {}
+  local g = FC.GetGuide and FC.GetGuide()
+  local pools = { (g and g.tips) or {} }
+  local _, class = UnitClass("player")
+  local L = FC.Leveling and FC.Leveling[class .. "|" .. FC.GetSpec()]
+  if L and L.tips then table.insert(pools, L.tips) end
+  for _, pool in ipairs(pools) do
+    for _, t in ipairs(pool) do
+      local low = string.lower(t)
+      for _, w in ipairs(words) do
+        if #out < (n or 3) and string.find(low, w, 1, true) then table.insert(out, t); break end
+      end
+    end
+  end
+  return out
+end
+
+function A.overview()
+  local out = {}
+  local ok, focus, tips = pcall(FC.LocalAdvice)
+  if ok and focus then
+    table.insert(out, "Your main focus right now: " .. focus .. ".")
+    for i = 1, math.min(3, #(tips or {})) do table.insert(out, tips[i]) end
+  end
+  local r = A.rotation()
+  if r[1] and r[1] ~= "There is no step-by-step guide for your spec yet." then
+    table.insert(out, "What to press:")
+    for i = 1, math.min(3, #r) do table.insert(out, r[i]) end
+  end
+  return out
+end
+
+function A.role()
+  local lines = capture(FC.CoachPage)
+  local out = section(lines, "You are")
+  if #out == 0 then out = { "You are " .. FC.GetKey() .. "." } end
+  return out
+end
+
+function A.lastfight()
+  local s = lastFight()
+  if not s then return { "No fight recorded yet. Fight something for 15 seconds or more." } end
+  local out = { string.format("Your last fight lasted %.0f seconds.", s.dur),
+    string.format("Damage %.0f per second, healing %.0f per second, damage taken %.0f per second.", s.dps, s.hps, s.dtps),
+    string.format("You did nothing for %.0f%% of it%s.", s.idle, (s.deaths or 0) > 0 and ", and you died" or "") }
+  local top, best = nil, 0
+  for n, r in pairs(s.spells or {}) do if (r.d or 0) > best then top, best = n, r.d end end
+  if top then table.insert(out, "Your biggest damage source was " .. top .. ".") end
+  return out
+end
+
+function A.progress()
+  local db = ForeverCoachDB or {}
+  local key = FC.GetKey()
+  local h, mine = db.hist or {}, {}
+  for _, e in ipairs(h) do if e.k == key then table.insert(mine, e) end end
+  local b = db.baselines and db.baselines[key]
+  if #mine < 2 then return { "I need a few more fights as " .. key .. " to show progress." } end
+  local out = {}
+  if b then table.insert(out, string.format("Over %d fights: usual DPS %.0f, best %.0f.", b.n, b.dps, b.bestDps or 0)) end
+  local half = math.floor(#mine / 2)
+  if half >= 1 then
+    local a1, a2 = 0, 0
+    for i = 1, half do a1 = a1 + mine[i].dps end
+    for i = half + 1, #mine do a2 = a2 + mine[i].dps end
+    a1, a2 = a1 / half, a2 / (#mine - half)
+    if a1 > 0 then
+      local ch = 100 * (a2 - a1) / a1
+      if ch >= 5 then table.insert(out, string.format("You're improving: recent fights average %.0f%% more DPS than earlier ones.", ch))
+      elseif ch <= -5 then table.insert(out, string.format("Recent fights average %.0f%% less DPS than earlier ones. Check the Coach tab tips.", -ch))
+      else table.insert(out, "Your DPS has been steady lately.") end
+    end
+  end
+  local deaths = 0
+  for _, e in ipairs(mine) do deaths = deaths + (e.d or 0) end
+  if deaths > 0 then table.insert(out, deaths .. " death(s) in your recent recorded fights.") end
+  return out
+end
+
+function A.idle()
+  local s = lastFight()
+  local out = { "Idle time is time in combat where you cast nothing. Every idle second is lost damage or healing." }
+  if s then table.insert(out, string.format("Last fight you were idle %.0f%% of the time.", s.idle)) end
+  table.insert(out, "Fix it by pressing your next ability as soon as the global cooldown ends, and keep a filler spell ready.")
+  local sug = FC.SuggestNext and FC.SuggestNext()
+  if sug then table.insert(out, "A good filler for you: " .. sug .. ".") end
+  return out
+end
+
+function A.cooldowns()
+  local s = lastFight()
+  local db = ForeverCoachDB or {}
+  local b = db.baselines and db.baselines[FC.GetKey()]
+  if not s then return { "No fight recorded yet." } end
+  local out = {}
+  for name, r in pairs(s.spells or {}) do
+    local cd = FC.BaseCooldown and FC.BaseCooldown(name)
+    if cd and cd >= 10 and s.dur >= cd then
+      local possible = math.floor(s.dur / cd) + 1
+      if (r.c or 0) < possible - 1 then
+        table.insert(out, string.format("%s: used %d time(s), was ready about %d times.", name, r.c or 0, possible))
+      end
+    end
+  end
+  local g = FC.GetGuide and FC.GetGuide()
+  for _, n in ipairs((g and g.ready) or {}) do
+    if FC.spellIndex[n] and not (s.spells and s.spells[n]) then table.insert(out, n .. ": not used at all last fight. The guide says to use it whenever it's ready.") end
+  end
+  if #out == 0 then out = { "You used your cooldowns about as often as they were available. Nice." } end
+  return trim(out, 6)
+end
+
+function A.buffs()
+  local out = section(capture(FC.CoachPage), "Before you pull")
+  if #out == 0 then out = { "I don't have a buff list for your spec. Keep your class buffs up before every pull." } end
+  return out
+end
+
+function A.dots()
+  local out = {}
+  for _, l in ipairs(section(capture(FC.CoachPage), "During the fight")) do
+    if string.find(l, "on your target", 1, true) or string.find(l, "stacks", 1, true) then table.insert(out, l) end
+  end
+  if #out == 0 then out = { "Your guide has no damage-over-time effects to keep up." } end
+  return out
+end
+
+function A.aoe()
+  local out = guideTipsMatching({ "aoe", "adds", "multi", "swipe", "cleave", "several", "packs", "trap" }, 3)
+  if #out == 0 then out = { "My guide for your spec says nothing specific about groups of enemies.",
+    "In general: pull fewer at once, kill the dangerous one first, and use area spells only when 3 or more are close together." } end
+  return out
+end
+
+function A.threat()
+  local out = guideTipsMatching({ "threat", "aggro", "taunt", "growl", "tank" }, 3)
+  local role = A.role()
+  if role[2] then table.insert(out, 1, role[2]) end
+  if #out == 0 then out = { "Damage dealers: let the tank hit first for a few seconds, and stop attacking if an enemy turns to you." } end
+  return out
+end
+
+function A.healing()
+  local s = lastFight()
+  local out = {}
+  if s then table.insert(out, string.format("Last fight you healed %.0f per second.", s.hps)) end
+  local spells = {}
+  for n, r in pairs((s and s.spells) or {}) do if (r.h or 0) > 0 then table.insert(spells, n) end end
+  if #spells > 0 then table.insert(out, "Healing came from: " .. table.concat(spells, ", ") .. ".") end
+  for _, t in ipairs(guideTipsMatching({ "heal", "rejuv", "regrowth" }, 2)) do table.insert(out, t) end
+  if #out == 0 then out = { "No healing recorded yet." } end
+  return out
+end
+
+function A.repairs(word)
+  pcall(FC.ScanCharacter)
+  local out = {}
+  for _, l in ipairs((FC.Char and FC.Char.issues) or {}) do
+    local low = string.lower(l)
+    if (word == "enchant" and string.find(low, "enchant", 1, true)) or (word == "durability" and string.find(low, "durability", 1, true))
+       or (word == "empty" and string.find(low, "empty", 1, true)) then table.insert(out, l) end
+  end
+  if #out == 0 then
+    out = { word == "enchant" and "All the slots I check have an enchant (or you're under level 30)." or
+      (word == "durability" and "Nothing is close to breaking." or "No empty gear slots.") }
+  end
+  return trim(out, 6)
+end
+
+-- What a stat does. Numbers only where the Forever stat guide gave them (Druid).
+local STATS = {
+  str = { "strength", "Strength raises melee attack power, so physical hits do more damage." },
+  agi = { "agility", "Agility raises crit chance, armor and dodge (and attack power for some classes and forms)." },
+  sta = { "stamina", "Stamina raises your maximum health. Tanks want it most." },
+  int = { "intellect", "Intellect raises your maximum mana and spell crit chance." },
+  spi = { "spirit", "Spirit raises health and mana regeneration, mostly when you haven't cast for 5 seconds." },
+  crit = { "crit", "Crit is the chance for a hit to do extra damage (double for physical attacks)." },
+  hit = { "hit", "Hit lowers your chance to miss. It stops helping at the hit cap." },
 }
+local DRUID_STATS = {
+  str = "Druids: 1 Strength = 2 melee attack power.",
+  agi = "Druids: 1 Agility = 1 attack power in Cat Form, 2 armor; 20 Agility = 1% crit and 1% dodge.",
+  sta = "1 Stamina = 10 health.",
+  int = "1 Intellect = 15 mana; Druids get 1% spell crit per 60 Intellect.",
+  hit = "Melee needs 8% hit against bosses.",
+}
+function A.statinfo(key)
+  local _, class = UnitClass("player")
+  local out = { STATS[key][2] }
+  if class == "DRUID" and DRUID_STATS[key] then table.insert(out, DRUID_STATS[key] .. " (Forever stat guide)") end
+  local w = FC.GetWeights and FC.GetWeights()
+  if w and w[key] then table.insert(out, string.format("Your current weight for it: %s (higher = matters more for you).", w[key])) end
+  return out
+end
+
+-- Race, professions and consumables from the Forever guides (only where pasted).
+local EXTRAS = {
+  ["DRUID|Feral Combat"] = {
+    race = { "Alliance: Night Elf, for Elune's Light (+10% crit for 15 seconds).", "Horde: Skyborne (2% haste from Wind Blessed). Tauren has no damage racial." },
+    profession = { "Engineering is the safest pick (explosives and gadgets), often with Mining.", "Leatherworking with Skinning gives upgrades while leveling and armor kits.", "The guide says professions are still being discovered on Forever." },
+    consumable = { "Cover Strength, Agility, attack power and one +2% crit elixir, plus a flask, food buff and a sharpening/weight stone.",
+      "Well Fed food also gives +5% experience from kills in Forever.",
+      "Camping buffs while leveling: Camp Chair (crit) is best, then Fish Bowl, Lodestone, Sharpening Wheel; Camp Tent for rested XP." },
+  },
+}
+function A.extra(kind)
+  local _, class = UnitClass("player")
+  local e = EXTRAS[class .. "|" .. FC.GetSpec()]
+  if e and e[kind] then return e[kind] end
+  if kind == "consumable" then return { "Eat Well Fed food: in Forever it also gives +5% experience from kills.", "Use elixirs for your main stat and a potion for emergencies." } end
+  return { "I don't have " .. kind .. " advice for " .. FC.GetSpec() .. " yet. Paste its Forever guide and it can be added." }
+end
+
+function A.pet()
+  local g = FC.GetGuide and FC.GetGuide()
+  local s = lastFight()
+  local out = {}
+  local petD, all = 0, 0
+  for n, r in pairs((s and s.spells) or {}) do
+    all = all + (r.d or 0)
+    if string.sub(n, 1, 5) == "Pet: " then petD = petD + (r.d or 0) end
+  end
+  if all > 0 then table.insert(out, string.format("Your pet did %.0f%% of your damage last fight.", 100 * petD / all)) end
+  if g and g.needPet then table.insert(out, "Your guide expects your pet out in every fight.") end
+  if #out == 0 then out = { "No pet damage recorded." } end
+  return out
+end
+
+function A.form()
+  local form = FC.ActiveForm and FC.ActiveForm() or ""
+  local g = FC.GetGuide and FC.GetGuide()
+  local out = { form ~= "" and ("You are in " .. form .. ".") or "You are not in a form or stance right now." }
+  if g and g.stance then table.insert(out, "Your guide wants " .. g.stance .. " for this spec.") end
+  local _, class = UnitClass("player")
+  if class == "DRUID" and FC.GetSpec() == "Feral Combat" then
+    table.insert(out, "Bear Form to tank, Cat Form for damage. The coach switches guides when you shift.")
+  end
+  return out
+end
+
+function A.talent(name)
+  local have, maxr = 0, nil
+  pcall(function()
+    for tab = 1, GetNumTalentTabs() do
+      for i = 1, GetNumTalents(tab) do
+        local n, _, _, _, r, m = GetTalentInfo(tab, i)
+        if n == name then have, maxr = r or 0, m end
+      end
+    end
+  end)
+  local out = { string.format("%s: you have %d%s point(s).", name, have, maxr and ("/" .. maxr) or "") }
+  local _, class = UnitClass("player")
+  local list = FC.Builds and FC.Builds[class .. "|" .. FC.GetSpec()]
+  local found = false
+  for _, b in ipairs(list or {}) do
+    local order = b.order and b.order()
+    if order then
+      local lvl, firstLvl, ranks = 10, nil, 0
+      for _, e in ipairs(order) do
+        for _ = 1, e[2] do
+          if e[1] == name then ranks = ranks + 1; firstLvl = firstLvl or lvl end
+          lvl = lvl + 1
+        end
+      end
+      if ranks > 0 then
+        found = true
+        table.insert(out, string.format("The %s takes %d rank(s), starting at level %d.", string.lower(b.name), ranks, firstLvl))
+      else
+        table.insert(out, "The " .. string.lower(b.name) .. " does not take it.")
+      end
+    end
+  end
+  for _, t in ipairs(guideTipsMatching({ string.lower(name) }, 2)) do table.insert(out, "Guide: " .. t) end
+  return out
+end
+
+function A.item(text)
+  local lines = capture(FC.ScoreItem, text)
+  return trim(lines, 8)
+end
+
+function A.addon()
+  return { "Coach tab: what to do and answers to your questions. Gear: upgrades in your bags. Build: talents and gear problems.",
+    "Combat log: /fc log or Alt-click the minimap button. Live hints: right-click the minimap button to turn them on or off.",
+    "Commands: /fc, /fc ask, /fc gear, /fc build, /fc weights, /fc score <item>, /fc log, /fc button, /fc minimap." }
+end
+
+local HELP = {
+  "I didn't catch that. I can answer questions about: why you died, your damage, what to press, cooldowns, buffs,",
+  "gear, enchants, repairs, talents (or a talent by name), stats (or a stat by name), mana/rage/energy,",
+  "leveling, race, professions, consumables, AoE, threat, your pet, your progress, or any spell you name.",
+  "Tip: shift-click an item into the box and ask \"is this good?\"",
+}
+
+-- ------------------------------------------------------------ understanding the question
+local SYN = {
+  dmg = "damage", dps = "damage dps", u = "you", ur = "your", r = "are", wat = "what", wut = "what", whats = "what is",
+  y = "why", pls = "please", plz = "please", cd = "cooldown", cds = "cooldown", aggro = "threat", oom = "mana",
+  xp = "experience", lvl = "level", lvling = "leveling", gear = "gear", items = "item", eq = "gear", rot = "rotation",
+  dots = "dot", buffs = "buff", talents = "talent", stats = "stat", profs = "profession", professions = "profession",
+  consumables = "consumable", pots = "potion", potions = "potion", elixirs = "elixir", stam = "stamina", agi = "agility",
+  str = "strength", int = "intellect", spi = "spirit", aoe = "aoe", adds = "aoe", heals = "heal", healing = "heal",
+}
+
+local function normalize(text)
+  local t = string.lower(text or "")
+  t = string.gsub(t, "|c%x%x%x%x%x%x%x%x", ""); t = string.gsub(t, "|r", "")
+  t = string.gsub(t, "|h%[(.-)%]|h", " %1 "); t = string.gsub(t, "|h", ""); t = string.gsub(t, "|h", "")
+  t = string.gsub(t, "'", "")
+  t = string.gsub(t, "[^%w%s]", " ")
+  local words = {}
+  for w in string.gmatch(t, "%S+") do table.insert(words, SYN[w] or w) end
+  return " " .. table.concat(words, " ") .. " "
+end
+local function squash(s) return (string.gsub(string.lower(s or ""), "[^%w]", "")) end
+
+-- Each topic: words (substring of the normalized question, padded with spaces where needed) and weights.
+local TOPICS = {
+  { "death", 3, { "die", "died", "dying", "death", "dead", "killed", "kill me", "surviv", "keep dying", "taking damage", "take damage", "too much damage" } },
+  { "lastfight", 3, { "last fight", "that fight", "summary", "how did i do", "how long" } },
+  { "progress", 3, { "progress", "improv", "getting better", "trend", "best fight", "compared", "over time" } },
+  { "idle", 3, { "idle", "downtime", "doing nothing", "afk", "waiting" } },
+  { "cooldowns", 3, { "cooldown", "on cd", "burst" } },
+  { "buffs", 3, { " buff", "prebuff", "pre buff", "before pull", "before i pull", "before the fight" } },
+  { "dots", 3, { " dot ", "bleed", "debuff", "dot " } },
+  { "aoe", 4, { "aoe", "multiple", "groups", "pack", "many mobs", "several", "more than one", "lots of mobs", "adds" } },
+  { "threat", 3, { "threat", "taunt", "pull off", "tank" } },
+  { "healing", 2, { " heal" , "hps", "self heal" } },
+  { "enchant", 4, { "enchant" } },
+  { "durability", 4, { "repair", "durability", "broken" } },
+  { "empty", 2, { "empty slot", "missing gear", "empty" } },
+  { "talents", 3, { "talent", "build", "respec", "spec into", "points", "tree" } },
+  { "gear", 2, { "gear", "upgrade", "item", "equip", "loot", "weapon", "ring", "bag", "inventory", "wear" } },
+  { "stats", 2, { "stat", "weight", "hit cap", "priority" } },
+  { "leveling", 3, { "level", "train", "trainer", "experience", "quest" } },
+  { "resource", 3, { "mana", "rage", "energy", "drink", "resource" } },
+  { "rotation", 2, { "rotation", "press", "what do i press", "what should i press", "what should i cast", "opener", "how do i play", "how to play", "cast", "next", "use first", "spam" } },
+  { "dps", 2, { "damage", "low", "weak", "better", "improve", "slow", "more dps", "parse" } },
+  { "role", 3, { "my role", "what am i", "am i a", "who am i", "what is my spec", "what spec" } },
+  { "race", 4, { "race", "racial", "night elf", "skyborne", "tauren" } },
+  { "profession", 4, { "profession", "engineering", "leatherworking", "mining", "skinning" } },
+  { "consumable", 4, { "consumable", "potion", "elixir", "flask", "food", "buff food", "camp" } },
+  { "pet", 3, { "pet" } },
+  { "form", 3, { "form", "stance", "bear", "cat", "shift" } },
+  { "overview", 2, { "tips", "advice", "help me", "what now", "what should i do", "what do i do", "where do i start", "how am i doing", "anything", "what can i do better", "focus" } },
+  { "addon", 3, { "addon", "command", "minimap", "how do i use", "settings", "hint banner", "combat log", "button" } },
+}
+local STAT_WORDS = { strength = "str", agility = "agi", stamina = "sta", intellect = "int", spirit = "spi", crit = "crit", hit = "hit" }
+
+local RUN = {
+  death = A.death, lastfight = A.lastfight, progress = A.progress, idle = A.idle, cooldowns = A.cooldowns,
+  buffs = A.buffs, dots = A.dots, aoe = A.aoe, threat = A.threat, healing = A.healing,
+  enchant = function() return A.repairs("enchant") end, durability = function() return A.repairs("durability") end,
+  empty = function() return A.repairs("empty") end, talents = A.talents, gear = A.gear, stats = A.stats,
+  leveling = A.leveling, resource = A.resource, rotation = A.rotation, dps = A.dps, role = A.role,
+  race = function() return A.extra("race") end, profession = function() return A.extra("profession") end,
+  consumable = function() return A.extra("consumable") end, pet = A.pet, form = A.form, overview = A.overview, addon = A.addon,
+}
+
+-- Known names mentioned in the question (spells you know, talents in your tree or build).
+local function findName(q, names)
+  local best, len = nil, 0
+  local qs = squash(q)
+  for name in pairs(names) do
+    local s = squash(name)
+    if string.len(s) > len and string.len(s) >= 3 then
+      if string.find(q, " " .. string.lower(name) .. " ", 1, true) or (string.len(s) >= 6 and string.find(qs, s, 1, true)) then
+        best, len = name, string.len(s)
+      end
+    end
+  end
+  return best
+end
+
+local function talentNames()
+  local t = {}
+  pcall(function()
+    for tab = 1, GetNumTalentTabs() do
+      for i = 1, GetNumTalents(tab) do
+        local n = GetTalentInfo(tab, i)
+        if type(n) == "string" then t[n] = true end
+      end
+    end
+  end)
+  local _, class = UnitClass("player")
+  for _, b in ipairs((FC.Builds and FC.Builds[class .. "|" .. FC.GetSpec()]) or {}) do
+    local order = b.order and b.order()
+    for _, e in ipairs(order or {}) do t[e[1]] = true end
+  end
+  return t
+end
 
 -- Returns a list of answer lines.
 function FC.LocalAnswer(question)
-  local q = string.lower(question or "")
-  -- A spell you know, named in the question (longest name wins, so "Ferocious Bite" beats "Bite")
-  local spell, len = nil, 0
-  for name in pairs(FC.spellIndex or {}) do
-    local l = string.len(name)
-    if l > len and l >= 3 and string.find(q, string.lower(name), 1, true) then spell, len = name, l end
+  -- An item link: score it
+  FC.answerMeta = nil
+  if string.find(question or "", "|Hitem:", 1, true) then FC.answerMeta = { topic = "item" }; return A.item(question) end
+
+  local q = normalize(question)
+  local scores = {}
+  for _, t in ipairs(TOPICS) do
+    for _, w in ipairs(t[3]) do
+      if string.find(q, w, 1, true) then scores[t[1]] = (scores[t[1]] or 0) + t[2] end
+    end
   end
-  if has(q, { "die", "died", "death", "dead", "killed", "surviv", "tank damage", "taking damage", "take damage" }) then return A.death() end
-  if spell and not has(q, { "talent" }) then return A.spell(spell) end
-  if has(q, { "talent", "build", "respec", "spec into", "points" }) then return A.talents() end
-  if has(q, { "gear", "upgrade", "item", "equip", "armor", "weapon", "ring", "loot" }) then return A.gear() end
-  if has(q, { "stat", "weight", "agility", "strength", "intellect", "stamina", "crit", "hit cap" }) then return A.stats() end
-  if has(q, { "level", "train", "trainer", "xp", "experience" }) then return A.leveling() end
-  if has(q, { "mana", "rage", "energy", "oom", "drink" }) then return A.resource() end
-  if has(q, { "rotation", "press", "priority", "what do i", "what should i", "opener", "how do i play", "cast" }) then return A.rotation() end
-  if has(q, { "dps", "damage", "low", "weak", "better", "improve", "slow" }) then return A.dps() end
-  return HELP
+
+  -- Named things win when the question is about them
+  local spells = {}
+  for n in pairs(FC.spellIndex or {}) do spells[n] = true end
+  local spell = findName(q, spells)
+  local talent = findName(q, talentNames())
+  if talent and (scores.talents or (not spell)) then
+    FC.answerMeta = { topic = "talent", subject = talent }
+    local out = A.talent(talent)
+    if spell and spell ~= talent then for _, l in ipairs(A.spell(spell)) do table.insert(out, l) end end
+    return out
+  end
+  if spell and not scores.death and not scores.talents and not scores.gear then
+    -- "X or Y?": answer both spells
+    local rest = string.gsub(q, " " .. string.lower(spell) .. " ", " ")
+    spells[spell] = nil
+    local second = findName(rest, spells)
+    FC.answerMeta = { topic = "spell", subject = spell }
+    local out = A.spell(spell)
+    if second then table.insert(out, "--"); for _, l in ipairs(A.spell(second)) do table.insert(out, l) end end
+    return out
+  end
+
+  -- "what does agility do"
+  for word, key in pairs(STAT_WORDS) do
+    if string.find(q, " " .. word .. " ", 1, true) and (string.find(q, " do ", 1, true) or string.find(q, " what ", 1, true) or string.find(q, " mean", 1, true)) then
+      FC.answerMeta = { topic = "stat", subject = key }
+      return A.statinfo(key)
+    end
+  end
+
+  -- Best topic; add the runner-up when it scores nearly as high
+  local order = {}
+  for k, v in pairs(scores) do table.insert(order, { k, v }) end
+  table.sort(order, function(a, b) return a[2] > b[2] end)
+  if #order == 0 then
+    local out = {}
+    for _, l in ipairs(HELP) do table.insert(out, l) end
+    return out
+  end
+  FC.answerMeta = { topic = order[1][1] }
+  local out = RUN[order[1][1]]() or {}
+  if order[2] and order[2][2] >= order[1][2] and RUN[order[2][1]] then
+    table.insert(out, "--")
+    for _, l in ipairs(RUN[order[2][1]]() or {}) do table.insert(out, l) end
+  end
+  return out
 end
+
+FC.AssistantRun = RUN
+FC.AssistantA = A

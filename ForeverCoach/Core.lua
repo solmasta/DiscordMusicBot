@@ -569,6 +569,7 @@ function FC.EndFight()
   FC.Print(string.format("Fight %.0fs  DPS %.0f  HPS %.0f  idle %.0f%%", s.dur, s.dps, s.hps, s.idle))
   for i = 1, #notes do FC.Print("- " .. notes[i]) end
   if #notes > 0 and FC.UI then FC.UI.Show(notes[1]) end
+  if FC.AgentFightEnd then pcall(FC.AgentFightEnd, s, key) end
   if FC.UI and FC.UI.Refresh and FC.UI.IsShown and FC.UI.IsShown() then FC.UI.Refresh() end
 end
 
@@ -593,20 +594,34 @@ function FC.Ask(text)
     return
   end
   if string.len(text) > 300 then text = string.sub(text, 1, 300) end
+  if FC.AgentAsk then
+    local lines = FC.AgentAsk(text) or {}
+    FC.Print("Q: " .. text)
+    for _, l in ipairs(lines) do FC.Print("  " .. l) end
+    return
+  end
+  FC.AskRecord(text)
+  FC.Print("Q: " .. text)
+  local last = db.questions[#db.questions]
+  for _, l in ipairs(last and last.answer or { "I couldn't answer that right now. Try again out of combat." }) do FC.Print("  " .. l) end
+  if FC.UI and FC.UI.IsShown and FC.UI.IsShown() then FC.UI.Refresh() end
+end
+
+-- Stores a question (and the answer shown) so the optional companion can answer it too.
+function FC.AskRecord(text, lines)
+  ForeverCoachDB = ForeverCoachDB or {}
+  local db = ForeverCoachDB
   db.questions = db.questions or {}
   local id = time()
   for _, e in ipairs(db.questions) do if e.id >= id then id = e.id + 1 end end
-  local entry = { id = id, q = text }
-  if FC.LocalAnswer then
+  local entry = { id = id, q = text, answer = lines }
+  if not lines and FC.LocalAnswer then
     local ok, lines = pcall(FC.LocalAnswer, text)
     if ok and type(lines) == "table" then entry.answer = lines end
   end
   table.insert(db.questions, entry)
   while #db.questions > MAX_Q do table.remove(db.questions, 1) end
   FC.AskExport()
-  FC.Print("Q: " .. text)
-  for _, l in ipairs(entry.answer or { "I couldn't answer that right now. Try again out of combat." }) do FC.Print("  " .. l) end
-  if FC.UI and FC.UI.IsShown and FC.UI.IsShown() then FC.UI.Refresh() end
 end
 
 -- ------------------------------------------------------------ live hints
