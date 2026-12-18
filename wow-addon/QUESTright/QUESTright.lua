@@ -19,6 +19,16 @@ local refreshHint   -- defined below; updates the hint text under the arrow
 
 local function say(msg) print(PREFIX .. msg) end
 
+-- WoW Forever's own zones have map IDs above the classic ones (from Questie's Forever zone
+-- table). Used when the game's map list can't find a zone by name.
+local FOREVER_MAPS = { ["zephras isle"] = 2521, ["riverglades"] = 2548, ["shen'dralas"] = 2652,
+                       ["mount hyjal"] = 2482, ["darkspear islands"] = 2524 }
+-- names compared without case, spaces or punctuation (so ' and the curly apostrophe match)
+function FQ_NameKey(n) return (tostring(n or ""):lower():gsub("[^%w]", "")) end
+local FOREVER_BY_KEY = {}
+for k, v in pairs(FOREVER_MAPS) do FOREVER_BY_KEY[FQ_NameKey(k)] = v end
+function FQ_ForeverMap(name) return FOREVER_BY_KEY[FQ_NameKey(name)] end
+
 ---------------------------------------------------------------------------
 -- Quest log compatibility: newer clients use C_QuestLog, older ones the
 -- global GetQuestLog* functions. Everything else goes through these three.
@@ -2927,20 +2937,24 @@ local function findMapByName(name)
     if not (C_Map and C_Map.GetMapInfo) then return end
     if not mapNames then
         mapNames = {}
-        for id = 1, 2500 do
+        -- (Forever's own zones are numbered up to about 2700, so look well past that)
+        for id = 1, 4000 do
             local ok, info = pcall(C_Map.GetMapInfo, id)
             if ok and info and info.name and info.name ~= "" then
-                local key = info.name:lower()
+                local key = FQ_NameKey(info.name)
                 local prev = mapNames[key]
                 if not prev or (info.mapType == 3 and prev.t ~= 3) then mapNames[key] = { id = id, t = info.mapType } end
             end
         end
     end
-    name = name:lower():gsub("^%s+", ""):gsub("%s+$", "")
-    local hit = mapNames[name]
+    local key = FQ_NameKey(name)
+    if key == "" then return end
+    local hit = mapNames[key]
     if hit then return hit.id end
+    local fm = FQ_ForeverMap(name)
+    if fm then return fm end
     for k, v in pairs(mapNames) do
-        if k:find(name, 1, true) then return v.id end
+        if k:find(key, 1, true) then return v.id end
     end
 end
 
@@ -3305,12 +3319,20 @@ local function builtinRoute(name)
     end
 end
 
+local lastGuideErr, lastGuideErrAt = nil, -100
 local function startQuestGuide(name)
     local text = db.guides[name] or builtinRoute(name)
     if not text then return end
     if FQ_TeamLocalChange then FQ_TeamLocalChange() end
     local steps, err = parseQuestGuide(text)
-    if not steps then say(err) return end
+    if not steps then
+        local now = GetTime()
+        if lastGuideErr ~= name .. err or now - lastGuideErrAt > 60 then
+            lastGuideErr, lastGuideErrAt = name .. err, now
+            say("Can't start '" .. name .. "': " .. err)
+        end
+        return
+    end
     FQ_SyncCompleted(true)
     local kept, skipped = {}, 0
     for _, st in ipairs(steps) do
@@ -3850,21 +3872,21 @@ local function findMapByName(name)
     if C_Map.GetFallbackWorldMapID then roots[#roots + 1] = C_Map.GetFallbackWorldMapID() end
     roots[#roots + 1] = 947
     roots[#roots + 1] = 946
-    local want = name:lower()
+    local want = FQ_NameKey(name)
     local zoneType = (Enum and Enum.UIMapType and Enum.UIMapType.Zone) or 3
     local fallback
     for _, root in ipairs(roots) do
         local ok, kids = pcall(C_Map.GetMapChildrenInfo, root, nil, true)
         if ok and type(kids) == "table" then
             for _, k in ipairs(kids) do
-                if k.name and k.name:lower() == want then
+                if k.name and FQ_NameKey(k.name) == want then
                     if k.mapType == zoneType then return k.mapID end
                     fallback = fallback or k.mapID
                 end
             end
         end
     end
-    return fallback
+    return fallback or FQ_ForeverMap(name)
 end
 FQ_FindMapByName = findMapByName
 
