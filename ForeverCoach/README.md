@@ -115,3 +115,13 @@ A small movable window that shows what is happening during a fight, with timesta
 - Fights now also record who hurt you most, and how many live hints fired. The AI sees both, plus the built-in guide for your spec so it builds on it instead of repeating it.
 - The companion filters invented spells, can show exactly what it would send (`--dry-run`), retries once on bad JSON, and has a README with setup steps.
 - 0.7.1 (companion only): free by default. It now uses a local Ollama model when no Anthropic key is set, and also supports any OpenAI-compatible server.
+
+## 0.8.0: built-in assistant (free, nothing to install)
+
+Everything runs inside the game. No program, no account, no key.
+
+- Ask the coach a question in the box at the bottom of the Coach tab, or with `/fc ask <question>`. It answers at once from your own fights, gear, talents and the built-in guides.
+- It understands questions about: why you died (who hit you hardest, your emergency buttons), your damage, what to press, gear upgrades, talents, stats, mana/rage/energy, leveling, and any spell you name ("is Rake good?").
+- The last two questions and answers stay on the Coach tab.
+- It matches keywords and builds the answer from your data. It is not a chat AI, so off-topic questions get a list of what it can answer.
+- The companion app is still optional for anyone who wants extra AI-written notes; the addon never needs it.

@@ -179,6 +179,8 @@ local WHY = {
   ["Holy Shield"] = "blocks more attacks and builds threat",
 }
 
+FC.WHY = WHY
+
 -- Best thing to press right now: a ready guide spell, else your most-used spell that is ready.
 function FC.SuggestNext()
   local g = FC.GetGuide()

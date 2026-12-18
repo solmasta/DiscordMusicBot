@@ -589,18 +589,23 @@ function FC.Ask(text)
   text = string.gsub(text or "", "^%s+", "")
   text = string.gsub(text, "%s+$", "")
   if text == "" then
-    FC.Print("Usage: /fc ask <your question>, for example /fc ask should I use Rip on adds?")
-    FC.Print("The AI coach answers when the optional companion app runs; then /reload and open the Coach tab.")
+    FC.Print("Ask me anything about your character, for example: /fc ask why did I die, /fc ask what should I press, /fc ask is Rake good")
     return
   end
   if string.len(text) > 300 then text = string.sub(text, 1, 300) end
   db.questions = db.questions or {}
   local id = time()
   for _, e in ipairs(db.questions) do if e.id >= id then id = e.id + 1 end end
-  table.insert(db.questions, { id = id, q = text })
+  local entry = { id = id, q = text }
+  if FC.LocalAnswer then
+    local ok, lines = pcall(FC.LocalAnswer, text)
+    if ok and type(lines) == "table" then entry.answer = lines end
+  end
+  table.insert(db.questions, entry)
   while #db.questions > MAX_Q do table.remove(db.questions, 1) end
   FC.AskExport()
-  FC.Print("Question saved. Run the companion app, then /reload to see the answer on the Coach tab.")
+  FC.Print("Q: " .. text)
+  for _, l in ipairs(entry.answer or { "I couldn't answer that right now. Try again out of combat." }) do FC.Print("  " .. l) end
   if FC.UI and FC.UI.IsShown and FC.UI.IsShown() then FC.UI.Refresh() end
 end
 

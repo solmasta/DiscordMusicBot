@@ -6,7 +6,7 @@ local S = FC.UI.Solid
 
 local TABS = { "Coach", "Stats", "Gear", "Build", "Settings" }
 local BLURB = {
-  Coach = "What to do, step by step, plus what the coach learned from your fights.",
+  Coach = "What to do, step by step. Ask the coach anything in the box at the bottom.",
   Stats = "How your recent fights compare with your usual numbers.",
   Gear = "Upgrades found in your bags, scored by your stat weights.",
   Build = "Recommended talent build, how yours compares, and gear problems.",
@@ -131,12 +131,13 @@ blurb:SetWidth(460); blurb:SetJustifyH("LEFT")
 blurb:SetTextColor(0.6, 0.65, 0.7)
 
 -- ------------------------------------------------------------ scrolling page
+local VIEW_H = 276
 local view = CreateFrame("ScrollFrame", nil, f)
 view:SetPoint("TOPLEFT", f, "TOPLEFT", 18, -112)
-view:SetWidth(452); view:SetHeight(310)
+view:SetWidth(452); view:SetHeight(VIEW_H)
 view:EnableMouseWheel(true)
 local child = CreateFrame("Frame", nil, view)
-child:SetWidth(446); child:SetHeight(310)
+child:SetWidth(446); child:SetHeight(VIEW_H)
 view:SetScrollChild(child)
 local body = child:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 body:SetPoint("TOPLEFT", child, "TOPLEFT", 0, 0)
@@ -147,7 +148,7 @@ if body.SetSpacing then body:SetSpacing(3) end
 -- slim scrollbar
 local track = CreateFrame("Frame", nil, f)
 track:SetPoint("TOPLEFT", f, "TOPLEFT", 476, -112)
-track:SetWidth(6); track:SetHeight(310)
+track:SetWidth(6); track:SetHeight(VIEW_H)
 S(track, "BACKGROUND", 0.12, 0.14, 0.18, 1):SetAllPoints(track)
 local thumb = CreateFrame("Button", nil, track)
 thumb:SetWidth(6); thumb:SetHeight(40)
@@ -163,12 +164,12 @@ local function syncThumb()
   local range = scrollRange()
   if range <= 0 then track:Hide(); return end
   track:Show()
-  local viewH, total = 310, 310 + range
-  local th = math.max(24, 310 * viewH / total)
+  local viewH, total = VIEW_H, VIEW_H + range
+  local th = math.max(24, VIEW_H * viewH / total)
   thumb:SetHeight(th)
   local frac = view:GetVerticalScroll() / range
   thumb:ClearAllPoints()
-  thumb:SetPoint("TOPLEFT", track, "TOPLEFT", 0, -frac * (310 - th))
+  thumb:SetPoint("TOPLEFT", track, "TOPLEFT", 0, -frac * (VIEW_H - th))
 end
 local function setScroll(v)
   local range = scrollRange()
@@ -188,9 +189,49 @@ thumb:SetScript("OnUpdate", function(self)
   if type(top) ~= "number" or type(cy) ~= "number" then return end
   local y = top - cy / track:GetEffectiveScale()
   local th = self:GetHeight()
-  local frac = (y - th / 2) / math.max(1, 310 - th)
+  local frac = (y - th / 2) / math.max(1, VIEW_H - th)
   setScroll(frac * scrollRange())
 end)
+
+-- ------------------------------------------------------------ ask bar (Coach tab)
+local askBar = CreateFrame("Frame", nil, f)
+askBar:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 18, 14)
+askBar:SetWidth(464); askBar:SetHeight(28)
+S(askBar, "BACKGROUND", 0.10, 0.12, 0.16, 1):SetAllPoints(askBar)
+FC.UI.Border(askBar, 0.25, 0.30, 0.38, 1)
+local askBox = CreateFrame("EditBox", "ForeverCoachAskBox", askBar)
+askBox:SetPoint("TOPLEFT", askBar, "TOPLEFT", 8, -4)
+askBox:SetPoint("BOTTOMRIGHT", askBar, "BOTTOMRIGHT", -60, 4)
+pcall(askBox.SetFontObject, askBox, "ChatFontNormal")
+askBox:SetAutoFocus(false)
+askBox:SetMaxLetters(300)
+local askHint = askBar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+askHint:SetPoint("LEFT", askBar, "LEFT", 10, 0)
+askHint:SetTextColor(0.5, 0.55, 0.6)
+askHint:SetText("Ask the coach, e.g. why did I die?  what should I press?")
+local function syncHint()
+  local t = askBox:GetText()
+  if (t == nil or t == "") and not askBox:HasFocus() then askHint:Show() else askHint:Hide() end
+end
+local function submit()
+  local t = askBox:GetText()
+  askBox:SetText(""); askBox:ClearFocus()
+  if t and string.gsub(t, "%s", "") ~= "" then
+    FC.Ask(t)
+    current = "Coach"; FC.UI.Refresh()
+  end
+  syncHint()
+end
+askBox:SetScript("OnEnterPressed", submit)
+askBox:SetScript("OnEscapePressed", function(self) self:ClearFocus(); syncHint() end)
+askBox:SetScript("OnEditFocusGained", function() askHint:Hide() end)
+askBox:SetScript("OnEditFocusLost", syncHint)
+askBox:SetScript("OnTextChanged", syncHint)
+local askBtn = flatButton(askBar, 48, 20, "Ask")
+askBtn:SetPoint("RIGHT", askBar, "RIGHT", -5, 0)
+askBtn:SetScript("OnClick", submit)
+askBar:SetScript("OnMouseDown", function() askBox:SetFocus() end)
+askBar:EnableMouse(true)
 
 -- ------------------------------------------------------------ settings page
 local settings = CreateFrame("Frame", nil, f)
@@ -288,12 +329,13 @@ function FC.UI.Refresh()
   end
   if current == "Settings" then
     blurb:SetText("Options")
-    view:Hide(); track:Hide(); settings:Show()
+    view:Hide(); track:Hide(); askBar:Hide(); settings:Show()
     cbHints.refresh(); cbMini.refresh(); cbFloat.refresh(); cbLog.refresh()
     clearBtn:SetLabel("Clear learned data")
     return
   end
   settings:Hide(); view:Show()
+  if current == "Coach" then askBar:Show() else askBar:Hide() end
   blurb:SetText(BLURB[current] or "")
   local text = pageText(current)
   if text == "" then text = GREY .. "Nothing here yet. Fight something for 15 seconds or more and check back.|r" end

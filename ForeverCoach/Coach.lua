@@ -216,13 +216,13 @@ function FC.CoachPage()
   -- Questions you asked the AI coach
   local qs = ForeverCoachDB and ForeverCoachDB.questions
   if qs and #qs > 0 then
-    FC.Print("Your questions to the AI coach:")
+    FC.Print("Your questions:")
     local ans = {}
     for _, x in ipairs((a and a.answers) or {}) do ans[x.id] = x.a end
-    for i = #qs, 1, -1 do
+    for i = #qs, math.max(1, #qs - 1), -1 do
       FC.Print("- You asked: " .. qs[i].q)
-      if ans[qs[i].id] then FC.Print("    Answer: " .. ans[qs[i].id])
-      else FC.Print("    Waiting for an answer. Run the companion app, then /reload.") end
+      for _, l in ipairs(qs[i].answer or {}) do FC.Print("    " .. l) end
+      if ans[qs[i].id] then FC.Print("    AI companion: " .. ans[qs[i].id]) end
     end
   end
 
