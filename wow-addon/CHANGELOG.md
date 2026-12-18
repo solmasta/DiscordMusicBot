@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.58-beta
+- Each character has its own progress: area, guide, route, finished quests and team log are saved per character, so logging into another character no longer shows the first one's guide. Settings, window positions and learned quest spots are still shared. The first character you log in with after updating keeps the existing progress.
+- Team up: followers now see exactly the party leader's route and step (same steps, same order, same step number), even when their own quest history differs. The leader's QUESTright sends its route to the party and moves everyone along when it moves on. The guide window says "<leader>'s route". Pressing Rebuild plans your own route instead (and stops following until you press Follow leader).
+- Team up: level ranges are shown when teaming. Following a leader, the Join pop-up and the shared chat line show the area's levels (e.g. "Stranglethorn Vale (levels 30-45)"), you're warned when your level doesn't fit, and the leader is told which party members are too low or too high.
+- Team up: fixed the Team window saying a party member doesn't have QUESTright (or is offline) right after Test connection said they're OK. Any message from a party member now counts, and "offline" is only shown when the game says they're offline.
+- Team up: new "Tell others about QUESTright" button (or /fq team tell) whispers party members who don't have QUESTright where to get it on CurseForge (once per session each). /fq team link <url> changes the link.
+- Team up messages are paced to stay inside the game's addon-message limit, and the route is only re-sent to the players who ask for it.
+- Waypoint arrow reviewed: direction and distance were checked against the game's coordinate rules for targets all around you at different facings (no errors found).
+
 ## 0.9.57-beta
 - Team log: a Log button on the Team up window (or /fq team log) opens a log of every Team up message QUESTright sent and received: hidden party and whisper messages (with the game's answer), the party-chat share lines, party changes, who you followed, and connection test results. Select all, then Ctrl+C to copy it. It keeps the last 400 lines, even over a /reload. /fq team log clear empties it.
 

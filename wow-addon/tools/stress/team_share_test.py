@@ -92,4 +92,33 @@ T.slash("Alice", "team test"); T.pump(8)
 out = said(T, "Alice")
 check(out.count(": OK") >= 2, "normal server: Test connection says both are OK")
 T.finish(exit=False); ok = ok and T.ok
+
+# ---------------- 4. a member whose only message is a Test-connection ping ----------------
+T = tt.Team(["Alice", "Bob", "Carol"]); check = T.check
+T.logout("Carol")                       # Carol's client is "quiet": we only inject her ping
+T.set_party(["Alice", "Bob", "Carol"], "Alice"); T.pump(12)
+row(T, "Alice", "Carol"); T.pump(9)
+before = row(T, "Alice", "Carol")
+check("no QUESTright" in before, "(setup) Alice hasn't heard from Carol: " + before)
+T.clients["Alice"][1].MOCK.event("CHAT_MSG_ADDON", "QUESTright", "PING~123~0.9.58", "PARTY", "Carol-Forever")
+T.pump(2)
+after = row(T, "Alice", "Carol")
+check("no QUESTright" not in after and "v0.9.58" in after, "Carol pressed Test connection: Alice's window now shows she has QUESTright: " + after)
+T.finish(exit=False); ok = ok and T.ok
+
+# ---------------- 5. level requirements are shown ----------------
+T = tt.Team(["Alice", "Bob"], levels={"Alice": 30, "Bob": 12}); check = T.check
+T.set_party(["Alice", "Bob"], "Alice"); T.pump(4)
+T.clients["Bob"][0].execute("MOCK.prints = {}")
+T.slash("Alice", "area Stranglethorn Vale"); T.pump(6)
+out = said(T, "Bob")
+check("levels 30-45" in out and "too hard" in out, "Bob (lv 12) is told Stranglethorn is for 30-45 and too hard for him")
+T.clients["Alice"][0].execute("MOCK.prints = {}")
+T.slash("Alice", "team share"); T.pump(3)
+line = next((m for (who, m) in reversed(T.chatlog) if who == "Alice"), "")
+check("(levels 30-45)" in line, "the shared chat line shows the level range: " + line)
+check("Note: Bob is level 12" in said(T, "Alice"), "Alice is told Bob's level doesn't fit")
+r = row(T, "Bob", "Alice")
+check("lv 30" in r, "Bob's window shows Alice's level: " + r)
+T.finish(exit=False); ok = ok and T.ok
 sys.exit(0 if ok else 1)

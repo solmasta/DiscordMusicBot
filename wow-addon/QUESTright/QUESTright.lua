@@ -326,6 +326,8 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
         if questStep then
             -- Quest steps finish when the quest log says so (accepted / done / turned in).
             if not active.arrived then active.arrived = true; chime() end
+        elseif FQ_TeamMirroring and FQ_TeamMirroring() and routeIndex > 0 then
+            if not active.arrived then active.arrived = true; chime() end   -- the leader moves the steps
         else
             chime()
             if routeIndex > 0 then
@@ -705,6 +707,8 @@ function usage()
     print("  /fq team test             check that QUESTright can reach your party members (and how)")
     print("  /fq team debug            show every QUESTright team message sent and received")
     print("  /fq team log [clear]      Team log window: every Team up message, to copy (or clear it)")
+    print("  /fq team tell             whisper party members without QUESTright where to get it")
+    print("  /fq team link <url>       the download link 'Tell others' sends")
     print("  /fq share                 open the Share window (also the Share button on the guide)")
     print("  /fq share <quest>|all     send a quest, or your whole log, to your party")
     print("  /fq stop <pickup|do|turnin> <quest> <x> <y>   save a quest stop")
@@ -1761,9 +1765,36 @@ local function planRoute(silent)
     handlers.route()
     return true, #seq
 end
-FQ_Replan = planRoute
+FQ_Replan = function(silent, ...)
+    -- following the party leader's route: their plan is used, not ours
+    if FQ_TeamMirroring and FQ_TeamMirroring() then return true, "following the party leader's route" end
+    return planRoute(silent, ...)
+end
 
-function handlers.plan() planRoute(false) end
+-- Team up: the party leader's route, shown as-is to the players following them
+function FQ_RouteSnapshot() return db.route, routeIndex end
+function FQ_StopTitle(st)
+    if st.key and st.stage and not st.entrance then
+        return STAGE_NAME[st.stage] .. ": " .. st.key .. (st.guess and " (assumed)" or "")
+    end
+    return st.title or (st.entrance and "Quest hub") or "Waypoint"
+end
+function FQ_SetMirroredRoute(route, idx)
+    db.route = route
+    if #route == 0 or (idx or 0) < 1 then routeIndex = 0; clearActive() return end
+    routeIndex = math.min(idx, #route) - 1
+    nextInRoute()
+end
+function FQ_SetRouteIndex(idx)
+    if not db.route or idx < 1 or idx > #db.route or idx == routeIndex then return end
+    routeIndex = idx - 1
+    nextInRoute()
+end
+
+function handlers.plan()
+    if FQ_TeamLocalChange then FQ_TeamLocalChange() end   -- your own plan: stop following
+    planRoute(false)
+end
 
 function handlers.add(args)
     local x, y, title = args:match("^([%d%.]+)[%s,]+([%d%.]+)%s*(.*)$")
@@ -2423,6 +2454,7 @@ end
 
 function FQ_CheckProgress()
     if not db then return end
+    if FQ_TeamMirroring and FQ_TeamMirroring() then return end   -- the leader moves the steps
     local guard = 0
     while routeIndex > 0 and active and guard < 20 and stepDone(active) do
         guard = guard + 1
@@ -2600,7 +2632,9 @@ function guideUpdate()
     end
 
     local act = actionFor(step)
-    guide.stepNo:SetText(string.format("Step %d of %d   |cff888888%d%% done|r", routeIndex, #route, math.floor(100 * (routeIndex - 1) / #route)))
+    local whose = FQ_TeamMirrorName and FQ_TeamMirrorName()
+    guide.stepNo:SetText(string.format("Step %d of %d   |cff888888%d%% done|r%s", routeIndex, #route, math.floor(100 * (routeIndex - 1) / #route),
+        whose and ("   |cff55ff55" .. whose .. "'s route|r") or ""))
     guide.barFill:SetWidth(math.max(1, GW * (routeIndex - 1) / #route))
     guide.action:SetText(act[2] .. act[1] .. "|r")
     do
@@ -2680,6 +2714,7 @@ function FQ_OpenGuide() guide:Show() end
 guide.back:SetScript("OnClick", function() handlers.prev(); guideUpdate() end)
 guide.skip:SetScript("OnClick", function() handlers.next(); guideUpdate() end)
 guide.replan:SetScript("OnClick", function()
+    if FQ_TeamLocalChange then FQ_TeamLocalChange() end      -- your own plan: stop following
     local ok, info = FQ_Replan(true)
     say(ok and "Route rebuilt." or info)
     guideUpdate()
@@ -4676,6 +4711,12 @@ local lastSent, lastLeader, lastApplied
 local syncedWith              -- the leader whose area/guide we last received
 local reqTries, reqAt = 0, 0  -- asking the leader to catch us up (after logging in, joining...)
 local sentAt = 0              -- when the leader last sent its state
+local mirror                  -- follower: { id, from } of the leader's route we show
+local rtParts = {}            -- follower: route pieces being received
+local rtSentId, rtIdxSent, rtIdxAt = nil, nil, 0   -- leader: what we last sent
+local rqrAt = 0
+local rtKey
+local rtWant = {}             -- leader: who asked for the route (full names)
 local myName = UnitName and UnitName("player") or "?"
 
 local function short(n) return n and (n:gsub("%-.*$", "")) or "?" end
@@ -4711,13 +4752,15 @@ local function rawSend(msg, channel, target)
 end
 -- Outgoing messages wait in a short queue (a few per second) so the game's addon-message
 -- limit never drops them.
-local outq = {}
-local function send(msg, channel, target)
-    if #outq > 40 then table.remove(outq, 1) end
-    outq[#outq + 1] = { msg, channel, target }
+local outq, bulkq = {}, {}   -- short messages first; route pieces after them
+local function send(msg, channel, target, bulk)
+    local q = bulk and bulkq or outq
+    if #q > (bulk and 400 or 60) then table.remove(q, 1) end
+    q[#q + 1] = { msg, channel, target }
 end
-local heardParty = {}
-local seen = {}           -- recent messages, to drop the second copy     -- lowercase name -> true once their hidden PARTY messages reach us
+local heardParty = {}     -- lowercase name -> true once their hidden PARTY messages reach us
+local heardWhisper = {}   -- ... their hidden whispers
+local seen = {}           -- recent messages, to drop the second copy
 
 local function inGroup()
     return (IsInGroup and IsInGroup()) or (GetNumPartyMembers and GetNumPartyMembers() > 0)
@@ -4751,6 +4794,22 @@ local function bcast(msg)
         if not heardParty[short(n):lower()] then send(msg, "WHISPER", n) end
     end
 end
+local function partyWorks() return next(heardParty) ~= nil end
+-- Big data (route pieces): to the party channel if it works, else whispers to the ones
+-- known to have QUESTright (or only to "only", a list of names that asked).
+local function bulkSend(msg, only, known)
+    if not inGroup() then return end
+    local list = only or others()
+    local allHeard = true
+    for _, n in ipairs(list) do if not heardParty[short(n):lower()] then allHeard = false end end
+    -- (skip the party channel when we only ever hear people through whispers)
+    if partyWorks() or (not only and not next(heardWhisper)) then send(msg, groupChannel(), nil, true) end
+    if allHeard and partyWorks() then return end
+    for _, n in ipairs(list) do
+        local k = short(n):lower()
+        if not heardParty[k] and (only or not known or known[k]) then send(msg, "WHISPER", n, true) end
+    end
+end
 
 local function isLeaderUnit(u)
     if UnitIsGroupLeader then return UnitIsGroupLeader(u) end
@@ -4768,6 +4827,12 @@ local function leaderName()
 end
 local function iAmLeader() return inGroup() and leaderName() == myName end
 
+function FQ_TeamMirroring()
+    return mirror ~= nil and db ~= nil and inGroup() and not iAmLeader() and not paused and db.teamFollow ~= false
+        and mirror.from == leaderName()
+end
+function FQ_TeamMirrorName() return FQ_TeamMirroring() and mirror.from or nil end
+
 local function myState()
     local ag = db and db.activeGuide
     return clean(db and db.area or ""), clean(ag and ag.name or ""), clean(UnitLevel and UnitLevel("player") or 0)
@@ -4777,6 +4842,26 @@ local function validArea(a)
     if a == "" then return nil end
     for _, z in ipairs(ZONES) do if z[1] == a then return a end end
 end
+
+-- Level range of an area, and a warning when your level doesn't fit it
+local function areaRange(a)
+    for _, z in ipairs(ZONES) do if z[1] == a then return z[2], z[3] end end
+end
+local function rangeText(a)
+    local lo, hi = areaRange(a or "")
+    return lo and string.format(" (levels %d-%d)", lo, hi) or ""
+end
+local function levelWarn(a, lvl)
+    local lo, hi = areaRange(a or "")
+    if lvl ~= nil then lvl = tonumber(lvl) else lvl = (UnitLevel and UnitLevel("player")) or 1 end
+    if not lo or not lvl then return nil end
+    if lvl < lo - 2 then
+        return string.format("You're level %d: %s is for levels %d-%d, so its quests will be too hard (or not offered yet).", lvl, a, lo, hi)
+    elseif lvl > hi + 3 then
+        return string.format("You're level %d: %s is for levels %d-%d, so its quests will give little experience.", lvl, a, lo, hi)
+    end
+end
+FQ_TeamLevelWarn = levelWarn
 
 -- The leader's choice, applied here. Only area and guide names this addon knows are used.
 local function apply(area, guideName, from)
@@ -4801,7 +4886,9 @@ local function apply(area, guideName, from)
     tlog(string.format("now following %s: area '%s', guide '%s'%s", from, area, guideName, ok and "" or " (failed)"))
     if ok then
         say(string.format("Following %s%s%s%s.", from, from == leaderName() and " (party leader)" or "",
-            area ~= "" and (": area |cff66ccff" .. area .. "|r") or "", guideName ~= "" and (", guide '" .. guideName .. "'") or ""))
+            area ~= "" and (": area |cff66ccff" .. area .. "|r" .. rangeText(area)) or "", guideName ~= "" and (", guide '" .. guideName .. "'") or ""))
+        local w = levelWarn(area)
+        if w then say("|cffff9933" .. w .. "|r") end
     end
     if FQ_RefreshTeam then FQ_RefreshTeam() end
 end
@@ -4818,6 +4905,65 @@ function FQ_TeamLocalChange()
     end
 end
 
+-- Route pieces: stops separated by ^, fields by `
+local function enc(s) return (tostring(s or ""):gsub("[~|`%^\n\r]", ""):sub(1, 60)) end
+local function routeId(route)
+    local h = #route
+    for i, st in ipairs(route) do
+        local s = (st.map or 0) .. ":" .. math.floor((st.x or 0) * 10000) .. ":" .. math.floor((st.y or 0) * 10000) .. ":" .. (st.stage or 0) .. (st.key or st.title or "")
+        for j = 1, #s do h = (h * 31 + s:byte(j) + i) % 2147483629 end
+    end
+    return tostring(h)
+end
+local function sendRoute(only)
+    local route, idx = FQ_RouteSnapshot()
+    route = route or {}
+    local id = routeId(route)
+    local stops, prevMap = {}, nil
+    for i = 1, math.min(#route, 80) do
+        local st = route[i]
+        local m = (st.map == prevMap) and "" or (st.map or 0)
+        prevMap = st.map
+        stops[#stops + 1] = table.concat({ m, math.floor((st.x or 0) * 1000 + 0.5), math.floor((st.y or 0) * 1000 + 0.5),
+            st.stage or 0, (st.entrance and "E" or "") .. (st.guess and "G" or ""), enc(st.key or ""), enc(st.key and "" or st.title), enc(st.npc) }, "`")
+    end
+    local chunks, cur = {}, ""
+    for _, s in ipairs(stops) do
+        if #cur > 0 and #cur + #s + 1 > 215 then chunks[#chunks + 1] = cur; cur = "" end
+        cur = cur == "" and s or (cur .. "^" .. s)
+    end
+    chunks[#chunks + 1] = cur
+    for p, c in ipairs(chunks) do
+        bulkSend(table.concat({ "RT", id, p, #chunks, idx or 0, c }, SEP), only, members)
+    end
+    if not only then rtSentId, rtIdxSent, rtIdxAt = id, idx, GetTime() end
+    tlog(string.format("sent my route to %s: %d stops in %d pieces, on step %d", only and table.concat(only, ", ") or "the party",
+        #stops, #chunks, idx or 0))
+end
+local function decodeRoute(parts, n)
+    local route, prevMap = {}, nil
+    for p = 1, n do
+        for s in (parts[p] .. "^"):gmatch("(.-)%^") do
+            if s ~= "" then
+                local f = {}
+                for v in (s .. "`"):gmatch("(.-)`") do f[#f + 1] = v end
+                local st = { map = tonumber(f[1]) or prevMap, x = (tonumber(f[2]) or 0) / 1000, y = (tonumber(f[3]) or 0) / 1000 }
+                prevMap = st.map
+                local stage = tonumber(f[4]) or 0
+                if stage > 0 then st.stage = stage end
+                if (f[5] or ""):find("E") then st.entrance = true end
+                if (f[5] or ""):find("G") then st.guess = true end
+                if f[6] and f[6] ~= "" then st.key = f[6] end
+                if f[7] and f[7] ~= "" then st.title = f[7] end
+                if f[8] and f[8] ~= "" then st.npc = f[8] end
+                st.title = FQ_StopTitle(st)
+                if st.map then route[#route + 1] = st end
+            end
+        end
+    end
+    return route
+end
+
 local function hello()
     if not inGroup() then return end
     local area, gname, lv = myState()
@@ -4827,7 +4973,7 @@ end
 ---------------------------------------------------------------------------
 -- Team window: who in your party uses QUESTright, and whether you follow the leader
 ---------------------------------------------------------------------------
-local tp = makePanel("ForeverQuestingTeam", 340, 362)
+local tp = makePanel("ForeverQuestingTeam", 340, 396)
 tp:SetPoint("CENTER", 40, 0)
 tp:SetFrameStrata("DIALOG")
 local tTitle = mkText(tp, "GameFontNormalLarge", 290)
@@ -4915,7 +5061,7 @@ function FQ_RefreshTeam()
     if not (db and tp:IsShown()) then return end
     local leader = leaderName()
     local area, gname = myState()
-    local what = (area ~= "" and ("area |cff66ccff" .. area .. "|r") or "no area") .. (gname ~= "" and (", guide '" .. gname .. "'") or "")
+    local what = (area ~= "" and ("area |cff66ccff" .. area .. "|r" .. rangeText(area)) or "no area") .. (gname ~= "" and (", guide '" .. gname .. "'") or "")
     if not inGroup() then
         tStatus:SetText("You're not in a party. Invite someone (right-click their name > Invite); if they use QUESTright they'll follow your " .. what .. ".")
     elseif leader == myName then
@@ -4925,7 +5071,8 @@ function FQ_RefreshTeam()
     elseif paused then
         tStatus:SetText("|cffff9933Not following " .. (leader or "the leader") .. "|r (you picked your own area or guide). Press Follow leader to follow again.")
     else
-        tStatus:SetText("|cff55ff55Following " .. (leader or "the party leader") .. ".|r You're on: " .. what .. ".")
+        local w = levelWarn(area)
+        tStatus:SetText("|cff55ff55Following " .. (leader or "the party leader") .. ".|r You're on: " .. what .. "." .. (w and ("\n|cffff9933" .. w .. "|r") or ""))
     end
     followBtn:SetShown(inGroup() and leader ~= myName)
     followChk:SetChecked(db.teamFollow ~= false)
@@ -4948,13 +5095,16 @@ function FQ_RefreshTeam()
                 local m = e.addon
                 local v = m.ver and (m.ver == MYVER and ("  |cff999999v" .. m.ver .. "|r") or ("  |cffff9933v" .. m.ver .. "|r"))
                     or "  |cffff9933(older version)|r"
-                info = string.format("  lv %s  %s%s%s%s", m.level, m.area ~= "" and ("|cff66ccff" .. m.area .. "|r") or "no area",
+                local lvTxt = levelWarn(m.area, m.level) and ("|cffff9933lv " .. m.level .. "|r") or ("lv " .. m.level)
+                info = string.format("  %s  %s%s%s%s", lvTxt, m.area ~= "" and ("|cff66ccff" .. m.area .. "|r") or "no area",
                     m.paused and "  |cffff9933(own route)|r" or "", v,
                     m.via == "chat" and "  |cff999999(chat)|r" or (m.via == "WHISPER" and "  |cff999999(whisper)|r" or ""))
+            elseif UnitIsConnected and not UnitIsConnected(e.unit) then
+                info = "  |cff999999offline|r"
             elseif GetTime() - askedAt < 8 then
                 info = "  |cff999999checking...|r"
             else
-                info = "  |cff999999no QUESTright (or offline)|r"
+                info = "  |cff999999no QUESTright found|r"
             end
             r.text:SetText("|cffffffff" .. e.name .. "|r" .. tag .. info)
             r.btn.who = e.name
@@ -4978,7 +5128,7 @@ end)
 function FQ_TeamFollow()
     paused = false
     db.teamFollow = true
-    lastApplied, syncedWith, reqTries = nil, nil, 0
+    lastApplied, syncedWith, reqTries, mirror = nil, nil, 0, nil
     if not inGroup() then say("You're not in a party.") return end
     if iAmLeader() then say("You're the party leader; the others follow you.") return end
     bcast("REQ")
@@ -5064,13 +5214,20 @@ function FQ_TeamShareChat()
     if not inGroup() then say("Join a party first (invite your friend the normal way), then share your guide.") return end
     local area, gname = myState()
     if area == "" and gname == "" then say("Choose an area or start a guide first, then share it.") return end
-    chatSend(string.format("[QUESTright] Join my guide: <%s> area: <%s> (v%s)",
-        gname ~= "" and gname or "none", area ~= "" and area or "none", MYVER))
+    chatSend(string.format("[QUESTright] Join my guide: <%s> area: <%s>%s (v%s)",
+        gname ~= "" and gname or "none", area ~= "" and area or "none", rangeText(area), MYVER))
+    -- party members whose level doesn't fit
+    for _, e in ipairs(roster()) do
+        if not e.me and e.addon and e.addon.level and levelWarn(area, e.addon.level) then
+            say(string.format("|cffff9933Note: %s is level %s; %s is for levels %s.|r", e.name, e.addon.level, area,
+                rangeText(area):match("(%d+%-%d+)") or "?"))
+        end
+    end
     bcast(table.concat({ "SHARE", area, gname }, SEP))
     say("Shared your guide in party chat. Party members with QUESTright get a Join button.")
 end
 
-local jp = makePanel("ForeverQuestingTeamJoin", 320, 130)
+local jp = makePanel("ForeverQuestingTeamJoin", 320, 170)
 jp:SetPoint("TOP", 0, -140)
 jp:SetFrameStrata("DIALOG")
 local jText = mkText(jp, "GameFontHighlight", 290)
@@ -5109,8 +5266,10 @@ local function onShare(from, area, gname, ver, via)
         return
     end
     jp.share = { from, area, gname }
-    jText:SetText(string.format("|cffffd100%s|r wants you on their guide:\n%s%s",
-        from, gname ~= "" and ("'" .. gname .. "'") or "no guide", area ~= "" and ("\narea |cff66ccff" .. area .. "|r") or ""))
+    local w = levelWarn(area)
+    jText:SetText(string.format("|cffffd100%s|r wants you on their guide:\n%s%s%s",
+        from, gname ~= "" and ("'" .. gname .. "'") or "no guide", area ~= "" and ("\narea |cff66ccff" .. area .. "|r" .. rangeText(area)) or "",
+        w and ("\n|cffff9933" .. w .. "|r") or ""))
     jp:Show()
     FQ_RefreshTeam()
 end
@@ -5122,7 +5281,7 @@ function FQ_TeamChatLine(text, sender)
     local from = short(sender)
     tlog(string.format("chat from %s: %s", tostring(sender), text))
     if from == myName then return end
-    local g, a, v = text:match("^%[QUESTright%] Join my guide: <(.-)> area: <(.-)> %(v([^%)]*)%)")
+    local g, a, v = text:match("^%[QUESTright%] Join my guide: <(.-)> area: <(.-)>.-%(v([^%)]*)%)$")
     if g then onShare(from, clean(a), clean(g), clean(v), "chat") return end
     local whose
     whose, v = text:match("^%[QUESTright%] Joined (.-)'s guide %(v([^,%)]*)")
@@ -5176,12 +5335,40 @@ function FQ_TeamTest()
     if testing then return end
     testing, pong = true, {}
     local token = tostring(math.floor(GetTime()))
-    send("PING~" .. token, groupChannel())
-    for _, n in ipairs(others()) do send("PING~" .. token, "WHISPER", n) end
+    send("PING~" .. token .. "~" .. MYVER, groupChannel())
+    for _, n in ipairs(others()) do send("PING~" .. token .. "~" .. MYVER, "WHISPER", n) end
     say("Testing the connection with your party (6 seconds)...")
     if C_Timer then C_Timer.After(6, testReport) else testReport() end
 end
 shareBtn:SetScript("OnClick", FQ_TeamShareChat)
+
+-- Tell party members who don't have QUESTright where to get it (a whisper, once per session each)
+local DEFAULT_LINK = "https://www.curseforge.com/wow/addons/questright"
+local told = {}
+function FQ_TeamTellOthers()
+    if not inGroup() then say("You're not in a party.") return end
+    local link = (db.addonLink and db.addonLink ~= "") and db.addonLink or DEFAULT_LINK
+    local n = 0
+    for _, e in ipairs(roster()) do
+        local connected = not UnitIsConnected or UnitIsConnected(e.unit)
+        if not e.me and not e.addon and connected and not told[e.name:lower()] then
+            told[e.name:lower()] = true
+            local target = (GetUnitName and GetUnitName(e.unit, true)) or e.name
+            local line = "I'm using the QUESTright addon so we can quest on the same guide together. Get it on CurseForge: " .. link
+            local ok = SendChatMessage and pcall(SendChatMessage, line, "WHISPER", nil, target)
+            tlog(string.format("told %s about QUESTright%s", target, ok and "" or " (failed)"))
+            n = n + 1
+        end
+    end
+    if n == 0 then
+        say("Everyone in your party who is online already has QUESTright (or has been told this session).")
+    else
+        say(string.format("Whispered %d party member%s where to get QUESTright (%s).", n, n == 1 and "" or "s", link))
+    end
+end
+local tellBtn = mkButton(tp, "Tell others about QUESTright", 220, 22)
+tellBtn:SetPoint("BOTTOMLEFT", 14, 12)
+tellBtn:SetScript("OnClick", FQ_TeamTellOthers)
 testBtn:SetScript("OnClick", FQ_TeamTest)
 
 ---------------------------------------------------------------------------
@@ -5210,7 +5397,7 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
             tlog(string.format("event %s: %s, leader %s, others: %s", event, inGroup() and "in a group" or "not in a group",
                 tostring(leaderName() or "-"), #names > 0 and table.concat(names, ", ") or "none"))
         end
-        if not inGroup() then members, paused, lastLeader, syncedWith, heardParty = {}, false, nil, nil, {} end
+        if not inGroup() then members, paused, lastLeader, syncedWith, heardParty, heardWhisper, mirror = {}, false, nil, nil, {}, {}, nil end
         lastSent = nil                               -- the leader re-sends to newcomers
         reqTries = 0                                 -- followers ask again (see the watcher)
         if C_Timer then C_Timer.After(1, hello) end
@@ -5223,11 +5410,14 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
     if debugMsgs then say(string.format("|cff999999got %s from %s: %s|r", tostring(channel), sender, msg)) end
     if channel == "PARTY" or channel == "RAID" then
         heardParty[from:lower()] = true
-    elseif channel ~= "WHISPER" or not inMyGroup(from) then
+    elseif channel == "WHISPER" and inMyGroup(from) then
+        heardWhisper[from:lower()] = true
+    else
         tlog(string.format("got %s from %s  %s  (ignored: not from my party)", tostring(channel), sender, msg))
         return                                       -- only from people in my party
     end
     tlog(string.format("got %s from %s  %s", tostring(channel), sender, msg))
+    markMember(from, nil, nil, nil, channel)        -- any message from them means they have QUESTright
     -- the same message can arrive twice (party + whisper): use it once
     local dk = from .. "\1" .. msg .. ((msg:sub(1, 2) == "PI" or msg:sub(1, 2) == "PO") and channel or "")
     if seen[dk] and GetTime() - seen[dk] < 3 then return end
@@ -5245,15 +5435,48 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
             if (clean(f[2]) ~= area or clean(f[3]) ~= gname) and GetTime() - sentAt > 10 then lastSent = nil end
         end
         FQ_RefreshTeam()
+    elseif kind == "RT" then
+        if from ~= leaderName() then return end
+        local id, p, n, idx = f[2], tonumber(f[3]), tonumber(f[4]), tonumber(f[5]) or 0
+        if not (id and p and n) or n > 60 then return end
+        local payload = table.concat(f, SEP, 6)
+        local rp = rtParts[from]
+        if not rp or rp.id ~= id then rp = { id = id, n = n, got = 0, parts = {} }; rtParts[from] = rp end
+        if not rp.parts[p] then rp.parts[p] = payload; rp.got = rp.got + 1 end
+        rp.idx = idx
+        if rp.got >= rp.n then
+            rtParts[from] = nil
+            if db.teamFollow == false or paused then return end
+            local route = decodeRoute(rp.parts, rp.n)
+            mirror = { id = id, from = from }
+            syncedWith = from
+            FQ_SetMirroredRoute(route, rp.idx)
+            tlog(string.format("showing %s's route: %d stops, step %d", from, #route, rp.idx))
+            if guideUpdate then guideUpdate() end
+        end
+    elseif kind == "IX" then
+        if from ~= leaderName() or db.teamFollow == false or paused then return end
+        local id, idx = f[2], tonumber(f[3]) or 0
+        if mirror and mirror.id == id and mirror.from == from then
+            FQ_SetRouteIndex(idx)
+        elseif GetTime() - rqrAt > 8 then
+            rqrAt = GetTime()
+            bcast("RQR")                            -- I don't have this route yet: please send it
+        end
     elseif kind == "SHARE" then
         if FQ_TeamOnShare then FQ_TeamOnShare(from, clean(f[2]), clean(f[3]), nil, channel) end
     elseif kind == "PING" then
+        if f[3] and f[3] ~= "" then markMember(from, clean(f[3]), nil, nil, channel) end
         send("PONG~" .. MYVER .. "~" .. (f[2] or ""), channel == "WHISPER" and "WHISPER" or groupChannel(), channel == "WHISPER" and sender or nil)
         hello()
     elseif kind == "PONG" then
         if FQ_TeamPong then FQ_TeamPong(from, channel, clean(f[2])) end
-    elseif kind == "REQ" then
-        if iAmLeader() then lastSent = nil end       -- watcher sends the state on its next tick
+    elseif kind == "REQ" or kind == "RQR" then
+        if iAmLeader() then
+            if kind == "REQ" then lastSent = nil end -- watcher sends the state on its next tick
+            rtWant[sender] = true                    -- ... and the route, to them
+        end
+        if kind == "RQR" then return end
         hello()
     elseif kind == "STATE" then
         if from ~= leaderName() then return end      -- only the leader decides
@@ -5269,12 +5492,13 @@ end)
 
 -- The leader sends its area and guide whenever they change (and to anyone who joins).
 local acc = 0
-local qacc = 0
+local qacc = 8
 ev:SetScript("OnUpdate", function(_, el)
-    qacc = math.min(qacc + el, 1.2)          -- about 3 messages a second, bursts of up to 4
-    while qacc >= 0.3 and #outq > 0 do
-        qacc = qacc - 0.3
-        local m = table.remove(outq, 1)
+    -- the game allows about one addon message a second after a short burst: stay inside that
+    qacc = math.min(qacc + el, 8)
+    while qacc >= 1 and (#outq > 0 or #bulkq > 0) do
+        qacc = qacc - 1
+        local m = table.remove(#outq > 0 and outq or bulkq, 1)
         rawSend(m[1], m[2], m[3])
     end
     acc = acc + el
@@ -5283,15 +5507,34 @@ ev:SetScript("OnUpdate", function(_, el)
     for k, v in pairs(seen) do if GetTime() - v > 10 then seen[k] = nil end end
     if not db or not inGroup() then return end
     local leader = leaderName()
-    if leader ~= lastLeader then lastLeader, lastSent, paused, syncedWith, reqTries = leader, nil, false, nil, 0 end
+    if leader ~= lastLeader then
+        lastLeader, lastSent, paused, syncedWith, reqTries = leader, nil, false, nil, 0
+        mirror, rtSentId, rtParts = nil, nil, {}
+    end
     local now = GetTime()
     if leader == myName then
         -- send on every change, and every 30 seconds anyway so anyone who missed it catches up
         local area, gname, lv = myState()
         local key = area .. SEP .. gname
-        if key ~= lastSent or now - sentAt > 30 then
+        local resend = key ~= lastSent or now - sentAt > 30
+        if resend then
             lastSent, sentAt = key, now
             bcast(table.concat({ "STATE", area, gname, lv, MYVER }, SEP))
+        end
+        -- the route itself, so everyone following sees the same steps
+        local route, idx = FQ_RouteSnapshot()
+        local id = routeId(route or {})
+        if id ~= rtSentId or (resend and key ~= rtKey) then
+            rtKey, rtWant = key, {}
+            sendRoute()
+        elseif next(rtWant) then
+            local list = {}
+            for n in pairs(rtWant) do list[#list + 1] = n end
+            rtWant = {}
+            sendRoute(list)
+        elseif idx ~= rtIdxSent or now - rtIdxAt > 30 then
+            rtIdxSent, rtIdxAt = idx, now
+            bcast(table.concat({ "IX", id, idx or 0 }, SEP))
         end
     elseif leader and syncedWith ~= leader and not paused and db.teamFollow ~= false then
         -- not caught up with this leader yet (logged in, joined, leader changed): ask, every
@@ -5305,11 +5548,17 @@ ev:SetScript("OnUpdate", function(_, el)
 end)
 
 function handlers.team(args)
+    local orig = args
     args = (args or ""):lower()
     if args == "follow" or args == "follow on" then FQ_TeamFollow()
     elseif args == "follow off" then db.teamFollow = false; say("You won't follow the party leader's guide.")
     elseif args == "share" then FQ_TeamShareChat()
     elseif args == "test" then FQ_TeamTest()
+    elseif args == "tell" then FQ_TeamTellOthers()
+    elseif args:match("^link") then
+        local url = (orig or ""):match("^%s*[Ll][Ii][Nn][Kk]%s+(%S+)")
+        if url then db.addonLink = url:gsub("|", ""); say("QUESTright link set to " .. db.addonLink .. ".")
+        else say("Link sent by 'Tell others': " .. ((db.addonLink and db.addonLink ~= "") and db.addonLink or "https://www.curseforge.com/wow/addons/questright") .. "  (change it with /fq team link <url>)") end
     elseif args == "log" then FQ_ToggleTeamLog()
     elseif args == "log clear" then db.teamLog = {}; say("Team log cleared.")
     elseif args == "debug" then debugMsgs = not debugMsgs; say("Team message debug " .. (debugMsgs and "on" or "off") .. ".")
@@ -5371,10 +5620,38 @@ pcall(f.RegisterEvent, f, "QUEST_QUERY_COMPLETE")
 for _, ev in ipairs({ "USER_WAYPOINT_UPDATED", "SUPER_TRACKING_CHANGED" }) do
     pcall(f.RegisterEvent, f, ev)   -- not every client has these events
 end
+-- Each character has its own progress (area, guide, route, finished quests, team log);
+-- settings, window positions and learned quest spots are shared by the whole account.
+local CHAR_KEYS = { area = true, stops = true, activeGuide = true, route = true, done = true, doneIds = true,
+    suggestPickups = true, planLevel = true, dungeon = true, seenWizard = true, teamLog = true, trailRoute = true }
+function FQ_CharKey()
+    local n = (UnitName and UnitName("player")) or "?"
+    local r = (GetRealmName and GetRealmName()) or ""
+    return r ~= "" and (n .. "-" .. r) or n
+end
+function FQ_DBView() return db end   -- (for the test tools)
+function FQ_CharDB(root)
+    root.chars = root.chars or {}
+    local ck = FQ_CharKey()
+    local mine = root.chars[ck]
+    if not mine then
+        mine = {}
+        root.chars[ck] = mine
+        if not root.charsSplit then       -- the first character after the update keeps the old progress
+            for k in pairs(CHAR_KEYS) do mine[k] = root[k] end
+        end
+    end
+    root.charsSplit = true
+    for k in pairs(CHAR_KEYS) do root[k] = nil end
+    return setmetatable({}, {
+        __index = function(_, k) if CHAR_KEYS[k] then return mine[k] end return root[k] end,
+        __newindex = function(_, k, v) if CHAR_KEYS[k] then mine[k] = v else root[k] = v end end,
+    })
+end
 f:SetScript("OnEvent", function(_, event, arg1)
     if event == "ADDON_LOADED" and arg1 == ADDON then
         QUESTrightDB = QUESTrightDB or ForeverQuestingDB or {}   -- picks up data from the pre-release name
-        db = QUESTrightDB
+        db = FQ_CharDB(QUESTrightDB)
         db.stops = db.stops or {}
         db.route = db.route or {}
         db.hints = db.hints or {}

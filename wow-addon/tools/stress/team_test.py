@@ -63,7 +63,7 @@ def pump(secs=6):
 
 def state(n):
     L = clients[n][0]
-    return (L.eval("QUESTrightDB.area"), L.eval("QUESTrightDB.activeGuide and QUESTrightDB.activeGuide.name"))
+    return (L.eval("FQ_DBView().area"), L.eval("FQ_DBView().activeGuide and FQ_DBView().activeGuide.name"))
 
 def slash(n, cmd): clients[n][1].SlashCmdList.FOREVERQUESTING(cmd)
 def says(n, k=4):
