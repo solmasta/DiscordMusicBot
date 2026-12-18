@@ -197,7 +197,7 @@ local function icon(spell)
     local tex
     if C_Spell and C_Spell.GetSpellTexture then local ok, r = pcall(C_Spell.GetSpellTexture, spell); if ok then tex = r end end
     if not tex and GetSpellTexture then local ok, r = pcall(GetSpellTexture, spell); if ok then tex = r end end
-    tex = FC.Clean and FC.Clean(tex) or tex
+    if FC.Clean then tex = FC.Clean(tex) end
     c = tex and ("|T" .. tex .. ":13:13:0:0|t ") or false
     iconCache[spell] = c
   end

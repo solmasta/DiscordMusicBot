@@ -267,6 +267,15 @@ end
 local cbHints = checkbox(0, "Live hints during fights", "Short on-screen prompts like \"Rake is ready\".",
   function() return FC.opts.hints end,
   function(v) FC.opts.hints = v; ForeverCoachDB.hints = v end)
+local LEVEL_NEXT = { all = "important", important = "urgent", urgent = "all" }
+local LEVEL_LABEL = { all = "Hints: all", important = "Hints: important", urgent = "Hints: urgent only" }
+local levelBtn = flatButton(settings, 130, 20, "Hints: all")
+levelBtn:SetPoint("TOPRIGHT", settings, "TOPRIGHT", -20, -2)
+if levelBtn.SetFrameLevel and cbHints.GetFrameLevel then pcall(function() levelBtn:SetFrameLevel(cbHints:GetFrameLevel() + 3) end) end
+levelBtn:SetScript("OnClick", function(self)
+  ForeverCoachDB.hintLevel = LEVEL_NEXT[ForeverCoachDB.hintLevel or "all"] or "all"
+  self:SetLabel(LEVEL_LABEL[ForeverCoachDB.hintLevel])
+end)
 local cbMini = checkbox(-38, "Show minimap button", "Left-click opens this window. Right-click toggles hints.",
   function() return not ForeverCoachDB.hideMinimap end,
   function(v) ForeverCoachDB.hideMinimap = not v; if FC.ApplyMinimapVisibility then FC.ApplyMinimapVisibility() end end)
@@ -311,6 +320,7 @@ info:SetPoint("TOPLEFT", settings, "TOPLEFT", 0, -268)
 info:SetWidth(440); info:SetJustifyH("LEFT")
 info:SetTextColor(0.6, 0.65, 0.7)
 info:SetText("Drag the title bar to move the window.\n"
+  .. "/fc hints move places the hint banner. /fc hints mute silences the last hint.\n"
   .. "Commands: /fc advice, /fc gear, /fc build, /fc weights, /fc weight <stat> <n>, /fc stats, /fc log, /fc ask <question>, /fc minimap, /fc hints on|off")
 
 -- ------------------------------------------------------------ pages
@@ -367,6 +377,7 @@ function FC.UI.Refresh()
     blurb:SetText("Options")
     view:Hide(); track:Hide(); askBar:Hide(); settings:Show()
     cbHints.refresh(); cbMini.refresh(); cbFloat.refresh(); cbLog.refresh(); cbAgent.refresh(); cbTip.refresh()
+    levelBtn:SetLabel(LEVEL_LABEL[ForeverCoachDB.hintLevel or "all"] or "Hints: all")
     clearBtn:SetLabel("Clear learned data")
     return
   end

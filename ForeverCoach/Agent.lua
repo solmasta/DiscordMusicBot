@@ -289,6 +289,31 @@ local function reply(text)
     if string.find(t, "goal", 1, true) or startsWithAny(t, { "i want to", "i wanna" }) then return goalReply(t) end
   end
   if string.find(t, "goal", 1, true) then return goalStatus() end
+  local muteWhat = string.match(t, "^stop telling me about (.+)$") or string.match(t, "^stop reminding me about (.+)$")
+    or string.match(t, "^stop hinting (.+)$") or string.match(t, "^mute (.+)$")
+  if t == "mute that" or t == "mute that hint" or t == "mute last hint" or t == "stop that hint" then
+    if FC.lastHint then
+      ForeverCoachDB.hintMuted = ForeverCoachDB.hintMuted or {}
+      ForeverCoachDB.hintMuted[FC.lastHint.key] = true
+      return { "OK, I won't show \"" .. FC.lastHint.msg .. "\" again. Say \"unmute hints\" to undo." }
+    end
+    return { "There's no recent hint to mute." }
+  end
+  if t == "unmute hints" or t == "unmute" or t == "unmute all" or t == "reset hints" then
+    FC.HintUnmute(); return { "All hints are back on." }
+  end
+  if muteWhat and muteWhat ~= "that" and FC.HintMuteWord then
+    local n = FC.HintMuteWord(muteWhat)
+    if n > 0 then return { "OK, I muted hints about " .. muteWhat .. ". Say \"unmute hints\" to bring them back." } end
+    return { "I haven't shown any hints about \"" .. muteWhat .. "\" yet, so there's nothing to mute." }
+  end
+  if string.find(t, "only urgent", 1, true) or string.find(t, "fewer hints", 1, true) or string.find(t, "less hints", 1, true) or string.find(t, "too many hints", 1, true) then
+    ForeverCoachDB.hintLevel = (ForeverCoachDB.hintLevel == "important") and "urgent" or "important"
+    return { "Hint detail is now: " .. ForeverCoachDB.hintLevel .. ". Say \"all hints\" to see everything again." }
+  end
+  if t == "all hints" or t == "more hints" or t == "show all hints" then
+    ForeverCoachDB.hintLevel = "all"; return { "Hint detail is now: all." }
+  end
   if t == "be quiet" or t == "stop talking" or t == "shut up" or t == "quiet" then
     a.speak = false
     return { "OK, I'll only answer when you ask. Say \"speak up\" to turn my tips back on." }

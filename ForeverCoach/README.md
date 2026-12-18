@@ -197,3 +197,28 @@ The agent can't press buttons or play for you. The game blocks addons from casti
   - a "Jump to end" button appears when you've scrolled up
   - `/fc log death` and `/fc log breakdown` open those views directly
 - The coach agent tells you what killed you after a death, and "why did I die" uses the recap.
+
+## 0.13.0: smarter live hints
+- **One hint at a time.** Each second the most important hint wins. Tips are spaced out (about 4s apart, 2s for keep-up hints) and urgent warnings always get through, so the banner no longer floods.
+- **New situations it spots:**
+  - **Interrupts**: the target is casting, and you're told which interrupt or stun to use (Kick, Pummel, Shield Bash, Earth Shock, Counterspell, Bash, Hammer of Justice...).
+  - **Health dropping fast** (30%+ in 3 seconds): it names your best defensive.
+  - **Execute range**: under 20%, finish with Execute, Hammer of Wrath, Shadowburn, or Ferocious Bite/Eviscerate at 3+ combo points.
+  - **Reactive abilities**: Overpower, Revenge, Riposte, Counterattack, Mongoose Bite.
+  - **Clearcasting** procs.
+  - **Threat** in groups: damage dealers and healers are warned at 90% threat (with Feign Death, Fade, Vanish or Cower if you have them), and tanks are told to taunt when the target attacks a party member.
+- **Smarter about when to stay quiet:**
+  - no "apply your damage over time" nag on a target that's about to die
+  - no hint for a spell you pressed a moment ago
+  - hints you keep ignoring come back three times less often
+- On clients that hide cooldowns during combat, safety hints still fire and say "(if it's ready)".
+- **Banner**:
+  - a timer bar along the bottom
+  - urgent hints stay 4s, keep-up 5s, tips 6s, then fade out
+  - `/fc hints move` lets you drag it anywhere (right-click to lock)
+- **Control**:
+  - `/fc hints all | important | urgent` (or the button in Settings) sets how much you see
+  - `/fc hints mute` silences the last hint, and `/fc hints unmute` brings all hints back
+  - `/fc hints sound on` plays a warning sound for urgent hints
+  - `/fc hints stats` shows which hints you act on
+- **Ask the coach**: "mute that", "stop telling me about Lacerate", "too many hints", "how am I doing with hints", "unmute hints".

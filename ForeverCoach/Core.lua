@@ -244,6 +244,7 @@ local function noteCast(name)
   if not f or not name then return end
   row(name).c = row(name).c + 1
   FC.lastCast[name] = now()
+  if FC.HintCast then pcall(FC.HintCast, name) end
   FC.Activity()
 end
 
@@ -660,17 +661,39 @@ end
 -- prio: 1 = urgent (survival), 2 = keep-up (bleeds, stacks, buffs), 3 = ready / info.
 -- A less urgent hint never replaces a more urgent one that is still on screen.
 FC.hintLog = FC.hintLog or {}
-function FC.Hint(key, msg, cooldown, prio, spell)
-  if not FC.opts.hints then return end
+-- Hints go through a small scheduler (Hints.lua): during a tick every hint is a candidate and only the
+-- most important one is shown. Outside a tick (e.g. fight start) a hint is shown at once.
+function FC.HintAllowed(key, cooldown, prio, spell)
+  if not FC.opts.hints then return false end
   local t = now()
-  if FC.hintAt[key] and t - FC.hintAt[key] < (cooldown or 8) then return end
+  if FC.hintAt[key] and t - FC.hintAt[key] < (cooldown or 8) * (FC.HintBackoff and FC.HintBackoff(key, prio) or 1) then return false end
+  if FC.HintMuted and FC.HintMuted(key, spell) then return false end
+  if FC.HintLevelOk and not FC.HintLevelOk(prio or 3) then return false end
+  -- you just pressed it: no need to say so
+  if spell and FC.lastCast and FC.lastCast[spell] and t - FC.lastCast[spell] < 1.5 then return false end
+  return true
+end
+
+function FC.HintEmit(key, msg, prio, spell)
+  local t = now()
   FC.hintAt[key] = t
   if FC.fight then FC.fight.hints = (FC.fight.hints or 0) + 1 end
-  FC.Log("hint", "|cffffa633Coach: " .. msg .. "|r")
+  FC.Log("hint", "|cffffa633Coach: " .. msg .. "|r", spell)
   local last = FC.hintLog[#FC.hintLog]
   if last and last.msg == msg then last.at = t else table.insert(FC.hintLog, { at = t, msg = msg }) end
   while #FC.hintLog > 8 do table.remove(FC.hintLog, 1) end
+  FC.lastHint = { key = key, msg = msg, spell = spell, prio = prio, at = t }
+  if FC.HintShown then pcall(FC.HintShown, key, spell, prio) end
   if FC.UI then FC.UI.Show(msg, prio or 3, spell) end
+end
+
+function FC.Hint(key, msg, cooldown, prio, spell)
+  if not FC.HintAllowed(key, cooldown, prio, spell) then return end
+  if FC.hintCandidates then
+    table.insert(FC.hintCandidates, { key = key, msg = msg, prio = prio or 3, spell = spell, n = #FC.hintCandidates })
+    return
+  end
+  FC.HintEmit(key, msg, prio, spell)
 end
 
 local function watched(name)
@@ -681,6 +704,17 @@ local function watched(name)
 end
 
 function FC.Tick()
+  local f = FC.fight
+  if not f then return end
+  FC.hintCandidates = {}
+  local ok, err = pcall(FC.TickRaw)
+  local cands = FC.hintCandidates
+  FC.hintCandidates = nil
+  if FC.HintPick then FC.HintPick(cands) elseif cands[1] then FC.HintEmit(cands[1].key, cands[1].msg, cands[1].prio, cands[1].spell) end
+  if not ok then error(err) end
+end
+
+function FC.TickRaw()
   local f = FC.fight
   if not f then return end
   local t = now()
@@ -697,6 +731,7 @@ function FC.Tick()
     FC.Hint("idle", sug and ("You stopped attacking. Try " .. sug .. ".") or "You stopped attacking. Keep your rotation going.", 6, 3, sug)
   end
   if FC.GuideTick then FC.GuideTick() end
+  if FC.HintsTick then pcall(FC.HintsTick) end
   local hp = FC.HealthFrac()
   if hp and hp < 0.25 then FC.Hint("lowhp", "Health is low. Use a defensive, drink a potion, or back off.", 5, 1) end
   local b = ForeverCoachDB.baselines and ForeverCoachDB.baselines[FC.GetKey()]
@@ -807,7 +842,7 @@ SlashCmdList["FOREVERCOACH"] = function(msg)
   msg = string.lower(rawMsg)
   if msg == "" or msg == "ui" or msg == "window" then FC.UI.Toggle()
   elseif msg == "help" then
-    FC.Print("/fc (window) | advice | gear | build | weights | weight <stat> <n> | score <item> | ask <question> | log | button | stats | minimap | hints on|off | reset")
+    FC.Print("/fc (window) | advice | gear | build | weights | weight <stat> <n> | score <item> | ask <question> | log | button | stats | minimap | hints on|off|all|important|urgent|mute|unmute|sound on|off|move|stats | reset")
   elseif msg == "advice" then FC.ShowAdvice(true)
   elseif msg == "stats" then FC.Stats()
   elseif msg == "build" then FC.ShowBuild()
@@ -832,6 +867,15 @@ SlashCmdList["FOREVERCOACH"] = function(msg)
     FC.SetWeight(stat, val)
   elseif msg == "hints on" then FC.opts.hints = true; ForeverCoachDB.hints = true; FC.Print("Live hints on.")
   elseif msg == "hints off" then FC.opts.hints = false; ForeverCoachDB.hints = false; FC.Print("Live hints off.")
+  elseif msg == "hints all" or msg == "hints important" or msg == "hints urgent" then
+    ForeverCoachDB.hintLevel = string.sub(msg, 7)
+    FC.Print("Hint detail: " .. ForeverCoachDB.hintLevel .. ({ all = " (everything)", important = " (urgent and keep-up hints only)", urgent = " (only urgent warnings)" })[ForeverCoachDB.hintLevel])
+  elseif msg == "hints mute" then FC.HintMuteLast()
+  elseif msg == "hints unmute" then FC.HintUnmute(); FC.Print("All muted hints are back.")
+  elseif msg == "hints sound on" then ForeverCoachDB.hintSound = true; FC.Print("Urgent hints now play a warning sound.")
+  elseif msg == "hints sound off" then ForeverCoachDB.hintSound = false; FC.Print("Hint sound off.")
+  elseif msg == "hints move" then if FC.UI.MoveHint then FC.UI.MoveHint() end
+  elseif msg == "hints stats" or msg == "hints" then for _, l in ipairs(FC.HintSummary()) do FC.Print(l) end
   elseif msg == "minimap" then
     if FC.MinimapReset then FC.MinimapReset() end
   elseif msg == "reset" then

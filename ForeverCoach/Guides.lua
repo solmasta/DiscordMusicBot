@@ -264,7 +264,9 @@ function FC.GuideTickRaw()
   end
 
   -- Debuffs and stacks read straight off your target.
-  if fight and targetValid() and (GetTime() - fight.start) > 3 then
+  -- no point applying damage over time to a target that is about to die
+  local th = FC.TargetHealthFrac and FC.TargetHealthFrac()
+  if fight and targetValid() and (GetTime() - fight.start) > 3 and not (th and th < 0.2) then
     if g.dots then
       for i = 1, #g.dots do
         local d = g.dots[i]
