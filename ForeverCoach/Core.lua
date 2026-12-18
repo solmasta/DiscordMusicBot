@@ -231,7 +231,10 @@ function FC.Activity()
   local t = now()
   if f then
     local gap = t - FC.lastActivity
-    if gap > 2.5 then f.idle = f.idle + (gap - 1.5) end
+    if gap > 2.5 then
+      f.idle = f.idle + (gap - 1.5)
+      if gap > 3.5 and t - f.start > 3 then FC.Log("idle", string.format("Idle for %.1fs: nothing cast", gap)) end
+    end
   end
   FC.lastActivity = t
 end
@@ -244,10 +247,13 @@ local function noteCast(name)
   FC.Activity()
 end
 
-local function noteDamage(name, amount)
+local function noteDamage(name, amount, crit)
   local f = FC.fight
   if not f or not name then return end
-  row(name).d = row(name).d + amount
+  local r = row(name)
+  r.d = r.d + amount
+  r.hits = (r.hits or 0) + 1
+  if crit then r.cr = (r.cr or 0) + 1 end
   f.dmg = f.dmg + amount
 end
 
@@ -262,9 +268,9 @@ end
 -- kinds: dealt, taken, heal, cast, aura, hint, sys. The log window (LogWindow.lua) renders these.
 FC.logBuf = {}
 local LOG_MAX = 400
-function FC.Log(kind, text)
+function FC.Log(kind, text, spell)
   local base = (FC.fight and FC.fight.start) or FC.logStart or now()
-  local e = { kind = kind, t = now() - base, text = text }
+  local e = { kind = kind, t = now() - base, text = text, spell = spell, at = now() }
   local buf = FC.logBuf
   table.insert(buf, e)
   if #buf > LOG_MAX then table.remove(buf, 1) end
@@ -276,6 +282,13 @@ local function nm(v)
   return type(v) == "string" and v or "?"
 end
 local function amt(v) return math.floor(num(v) + 0.5) end
+-- "BIG HIT" marker for hits over 20% of your max health
+local function big(v)
+  local m = clean(UnitHealthMax and UnitHealthMax("player"))
+  if type(m) == "number" and m > 0 and num(v) >= 0.2 * m then return "|cffff3030BIG HIT|r " end
+  return ""
+end
+FC.BigHitTag = big
 
 -- ------------------------------------------------------------ combat log
 local function onCombatLogRaw()
@@ -294,25 +307,25 @@ local function onCombatLogRaw()
     if sub == "SWING_DAMAGE" then
       f.taken = f.taken + num(a12)
       f.takenBy[srcName] = (f.takenBy[srcName] or 0) + num(a12)
-      FC.Log("taken", srcName .. " hits you for " .. amt(a12) .. (clean(ev(18)) and " (crit)" or ""))
+      FC.Log("taken", big(a12) .. srcName .. " hits you for " .. amt(a12) .. (clean(ev(18)) and " (crit)" or ""))
     elseif sub == "SPELL_DAMAGE" or sub == "RANGE_DAMAGE" or sub == "SPELL_PERIODIC_DAMAGE" then
       f.taken = f.taken + num(a15)
       f.takenBy[srcName .. ": " .. (a13 or "?")] = (f.takenBy[srcName .. ": " .. (a13 or "?")] or 0) + num(a15)
-      FC.Log("taken", srcName .. " hits you with " .. (a13 or "?") .. " for " .. amt(a15) .. (clean(ev(21)) and " (crit)" or ""))
+      FC.Log("taken", big(a15) .. srcName .. " hits you with " .. (a13 or "?") .. " for " .. amt(a15) .. (clean(ev(21)) and " (crit)" or ""), a13)
     elseif sub == "ENVIRONMENTAL_DAMAGE" then
       f.taken = f.taken + num(a13)
       FC.Log("taken", "Environment hits you for " .. amt(a13))
     elseif sub == "UNIT_DIED" then
       f.deaths = f.deaths + 1
-      FC.Log("taken", "|cffff4040You died.|r")
+      f.deathSeen = true
     elseif not me and (sub == "SPELL_HEAL" or sub == "SPELL_PERIODIC_HEAL") then
-      FC.Log("heal", srcName .. " heals you with " .. (a13 or "?") .. " for " .. math.max(0, amt(a15) - amt(a16)))
+      FC.Log("heal", srcName .. " heals you with " .. (a13 or "?") .. " for " .. math.max(0, amt(a15) - amt(a16)), a13)
     elseif sub == "SWING_MISSED" then
       FC.Log("taken", srcName .. " missed you (" .. nm(a12) .. ")")
     elseif sub == "SPELL_MISSED" or sub == "RANGE_MISSED" then
       FC.Log("taken", srcName .. "'s " .. (a13 or "attack") .. " missed you (" .. nm(a15) .. ")")
     elseif sub == "SPELL_AURA_APPLIED" and not me and clean(a15) == "DEBUFF" then
-      FC.Log("aura", "Debuff on you: " .. (a13 or "?") .. " (from " .. srcName .. ")")
+      FC.Log("aura", "Debuff on you: " .. (a13 or "?") .. " (from " .. srcName .. ")", a13)
     end
   end
 
@@ -322,29 +335,33 @@ local function onCombatLogRaw()
   if sub == "SPELL_CAST_SUCCESS" then
     if me then
       noteCast(a13)
-      FC.Log("cast", "You cast " .. (a13 or "?"))
+      FC.Log("cast", "You cast " .. (a13 or "?"), a13)
     end
   elseif sub == "SPELL_DAMAGE" or sub == "RANGE_DAMAGE" or sub == "SPELL_PERIODIC_DAMAGE" then
-    noteDamage(tag .. (a13 or "?"), num(a15))
+    local crit = clean(ev(21)) and true or false
+    noteDamage(tag .. (a13 or "?"), num(a15), crit)
+    f.target = f.target or dstName
     FC.Log("dealt", (me and "Your " or "Your pet's ") .. (a13 or "?") .. (sub == "SPELL_PERIODIC_DAMAGE" and " ticks " or " hits ")
-      .. dstName .. " for " .. amt(a15) .. (clean(ev(21)) and " (crit)" or ""))
+      .. dstName .. " for " .. amt(a15) .. (crit and " |cffffd100(crit)|r" or ""), a13)
   elseif sub == "SWING_DAMAGE" then
-    noteDamage(tag .. (me and "Auto Attack" or "Melee"), num(a12))
-    FC.Log("dealt", (me and "You hit " or "Your pet hits ") .. dstName .. " for " .. amt(a12) .. (clean(ev(18)) and " (crit)" or ""))
+    local crit = clean(ev(18)) and true or false
+    noteDamage(tag .. (me and "Auto Attack" or "Melee"), num(a12), crit)
+    f.target = f.target or dstName
+    FC.Log("dealt", (me and "You hit " or "Your pet hits ") .. dstName .. " for " .. amt(a12) .. (crit and " |cffffd100(crit)|r" or ""))
   elseif sub == "SPELL_HEAL" or sub == "SPELL_PERIODIC_HEAL" then
     local eff = num(a15) - num(a16)
     if eff > 0 then noteHeal(tag .. (a13 or "?"), eff) end
     FC.Log("heal", (me and "Your " or "Your pet's ") .. (a13 or "?") .. " heals " .. dstName .. " for " .. math.max(0, amt(eff))
-      .. (num(a16) > 0 and (" (" .. amt(a16) .. " overheal)") or ""))
+      .. (num(a16) > 0 and (" (" .. amt(a16) .. " overheal)") or ""), a13)
   elseif me and (sub == "SWING_MISSED" or sub == "SPELL_MISSED" or sub == "RANGE_MISSED") then
     local what = (sub == "SWING_MISSED") and "attack" or (a13 or "spell")
     FC.Log("dealt", "|cffff9040Your " .. what .. " missed " .. dstName .. " (" .. nm(sub == "SWING_MISSED" and a12 or a15) .. ")|r")
   elseif me and sub == "SPELL_AURA_APPLIED" then
-    FC.Log("aura", (a13 or "?") .. " applied to " .. dstName)
+    FC.Log("aura", (a13 or "?") .. " applied to " .. dstName, a13)
   elseif me and sub == "SPELL_AURA_REFRESH" then
-    FC.Log("aura", (a13 or "?") .. " refreshed on " .. dstName)
+    FC.Log("aura", (a13 or "?") .. " refreshed on " .. dstName, a13)
   elseif me and sub == "SPELL_AURA_REMOVED" then
-    FC.Log("aura", (a13 or "?") .. " faded from " .. dstName)
+    FC.Log("aura", (a13 or "?") .. " faded from " .. dstName, a13)
   end
 end
 
@@ -550,7 +567,10 @@ function FC.EndFight()
   if not f then return end
   local dur = now() - f.start
   FC.fight = nil
-  if dur < MIN_FIGHT then return end
+  if dur < MIN_FIGHT then
+    if FC.LogArchive then pcall(FC.LogArchive, f, { dur = dur, dps = f.dmg / math.max(dur, 1) }, nil) end
+    return
+  end
   if USE_METER then pcall(meterFill, f) end
   local key = FC.GetKey()
   local s = FC.Summarize(f, dur)
@@ -566,6 +586,18 @@ function FC.EndFight()
   FC.logStart = now() - dur
   FC.lastLine = string.format("Last fight %.0fs   DPS %.0f   HPS %.0f   Damage taken/s %.0f", s.dur, s.dps, s.hps, s.dtps)
   FC.Log("sys", string.format("|cff66ccff--- Fight over: %.0fs, DPS %.0f, HPS %.0f, damage taken/s %.0f ---|r", s.dur, s.dps, s.hps, s.dtps))
+  pcall(function()
+    local list = {}
+    for n, r in pairs(f.spells) do if (r.d or 0) > 0 then table.insert(list, { n, r.d }) end end
+    table.sort(list, function(a, b) return a[2] > b[2] end)
+    if #list > 0 and f.dmg > 0 then
+      local parts = {}
+      for i = 1, math.min(3, #list) do parts[i] = string.format("%s %.0f%%", list[i][1], 100 * list[i][2] / f.dmg) end
+      FC.Log("sys", "|cff66ccffTop damage: " .. table.concat(parts, ", ") .. "|r")
+    end
+    if notes[1] then FC.Log("hint", "|cffffa633Coach: " .. notes[1] .. "|r") end
+    if FC.LogArchive then FC.LogArchive(f, s, key) end
+  end)
   FC.Print(string.format("Fight %.0fs  DPS %.0f  HPS %.0f  idle %.0f%%", s.dur, s.dps, s.hps, s.idle))
   for i = 1, #notes do FC.Print("- " .. notes[i]) end
   if #notes > 0 and FC.UI then FC.UI.Show(notes[1]) end
@@ -716,7 +748,7 @@ frame:SetScript("OnEvent", function(self, event, arg1, arg2, arg3)
   elseif event == "UNIT_SPELLCAST_SUCCEEDED" then
     if arg1 == "player" and FC.fight then
       local n = spellNameById(arg3)
-      if n then noteCast(n); FC.Log("cast", "You cast " .. n) end
+      if n then noteCast(n); FC.Log("cast", "You cast " .. n, n) end
     end
   elseif event == "ADDON_LOADED" then
     if arg1 == "ForeverCoach" then
@@ -786,6 +818,9 @@ SlashCmdList["FOREVERCOACH"] = function(msg)
       ForeverCoachDB.questions = {}; FC.AskExport(); FC.Print("Questions cleared.")
     else FC.Ask(rest) end
   elseif msg == "log" then FC.LogToggle()
+  elseif msg == "log death" or msg == "death" then FC.LogOpen("Death")
+  elseif msg == "log breakdown" or msg == "breakdown" then FC.LogOpen("Breakdown")
+  elseif msg == "log live" then FC.LogOpen("Live")
   elseif msg == "button" then
     ForeverCoachDB.showFloat = not ForeverCoachDB.showFloat
     if FC.ApplyFloatVisibility then FC.ApplyFloatVisibility() end

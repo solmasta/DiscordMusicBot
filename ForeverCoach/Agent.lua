@@ -373,7 +373,7 @@ function FC.AgentFightEnd(s, key)
     if (s.deaths or 0) > 0 then a.goalStart.deaths = (a.goalStart.deaths or 0) + s.deaths end
     if a.goalStart.fights % 5 == 0 then later("goal" .. a.goalStart.fights, goalStatus, 0) end
   end
-  if (s.deaths or 0) > 0 and FC.AssistantA then
+  if (s.deaths or 0) > 0 and FC.AssistantA and not (ForeverCoachDB.lastDeath and time() - (ForeverCoachDB.lastDeath.at or 0) < 30) then
     later("death", function()
       local out = { "That fight went badly. Here's what I saw:" }
       for _, l in ipairs(FC.AssistantA.death()) do table.insert(out, l) end

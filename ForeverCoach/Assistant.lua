@@ -57,6 +57,11 @@ function A.death()
   if not s then return { "No fight recorded yet. Fight something for 15 seconds or more, then ask again." } end
   local out = {}
   if s.deaths and s.deaths > 0 then table.insert(out, "You died in your last fight.") end
+  local ld = ForeverCoachDB and ForeverCoachDB.lastDeath
+  if ld and time() - (ld.at or 0) < 3600 then
+    if ld.killer then table.insert(out, "The last hit came from " .. ld.killer .. ".") end
+    for _, a in ipairs(ld.advice or {}) do if not string.find(a, "why did I die", 1, true) then table.insert(out, a) end end
+  end
   if s.takenBy and #s.takenBy > 0 then
     local parts = {}
     for i = 1, math.min(3, #s.takenBy) do parts[i] = s.takenBy[i][1] .. " (" .. math.floor(s.takenBy[i][2]) .. ")" end
@@ -512,7 +517,7 @@ end
 
 function A.addon()
   return { "Coach tab: what to do and answers to your questions. Gear: upgrades in your bags. Build: talents and gear problems.",
-    "Combat log: /fc log or Alt-click the minimap button. Live hints: right-click the minimap button to turn them on or off.",
+    "Combat log: /fc log or Alt-click the minimap button (views: Live, Breakdown, Death; /fc log death jumps to your death recap). Live hints: right-click the minimap button to turn them on or off.",
     "Commands: /fc, /fc ask, /fc gear, /fc build, /fc weights, /fc score <item>, /fc log, /fc button, /fc minimap." }
 end
 

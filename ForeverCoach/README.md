@@ -176,3 +176,24 @@ The agent can't press buttons or play for you. The game blocks addons from casti
 - **Gear tab** additions: your hit vs the cap, your weakest slots, items worth a look, and items that are probably safe to sell.
 - **Ask the coach**: "what can I sell", "what should I upgrade first", "need or greed", "which quest reward". Shift-click an item and ask "is this good?" to get a verdict.
 - It never rolls, picks or equips for you. It only gives advice.
+
+## 0.12.0: better combat log
+- **Three views** (buttons at the top of the log):
+  - **Live**: what's happening as it happens.
+  - **Breakdown**: damage by ability as bars, with % of total, crit % and casts, plus healing and what hurt you. It updates live during a fight.
+  - **Death**: the last ~12 seconds before you died, what hit you last, and coach advice (for example "you didn't use Barkskin", "3 big hits in a row").
+- **< and > buttons** step back through your last 5 fights.
+- **Live view improvements**:
+  - spell icons next to each line
+  - timestamps to a tenth of a second
+  - crits highlighted
+  - **BIG HIT** on anything over 20% of your health
+  - health warnings at 75/50/25/10%
+  - "Idle for 4.2s" markers when you stopped casting
+  - a "Top damage" line and the coach's main note at the end of each fight
+- **Works on clients that hide the full combat log**: it now shows the damage you take, your dodges, parries and misses, heals on you, and damage on your target when you're solo. Deaths are now counted on these clients too.
+- **Easier to use**:
+  - resize the log by dragging its bottom-right corner (size and position are saved)
+  - a "Jump to end" button appears when you've scrolled up
+  - `/fc log death` and `/fc log breakdown` open those views directly
+- The coach agent tells you what killed you after a death, and "why did I die" uses the recap.
