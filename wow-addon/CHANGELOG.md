@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.71-beta
+- New "Not offered" button: when you're standing at the quest giver of a pickup step, the guide's Skip button becomes "Not offered >". If the NPC has no yellow ! (they offer nothing, so talking to them opens no window and QUESTright can't ask), click it: all of that NPC's pickups in your route are set aside, and the guide moves on. They come back when the NPC offers them, after you turn a quest in to that NPC, or when you level up. Shift-click skips just the one step, as before. The guide's text at the quest giver mentions it too.
+
 ## 0.9.70-beta
 - Fixed: the guide said "Accept I Know a Guy" at Friz Frazzlespark while he only offered Smuggler's Paradise. When you talk to a quest giver, QUESTright now checks which quests they really offer. The route's pickups from that NPC that aren't offered are skipped, with one line in chat saying which, and the guide moves straight on to the one that is. Skipped quests are tried again when that NPC offers them, after you turn a quest in to that NPC (follow-ups often unlock then), or when you level up. Works for every zone, including WoW Forever's own zones, whose quest data doesn't list what must be done first.
 - On the arrow, once you're at the quest giver, the short text no longer repeats the NPC's name under "You're here: talk to ...".

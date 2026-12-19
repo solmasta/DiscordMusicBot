@@ -47,5 +47,22 @@ n0 = L.execute("local n = 0 for _ in pairs(FQ_DBView().notOffered or {}) do n = 
 L.execute("MOCK.event('PLAYER_LEVEL_UP', 43)")
 n1 = L.execute("local n = 0 for _ in pairs(FQ_DBView().notOffered or {}) do n = n + 1 end return n")
 check(n0 > 0 and n1 == 0, "a level up tries them all again (%d -> %d)" % (n0, n1))
+
+# Gobam: no yellow !, so talking to him opens nothing. At the NPC, Skip becomes "Not offered".
+G2 = ["A Treat for a Friend", "A Boar's Delight", "Pay to Play"]
+lua = ",".join('{ map = %d, x = 0.6697, y = 0.1726, stage = 1, key = "%s", title = "pickup: %s", npc = "Gobam" }' % (m, k, k) for k in G2)
+lua += ',{ map = %d, x = 0.30, y = 0.30, stage = 1, key = "Far Quest", title = "pickup: Far Quest", npc = "Someone" }' % m
+L.execute("FQ_DBView().notOffered = {}; MOCK.player.x, MOCK.player.y = 0.6697, 0.1726; FQ_SetMirroredRoute({ %s }, 1)" % lua)
+T.slash("Alice", "guide")
+G.MOCK.advance(0.5)
+skipTxt = L.execute("for _, f in ipairs(MOCK.frames) do if f.GetText and (f:GetText() == 'Not offered >' or f:GetText() == 'Skip >') and f.GetScript and f:GetScript('OnClick') then return f:GetText() end end")
+check(skipTxt == "Not offered >", "at Gobam, the Skip button says Not offered (%s)" % skipTxt)
+L.execute("MOCK.prints = {}; for _, f in ipairs(MOCK.frames) do if f.GetText and f:GetText() == 'Not offered >' and f.GetScript and f:GetScript('OnClick') then f:GetScript('OnClick')(f) break end end")
+out = L.execute("return table.concat(MOCK.prints, ' / ')")
+check(cur() == "Far Quest", "Not offered sets aside all of Gobam's pickups (%s)" % cur())
+check("Gobam doesn't offer 'A Treat for a Friend', 'A Boar's Delight', 'Pay to Play'" in out, "and says so: %s" % out[:160])
+G.MOCK.advance(0.5)
+skipTxt = L.execute("for _, f in ipairs(MOCK.frames) do if f.GetText and (f:GetText() == 'Not offered >' or f:GetText() == 'Skip >') and f.GetScript and f:GetScript('OnClick') then return f:GetText() end end")
+check(skipTxt == "Skip >", "away from the quest giver it's Skip again (%s)" % skipTxt)
 T.finish(exit=False)
 print("ALL PASS" if T.ok else "SOME FAILED"); sys.exit(0 if T.ok else 1)

@@ -2961,6 +2961,7 @@ function guideUpdate()
     guide.team:SetText(FQ_TeamProgressText and FQ_TeamProgressText(step) or "")
     guide.remind:SetText(FQ_ReminderText and FQ_ReminderText() or "")
     guide.back:SetEnabled(routeIndex > 1)
+    guide.skip:SetText((step and FQ_NotOfferedHere and FQ_NotOfferedHere(step)) and "Not offered >" or "Skip >")
     layoutGuide()
 end
 
@@ -2982,7 +2983,29 @@ function FQ_GuideShown() return guide:IsShown() end
 function FQ_OpenGuide() guide:Show() end
 
 guide.back:SetScript("OnClick", function() handlers.prev(); guideUpdate() end)
-guide.skip:SetScript("OnClick", function() handlers.next(); guideUpdate() end)
+-- At a quest giver who shows no yellow ! (an NPC with nothing to offer opens no window,
+-- so QUESTright can't ask), Skip becomes "Not offered": it sets aside this NPC's pickups
+-- until they're offered. Shift-click skips just this step, as before.
+guide.skip:SetScript("OnClick", function()
+    local route = db.route
+    local step = route and routeIndex > 0 and route[routeIndex]
+    if step and FQ_NotOfferedHere and FQ_NotOfferedHere(step) and not (IsShiftKeyDown and IsShiftKeyDown()) then
+        FQ_MarkNotOffered(step)
+    else
+        handlers.next()
+    end
+    guideUpdate()
+end)
+guide.skip:SetScript("OnEnter", function(self)
+    local route = db and db.route
+    local step = route and routeIndex > 0 and route[routeIndex]
+    if not (step and FQ_NotOfferedHere and FQ_NotOfferedHere(step)) then return end
+    GameTooltip:SetOwner(self, "ANCHOR_TOP")
+    GameTooltip:SetText("Not offered", 1, 1, 1)
+    GameTooltip:AddLine("No yellow ! over the quest giver? Click to set aside their quests in your route until they're offered (after you turn a quest in to them, or level up). Shift-click to skip just this step.", 0.8, 0.8, 0.8, true)
+    GameTooltip:Show()
+end)
+guide.skip:SetScript("OnLeave", function() GameTooltip:Hide() end)
 guide.replan:SetScript("OnClick", function()
     if FQ_TeamLocalChange then FQ_TeamLocalChange() end      -- your own plan: stop following
     local ok, info = FQ_Replan(true)
@@ -4777,6 +4800,7 @@ function FQ_DescribeStep(step, withNext)
         local who = npc or "the quest giver"
         if here then
             out[#out + 1] = "You're at the quest giver. Talk to " .. who .. " (yellow !) and accept " .. q .. "."
+                .. ((FQ_NotOfferedHere and FQ_NotOfferedHere(step)) and " No yellow ! over them? Press Not offered." or "")
         else
             out[#out + 1] = "Go to " .. who .. zone .. ": " .. where .. ". Accept " .. q .. "."
         end
@@ -6848,6 +6872,26 @@ function FQ_NpcOffers(npc, set)
     FQ_CheckProgress()
     if FQ_GuideRefresh then FQ_GuideRefresh() end
 end
+-- you're at the quest giver of a pickup you don't have (for the Not offered button)
+function FQ_NotOfferedHere(step)
+    if not (db and step and step.stage == 1 and step.key) or step.entrance then return false end
+    if FQ_TeamMirroring and FQ_TeamMirroring() then return false end
+    if FQ_QuestState(step.key) then return false end
+    local y = FQ_Yards(FQ_ExactSpot(step) or step)
+    return y ~= nil and y < 40
+end
+function FQ_MarkNotOffered(step)
+    local npc = step.npc or (db.learned[step.key] and db.learned[step.key].pickup and db.learned[step.key].pickup.npc)
+    if npc then
+        FQ_NpcOffers(npc, {})      -- same as asking them and hearing "nothing"
+    else
+        db.notOffered = db.notOffered or {}
+        db.notOffered[step.key] = { t = time and time() or 0 }
+        say("Skipped '" .. step.key .. "' for now: not offered here. I'll put it back when it's offered or you level up.")
+        FQ_CheckProgress()
+    end
+end
+
 -- try again: after a turn-in to that NPC (follow-ups unlock), or a level up
 local function retry(npc)
     if not (db and db.notOffered) then return end
