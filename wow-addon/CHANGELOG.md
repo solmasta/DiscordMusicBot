@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.69-beta
+- Less text on the waypoint arrow. New Settings > Text under the arrow: Off, Short (the new default) or Full. Short shows only what's still to do ("Captain's Documents: 0/1"), who to talk to ("From Stinky Ignatz", "Turn in to Morgan Stern"), and a one-line level warning ("Level 44 quest (+4)"). Full is the whole hint, as before: tips, quest text, nearby stops. If you had tips switched off, they stay off.
+- New Settings > Arrow text size (0.6x to 1.5x), separate from the arrow's size.
+- New Settings > Arrow shows the step name / Arrow shows distance: hide either for just the arrow.
+- The hint no longer says "Spot not learned yet" when the quest data already knows the objective spots.
+
 ## 0.9.68-beta
 - Waypoint arrow, up close: when you reach the quest giver (or turn-in NPC) the arrow stops spinning around and says "You're here: talk to <NPC>" until the quest is in your log. It doesn't flicker at the edge.
 - Waypoint arrow, exact NPC spots: the quest data has one rounded spot per NPC, sometimes a few yards off. Once you (or another of your characters) have picked up or turned in a quest, the arrow and the guide use the place you really stood, if it's close to the data's spot.

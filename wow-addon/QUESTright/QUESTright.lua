@@ -476,7 +476,7 @@ local function buildHintText(wp)
         elseif wp.stage == 2 then
             if #(L.spots or {}) > 0 then
                 out[#out + 1] = string.format("Learned %d spot(s) from your earlier progress.", #L.spots)
-            else
+            elseif not (FQ_ObjectiveGroups and #(FQ_ObjectiveGroups(wp.key) or {}) > 0) then
                 out[#out + 1] = "Spot not learned yet: make progress once and I'll remember where."
             end
         end
@@ -534,8 +534,81 @@ local function buildHintText(wp)
     return table.concat(out, "\n")
 end
 
+-- What the arrow shows under itself: "off", "short" (default) or "full" (the whole hint,
+-- as the guide window shows it). Short: what's still to do, and who to talk to.
+function FQ_ArrowTextMode()
+    if not db then return "short" end
+    return db.arrowText or (db.arrowTips == false and "off") or "short"
+end
+local function shortHintText(wp)
+    if not wp then return "" end
+    local out = {}
+    if wp.key and wp.stage and db then
+        local L = db.learned[wp.key]
+        local lvl = wp.level or (L and L.level)
+        local me = UnitLevel("player") or 1
+        if lvl and lvl >= me + 2 then
+            out[#out + 1] = string.format("%sLevel %d quest (+%d)|r", lvl >= me + 4 and "|cffff3333" or "|cffff9933", lvl, lvl - me)
+        end
+        local objs = logObjectives(wp.key)
+        local todo, shown = 0, 0
+        for _, o in ipairs(objs) do
+            if not o.done then
+                todo = todo + 1
+                if wp.stage ~= 1 and shown < 3 then out[#out + 1] = o.text; shown = shown + 1 end
+            end
+        end
+        if todo > shown and wp.stage ~= 1 then out[#out + 1] = string.format("+%d more", todo - shown) end
+        if wp.stage == 1 then
+            local npc = wp.npc or (L and L.pickup and L.pickup.npc)
+            if npc then out[#out + 1] = "From " .. npc end
+        elseif wp.stage == 3 and todo == 0 then
+            local t = L and (L.turnin or nil)
+            local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(wp.key)
+            local npc = (t and t.npc) or wp.npc or (qi and qi.finisher and qi.finisher.npc)
+            if npc then out[#out + 1] = "Turn in to " .. npc end
+        end
+        local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(wp.key)
+        if qi and qi.group then out[#out + 1] = "|cffff6666Group quest|r" end
+    end
+    return table.concat(out, "\n")
+end
+function FQ_ArrowHintText(wp)
+    local mode = FQ_ArrowTextMode()
+    if not wp or mode == "off" then return "" end
+    if mode == "full" then return buildHintText(wp) end
+    return shortHintText(wp)
+end
+
+-- Name / distance / tips shown or not, and the arrow's text size
+function FQ_ApplyArrowText()
+    if not db then return end
+    local mode = FQ_ArrowTextMode()
+    local showName, showDist = db.arrowName ~= false, db.arrowDist ~= false
+    local sc = db.arrowTextScale or 1
+    local function font(fs, obj)
+        local f = _G[obj]
+        local path, size, flags = f and f.GetFont and f:GetFont()
+        if path and size and fs.SetFont then fs:SetFont(path, size * sc, flags) end
+    end
+    font(arrow.title, "GameFontNormal"); font(arrow.dist, "GameFontHighlightSmall"); font(arrow.hint, "GameFontNormalSmall")
+    arrow.title:SetShown(showName)
+    arrow.dist:SetShown(showDist)
+    arrow.hint:SetShown(mode ~= "off")
+    arrow.hint:SetWidth(mode == "full" and 280 or 220)
+    -- close up the gaps left by hidden lines
+    arrow.dist:ClearAllPoints()
+    if showName then arrow.dist:SetPoint("TOP", arrow.title, "BOTTOM", 0, -2)
+    else arrow.dist:SetPoint("TOP", arrow, "BOTTOM", 0, -2) end
+    arrow.hint:ClearAllPoints()
+    if showDist then arrow.hint:SetPoint("TOP", arrow.dist, "BOTTOM", 0, -4)
+    elseif showName then arrow.hint:SetPoint("TOP", arrow.title, "BOTTOM", 0, -4)
+    else arrow.hint:SetPoint("TOP", arrow, "BOTTOM", 0, -4) end
+    if refreshHint then refreshHint() end
+end
+
 function refreshHint()
-    arrow.hint:SetText(active and buildHintText(active) or "")
+    arrow.hint:SetText(active and FQ_ArrowHintText(active) or "")
     if db and db.hud then updateHudNow() end
 end
 
@@ -672,7 +745,7 @@ function applyHud()
         hud:SetPoint(c.pos[1], UIParent, c.pos[2], c.pos[3], c.pos[4])
     end
     -- The HUD carries the hint text, so keep the arrow compact when it's shown.
-    arrow.hint:SetShown(db.arrowTips == true)
+    arrow.hint:SetShown(FQ_ArrowTextMode() ~= "off")
     if c.shown and FQ_HideGuide then FQ_HideGuide() end
     updateHud()
 end
@@ -2266,8 +2339,20 @@ optCheck("Open the guide when I get a destination", function() return db.autoHud
 local function sizeFmt(v) return string.format("%.1fx", v) end
 optSlider("Arrow size (arrow and its text)", 0.5, 3, 0.1, function() return db.arrowScale or 1.5 end,
     function(v) db.arrowScale = v; FQ_ApplyScales() end, sizeFmt)
-optCheck("Show tips under the arrow", function() return db.arrowTips == true end,
-    function(v) db.arrowTips = v; applyHud() end, nil, "Off: the arrow shows just the name and distance.")
+local ARROW_MODES = { [0] = "off", "short", "full" }
+local ARROW_MODE_NAMES = { off = "Off", short = "Short", full = "Full" }
+optSlider("Text under the arrow", 0, 2, 1, function()
+        local m = FQ_ArrowTextMode()
+        return m == "off" and 0 or m == "full" and 2 or 1
+    end,
+    function(v) db.arrowText = ARROW_MODES[math.floor(v + 0.5)] or "short"; FQ_ApplyArrowText() end,
+    function(v) return ARROW_MODE_NAMES[ARROW_MODES[math.floor(v + 0.5)] or "short"] end)
+optSlider("Arrow text size", 0.6, 1.5, 0.05, function() return db.arrowTextScale or 1 end,
+    function(v) db.arrowTextScale = v; FQ_ApplyArrowText() end, function(v) return string.format("%.2fx", v) end)
+optCheck("Arrow shows the step name", function() return db.arrowName ~= false end,
+    function(v) db.arrowName = v; FQ_ApplyArrowText() end, 1, "The name over the distance, e.g. \"pickup: Stinky's Escape\".")
+optCheck("Arrow shows distance", function() return db.arrowDist ~= false end,
+    function(v) db.arrowDist = v; FQ_ApplyArrowText() end, 2, "The yards to go (and \"You're here\" when you arrive).")
 optSlider("Guide window size", 0.4, 2, 0.05, function() return db.guideScale or 1.15 end,
     function(v) db.guideScale = v; FQ_ApplyScales() end, function(v) return string.format("%.2fx", v) end)
 local function pct(v) return math.floor(v * 100 + 0.5) .. "%" end
@@ -2360,6 +2445,7 @@ optButton("Restore all defaults", 160, function()
     db.style, db.autoStops, db.sound, db.arrive, db.nearby, db.planLevel = nil, nil, nil, nil, nil, nil
     db.minimap.hide = false
     db.arrowScale, db.barScale, db.guideScale, db.guideWidth, db.guideBg, db.guideAlpha = nil, nil, nil, nil, nil, nil
+    db.arrowText, db.arrowTips, db.arrowTextScale, db.arrowName, db.arrowDist = nil, nil, nil, nil, nil
     FQ_ApplyScales()
     applyHud(); applyStyle(); applyMinimapButton()
     refreshOptions()
@@ -4242,6 +4328,7 @@ shareBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
 function FQ_ApplyScales()
     if not db then return end
     arrow:SetScale(db.arrowScale or 1.5)
+    if FQ_ApplyArrowText then FQ_ApplyArrowText() end
     bar:SetScale(db.barScale or 1.25)
     guide:SetScale(db.guideScale or 1.15)
     -- see-through: the background (and the instruction / hint panels) by db.guideBg, the
