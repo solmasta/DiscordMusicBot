@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.70-beta
+- Fixed: the guide said "Accept I Know a Guy" at Friz Frazzlespark while he only offered Smuggler's Paradise. When you talk to a quest giver, QUESTright now checks which quests they really offer. The route's pickups from that NPC that aren't offered are skipped, with one line in chat saying which, and the guide moves straight on to the one that is. Skipped quests are tried again when that NPC offers them, after you turn a quest in to that NPC (follow-ups often unlock then), or when you level up. Works for every zone, including WoW Forever's own zones, whose quest data doesn't list what must be done first.
+- On the arrow, once you're at the quest giver, the short text no longer repeats the NPC's name under "You're here: talk to ...".
+
 ## 0.9.69-beta
 - Less text on the waypoint arrow. New Settings > Text under the arrow: Off, Short (the new default) or Full. Short shows only what's still to do ("Captain's Documents: 0/1"), who to talk to ("From Stinky Ignatz", "Turn in to Morgan Stern"), and a one-line level warning ("Level 44 quest (+4)"). Full is the whole hint, as before: tips, quest text, nearby stops. If you had tips switched off, they stay off.
 - New Settings > Arrow text size (0.6x to 1.5x), separate from the arrow's size.

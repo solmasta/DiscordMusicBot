@@ -347,6 +347,7 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     local waits = routeIndex > 0 and active.key and not active.entrance and target == goal
     local here = waits and realYards and (realYards <= arriveAt or (self.here == active and realYards <= arriveAt * 1.6 + 3))
     self.here = here and active or nil
+    if FQ_ArrowTextMode() == "short" then self.hint:SetShown(not (here and active.stage ~= 2)) end
     self.title:SetText(legLabel or active.title or "Waypoint")
     if here then
         rotate(self.tex, 0)
@@ -2670,6 +2671,12 @@ local function stepDone(step)
             local need = FQ_QuestLocked(step.key)
             if need then
                 if FQ_RememberLocked then FQ_RememberLocked(step, need) end
+                return true
+            end
+            -- the quest giver didn't offer it when you talked to them
+            local no = db.notOffered and db.notOffered[step.key]
+            if no and FQ_RememberLocked then
+                FQ_RememberLocked(step, nil, no.npc)
                 return true
             end
         end
@@ -6146,7 +6153,7 @@ end
 -- Each character has its own progress (area, guide, route, finished quests, team log);
 -- settings, window positions and learned quest spots are shared by the whole account.
 local CHAR_KEYS = { area = true, stops = true, activeGuide = true, route = true, done = true, doneIds = true,
-    suggestPickups = true, planLevel = true, dungeon = true, seenWizard = true, teamLog = true, trailRoute = true, lastSession = true }
+    suggestPickups = true, planLevel = true, dungeon = true, seenWizard = true, teamLog = true, trailRoute = true, lastSession = true, notOffered = true }
 function FQ_CharKey()
     local n = (UnitName and UnitName("player")) or "?"
     local r = (GetRealmName and GetRealmName()) or ""
@@ -6728,13 +6735,16 @@ function FQ_QuestLocked(title)
     return need
 end
 -- remember a skipped pickup on the route itself (so it goes away with the route)
-function FQ_RememberLocked(step, need)
+function FQ_RememberLocked(step, need, npc)
     local r = db.route
     if not r then return end
     r.locked = r.locked or {}
     for _, e in ipairs(r.locked) do if e.key == step.key then return end end
-    r.locked[#r.locked + 1] = { map = step.map, x = step.x, y = step.y, key = step.key, stage = 1, title = step.title, need = need }
-    say(string.format("Skipped '%s' for now: it's offered after you turn in '%s'. I'll put it back in your route then.", step.key, need))
+    r.locked[#r.locked + 1] = { map = step.map, x = step.x, y = step.y, key = step.key, stage = 1, title = step.title,
+                                need = need, notOffered = (need == nil) or nil, npc = step.npc or npc }
+    if need then
+        say(string.format("Skipped '%s' for now: it's offered after you turn in '%s'. I'll put it back in your route then.", step.key, need))
+    end
 end
 function FQ_RestoreUnlocked()
     local r = db and db.route
@@ -6742,10 +6752,13 @@ function FQ_RestoreUnlocked()
     if not lk or #lk == 0 or routeIndex < 1 then return end
     for i = #lk, 1, -1 do
         local st = lk[i]
-        if not FQ_QuestLocked(st.key) then
+        local free
+        if st.notOffered then free = not (db.notOffered and db.notOffered[st.key])
+        else free = not FQ_QuestLocked(st.key) end
+        if free then
             table.remove(lk, i)
             if not FQ_QuestState(st.key) and not db.done[st.key] then
-                local step = { map = st.map, x = st.x, y = st.y, key = st.key, stage = 1, title = st.title }
+                local step = { map = st.map, x = st.x, y = st.y, key = st.key, stage = 1, title = st.title, npc = st.npc }
                 local yards = FQ_Yards(step)
                 if yards and yards < 250 then
                     -- right here (often the NPC you just turned in to): do it next
@@ -6755,11 +6768,116 @@ function FQ_RestoreUnlocked()
                 else
                     table.insert(r, routeIndex + 1, step)
                 end
-                say("'" .. st.key .. "' is offered now: added to your route.")
+                if st.notOffered and not st.offered then
+                    say("'" .. st.key .. "' may be offered now: added back to your route.")
+                else
+                    say("'" .. st.key .. "' is offered now: added to your route.")
+                end
             end
         end
     end
 end
+
+---------------------------------------------------------------------------
+-- Ask the NPC: when you talk to a quest giver, the quests they offer right now are the
+-- truth. Pickups in your route from this NPC that they don't offer are set aside (they may
+-- need another quest first, or a higher level), and come back when the NPC offers them,
+-- after you turn something in to that NPC, or when you level up.
+---------------------------------------------------------------------------
+local function plainName(n) return n and tostring(n):gsub('"', ""):lower() or nil end
+local function offeredByNpc(event)
+    local set, ok = {}, false
+    if event == "QUEST_GREETING" then
+        if GetNumAvailableQuests then
+            ok = true
+            for i = 1, GetNumAvailableQuests() or 0 do local t = GetAvailableTitle(i); if t then set[t] = true end end
+        end
+    else
+        local G = C_GossipInfo
+        if G and G.GetAvailableQuests then
+            ok = true
+            for _, q in ipairs(G.GetAvailableQuests() or {}) do if q.title then set[q.title] = true end end
+        elseif GetGossipAvailableQuests then
+            ok = true
+            for _, v in ipairs({ GetGossipAvailableQuests() }) do if type(v) == "string" then set[v] = true end end
+        end
+    end
+    return ok and set or nil
+end
+local function stepNpc(st)
+    local n = st.npc
+    if not n and db.learned[st.key] and db.learned[st.key].pickup then n = db.learned[st.key].pickup.npc end
+    return plainName(n)
+end
+local lastSkipSay = {}
+function FQ_NpcOffers(npc, set)
+    if not (db and npc and set) then return end
+    npc = plainName(npc)
+    db.notOffered = db.notOffered or {}
+    -- offered now: forget that it wasn't
+    for k, e in pairs(db.notOffered) do
+        if set[k] then
+            db.notOffered[k] = nil
+            local r = db.route
+            for _, l in ipairs(r and r.locked or {}) do if l.key == k then l.offered = true end end
+        end
+    end
+    if FQ_TeamMirroring and FQ_TeamMirroring() then return end   -- the leader's route; just remember
+    local r = db.route
+    if not r or routeIndex < 1 then return end
+    local skipped, who = {}, nil
+    for i = routeIndex, #r do
+        local st = r[i]
+        if st.stage == 1 and st.key and not st.entrance and not set[st.key] and not FQ_QuestState(st.key)
+            and not db.done[st.key] and stepNpc(st) == npc and not db.notOffered[st.key] then
+            db.notOffered[st.key] = { npc = st.npc or npc, t = time and time() or 0 }
+            skipped[#skipped + 1] = "'" .. st.key .. "'"
+            who = who or st.npc
+        end
+    end
+    if #skipped > 0 then
+        local key = table.concat(skipped, ",")
+        if not lastSkipSay[key] or GetTime() - lastSkipSay[key] > 300 then
+            lastSkipSay[key] = GetTime()
+            say(string.format("%s doesn't offer %s right now (%s another quest first, or a higher level). Skipped for now; I'll put %s back when it's offered.",
+                who or npc, table.concat(skipped, ", "), #skipped > 1 and "they may need" or "it may need",
+                #skipped > 1 and "them" or "it"))
+        end
+    end
+    FQ_RestoreUnlocked()
+    FQ_CheckProgress()
+    if FQ_GuideRefresh then FQ_GuideRefresh() end
+end
+-- try again: after a turn-in to that NPC (follow-ups unlock), or a level up
+local function retry(npc)
+    if not (db and db.notOffered) then return end
+    npc = plainName(npc)
+    for k, e in pairs(db.notOffered) do
+        if not npc or plainName(e.npc) == npc then db.notOffered[k] = nil end
+    end
+    FQ_RestoreUnlocked()
+end
+local asker = CreateFrame("Frame")
+for _, e in ipairs({ "GOSSIP_SHOW", "QUEST_GREETING", "QUEST_COMPLETE", "QUEST_TURNED_IN", "PLAYER_LEVEL_UP" }) do
+    pcall(asker.RegisterEvent, asker, e)
+end
+local turnNpc
+asker:SetScript("OnEvent", function(_, event)
+    if not db then return end
+    if event == "GOSSIP_SHOW" or event == "QUEST_GREETING" then
+        if UnitIsPlayer and UnitIsPlayer("npc") then return end
+        local npc = UnitName and UnitName("npc")
+        local set = npc and offeredByNpc(event)
+        if set then FQ_NpcOffers(npc, set) end
+    elseif event == "QUEST_COMPLETE" then
+        turnNpc = UnitName and UnitName("npc")
+    elseif event == "QUEST_TURNED_IN" then
+        if turnNpc then retry(turnNpc) end
+        turnNpc = nil
+    elseif event == "PLAYER_LEVEL_UP" then
+        retry(nil)
+    end
+end)
 
 ---------------------------------------------------------------------------
 -- Point the arrow at a quest (also used by clicking a quest in the quest log): its step in
