@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.68-beta
+- Waypoint arrow, up close: when you reach the quest giver (or turn-in NPC) the arrow stops spinning around and says "You're here: talk to <NPC>" until the quest is in your log. It doesn't flicker at the edge.
+- Waypoint arrow, exact NPC spots: the quest data has one rounded spot per NPC, sometimes a few yards off. Once you (or another of your characters) have picked up or turned in a quest, the arrow and the guide use the place you really stood, if it's close to the data's spot.
+- Waypoint arrow, smoother: when it switches target within a step (next objective spot, flight leg) it turns over a moment instead of jumping. Your own turning still moves it at once.
+- Fixed: the hint showed "Quest giver: ..." twice.
+- Settings window: labels no longer run past the window's edge (with ElvUI or other larger fonts). Long options are shorter, the details are in their tooltips, and any label that's still too long is cut with "..." (hover for the full text).
+
 ## 0.9.67-beta
 - Fixed: routes told you to pick up quests that aren't offered yet, e.g. "Accept The Atal'ai Exile" from Fel'zerul while he only offers Pool of Tears. The quest data now knows which quests must be turned in first (for about 2,200 quests). The route skips those for now with a note in chat, and puts them back as soon as they unlock: as your next step if you're standing at the quest giver. Zone suggestions leave them out too. Quests that share a name (part 1 and part 2) are handled.
 

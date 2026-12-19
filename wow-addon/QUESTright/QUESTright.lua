@@ -295,6 +295,7 @@ end
 arrow:SetScript("OnUpdate", function(self, elapsed)
     self.t = (self.t or 0) + elapsed
     if self.t < 0.03 or not active then return end
+    local dt = self.t
     self.t = 0
     -- On long trips the arrow points at the flight master / landing point first.
     self.zt = (self.zt or 0) + elapsed
@@ -306,13 +307,16 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
             return
         end
     end
+    -- goal: the step itself, or the exact spot where you talked to its NPC before
+    local goal = FQ_ExactSpot(active) or active
     local target, legLabel = active, nil
     if FQ_SteerTarget then target, legLabel = FQ_SteerTarget(active) end
+    if target == active then target = goal end
     -- "Do" steps: the nearest spot for an objective you haven't finished
-    local spot = (target == active and not legLabel and routeIndex > 0 and FQ_ObjectiveTarget) and FQ_ObjectiveTarget(active) or nil
+    local spot = (target == goal and not legLabel and routeIndex > 0 and FQ_ObjectiveTarget) and FQ_ObjectiveTarget(active) or nil
     if spot then target, legLabel = spot, (spot.title or "Objective") .. " (nearest spot)" end
     -- On the ground: steer round water and mountains along ground you've travelled before.
-    if (target == active or spot) and FQ_TrailSteer then target = FQ_TrailSteer(target) or target end
+    if (target == goal or spot) and FQ_TrailSteer then target = FQ_TrailSteer(target) or target end
     local yards, bearing, why = vectorToWaypoint(target)
     if not yards then
         self.title:SetText(legLabel or active.title or "Waypoint")
@@ -323,17 +327,46 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     end
     -- bearing is clockwise from north; GetPlayerFacing is counter-clockwise from north,
     -- so the target relative to where you're looking is bearing + facing.
-    local rel = bearing + (GetPlayerFacing() or 0)
-    rotate(self.tex, rel)
-    local aligned = math.abs(normAngle(rel)) < 0.17
-    self.tex:SetVertexColor(aligned and 0.3 or 1, 1, aligned and 0.5 or 1)
-    updateBar(rel, yards)
-    self.title:SetText(legLabel or active.title or "Waypoint")
+    -- Smooth swings: when the target changes within a step (next objective spot, flight
+    -- leg) the arrow turns over a moment instead of jumping. A new step snaps at once.
+    -- Your own turning is applied directly, so the arrow stays locked to the world.
+    if self.sStep ~= active or not self.sBear then
+        self.sStep, self.sBear = active, bearing
+    else
+        local d = normAngle(bearing - self.sBear)
+        if math.abs(d) < 0.002 then self.sBear = bearing
+        else self.sBear = self.sBear + d * math.min(1, dt * 14) end
+    end
+    bearing = self.sBear
     local shownYards = yards
-    if target ~= active and not legLabel then shownYards = (vectorToWaypoint(active)) or yards end
-    self.dist:SetText(string.format("%d yd", shownYards))
-    local realYards = (target == active) and yards or (vectorToWaypoint(active))
-    if realYards and realYards <= (db.arrive or ARRIVE_YARDS) then
+    if target ~= goal and not legLabel then shownYards = (vectorToWaypoint(goal)) or yards end
+    local realYards = (target == goal) and yards or (vectorToWaypoint(goal))
+    local arriveAt = db.arrive or ARRIVE_YARDS
+    -- At the NPC (or the spot) a quest step waits for your quest log; up close the
+    -- direction swings wildly as you step around, so the arrow says you're there instead.
+    local waits = routeIndex > 0 and active.key and not active.entrance and target == goal
+    local here = waits and realYards and (realYards <= arriveAt or (self.here == active and realYards <= arriveAt * 1.6 + 3))
+    self.here = here and active or nil
+    self.title:SetText(legLabel or active.title or "Waypoint")
+    if here then
+        rotate(self.tex, 0)
+        self.tex:SetVertexColor(0.3, 1, 0.5)
+        updateBar(0, realYards)
+        local L = db.learned and db.learned[active.key]
+        local npc = active.npc or (L and active.stage == 1 and L.pickup and L.pickup.npc)
+            or (L and active.stage == 3 and (L.turnin or L.pickup) and (L.turnin or L.pickup).npc)
+        if active.stage == 1 then self.dist:SetText(npc and ("You're here: talk to " .. npc) or "You're here: find the quest giver")
+        elseif active.stage == 3 then self.dist:SetText(npc and ("You're here: turn in to " .. npc) or "You're here: turn it in")
+        else self.dist:SetText("You're here") end
+    else
+        local rel = bearing + (GetPlayerFacing() or 0)
+        rotate(self.tex, rel)
+        local aligned = math.abs(normAngle(rel)) < 0.17
+        self.tex:SetVertexColor(aligned and 0.3 or 1, 1, aligned and 0.5 or 1)
+        updateBar(rel, yards)
+        self.dist:SetText(string.format("%d yd", shownYards))
+    end
+    if realYards and realYards <= arriveAt then
         local questStep = routeIndex > 0 and active.key and not active.entrance
         local function chime()
             if db.sound ~= false then PlaySound(SOUNDKIT and SOUNDKIT.IG_QUEST_LIST_COMPLETE or 878) end
@@ -449,7 +482,9 @@ local function buildHintText(wp)
         end
     end
 
-    if wp.stage == 1 and wp.npc then out[#out + 1] = "Quest giver: " .. wp.npc end
+    if wp.stage == 1 and wp.npc and not (L and L.pickup and L.pickup.npc == wp.npc) then
+        out[#out + 1] = "Quest giver: " .. wp.npc
+    end
     local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(wp.key)
     if qi then
         if wp.stage == 3 and qi.finisher and qi.finisher.npc and not (L and L.turnin and L.turnin.npc) then
@@ -934,6 +969,25 @@ end
 function recordPoint(title, field, npc, map, x, y)
     if not (title and title ~= "" and map) then return end
     learnedEntry(title)[field] = { map = map, x = x, y = y, npc = npc }
+end
+
+-- Where you (or another of your characters) actually stood talking to this step's NPC.
+-- Quest data gives one spot per NPC, rounded and sometimes a few yards off; a place you
+-- really picked up or turned in the quest is better, if it's near the data's spot.
+local EXACT_NEAR = 150
+local exactCache = setmetatable({}, { __mode = "k" })
+function FQ_ExactSpot(step)
+    if not (step and step.key and db and db.learned) or step.entrance then return end
+    local L = db.learned[step.key]
+    local p = L and ((step.stage == 1 and L.pickup) or (step.stage == 3 and L.turnin))
+    if not (p and p.map and p.x) then return end
+    if p.map == step.map and math.abs(p.x - step.x) < 1e-4 and math.abs(p.y - step.y) < 1e-4 then return end
+    local d = legYards(p, step)
+    if not d or d > EXACT_NEAR then return end
+    local e = exactCache[step]
+    if not e then e = {}; exactCache[step] = e end
+    e.map, e.x, e.y, e.title, e.key, e.stage = p.map, p.x, p.y, step.title, step.key, step.stage
+    return e
 end
 
 local function recordSpot(title, obj)
@@ -2142,18 +2196,22 @@ local function optCheck(label, get, set, col, tip)
     local cb = CreateFrame("CheckButton", nil, opt, "UICheckButtonTemplate")
     cb:SetSize(24, 24)
     cb:SetPoint("TOPLEFT", col == 2 and 186 or 20, oy)
-    if tip then
-        cb:SetScript("OnEnter", function(self)
-            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-            GameTooltip:SetText(label, 1, 1, 1)
-            GameTooltip:AddLine(tip, 0.8, 0.8, 0.8, true)
-            GameTooltip:Show()
-        end)
-        cb:SetScript("OnLeave", function() GameTooltip:Hide() end)
-    end
     local fs = opt:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     fs:SetPoint("LEFT", cb, "RIGHT", 4, 1)
+    -- labels stay inside the window, whatever font your UI uses (too long: cut with "...";
+    -- the full text is in the tooltip)
+    fs:SetWidth((col == 1 or col == 2) and 136 or 296)
+    fs:SetJustifyH("LEFT")
+    if fs.SetWordWrap then fs:SetWordWrap(false) end
+    if fs.SetMaxLines then fs:SetMaxLines(1) end
     fs:SetText(label)
+    cb:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(label, 1, 1, 1, 1, true)
+        if tip then GameTooltip:AddLine(tip, 0.8, 0.8, 0.8, true) end
+        GameTooltip:Show()
+    end)
+    cb:SetScript("OnLeave", function() GameTooltip:Hide() end)
     cb:SetScript("OnClick", function(self)
         set(self:GetChecked() and true or false)
         refreshOptions()
@@ -2203,12 +2261,13 @@ local function yd(v) return v .. " yd" end
 
 -- HUD
 optHeader("Guide")
-optCheck("Open the guide automatically when I have a destination", function() return db.autoHud ~= false end, function(v) db.autoHud = v end)
+optCheck("Open the guide when I get a destination", function() return db.autoHud ~= false end, function(v) db.autoHud = v end, nil,
+    "Shows the guide window by itself when a route or waypoint starts.")
 local function sizeFmt(v) return string.format("%.1fx", v) end
 optSlider("Arrow size (arrow and its text)", 0.5, 3, 0.1, function() return db.arrowScale or 1.5 end,
     function(v) db.arrowScale = v; FQ_ApplyScales() end, sizeFmt)
-optCheck("Show tips under the arrow (off = just name and distance)", function() return db.arrowTips == true end,
-    function(v) db.arrowTips = v; applyHud() end)
+optCheck("Show tips under the arrow", function() return db.arrowTips == true end,
+    function(v) db.arrowTips = v; applyHud() end, nil, "Off: the arrow shows just the name and distance.")
 optSlider("Guide window size", 0.4, 2, 0.05, function() return db.guideScale or 1.15 end,
     function(v) db.guideScale = v; FQ_ApplyScales() end, function(v) return string.format("%.2fx", v) end)
 local function pct(v) return math.floor(v * 100 + 0.5) .. "%" end
@@ -2229,17 +2288,22 @@ local questieStatus = opt:CreateFontString(nil, "OVERLAY", "GameFontHighlightSma
 questieStatus:SetPoint("TOPLEFT", 26, oy)
 refreshers[#refreshers + 1] = function() questieStatus:SetText("Questie data: " .. FQ_QuestieStatus()) end
 oy = oy - 18
-optCheck("Use Questie's quest data when it's installed", function() return db.useQuestie ~= false end, function(v) db.useQuestie = v end)
-optCheck("Leveling path switches my area automatically", function() return db.pathAutoSwitch == true end, function(v) db.pathAutoSwitch = v end)
-optCheck("Steer round water and mountains along ground I have travelled", function() return db.trailRoute ~= false end, function(v) db.trailRoute = v end)
-optCheck("In a party, follow the party leader's area and guide", function() return db.teamFollow ~= false end, function(v) db.teamFollow = v end)
+optCheck("Use Questie's data if installed", function() return db.useQuestie ~= false end, function(v) db.useQuestie = v end, nil,
+    "QUESTright has its own quest data; Questie's is used too when it's installed.")
+optCheck("Leveling path picks my area", function() return db.pathAutoSwitch == true end, function(v) db.pathAutoSwitch = v end, nil,
+    "The leveling path switches your questing area automatically as you level.")
+optCheck("Steer round water and mountains", function() return db.trailRoute ~= false end, function(v) db.trailRoute = v end, nil,
+    "Uses ground you have travelled before to lead the arrow round obstacles.")
+optCheck("In a party, follow the leader's guide", function() return db.teamFollow ~= false end, function(v) db.teamFollow = v end, nil,
+    "Follow the party (or team) leader's area, guide and route.")
 optCheck("Plan flights for long trips", function() return db.flightPlans ~= false end, function(v) db.flightPlans = v end)
 optCheck("Add stops from learned quest data", function() return db.autoStops ~= false end, function(v) db.autoStops = v end)
 optSlider("Nearby-stop hint radius", 50, 400, 10, function() return db.nearby or NEARBY_YARDS end, function(v) db.nearby = v end, yd)
-optCheck("Also suggest NEW quests to pick up in my chosen area/dungeon (off: only your quest log)", function() return db.suggestPickups == true end,
-    function(v) db.suggestPickups = v and true or nil; if FQ_Replan and db.route and #db.route > 0 then FQ_Replan(true) end end)
-optCheck("Also suggest quests 2-4 levels above me (shown with a warning)", function() return db.allowHigh == true end,
-    function(v) db.allowHigh = v end)
+optCheck("Suggest new quests in my area", function() return db.suggestPickups == true end,
+    function(v) db.suggestPickups = v and true or nil; if FQ_Replan and db.route and #db.route > 0 then FQ_Replan(true) end end, nil,
+    "Adds new quests to pick up in your chosen area or dungeon. Off: only the quests in your log.")
+optCheck("Also suggest quests 2-4 levels higher", function() return db.allowHigh == true end,
+    function(v) db.allowHigh = v end, nil, "These are shown with a warning.")
 optCheck("Plan for my real level", function() return db.planLevel == nil end,
     function(v) db.planLevel = (not v) and (UnitLevel("player") or 1) or nil end)
 optSlider("Planning level", 1, 80, 1, function() return planLevel() end, function(v) db.planLevel = v end, plain)
@@ -4506,7 +4570,7 @@ local COMPASS8 = { "north", "north-east", "east", "south-east", "south", "south-
 
 -- "about 340 yards to the north-east (to your right)"
 local function dirPhrase(step, crow)
-    local yards, bearing, why = vectorToWaypoint(step)
+    local yards, bearing, why = vectorToWaypoint(FQ_ExactSpot(step) or step)
     if not yards then return why or "somewhere I can't measure from here" end
     if yards < 40 then return "right here" end
     local idx = math.floor((bearing + math.pi / 8) / (math.pi / 4)) % 8
