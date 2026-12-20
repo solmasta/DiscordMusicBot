@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.73-beta
+
+- Fixed: on "do" steps for quests the addon has no objective data for (e.g. WoW Forever's A Boar's Delight), the arrow used the game's travel hint and could point the wrong way. It now aims at the quest's marker on your zone map (the area the game shades), and follows it if it moves. Routes you already had are corrected within a few seconds.
+
 ## 0.9.72-beta
 - Two clear ways to quest: **Solo questing** (your own route at your own pace; your party's guides are ignored) or **Co-op questing** (one team leader's guide for the whole party: shared steps, shared quests, everyone's progress). QUESTright asks once per character ("How will you quest?"), and the guide's button shows which you're in (Solo / Co-op). Change it any time from that button, the area picker, Settings > How I quest, or /fq mode solo|coop. Sharing your guide switches you to Co-op.
 - Routes only show quests you can pick up now. A pickup that needs another quest done first, a higher level or the other faction isn't in your route, Coming up or chat at all; it joins your route the moment it unlocks ("Now offered to you: ..."). For WoW Forever's own zones (Riverglades, Zephras Isle, Shen'dralas, Mount Hyjal) this uses new quest facts from bindonforever.com: minimum level, faction and the quests to complete first (e.g. Gobam's A Treat for a Friend comes after A Boar's Delight, Our Ogre Friend and Bloodmaster's Ring).

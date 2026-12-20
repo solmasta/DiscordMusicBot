@@ -301,6 +301,18 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     self.zt = (self.zt or 0) + elapsed
     if self.zt > 1 then
         self.zt = 0
+        -- "do" steps placed at the game's quest marker: follow the marker (it can move, and
+        -- an older route may hold a stale spot)
+        if active.stage == 2 and active.src == "the game's quest marker" and FQ_GameQuestPos and FQ_LogQuestID then
+            self.mt = (self.mt or 0) + 1
+            if self.mt >= 3 then
+                self.mt = 0
+                local m, x, y = FQ_GameQuestPos(FQ_LogQuestID(active.key))
+                if m and x and y and (m ~= active.map or math.abs(x - active.x) > 0.002 or math.abs(y - active.y) > 0.002) then
+                    active.map, active.x, active.y = m, x, y
+                end
+            end
+        end
         if active.entrance and FQ_InArea() then
             -- you're there: plan from where you stand (or just move on if there's nothing to plan)
             if not (FQ_Replan and FQ_Replan(true)) and active and active.entrance then nextInRoute() end
@@ -1323,23 +1335,36 @@ local function logQuestID(title)
         if not isHeader and t == title then return questID end
     end
 end
+FQ_LogQuestID = logQuestID
 
 function gameQuestPos(questID)
     if not (QL and questID) then return end
+    -- First the quest's marker on your zone map (the objective area the game shades on the
+    -- map). The game's "next waypoint" is a travel hint (often a road, flight or the zone
+    -- edge), so it's only used when the quest has no marker on the map you're on.
+    local cur = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+    local maps = {}
+    if cur then
+        maps[1] = cur
+        local info = C_Map.GetMapInfo and C_Map.GetMapInfo(cur)
+        if info and info.parentMapID and info.mapType and info.mapType > 3 then maps[2] = info.parentMapID end  -- a sub-zone: its zone too
+    end
+    if QL.GetQuestsOnMap then
+        for _, m in ipairs(maps) do
+            local ok, list = pcall(QL.GetQuestsOnMap, m)
+            if ok and type(list) == "table" then
+                for _, q in ipairs(list) do
+                    if q.questID == questID and q.x and q.y then return m, q.x, q.y end
+                end
+            end
+        end
+    end
     if QL.GetNextWaypoint then
         local ok, map, x, y = pcall(function() local m, a, b = QL.GetNextWaypoint(questID) return m, a, b end)
         if ok and map and x and y then return map, x, y end
     end
-    local cur = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
-    if cur and QL.GetQuestsOnMap then
-        local ok, list = pcall(QL.GetQuestsOnMap, cur)
-        if ok and type(list) == "table" then
-            for _, q in ipairs(list) do
-                if q.questID == questID and q.x and q.y then return cur, q.x, q.y end
-            end
-        end
-    end
 end
+FQ_GameQuestPos = gameQuestPos   -- (the arrow, above, and the test tools)
 
 ---------------------------------------------------------------------------
 -- Questie bridge
