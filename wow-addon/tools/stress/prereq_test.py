@@ -16,8 +16,9 @@ L.execute("MOCK.prints = {}; FQ_SetMirroredRoute(%s, 1); FQ_CheckProgress()" % R
 cur = L.execute("local r, i = FQ_RouteSnapshot() return FQ_DBView().route[i].key")
 out = L.execute("return table.concat(MOCK.prints, ' / ')")
 check(cur == "Lack of Surplus", "locked pickups are skipped: now on %s" % cur)
-check("offered after you turn in 'Pool of Tears'" in out, "it says why: %s" % out[:120])
-check("Return to Fel'Zerul" in out, "The Temple of Atal'Hakkar is skipped too (needs Return to Fel'Zerul)")
+check("Atal'ai" not in out and "Skipped" not in out, "nothing is said about quests you can't pick up yet: %r" % out[:120])
+keys = L.execute("local o = {} for _, s in ipairs(FQ_DBView().route) do o[#o+1] = s.key end return table.concat(o, '|')")
+check("The Atal'ai Exile" not in keys and "The Temple of Atal'Hakkar" not in keys, "and they're not in the route, so not in Coming up either (%s)" % keys)
 check(L.execute("return FQ_QuestLocked(\"The Atal'ai Exile\")") == "Pool of Tears", "The Atal'ai Exile needs Pool of Tears")
 # suggestions for the area leave locked quests out
 names = L.execute("local o = {} for _, q in ipairs(FQ_OwnAvailable('Swamp of Sorrows', 42) or {}) do o[#o+1] = q.name end return table.concat(o, '|')") or ""
@@ -28,7 +29,7 @@ L.execute("table.remove(MOCK.questLog, 1); MOCK.event('QUEST_TURNED_IN', 1424, 0
 cur = L.execute("local r, i = FQ_RouteSnapshot() return FQ_DBView().route[i].key")
 out = L.execute("return table.concat(MOCK.prints, ' / ')")
 check(cur == "The Atal'ai Exile", "after turning in Pool of Tears, The Atal'ai Exile is the next step (%s)" % cur)
-check("offered now" in out, "it says so: %s" % out[:100])
+check("Now offered to you: 'The Atal'ai Exile'" in out, "it says so: %s" % out[:100])
 check(L.execute("local o = {} for _, s in ipairs(FQ_DBView().route.locked or {}) do o[#o+1] = s.key end return table.concat(o, '|')") == "The Temple of Atal'Hakkar",
       "The Temple of Atal'Hakkar is still waiting for its own prerequisite")
 # a quest you already have is never 'locked'

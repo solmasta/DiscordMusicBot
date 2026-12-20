@@ -3,7 +3,7 @@ the duplicate "Quest giver" line. Mock client only."""
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import team_harness as tt
-T = tt.Team(["Alice"]); check = T.check
+T = tt.Team(["Alice"], levels={"Alice": 40}); check = T.check
 L, G = T.clients["Alice"]
 L.execute("""
     local TOP, LEFT, W, H = 5000, 3000, 2000, 1000

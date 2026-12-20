@@ -28,4 +28,4 @@ A Zygor-style questing helper for **WoW Forever**. A rotating arrow and plain-la
 
 **License:** GPL-3.0 (free and open source).
 
-**Credits:** quest data derived from QuestieDB/Questie (GPL-3). Quest facts for Forever-only content from wowforeveraddon.com and bindonforever.com. Routes are QUESTright's own ordering.
+**Credits:** quest data derived from QuestieDB/Questie (GPL-3). Quest facts for Forever-only content (givers, levels, prerequisites) from wowforeveraddon.com and bindonforever.com. Routes are QUESTright's own ordering.

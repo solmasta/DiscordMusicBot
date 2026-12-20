@@ -843,6 +843,7 @@ function usage()
     print("  /fq go <quest>            head to a quest's saved stop")
     print("  /fq point <quest>         guide to a quest in your log (same as clicking it in the quest log)")
     print("  /fq summary               what you got done this session")
+    print("  /fq mode [solo|coop]      how you quest: solo, or co-op with your party")
     print("  /fq list                  show saved quest waypoints and route")
     print("  /fq add <x> <y> [title]   append a stop to your route")
     print("  /fq route / next / prev   start, advance or rewind the route")
@@ -1007,7 +1008,7 @@ function FQ_SyncCompleted(force)
     local added = 0
     if D then
         for id in pairs(ids) do
-            local r = D[id]
+            local r = D[id] or (QUESTRIGHT_FOREVER and QUESTRIGHT_FOREVER[id])
             if r and r[1] and not db.done[r[1]] then db.done[r[1]] = true; added = added + 1 end
         end
     end
@@ -1609,7 +1610,8 @@ do
             local zmap = FQ_FindMapByName(area)
             if zmap then
                 for _, r in ipairs(zq) do
-                    if r[2] >= lo and r[2] <= hi and (r[3] == "" or r[3] == fac) then
+                    if r[2] >= lo and r[2] <= hi and (r[3] == "" or r[3] == fac)
+                        and not (FQ_PickupBlocked and FQ_PickupBlocked(r[1], r[4])) then
                         local pt = { map = zmap, x = r[5] / 1000, y = r[6] / 1000 }
                         local d = me and legYards(pt, me) or 1e9
                         out[#out + 1] = { name = r[1], map = zmap, x = pt.x, y = pt.y, npc = r[4], level = r[2], d = d or 1e9 }
@@ -2380,8 +2382,9 @@ optCheck("Leveling path picks my area", function() return db.pathAutoSwitch == t
     "The leveling path switches your questing area automatically as you level.")
 optCheck("Steer round water and mountains", function() return db.trailRoute ~= false end, function(v) db.trailRoute = v end, nil,
     "Uses ground you have travelled before to lead the arrow round obstacles.")
-optCheck("In a party, follow the leader's guide", function() return db.teamFollow ~= false end, function(v) db.teamFollow = v end, nil,
-    "Follow the party (or team) leader's area, guide and route.")
+optSlider("How I quest", 0, 1, 1, function() return (FQ_QuestMode and FQ_QuestMode() == "coop") and 1 or 0 end,
+    function(v) if FQ_SetQuestMode then FQ_SetQuestMode(v >= 0.5 and "coop" or "solo", true) end end,
+    function(v) return v >= 0.5 and "Co-op" or "Solo" end)
 optCheck("Plan flights for long trips", function() return db.flightPlans ~= false end, function(v) db.flightPlans = v end)
 optCheck("Add stops from learned quest data", function() return db.autoStops ~= false end, function(v) db.autoStops = v end)
 optSlider("Nearby-stop hint radius", 50, 400, 10, function() return db.nearby or NEARBY_YARDS end, function(v) db.nearby = v end, yd)
@@ -2412,18 +2415,7 @@ optCheck("Show last session at login", function() return db.sessionSummary ~= fa
     "When you log in, one chat line sums up your last session. /fq summary shows this session any time.")
 
 -- Area
-optHeader("Questing area")
-local areaText = opt:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-areaText:SetPoint("TOPLEFT", 26, oy)
-refreshers[#refreshers + 1] = function()
-    areaText:SetText(db.area and ("Current: |cff66ccff" .. db.area .. "|r") or "None chosen (use /fq area)")
-end
-oy = oy - 24
-optButton("Clear area", 100, function() db.area = nil; if FQ_TeamLocalChange then FQ_TeamLocalChange() end; refreshOptions() end)
-optButton("Clear route", 100, function() if SlashCmdList.FOREVERQUESTING then SlashCmdList.FOREVERQUESTING("clearroute") end end, 130)
-optButton("Share quests", 100, function() FQ_ToggleShare() end, 238)
-oy = oy - 30
-
+-- (your questing area is chosen and cleared in the area picker; the route in the guide)
 -- Maintenance
 optHeader("Maintenance")
 optButton("Reset positions", 120, function() if SlashCmdList.FOREVERQUESTING then SlashCmdList.FOREVERQUESTING("reset") end refreshOptions() end)
@@ -2665,22 +2657,7 @@ local function stepDone(step)
     if not step.key then return false end
     local inLog, complete = questState(step.key)
     if step.stage == 1 then
-        if inLog then return true end
-        -- not offered yet (needs an earlier quest turned in): skip it for now
-        if step == active and FQ_QuestLocked then
-            local need = FQ_QuestLocked(step.key)
-            if need then
-                if FQ_RememberLocked then FQ_RememberLocked(step, need) end
-                return true
-            end
-            -- the quest giver didn't offer it when you talked to them
-            local no = db.notOffered and db.notOffered[step.key]
-            if no and FQ_RememberLocked then
-                FQ_RememberLocked(step, nil, no.npc)
-                return true
-            end
-        end
-        return false
+        return inLog and true or false
     elseif step.stage == 2 then return complete or not inLog
     else return not inLog end
 end
@@ -2689,6 +2666,7 @@ function FQ_CheckProgress()
     if not db then return end
     if FQ_TeamMirroring and FQ_TeamMirroring() then return end   -- the leader moves the steps
     if FQ_RestoreUnlocked then FQ_RestoreUnlocked() end
+    if FQ_SweepRoute then FQ_SweepRoute() end
     local guard = 0
     while routeIndex > 0 and active and guard < 20 and stepDone(active) do
         guard = guard + 1
@@ -2837,6 +2815,7 @@ grip:SetScript("OnLeave", function() GameTooltip:Hide() end)
 function guideUpdate()
     if not guide:IsShown() or not db then return end
     guide.areaText:SetText(db.area and ("|cff66ccff" .. db.area .. "|r") or "no area chosen")
+    if guide.teamBtn then guide.teamBtn:SetText((FQ_QuestMode and FQ_QuestMode() == "coop") and "Co-op" or "Solo") end
     local route = db.route
     local step = routeIndex > 0 and route[routeIndex] or nil
     for _, el in ipairs(stepEls) do el:SetShown(step ~= nil) end
@@ -2958,10 +2937,9 @@ function guideUpdate()
             guide.up[i]:SetText(i == 1 and "|cff888888That's the last step.|r" or "")
         end
     end
-    guide.team:SetText(FQ_TeamProgressText and FQ_TeamProgressText(step) or "")
+    guide.team:SetText((FQ_TeamProgressText and FQ_QuestMode() == "coop") and FQ_TeamProgressText(step) or "")
     guide.remind:SetText(FQ_ReminderText and FQ_ReminderText() or "")
     guide.back:SetEnabled(routeIndex > 1)
-    guide.skip:SetText((step and FQ_NotOfferedHere and FQ_NotOfferedHere(step)) and "Not offered >" or "Skip >")
     layoutGuide()
 end
 
@@ -2986,26 +2964,7 @@ guide.back:SetScript("OnClick", function() handlers.prev(); guideUpdate() end)
 -- At a quest giver who shows no yellow ! (an NPC with nothing to offer opens no window,
 -- so QUESTright can't ask), Skip becomes "Not offered": it sets aside this NPC's pickups
 -- until they're offered. Shift-click skips just this step, as before.
-guide.skip:SetScript("OnClick", function()
-    local route = db.route
-    local step = route and routeIndex > 0 and route[routeIndex]
-    if step and FQ_NotOfferedHere and FQ_NotOfferedHere(step) and not (IsShiftKeyDown and IsShiftKeyDown()) then
-        FQ_MarkNotOffered(step)
-    else
-        handlers.next()
-    end
-    guideUpdate()
-end)
-guide.skip:SetScript("OnEnter", function(self)
-    local route = db and db.route
-    local step = route and routeIndex > 0 and route[routeIndex]
-    if not (step and FQ_NotOfferedHere and FQ_NotOfferedHere(step)) then return end
-    GameTooltip:SetOwner(self, "ANCHOR_TOP")
-    GameTooltip:SetText("Not offered", 1, 1, 1)
-    GameTooltip:AddLine("No yellow ! over the quest giver? Click to set aside their quests in your route until they're offered (after you turn a quest in to them, or level up). Shift-click to skip just this step.", 0.8, 0.8, 0.8, true)
-    GameTooltip:Show()
-end)
-guide.skip:SetScript("OnLeave", function() GameTooltip:Hide() end)
+guide.skip:SetScript("OnClick", function() handlers.next(); guideUpdate() end)
 guide.replan:SetScript("OnClick", function()
     if FQ_TeamLocalChange then FQ_TeamLocalChange() end      -- your own plan: stop following
     local ok, info = FQ_Replan(true)
@@ -3025,7 +2984,7 @@ do
 ---------------------------------------------------------------------------
 -- Area picker: click where you want to quest
 ---------------------------------------------------------------------------
-local picker = makePanel("ForeverQuestingPicker", 340, 390)
+local picker = makePanel("ForeverQuestingPicker", 340, 420)
 picker:SetPoint("CENTER")
 picker:SetFrameStrata("DIALOG")
 
@@ -3040,12 +2999,17 @@ picker.plus = mkButton(picker, "+", 26)
 picker.plus:SetPoint("LEFT", picker.minus, "RIGHT", 4, 0)
 picker.auto = mkButton(picker, "My level", 70)
 picker.auto:SetPoint("LEFT", picker.plus, "RIGHT", 6, 0)
+picker.modeText = mkText(picker, "GameFontHighlight", 220)
+picker.modeText:SetPoint("TOPLEFT", 14, -76)
+picker.modeBtn = mkButton(picker, "Change", 70)
+picker.modeBtn:SetPoint("TOPLEFT", 238, -72)
+picker.modeBtn:SetScript("OnClick", function() if FQ_OpenModes then FQ_OpenModes() end end)
 
 local ROWS = 8
 picker.rows = {}
 for i = 1, ROWS do
     local row = {}
-    local y = -76 - (i - 1) * 30
+    local y = -106 - (i - 1) * 30
     row.name = mkText(picker, "GameFontHighlight", 150)
     row.name:SetPoint("TOPLEFT", 16, y - 5)
     row.name:SetMaxLines(1)
@@ -3057,10 +3021,21 @@ for i = 1, ROWS do
 end
 
 picker.note = mkText(picker, "GameFontDisableSmall", 312)
-picker.note:SetPoint("TOPLEFT", 14, -324)
+picker.note:SetPoint("TOPLEFT", 14, -354)
 picker.note:SetText("Green = right at your level, yellow = a bit off. When you arrive, stand at the quest hub and press the button below so I remember it.")
 picker.hub = mkButton(picker, "Set quest hub here", 150)
 picker.hub:SetPoint("BOTTOMLEFT", 14, 12)
+picker.clear = mkButton(picker, "Clear area", 110)
+picker.clear:SetPoint("BOTTOMRIGHT", -14, 12)
+picker.clear:SetScript("OnClick", function()
+    if not db.area then return end
+    local was = db.area
+    db.area = nil
+    if FQ_TeamLocalChange then FQ_TeamLocalChange() end
+    say("Questing area cleared (was " .. was .. "). Your route now comes from your quest log.")
+    if FQ_Replan and db.route and #db.route > 0 then FQ_Replan(true) end
+    if FQ_PickerRefresh then FQ_PickerRefresh() end
+end)
 
 local function listZones(lvl)
     local faction = UnitFactionGroup and UnitFactionGroup("player")
@@ -3091,6 +3066,8 @@ local function refreshPicker()
     if not db then return end
     local lvl = planLevel()
     picker.lvlText:SetText("Your level: |cffffffff" .. lvl .. "|r" .. (db.planLevel and " (custom)" or ""))
+    local coop = FQ_QuestMode and FQ_QuestMode() == "coop"
+    picker.modeText:SetText("How: " .. (coop and "|cff55ff55Co-op questing|r" or "|cff66ccffSolo questing|r"))
     local list = listZones(lvl)
     for i = 1, ROWS do
         local row, z = picker.rows[i], list[i]
@@ -3105,6 +3082,7 @@ local function refreshPicker()
         end
     end
     picker.hub:SetEnabled(db.area ~= nil)
+    picker.clear:SetEnabled(db.area ~= nil)
 end
 
 picker.minus:SetScript("OnClick", function() db.planLevel = math.max(1, planLevel() - 1); refreshPicker() end)
@@ -3117,6 +3095,7 @@ end)
 picker:SetScript("OnShow", function() db.seenWizard = true; refreshPicker() end)
 
 function FQ_OpenPicker() picker:Show() end
+function FQ_PickerRefresh() if picker:IsShown() then refreshPicker() end end
 function FQ_RestorePanels()
     for _, f in ipairs({ guide, picker }) do
         local pos = db.pos and db.pos[f:GetName()]
@@ -4246,9 +4225,17 @@ stopBtn:SetScript("OnClick", function()
     routeIndex = 0
     db.activeGuide = nil
     if FQ_TeamLocalChange then FQ_TeamLocalChange() end
+    if IsShiftKeyDown and IsShiftKeyDown() then handlers.clearroute() end   -- and throw the route away
     clearActive()
     guideUpdate()
 end)
+stopBtn:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_TOP")
+    GameTooltip:SetText("Stop guiding", 1, 1, 1)
+    GameTooltip:AddLine("Pauses the guide; your route waits (Back to my route). Shift-click to clear the route as well.", 0.8, 0.8, 0.8, true)
+    GameTooltip:Show()
+end)
+stopBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
 -- Share window: your quest log with a Share button on each quest.
 local shp = makePanel("ForeverQuestingShare", 340, 540)
@@ -4322,13 +4309,23 @@ function handlers.share(args)
     if args == nil or args:gsub("%s", "") == "" then FQ_ToggleShare() else FQ_ShareQuest(args) end
 end
 
-local teamBtn = mkButton(guide, "Team up", 90)
+local teamBtn = mkButton(guide, "Solo", 90)
 guide.teamBtn = teamBtn
-teamBtn:SetScript("OnClick", function() if FQ_ToggleTeam then FQ_ToggleTeam() end end)
+-- shows how you quest; Co-op opens the team window, Solo the choice of mode
+teamBtn:SetScript("OnClick", function()
+    if FQ_QuestMode and FQ_QuestMode() == "coop" then
+        if FQ_ToggleTeam then FQ_ToggleTeam() end
+    elseif FQ_OpenModes then FQ_OpenModes() end
+end)
 teamBtn:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-    GameTooltip:SetText("Team up", 1, 1, 1)
-    GameTooltip:AddLine("Your party is your team: everyone with QUESTright follows the party leader's area and guide.", nil, nil, nil, true)
+    if FQ_QuestMode and FQ_QuestMode() == "coop" then
+        GameTooltip:SetText("Co-op questing", 1, 1, 1)
+        GameTooltip:AddLine("You quest with your party: everyone follows one leader's guide. Click for the team window (and to switch to solo).", nil, nil, nil, true)
+    else
+        GameTooltip:SetText("Solo questing", 1, 1, 1)
+        GameTooltip:AddLine("Your own route; your party's guides are ignored. Click to switch to co-op.", nil, nil, nil, true)
+    end
     GameTooltip:Show()
 end)
 teamBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -4800,7 +4797,6 @@ function FQ_DescribeStep(step, withNext)
         local who = npc or "the quest giver"
         if here then
             out[#out + 1] = "You're at the quest giver. Talk to " .. who .. " (yellow !) and accept " .. q .. "."
-                .. ((FQ_NotOfferedHere and FQ_NotOfferedHere(step)) and " No yellow ! over them? Press Not offered." or "")
         else
             out[#out + 1] = "Go to " .. who .. zone .. ": " .. where .. ". Accept " .. q .. "."
         end
@@ -5434,10 +5430,10 @@ tp:SetPoint("CENTER", 40, 0)
 tp:SetFrameStrata("DIALOG")
 local tTitle = mkText(tp, "GameFontNormalLarge", 290)
 tTitle:SetPoint("TOPLEFT", 14, -14)
-tTitle:SetText("Team up")
+tTitle:SetText("Co-op questing")
 local tNote = mkText(tp, "GameFontDisableSmall", 312)
 tNote:SetPoint("TOPLEFT", 14, -40)
-tNote:SetText("Invite friends to your party the normal way. Everyone in the party with QUESTright follows the party leader's area and guide automatically.")
+tNote:SetText("Invite friends to your party the normal way. Everyone in the party with QUESTright and Co-op on follows the team leader's area and guide.")
 local tStatus = mkText(tp, "GameFontHighlight", 312)
 tStatus:SetPoint("TOPLEFT", 14, -78)
 local followBtn = mkButton(tp, "Follow leader", 150, 24)
@@ -5447,7 +5443,7 @@ followChk:SetSize(24, 24)
 followChk:SetPoint("TOPLEFT", 170, -124)
 local followLbl = mkText(tp, "GameFontHighlightSmall", 140)
 followLbl:SetPoint("LEFT", followChk, "RIGHT", 2, 0)
-followLbl:SetText("Always follow the leader")
+followLbl:SetText("Co-op on")
 local shareBtn = mkButton(tp, "Share my guide", 150, 24)
 shareBtn:SetPoint("TOPLEFT", 14, -156)
 local testBtn = mkButton(tp, "Test connection", 150, 24)
@@ -5524,7 +5520,7 @@ function FQ_RefreshTeam()
         tStatus:SetText((iAmLeader() and "|cff55ff55You're the party leader.|r" or "|cff55ff55You're leading the team|r (you shared your guide).")
             .. " Party members with QUESTright who follow you get your " .. what .. ".")
     elseif db.teamFollow == false then
-        tStatus:SetText("Following is switched off. Tick 'Always follow the leader' to follow " .. (leader or "the leader") .. ".")
+        tStatus:SetText("|cffff9933You're questing solo.|r Tick 'Co-op on' to follow " .. (leader or "the leader") .. "'s guide.")
     elseif paused then
         tStatus:SetText("|cffff9933Not following " .. (leader or "the leader") .. "|r (you picked your own area or guide). Press Follow leader to follow again.")
     else
@@ -5596,8 +5592,11 @@ function FQ_TeamFollow()
 end
 followBtn:SetScript("OnClick", FQ_TeamFollow)
 followChk:SetScript("OnClick", function(self)
-    db.teamFollow = self:GetChecked() and true or false
-    if db.teamFollow then FQ_TeamFollow() else FQ_RefreshTeam() end
+    if FQ_SetQuestMode then FQ_SetQuestMode(self:GetChecked() and "coop" or "solo", true)
+    else
+        db.teamFollow = self:GetChecked() and true or false
+        if db.teamFollow then FQ_TeamFollow() else FQ_RefreshTeam() end
+    end
 end)
 
 function FQ_ToggleTeam() if tp:IsShown() then tp:Hide() else tp:Show() end end
@@ -5800,7 +5799,10 @@ function FQ_TeamTest()
     say("Testing the connection with your party (6 seconds)...")
     if C_Timer then C_Timer.After(6, testReport) else testReport() end
 end
-shareBtn:SetScript("OnClick", FQ_TeamShareChat)
+shareBtn:SetScript("OnClick", function(...)
+    if FQ_QuestMode and FQ_QuestMode() == "solo" then FQ_SetQuestMode("coop", true) end   -- sharing your guide is co-op
+    FQ_TeamShareChat(...)
+end)
 
 -- Tell party members who don't have QUESTright where to get it (a whisper, once per session each)
 local DEFAULT_LINK = "https://www.curseforge.com/wow/addons/questright"
@@ -6177,7 +6179,8 @@ end
 -- Each character has its own progress (area, guide, route, finished quests, team log);
 -- settings, window positions and learned quest spots are shared by the whole account.
 local CHAR_KEYS = { area = true, stops = true, activeGuide = true, route = true, done = true, doneIds = true,
-    suggestPickups = true, planLevel = true, dungeon = true, seenWizard = true, teamLog = true, trailRoute = true, lastSession = true, notOffered = true }
+    suggestPickups = true, planLevel = true, dungeon = true, seenWizard = true, teamLog = true, trailRoute = true, lastSession = true, notOffered = true,
+    teamFollow = true, modeChosen = true }
 function FQ_CharKey()
     local n = (UnitName and UnitName("player")) or "?"
     local r = (GetRealmName and GetRealmName()) or ""
@@ -6196,7 +6199,11 @@ function FQ_CharDB(root)
         end
     end
     root.charsSplit = true
-    for k in pairs(CHAR_KEYS) do root[k] = nil end
+    -- settings that became per-character later keep their old (shared) value
+    for k in pairs(CHAR_KEYS) do
+        if root[k] ~= nil and mine[k] == nil then mine[k] = root[k] end
+        root[k] = nil
+    end
     return setmetatable({}, {
         __index = function(_, k) if CHAR_KEYS[k] then return mine[k] end return root[k] end,
         __newindex = function(_, k, v) if CHAR_KEYS[k] then mine[k] = v else root[k] = v end end,
@@ -6263,7 +6270,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
     elseif event == "QUEST_QUERY_COMPLETE" then
         FQ_SyncCompleted(true)
     elseif event == "QUEST_TURNED_IN" then
-        local r = QUESTRIGHT_DATA and QUESTRIGHT_DATA[arg1]
+        local r = (QUESTRIGHT_DATA and QUESTRIGHT_DATA[arg1]) or (QUESTRIGHT_FOREVER and QUESTRIGHT_FOREVER[arg1])
         if r and r[1] then db.done[r[1]] = true end
         if type(arg1) == "number" then db.doneIds = db.doneIds or {}; db.doneIds[arg1] = true end
     elseif event == "PLAYER_ENTERING_WORLD" then
@@ -6274,8 +6281,11 @@ f:SetScript("OnEvent", function(_, event, arg1)
             C_Timer.After(5, FQ_UpdateGuide)
             C_Timer.After(4, FQ_CaptureTaxi)
         end
-        if not db.seenWizard and C_Timer then
-            C_Timer.After(3, function() if not db.seenWizard then FQ_OpenPicker() end end)
+        if C_Timer and (not db.seenWizard or not db.modeChosen) then
+            C_Timer.After(3, function()
+                if not db.modeChosen and FQ_OpenModes then FQ_OpenModes(true)
+                elseif not db.seenWizard then FQ_OpenPicker() end
+            end)
         end
     elseif event == "QUEST_DETAIL" then
         local map, x, y = hereMapPos()
@@ -6711,22 +6721,40 @@ function FQ_ObjectiveTarget(step)
 end
 
 ---------------------------------------------------------------------------
--- Quest prerequisites: a quest that needs an earlier one turned in isn't offered yet. Routes
--- skip it for now and put it back as soon as it unlocks.
+-- Only quests you can pick up: a pickup is left out of your route (not shown, not
+-- mentioned) while it isn't offered to you yet, and joins the route once it is.
+-- Not offered yet = needs another quest turned in first, a higher level, or the other
+-- faction. Sources: the quest data (QuestieDB-derived) and, for WoW Forever's own quests,
+-- QUESTRIGHT_FOREVER (facts from bindonforever.com). If the data misses something and the
+-- quest giver turns out not to offer it, the guide quietly moves on to what they do offer.
 ---------------------------------------------------------------------------
+local FV = QUESTRIGHT_FOREVER or {}
+local function myLevel() return (UnitLevel and UnitLevel("player")) or 1 end
+local function myFac() return (UnitFactionGroup and UnitFactionGroup("player") == "Horde") and "H" or "A" end
+local fvIndex
+local function foreverIds(title)
+    if not fvIndex then
+        fvIndex = {}
+        for id, r in pairs(FV) do local t = fvIndex[r[1]] or {}; t[#t + 1] = id; fvIndex[r[1]] = t end
+    end
+    return fvIndex[title]
+end
 local function turnedIn(id)
     if db.doneIds and db.doneIds[id] then return true end
-    local r = D and D[id]
-    if r and db.done and db.done[r[1]] then return true end
+    local r = (D and D[id]) or FV[id]
+    -- by name too, unless several quests share the name (a chain like Bloodmaster's Ring)
+    if r and db.done and db.done[r[1]] and not (FV[id] and #(foreverIds(r[1]) or {}) > 1) then return true end
     local flagged = (C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted) or IsQuestFlaggedCompleted
     if flagged then local ok, v = pcall(flagged, id); if ok and v then return true end end
     return false
 end
--- nil when the quest can be picked up, else the name of a quest still to turn in first
+-- nil when the quest can be picked up, else why not (a quest to turn in first, or "level N")
 function FQ_LockedById(id)
     local r = D and D[id]
-    local pre = r and r[11]
-    if not pre or pre == "" or not db then return nil end
+    if not r or not db then return nil end
+    if r[3] and r[3] > myLevel() then return "level " .. r[3] end
+    local pre = r[11]
+    if not pre or pre == "" then return nil end
     local anyS, allS = pre:match("^([^;]*);?(.*)$")
     local missing
     if anyS and anyS ~= "" then
@@ -6744,45 +6772,118 @@ function FQ_LockedById(id)
     end
     return nil
 end
-function FQ_QuestLocked(title)
-    if not title or FQ_QuestState(title) then return nil end   -- in your log: clearly offered
-    -- several quests can share a name (part 1 and part 2): it's locked only if every
-    -- one you haven't turned in yet is locked
-    local need
-    for _, id in ipairs(idsForName(title) or {}) do
-        if not turnedIn(id) then
-            local n = FQ_LockedById(id)
-            if not n then return nil end
-            need = need or n
+local function foreverLocked(id)
+    local r = FV[id]
+    if r[4] ~= "" and r[4] ~= myFac() then return "faction" end
+    if r[3] and r[3] > myLevel() then return "level " .. r[3] end
+    local pre = r[5] or ""
+    local anyOf = pre:sub(1, 1) == "|"
+    local missing
+    for x in pre:gmatch("%d+") do
+        local i = tonumber(x)
+        if turnedIn(i) then
+            if anyOf then return nil end
+        else
+            missing = missing or (FV[i] and FV[i][1]) or (D and D[i] and D[i][1]) or ("quest " .. i)
+            if not anyOf then return missing end
         end
     end
-    return need
+    return missing
 end
--- remember a skipped pickup on the route itself (so it goes away with the route)
-function FQ_RememberLocked(step, need, npc)
-    local r = db.route
-    if not r then return end
+local function plainName(n) return n and tostring(n):gsub('"', ""):lower() or nil end
+-- the reason a pickup can't be taken now: nil = it can; "done" = you've turned it in
+local offeredNow = {}      -- title -> when a quest giver offered it (this session)
+function FQ_PickupBlocked(title, npc)
+    if not (db and title) or FQ_QuestState(title) then return nil end
+    if db.notOffered and db.notOffered[title] then return "not offered" end
+    if offeredNow[title] and GetTime() - offeredNow[title] < 1800 and not db.done[title] then return nil end
+    local ids = idsForName(title)
+    if ids then
+        -- several quests can share a name (part 1 and 2): blocked only if every one you
+        -- haven't turned in yet is
+        local need, left = nil, false
+        for _, id in ipairs(ids) do
+            if not turnedIn(id) then
+                left = true
+                local n = FQ_LockedById(id)
+                if not n then return nil end
+                need = need or n
+            end
+        end
+        if not left then return "done" end
+        return need
+    end
+    local fids = foreverIds(title)
+    if fids then
+        local pn, need, left, matched = plainName(npc), nil, false, false
+        for _, id in ipairs(fids) do
+            local r = FV[id]
+            if not pn or not r[6] or plainName(r[6]) == pn then matched = true end
+        end
+        for _, id in ipairs(fids) do
+            local r = FV[id]
+            if (not matched or not pn or not r[6] or plainName(r[6]) == pn) and not turnedIn(id) then
+                left = true
+                local n = foreverLocked(id)
+                if not n then return nil end
+                need = need or n
+            end
+        end
+        if not left then return "done" end
+        return need
+    end
+    return nil
+end
+function FQ_QuestLocked(title)
+    local b = FQ_PickupBlocked(title)
+    if b == "done" or b == "not offered" then return nil end
+    return b
+end
+-- Take the pickups you can't do yet out of the route (from the current step on) and keep
+-- them aside; put back the ones that can be done now.
+local function setAside(r, st, why)
     r.locked = r.locked or {}
-    for _, e in ipairs(r.locked) do if e.key == step.key then return end end
-    r.locked[#r.locked + 1] = { map = step.map, x = step.x, y = step.y, key = step.key, stage = 1, title = step.title,
-                                need = need, notOffered = (need == nil) or nil, npc = step.npc or npc }
-    if need then
-        say(string.format("Skipped '%s' for now: it's offered after you turn in '%s'. I'll put it back in your route then.", step.key, need))
+    for _, e in ipairs(r.locked) do if e.key == st.key then return end end
+    r.locked[#r.locked + 1] = { map = st.map, x = st.x, y = st.y, key = st.key, stage = 1, title = st.title, npc = st.npc,
+                                level = st.level, why = why }
+end
+function FQ_RememberLocked(step, need) if db.route then setAside(db.route, step, need) end end
+local sweepT = 0
+function FQ_SweepRoute(force)
+    if not db or (FQ_TeamMirroring and FQ_TeamMirroring()) then return end
+    local r = db.route
+    if not r or routeIndex < 1 or routeIndex > #r then return end
+    if not force and GetTime() - sweepT < 1 then return end
+    sweepT = GetTime()
+    local i, removedCurrent = routeIndex, false
+    while i <= #r do
+        local st = r[i]
+        local why = st.stage == 1 and st.key and not st.entrance and FQ_PickupBlocked(st.key, st.npc)
+        if why then
+            table.remove(r, i)
+            if why ~= "done" then setAside(r, st, why) end
+            if i == routeIndex then removedCurrent = true end
+        else
+            i = i + 1
+        end
+    end
+    if removedCurrent then
+        routeIndex = routeIndex - 1
+        nextInRoute()
     end
 end
 function FQ_RestoreUnlocked()
     local r = db and db.route
     local lk = r and r.locked
     if not lk or #lk == 0 or routeIndex < 1 then return end
+    local back = {}
     for i = #lk, 1, -1 do
         local st = lk[i]
-        local free
-        if st.notOffered then free = not (db.notOffered and db.notOffered[st.key])
-        else free = not FQ_QuestLocked(st.key) end
-        if free then
+        local why = FQ_PickupBlocked(st.key, st.npc)
+        if not why or why == "done" then
             table.remove(lk, i)
-            if not FQ_QuestState(st.key) and not db.done[st.key] then
-                local step = { map = st.map, x = st.x, y = st.y, key = st.key, stage = 1, title = st.title, npc = st.npc }
+            if not why and not FQ_QuestState(st.key) then
+                local step = { map = st.map, x = st.x, y = st.y, key = st.key, stage = 1, title = st.title, npc = st.npc, level = st.level }
                 local yards = FQ_Yards(step)
                 if yards and yards < 250 then
                     -- right here (often the NPC you just turned in to): do it next
@@ -6790,25 +6891,20 @@ function FQ_RestoreUnlocked()
                     routeIndex = routeIndex - 1
                     nextInRoute()
                 else
-                    table.insert(r, routeIndex + 1, step)
+                    table.insert(r, math.min(routeIndex + 1, #r + 1), step)
                 end
-                if st.notOffered and not st.offered then
-                    say("'" .. st.key .. "' may be offered now: added back to your route.")
-                else
-                    say("'" .. st.key .. "' is offered now: added to your route.")
-                end
+                if st.why ~= "not offered" then back[#back + 1] = "'" .. st.key .. "'" end
             end
         end
     end
+    if #back > 0 then say("Now offered to you: " .. table.concat(back, ", ") .. ". Added to your route.") end
 end
 
 ---------------------------------------------------------------------------
--- Ask the NPC: when you talk to a quest giver, the quests they offer right now are the
--- truth. Pickups in your route from this NPC that they don't offer are set aside (they may
--- need another quest first, or a higher level), and come back when the NPC offers them,
--- after you turn something in to that NPC, or when you level up.
+-- What the quest giver really offers (gossip / greeting window). If the data said a quest
+-- was there but the NPC doesn't offer it, it's set aside quietly until the NPC offers it,
+-- you turn a quest in to that NPC, or you level up.
 ---------------------------------------------------------------------------
-local function plainName(n) return n and tostring(n):gsub('"', ""):lower() or nil end
 local function offeredByNpc(event)
     local set, ok = {}, false
     if event == "QUEST_GREETING" then
@@ -6833,65 +6929,26 @@ local function stepNpc(st)
     if not n and db.learned[st.key] and db.learned[st.key].pickup then n = db.learned[st.key].pickup.npc end
     return plainName(n)
 end
-local lastSkipSay = {}
 function FQ_NpcOffers(npc, set)
     if not (db and npc and set) then return end
     npc = plainName(npc)
     db.notOffered = db.notOffered or {}
-    -- offered now: forget that it wasn't
-    for k, e in pairs(db.notOffered) do
-        if set[k] then
-            db.notOffered[k] = nil
-            local r = db.route
-            for _, l in ipairs(r and r.locked or {}) do if l.key == k then l.offered = true end end
-        end
-    end
-    if FQ_TeamMirroring and FQ_TeamMirroring() then return end   -- the leader's route; just remember
+    for k in pairs(db.notOffered) do if set[k] then db.notOffered[k] = nil end end   -- offered now
+    for k in pairs(set) do offeredNow[k] = GetTime() end
     local r = db.route
-    if not r or routeIndex < 1 then return end
-    local skipped, who = {}, nil
-    for i = routeIndex, #r do
-        local st = r[i]
-        if st.stage == 1 and st.key and not st.entrance and not set[st.key] and not FQ_QuestState(st.key)
-            and not db.done[st.key] and stepNpc(st) == npc and not db.notOffered[st.key] then
-            db.notOffered[st.key] = { npc = st.npc or npc, t = time and time() or 0 }
-            skipped[#skipped + 1] = "'" .. st.key .. "'"
-            who = who or st.npc
-        end
-    end
-    if #skipped > 0 then
-        local key = table.concat(skipped, ",")
-        if not lastSkipSay[key] or GetTime() - lastSkipSay[key] > 300 then
-            lastSkipSay[key] = GetTime()
-            say(string.format("%s doesn't offer %s right now (%s another quest first, or a higher level). Skipped for now; I'll put %s back when it's offered.",
-                who or npc, table.concat(skipped, ", "), #skipped > 1 and "they may need" or "it may need",
-                #skipped > 1 and "them" or "it"))
+    if r and routeIndex >= 1 and not (FQ_TeamMirroring and FQ_TeamMirroring()) then
+        for i = routeIndex, #r do
+            local st = r[i]
+            if st.stage == 1 and st.key and not st.entrance and not set[st.key] and not FQ_QuestState(st.key)
+                and not db.done[st.key] and stepNpc(st) == npc then
+                db.notOffered[st.key] = { npc = st.npc or npc, t = time and time() or 0 }
+            end
         end
     end
     FQ_RestoreUnlocked()
-    FQ_CheckProgress()
+    FQ_SweepRoute(true)
     if FQ_GuideRefresh then FQ_GuideRefresh() end
 end
--- you're at the quest giver of a pickup you don't have (for the Not offered button)
-function FQ_NotOfferedHere(step)
-    if not (db and step and step.stage == 1 and step.key) or step.entrance then return false end
-    if FQ_TeamMirroring and FQ_TeamMirroring() then return false end
-    if FQ_QuestState(step.key) then return false end
-    local y = FQ_Yards(FQ_ExactSpot(step) or step)
-    return y ~= nil and y < 40
-end
-function FQ_MarkNotOffered(step)
-    local npc = step.npc or (db.learned[step.key] and db.learned[step.key].pickup and db.learned[step.key].pickup.npc)
-    if npc then
-        FQ_NpcOffers(npc, {})      -- same as asking them and hearing "nothing"
-    else
-        db.notOffered = db.notOffered or {}
-        db.notOffered[step.key] = { t = time and time() or 0 }
-        say("Skipped '" .. step.key .. "' for now: not offered here. I'll put it back when it's offered or you level up.")
-        FQ_CheckProgress()
-    end
-end
-
 -- try again: after a turn-in to that NPC (follow-ups unlock), or a level up
 local function retry(npc)
     if not (db and db.notOffered) then return end
@@ -6899,7 +6956,6 @@ local function retry(npc)
     for k, e in pairs(db.notOffered) do
         if not npc or plainName(e.npc) == npc then db.notOffered[k] = nil end
     end
-    FQ_RestoreUnlocked()
 end
 local asker = CreateFrame("Frame")
 for _, e in ipairs({ "GOSSIP_SHOW", "QUEST_GREETING", "QUEST_COMPLETE", "QUEST_TURNED_IN", "PLAYER_LEVEL_UP" }) do
@@ -7097,4 +7153,79 @@ function handlers.point(args)
     end
     if not hit then say("No quest in your log matches '" .. args .. "'.") return end
     FQ_PointAtQuest(hit)
+end
+
+---------------------------------------------------------------------------
+-- How you quest: Solo or Co-op. One clear choice, per character.
+--   Solo:  your own route at your own pace; your party's guides are ignored.
+--   Co-op: one team leader's guide for the whole party (Team window: share, follow,
+--          progress, auto-share of the leader's quests).
+---------------------------------------------------------------------------
+function FQ_QuestMode()
+    return (db and db.teamFollow == false) and "solo" or "coop"
+end
+function FQ_SetQuestMode(mode, quiet)
+    if not db then return end
+    db.modeChosen = true
+    if mode == "solo" then
+        local was = db.teamFollow ~= false
+        db.teamFollow = false
+        if was and not quiet then say("Solo questing: your own route. Your party's guides are ignored.") end
+        if was and quiet then say("Solo questing.") end
+    else
+        db.teamFollow = true
+        if FQ_TeamFollow and IsInGroup and IsInGroup() then FQ_TeamFollow() end
+        if not quiet then say("Co-op questing: you follow your team leader's guide. Open the Co-op button to share yours or see your party.") end
+        if quiet then say("Co-op questing.") end
+    end
+    if FQ_RefreshTeam then FQ_RefreshTeam() end
+    if FQ_PickerRefresh then FQ_PickerRefresh() end
+    if FQ_GuideRefresh then FQ_GuideRefresh() end
+end
+
+local mp = makePanel("ForeverQuestingMode", 360, 262)
+mp:SetPoint("CENTER", 0, 60)
+mp:SetFrameStrata("DIALOG")
+mp:Hide()
+local mTitle = mkText(mp, "GameFontNormalLarge", 320)
+mTitle:SetPoint("TOPLEFT", 14, -14)
+mTitle:SetText("How will you quest?")
+local function modeRow(y, label, desc, mode)
+    local b = mkButton(mp, label, 150, 28)
+    b:SetPoint("TOPLEFT", 14, y)
+    local cur = mkText(mp, "GameFontNormalSmall", 160)
+    cur:SetPoint("LEFT", b, "RIGHT", 10, 0)
+    local d = mkText(mp, "GameFontHighlightSmall", 330)
+    d:SetPoint("TOPLEFT", 16, y - 32)
+    d:SetText(desc)
+    b:SetScript("OnClick", function()
+        FQ_SetQuestMode(mode)
+        mp:Hide()
+        if mode == "coop" then
+            if FQ_ToggleTeam and not (_G.ForeverQuestingTeam and _G.ForeverQuestingTeam:IsShown()) then FQ_ToggleTeam() end
+        elseif not db.area and not db.seenWizard then
+            FQ_OpenPicker()
+        end
+        if not db.seenWizard and mode == "coop" and not (IsInGroup and IsInGroup()) then FQ_OpenPicker() end
+    end)
+    return cur
+end
+local soloCur = modeRow(-48, "Solo questing",
+    "Your own route at your own pace. QUESTright plans from your quest log and your chosen area. Your party's guides are ignored (you can still group up).", "solo")
+local coopCur = modeRow(-140, "Co-op questing",
+    "Quest together with your party. One team leader shares their guide and everyone follows the same steps; the leader's quests are shared and you see each other's progress.", "coop")
+local mNote = mkText(mp, "GameFontDisableSmall", 330)
+mNote:SetPoint("BOTTOMLEFT", 14, 12)
+mNote:SetText("Change it any time: the Solo / Co-op button in the guide, or Settings.")
+mp:SetScript("OnShow", function()
+    local m = db and db.modeChosen and FQ_QuestMode()
+    soloCur:SetText(m == "solo" and "|cff55ff55< you quest like this|r" or "")
+    coopCur:SetText(m == "coop" and "|cff55ff55< you quest like this|r" or "")
+end)
+function FQ_OpenModes() mp:Show() end
+function handlers.mode(args)
+    args = (args or ""):lower()
+    if args:find("solo") then FQ_SetQuestMode("solo")
+    elseif args:find("co") then FQ_SetQuestMode("coop")
+    else FQ_OpenModes() end
 end

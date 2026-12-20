@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.72-beta
+- Two clear ways to quest: **Solo questing** (your own route at your own pace; your party's guides are ignored) or **Co-op questing** (one team leader's guide for the whole party: shared steps, shared quests, everyone's progress). QUESTright asks once per character ("How will you quest?"), and the guide's button shows which you're in (Solo / Co-op). Change it any time from that button, the area picker, Settings > How I quest, or /fq mode solo|coop. Sharing your guide switches you to Co-op.
+- Routes only show quests you can pick up now. A pickup that needs another quest done first, a higher level or the other faction isn't in your route, Coming up or chat at all; it joins your route the moment it unlocks ("Now offered to you: ..."). For WoW Forever's own zones (Riverglades, Zephras Isle, Shen'dralas, Mount Hyjal) this uses new quest facts from bindonforever.com: minimum level, faction and the quests to complete first (e.g. Gobam's A Treat for a Friend comes after A Boar's Delight, Our Ogre Friend and Bloodmaster's Ring).
+- If a quest giver doesn't offer a quest the data expected, the guide quietly moves on to what they do offer. Removed the Not offered button and the "Skipped" / "doesn't offer" messages.
+- What a quest giver offers you always counts, even if the data disagrees.
+- Settings no longer has the Questing area section: Clear area is in the area picker (next to Set quest hub here), and Shift-click Stop guiding in the guide clears your route. Share quests is the guide's Share quest button.
+
 ## 0.9.71-beta
 - New "Not offered" button: when you're standing at the quest giver of a pickup step, the guide's Skip button becomes "Not offered >". If the NPC has no yellow ! (they offer nothing, so talking to them opens no window and QUESTright can't ask), click it: all of that NPC's pickups in your route are set aside, and the guide moves on. They come back when the NPC offers them, after you turn a quest in to that NPC, or when you level up. Shift-click skips just the one step, as before. The guide's text at the quest giver mentions it too.
 
