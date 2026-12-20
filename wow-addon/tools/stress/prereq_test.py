@@ -21,7 +21,7 @@ keys = L.execute("local o = {} for _, s in ipairs(FQ_DBView().route) do o[#o+1] 
 check("The Atal'ai Exile" not in keys and "The Temple of Atal'Hakkar" not in keys, "and they're not in the route, so not in Coming up either (%s)" % keys)
 check(L.execute("return FQ_QuestLocked(\"The Atal'ai Exile\")") == "Pool of Tears", "The Atal'ai Exile needs Pool of Tears")
 # suggestions for the area leave locked quests out
-names = L.execute("local o = {} for _, q in ipairs(FQ_OwnAvailable('Swamp of Sorrows', 42) or {}) do o[#o+1] = q.name end return table.concat(o, '|')") or ""
+names = L.execute("FQ_DBView().inclGroup = true; local o = {} for _, q in ipairs(FQ_OwnAvailable('Swamp of Sorrows', 42) or {}) do o[#o+1] = q.name end return table.concat(o, '|')") or ""
 check("The Atal'ai Exile" not in names and "Pool of Tears" in names, "area suggestions leave out quests that aren't offered yet")
 # turn in Pool of Tears at Fel'zerul: the Exile comes back, as the next step (you're standing there)
 L.execute("MOCK.player.x, MOCK.player.y = 0.479, 0.548; MOCK.prints = {}")

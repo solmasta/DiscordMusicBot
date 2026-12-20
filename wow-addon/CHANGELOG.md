@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.75-beta
+
+- New: choose whether your route includes **group quests (elite)** and **dungeon quests**: Settings > "Include group quests (elite)" and "Include dungeon quests", or /fq group on|off and /fq dungeons on|off. Both are off by default and saved per character. When they're on, the guide marks those steps ("Group quest (elite): bring help", "Dungeon quest (The Deadmines): bring a group"). Picking a dungeon in Guides > Dungeons still plans that dungeon's quests either way. Raid quests are never suggested.
+- QUESTright now knows which quests are group, dungeon or raid quests without Questie (built from QuestieDB's Forever data and Questie's quest tags, and checked with the game). Before, without Questie, these could end up on a solo route.
+- Clean up log: in solo questing it also lists dungeon quests (not ticked), and leaves group or dungeon quests alone when you've chosen to include them.
+
 ## 0.9.74-beta
 
 - New: **Clean up log.** When your quest log holds quests you don't need, the guide shows a "Clean up log (N)" button: gray quests that give little or no XP and failed quests (both ticked for you), and in solo questing group quests (not ticked). Tick what to drop and click Abandon twice (the second click confirms). Quests ready to turn in are never listed. Also /fq cleanup.

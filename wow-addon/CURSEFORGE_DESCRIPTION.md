@@ -13,6 +13,7 @@ QUESTright asks once per character ("How will you quest?"). The guide's **Solo /
 - Includes the minimum levels, factions and quest chains for WoW Forever's own zones (Riverglades, Zephras Isle, Shen'dralas, Mount Hyjal)
 - Knows which quests you have already finished and leaves them out
 - What a quest giver actually offers always wins: if an NPC doesn't have a quest the data expected, the guide simply moves on
+- **Group and dungeon quests are your choice:** Settings > Include group quests (elite) and Include dungeon quests (or /fq group, /fq dungeons). Off by default; when on, the guide marks them "bring help". Picking a dungeon in Guides > Dungeons always plans its quests. Raid quests are never suggested
 
 **Guide and arrow**
 - Arrow + step-by-step guide with Coming up; the guide window can be resized (0.4x-2x, plus width) and made see-through

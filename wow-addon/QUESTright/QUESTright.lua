@@ -510,7 +510,12 @@ local function buildHintText(wp)
                 out[#out + 1] = "Objective: " .. d
             end
         end
-        if qi.group then out[#out + 1] = "|cffff6666Group or dungeon quest: bring help.|r" end
+    end
+    do
+        local tag = FQ_QuestTag and FQ_QuestTag(nil, wp.key)
+        if not tag and qi and qi.group then tag = "G" end
+        local lbl = tag and FQ_TagLabel(tag, wp.key)
+        if lbl then out[#out + 1] = "|cffff6666" .. lbl .. ".|r" end
     end
 
     local kinds = {}
@@ -857,6 +862,8 @@ function usage()
     print("  /fq summary               what you got done this session")
     print("  /fq mode [solo|coop]      how you quest: solo, or co-op with your party")
     print("  /fq cleanup               clean up your quest log: abandon quests you don't need")
+    print("  /fq group [on|off]        include group (elite) quests on your route")
+    print("  /fq dungeons [on|off]     include dungeon quests on your route")
     print("  /fq list                  show saved quest waypoints and route")
     print("  /fq add <x> <y> [title]   append a stop to your route")
     print("  /fq route / next / prev   start, advance or rewind the route")
@@ -1449,6 +1456,66 @@ local function npcNames(ids, qdb, zdb, pts)
     return who
 end
 
+-- Group and dungeon quests. FQ_QuestTag gives "G" (group / elite), "D" (dungeon), "R" (raid)
+-- or nil: from QUESTrightTags.lua, the dungeon quest lists, and the game itself.
+do
+    local TAGS = QUESTRIGHT_TAGS or {}
+    local byName
+    local GAME = { [1] = "G", [81] = "D", [62] = "R", [88] = "R", [89] = "R" }
+    local gameCache = {}
+    local function gameTag(qid)
+        if not qid then return end
+        local c = gameCache[qid]
+        if c ~= nil and (c ~= false or GetTime() < (gameCache[-qid] or 0)) then return c or nil end
+        local id
+        if C_QuestLog and C_QuestLog.GetQuestTagInfo then
+            local ok, t = pcall(C_QuestLog.GetQuestTagInfo, qid)
+            if ok and type(t) == "table" then id = t.tagID end
+        end
+        if not id and GetQuestTagInfo then
+            local ok, t = pcall(GetQuestTagInfo, qid)
+            if ok then id = t end
+        end
+        gameCache[qid] = id and GAME[id] or false
+        if not id then gameCache[-qid] = GetTime() + 60 end   -- the game may not know yet: ask again later
+        return id and GAME[id] or nil
+    end
+    function FQ_QuestTag(qid, name)
+        local t = qid and TAGS[qid]
+        if t then return t end
+        if not qid and name then
+            if not byName then
+                byName = {}
+                for id, r in pairs(QUESTRIGHT_DATA or {}) do
+                    if TAGS[id] and r[1] then byName[r[1]] = byName[r[1]] and byName[r[1]] ~= TAGS[id] and "?" or TAGS[id] end
+                end
+            end
+            t = byName[name]
+            if t and t ~= "?" then return t end
+        end
+        name = name or (qid and QUESTRIGHT_DATA and QUESTRIGHT_DATA[qid] and QUESTRIGHT_DATA[qid][1])
+        if name and ((FQ_DUNGEON_QUEST and FQ_DUNGEON_QUEST[name]) or (QUESTRIGHT_EXTRA and QUESTRIGHT_EXTRA[name])) then return "D" end
+        return gameTag(qid)
+    end
+    -- whether a quest with this tag may go on your route (a chosen dungeon always allows its own quests)
+    function FQ_TagAllowed(tag, dg)
+        if not tag then return true end
+        if tag == "R" then return false end
+        if dg then return true end
+        if tag == "G" then return db.inclGroup == true end
+        if tag == "D" then return db.inclDungeon == true end
+        return true
+    end
+    function FQ_TagLabel(tag, name)
+        if tag == "G" then return "Group quest (elite): bring help" end
+        if tag == "D" then
+            local dn = name and ((FQ_DUNGEON_QUEST and FQ_DUNGEON_QUEST[name]) or (QUESTRIGHT_EXTRA and QUESTRIGHT_EXTRA[name] and QUESTRIGHT_EXTRA[name][5]))
+            return "Dungeon quest" .. (dn and (" (" .. dn .. ")") or "") .. ": bring a group"
+        end
+        if tag == "R" then return "Raid quest" end
+    end
+end
+
 -- Facts about a quest from Questie: turn-in NPC and spot, nearest objective spot,
 -- objective text, whether it is a group/dungeon quest.
 function FQ_QuestieInfo(questId)
@@ -1536,7 +1603,7 @@ function FQ_QuestieAvailable(area, lvl, dg)
     if not (qdb and avail and type(avail.__availableQuests) == "table") then
         return FQ_OwnAvailable and FQ_OwnAvailable(area, lvl, dg)
     end
-    local key = area .. ":" .. lvl .. ":" .. tostring(db.allowHigh) .. ":" .. (dg and dg[1] or "")
+    local key = area .. ":" .. lvl .. ":" .. tostring(db.allowHigh) .. ":" .. (dg and dg[1] or "") .. ":" .. tostring(db.inclGroup) .. tostring(db.inclDungeon)
     if QB.availKey == key and QB.availList and GetTime() - QB.availT < 8 then return QB.availList end
     local out = {}
     local pm, ppos = playerWorldPos()
@@ -1547,12 +1614,11 @@ function FQ_QuestieAvailable(area, lvl, dg)
             local qlevel = q and (q.level or q.questLevel)
             local lo, hi = lvl - 6, lvl + (db.allowHigh and 4 or 1)
             if dg then lo, hi = dg[2] - 2, dg[3] + 2 end   -- a dungeon's quests suit the dungeon's levels
-            local isDg = (qdb.IsDungeonQuest and qdb.IsDungeonQuest(questId)) or (qdb.IsGroupQuest and qdb.IsGroupQuest(questId))
             if q and not q.isHidden and qlevel and qlevel >= lo and qlevel <= hi
                and not (qdb.IsDailyQuest and qdb.IsDailyQuest(questId))
                and not (qdb.IsRaidQuest and qdb.IsRaidQuest(questId))
                and not (qdb.IsPvPQuest and qdb.IsPvPQuest(questId))
-               and (dg and true or not isDg)
+               and FQ_TagAllowed((qdb.IsDungeonQuest and qdb.IsDungeonQuest(questId) and "D") or (qdb.IsGroupQuest and qdb.IsGroupQuest(questId) and "G") or FQ_QuestTag(questId), dg)
                and q.Starts and type(q.Starts.NPC) == "table" then
                 local pts = {}
                 local who = npcNames(q.Starts.NPC, qdb, zdb, pts)
@@ -1607,7 +1673,7 @@ do
     local cacheKey, cacheList, cacheT
     function FQ_OwnAvailable(area, lvl, dg)
         if not D then return end
-        local key = area .. ":" .. lvl .. ":" .. tostring(db.allowHigh) .. ":" .. (dg and dg[1] or "")
+        local key = area .. ":" .. lvl .. ":" .. tostring(db.allowHigh) .. ":" .. (dg and dg[1] or "") .. ":" .. tostring(db.inclGroup) .. tostring(db.inclDungeon)
         if cacheKey == key and cacheList and GetTime() - cacheT < 8 then return cacheList end
         local fac = (UnitFactionGroup("player") == "Horde") and "H" or "A"
         local lo, hi = lvl - 6, lvl + (db.allowHigh and 4 or 1)
@@ -1617,7 +1683,7 @@ do
         local out = {}
         for qid, r in pairs(D) do
             if r[2] >= lo and r[2] <= hi and (r[4] == "" or r[4] == fac) and r[7] ~= ""
-                and not (FQ_LockedById and FQ_LockedById(qid)) then
+                and not (FQ_LockedById and FQ_LockedById(qid)) and FQ_TagAllowed(FQ_QuestTag(qid, r[1]), dg) then
                 local inArea = {}
                 for _, pt in ipairs(parse(r[7])) do
                     local mn = uiMapName(pt.map)
@@ -1637,7 +1703,7 @@ do
             if zmap then
                 for _, r in ipairs(zq) do
                     if r[2] >= lo and r[2] <= hi and (r[3] == "" or r[3] == fac)
-                        and not (FQ_PickupBlocked and FQ_PickupBlocked(r[1], r[4])) then
+                        and not (FQ_PickupBlocked and FQ_PickupBlocked(r[1], r[4])) and FQ_TagAllowed(FQ_QuestTag(nil, r[1])) then
                         local pt = { map = zmap, x = r[5] / 1000, y = r[6] / 1000 }
                         local d = me and legYards(pt, me) or 1e9
                         out[#out + 1] = { name = r[1], map = zmap, x = pt.x, y = pt.y, npc = r[4], level = r[2], d = d or 1e9 }
@@ -1647,7 +1713,7 @@ do
         end
         -- Forever-only dungeon quests that QuestieDB lacks (placed at their giver's spawn)
         for name, r in pairs(QUESTRIGHT_EXTRA or {}) do
-            if (r[2] == "" or r[2] == fac) and ((dg and r[5] == dg[1]) or (not dg and r[1] >= lo and r[1] <= hi)) then
+            if (r[2] == "" or r[2] == fac) and ((dg and r[5] == dg[1]) or (not dg and db.inclDungeon == true and r[1] >= lo and r[1] <= hi)) then
                 local pts = parse(r[4])
                 local pt = nearestPoint(pts)
                 if pt and (dg or uiMapName(pt.map) == area) then
@@ -2417,6 +2483,12 @@ optSlider("Nearby-stop hint radius", 50, 400, 10, function() return db.nearby or
 optCheck("Suggest new quests in my area", function() return db.suggestPickups == true end,
     function(v) db.suggestPickups = v and true or nil; if FQ_Replan and db.route and #db.route > 0 then FQ_Replan(true) end end, nil,
     "Adds new quests to pick up in your chosen area or dungeon. Off: only the quests in your log.")
+optCheck("Include group quests (elite)", function() return db.inclGroup == true end,
+    function(v) db.inclGroup = v and true or nil; if FQ_Replan and db.route and #db.route > 0 then FQ_Replan(true) end end, nil,
+    "Suggests elite quests that need a group. Off: they're left out of your route.")
+optCheck("Include dungeon quests", function() return db.inclDungeon == true end,
+    function(v) db.inclDungeon = v and true or nil; if FQ_Replan and db.route and #db.route > 0 then FQ_Replan(true) end end, nil,
+    "Suggests quests for dungeons (picked up out in the world). Off: only when you pick a dungeon in Guides > Dungeons.")
 optCheck("Also suggest quests 2-4 levels higher", function() return db.allowHigh == true end,
     function(v) db.allowHigh = v end, nil, "These are shown with a warning.")
 optCheck("Plan for my real level", function() return db.planLevel == nil end,
@@ -4036,6 +4108,13 @@ local DUNGEON_QUESTS = {
         { "Dragonkin Menace", nil, nil },
     },
 }
+FQ_DUNGEON_QUEST = {}   -- quest name -> dungeon
+for dn, list in pairs(DUNGEON_QUESTS) do
+    for _, e in ipairs(list) do
+        local n = type(e) == "table" and e[1] or e
+        if type(n) == "string" then FQ_DUNGEON_QUEST[n] = dn end
+    end
+end
 
 -- Quest list window for one dungeon.
 local dqp = makePanel("ForeverQuestingDungeonQuests", 460, 420)
@@ -6218,7 +6297,7 @@ end
 -- Each character has its own progress (area, guide, route, finished quests, team log);
 -- settings, window positions and learned quest spots are shared by the whole account.
 local CHAR_KEYS = { area = true, stops = true, activeGuide = true, route = true, done = true, doneIds = true,
-    suggestPickups = true, planLevel = true, dungeon = true, seenWizard = true, teamLog = true, trailRoute = true, lastSession = true, notOffered = true,
+    suggestPickups = true, planLevel = true, dungeon = true, seenWizard = true, teamLog = true, trailRoute = true, lastSession = true, notOffered = true, inclGroup = true, inclDungeon = true,
     teamFollow = true, modeChosen = true }
 function FQ_CharKey()
     local n = (UnitName and UnitName("player")) or "?"
@@ -7222,7 +7301,7 @@ function FQ_SetQuestMode(mode, quiet)
     if FQ_GuideRefresh then FQ_GuideRefresh() end
 end
 
-local mp = makePanel("ForeverQuestingMode", 360, 262)
+local mp = makePanel("ForeverQuestingMode", 360, 276)
 mp:SetPoint("CENTER", 0, 60)
 mp:SetFrameStrata("DIALOG")
 mp:Hide()
@@ -7252,7 +7331,7 @@ end
 local soloCur = modeRow(-48, "Solo questing",
     "Your own route at your own pace. QUESTright plans from your quest log and your chosen area. Your party's guides are ignored (you can still group up).", "solo")
 local coopCur = modeRow(-140, "Co-op questing",
-    "Quest together with your party. One team leader shares their guide and everyone follows the same steps; the leader's quests are shared and you see each other's progress.", "coop")
+    "Quest together with your party. One team leader shares their guide and everyone follows the same steps; the leader's quests are shared and you see each other's progress. Tip: Settings can add group and dungeon quests.", "coop")
 local mNote = mkText(mp, "GameFontDisableSmall", 330)
 mNote:SetPoint("BOTTOMLEFT", 14, 12)
 mNote:SetText("Change it any time: the Solo / Co-op button in the guide, or Settings.")
@@ -7303,14 +7382,21 @@ function FQ_CleanupList()
     local out, me = {}, UnitLevel("player") or 1
     local solo = FQ_QuestMode and FQ_QuestMode() == "solo"
     for i = 1, logCount() do
-        local t, lvl, header, complete, failed, group = entry(i)
+        local t, lvl, header, complete, failed, group, id = entry(i)
         if t and not header then
             if failed then
                 out[#out + 1] = { title = t, level = lvl, why = "failed", tick = true }
             elseif not complete and lvl and lvl > 0 and me - lvl > greenRange(me) then
                 out[#out + 1] = { title = t, level = lvl, why = "gray: little or no XP", tick = true }
-            elseif not complete and solo and group and group > 1 then
-                out[#out + 1] = { title = t, level = lvl, why = "group quest (" .. group .. " players)", tick = false }
+            elseif not complete and solo then
+                local tag = FQ_QuestTag and FQ_QuestTag(id, t)
+                if tag == "D" and db.inclDungeon ~= true then
+                    out[#out + 1] = { title = t, level = lvl, why = "dungeon quest", tick = false }
+                elseif tag == "R" then
+                    out[#out + 1] = { title = t, level = lvl, why = "raid quest", tick = false }
+                elseif db.inclGroup ~= true and ((group and group > 1) or tag == "G") then
+                    out[#out + 1] = { title = t, level = lvl, why = (group and group > 1) and ("group quest (" .. group .. " players)") or "group quest (elite)", tick = false }
+                end
             end
         end
     end
@@ -7440,3 +7526,19 @@ ev:SetScript("OnEvent", function()
     end)
 end)
 end
+
+-- /fq group on|off, /fq dungeons on|off: group (elite) and dungeon quests on your route
+local function inclToggle(key, what)
+    return function(args)
+        args = (args or ""):lower()
+        if args:find("off") then db[key] = nil
+        elseif args:find("on") then db[key] = true
+        else db[key] = (not db[key]) and true or nil end
+        say(what .. (db[key] and "ON: they're suggested on your route." or "OFF: they're left out of your route."))
+        if FQ_Replan and db.route and #db.route > 0 then FQ_Replan(true) end
+        if FQ_GuideRefresh then FQ_GuideRefresh() end
+    end
+end
+handlers.group = inclToggle("inclGroup", "Group quests (elite): ")
+handlers.dungeons = inclToggle("inclDungeon", "Dungeon quests: ")
+handlers.dungeon = handlers.dungeons
