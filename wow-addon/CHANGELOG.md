@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.74-beta
+
+- New: **Clean up log.** When your quest log holds quests you don't need, the guide shows a "Clean up log (N)" button: gray quests that give little or no XP and failed quests (both ticked for you), and in solo questing group quests (not ticked). Tick what to drop and click Abandon twice (the second click confirms). Quests ready to turn in are never listed. Also /fq cleanup.
+- Fixed: on the classic quest log a failed quest (a timed or escort quest that failed) was read as ready to turn in.
+
 ## 0.9.73-beta
 
 - Fixed: on "do" steps for quests the addon has no objective data for (e.g. WoW Forever's A Boar's Delight), the arrow used the game's travel hint and could point the wrong way. It now aims at the quest's marker on your zone map (the area the game shades), and follows it if it moves. Routes you already had are corrected within a few seconds.

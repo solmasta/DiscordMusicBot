@@ -37,6 +37,7 @@ QUESTright asks once per character ("How will you quest?"). The guide's **Solo /
 - Share quests in one click from the guide window (Shift-click to pick any quest)
 
 **Handy extras**
+- **Clean up log:** when your log holds quests you don't need (gray quests that give little or no XP, failed quests, and in solo questing group quests), the guide shows a Clean up log button. Tick what to drop and abandon them in one go (or /fq cleanup)
 - **Quest item button** for the step's quest item
 - **Auto accept / turn in** (optional; hold Shift to do it yourself; never picks a reward for you)
 - **Key bindings:** next / previous step, show the guide, use quest item

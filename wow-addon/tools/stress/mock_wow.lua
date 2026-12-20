@@ -387,7 +387,14 @@ function MOCK.installQuestAPI(style)
         function GetQuestLogTitle(i)
             local q = MOCK.questLog[i]
             if not q then return nil end
-            return q.title, q.level, nil, q.header and 1 or nil, nil, q.complete and 1 or nil, nil, q.questID
+            return q.title, q.level, q.group, q.header and 1 or nil, nil, (q.failed and -1) or (q.complete and 1) or nil, nil, q.questID
+        end
+        function SelectQuestLogEntry(i) MOCK.selected = i end
+        function SetAbandonQuest() MOCK.abandonIdx = MOCK.selected end
+        function AbandonQuest()
+            local q = MOCK.abandonIdx and table.remove(MOCK.questLog, MOCK.abandonIdx)
+            MOCK.abandonIdx = nil
+            if q then MOCK.abandoned = MOCK.abandoned or {}; MOCK.abandoned[#MOCK.abandoned + 1] = q.title; MOCK.event("QUEST_REMOVED", q.questID) end
         end
         function GetNumQuestLeaderBoards(i) local q = MOCK.questLog[i or MOCK.selected]; return q and #(q.objectives or {}) or 0 end
         function GetQuestLogLeaderBoard(j, i)
