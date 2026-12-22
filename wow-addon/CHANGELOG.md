@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.78-beta
+
+- **More efficient zone guides.** The guides are now planned as one walk through the zone: at every quest giver you pick up everything you can take there, and at every turn-in you also pick up what that NPC offers next (follow-ups in a chain included), so you no longer walk back to a hub for quests you could have taken the first time. After that it's always the nearest objective, pick-up or turn-in, and turn-ins wait a little while there's still something to do nearby, so you go back once with several quests instead of once per quest.
+- Quest chains are in the guides in the right order (each part right after the turn-in that unlocks it). Before, a follow-up was listed with the first pick-ups and only came back later, out of order.
+- Fixed: following a guide, a pick-up you couldn't take yet was set aside as soon as the guide started and came back with its do and turn-in squeezed in at once, which sent you from A to B and back to A for one quest. Now a pick-up stays where the guide put it when it will unlock before you get there (its earlier quest is turned in a few steps before, or it's at most 3 levels above you).
+- The guides cover more quests: chain parts that share a name (such as The People's Militia, parts 1 to 3) are all in.
+
 ## 0.9.77-beta
 
 - **The built-in guides now cover the questing, not just the pickups.** Every zone and dungeon guide goes a few levels at a time: pick up a batch of quests, do them (nearest objective first), then turn them in, then the next batch. Quests that only need delivering get no "do" step, and turn-ins in another zone are left to the end of the guide, so it doesn't send you out of the zone halfway through. Dungeon guides: pick up, go to the entrance, do the quests, turn them in.

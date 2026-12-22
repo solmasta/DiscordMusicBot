@@ -54,53 +54,123 @@ def nn(items, pos, key):
         items.remove(nxt); order.append(nxt); pos = (nxt["x"], nxt["y"], nxt["map"])
     return order, pos
 
-def full_lines(order, zone, info):
-    """accept / do / turnin lines, bucket by bucket. info(name) -> dict: known (in the quest
-    data), do = (zone, x, y), turnin = (zone, x, y, npc)"""
-    lines, later, seen, i = [], [], set(), 0
-    while i < len(order):
-        b = order[i]["min"] // 2
-        stops = []
-        while i < len(order) and order[i]["min"] // 2 == b: stops.append(order[i]); i += 1
-        qs, names = [], set()
-        for st in stops:
-            for name, lvl in st["q"]:
-                # a chain whose parts share one name: only the first part in a batch (the
-                # game shows one at a time, and picking it up would tick the others off)
-                if name in names: continue
-                names.add(name)
-                lines.append("accept %s | %s %.1f %.1f | %s" % (name, zone, st["x"], st["y"], st["giver"]))
-                qs.append((name, st))
-        last = stops[-1]
-        pos = (last["x"], last["y"], zone)
-        dos = []
-        for name, st in qs:
-            inf = info(name, st["giver"])
-            d = inf.get("do")
-            if d: dos.append({"name": name, "map": d[0], "x": d[1], "y": d[2], "q": True})
-            elif not inf.get("known"):   # no data: follow the game's marker ("?")
-                dos.append({"name": name, "map": zone, "x": st["x"], "y": st["y"], "q": False})
-            # in the data with no objective: a delivery / talk quest, nothing to do
-        dord, pos = nn(dos, pos, None)
-        for d in dord:
-            lines.append("do %s | %s %.1f %.1f%s" % (d["name"], d["map"], d["x"], d["y"], "" if d["q"] else " ?"))
-        tis = []
-        for name, st in qs:
-            t = info(name, st["giver"]).get("turnin")
-            if t: e = {"name": name, "map": t[0], "x": t[1], "y": t[2], "npc": t[3], "q": True}
-            else: e = {"name": name, "map": zone, "x": st["x"], "y": st["y"], "npc": "", "q": False}
-            (tis if e["map"] == zone else later).append(e)
-        tord, pos = nn(tis, pos, None)
-        for t in tord: lines.append(tline(t))
+
+
+# ---------------------------------------------------------------------------------------------
+# Zone guide planner: one continuous walk, like a player. Always the nearest useful thing next:
+# a quest you can pick up, an objective of a quest you have, or a turn-in that's ready; and
+# everything at a spot together (turn-ins, then every quest on offer there, follow-ups
+# included, then objectives right there). Turn-ins wait a little while there's still something
+# to do, so you come back once with several quests. Quests are taken from their minimum level
+# up to WIN levels above you (WIN + 2 when you're standing at the giver). Your level goes up
+# about one per 6 quests. Earlier quests outside the guide are not waited for.
+# ---------------------------------------------------------------------------------------------
+LOG_MAX = 20
+WIN = 5
+TI_HOLD = 10
+def dist(a, b):
+    if a is None or b is None: return 0
+    if a[0] != b[0]: return 150.0
+    return math.hypot(a[1] - b[1], a[2] - b[2])
+
+def plan_zone(qs, zone):
+    """One continuous walk: always the nearest useful thing next (a turn-in that's ready, a quest
+    you can pick up, an objective of a quest you have), everything at a spot done together."""
+    ids = {q["id"] for q in qs}
+    lv = sorted(q["lvl"] for q in qs)
+    L = max(min((q["min"] or q["lvl"]) for q in qs), lv[len(lv) // 10] - 2)
+    done, log, ready, remaining = set(), [], [], list(qs)
+    pos, lines, later, force = None, [], [], False
+    # where an unknown objective is: out in the zone (the middle of its quest givers)
+    cx = sum(q["gx"] for q in qs) / len(qs); cy = sum(q["gy"] for q in qs) / len(qs)
+    def dospot(q):
+        if q["do"]: return q["do"], False
+        return (zone, cx, cy), True
+    def tispot(q):
+        return (q["ti"][:3], False) if q["ti"] else ((zone, q["gx"], q["gy"]), True)
+    def pre_ok(q):
+        if force: return True
+        if not (q["pre_all"] & ids) <= done: return False
+        anyset = q["pre_any"] & ids
+        return not anyset or bool(anyset & done)
+    busy = lambda: log + ready
+    def can_take(q, here):
+        if q["id"] in done or len(busy()) >= LOG_MAX: return False
+        # you can take it (its minimum level) and it isn't too hard: like a player, take what's on offer
+        if (q["min"] or max(1, q["lvl"] - 4)) > L + 0.5 or q["lvl"] > L + (WIN + 2 if here else WIN): return False
+        if any(t["name"] == q["name"] for t in busy()): return False
+        return pre_ok(q)
+    def accept(q):
+        lines.append("accept %s | %s %.1f %.1f | %s" % (q["name"], zone, q["gx"], q["gy"], q["giver"]))
+        remaining.remove(q)
+        if q["known"] and not q["do"]: ready.append(q)      # delivery / talk: done on pick-up
+        else: log.append(q)
+    def turnin(q):
+        nonlocal L
+        spot, approx = tispot(q)
+        if spot[0] != zone:
+            later.append(q)
+        else:
+            npc = q["ti"][3] if q["ti"] else ""
+            lines.append("turnin %s | %s %.1f %.1f%s%s" % (q["name"], spot[0], spot[1], spot[2], " ?" if approx else "", (" | " + npc) if npc else ""))
+        ready.remove(q); done.add(q["id"])
+        L += 1 / 6.0                                         # about 6 quests of your level make a level
+    def at_spot(spot):
+        """everything here: turn-ins, then pick-ups, then objectives"""
+        for q in [q for q in ready if tispot(q)[0][0] == zone and dist(spot, tispot(q)[0]) < 1.5]: turnin(q)
+        for q in sorted([q for q in remaining if dist(spot, (zone, q["gx"], q["gy"])) < 1.5], key=lambda q: (q["lvl"], q["name"])):
+            if can_take(q, True): accept(q)
+        for q in [q for q in log if dist(spot, dospot(q)[0]) < 1.5 and not dospot(q)[1]]:
+            lines.append("do %s | %s %.1f %.1f" % (q["name"], spot[0], dospot(q)[0][1], dospot(q)[0][2]))
+            log.remove(q); ready.append(q)
+    guard = 0
+    while (remaining or log or ready) and guard < 5000:
+        guard += 1
+        tasks = []
+        # turn-ins wait while there are objectives or pick-ups to do (come back once, with
+        # several quests), unless the log is nearly full
+        hold = TI_HOLD if (log or any(can_take(q, False) for q in remaining)) and len(busy()) < LOG_MAX - 2 else 0
+        for q in ready:
+            sp = tispot(q)[0]
+            if sp[0] == zone: tasks.append((dist(pos, sp) + hold, sp, "t", q))
+        for q in log:
+            sp, ap = dospot(q)
+            tasks.append((dist(pos, sp) + (5 if ap else 0), sp, "d", q))
+        for q in remaining:
+            if can_take(q, False): tasks.append((dist(pos, (zone, q["gx"], q["gy"])), (zone, q["gx"], q["gy"]), "a", q))
+        if not tasks:
+            # out-of-zone turn-ins only, or nothing you can take yet
+            for q in list(ready): turnin(q)
+            if not remaining and not log: break
+            higher = [(q["min"] or q["lvl"]) for q in remaining if pre_ok(q)]
+            if higher and min(higher) > L + 1: L = min(higher) - 1
+            elif any(q["lvl"] > L + 3 for q in remaining if pre_ok(q)): L += 0.5
+            elif not force: force = True
+            else: L += 1
+            continue
+        LOGSTAT.append(len(busy()))
+        d, sp, kind, q = min(tasks, key=lambda t: t[0])
+        if kind == "d" and dospot(q)[1]:
+            lines.append("do %s | %s %.1f %.1f ?" % (q["name"], sp[0], sp[1], sp[2]))
+            log.remove(q); ready.append(q)
+            pos = sp
+            continue
+        pos = sp
+        at_spot(sp)
     if later:
         lines.append("# Turned in outside %s: on your way out of the zone." % zone)
-        lord, _ = nn(later, None, None)
-        for t in lord: lines.append(tline(t))
+        for q in sorted(later, key=lambda q: q["lvl"]):
+            t = q["ti"]
+            lines.append("turnin %s | %s %.1f %.1f%s" % (q["name"], t[0], t[1], t[2], (" | " + t[3]) if t[3] else ""))
     return lines
 
-def tline(t):
-    return "turnin %s | %s %.1f %.1f%s%s" % (t["name"], t["map"], t["x"], t["y"], "" if t["q"] else " ?",
-                                           (" | " + t["npc"]) if t["npc"] else "")
+LOGSTAT = []
+def prereqs_std(r):
+    """QUESTrightData prerequisites "any;all" -> (all set, any set)"""
+    p = r[11] if len(r) >= 11 else None
+    if not p: return set(), set()
+    a, _, b = p.partition(";")
+    return {int(x) for x in b.split(",") if x}, {int(x) for x in a.split(",") if x}
 
 out = ["-- QUESTrightRoutes.lua: zone guides (pick up, do, turn in), built by tools/build_routes.py from",
        "-- giver positions compiled from public community guides (wowforeveraddon.com, bindonforever.com).",
@@ -139,20 +209,40 @@ for k in sorted(D.keys()):
     INFO.setdefault((r[1], (r[5] or "").split(", ")[0]), f)
     INFO.setdefault((r[1], None), f)
 info = lambda name, giver=None: INFO.get((name, giver)) or INFO.get((name, None)) or {}
+FVL = lp.LuaRuntime(); FVL.execute(open(os.path.join(here, "..", "QUESTright", "QUESTrightForever.lua"), encoding="utf-8").read())
+FV = FVL.eval("QUESTRIGHT_FOREVER")
+fv_by = {}
+for k in FV.keys():
+    r = FV[k]
+    fv_by.setdefault((r[1], r[6] or ""), []).append(int(k)); fv_by.setdefault((r[1], None), []).append(int(k))
+def fv_pre(s_):
+    s_ = s_ or ""
+    if s_.startswith("|"): return set(), {int(x) for x in s_[1:].split(",") if x}
+    return {int(x) for x in s_.split(",") if x}, set()
 for zone, fn in zones:
     rows = load(fn)
     for fac, label in (("A", "Alliance"), ("H", "Horde")):
-        order = route(rows, fac)
-        if not order: continue
-        lv = [q[1] for s in order for q in s["q"]]
-        lines = ["# Zone guide for %s (%s): pick up quests, do them, turn them in, a few levels at a time." % (zone, label),
+        qs, seen = [], set()
+        for name, lvl, f, giver, x, y in rows:
+            if f not in ("B", fac) or (name, giver) in seen: continue
+            seen.add((name, giver))
+            idl = fv_by.get((name, giver)) or fv_by.get((name, None)) or []
+            idl = [i for i in idl if (FV[i][4] or "") in ("", fac)] or idl
+            fid = idl[0] if idl else None
+            pa, py = fv_pre(FV[fid][5]) if fid else (set(), set())
+            inf = info(name, giver)
+            qs.append({"id": fid or ("n:" + name), "name": name, "lvl": lvl, "min": int(FV[fid][3]) if fid else 0,
+                       "giver": giver, "gx": x, "gy": y, "do": inf.get("do"), "known": inf.get("known", False),
+                       "ti": inf.get("turnin"), "pre_all": pa, "pre_any": py})
+        if not qs: continue
+        lines = ["# Zone guide for %s (%s): pick up quests, do them, turn them in." % (zone, label),
                  "# '?' = about here: the arrow follows the game's quest marker for that step.",
                  "# Giver data: community guides (wowforeveraddon.com, bindonforever.com). Unverified."]
-        lines += full_lines(order, zone, info)
-        n = len(lines) - 3
-        lv.sort(); gname = "%s %d-%d quests (%s)" % (zone, lv[len(lv) // 20], lv[len(lv) * 19 // 20], label)
+        lines += plan_zone(qs, zone)
+        lv = sorted(q["lvl"] for q in qs)
+        gname = "%s %d-%d quests (%s)" % (zone, lv[len(lv) // 20], lv[len(lv) * 19 // 20], label)
         out.append('{ name = "%s", faction = "%s", text = [==[\n%s\n]==] },' % (gname.replace('"', ""), fac, "\n".join(lines)))
-        print(gname, n, "steps,", len(order), "stops")
+        print(gname, len(lines) - 3, "steps")
 bymap = {}
 for k in D.keys():
     r = D[k]
@@ -160,22 +250,24 @@ for k in D.keys():
     if not m or not r[5]: continue
     mp = int(m.group(1))
     if mp not in ZN: continue
-    f = r[4] or "B"
-    bymap.setdefault(mp, []).append((r[1], int(r[2]), f, r[5].split(", ")[0], int(m.group(2)) / 10, int(m.group(3)) / 10))
+    pa, py = prereqs_std(r)
+    f = INFO[int(k)]
+    bymap.setdefault(mp, []).append({"id": int(k), "name": r[1], "lvl": int(r[2]), "min": int(r[3] or 0), "fac": r[4] or "B",
+        "giver": r[5].split(", ")[0], "gx": int(m.group(2)) / 10, "gy": int(m.group(3)) / 10,
+        "do": f.get("do"), "known": True, "ti": f.get("turnin"), "pre_all": pa, "pre_any": py})
 for mp in sorted(bymap):
-    zone, rows = ZN[mp], bymap[mp]
+    zone = ZN[mp]
     for fac, label in (("A", "Alliance"), ("H", "Horde")):
-        order = route(rows, fac)
-        n = sum(len(s["q"]) for s in order)
-        if n < 15: continue
-        lv = sorted(q[1] for s in order for q in s["q"])
-        lines = ["# Zone guide for %s (%s): pick up quests, do them, turn them in, a few levels at a time." % (zone, label),
+        qs = [q for q in bymap[mp] if q["fac"] in ("B", fac)]
+        if len(qs) < 15: continue
+        lines = ["# Zone guide for %s (%s): pick up quests, do them, turn them in." % (zone, label),
                  "# '?' = about here: the arrow follows the game's quest marker for that step.",
                  "# Quest data: derived from QuestieDB (GPL v3). Our own ordering."]
-        lines += full_lines(order, zone, info)
+        lines += plan_zone(qs, zone)
+        lv = sorted(q["lvl"] for q in qs)
         gname = "%s %d-%d quests (%s)" % (zone, lv[len(lv) // 20], lv[len(lv) * 19 // 20], label)
         out.append('{ name = "%s", faction = "%s", text = [==[\n%s\n]==] },' % (gname.replace('"', ""), fac, "\n".join(lines)))
-        print(gname, n, "steps")
+        print(gname, len(lines) - 3, "steps")
 
 # Dungeon routes: quests from the DUNGEON_QUESTS lists in QUESTright.lua, placed at their giver
 # using the quest data (by name). Quests we cannot place are listed in a comment.
@@ -246,4 +338,5 @@ for dname, qs in dq.items():
         out.append('{ name = "%s", faction = "%s", text = [==[\n%s\n]==] },' % (gname.replace('"', ""), fac, "\n".join(lines)))
         print(gname, len(placed), "placed,", len(missing), "not placed")
 out.append("}")
+if LOGSTAT: print("average quests in the log: %.1f" % (sum(LOGSTAT) / len(LOGSTAT)))
 open(sys.argv[1], "w", encoding="utf-8").write("\n".join(out) + "\n")

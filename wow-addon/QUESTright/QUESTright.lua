@@ -7018,9 +7018,25 @@ function FQ_SweepRoute(force)
     if not force and GetTime() - sweepT < 1 then return end
     sweepT = GetTime()
     local i, removedCurrent = routeIndex, false
+    -- In a guide, a follow-up's pick-up comes right after the turn-in that unlocks it, and a
+    -- quest a level or two above you comes once you've levelled: leave those where they are
+    -- (setting them aside would bring them back out of order); only the step you're on is
+    -- set aside if it's still blocked.
+    local function unlocksBefore(idx, why)
+        if idx <= routeIndex or type(why) ~= "string" then return false end
+        local lvl = why:match("^level (%d+)$")
+        if lvl then return tonumber(lvl) <= (UnitLevel("player") or 1) + 3 end
+        if why == "done" or why == "not offered" or why == "faction" then return false end
+        for j = routeIndex, idx - 1 do
+            local s2 = r[j]
+            if s2.key == why and s2.stage == 3 then return true end
+        end
+        return false
+    end
     while i <= #r do
         local st = r[i]
         local why = st.stage == 1 and st.key and not st.entrance and FQ_PickupBlocked(st.key, st.npc)
+        if why and unlocksBefore(i, why) then why = nil end
         if why then
             table.remove(r, i)
             local follow = takeFollow(r, i, st.key)

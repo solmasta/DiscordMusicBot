@@ -61,12 +61,30 @@ L.execute('''FQ_SetMirroredRoute({ { map = %d, x = 0.5, y = 0.5, stage = 1, key 
     { map = %d, x = 0.6, y = 0.6, stage = 2, key = "Later Quest", title = "do: Later Quest" },
     { map = %d, x = 0.5, y = 0.5, stage = 3, key = "Later Quest", title = "turnin: Later Quest" },
     { map = %d, x = 0.4, y = 0.4, stage = 1, key = "Other", title = "accept: Other" } }, 1)''' % (m, m, m, m, m))
-L.execute("HELD = true; local orig = FQ_PickupBlocked; FQ_PickupBlocked = function(t, n) if t == 'Later Quest' and HELD then return 'level 14' end return orig(t, n) end; FQ_SweepRoute(true)")
+L.execute("HELD = true; local orig = FQ_PickupBlocked; FQ_PickupBlocked = function(t, n) if t == 'Later Quest' and HELD then return 'level 20' end return orig(t, n) end; FQ_SweepRoute(true)")
 r = route()
 check("2:Later Quest" not in r and "3:Later Quest" not in r, "held back: its do and turn-in steps go too (%s)" % r)
 L.execute("HELD = false; FQ_RestoreUnlocked()")
 r = route()
 check("1:Later Quest" in r and r.index("1:Later Quest") < r.index("2:Later Quest") < r.index("3:Later Quest"),
       "unlocked: pick up, do and turn in come back in order (%s)" % r)
+# 7. a follow-up's pick-up right after the turn-in that unlocks it stays where the guide put it
+L.execute("MOCK.questLog = { { title = 'Parent', level = 12, questID = 900010, complete = true, objectives = {} } }")
+L.execute('''FQ_SetMirroredRoute({ { map = %d, x = 0.5, y = 0.5, stage = 3, key = "Parent", title = "turnin: Parent" },
+    { map = %d, x = 0.5, y = 0.5, stage = 1, key = "Child", title = "accept: Child" },
+    { map = %d, x = 0.6, y = 0.6, stage = 1, key = "Far Quest", title = "accept: Far Quest" },
+    { map = %d, x = 0.7, y = 0.7, stage = 2, key = "Child", title = "do: Child" },
+    { map = %d, x = 0.5, y = 0.5, stage = 3, key = "Child", title = "turnin: Child" } }, 1)''' % (m, m, m, m, m))
+L.execute("PARENT_DONE = false; local o2 = ORIG_PB or FQ_PickupBlocked; ORIG_PB = o2; FQ_PickupBlocked = function(t, n) if t == 'Child' and not PARENT_DONE then return 'Parent' end if t == 'Far Quest' then return nil end return o2(t, n) end; FQ_SweepRoute(true)")
+r = route()
+check(r == ["3:Parent", "1:Child", "1:Far Quest", "2:Child", "3:Child"], "the follow-up stays right after the turn-in that unlocks it (%s)" % r)
+L.execute("PARENT_DONE = true; table.remove(MOCK.questLog, 1); MOCK.event('QUEST_REMOVED', 900010); FQ_CheckProgress()")
+check(cur() == "1:Child", "turn in Parent: pick up Child is next, right there (%s)" % cur())
+check(route() == ["3:Parent", "1:Child", "1:Far Quest", "2:Child", "3:Child"], "and the guide's order is kept (%s)" % route())
+# a pick-up you reach while still blocked is set aside (as before)
+L.execute('''FQ_SetMirroredRoute({ { map = %d, x = 0.5, y = 0.5, stage = 1, key = "Child", title = "accept: Child" },
+    { map = %d, x = 0.6, y = 0.6, stage = 1, key = "Far Quest", title = "accept: Far Quest" } }, 1)''' % (m, m))
+L.execute("PARENT_DONE = false; FQ_SweepRoute(true)")
+check(cur() == "1:Far Quest", "a pick-up you've reached that's still locked is set aside (%s)" % cur())
 T.finish(exit=False)
 print("ALL PASS" if T.ok else "SOME FAILED"); sys.exit(0 if T.ok else 1)
