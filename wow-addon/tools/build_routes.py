@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Builds QUESTright/QUESTrightRoutes.lua: our own pickup routes for the Forever-only zones.
+"""Builds QUESTright/QUESTrightRoutes.lua: our own zone guides (pick up, do, turn in).
 
 Usage: build_routes.py <out.lua> <QUESTrightData.lua> <QUESTright.lua> <QUESTrightExtra.lua>
 Input: tools/zone_quests/*.txt and QUESTrightData.lua (giver facts compiled from public community guides).
-Method: group quests by giver, bucket givers by level (2-level steps), and inside a bucket
-walk to the nearest unvisited giver. No guide's own route or text is used.
+Method: group quests by giver, bucket givers by level (2-level steps). Inside a bucket: walk to
+the nearest unvisited giver and pick up, then do the quests (nearest objective next), then turn
+them in (nearest turn-in next). Where an objective or turn-in spot isn't known, the step is
+marked "?" (about here) and the addon follows the game's quest marker. No guide's own route or
+text is used.
 """
 import math, os, sys
 here = os.path.dirname(os.path.abspath(__file__))
@@ -40,27 +43,69 @@ def route(rows, fac):
             cur.remove(nxt); order.append(nxt); pos = (nxt["x"], nxt["y"])
     return order
 
-out = ["-- QUESTrightRoutes.lua: pickup routes for the Forever-only zones, built by tools/build_routes.py from",
+def nn(items, pos, key):
+    """nearest-neighbour order of items (dicts with x, y, map) starting at pos"""
+    items, order = list(items), []
+    while items:
+        if pos is None: nxt = items[0]
+        else:
+            same = [i for i in items if i["map"] == pos[2]] or items
+            nxt = min(same, key=lambda i: math.hypot(i["x"] - pos[0], i["y"] - pos[1]))
+        items.remove(nxt); order.append(nxt); pos = (nxt["x"], nxt["y"], nxt["map"])
+    return order, pos
+
+def full_lines(order, zone, info):
+    """accept / do / turnin lines, bucket by bucket. info(name) -> dict: known (in the quest
+    data), do = (zone, x, y), turnin = (zone, x, y, npc)"""
+    lines, later, seen, i = [], [], set(), 0
+    while i < len(order):
+        b = order[i]["min"] // 2
+        stops = []
+        while i < len(order) and order[i]["min"] // 2 == b: stops.append(order[i]); i += 1
+        qs, names = [], set()
+        for st in stops:
+            for name, lvl in st["q"]:
+                # a chain whose parts share one name: only the first part in a batch (the
+                # game shows one at a time, and picking it up would tick the others off)
+                if name in names: continue
+                names.add(name)
+                lines.append("accept %s | %s %.1f %.1f | %s" % (name, zone, st["x"], st["y"], st["giver"]))
+                qs.append((name, st))
+        last = stops[-1]
+        pos = (last["x"], last["y"], zone)
+        dos = []
+        for name, st in qs:
+            inf = info(name, st["giver"])
+            d = inf.get("do")
+            if d: dos.append({"name": name, "map": d[0], "x": d[1], "y": d[2], "q": True})
+            elif not inf.get("known"):   # no data: follow the game's marker ("?")
+                dos.append({"name": name, "map": zone, "x": st["x"], "y": st["y"], "q": False})
+            # in the data with no objective: a delivery / talk quest, nothing to do
+        dord, pos = nn(dos, pos, None)
+        for d in dord:
+            lines.append("do %s | %s %.1f %.1f%s" % (d["name"], d["map"], d["x"], d["y"], "" if d["q"] else " ?"))
+        tis = []
+        for name, st in qs:
+            t = info(name, st["giver"]).get("turnin")
+            if t: e = {"name": name, "map": t[0], "x": t[1], "y": t[2], "npc": t[3], "q": True}
+            else: e = {"name": name, "map": zone, "x": st["x"], "y": st["y"], "npc": "", "q": False}
+            (tis if e["map"] == zone else later).append(e)
+        tord, pos = nn(tis, pos, None)
+        for t in tord: lines.append(tline(t))
+    if later:
+        lines.append("# Turned in outside %s: on your way out of the zone." % zone)
+        lord, _ = nn(later, None, None)
+        for t in lord: lines.append(tline(t))
+    return lines
+
+def tline(t):
+    return "turnin %s | %s %.1f %.1f%s%s" % (t["name"], t["map"], t["x"], t["y"], "" if t["q"] else " ?",
+                                           (" | " + t["npc"]) if t["npc"] else "")
+
+out = ["-- QUESTrightRoutes.lua: zone guides (pick up, do, turn in), built by tools/build_routes.py from",
        "-- giver positions compiled from public community guides (wowforeveraddon.com, bindonforever.com).",
        "-- Our own ordering; no guide's route is copied. Unverified: positions may be a little off.",
        "QUESTRIGHT_ROUTES = {"]
-for zone, fn in zones:
-    rows = load(fn)
-    for fac, label in (("A", "Alliance"), ("H", "Horde")):
-        order = route(rows, fac)
-        if not order: continue
-        lv = [q[1] for s in order for q in s["q"]]
-        lines = ["# Pickup route for %s (%s). Where to pick up each quest, in a sensible order." % (zone, label),
-                 "# Do the quests and turn them in as you normally would; this guide only guides pickups.",
-                 "# Giver data: community guides (wowforeveraddon.com, bindonforever.com). Unverified."]
-        n = 0
-        for s in order:
-            for name, lvl in s["q"]:
-                lines.append("accept %s | %s %.1f %.1f | %s" % (name, zone, s["x"], s["y"], s["giver"]))
-                n += 1
-        lv.sort(); gname = "%s %d-%d pickups (%s)" % (zone, lv[len(lv) // 20], lv[len(lv) * 19 // 20], label)
-        out.append('{ name = "%s", faction = "%s", text = [==[\n%s\n]==] },' % (gname.replace('"', ""), fac, "\n".join(lines)))
-        print(gname, n, "steps,", len(order), "stops")
 # Standard zones: from QUESTrightData.lua (derived from QuestieDB). First start point of each quest.
 import re
 from lupa import lua51 as lp
@@ -77,6 +122,37 @@ ZN = {1411: "Durotar", 1412: "Mulgore", 1413: "The Barrens", 1416: "Alterac Moun
 L = lp.LuaRuntime()
 L.execute(open(sys.argv[2], encoding="utf-8").read())
 D = L.eval("QUESTRIGHT_DATA")
+def pts(str_):
+    return [(int(m), int(x) / 10, int(y) / 10) for m, x, y in re.findall(r"(\d+):(\d+):(\d+)", str_ or "")]
+INFO = {}   # quest id, (name, giver) and (name, None) -> facts (first quest of that name)
+for k in sorted(D.keys()):
+    r = D[k]
+    f = {"known": True}
+    op = [p for p in pts(r[9]) if p[0] in ZN]
+    if op:
+        # the objective point with the most others near it (the middle of the area)
+        best = max(op, key=lambda p: sum(1 for q in op if q[0] == p[0] and math.hypot(q[1] - p[1], q[2] - p[2]) < 8))
+        f["do"] = (ZN[best[0]], best[1], best[2])
+    tp = [p for p in pts(r[8]) if p[0] in ZN]
+    if tp: f["turnin"] = (ZN[tp[0][0]], tp[0][1], tp[0][2], (r[6] or "").split(", ")[0])
+    INFO[int(k)] = f
+    INFO.setdefault((r[1], (r[5] or "").split(", ")[0]), f)
+    INFO.setdefault((r[1], None), f)
+info = lambda name, giver=None: INFO.get((name, giver)) or INFO.get((name, None)) or {}
+for zone, fn in zones:
+    rows = load(fn)
+    for fac, label in (("A", "Alliance"), ("H", "Horde")):
+        order = route(rows, fac)
+        if not order: continue
+        lv = [q[1] for s in order for q in s["q"]]
+        lines = ["# Zone guide for %s (%s): pick up quests, do them, turn them in, a few levels at a time." % (zone, label),
+                 "# '?' = about here: the arrow follows the game's quest marker for that step.",
+                 "# Giver data: community guides (wowforeveraddon.com, bindonforever.com). Unverified."]
+        lines += full_lines(order, zone, info)
+        n = len(lines) - 3
+        lv.sort(); gname = "%s %d-%d quests (%s)" % (zone, lv[len(lv) // 20], lv[len(lv) * 19 // 20], label)
+        out.append('{ name = "%s", faction = "%s", text = [==[\n%s\n]==] },' % (gname.replace('"', ""), fac, "\n".join(lines)))
+        print(gname, n, "steps,", len(order), "stops")
 bymap = {}
 for k in D.keys():
     r = D[k]
@@ -93,13 +169,11 @@ for mp in sorted(bymap):
         n = sum(len(s["q"]) for s in order)
         if n < 15: continue
         lv = sorted(q[1] for s in order for q in s["q"])
-        lines = ["# Pickup route for %s (%s). Where to pick up each quest, in a sensible order." % (zone, label),
-                 "# Do the quests and turn them in as you normally would; this guide only guides pickups.",
-                 "# Giver data: derived from QuestieDB (GPL v3). Our own ordering."]
-        for s in order:
-            for name, lvl in s["q"]:
-                lines.append("accept %s | %s %.1f %.1f | %s" % (name, zone, s["x"], s["y"], s["giver"]))
-        gname = "%s %d-%d pickups (%s)" % (zone, lv[len(lv) // 20], lv[len(lv) * 19 // 20], label)
+        lines = ["# Zone guide for %s (%s): pick up quests, do them, turn them in, a few levels at a time." % (zone, label),
+                 "# '?' = about here: the arrow follows the game's quest marker for that step.",
+                 "# Quest data: derived from QuestieDB (GPL v3). Our own ordering."]
+        lines += full_lines(order, zone, info)
+        gname = "%s %d-%d quests (%s)" % (zone, lv[len(lv) // 20], lv[len(lv) * 19 // 20], label)
         out.append('{ name = "%s", faction = "%s", text = [==[\n%s\n]==] },' % (gname.replace('"', ""), fac, "\n".join(lines)))
         print(gname, n, "steps")
 
@@ -112,7 +186,7 @@ for k in D.keys():
     r = D[k]
     m = re.match(r"(\d+):(\d+):(\d+)", r[7] or "")
     if m and int(m.group(1)) in ZN:
-        byname.setdefault(r[1], []).append((int(m.group(1)), int(m.group(2)) / 10, int(m.group(3)) / 10, r[5].split(", ")[0], int(r[2]), r[4] or "B"))
+        byname.setdefault(r[1], []).append((int(m.group(1)), int(m.group(2)) / 10, int(m.group(3)) / 10, r[5].split(", ")[0], int(r[2]), r[4] or "B", int(k)))
 EX = lp.LuaRuntime(); EX.execute(open(sys.argv[4], encoding="utf-8").read())
 extra = EX.eval("QUESTRIGHT_EXTRA")
 # the same numeric map ids the addon resolves at runtime for extras
@@ -136,24 +210,36 @@ for dname, qs in dq.items():
         for name, lvl, f in qs:
             if f not in ("B", fac): continue
             cands = [c for c in byname.get(name, []) if c[5] in ("B", fac)]
-            if cands: c = cands[0]
+            # several quests of one name (a chain): the dungeon one is the last, highest-level part
+            if cands: c = max(cands, key=lambda c: (c[4], c[6]))
             elif name in extra_map and extra_map[name][5] in ("B", fac): c = extra_map[name]
             else: missing.append(name); continue
-            placed.append((c[0], c[1], c[2], c[3], c[4] or lvl, name))
+            placed.append((c[0], c[1], c[2], c[3], c[4] or lvl, name, c[6] if len(c) > 6 else None))
         if len(placed) < 1 and dname not in ent: continue
         zlevel = {}
-        for z, x, y, g, l, nm in placed: zlevel[z] = min(zlevel.get(z, 99), l)
-        lines = ["# Pickup route for %s (%s). Where to pick up each quest." % (dname, label),
-                 "# The dungeon steps themselves are not included: do the quests and turn them in as usual.",
+        for z, x, y, g, l, nm, qid in placed: zlevel[z] = min(zlevel.get(z, 99), l)
+        lines = ["# Dungeon guide for %s (%s): pick up its quests, go in and do them, turn them in." % (dname, label),
+                 "# '?' = about here: the arrow follows the game's quest marker for that step.",
                  "# Giver data: QuestieDB (GPL v3) and community guides. Unverified."]
-        if dname in ent:
-            ez, ex, ey = ent[dname]
-            lines.append("goto %s %.1f %.1f | %s entrance" % (ez, ex, ey, dname))
+        got, ids = [], {p[5]: p[6] for p in placed}
         for z in sorted(zlevel, key=lambda z: (zlevel[z], z)):
-            rows = [(nm, l, "B", g, x, y) for zz, x, y, g, l, nm in placed if zz == z]
+            rows = [(nm, l, "B", g, x, y) for zz, x, y, g, l, nm, qid in placed if zz == z]
             for st in route(rows, "B"):
                 for nm, l in st["q"]:
                     lines.append("accept %s | %s %.1f %.1f | %s" % (nm, ZN[z], st["x"], st["y"], st["giver"]))
+                    got.append((nm, ZN[z], st["x"], st["y"], ids.get(nm)))
+        if dname in ent:
+            ez, ex, ey = ent[dname]
+            lines.append("goto %s %.1f %.1f | %s entrance" % (ez, ex, ey, dname))
+            for nm, z, x, y, g in got:
+                lines.append("do %s | %s %.1f %.1f ?" % (nm, ez, ex, ey))
+        else:
+            for nm, z, x, y, g in got:
+                lines.append("do %s | %s %.1f %.1f ?" % (nm, z, x, y))
+        for nm, z, x, y, g in got:
+            t = (INFO.get(g) if g else info(nm)).get("turnin") if (g or info(nm)) else None
+            if t: lines.append("turnin %s | %s %.1f %.1f%s" % (nm, t[0], t[1], t[2], (" | " + t[3]) if t[3] else ""))
+            else: lines.append("turnin %s | %s %.1f %.1f ?" % (nm, z, x, y))
         if missing: lines.append("# Not placed (no giver position known): " + "; ".join(missing))
         lvs = sorted(p[4] for p in placed) or sorted(l for _, l, f in qs if l)
         gname = "%s quests %d-%d (%s)" % (dname, lvs[0] if lvs else 0, lvs[-1] if lvs else 0, label)

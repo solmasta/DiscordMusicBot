@@ -26,7 +26,7 @@ QUESTright asks once per character ("How will you quest?"). The guide's **Solo /
 
 **Routes and guides**
 - **Choose area:** pick a zone and the route starts there (hub, then quest pickups for your level). Your quest log joins in once you are in the area
-- **Pickup routes:** 133 built-in guides for every zone, the six cities and the dungeons, listed under Guides with faction filter and paging
+- **Zone guides:** 133 built-in guides for every zone, the six cities and the dungeons, listed under Guides with faction filter and paging. Each one takes you through the questing, a few levels at a time: pick up a batch of quests, do them (nearest objective first), then turn them in. Where the exact spot isn't known, the arrow follows the game's own quest marker
 - Leveling paths for Alliance and Horde (1-60); importable quest guides
 - No suggestions for quests more than 1 level above you (or 2-4, with a warning, if you want)
 - Dungeons window: Forever's new dungeons and the classic dungeons, with levels, quest lists (marked Unverified where not confirmed), info and entrance waypoints

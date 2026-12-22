@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.77-beta
+
+- **The built-in guides now cover the questing, not just the pickups.** Every zone and dungeon guide goes a few levels at a time: pick up a batch of quests, do them (nearest objective first), then turn them in, then the next batch. Quests that only need delivering get no "do" step, and turn-ins in another zone are left to the end of the guide, so it doesn't send you out of the zone halfway through. Dungeon guides: pick up, go to the entrance, do the quests, turn them in.
+- Where the exact objective or turn-in spot isn't known (WoW Forever's own zones, and inside dungeons), the step follows the game's quest marker: the objective area while you're doing it, then where to hand it in once it's done.
+- A quest the guide holds back until you can take it (it needs another quest done first, or a higher level) keeps its do and turn-in steps; they come back with it.
+- The guides are now named "<Zone> <levels> quests (<faction>)" instead of "... pickups ...". A guide you had already started keeps working under its new name.
+
 ## 0.9.76-beta
 
 - Clean up log: new **Show all my quests** tick box lists every quest in your log, not just the ones you don't need, and a **Select all** button ticks them all (click again for Select none). With both you can abandon your whole quest log in one go; Abandon still needs a second click to confirm.

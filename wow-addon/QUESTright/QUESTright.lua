@@ -303,8 +303,14 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
         self.zt = 0
         -- "do" steps placed at the game's quest marker: follow the marker (it can move, and
         -- an older route may hold a stale spot)
-        if active.stage == 2 and active.src == "the game's quest marker" and FQ_GameQuestPos and FQ_LogQuestID then
+        if (active.stage == 2 or active.stage == 3) and active.src == "the game's quest marker" and FQ_GameQuestPos and FQ_LogQuestID
+           and FQ_QuestState then
+            local inLog, complete = FQ_QuestState(active.key)
+            -- the marker shows the objective area until the quest is finished, then where to hand it in
+            local fits = inLog and ((active.stage == 2 and not complete) or (active.stage == 3 and complete))
             self.mt = (self.mt or 0) + 1
+            if self.mStep ~= active or self.mDone ~= complete then self.mStep, self.mDone, self.mt = active, complete, 3 end
+            if not fits then self.mt = 0 end
             if self.mt >= 3 then
                 self.mt = 0
                 local m, x, y = FQ_GameQuestPos(FQ_LogQuestID(active.key))
@@ -3577,6 +3583,9 @@ end
 --   turnin Quest Name | Zone 45.3 62.1 | NPC Name
 --   goto   Zone 30 40 | Note shown as the step name
 -- Zone may be left out to reuse the previous step's zone. Lines starting with # are comments.
+-- A "?" after the coordinates of a do / turnin step means "about here": the arrow follows the
+-- game's quest marker for it once the game shows one (do: the objective area, turnin: where
+-- to hand it in).
 local function trim(str) return (str:gsub("^%s+", ""):gsub("%s+$", "")) end
 
 local function parseQuestGuide(text)
@@ -3596,6 +3605,8 @@ local function parseQuestGuide(text)
                 return nil, "Line " .. n .. ": start with accept, do, turnin or goto."
             end
             local loc = stage and parts[2] or parts[1]
+            local approx = false
+            if stage and stage > 1 and loc and loc:find("%?$") then approx = true; loc = trim(loc:sub(1, -2)) end
             local zone, x, y = (loc or ""):match("^(.-)%s*([%d%.]+)[%s,]+([%d%.]+)$")
             if not x then return nil, "Line " .. n .. ": I need coordinates like 'Zone 45.3 62.1'." end
             local map
@@ -3611,7 +3622,8 @@ local function parseQuestGuide(text)
             if x > 1 or y > 1 then x, y = x / 100, y / 100 end
             if stage then
                 if not parts[1] or parts[1] == "" then return nil, "Line " .. n .. ": missing the quest name." end
-                steps[#steps + 1] = { map = map, x = x, y = y, key = parts[1], stage = stage, npc = parts[3] ~= "" and parts[3] or nil }
+                steps[#steps + 1] = { map = map, x = x, y = y, key = parts[1], stage = stage, npc = parts[3] ~= "" and parts[3] or nil,
+                                      src = approx and "the game's quest marker" or nil }
             else
                 steps[#steps + 1] = { map = map, x = x, y = y, title = (parts[2] and parts[2] ~= "") and parts[2] or "Go here" }
             end
@@ -3621,15 +3633,31 @@ local function parseQuestGuide(text)
     return steps
 end
 
+-- built-in guides were "<Zone> 1-10 pickups (Faction)" before 0.9.77 and are "<Zone> 1-10
+-- quests (Faction)" now (and level ranges can move): match an old name by zone and faction
+local function routeKey(name)
+    return (name:gsub("%d+%-%d+%s*", ""):gsub(" pickups %(", " quests ("):gsub("%s+", " "))
+end
 local function builtinRoute(name)
+    if not name then return end
     for _, g in ipairs(QUESTRIGHT_ROUTES or {}) do
-        if g.name == name then return g.text end
+        if g.name == name then return g.text, g.name end
+    end
+    local k = routeKey(name)
+    for _, g in ipairs(QUESTRIGHT_ROUTES or {}) do
+        if routeKey(g.name) == k then return g.text, g.name end
     end
 end
+FQ_BuiltinRoute = builtinRoute
 
 local lastGuideErr, lastGuideErrAt = nil, -100
 local function startQuestGuide(name)
-    local text = db.guides[name] or builtinRoute(name)
+    local text = db.guides[name]
+    if not text then
+        local real
+        text, real = builtinRoute(name)
+        name = real or name
+    end
     if not text then return end
     if FQ_TeamLocalChange then FQ_TeamLocalChange() end
     local steps, err = parseQuestGuide(text)
@@ -3651,12 +3679,13 @@ local function startQuestGuide(name)
     steps = kept
     db.route = {}
     for i, st in ipairs(steps) do
-        if st.key and st.npc then
+        if st.key and st.npc and not st.src then
             local field = (st.stage == 1 and "pickup") or (st.stage == 3 and "turnin") or nil
             if field then learnedEntry(st.key)[field] = { map = st.map, x = st.x, y = st.y, npc = st.npc } end
         end
         db.route[i] = {
-            map = st.map, x = st.x, y = st.y, key = st.key, stage = st.stage,
+            map = st.map, x = st.x, y = st.y, key = st.key, stage = st.stage, src = st.src,
+            npc = st.stage == 3 and st.npc or nil,
             title = st.key and (STAGE_NAME[st.stage] .. ": " .. st.key) or st.title,
         }
     end
@@ -3691,7 +3720,7 @@ gpTitle:SetPoint("TOPLEFT", 14, -14)
 gpTitle:SetText("Guides")
 local gpNote = mkText(gp, "GameFontDisableSmall", 350)
 gpNote:SetPoint("TOPLEFT", 14, -40)
-gpNote:SetText("Leveling paths switch your questing area as you level (zone ranges and towns are approximate). Imported quest guides give exact steps and tick off as you play. Built-in pickup routes (one per zone) are built from quest giver data: QuestieDB (GPL) and, for the Forever-only zones, wowforeveraddon.com and bindonforever.com.")
+gpNote:SetText("Leveling paths switch your questing area as you level (zone ranges and towns are approximate). Imported quest guides give exact steps and tick off as you play. Built-in zone guides (one per zone and dungeon) take you through picking up, doing and turning in quests, a few levels at a time; they're built from quest data: QuestieDB (GPL) and, for the Forever-only zones, wowforeveraddon.com and bindonforever.com.")
 
 local GP_ROWS = 15
 local gpRows = {}
@@ -3733,7 +3762,8 @@ function refreshGuides()
     for i = 1, GP_ROWS do
         local row, e = gpRows[i], list[(gpPage - 1) * GP_ROWS + i]
         if e then
-            row.text:SetText((ag and ag.name == e.name and "|cff55ff55> " or "") .. e.name .. (e.imported and "  |cff888888(imported)|r" or (e.builtin and "  |cff888888(pickups)|r" or "")))
+            local isActive = ag and (ag.name == e.name or (e.builtin and select(2, builtinRoute(ag.name)) == e.name))
+            row.text:SetText((isActive and "|cff55ff55> " or "") .. e.name .. (e.imported and "  |cff888888(imported)|r" or (e.builtin and "  |cff888888(built-in)|r" or "")))
             row.text:Show(); row.start:Show()
             row.start:SetScript("OnClick", function()
                 if e.path then startPathGuide(e.path) else startQuestGuide(e.name) end
@@ -6960,11 +6990,24 @@ function FQ_QuestLocked(title)
 end
 -- Take the pickups you can't do yet out of the route (from the current step on) and keep
 -- them aside; put back the ones that can be done now.
-local function setAside(r, st, why)
+local function setAside(r, st, why, follow)
     r.locked = r.locked or {}
     for _, e in ipairs(r.locked) do if e.key == st.key then return end end
     r.locked[#r.locked + 1] = { map = st.map, x = st.x, y = st.y, key = st.key, stage = 1, title = st.title, npc = st.npc,
-                                level = st.level, why = why }
+                                level = st.level, why = why, follow = follow }
+end
+-- a held-back quest's later steps (do, turn in) in a guide: set aside with it, back with it
+local function takeFollow(r, from, key)
+    local out, j = {}, from
+    while j <= #r do
+        local s2 = r[j]
+        if s2.key == key and (s2.stage == 2 or s2.stage == 3) then
+            out[#out + 1] = table.remove(r, j)
+        else
+            j = j + 1
+        end
+    end
+    return #out > 0 and out or nil
 end
 function FQ_RememberLocked(step, need) if db.route then setAside(db.route, step, need) end end
 local sweepT = 0
@@ -6980,7 +7023,8 @@ function FQ_SweepRoute(force)
         local why = st.stage == 1 and st.key and not st.entrance and FQ_PickupBlocked(st.key, st.npc)
         if why then
             table.remove(r, i)
-            if why ~= "done" then setAside(r, st, why) end
+            local follow = takeFollow(r, i, st.key)
+            if why ~= "done" then setAside(r, st, why, follow) end
             if i == routeIndex then removedCurrent = true end
         else
             i = i + 1
@@ -7004,13 +7048,19 @@ function FQ_RestoreUnlocked()
             if not why and not FQ_QuestState(st.key) then
                 local step = { map = st.map, x = st.x, y = st.y, key = st.key, stage = 1, title = st.title, npc = st.npc, level = st.level }
                 local yards = FQ_Yards(step)
+                local at
                 if yards and yards < 250 then
                     -- right here (often the NPC you just turned in to): do it next
-                    table.insert(r, routeIndex, step)
+                    at = routeIndex
+                    table.insert(r, at, step)
+                else
+                    at = math.min(routeIndex + 1, #r + 1)
+                    table.insert(r, at, step)
+                end
+                for k, f in ipairs(st.follow or {}) do table.insert(r, at + k, f) end
+                if at == routeIndex then
                     routeIndex = routeIndex - 1
                     nextInRoute()
-                else
-                    table.insert(r, math.min(routeIndex + 1, #r + 1), step)
                 end
                 if st.why ~= "not offered" then back[#back + 1] = "'" .. st.key .. "'" end
             end
