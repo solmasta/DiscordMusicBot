@@ -4,7 +4,7 @@ import os, sys, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("tt", os.path.join(HERE, "team_harness.py"))
 tt = importlib.util.module_from_spec(spec); spec.loader.exec_module(tt)
-GUIDE = os.environ.get("QR_GUIDE", "Durotar 1-55 pickups (Horde)")
+GUIDE = os.environ.get("QR_GUIDE", "Durotar 1-45 quests (Horde)")
 
 def snap(T, n):
     L = T.clients[n][0]
@@ -32,7 +32,7 @@ for blocked in (False, True):
         T.clients["Bob"][0].execute('FQ_DBView().done[%r] = true' % k)
     T.set_party(["Alice", "Bob"], "Alice"); T.pump(4)
     T.clients["Alice"][0].execute('FQ_StartGuideByName(%r)' % GUIDE)
-    T.pump(25 if blocked else 15)
+    T.pump(60 if blocked else 45)
     a, ai = snap(T, "Alice"); b, bi = snap(T, "Bob")
     check(len(a) > 3 and a == b and ai == bi, "Bob sees Alice's exact route and step%s (%d/%d stops, step %s/%s)" % (tag, len(a), len(b), ai, bi))
     # Alice moves on two steps
@@ -40,13 +40,13 @@ for blocked in (False, True):
     check(title_at(T, "Bob") == title_at(T, "Alice") and snap(T, "Bob")[1] == snap(T, "Alice")[1],
           "Alice skips ahead: Bob is on the same step%s (%s)" % (tag, title_at(T, "Bob")))
     # Carol joins later
-    T.set_party(["Alice", "Bob", "Carol"], "Alice"); T.pump(30 if blocked else 20)
+    T.set_party(["Alice", "Bob", "Carol"], "Alice"); T.pump(70 if blocked else 50)
     check(snap(T, "Carol") == snap(T, "Alice"), "Carol joins later and gets the same route and step%s" % tag)
     # Bob builds his own route: stops following
     T.clients["Bob"][0].execute('local b = nil for _, c in ipairs(MOCK.frames) do if c.GetText and c:GetText() == "Rebuild" then b = c end end if b then b.__scripts.OnClick(b) end')
     T.pump(2); T.slash("Alice", "next"); T.pump(4)
     check(snap(T, "Bob")[1] != snap(T, "Alice")[1] or snap(T, "Bob")[0] != snap(T, "Alice")[0], "after Rebuild, Bob plans his own (no longer mirrored)%s" % tag)
-    T.slash("Bob", "team follow"); T.pump(30 if blocked else 15)
+    T.slash("Bob", "team follow"); T.pump(70 if blocked else 50)
     check(snap(T, "Bob") == snap(T, "Alice"), "Follow leader: Bob is back on Alice's route and step%s" % tag)
     # guide window label
     T.clients["Bob"][0].execute("FQ_OpenGuide()"); T.pump(1)

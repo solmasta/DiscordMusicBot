@@ -6,474 +6,444 @@ QUESTRIGHT_ROUTES = {
 # Zone guide for Zephras Isle (Alliance): pick up quests, do them, turn them in.
 # '?' = about here: the arrow follows the game's quest marker for that step.
 # Giver data: community guides (wowforeveraddon.com, bindonforever.com). Unverified.
-accept Coming of Age | Zephras Isle 42.8 23.4 | Ailee Farheart
+accept Coming of Age | Zephras Isle 42.8 23.3 | Ailee Farheart
+turnin Coming of Age | Zephras Isle 42.1 23.5 | Rorian the Dayseeker
+accept Harmony in Balance | Zephras Isle 42.1 23.5 | Rorian the Dayseeker
+accept Infestation Investigation | Zephras Isle 43.4 24.7 | Elatrell Featherlight
+do Harmony in Balance | Zephras Isle 44.6 25.4
+do Infestation Investigation | Zephras Isle 46.0 25.6
 accept The Ancient Hilt | Zephras Isle 58.2 24.0 | Ancient Hilt
-do Coming of Age | Zephras Isle 47.8 48.5 ?
-do The Ancient Hilt | Zephras Isle 47.8 48.5 ?
-accept Eluvi'ana | Zephras Isle 66.0 74.3 | Ealaane Nimbuswalker
-do Eluvi'ana | Zephras Isle 47.8 48.5 ?
-turnin Coming of Age | Zephras Isle 42.8 23.4 ?
-accept Harmony in Balance | Zephras Isle 42.0 23.5 | Rorian the Dayseeker
-accept Infestation Investigation | Zephras Isle 43.4 24.8 | Elatrell Featherlight
-turnin The Ancient Hilt | Zephras Isle 58.2 24.0 ?
-do Harmony in Balance | Zephras Isle 47.8 48.5 ?
-do Infestation Investigation | Zephras Isle 47.8 48.5 ?
-turnin Infestation Investigation | Zephras Isle 43.4 24.8 ?
-accept Falling With Style | Zephras Isle 43.7 24.1 | Myriaal Mistwake
-accept The Anchors of Zephras | Zephras Isle 43.8 24.1 | Halaan Hawk-Eye
-accept The Cirrusfly Queen | Zephras Isle 43.4 24.8 | Elatrell Featherlight
-turnin Harmony in Balance | Zephras Isle 42.0 23.5 ?
-accept A Student of Nature | Zephras Isle 42.0 23.5 | Rorian the Dayseeker
-accept A Student of the Arcane | Zephras Isle 42.0 23.5 | Rorian the Dayseeker
+turnin Infestation Investigation | Zephras Isle 43.4 24.8 | Elatrell Featherlight
+turnin Harmony in Balance | Zephras Isle 42.1 23.5 ?
+accept A Student of Nature | Zephras Isle 42.1 23.5 | Rorian the Dayseeker
+accept A Student of the Arcane | Zephras Isle 42.1 23.5 | Rorian the Dayseeker
 accept At Home in the Shadows | Zephras Isle 42.0 23.5 | Rorian the Dayseeker
 accept The Warrior's Path | Zephras Isle 42.0 23.5 | Rorian the Dayseeker
 accept The Way of the Hunter | Zephras Isle 42.0 23.5 | Rorian the Dayseeker
-accept Elemental Unrest | Zephras Isle 42.0 23.5 | Rorian the Dayseeker
-accept Harvesting Windstones | Zephras Isle 43.4 24.0 | Dalia the Collector
-accept Reading the Leylines | Zephras Isle 43.3 24.9 | Falorne Fallwind
-accept Agitators | Zephras Isle 47.2 22.0 | Yala Windwatcher
-accept Al'Aketh Thugs | Zephras Isle 38.3 30.2 | Hanaa Nightwind
+accept Elemental Unrest | Zephras Isle 42.1 23.5 | Rorian the Dayseeker
+accept Harvesting Windstones | Zephras Isle 43.3 24.0 | Dalia the Collector
+accept Falling With Style | Zephras Isle 43.7 24.1 | Myriaal Mistwake
+accept The Anchors of Zephras | Zephras Isle 43.8 24.1 | Halaan Hawk-Eye
+accept The Cirrusfly Queen | Zephras Isle 43.4 24.8 | Elatrell Featherlight
+accept Reading the Leylines | Zephras Isle 43.3 24.8 | Falorne Fallwind
+do Harvesting Windstones | Zephras Isle 44.6 23.0
+do The Anchors of Zephras | Zephras Isle 43.8 24.1
+do Falling With Style | Zephras Isle 42.1 23.5
+accept Agitators | Zephras Isle 47.3 22.0 | Yala Windwatcher
+do Agitators | Zephras Isle 46.7 20.4
+do Reading the Leylines | Zephras Isle 46.4 18.2
+do The Cirrusfly Queen | Zephras Isle 48.0 28.5
+accept Al'Aketh Thugs | Zephras Isle 38.4 30.2 | Hanaa Nightwind
+do Al'Aketh Thugs | Zephras Isle 36.0 33.5
 accept Camping 101: Alchemy | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: Blacksmithing | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: Enchanting | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: First Aid | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: Fishing | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: Herbalism | Zephras Isle 41.7 44.8 | Raan Wildwind
-do Falling With Style | Zephras Isle 47.8 48.5 ?
-do The Anchors of Zephras | Zephras Isle 47.8 48.5 ?
-do The Cirrusfly Queen | Zephras Isle 47.8 48.5 ?
-do A Student of Nature | Zephras Isle 47.8 48.5 ?
-do A Student of the Arcane | Zephras Isle 47.8 48.5 ?
-do At Home in the Shadows | Zephras Isle 47.8 48.5 ?
-do The Warrior's Path | Zephras Isle 47.8 48.5 ?
-do The Way of the Hunter | Zephras Isle 47.8 48.5 ?
-do Elemental Unrest | Zephras Isle 47.8 48.5 ?
-do Harvesting Windstones | Zephras Isle 47.8 48.5 ?
-do Reading the Leylines | Zephras Isle 47.8 48.5 ?
-do Agitators | Zephras Isle 47.8 48.5 ?
-do Al'Aketh Thugs | Zephras Isle 47.8 48.5 ?
-do Camping 101: Alchemy | Zephras Isle 47.8 48.5 ?
-do Camping 101: Blacksmithing | Zephras Isle 47.8 48.5 ?
-do Camping 101: Enchanting | Zephras Isle 47.8 48.5 ?
-do Camping 101: First Aid | Zephras Isle 47.8 48.5 ?
-do Camping 101: Fishing | Zephras Isle 47.8 48.5 ?
-do Camping 101: Herbalism | Zephras Isle 47.8 48.5 ?
-turnin Camping 101: Alchemy | Zephras Isle 41.7 44.8 ?
-turnin Camping 101: Blacksmithing | Zephras Isle 41.7 44.8 ?
-turnin Camping 101: Enchanting | Zephras Isle 41.7 44.8 ?
-turnin Camping 101: First Aid | Zephras Isle 41.7 44.8 ?
-turnin Camping 101: Fishing | Zephras Isle 41.7 44.8 ?
-turnin Camping 101: Herbalism | Zephras Isle 41.7 44.8 ?
 accept Camping 101: Leatherworking | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: Mining | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: Skinning | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: Tailoring | Zephras Isle 41.7 44.8 | Raan Wildwind
-do Camping 101: Leatherworking | Zephras Isle 47.8 48.5 ?
-do Camping 101: Mining | Zephras Isle 47.8 48.5 ?
-do Camping 101: Skinning | Zephras Isle 47.8 48.5 ?
-do Camping 101: Tailoring | Zephras Isle 47.8 48.5 ?
-turnin Camping 101: Leatherworking | Zephras Isle 41.7 44.8 ?
-turnin Camping 101: Mining | Zephras Isle 41.7 44.8 ?
-turnin Camping 101: Skinning | Zephras Isle 41.7 44.8 ?
-turnin Camping 101: Tailoring | Zephras Isle 41.7 44.8 ?
-turnin Al'Aketh Thugs | Zephras Isle 38.3 30.2 ?
-turnin Falling With Style | Zephras Isle 43.7 24.1 ?
-turnin The Anchors of Zephras | Zephras Isle 43.8 24.1 ?
-turnin The Cirrusfly Queen | Zephras Isle 43.4 24.8 ?
-turnin Harvesting Windstones | Zephras Isle 43.4 24.0 ?
-turnin Reading the Leylines | Zephras Isle 43.3 24.9 ?
-turnin A Student of Nature | Zephras Isle 42.0 23.5 ?
-turnin A Student of the Arcane | Zephras Isle 42.0 23.5 ?
-turnin At Home in the Shadows | Zephras Isle 42.0 23.5 ?
-turnin The Warrior's Path | Zephras Isle 42.0 23.5 ?
-turnin The Way of the Hunter | Zephras Isle 42.0 23.5 ?
-turnin Elemental Unrest | Zephras Isle 42.0 23.5 ?
-accept Aetheen of the Gales | Zephras Isle 42.0 23.5 | Rorian the Dayseeker
-turnin Agitators | Zephras Isle 47.2 22.0 ?
-accept Return to Rorian | Zephras Isle 47.2 22.0 | Yala Windwatcher
+turnin Al'Aketh Thugs | Zephras Isle 38.4 30.2 ?
+turnin Elemental Unrest | Zephras Isle 47.3 22.0 | Yala Windwatcher
+turnin Agitators | Zephras Isle 47.2 21.8 | Yala Windwatcher
+accept Return to Rorian | Zephras Isle 47.2 21.8 | Yala Windwatcher
+do Camping 101: Alchemy | Zephras Isle 41.7 44.8 ?
+do Camping 101: Blacksmithing | Zephras Isle 41.7 44.8 ?
+do Camping 101: Enchanting | Zephras Isle 41.7 44.8 ?
+do Camping 101: First Aid | Zephras Isle 41.7 44.8 ?
 accept The Great Outdoors | Zephras Isle 41.7 44.8 | Raan Wildwind
+do The Great Outdoors | Zephras Isle 41.7 44.8
 accept The High Order | Zephras Isle 45.0 46.4 | Rathiril Sunlance
-accept Welcome to Shen'dar Village | Zephras Isle 45.7 45.5 | Constable Aonda
-do Aetheen of the Gales | Zephras Isle 47.8 48.5 ?
-do Return to Rorian | Zephras Isle 47.8 48.5 ?
-do The Great Outdoors | Zephras Isle 47.8 48.5 ?
-do The High Order | Zephras Isle 47.8 48.5 ?
-do Welcome to Shen'dar Village | Zephras Isle 47.8 48.5 ?
-turnin The High Order | Zephras Isle 45.0 46.4 ?
-turnin Welcome to Shen'dar Village | Zephras Isle 45.7 45.5 ?
-accept A Magical Affront | Zephras Isle 45.0 46.4 | Rathiril Sunlance
+accept Welcome to Shen'dar Village | Zephras Isle 45.6 45.5 | Constable Aonda
+do The High Order | Zephras Isle 45.0 46.5
+do Welcome to Shen'dar Village | Zephras Isle 45.0 46.5
+turnin The High Order | Zephras Isle 45.0 46.3 | Rathiril Sunlance
+turnin Welcome to Shen'dar Village | Zephras Isle 45.7 45.5 | Constable Aonda
+accept A Magical Affront | Zephras Isle 45.0 46.3 | Rathiril Sunlance
 accept Hippogryph Harassment | Zephras Isle 44.5 45.0 | Teeri Wellwind
 accept Pilfered Windstones | Zephras Isle 44.5 45.0 | Teeri Wellwind
 accept The Criminal Element | Zephras Isle 45.7 45.5 | Constable Aonda
-accept WANTED: Vulgara the Insatiable | Zephras Isle 43.4 45.8 | Bounty notice
 accept Restocking the Larders | Zephras Isle 43.9 43.8 | Zerril Softbreeze
-accept The Problem With Prideclaws | Zephras Isle 44.7 44.5 | Indari Sunseam
-accept A Little Beauty | Zephras Isle 44.9 44.3 | Taleen Shimmerthread
-do A Magical Affront | Zephras Isle 47.8 48.5 ?
-do Hippogryph Harassment | Zephras Isle 47.8 48.5 ?
-do Pilfered Windstones | Zephras Isle 47.8 48.5 ?
-do The Criminal Element | Zephras Isle 47.8 48.5 ?
-do WANTED: Vulgara the Insatiable | Zephras Isle 47.8 48.5 ?
-do Restocking the Larders | Zephras Isle 47.8 48.5 ?
-do The Problem With Prideclaws | Zephras Isle 47.8 48.5 ?
-do A Little Beauty | Zephras Isle 47.8 48.5 ?
-turnin A Magical Affront | Zephras Isle 45.0 46.4 ?
-turnin Hippogryph Harassment | Zephras Isle 44.5 45.0 ?
-turnin Pilfered Windstones | Zephras Isle 44.5 45.0 ?
-turnin The Criminal Element | Zephras Isle 45.7 45.5 ?
-accept Infiltrating the Cult | Zephras Isle 45.7 45.5 | Constable Aonda
-do Infiltrating the Cult | Zephras Isle 47.8 48.5 ?
-turnin The Problem With Prideclaws | Zephras Isle 44.7 44.5 ?
-turnin A Little Beauty | Zephras Isle 44.9 44.3 ?
-turnin Infiltrating the Cult | Zephras Isle 45.7 45.5 ?
-accept Falaath Village | Zephras Isle 44.9 45.5 | Sania Silverstream
-do Falaath Village | Zephras Isle 47.8 48.5 ?
-turnin Falaath Village | Zephras Isle 44.9 45.5 ?
-accept Among the Faithful | Zephras Isle 46.9 56.2 | Missionary Jasaan
-do Among the Faithful | Zephras Isle 47.8 48.5 ?
-turnin WANTED: Vulgara the Insatiable | Zephras Isle 43.4 45.8 ?
-turnin The Great Outdoors | Zephras Isle 41.7 44.8 ?
+accept The Problem With Prideclaws | Zephras Isle 44.5 44.5 | Indari Sunseam
+accept A Little Beauty | Zephras Isle 44.9 44.2 | Taleen Shimmerthread
+turnin The Great Outdoors | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: Cooking | Zephras Isle 41.7 44.8 | Raan Wildwind
-do Camping 101: Cooking | Zephras Isle 47.8 48.5 ?
-turnin Restocking the Larders | Zephras Isle 43.9 43.8 ?
-turnin Camping 101: Cooking | Zephras Isle 41.7 44.8 ?
-turnin Among the Faithful | Zephras Isle 46.9 56.2 ?
+accept WANTED: Vulgara the Insatiable | Zephras Isle 43.4 45.8 | Bounty notice
+do A Magical Affront | Zephras Isle 39.9 47.2
+do Restocking the Larders | Zephras Isle 47.3 52.6
+do The Problem With Prideclaws | Zephras Isle 47.1 52.7
+do WANTED: Vulgara the Insatiable | Zephras Isle 42.8 52.7
+do Hippogryph Harassment | Zephras Isle 36.7 54.6
+do A Little Beauty | Zephras Isle 35.5 54.2
+do Pilfered Windstones | Zephras Isle 48.9 36.4
+do The Criminal Element | Zephras Isle 50.7 34.2
+accept Aetheen of the Gales | Zephras Isle 42.1 23.5 | Rorian the Dayseeker
+turnin Aetheen of the Gales | Zephras Isle 42.7 23.6 | Aetheen of the Gales
+accept Foul Matriarch | Zephras Isle 42.7 23.6 | Aetheen of the Gales
+accept Aggressive Encroachment | Zephras Isle 42.4 25.1 | Valreaa Valewind
+do Aggressive Encroachment | Zephras Isle 40.6 26.8
+do Foul Matriarch | Zephras Isle 35.5 25.5
+turnin Foul Matriarch | Zephras Isle 42.8 23.6 | Aetheen of the Gales
+accept The Next Step | Zephras Isle 42.8 23.6 | Aetheen of the Gales
+accept The Adventurer | Zephras Isle 42.8 23.6 | Aetheen of the Gales
+do A Student of Nature | Zephras Isle 42.1 23.5 ?
+do At Home in the Shadows | Zephras Isle 42.0 23.5 ?
+turnin The Criminal Element | Zephras Isle 45.7 45.5 | Constable Aonda
+accept Infiltrating the Cult | Zephras Isle 45.7 45.5 | Constable Aonda
+turnin Infiltrating the Cult | Zephras Isle 44.9 45.5 | Sania Silverstream
+accept Falaath Village | Zephras Isle 44.9 45.5 | Sania Silverstream
+turnin Falaath Village | Zephras Isle 46.9 56.2 | Missionary Jasaan
+accept Among the Faithful | Zephras Isle 46.9 56.2 | Missionary Jasaan
+do Among the Faithful | Zephras Isle 48.9 53.9
+turnin Among the Faithful | Zephras Isle 45.7 45.5 | Constable Aonda
 accept Havoc in the Highlands | Zephras Isle 45.7 45.5 | Constable Aonda
 accept Stolen Supplies | Zephras Isle 45.2 45.2 | Danarii Bellowveil
 accept The Western Watch | Zephras Isle 45.7 45.5 | Constable Aonda
-do Havoc in the Highlands | Zephras Isle 47.8 48.5 ?
-do Stolen Supplies | Zephras Isle 47.8 48.5 ?
-do The Western Watch | Zephras Isle 47.8 48.5 ?
-turnin Havoc in the Highlands | Zephras Isle 45.7 45.5 ?
-turnin Stolen Supplies | Zephras Isle 45.2 45.2 ?
-turnin The Western Watch | Zephras Isle 45.7 45.5 ?
+do Havoc in the Highlands | Zephras Isle 50.4 56.9
+do Stolen Supplies | Zephras Isle 49.7 56.9
+do The Western Watch | Zephras Isle 42.3 62.0
+turnin The Western Watch | Zephras Isle 42.3 62.0 | Peacekeeper Vaaniel
 accept A Last Request | Zephras Isle 42.3 62.0 | Peacekeeper Vaaniel
-do A Last Request | Zephras Isle 47.8 48.5 ?
-turnin A Last Request | Zephras Isle 42.3 62.0 ?
-accept Deliver the Signet | Zephras Isle 45.7 45.5 | Constable Aonda
-accept To Valanaar | Zephras Isle 45.7 45.5 | Constable Aonda
-do Deliver the Signet | Zephras Isle 47.8 48.5 ?
-do To Valanaar | Zephras Isle 47.8 48.5 ?
-turnin Deliver the Signet | Zephras Isle 45.7 45.5 ?
-turnin To Valanaar | Zephras Isle 45.7 45.5 ?
+do A Last Request | Zephras Isle 42.4 62.1
 accept Crab Season | Zephras Isle 60.6 72.7 | Nyalah Brightfire
 accept Blood Tithe | Zephras Isle 62.1 73.3 | Alvarion Windfield
-accept Bugged | Zephras Isle 66.1 76.6 | Valennia Stormfist
-accept The Supreme Magister | Zephras Isle 66.1 76.6 | Valennia Stormfist
+do Blood Tithe | Zephras Isle 62.1 73.2
+accept Eluvi'ana | Zephras Isle 66.0 74.3 | Ealaane Nimbuswalker
 accept Fillion's Mission | Zephras Isle 66.2 79.9 | Fillion Flamebreeze
-turnin Eluvi'ana | Zephras Isle 66.0 74.3 ?
-do Crab Season | Zephras Isle 47.8 48.5 ?
-do Blood Tithe | Zephras Isle 47.8 48.5 ?
-do Bugged | Zephras Isle 47.8 48.5 ?
-do The Supreme Magister | Zephras Isle 47.8 48.5 ?
-do Fillion's Mission | Zephras Isle 47.8 48.5 ?
-turnin Aetheen of the Gales | Zephras Isle 42.0 23.5 ?
-accept Foul Matriarch | Zephras Isle 42.8 23.7 | Aetheen of the Gales
-accept Aggressive Encroachment | Zephras Isle 42.4 25.2 | Valreaa Valewind
-turnin Return to Rorian | Zephras Isle 47.2 22.0 ?
-accept Taming the Beast | Zephras Isle 45.3 44.2 | Elayaa Easewind
-do Foul Matriarch | Zephras Isle 47.8 48.5 ?
-do Aggressive Encroachment | Zephras Isle 47.8 48.5 ?
-turnin Crab Season | Zephras Isle 60.6 72.7 ?
+do Crab Season | Zephras Isle 53.6 59.2
+turnin Blood Tithe | Zephras Isle 46.7 81.9 | Aamelia Windfield
+accept Flutterfly Dust | Zephras Isle 46.7 81.9 | Aamelia Windfield
+accept Make Yourself Useful | Zephras Isle 46.7 81.9 | Aamelia Windfield
+accept Ornery Ornery Galestriders | Zephras Isle 46.7 81.9 | Aamelia Windfield
+do Make Yourself Useful | Zephras Isle 46.3 78.0
+accept What Is My Purpose? | Zephras Isle 48.9 78.2 | Malfunctioning Cyclone Construct
+do Ornery Ornery Galestriders | Zephras Isle 50.0 77.7
+do Flutterfly Dust | Zephras Isle 50.4 78.1
+turnin Make Yourself Useful | Zephras Isle 46.7 81.9 | Aamelia Windfield
+turnin What Is My Purpose? | Zephras Isle 46.7 81.9 | Aamelia Windfield
+turnin Ornery Ornery Galestriders | Zephras Isle 46.7 81.9 | Aamelia Windfield
+turnin Flutterfly Dust | Zephras Isle 46.7 81.9 | Aamelia Windfield
+accept The Hills Have Eyes | Zephras Isle 46.7 81.9 | Aamelia Windfield
+do The Hills Have Eyes | Zephras Isle 43.5 75.0
+turnin The Hills Have Eyes | Zephras Isle 46.7 81.9 | Aamelia Windfield
+accept Standing Our Ground | Zephras Isle 46.7 81.9 | Aamelia Windfield
+do Standing Our Ground | Zephras Isle 46.7 81.9
+turnin Standing Our Ground | Zephras Isle 46.7 81.9 | Aamelia Windfield
+accept Deliver the News | Zephras Isle 46.7 81.9 | Aamelia Windfield
+turnin Deliver the News | Zephras Isle 46.7 81.9 ?
+turnin A Little Beauty | Zephras Isle 44.9 44.2 | Taleen Shimmerthread
+turnin Hippogryph Harassment | Zephras Isle 44.5 45.0 | Teeri Wellwind
+turnin WANTED: Vulgara the Insatiable | Zephras Isle 45.2 45.2 | Danarii Bellowveil
+turnin The Problem With Prideclaws | Zephras Isle 44.5 44.5 | Indari Sunseam
+turnin Restocking the Larders | Zephras Isle 43.9 43.8 | Zerril Softbreeze
+turnin Camping 101: Cooking | Zephras Isle 43.9 43.8 | Zerril Softbreeze
+turnin A Magical Affront | Zephras Isle 45.0 46.3 ?
+turnin Pilfered Windstones | Zephras Isle 44.5 45.0 | Teeri Wellwind
+turnin The Next Step | Zephras Isle 45.6 45.5 | Constable Aonda
+turnin Havoc in the Highlands | Zephras Isle 45.7 45.5 | Constable Aonda
+turnin Stolen Supplies | Zephras Isle 45.2 45.2 | Danarii Bellowveil
+turnin A Last Request | Zephras Isle 45.7 45.5 | Constable Aonda
+accept Deliver the Signet | Zephras Isle 45.7 45.5 | Constable Aonda
+accept To Valanaar | Zephras Isle 45.7 45.5 | Constable Aonda
+accept Taming the Beast | Zephras Isle 59.6 72.6 | Elayaa Easewind
 accept The Skybreaker Bulwark | Zephras Isle 59.9 72.9 | Seena Skybreaker
 accept Training the Beast | Zephras Isle 59.6 72.6 | Quel'ana Quickgale
 accept The Great Ursera Spirit | Zephras Isle 64.0 75.1 | Lotheluum Starbreeze
-turnin Fillion's Mission | Zephras Isle 66.2 79.9 ?
-accept Speak with Belann | Zephras Isle 65.9 80.6 | Anathamaas Aetherwind
-turnin Bugged | Zephras Isle 66.1 76.6 ?
-turnin The Supreme Magister | Zephras Isle 66.1 76.6 ?
-accept The Missing Scholar | Zephras Isle 66.3 79.8 | Dondallion Whisperwind
-turnin Blood Tithe | Zephras Isle 62.1 73.3 ?
-accept What Is My Purpose? | Zephras Isle 48.9 78.2 | Malfunctioning Cyclone Construct
-accept Flutterfly Dust | Zephras Isle 46.7 82.0 | Aamelia Windfield
-accept Make Yourself Useful | Zephras Isle 46.7 82.0 | Aamelia Windfield
-accept Ornery Ornery Galestriders | Zephras Isle 46.7 82.0 | Aamelia Windfield
-do The Skybreaker Bulwark | Zephras Isle 47.8 48.5 ?
-do The Great Ursera Spirit | Zephras Isle 47.8 48.5 ?
-do Speak with Belann | Zephras Isle 47.8 48.5 ?
-do The Missing Scholar | Zephras Isle 47.8 48.5 ?
-do What Is My Purpose? | Zephras Isle 47.8 48.5 ?
-do Flutterfly Dust | Zephras Isle 47.8 48.5 ?
-do Make Yourself Useful | Zephras Isle 47.8 48.5 ?
-do Ornery Ornery Galestriders | Zephras Isle 47.8 48.5 ?
-turnin Aggressive Encroachment | Zephras Isle 42.4 25.2 ?
-turnin Foul Matriarch | Zephras Isle 42.8 23.7 ?
-accept The Next Step | Zephras Isle 42.8 23.7 | Aetheen of the Gales
-accept The Adventurer | Zephras Isle 42.8 23.7 | Aetheen of the Gales
-do The Next Step | Zephras Isle 47.8 48.5 ?
-do The Adventurer | Zephras Isle 47.8 48.5 ?
-turnin The Next Step | Zephras Isle 42.8 23.7 ?
-turnin The Adventurer | Zephras Isle 42.8 23.7 ?
-turnin The Skybreaker Bulwark | Zephras Isle 59.9 72.9 ?
-turnin The Great Ursera Spirit | Zephras Isle 64.0 75.1 ?
-accept Strength and Mercy | Zephras Isle 69.8 61.7 | Urs'endris
-turnin Speak with Belann | Zephras Isle 65.9 80.6 ?
-turnin The Missing Scholar | Zephras Isle 66.3 79.8 ?
+accept Speak with Belann | Zephras Isle 62.9 77.4 | Anathamaas Aetherwind
+turnin Speak with Belann | Zephras Isle 62.9 77.4 | Belann Windwood
 accept Boughs in the Wind | Zephras Isle 62.9 77.4 | Belann Windwood
-accept The Missing Scholar | Zephras Isle 53.3 72.1 | Bloodstained Satchel
-turnin What Is My Purpose? | Zephras Isle 48.9 78.2 ?
-turnin Flutterfly Dust | Zephras Isle 46.7 82.0 ?
-turnin Make Yourself Useful | Zephras Isle 46.7 82.0 ?
-turnin Ornery Ornery Galestriders | Zephras Isle 46.7 82.0 ?
-accept The Hills Have Eyes | Zephras Isle 46.7 82.0 | Aamelia Windfield
-do Strength and Mercy | Zephras Isle 47.8 48.5 ?
-do Boughs in the Wind | Zephras Isle 47.8 48.5 ?
-do The Missing Scholar | Zephras Isle 47.8 48.5 ?
-do The Hills Have Eyes | Zephras Isle 47.8 48.5 ?
-turnin The Missing Scholar | Zephras Isle 53.3 72.1 ?
+turnin Deliver the Signet | Zephras Isle 66.2 76.5 | Talaanis Shadowsong
+turnin To Valanaar | Zephras Isle 66.1 76.7 | Valennia Stormfist
+accept Bugged | Zephras Isle 66.1 76.7 | Valennia Stormfist
+accept The Supreme Magister | Zephras Isle 66.1 76.7 | Valennia Stormfist
+turnin The Supreme Magister | Zephras Isle 66.6 79.9 | Elaadrin Evengale
+accept The Missing Scholar | Zephras Isle 66.3 79.8 | Dondallion Whisperwind
+do Bugged | Zephras Isle 62.2 75.1
+turnin Bugged | Zephras Isle 66.1 76.7 | Valennia Stormfist
+do Taming the Beast | Zephras Isle 53.8 72.2
+do Boughs in the Wind | Zephras Isle 48.6 67.8
+do The Skybreaker Bulwark | Zephras Isle 56.6 50.4
+turnin The Great Ursera Spirit | Zephras Isle 69.8 61.7 | Urs'endris
+accept Strength and Mercy | Zephras Isle 69.8 61.7 | Urs'endris
+do Strength and Mercy | Zephras Isle 54.3 65.8
+turnin Crab Season | Zephras Isle 60.6 72.7 | Nyalah Brightfire
+turnin Taming the Beast | Zephras Isle 59.6 72.6 | Quel'ana Quickgale
+turnin The Skybreaker Bulwark | Zephras Isle 59.9 72.9 | Seena Skybreaker
 turnin Boughs in the Wind | Zephras Isle 62.9 77.4 ?
-turnin The Hills Have Eyes | Zephras Isle 46.7 82.0 ?
-accept Standing Our Ground | Zephras Isle 46.7 82.0 | Aamelia Windfield
-do Standing Our Ground | Zephras Isle 47.8 48.5 ?
 turnin Strength and Mercy | Zephras Isle 69.8 61.7 ?
-turnin Standing Our Ground | Zephras Isle 46.7 82.0 ?
-accept Deliver the News | Zephras Isle 46.7 82.0 | Aamelia Windfield
-do Deliver the News | Zephras Isle 47.8 48.5 ?
-turnin Deliver the News | Zephras Isle 46.7 82.0 ?
+do Eluvi'ana | Zephras Isle 66.0 74.3 ?
+turnin Eluvi'ana | Zephras Isle 66.0 74.3 ?
+turnin Fillion's Mission | Zephras Isle 66.6 79.9 | Elaadrin Evengale
+do The Missing Scholar | Zephras Isle 66.3 79.8 ?
+turnin The Missing Scholar | Zephras Isle 66.3 79.8 ?
+accept The Missing Scholar | Zephras Isle 53.3 72.1 | Bloodstained Satchel
+do The Missing Scholar | Zephras Isle 50.7 65.4
+turnin The Missing Scholar | Zephras Isle 52.1 69.4 | Fillion Flamebreeze
+turnin The Adventurer | Zephras Isle 41.7 44.8 | Raan Wildwind
+turnin Camping 101: Alchemy | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Blacksmithing | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Enchanting | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: First Aid | Zephras Isle 41.7 44.8 ?
+do Camping 101: Fishing | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Fishing | Zephras Isle 41.7 44.8 ?
+do Camping 101: Herbalism | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Herbalism | Zephras Isle 41.7 44.8 ?
+do Camping 101: Leatherworking | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Leatherworking | Zephras Isle 41.7 44.8 ?
+do Camping 101: Mining | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Mining | Zephras Isle 41.7 44.8 ?
+do Camping 101: Skinning | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Skinning | Zephras Isle 41.7 44.8 ?
+do Camping 101: Tailoring | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Tailoring | Zephras Isle 41.7 44.8 ?
+turnin At Home in the Shadows | Zephras Isle 43.7 24.4 | Akeri Duskblade
+turnin Aggressive Encroachment | Zephras Isle 42.4 25.1 | Valreaa Valewind
+turnin The Anchors of Zephras | Zephras Isle 43.8 24.1 ?
+turnin Harvesting Windstones | Zephras Isle 43.3 24.0 ?
+turnin A Student of Nature | Zephras Isle 41.7 23.4 | Xyton Silverwind
+turnin Falling With Style | Zephras Isle 42.1 23.5 | Rorian the Dayseeker
+turnin Return to Rorian | Zephras Isle 42.1 23.5 | Rorian the Dayseeker
+do The Warrior's Path | Zephras Isle 42.0 23.5 ?
+turnin The Warrior's Path | Zephras Isle 42.0 23.5 ?
+do The Way of the Hunter | Zephras Isle 42.0 23.5 ?
+turnin Reading the Leylines | Zephras Isle 43.3 24.8 ?
+turnin The Cirrusfly Queen | Zephras Isle 43.4 24.8 ?
+turnin The Way of the Hunter | Zephras Isle 42.5 23.8 | Tai'ree Farsight
+do A Student of the Arcane | Zephras Isle 42.1 23.5 ?
+turnin A Student of the Arcane | Zephras Isle 41.6 23.6 | Dorii Brightwhisper
+do The Ancient Hilt | Zephras Isle 58.2 24.0 ?
+turnin The Ancient Hilt | Zephras Isle 58.2 24.0 ?
 # Turned in outside Zephras Isle: on your way out of the zone.
-turnin Taming the Beast | Mulgore 46.9 59.6 | Yaw Sharpmane
 turnin Training the Beast | Orgrimmar 66.0 18.5 | Ormak Grimshot
 ]==] },
 { name = "Zephras Isle 2-10 quests (Horde)", faction = "H", text = [==[
 # Zone guide for Zephras Isle (Horde): pick up quests, do them, turn them in.
 # '?' = about here: the arrow follows the game's quest marker for that step.
 # Giver data: community guides (wowforeveraddon.com, bindonforever.com). Unverified.
-accept Coming of Age | Zephras Isle 42.8 23.4 | Ailee Farheart
+accept Coming of Age | Zephras Isle 42.8 23.3 | Ailee Farheart
+turnin Coming of Age | Zephras Isle 42.1 23.5 | Rorian the Dayseeker
+accept Harmony in Balance | Zephras Isle 42.1 23.5 | Rorian the Dayseeker
+accept Infestation Investigation | Zephras Isle 43.4 24.7 | Elatrell Featherlight
+do Harmony in Balance | Zephras Isle 44.6 25.4
+do Infestation Investigation | Zephras Isle 46.0 25.6
 accept The Ancient Hilt | Zephras Isle 58.2 24.0 | Ancient Hilt
-do Coming of Age | Zephras Isle 47.6 47.9 ?
-do The Ancient Hilt | Zephras Isle 47.6 47.9 ?
-accept Eluvi'ana | Zephras Isle 66.0 74.3 | Ealaane Nimbuswalker
-do Eluvi'ana | Zephras Isle 47.6 47.9 ?
-turnin Coming of Age | Zephras Isle 42.8 23.4 ?
-accept Harmony in Balance | Zephras Isle 42.0 23.5 | Rorian the Dayseeker
-accept Infestation Investigation | Zephras Isle 43.4 24.8 | Elatrell Featherlight
-turnin The Ancient Hilt | Zephras Isle 58.2 24.0 ?
-do Harmony in Balance | Zephras Isle 47.6 47.9 ?
-do Infestation Investigation | Zephras Isle 47.6 47.9 ?
-turnin Infestation Investigation | Zephras Isle 43.4 24.8 ?
-accept Falling With Style | Zephras Isle 43.7 24.1 | Myriaal Mistwake
-accept The Anchors of Zephras | Zephras Isle 43.8 24.1 | Halaan Hawk-Eye
-accept The Cirrusfly Queen | Zephras Isle 43.4 24.8 | Elatrell Featherlight
-accept The Gift of Skysight | Zephras Isle 42.6 24.4 | Ventaari Brightwish
-turnin Harmony in Balance | Zephras Isle 42.0 23.5 ?
-accept A Student of Nature | Zephras Isle 42.0 23.5 | Rorian the Dayseeker
+turnin Infestation Investigation | Zephras Isle 43.4 24.8 | Elatrell Featherlight
+turnin Harmony in Balance | Zephras Isle 42.1 23.5 ?
+accept A Student of Nature | Zephras Isle 42.1 23.5 | Rorian the Dayseeker
 accept At Home in the Shadows | Zephras Isle 42.0 23.5 | Rorian the Dayseeker
 accept Embracing the Elements | Zephras Isle 42.0 23.5 | Rorian the Dayseeker
 accept The Warrior's Path | Zephras Isle 42.0 23.5 | Rorian the Dayseeker
 accept The Way of the Hunter | Zephras Isle 42.0 23.5 | Rorian the Dayseeker
-accept Elemental Unrest | Zephras Isle 42.0 23.5 | Rorian the Dayseeker
-accept Harvesting Windstones | Zephras Isle 43.4 24.0 | Dalia the Collector
-accept Agitators | Zephras Isle 47.2 22.0 | Yala Windwatcher
-accept Al'Aketh Thugs | Zephras Isle 38.3 30.2 | Hanaa Nightwind
+accept Elemental Unrest | Zephras Isle 42.1 23.5 | Rorian the Dayseeker
+accept Harvesting Windstones | Zephras Isle 43.3 24.0 | Dalia the Collector
+accept The Gift of Skysight | Zephras Isle 42.6 24.4 | Ventaari Brightwish
+accept Falling With Style | Zephras Isle 43.7 24.1 | Myriaal Mistwake
+accept The Anchors of Zephras | Zephras Isle 43.8 24.1 | Halaan Hawk-Eye
+accept The Cirrusfly Queen | Zephras Isle 43.4 24.8 | Elatrell Featherlight
+do Harvesting Windstones | Zephras Isle 44.6 23.0
+do The Anchors of Zephras | Zephras Isle 43.8 24.1
+do Falling With Style | Zephras Isle 42.1 23.5
+accept Agitators | Zephras Isle 47.3 22.0 | Yala Windwatcher
+do Agitators | Zephras Isle 46.7 20.4
+do The Gift of Skysight | Zephras Isle 48.4 20.4
+do The Cirrusfly Queen | Zephras Isle 48.0 28.5
+accept Al'Aketh Thugs | Zephras Isle 38.4 30.2 | Hanaa Nightwind
+do Al'Aketh Thugs | Zephras Isle 36.0 33.5
 accept Camping 101: Alchemy | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: Blacksmithing | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: Enchanting | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: First Aid | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: Fishing | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: Herbalism | Zephras Isle 41.7 44.8 | Raan Wildwind
-do Falling With Style | Zephras Isle 47.6 47.9 ?
-do The Anchors of Zephras | Zephras Isle 47.6 47.9 ?
-do The Cirrusfly Queen | Zephras Isle 47.6 47.9 ?
-do The Gift of Skysight | Zephras Isle 47.6 47.9 ?
-do A Student of Nature | Zephras Isle 47.6 47.9 ?
-do At Home in the Shadows | Zephras Isle 47.6 47.9 ?
-do Embracing the Elements | Zephras Isle 47.6 47.9 ?
-do The Warrior's Path | Zephras Isle 47.6 47.9 ?
-do The Way of the Hunter | Zephras Isle 47.6 47.9 ?
-do Elemental Unrest | Zephras Isle 47.6 47.9 ?
-do Harvesting Windstones | Zephras Isle 47.6 47.9 ?
-do Agitators | Zephras Isle 47.6 47.9 ?
-do Al'Aketh Thugs | Zephras Isle 47.6 47.9 ?
-do Camping 101: Alchemy | Zephras Isle 47.6 47.9 ?
-do Camping 101: Blacksmithing | Zephras Isle 47.6 47.9 ?
-do Camping 101: Enchanting | Zephras Isle 47.6 47.9 ?
-do Camping 101: First Aid | Zephras Isle 47.6 47.9 ?
-do Camping 101: Fishing | Zephras Isle 47.6 47.9 ?
-do Camping 101: Herbalism | Zephras Isle 47.6 47.9 ?
-turnin Camping 101: Alchemy | Zephras Isle 41.7 44.8 ?
-turnin Camping 101: Blacksmithing | Zephras Isle 41.7 44.8 ?
-turnin Camping 101: Enchanting | Zephras Isle 41.7 44.8 ?
-turnin Camping 101: First Aid | Zephras Isle 41.7 44.8 ?
-turnin Camping 101: Fishing | Zephras Isle 41.7 44.8 ?
-turnin Camping 101: Herbalism | Zephras Isle 41.7 44.8 ?
 accept Camping 101: Leatherworking | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: Mining | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: Skinning | Zephras Isle 41.7 44.8 | Raan Wildwind
 accept Camping 101: Tailoring | Zephras Isle 41.7 44.8 | Raan Wildwind
-do Camping 101: Leatherworking | Zephras Isle 47.6 47.9 ?
-do Camping 101: Mining | Zephras Isle 47.6 47.9 ?
-do Camping 101: Skinning | Zephras Isle 47.6 47.9 ?
-do Camping 101: Tailoring | Zephras Isle 47.6 47.9 ?
-turnin Camping 101: Leatherworking | Zephras Isle 41.7 44.8 ?
-turnin Camping 101: Mining | Zephras Isle 41.7 44.8 ?
-turnin Camping 101: Skinning | Zephras Isle 41.7 44.8 ?
-turnin Camping 101: Tailoring | Zephras Isle 41.7 44.8 ?
-accept Camping 101: Engineering | Zephras Isle 54.0 38.9 | Strange Hermit
-accept Call of Earth | Zephras Isle 49.7 23.8 | Minor Manifestation of Earth
-turnin Agitators | Zephras Isle 47.2 22.0 ?
-accept Return to Rorian | Zephras Isle 47.2 22.0 | Yala Windwatcher
-turnin Falling With Style | Zephras Isle 43.7 24.1 ?
-turnin The Anchors of Zephras | Zephras Isle 43.8 24.1 ?
-turnin The Cirrusfly Queen | Zephras Isle 43.4 24.8 ?
-turnin The Gift of Skysight | Zephras Isle 42.6 24.4 ?
-turnin Harvesting Windstones | Zephras Isle 43.4 24.0 ?
-turnin A Student of Nature | Zephras Isle 42.0 23.5 ?
-turnin At Home in the Shadows | Zephras Isle 42.0 23.5 ?
-turnin Embracing the Elements | Zephras Isle 42.0 23.5 ?
-turnin The Warrior's Path | Zephras Isle 42.0 23.5 ?
-turnin The Way of the Hunter | Zephras Isle 42.0 23.5 ?
-turnin Elemental Unrest | Zephras Isle 42.0 23.5 ?
-accept Aetheen of the Gales | Zephras Isle 42.0 23.5 | Rorian the Dayseeker
-turnin Al'Aketh Thugs | Zephras Isle 38.3 30.2 ?
 accept The Great Outdoors | Zephras Isle 41.7 44.8 | Raan Wildwind
+turnin Al'Aketh Thugs | Zephras Isle 38.4 30.2 ?
+accept Call of Earth | Zephras Isle 42.8 23.6 | Windshaper Boro
+do Call of Earth | Zephras Isle 46.6 19.6
+turnin Elemental Unrest | Zephras Isle 47.3 22.0 | Yala Windwatcher
+turnin Agitators | Zephras Isle 47.2 21.8 | Yala Windwatcher
+accept Return to Rorian | Zephras Isle 47.2 21.8 | Yala Windwatcher
+turnin Call of Earth | Zephras Isle 42.8 23.6 | Windshaper Boro
+accept Call of Earth | Zephras Isle 49.7 23.8 | Minor Manifestation of Earth
+accept Camping 101: Engineering | Zephras Isle 54.0 38.9 | Strange Hermit
+do A Student of Nature | Zephras Isle 42.1 23.5 ?
+do At Home in the Shadows | Zephras Isle 42.0 23.5 ?
+accept Aetheen of the Gales | Zephras Isle 42.1 23.5 | Rorian the Dayseeker
+turnin Aetheen of the Gales | Zephras Isle 42.7 23.6 | Aetheen of the Gales
+accept Foul Matriarch | Zephras Isle 42.7 23.6 | Aetheen of the Gales
+accept Aggressive Encroachment | Zephras Isle 42.4 25.1 | Valreaa Valewind
+do Aggressive Encroachment | Zephras Isle 40.6 26.8
+do Foul Matriarch | Zephras Isle 35.5 25.5
+turnin Foul Matriarch | Zephras Isle 42.8 23.6 | Aetheen of the Gales
+accept The Next Step | Zephras Isle 42.8 23.6 | Aetheen of the Gales
+accept The Adventurer | Zephras Isle 42.8 23.6 | Aetheen of the Gales
 accept The Windshapers | Zephras Isle 43.5 44.8 | Illaya Amberwind
-accept Welcome to Shen'dar Village | Zephras Isle 45.7 45.5 | Constable Aonda
-do Camping 101: Engineering | Zephras Isle 47.6 47.9 ?
-do Return to Rorian | Zephras Isle 47.6 47.9 ?
-do Aetheen of the Gales | Zephras Isle 47.6 47.9 ?
-do The Great Outdoors | Zephras Isle 47.6 47.9 ?
-do The Windshapers | Zephras Isle 47.6 47.9 ?
-do Welcome to Shen'dar Village | Zephras Isle 47.6 47.9 ?
-turnin Welcome to Shen'dar Village | Zephras Isle 45.7 45.5 ?
-accept The Problem With Prideclaws | Zephras Isle 44.7 44.5 | Indari Sunseam
-accept A Little Beauty | Zephras Isle 44.9 44.3 | Taleen Shimmerthread
+do The Windshapers | Zephras Isle 43.5 44.8
+turnin The Windshapers | Zephras Isle 43.5 44.8 | Illaya Amberwind
+accept Meddlesome Mages | Zephras Isle 43.5 44.8 | Illaya Amberwind
+do The Great Outdoors | Zephras Isle 41.7 44.8
+turnin The Great Outdoors | Zephras Isle 41.7 44.8 | Raan Wildwind
+accept Camping 101: Cooking | Zephras Isle 41.7 44.8 | Raan Wildwind
+accept Welcome to Shen'dar Village | Zephras Isle 45.6 45.5 | Constable Aonda
+do Welcome to Shen'dar Village | Zephras Isle 43.5 44.8
+do Meddlesome Mages | Zephras Isle 45.8 39.3
+turnin Welcome to Shen'dar Village | Zephras Isle 45.7 45.5 | Constable Aonda
 accept Hippogryph Harassment | Zephras Isle 44.5 45.0 | Teeri Wellwind
 accept Pilfered Windstones | Zephras Isle 44.5 45.0 | Teeri Wellwind
 accept The Criminal Element | Zephras Isle 45.7 45.5 | Constable Aonda
-turnin The Windshapers | Zephras Isle 43.5 44.8 ?
-accept Meddlesome Mages | Zephras Isle 43.5 44.8 | Illaya Amberwind
-accept WANTED: Vulgara the Insatiable | Zephras Isle 43.4 45.8 | Bounty notice
 accept Restocking the Larders | Zephras Isle 43.9 43.8 | Zerril Softbreeze
-do The Problem With Prideclaws | Zephras Isle 47.6 47.9 ?
-do A Little Beauty | Zephras Isle 47.6 47.9 ?
-do Hippogryph Harassment | Zephras Isle 47.6 47.9 ?
-do Pilfered Windstones | Zephras Isle 47.6 47.9 ?
-do The Criminal Element | Zephras Isle 47.6 47.9 ?
-do Meddlesome Mages | Zephras Isle 47.6 47.9 ?
-do WANTED: Vulgara the Insatiable | Zephras Isle 47.6 47.9 ?
-do Restocking the Larders | Zephras Isle 47.6 47.9 ?
-turnin The Problem With Prideclaws | Zephras Isle 44.7 44.5 ?
-turnin A Little Beauty | Zephras Isle 44.9 44.3 ?
-turnin Hippogryph Harassment | Zephras Isle 44.5 45.0 ?
-turnin Pilfered Windstones | Zephras Isle 44.5 45.0 ?
-turnin The Criminal Element | Zephras Isle 45.7 45.5 ?
+accept The Problem With Prideclaws | Zephras Isle 44.5 44.5 | Indari Sunseam
+accept A Little Beauty | Zephras Isle 44.9 44.2 | Taleen Shimmerthread
+do Restocking the Larders | Zephras Isle 47.3 52.6
+do The Problem With Prideclaws | Zephras Isle 47.1 52.7
+accept WANTED: Vulgara the Insatiable | Zephras Isle 43.4 45.8 | Bounty notice
+do WANTED: Vulgara the Insatiable | Zephras Isle 42.8 52.7
+do Hippogryph Harassment | Zephras Isle 36.7 54.6
+do A Little Beauty | Zephras Isle 35.5 54.2
+do Pilfered Windstones | Zephras Isle 48.9 36.4
+do The Criminal Element | Zephras Isle 50.7 34.2
+turnin The Criminal Element | Zephras Isle 45.7 45.5 | Constable Aonda
 accept Infiltrating the Cult | Zephras Isle 45.7 45.5 | Constable Aonda
-do Infiltrating the Cult | Zephras Isle 47.6 47.9 ?
-turnin Infiltrating the Cult | Zephras Isle 45.7 45.5 ?
+turnin Infiltrating the Cult | Zephras Isle 44.9 45.5 | Sania Silverstream
 accept Falaath Village | Zephras Isle 44.9 45.5 | Sania Silverstream
-do Falaath Village | Zephras Isle 47.6 47.9 ?
-turnin Falaath Village | Zephras Isle 44.9 45.5 ?
+turnin Falaath Village | Zephras Isle 46.9 56.2 | Missionary Jasaan
 accept Among the Faithful | Zephras Isle 46.9 56.2 | Missionary Jasaan
-do Among the Faithful | Zephras Isle 47.6 47.9 ?
-turnin Meddlesome Mages | Zephras Isle 43.5 44.8 ?
-turnin WANTED: Vulgara the Insatiable | Zephras Isle 43.4 45.8 ?
-turnin The Great Outdoors | Zephras Isle 41.7 44.8 ?
-accept Camping 101: Cooking | Zephras Isle 41.7 44.8 | Raan Wildwind
-do Camping 101: Cooking | Zephras Isle 47.6 47.9 ?
-turnin Restocking the Larders | Zephras Isle 43.9 43.8 ?
-turnin Camping 101: Cooking | Zephras Isle 41.7 44.8 ?
-turnin Among the Faithful | Zephras Isle 46.9 56.2 ?
+do Among the Faithful | Zephras Isle 48.9 53.9
+turnin Among the Faithful | Zephras Isle 45.7 45.5 | Constable Aonda
 accept Havoc in the Highlands | Zephras Isle 45.7 45.5 | Constable Aonda
 accept Stolen Supplies | Zephras Isle 45.2 45.2 | Danarii Bellowveil
 accept The Western Watch | Zephras Isle 45.7 45.5 | Constable Aonda
-do Havoc in the Highlands | Zephras Isle 47.6 47.9 ?
-do Stolen Supplies | Zephras Isle 47.6 47.9 ?
-do The Western Watch | Zephras Isle 47.6 47.9 ?
-turnin Havoc in the Highlands | Zephras Isle 45.7 45.5 ?
-turnin Stolen Supplies | Zephras Isle 45.2 45.2 ?
-turnin The Western Watch | Zephras Isle 45.7 45.5 ?
+do Havoc in the Highlands | Zephras Isle 50.4 56.9
+do Stolen Supplies | Zephras Isle 49.7 56.9
+do The Western Watch | Zephras Isle 42.3 62.0
+turnin The Western Watch | Zephras Isle 42.3 62.0 | Peacekeeper Vaaniel
 accept A Last Request | Zephras Isle 42.3 62.0 | Peacekeeper Vaaniel
-do A Last Request | Zephras Isle 47.6 47.9 ?
-turnin Camping 101: Engineering | Zephras Isle 54.0 38.9 ?
-turnin Return to Rorian | Zephras Isle 47.2 22.0 ?
-turnin Aetheen of the Gales | Zephras Isle 42.0 23.5 ?
-accept Foul Matriarch | Zephras Isle 42.8 23.7 | Aetheen of the Gales
-accept Aggressive Encroachment | Zephras Isle 42.4 25.2 | Valreaa Valewind
-do Foul Matriarch | Zephras Isle 47.6 47.9 ?
-do Aggressive Encroachment | Zephras Isle 47.6 47.9 ?
-turnin A Last Request | Zephras Isle 42.3 62.0 ?
+do A Last Request | Zephras Isle 42.4 62.1
+turnin A Little Beauty | Zephras Isle 44.9 44.2 | Taleen Shimmerthread
+turnin Hippogryph Harassment | Zephras Isle 44.5 45.0 | Teeri Wellwind
+turnin WANTED: Vulgara the Insatiable | Zephras Isle 45.2 45.2 | Danarii Bellowveil
+turnin The Next Step | Zephras Isle 45.6 45.5 | Constable Aonda
+turnin Meddlesome Mages | Zephras Isle 43.5 44.8 ?
+turnin Camping 101: Cooking | Zephras Isle 43.9 43.8 | Zerril Softbreeze
+turnin Restocking the Larders | Zephras Isle 43.9 43.8 | Zerril Softbreeze
+turnin The Problem With Prideclaws | Zephras Isle 44.5 44.5 | Indari Sunseam
+turnin Pilfered Windstones | Zephras Isle 44.5 45.0 | Teeri Wellwind
+turnin Havoc in the Highlands | Zephras Isle 45.7 45.5 | Constable Aonda
+turnin Stolen Supplies | Zephras Isle 45.2 45.2 | Danarii Bellowveil
+turnin A Last Request | Zephras Isle 45.7 45.5 | Constable Aonda
 accept To Valanaar | Zephras Isle 45.7 45.5 | Constable Aonda
 accept Deliver the Signet | Zephras Isle 45.7 45.5 | Constable Aonda
-do To Valanaar | Zephras Isle 47.6 47.9 ?
-do Deliver the Signet | Zephras Isle 47.6 47.9 ?
-turnin To Valanaar | Zephras Isle 45.7 45.5 ?
-turnin Deliver the Signet | Zephras Isle 45.7 45.5 ?
-accept Taming the Beast | Zephras Isle 45.3 44.2 | Elayaa Easewind
 accept Crab Season | Zephras Isle 60.6 72.7 | Nyalah Brightfire
-accept The Skybreaker Bulwark | Zephras Isle 59.9 72.9 | Seena Skybreaker
-accept Training the Beast | Zephras Isle 59.6 72.6 | Quel'ana Quickgale
 accept Blood Tithe | Zephras Isle 62.1 73.3 | Alvarion Windfield
-accept The Great Ursera Spirit | Zephras Isle 64.0 75.1 | Lotheluum Starbreeze
-accept Bugged | Zephras Isle 66.1 76.6 | Valennia Stormfist
-accept The Grand Skyseer | Zephras Isle 66.1 76.6 | Valennia Stormfist
+do Blood Tithe | Zephras Isle 62.1 73.2
+accept Eluvi'ana | Zephras Isle 66.0 74.3 | Ealaane Nimbuswalker
+turnin To Valanaar | Zephras Isle 66.1 76.7 | Valennia Stormfist
+turnin Deliver the Signet | Zephras Isle 66.2 76.5 | Talaanis Shadowsong
+accept Bugged | Zephras Isle 66.1 76.7 | Valennia Stormfist
+accept The Grand Skyseer | Zephras Isle 66.1 76.7 | Valennia Stormfist
+do Bugged | Zephras Isle 62.2 75.1
+turnin Bugged | Zephras Isle 66.1 76.7 | Valennia Stormfist
+turnin The Grand Skyseer | Zephras Isle 59.1 79.8 | Ayessa Dawnsinger
 accept A Firm Response | Zephras Isle 59.1 79.8 | Ayessa Dawnsinger
-accept Call of Fire | Zephras Isle 58.3 78.5 | Sessaria Skystride
-turnin Eluvi'ana | Zephras Isle 66.0 74.3 ?
-do Crab Season | Zephras Isle 47.6 47.9 ?
-do The Skybreaker Bulwark | Zephras Isle 47.6 47.9 ?
-do Blood Tithe | Zephras Isle 47.6 47.9 ?
-do The Great Ursera Spirit | Zephras Isle 47.6 47.9 ?
-do Bugged | Zephras Isle 47.6 47.9 ?
-do The Grand Skyseer | Zephras Isle 47.6 47.9 ?
-do A Firm Response | Zephras Isle 47.6 47.9 ?
-turnin Aggressive Encroachment | Zephras Isle 42.4 25.2 ?
-turnin Foul Matriarch | Zephras Isle 42.8 23.7 ?
-accept The Next Step | Zephras Isle 42.8 23.7 | Aetheen of the Gales
-accept The Adventurer | Zephras Isle 42.8 23.7 | Aetheen of the Gales
-do The Next Step | Zephras Isle 47.6 47.9 ?
-do The Adventurer | Zephras Isle 47.6 47.9 ?
-turnin The Next Step | Zephras Isle 42.8 23.7 ?
-turnin The Adventurer | Zephras Isle 42.8 23.7 ?
-turnin Crab Season | Zephras Isle 60.6 72.7 ?
-turnin The Skybreaker Bulwark | Zephras Isle 59.9 72.9 ?
-turnin Blood Tithe | Zephras Isle 62.1 73.3 ?
-turnin The Great Ursera Spirit | Zephras Isle 64.0 75.1 ?
-turnin Bugged | Zephras Isle 66.1 76.6 ?
-turnin The Grand Skyseer | Zephras Isle 66.1 76.6 ?
-turnin A Firm Response | Zephras Isle 59.1 79.8 ?
 accept The Broken Construct | Zephras Isle 59.1 79.8 | Ayessa Dawnsinger
-accept Unwelcome Spirits | Zephras Isle 58.1 78.3 | Endaria Mistgaze
-accept What Is My Purpose? | Zephras Isle 48.9 78.2 | Malfunctioning Cyclone Construct
-accept Flutterfly Dust | Zephras Isle 46.7 82.0 | Aamelia Windfield
-accept Make Yourself Useful | Zephras Isle 46.7 82.0 | Aamelia Windfield
-accept Ornery Ornery Galestriders | Zephras Isle 46.7 82.0 | Aamelia Windfield
-accept Strength and Mercy | Zephras Isle 69.8 61.7 | Urs'endris
-do The Broken Construct | Zephras Isle 47.6 47.9 ?
-do Unwelcome Spirits | Zephras Isle 47.6 47.9 ?
-do What Is My Purpose? | Zephras Isle 47.6 47.9 ?
-do Flutterfly Dust | Zephras Isle 47.6 47.9 ?
-do Make Yourself Useful | Zephras Isle 47.6 47.9 ?
-do Ornery Ornery Galestriders | Zephras Isle 47.6 47.9 ?
-do Strength and Mercy | Zephras Isle 47.6 47.9 ?
-turnin Strength and Mercy | Zephras Isle 69.8 61.7 ?
-turnin Unwelcome Spirits | Zephras Isle 58.1 78.3 ?
-turnin The Broken Construct | Zephras Isle 59.1 79.8 ?
+turnin The Broken Construct | Zephras Isle 59.1 73.0 | Riaani Nightwind
 accept The Broken Construct | Zephras Isle 59.1 73.0 | Riaani Nightwind
-turnin What Is My Purpose? | Zephras Isle 48.9 78.2 ?
-turnin Flutterfly Dust | Zephras Isle 46.7 82.0 ?
-turnin Make Yourself Useful | Zephras Isle 46.7 82.0 ?
-turnin Ornery Ornery Galestriders | Zephras Isle 46.7 82.0 ?
-accept The Hills Have Eyes | Zephras Isle 46.7 82.0 | Aamelia Windfield
-do The Broken Construct | Zephras Isle 47.6 47.9 ?
-do The Hills Have Eyes | Zephras Isle 47.6 47.9 ?
-turnin The Broken Construct | Zephras Isle 59.1 73.0 ?
-turnin The Hills Have Eyes | Zephras Isle 46.7 82.0 ?
-accept Standing Our Ground | Zephras Isle 46.7 82.0 | Aamelia Windfield
-do Standing Our Ground | Zephras Isle 47.6 47.9 ?
-turnin Standing Our Ground | Zephras Isle 46.7 82.0 ?
-accept Deliver the News | Zephras Isle 46.7 82.0 | Aamelia Windfield
-do Deliver the News | Zephras Isle 47.6 47.9 ?
-turnin Deliver the News | Zephras Isle 46.7 82.0 ?
+do The Broken Construct | Zephras Isle 59.1 73.0
+accept Unwelcome Spirits | Zephras Isle 58.1 78.3 | Endaria Mistgaze
+turnin Blood Tithe | Zephras Isle 46.7 81.9 | Aamelia Windfield
+accept Flutterfly Dust | Zephras Isle 46.7 81.9 | Aamelia Windfield
+do Flutterfly Dust | Zephras Isle 50.4 78.1
+turnin Flutterfly Dust | Zephras Isle 46.7 81.9 | Aamelia Windfield
+accept Make Yourself Useful | Zephras Isle 46.7 81.9 | Aamelia Windfield
+do Make Yourself Useful | Zephras Isle 46.3 78.0
+turnin Make Yourself Useful | Zephras Isle 46.7 81.9 | Aamelia Windfield
+accept Ornery Ornery Galestriders | Zephras Isle 46.7 81.9 | Aamelia Windfield
+do Ornery Ornery Galestriders | Zephras Isle 50.0 77.7
+turnin Ornery Ornery Galestriders | Zephras Isle 46.7 81.9 | Aamelia Windfield
+accept The Hills Have Eyes | Zephras Isle 46.7 81.9 | Aamelia Windfield
+do The Hills Have Eyes | Zephras Isle 43.5 75.0
+turnin The Hills Have Eyes | Zephras Isle 46.7 81.9 | Aamelia Windfield
+accept Standing Our Ground | Zephras Isle 46.7 81.9 | Aamelia Windfield
+do Standing Our Ground | Zephras Isle 46.7 81.9
+turnin Standing Our Ground | Zephras Isle 46.7 81.9 | Aamelia Windfield
+accept Deliver the News | Zephras Isle 46.7 81.9 | Aamelia Windfield
+turnin Deliver the News | Zephras Isle 46.7 81.9 ?
+accept What Is My Purpose? | Zephras Isle 48.9 78.2 | Malfunctioning Cyclone Construct
+turnin What Is My Purpose? | Zephras Isle 46.7 81.9 | Aamelia Windfield
 accept Call of Fire | Zephras Isle 51.2 86.2 | Olariaan Swiftburn
-accept Call of Earth | Zephras Isle 42.8 23.6 | Windshaper Boro
-do Call of Earth | Durotar 43.0 52.1
+do Call of Fire | Zephras Isle 51.3 85.9
+do Crab Season | Zephras Isle 53.6 59.2
+do A Firm Response | Zephras Isle 59.9 57.1
+accept Taming the Beast | Zephras Isle 59.6 72.6 | Elayaa Easewind
+do Taming the Beast | Zephras Isle 53.8 72.2
+accept The Skybreaker Bulwark | Zephras Isle 59.9 72.9 | Seena Skybreaker
+turnin A Firm Response | Zephras Isle 59.1 79.8 | Ayessa Dawnsinger
+accept The Great Ursera Spirit | Zephras Isle 64.0 75.1 | Lotheluum Starbreeze
+turnin The Great Ursera Spirit | Zephras Isle 69.8 61.7 | Urs'endris
+accept Strength and Mercy | Zephras Isle 69.8 61.7 | Urs'endris
+do Strength and Mercy | Zephras Isle 54.3 65.8
+do The Skybreaker Bulwark | Zephras Isle 56.6 50.4
+turnin Strength and Mercy | Zephras Isle 69.8 61.7 ?
+turnin Taming the Beast | Zephras Isle 59.6 72.6 | Quel'ana Quickgale
+turnin Crab Season | Zephras Isle 60.6 72.7 | Nyalah Brightfire
+turnin The Broken Construct | Zephras Isle 59.1 73.0 | Riaani Nightwind
+turnin The Skybreaker Bulwark | Zephras Isle 59.9 72.9 | Seena Skybreaker
+accept Training the Beast | Zephras Isle 59.6 72.6 | Quel'ana Quickgale
+do Eluvi'ana | Zephras Isle 66.0 74.3 ?
+turnin Eluvi'ana | Zephras Isle 66.0 74.3 ?
+do Unwelcome Spirits | Zephras Isle 57.7 30.8
+do The Ancient Hilt | Zephras Isle 58.2 24.0 ?
+turnin The Ancient Hilt | Zephras Isle 58.2 24.0 ?
+do Camping 101: Engineering | Zephras Isle 54.0 38.9 ?
+turnin Camping 101: Engineering | Zephras Isle 54.0 38.9 ?
+turnin The Adventurer | Zephras Isle 41.7 44.8 | Raan Wildwind
+do Camping 101: Alchemy | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Alchemy | Zephras Isle 41.7 44.8 ?
+do Camping 101: Blacksmithing | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Blacksmithing | Zephras Isle 41.7 44.8 ?
+do Camping 101: Enchanting | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Enchanting | Zephras Isle 41.7 44.8 ?
+do Camping 101: First Aid | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: First Aid | Zephras Isle 41.7 44.8 ?
+do Camping 101: Fishing | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Fishing | Zephras Isle 41.7 44.8 ?
+do Camping 101: Herbalism | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Herbalism | Zephras Isle 41.7 44.8 ?
+do Camping 101: Leatherworking | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Leatherworking | Zephras Isle 41.7 44.8 ?
+do Camping 101: Mining | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Mining | Zephras Isle 41.7 44.8 ?
+do Camping 101: Skinning | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Skinning | Zephras Isle 41.7 44.8 ?
+do Camping 101: Tailoring | Zephras Isle 41.7 44.8 ?
+turnin Camping 101: Tailoring | Zephras Isle 41.7 44.8 ?
+turnin A Student of Nature | Zephras Isle 41.7 23.4 | Xyton Silverwind
+turnin Aggressive Encroachment | Zephras Isle 42.4 25.1 | Valreaa Valewind
+turnin The Anchors of Zephras | Zephras Isle 43.8 24.1 ?
+turnin At Home in the Shadows | Zephras Isle 43.7 24.4 | Akeri Duskblade
+turnin Call of Earth | Zephras Isle 42.8 23.6 | Windshaper Boro
+turnin Harvesting Windstones | Zephras Isle 43.3 24.0 ?
+turnin Falling With Style | Zephras Isle 42.1 23.5 | Rorian the Dayseeker
+turnin The Gift of Skysight | Zephras Isle 42.6 24.4 | Ventaari Brightwish
+turnin Return to Rorian | Zephras Isle 42.1 23.5 | Rorian the Dayseeker
+do Embracing the Elements | Zephras Isle 42.0 23.5 ?
+turnin The Cirrusfly Queen | Zephras Isle 43.4 24.8 ?
+turnin Embracing the Elements | Zephras Isle 42.8 23.6 | Windshaper Boro
+do The Warrior's Path | Zephras Isle 42.0 23.5 ?
+turnin The Warrior's Path | Zephras Isle 42.0 23.5 ?
+do The Way of the Hunter | Zephras Isle 42.0 23.5 ?
+turnin The Way of the Hunter | Zephras Isle 42.5 23.8 | Tai'ree Farsight
+turnin Unwelcome Spirits | Zephras Isle 58.1 78.3 | Endaria Mistgaze
+accept Call of Fire | Zephras Isle 58.3 78.5 | Sessaria Skystride
+turnin Call of Fire | Zephras Isle 51.2 86.2 | Olariaan Swiftburn
 # Turned in outside Zephras Isle: on your way out of the zone.
-turnin Call of Earth | Durotar 42.4 69.2 | Canaga Earthcaller
-turnin Call of Earth | Durotar 42.4 69.2 | Canaga Earthcaller
-turnin Taming the Beast | Mulgore 46.9 59.6 | Yaw Sharpmane
+turnin Call of Fire | The Barrens 56.0 19.9 | Kranal Fiss
 turnin Training the Beast | Orgrimmar 66.0 18.5 | Ormak Grimshot
-turnin Call of Fire | The Barrens 56.0 19.9 | Kranal Fiss
-turnin Call of Fire | The Barrens 56.0 19.9 | Kranal Fiss
 ]==] },
 { name = "Riverglades 37-45 quests (Alliance)", faction = "A", text = [==[
 # Zone guide for Riverglades (Alliance): pick up quests, do them, turn them in.
@@ -481,307 +451,274 @@ turnin Call of Fire | The Barrens 56.0 19.9 | Kranal Fiss
 # Giver data: community guides (wowforeveraddon.com, bindonforever.com). Unverified.
 accept Eyes for the Watchman | Riverglades 43.4 82.4 | Eleanor Holmsby
 accept Hats Off | Riverglades 43.3 82.7 | Robbie Holmsby
+do Hats Off | Riverglades 49.3 78.7
+accept Freshwater Fiends | Riverglades 54.9 73.0 | Benjy Wheeler
+do Freshwater Fiends | Riverglades 50.2 78.3
+accept If a Tree Falls, and No One Hears... | Riverglades 46.1 71.0 | Curly
 accept Gnoll Infestation | Riverglades 39.6 74.7 | Cedric Dalton
 accept Snargl's Snout | Riverglades 39.6 74.7 | Cedric Dalton
-accept If a Tree Falls, and No One Hears... | Riverglades 46.1 71.0 | Curly
-accept Freshwater Fiends | Riverglades 54.9 73.0 | Benjy Wheeler
+accept Stolen Saws | Riverglades 41.2 62.9 | Halligan Turner
+accept Unsavory Plant Food | Riverglades 41.2 62.9 | Halligan Turner
+do Unsavory Plant Food | Riverglades 49.5 69.3
 accept A Fur Trade | Riverglades 59.5 64.0 | Watcher Cornelius
 accept Hunting the Hunters | Riverglades 59.5 64.0 | Watcher Cornelius
 accept A Feast for Buzzards | Riverglades 61.6 58.8 | Picked Carcass
-do Eyes for the Watchman | Riverglades 59.9 64.5 ?
-do Hats Off | Riverglades 59.9 64.5 ?
-do Gnoll Infestation | Riverglades 59.9 64.5 ?
-do Snargl's Snout | Riverglades 59.9 64.5 ?
-do If a Tree Falls, and No One Hears... | Riverglades 59.9 64.5 ?
-do Freshwater Fiends | Riverglades 59.9 64.5 ?
-do A Fur Trade | Riverglades 59.9 64.5 ?
-do Hunting the Hunters | Riverglades 59.9 64.5 ?
-do A Feast for Buzzards | Riverglades 59.9 64.5 ?
-turnin A Fur Trade | Riverglades 59.5 64.0 ?
-turnin Hunting the Hunters | Riverglades 59.5 64.0 ?
-accept A Few Furs for Friz | Riverglades 59.5 64.0 | Watcher Cornelius
-accept Preventative Measures | Riverglades 59.5 64.0 | Watcher Cornelius
-accept Rog'mar Supplies | Riverglades 59.5 64.0 | Watcher Cornelius
-do A Few Furs for Friz | Riverglades 59.9 64.5 ?
-do Preventative Measures | Riverglades 59.9 64.5 ?
-do Rog'mar Supplies | Riverglades 59.9 64.5 ?
-turnin A Few Furs for Friz | Riverglades 59.5 64.0 ?
-turnin Preventative Measures | Riverglades 59.5 64.0 ?
-turnin Rog'mar Supplies | Riverglades 59.5 64.0 ?
-accept The Rog'mar Situation | Riverglades 59.5 64.0 | Watcher Cornelius
-do The Rog'mar Situation | Riverglades 59.9 64.5 ?
-turnin The Rog'mar Situation | Riverglades 59.5 64.0 ?
-turnin A Feast for Buzzards | Riverglades 61.6 58.8 ?
-accept Song of the Strider | Riverglades 59.5 64.0 | Watcher Cornelius
-do Song of the Strider | Riverglades 59.9 64.5 ?
-turnin Song of the Strider | Riverglades 59.5 64.0 ?
-accept King of the Wild Plains | Riverglades 59.5 64.0 | Watcher Cornelius
-do King of the Wild Plains | Riverglades 59.9 64.5 ?
-turnin King of the Wild Plains | Riverglades 59.5 64.0 ?
+do A Fur Trade | Riverglades 59.2 53.6
+do Hunting the Hunters | Riverglades 62.7 51.2
+accept Gaseous Gold | Riverglades 68.2 48.6 | Sleebo Fizzlespout
+accept Frazzlespark's Crate | Riverglades 77.1 52.9 | Friz Frazzlespark
+accept Not My Circus | Riverglades 76.0 52.6 | Jasper Geartoggle
+accept A Taste of the Sea | Riverglades 79.0 54.2 | Fimbo Greasemitz
+accept WANTED: Trapclaw | Riverglades 78.5 53.9 | WANTED!
+accept Saltwater Savages | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+do WANTED: Trapclaw | Riverglades 84.4 51.2
+do A Taste of the Sea | Riverglades 72.9 68.0
+do Saltwater Savages | Riverglades 73.3 67.2
 accept Stuff 'Em and Stick 'Em | Riverglades 66.2 79.6 | Ember Bladewhisper
 accept My Kingdom for a Horse | Riverglades 66.7 81.0 | Demar Brant
 accept Saving Sunnyglade | Riverglades 66.7 81.0 | Demar Brant
 accept Curious Trinkets | Riverglades 66.8 81.1 | Ashe Amberhall
 accept Scraps of Knowledge | Riverglades 66.8 81.1 | Ashe Amberhall
-accept Love Thy Neighbor | Riverglades 64.7 82.9 | Cassandra Wheeler
-accept Key Ingredients | Riverglades 64.5 82.0 | Alphonse Dumas
-accept Foreman's Plight | Riverglades 63.4 80.6 | Bertrand Ironbrow
-accept Bats in the Belfry | Riverglades 61.8 83.1 | Sister Rowland
-turnin Freshwater Fiends | Riverglades 54.9 73.0 ?
+accept Love Thy Neighbor | Riverglades 64.6 82.9 | Cassandra Wheeler
+do Stuff 'Em and Stick 'Em | Riverglades 54.7 75.9
+turnin My Kingdom for a Horse | Riverglades 54.9 73.0 | Benjy Wheeler
+accept Foal Play | Riverglades 54.9 73.0 | Benjy Wheeler
+do Foal Play | Riverglades 54.5 78.1
+turnin Foal Play | Riverglades 54.9 73.0 | Benjy Wheeler
+accept Coyote Huntin' | Riverglades 54.9 73.0 | Benjy Wheeler
+accept Wheeler's Fleeing Steeds | Riverglades 54.9 73.0 | Benjy Wheeler
+turnin Wheeler's Fleeing Steeds | Riverglades 53.7 66.3 | Lost Horse
+accept Rescue Roundup | Riverglades 53.7 66.3 | Lost Horse
+turnin A Fur Trade | Riverglades 59.5 64.0 | Watcher Cornelius
+turnin Hunting the Hunters | Riverglades 59.5 64.0 | Watcher Cornelius
+accept A Few Furs for Friz | Riverglades 59.5 64.0 | Watcher Cornelius
+accept Preventative Measures | Riverglades 59.5 64.0 | Watcher Cornelius
+accept Rog'mar Supplies | Riverglades 59.5 64.0 | Watcher Cornelius
+do Gaseous Gold | Riverglades 61.8 58.3
+turnin Gaseous Gold | Riverglades 68.2 48.6 | Sleebo Fizzlespout
+accept Rock 'em and Sock 'em | Riverglades 68.2 48.6 | Sleebo Fizzlespout
+do Rock 'em and Sock 'em | Riverglades 68.2 48.7
+turnin Rock 'em and Sock 'em | Riverglades 68.2 48.6 | Sleebo Fizzlespout
+turnin A Few Furs for Friz | Riverglades 77.1 52.9 | Friz Frazzlespark
+accept Smuggler's Paradise | Riverglades 77.1 52.9 | Friz Frazzlespark
+accept Unfriendly Competition | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+accept Terrors From the Deep | Riverglades 72.4 61.9 | Painted Hide
+turnin Terrors From the Deep | Riverglades 80.0 52.5 | Argo Brinewhistle
+accept It Takes Guts | Riverglades 80.0 52.5 | Argo Brinewhistle
+do Smuggler's Paradise | Riverglades 86.4 37.4
+do Unfriendly Competition | Riverglades 86.3 37.5
+turnin Unfriendly Competition | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+accept A Blast Ye Scurvy Dogs! | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+accept Unchecked Expansion | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+turnin Smuggler's Paradise | Riverglades 77.1 52.9 | Friz Frazzlespark
+accept Smuggler's Special | Riverglades 77.1 52.9 | Friz Frazzlespark
+do It Takes Guts | Riverglades 65.2 59.6
+turnin It Takes Guts | Riverglades 80.0 52.5 | Argo Brinewhistle
+accept The Monster Surfaces | Riverglades 80.0 52.5 | Argo Brinewhistle
+turnin Smuggler's Special | Riverglades 91.3 39.7 | Captain Bentcoin
+accept Smuggler's Bargain | Riverglades 91.2 39.8 | Captain Haynes
+do A Blast Ye Scurvy Dogs! | Riverglades 78.8 34.3
+do Unchecked Expansion | Riverglades 78.7 33.9
+turnin A Blast Ye Scurvy Dogs! | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+accept See Ya, Scallywags! | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+accept Admiral Lamora | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+turnin Not My Circus | Riverglades 76.0 52.6 | Jasper Geartoggle
+turnin Smuggler's Bargain | Riverglades 77.1 52.9 | Friz Frazzlespark
+accept I Know a Guy | Riverglades 77.1 52.9 | Friz Frazzlespark
+turnin I Know a Guy | Riverglades 77.1 52.9 ?
+accept Shipping and Handling | Riverglades 77.1 52.9 | Friz Frazzlespark
+turnin Shipping and Handling | Riverglades 77.1 52.9 ?
+accept From Port to Port | Riverglades 77.1 52.9 | Friz Frazzlespark
+turnin From Port to Port | Riverglades 77.1 52.9 ?
+do The Monster Surfaces | Riverglades 74.4 72.6
+turnin Stuff 'Em and Stick 'Em | Riverglades 66.2 79.6 | Ember Bladewhisper
+accept The Sharpest of Blades | Riverglades 66.2 79.6 | Ember Bladewhisper
+accept WANTED: Ghostmaw | Riverglades 65.6 80.8 | WANTED!
+accept Eye of Mugg | Riverglades 66.7 81.0 | Demar Brant
 accept Curios of Curiosity | Riverglades 66.8 81.1 | Ashe Amberhall
 accept WANTED: Blademaster Kaijo | Riverglades 65.9 81.1 | Wanted
-accept WANTED: Ghostmaw | Riverglades 65.6 80.8 | WANTED!
-accept Terrors From the Deep | Riverglades 72.3 61.9 | Painted Hide
-accept Frazzlespark's Crate | Riverglades 77.1 52.9 | Friz Frazzlespark
-accept Not My Circus | Riverglades 76.0 52.6 | Jasper Geartoggle
-do Stuff 'Em and Stick 'Em | Riverglades 59.9 64.5 ?
-do My Kingdom for a Horse | Riverglades 59.9 64.5 ?
-do Saving Sunnyglade | Riverglades 59.9 64.5 ?
-do Curious Trinkets | Riverglades 59.9 64.5 ?
-do Scraps of Knowledge | Riverglades 59.9 64.5 ?
-do Love Thy Neighbor | Riverglades 59.9 64.5 ?
-do Key Ingredients | Riverglades 59.9 64.5 ?
-do Foreman's Plight | Riverglades 59.9 64.5 ?
-do Bats in the Belfry | Riverglades 59.9 64.5 ?
-do Curios of Curiosity | Riverglades 59.9 64.5 ?
-do WANTED: Blademaster Kaijo | Riverglades 59.9 64.5 ?
-do WANTED: Ghostmaw | Riverglades 59.9 64.5 ?
-do Terrors From the Deep | Riverglades 59.9 64.5 ?
-do Frazzlespark's Crate | Riverglades 59.9 64.5 ?
-do Not My Circus | Riverglades 59.9 64.5 ?
-turnin Terrors From the Deep | Riverglades 72.3 61.9 ?
-turnin Frazzlespark's Crate | Riverglades 77.1 52.9 ?
-turnin Not My Circus | Riverglades 76.0 52.6 ?
-accept Smuggler's Paradise | Riverglades 77.1 52.9 | Friz Frazzlespark
-accept A Taste of the Sea | Riverglades 79.0 54.2 | Fimbo Greasemitz
-accept WANTED: Trapclaw | Riverglades 78.5 53.9 | WANTED!
-do Smuggler's Paradise | Riverglades 59.9 64.5 ?
-do A Taste of the Sea | Riverglades 59.9 64.5 ?
-do WANTED: Trapclaw | Riverglades 59.9 64.5 ?
-turnin If a Tree Falls, and No One Hears... | Riverglades 46.1 71.0 ?
-turnin Gnoll Infestation | Riverglades 39.6 74.7 ?
-turnin Snargl's Snout | Riverglades 39.6 74.7 ?
+do Coyote Huntin' | Riverglades 54.8 85.2
+turnin Hats Off | Riverglades 43.3 82.7 | Robbie Holmsby
+turnin Eyes for the Watchman | Riverglades 36.4 75.8 | Watcher Fredericks
+accept Clear 'em Out | Riverglades 30.2 69.1 | Gelinda Coppergleam
+accept Proof of Profit | Riverglades 30.2 69.1 | Gelinda Coppergleam
+do Clear 'em Out | Riverglades 30.1 72.9
+do Proof of Profit | Riverglades 30.1 73.3
+turnin Clear 'em Out | Riverglades 30.2 69.1 | Gelinda Coppergleam
+turnin Proof of Profit | Riverglades 30.2 69.1 | Gelinda Coppergleam
+accept The Lost Scout | Riverglades 23.7 67.8 | Scout Bolain
+do Stolen Saws | Riverglades 19.8 68.5
+do Snargl's Snout | Riverglades 16.0 73.2
+do Gnoll Infestation | Riverglades 30.6 61.1
+turnin Unsavory Plant Food | Riverglades 41.2 62.9 | Halligan Turner
+accept From Seed to Sprout | Riverglades 41.2 62.9 | Halligan Turner
+do From Seed to Sprout | Riverglades 38.4 62.8
+turnin If a Tree Falls, and No One Hears... | Riverglades 41.4 64.5 | Hurley
 accept Helping Hands | Riverglades 41.4 64.5 | Hurley
-accept Stolen Saws | Riverglades 41.2 62.9 | Halligan Turner
-accept Unsavory Plant Food | Riverglades 41.2 62.9 | Halligan Turner
-turnin Eyes for the Watchman | Riverglades 43.4 82.4 ?
-turnin Hats Off | Riverglades 43.3 82.7 ?
-turnin Bats in the Belfry | Riverglades 61.8 83.1 ?
-accept Keeping the Light On | Riverglades 61.8 83.1 | Sister Rowland
-turnin Love Thy Neighbor | Riverglades 64.7 82.9 ?
-turnin Key Ingredients | Riverglades 64.5 82.0 ?
-turnin My Kingdom for a Horse | Riverglades 66.7 81.0 ?
-turnin Saving Sunnyglade | Riverglades 66.7 81.0 ?
-turnin Curious Trinkets | Riverglades 66.8 81.1 ?
-turnin Scraps of Knowledge | Riverglades 66.8 81.1 ?
-turnin Curios of Curiosity | Riverglades 66.8 81.1 ?
-turnin WANTED: Blademaster Kaijo | Riverglades 65.9 81.1 ?
-turnin WANTED: Ghostmaw | Riverglades 65.6 80.8 ?
+do Helping Hands | Riverglades 46.1 71.0
+turnin A Feast for Buzzards | Riverglades 59.5 64.0 | Watcher Cornelius
+accept Song of the Strider | Riverglades 59.5 64.0 | Watcher Cornelius
+accept In Need of Relief | Riverglades 59.5 64.0 | Watcher Cornelius
+turnin Freshwater Fiends | Riverglades 54.9 73.0 | Benjy Wheeler
+turnin Rescue Roundup | Riverglades 54.9 73.0 | Benjy Wheeler
+turnin Coyote Huntin' | Riverglades 54.9 73.0 | Benjy Wheeler
+accept Foreman's Plight | Riverglades 63.4 80.6 | Bertrand Ironbrow
+accept Key Ingredients | Riverglades 64.5 82.0 | Alphonse Dumas
+turnin The Lost Scout | Riverglades 39.6 74.7 | Cedric Dalton
+turnin Snargl's Snout | Riverglades 39.6 74.7 | Cedric Dalton
+turnin Gnoll Infestation | Riverglades 39.6 74.7 | Cedric Dalton
+accept Southern Watch Gnoll Report | Riverglades 39.6 74.7 | Cedric Dalton
+turnin From Seed to Sprout | Riverglades 41.2 62.9 | Halligan Turner
+turnin Stolen Saws | Riverglades 41.2 62.9 | Halligan Turner
+turnin Love Thy Neighbor | Riverglades 41.2 62.9 | Halligan Turner
+turnin Helping Hands | Riverglades 41.2 62.9 | Halligan Turner
+do Foreman's Plight | Riverglades 51.1 57.2
+do Scraps of Knowledge | Riverglades 46.6 49.2
+accept Abominable Magics | Riverglades 47.7 47.3 | Apprentice Claire
+accept Indiscriminate Purge | Riverglades 47.7 47.3 | Apprentice Claire
+do Saving Sunnyglade | Riverglades 48.4 47.9
+do Curious Trinkets | Riverglades 47.5 47.9
+do Abominable Magics | Riverglades 47.9 49.8
+do Indiscriminate Purge | Riverglades 48.0 49.9
+turnin Abominable Magics | Riverglades 47.7 47.3 | Apprentice Claire
+turnin Indiscriminate Purge | Riverglades 47.7 47.3 | Apprentice Claire
+accept Cut Off the Heads | Riverglades 47.7 47.3 | Apprentice Claire
+do Cut Off the Heads | Riverglades 44.9 51.2
+turnin Cut Off the Heads | Riverglades 47.7 47.3 | Apprentice Claire
+accept An Unsettling Discovery | Riverglades 47.7 47.3 | Apprentice Claire
+accept Biting the Hand | Riverglades 41.6 47.6 | Fuzzle
+do Biting the Hand | Riverglades 47.7 47.7
+turnin Biting the Hand | Riverglades 41.6 47.6 | Fuzzle
+accept Lingering Essence | Riverglades 30.7 49.1 | Sergeant Riftan
+accept Twilight Mementos | Riverglades 30.7 49.1 | Sergeant Riftan
+do WANTED: Blademaster Kaijo | Riverglades 58.5 38.8
+do Preventative Measures | Riverglades 59.7 37.3
+do Rog'mar Supplies | Riverglades 60.2 36.7
+do WANTED: Ghostmaw | Riverglades 59.9 41.3
+do Song of the Strider | Riverglades 65.4 50.3
+turnin Preventative Measures | Riverglades 59.5 64.0 | Watcher Cornelius
+turnin Rog'mar Supplies | Riverglades 59.5 64.0 | Watcher Cornelius
+turnin Song of the Strider | Riverglades 59.5 64.0 | Watcher Cornelius
+accept The Rog'mar Situation | Riverglades 59.5 64.0 | Watcher Cornelius
+accept King of the Wild Plains | Riverglades 59.5 64.0 | Watcher Cornelius
+do King of the Wild Plains | Riverglades 59.4 53.9
+turnin Scraps of Knowledge | Riverglades 66.8 81.1 | Ashe Amberhall
+turnin Saving Sunnyglade | Riverglades 66.7 81.0 | Demar Brant
+turnin Curious Trinkets | Riverglades 66.8 81.1 | Ashe Amberhall
 accept Out in the Field | Riverglades 66.7 81.0 | Demar Brant
 accept A Small Favor | Riverglades 66.8 81.1 | Ashe Amberhall
 accept The Western Front | Riverglades 66.7 81.0 | Demar Brant
 accept Tome of Twilight | Riverglades 66.8 81.1 | Ashe Amberhall
-accept Eye of Mugg | Riverglades 66.7 81.0 | Demar Brant
 accept Saving Marshal Ryan | Riverglades 66.7 81.0 | Demar Brant
-turnin Stuff 'Em and Stick 'Em | Riverglades 66.2 79.6 ?
-accept The Sharpest of Blades | Riverglades 66.2 79.6 | Ember Bladewhisper
 accept Wound Dressings | Riverglades 65.5 79.0 | Brother Lowley
-accept Apple of My Eye | Riverglades 63.9 82.2 | Tessa Dawnbright
-turnin Foreman's Plight | Riverglades 63.4 80.6 ?
+accept Apple of My Eye | Riverglades 63.8 82.2 | Tessa Dawnbright
+accept Bats in the Belfry | Riverglades 61.8 83.1 | Sister Rowland
+do Apple of My Eye | Riverglades 62.9 83.5
+turnin Apple of My Eye | Riverglades 63.8 82.2 | Tessa Dawnbright
+accept Fit for a Princess | Riverglades 63.8 82.2 | Tessa Dawnbright
+turnin Foreman's Plight | Riverglades 63.4 80.6 | Bertrand Ironbrow
 accept High Stakes | Riverglades 63.4 80.6 | Bertrand Ironbrow
-accept Foal Play | Riverglades 54.9 73.0 | Benjy Wheeler
-accept In Need of Relief | Riverglades 59.5 64.0 | Watcher Cornelius
-do Helping Hands | Riverglades 59.9 64.5 ?
-do Stolen Saws | Riverglades 59.9 64.5 ?
-do Unsavory Plant Food | Riverglades 59.9 64.5 ?
-do Keeping the Light On | Riverglades 59.9 64.5 ?
-do Out in the Field | Riverglades 59.9 64.5 ?
-do A Small Favor | Riverglades 59.9 64.5 ?
-do The Western Front | Riverglades 59.9 64.5 ?
-do Tome of Twilight | Riverglades 59.9 64.5 ?
-do Eye of Mugg | Riverglades 59.9 64.5 ?
-do Saving Marshal Ryan | Riverglades 59.9 64.5 ?
-do The Sharpest of Blades | Riverglades 59.9 64.5 ?
-do Wound Dressings | Riverglades 59.9 64.5 ?
-do Apple of My Eye | Riverglades 59.9 64.5 ?
-do High Stakes | Riverglades 59.9 64.5 ?
-do Foal Play | Riverglades 59.9 64.5 ?
-do In Need of Relief | Riverglades 59.9 64.5 ?
-turnin In Need of Relief | Riverglades 59.5 64.0 ?
-turnin Foal Play | Riverglades 54.9 73.0 ?
-accept Coyote Huntin' | Riverglades 54.9 73.0 | Benjy Wheeler
-accept Wheeler's Fleeing Steeds | Riverglades 54.9 73.0 | Benjy Wheeler
-turnin High Stakes | Riverglades 63.4 80.6 ?
-turnin Apple of My Eye | Riverglades 63.9 82.2 ?
-accept Fit for a Princess | Riverglades 63.9 82.2 | Tessa Dawnbright
-turnin Keeping the Light On | Riverglades 61.8 83.1 ?
+turnin WANTED: Ghostmaw | Riverglades 63.5 85.1 | Wheatley
+do Bats in the Belfry | Riverglades 61.0 85.0
+do Fit for a Princess | Riverglades 52.7 84.1
+turnin Bats in the Belfry | Riverglades 61.8 83.1 | Sister Rowland
+accept Keeping the Light On | Riverglades 61.8 83.1 | Sister Rowland
+turnin Keeping the Light On | Riverglades 61.8 83.1 | Sister Rowland
 accept In Memoriam | Riverglades 61.8 83.1 | Sister Rowland
-turnin Out in the Field | Riverglades 66.7 81.0 ?
-turnin A Small Favor | Riverglades 66.8 81.1 ?
-turnin The Western Front | Riverglades 66.7 81.0 ?
-turnin Tome of Twilight | Riverglades 66.8 81.1 ?
-turnin Eye of Mugg | Riverglades 66.7 81.0 ?
-turnin Saving Marshal Ryan | Riverglades 66.7 81.0 ?
-turnin The Sharpest of Blades | Riverglades 66.2 79.6 ?
-turnin Wound Dressings | Riverglades 65.5 79.0 ?
-accept Doctor's Orderly | Riverglades 65.5 79.0 | Brother Lowley
-do Coyote Huntin' | Riverglades 59.9 64.5 ?
-do Wheeler's Fleeing Steeds | Riverglades 59.9 64.5 ?
-do Fit for a Princess | Riverglades 59.9 64.5 ?
-do In Memoriam | Riverglades 59.9 64.5 ?
-do Doctor's Orderly | Riverglades 59.9 64.5 ?
-accept Gaseous Gold | Riverglades 68.2 48.6 | Sleebo Fizzlespout
-turnin Smuggler's Paradise | Riverglades 77.1 52.9 ?
-accept From Port to Port | Riverglades 77.1 52.9 | Friz Frazzlespark
-accept Smuggler's Special | Riverglades 77.1 52.9 | Friz Frazzlespark
-accept Saltwater Savages | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
-accept It Takes Guts | Riverglades 80.0 52.5 | Argo Brinewhistle
-accept Unfriendly Competition | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
-turnin A Taste of the Sea | Riverglades 79.0 54.2 ?
-turnin WANTED: Trapclaw | Riverglades 78.5 53.9 ?
-do Gaseous Gold | Riverglades 59.9 64.5 ?
-do From Port to Port | Riverglades 59.9 64.5 ?
-do Smuggler's Special | Riverglades 59.9 64.5 ?
-do Saltwater Savages | Riverglades 59.9 64.5 ?
-do It Takes Guts | Riverglades 59.9 64.5 ?
-do Unfriendly Competition | Riverglades 59.9 64.5 ?
-accept Biting the Hand | Riverglades 47.3 51.4 | Fuzzle
-accept Abominable Magics | Riverglades 47.7 47.3 | Apprentice Claire
-accept Indiscriminate Purge | Riverglades 47.7 47.3 | Apprentice Claire
-accept What We Lost | Riverglades 52.8 42.4 | Farmer Elbrim
-turnin Gaseous Gold | Riverglades 68.2 48.6 ?
-accept Rock 'em and Sock 'em | Riverglades 68.2 48.6 | Sleebo Fizzlespout
-turnin From Port to Port | Riverglades 77.1 52.9 ?
-turnin Smuggler's Special | Riverglades 77.1 52.9 ?
-turnin Saltwater Savages | Riverglades 79.5 52.7 ?
-turnin It Takes Guts | Riverglades 80.0 52.5 ?
-turnin Unfriendly Competition | Riverglades 79.5 52.7 ?
-accept The Monster Surfaces | Riverglades 80.0 52.5 | Argo Brinewhistle
-accept A Blast Ye Scurvy Dogs! | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
-accept Unchecked Expansion | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
-accept Smuggler's Bargain | Riverglades 91.2 39.8 | Captain Haynes
-accept An Ogre's Captive | Riverglades 68.6 12.7 | Dunston Willis
+do In Memoriam | Riverglades 61.9 83.7
+turnin Fit for a Princess | Riverglades 63.8 82.2 | Tessa Dawnbright
+accept Stepped Out | Riverglades 63.8 82.2 | Tessa Dawnbright
+do High Stakes | Riverglades 39.2 61.8
+do A Small Favor | Riverglades 26.6 47.8
+do Saving Marshal Ryan | Riverglades 26.1 40.8
+turnin Saving Marshal Ryan | Riverglades 26.1 40.8 | Marshal Ryan
 accept Dying Wish | Riverglades 26.1 40.8 | Marshal Ryan
-accept Lingering Essence | Riverglades 30.7 49.1 | Sergeant Riftan
-turnin Stolen Saws | Riverglades 41.2 62.9 ?
-turnin Unsavory Plant Food | Riverglades 41.2 62.9 ?
-accept From Seed to Sprout | Riverglades 41.2 62.9 | Halligan Turner
-turnin Helping Hands | Riverglades 41.4 64.5 ?
-accept Clear 'em Out | Riverglades 30.2 69.1 | Gelinda Coppergleam
-accept Proof of Profit | Riverglades 30.2 69.1 | Gelinda Coppergleam
-turnin Coyote Huntin' | Riverglades 54.9 73.0 ?
-turnin Wheeler's Fleeing Steeds | Riverglades 54.9 73.0 ?
-accept Rescue Roundup | Riverglades 54.9 73.0 | Lost Horse
-turnin Doctor's Orderly | Riverglades 65.5 79.0 ?
-accept Clerical Quarantine | Riverglades 65.5 79.0 | Brother Lowley
-turnin Fit for a Princess | Riverglades 63.9 82.2 ?
-accept Stepped Out | Riverglades 63.9 82.2 | Tessa Dawnbright
-turnin In Memoriam | Riverglades 61.8 83.1 ?
-do Biting the Hand | Riverglades 59.9 64.5 ?
-do Abominable Magics | Riverglades 59.9 64.5 ?
-do Indiscriminate Purge | Riverglades 59.9 64.5 ?
-do What We Lost | Riverglades 59.9 64.5 ?
-do Rock 'em and Sock 'em | Riverglades 59.9 64.5 ?
-do The Monster Surfaces | Riverglades 59.9 64.5 ?
-do A Blast Ye Scurvy Dogs! | Riverglades 59.9 64.5 ?
-do Unchecked Expansion | Riverglades 59.9 64.5 ?
-do Smuggler's Bargain | Riverglades 59.9 64.5 ?
-do An Ogre's Captive | Riverglades 59.9 64.5 ?
-do Dying Wish | Riverglades 59.9 64.5 ?
-do Lingering Essence | Riverglades 59.9 64.5 ?
-do From Seed to Sprout | Riverglades 59.9 64.5 ?
-do Clear 'em Out | Riverglades 59.9 64.5 ?
-do Proof of Profit | Riverglades 59.9 64.5 ?
-do Rescue Roundup | Riverglades 59.9 64.5 ?
-do Clerical Quarantine | Riverglades 59.9 64.5 ?
-do Stepped Out | Riverglades 59.9 64.5 ?
-turnin Rescue Roundup | Riverglades 54.9 73.0 ?
-turnin Clerical Quarantine | Riverglades 65.5 79.0 ?
-accept Something's in the Water | Riverglades 61.8 83.1 | Sister Rowland
-turnin Stepped Out | Riverglades 63.9 82.2 ?
-do Something's in the Water | Riverglades 59.9 64.5 ?
-turnin A Blast Ye Scurvy Dogs! | Riverglades 79.5 52.7 ?
-turnin Unchecked Expansion | Riverglades 79.5 52.7 ?
-accept Goes Down Smooth | Riverglades 78.8 54.0 | Innkeeper Zizplink
-accept See Ya, Scallywags! | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
-accept Admiral Lamora | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
-turnin The Monster Surfaces | Riverglades 80.0 52.5 ?
-turnin Rock 'em and Sock 'em | Riverglades 68.2 48.6 ?
-do Goes Down Smooth | Riverglades 59.9 64.5 ?
-do See Ya, Scallywags! | Riverglades 59.9 64.5 ?
-do Admiral Lamora | Riverglades 59.9 64.5 ?
-turnin Biting the Hand | Riverglades 47.3 51.4 ?
-turnin Abominable Magics | Riverglades 47.7 47.3 ?
-turnin Indiscriminate Purge | Riverglades 47.7 47.3 ?
-accept Cut Off the Heads | Riverglades 47.7 47.3 | Apprentice Claire
-turnin What We Lost | Riverglades 52.8 42.4 ?
-accept All That's Left | Riverglades 52.8 42.4 | Farmer Elbrim
-turnin Lingering Essence | Riverglades 30.7 49.1 ?
-accept Twilight Mementos | Riverglades 30.7 49.1 | Sergeant Riftan
+turnin The Western Front | Riverglades 30.7 49.1 | Sergeant Riftan
 accept A Miner Problem | Riverglades 30.7 49.1 | Sergeant Riftan
 accept Carving a Path | Riverglades 30.7 49.1 | Sergeant Riftan
 accept No Soldier Left Behind | Riverglades 30.7 49.1 | Sergeant Riftan
-turnin Dying Wish | Riverglades 26.1 40.8 ?
-accept The Lost Scout | Riverglades 23.7 67.8 | Scout Bolain
-turnin Clear 'em Out | Riverglades 30.2 69.1 ?
-turnin Proof of Profit | Riverglades 30.2 69.1 ?
-turnin From Seed to Sprout | Riverglades 41.2 62.9 ?
-do Cut Off the Heads | Riverglades 59.9 64.5 ?
-do All That's Left | Riverglades 59.9 64.5 ?
-do Twilight Mementos | Riverglades 59.9 64.5 ?
-do A Miner Problem | Riverglades 59.9 64.5 ?
-do Carving a Path | Riverglades 59.9 64.5 ?
-do No Soldier Left Behind | Riverglades 59.9 64.5 ?
-do The Lost Scout | Riverglades 59.9 64.5 ?
-accept Delivering Closure | Riverglades 66.7 81.0 | Demar Brant
-turnin Something's in the Water | Riverglades 61.8 83.1 ?
-accept Upstream Contamination | Riverglades 61.8 83.1 | Sister Rowland
-do Delivering Closure | Riverglades 59.9 64.5 ?
-do Upstream Contamination | Riverglades 59.9 64.5 ?
-turnin Delivering Closure | Riverglades 66.7 81.0 ?
-turnin Upstream Contamination | Riverglades 61.8 83.1 ?
-turnin Goes Down Smooth | Riverglades 78.8 54.0 ?
-turnin See Ya, Scallywags! | Riverglades 79.5 52.7 ?
-turnin Admiral Lamora | Riverglades 79.5 52.7 ?
-accept Drink Up! | Riverglades 78.8 54.0 | Innkeeper Zizplink
-do Drink Up! | Riverglades 59.9 64.5 ?
-turnin Cut Off the Heads | Riverglades 47.7 47.3 ?
-accept An Unsettling Discovery | Riverglades 47.7 47.3 | Apprentice Claire
-turnin All That's Left | Riverglades 52.8 42.4 ?
-do An Unsettling Discovery | Riverglades 59.9 64.5 ?
-turnin An Unsettling Discovery | Riverglades 47.7 47.3 ?
-turnin Twilight Mementos | Riverglades 30.7 49.1 ?
-turnin A Miner Problem | Riverglades 30.7 49.1 ?
-turnin Carving a Path | Riverglades 30.7 49.1 ?
-turnin No Soldier Left Behind | Riverglades 30.7 49.1 ?
+do Carving a Path | Riverglades 29.3 43.2
+do No Soldier Left Behind | Riverglades 28.1 41.9
+do A Miner Problem | Riverglades 26.8 34.6
+turnin Carving a Path | Riverglades 30.7 49.1 | Sergeant Riftan
+turnin No Soldier Left Behind | Riverglades 30.7 49.1 | Sergeant Riftan
 accept Bring Me His Head | Riverglades 30.7 49.1 | Sergeant Riftan
-turnin The Lost Scout | Riverglades 23.7 67.8 ?
-accept Southern Watch Gnoll Report | Riverglades 39.6 74.7 | Cedric Dalton
-do Bring Me His Head | Riverglades 59.9 64.5 ?
-do Southern Watch Gnoll Report | Riverglades 59.9 64.5 ?
-turnin Drink Up! | Riverglades 78.8 54.0 ?
-accept Her World | Riverglades 78.8 54.2 | Gray Dawnbright
-do Her World | Riverglades 59.9 64.5 ?
-turnin Her World | Riverglades 78.8 54.2 ?
-turnin Smuggler's Bargain | Riverglades 91.2 39.8 ?
-accept I Know a Guy | Riverglades 77.1 52.9 | Friz Frazzlespark
-accept Shipping and Handling | Riverglades 77.1 52.9 | Friz Frazzlespark
-do I Know a Guy | Riverglades 59.9 64.5 ?
-do Shipping and Handling | Riverglades 59.9 64.5 ?
-turnin I Know a Guy | Riverglades 77.1 52.9 ?
-turnin Shipping and Handling | Riverglades 77.1 52.9 ?
-turnin An Ogre's Captive | Riverglades 68.6 12.7 ?
-accept Dunston Checks Out | Riverglades 68.6 12.7 | Dunston Willis
-do Dunston Checks Out | Riverglades 59.9 64.5 ?
-turnin Southern Watch Gnoll Report | Riverglades 39.6 74.7 ?
-turnin Bring Me His Head | Riverglades 30.7 49.1 ?
+do Bring Me His Head | Riverglades 25.9 44.2
+turnin Bring Me His Head | Riverglades 30.7 49.1 | Sergeant Riftan
 accept News to Farholde | Riverglades 30.7 49.1 | Sergeant Riftan
-do News to Farholde | Riverglades 59.9 64.5 ?
-turnin News to Farholde | Riverglades 30.7 49.1 ?
+accept What We Lost | Riverglades 52.8 42.4 | Farmer Elbrim
+do What We Lost | Riverglades 52.8 42.4 ?
+turnin What We Lost | Riverglades 52.8 42.4 | Farmer Elbrim
+accept All That's Left | Riverglades 52.8 42.4 | Farmer Elbrim
+do All That's Left | Riverglades 53.7 44.9
+turnin All That's Left | Riverglades 52.8 42.4 | Farmer Elbrim
+turnin Stepped Out | Riverglades 78.8 54.2 | Gray Dawnbright
+accept Goes Down Smooth | Riverglades 78.8 54.0 | Innkeeper Zizplink
+do Goes Down Smooth | Riverglades 86.7 29.5
+do Admiral Lamora | Riverglades 90.6 30.3
+do See Ya, Scallywags! | Riverglades 88.3 25.8
+turnin In Need of Relief | Riverglades 68.5 12.8 | Dunston Willis
+accept An Ogre's Captive | Riverglades 68.5 12.8 | Dunston Willis
+do An Ogre's Captive | Riverglades 67.0 18.4
+turnin An Ogre's Captive | Riverglades 68.5 12.8 | Dunston Willis
+accept Dunston Checks Out | Riverglades 68.5 12.8 | Dunston Willis
+do Dunston Checks Out | Riverglades 68.5 12.8 ?
+turnin WANTED: Trapclaw | Riverglades 79.0 54.2 | Fimbo Greasemitz
+turnin A Taste of the Sea | Riverglades 79.0 54.2 | Fimbo Greasemitz
+turnin Unchecked Expansion | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+turnin Saltwater Savages | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+turnin Goes Down Smooth | Riverglades 78.8 54.0 | Innkeeper Zizplink
+turnin The Monster Surfaces | Riverglades 80.0 52.5 | Argo Brinewhistle
+turnin Admiral Lamora | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+turnin See Ya, Scallywags! | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+accept Drink Up! | Riverglades 78.8 54.0 | Innkeeper Zizplink
+turnin Drink Up! | Riverglades 78.8 54.2 | Gray Dawnbright
+accept Her World | Riverglades 78.8 54.2 | Gray Dawnbright
+do Her World | Riverglades 67.7 53.4
+turnin Out in the Field | Riverglades 59.5 64.0 | Watcher Cornelius
+turnin King of the Wild Plains | Riverglades 59.5 64.0 | Watcher Cornelius
+turnin Dunston Checks Out | Riverglades 59.5 64.0 | Watcher Cornelius
+turnin High Stakes | Riverglades 63.4 80.6 | Bertrand Ironbrow
+turnin The Rog'mar Situation | Riverglades 66.7 81.0 | Demar Brant
+turnin An Unsettling Discovery | Riverglades 66.8 81.1 | Ashe Amberhall
+turnin WANTED: Blademaster Kaijo | Riverglades 66.2 79.6 | Ember Bladewhisper
+turnin Southern Watch Gnoll Report | Riverglades 66.7 81.0 | Demar Brant
+turnin The Sharpest of Blades | Riverglades 66.2 79.6 | Ember Bladewhisper
+turnin Frazzlespark's Crate | Riverglades 66.7 81.0 | Demar Brant
+turnin A Small Favor | Riverglades 66.8 81.1 | Ashe Amberhall
+turnin Dying Wish | Riverglades 66.7 81.0 | Demar Brant
+turnin News to Farholde | Riverglades 66.8 81.1 | Ashe Amberhall
 accept The Twilight Threat | Riverglades 66.7 81.0 | Demar Brant
-do The Twilight Threat | Riverglades 59.9 64.5 ?
+accept Delivering Closure | Riverglades 66.7 81.0 | Demar Brant
 turnin The Twilight Threat | Riverglades 66.7 81.0 ?
-turnin Dunston Checks Out | Riverglades 68.6 12.7 ?
+turnin Delivering Closure | Riverglades 66.7 81.0 ?
+do Eye of Mugg | Riverglades 66.7 81.0 ?
+turnin Eye of Mugg | Riverglades 66.7 81.0 ?
+do Curios of Curiosity | Riverglades 66.8 81.1 ?
+turnin Curios of Curiosity | Riverglades 66.8 81.1 ?
+do Tome of Twilight | Riverglades 66.8 81.1 ?
+turnin Tome of Twilight | Riverglades 66.8 81.1 ?
+do Wound Dressings | Riverglades 65.5 79.0 ?
+turnin Wound Dressings | Riverglades 65.5 79.0 | Brother Lowley
+accept Doctor's Orderly | Riverglades 65.5 79.0 | Brother Lowley
+do Doctor's Orderly | Riverglades 65.4 79.2
+turnin Doctor's Orderly | Riverglades 65.5 79.0 | Brother Lowley
+accept Clerical Quarantine | Riverglades 65.5 79.0 | Brother Lowley
+turnin Clerical Quarantine | Riverglades 61.8 83.1 | Sister Rowland
+accept Something's in the Water | Riverglades 61.8 83.1 | Sister Rowland
+do Something's in the Water | Riverglades 62.0 56.3
+turnin In Memoriam | Riverglades 61.8 83.1 | Sister Rowland
+turnin Something's in the Water | Riverglades 61.8 83.1 | Sister Rowland
+accept Upstream Contamination | Riverglades 61.8 83.1 | Sister Rowland
+turnin Upstream Contamination | Riverglades 61.8 83.1 | Sister Rowland
+turnin Her World | Riverglades 63.8 82.2 | Tessa Dawnbright
+do Key Ingredients | Riverglades 64.5 82.0 ?
+turnin Key Ingredients | Riverglades 64.5 82.0 ?
+turnin A Miner Problem | Riverglades 30.7 49.1 | Sergeant Riftan
+do Lingering Essence | Riverglades 30.7 49.1 ?
+turnin Lingering Essence | Riverglades 30.7 49.1 ?
+do Twilight Mementos | Riverglades 30.7 49.1 ?
+turnin Twilight Mementos | Riverglades 30.7 49.1 ?
 ]==] },
 { name = "Riverglades 36-45 quests (Horde)", faction = "H", text = [==[
 # Zone guide for Riverglades (Horde): pick up quests, do them, turn them in.
@@ -798,226 +735,206 @@ accept Not My Circus | Riverglades 76.0 52.6 | Jasper Geartoggle
 accept A Taste of the Sea | Riverglades 79.0 54.2 | Fimbo Greasemitz
 accept WANTED: Trapclaw | Riverglades 78.5 53.9 | WANTED!
 accept Saltwater Savages | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+do WANTED: Trapclaw | Riverglades 84.4 51.2
+do Feathers for Fletching | Riverglades 64.9 57.3
 accept A Feast for Buzzards | Riverglades 61.6 58.8 | Picked Carcass
-accept Biting the Hand | Riverglades 47.3 51.4 | Fuzzle
-do A Message in Blood | Riverglades 61.4 43.4 ?
-do Food for the Taking | Riverglades 61.4 43.4 ?
-do Borrowed Blades | Riverglades 61.4 43.4 ?
-do Fetch 'n' Fletch | Riverglades 61.4 43.4 ?
-do Feathers for Fletching | Riverglades 61.4 43.4 ?
-do Gaseous Gold | Riverglades 61.4 43.4 ?
-do Frazzlespark's Crate | Riverglades 61.4 43.4 ?
-do Not My Circus | Riverglades 61.4 43.4 ?
-do A Taste of the Sea | Riverglades 61.4 43.4 ?
-do WANTED: Trapclaw | Riverglades 61.4 43.4 ?
-do Saltwater Savages | Riverglades 61.4 43.4 ?
-do A Feast for Buzzards | Riverglades 61.4 43.4 ?
-do Biting the Hand | Riverglades 61.4 43.4 ?
-turnin A Message in Blood | Riverglades 59.4 45.6 ?
-turnin Food for the Taking | Riverglades 59.4 45.6 ?
-turnin Borrowed Blades | Riverglades 59.9 46.0 ?
-turnin Fetch 'n' Fletch | Riverglades 58.1 45.3 ?
-accept A Gift From Our Enemies | Riverglades 59.4 45.6 | Krom'rosh
-accept The Goblin Trader | Riverglades 59.9 46.0 | Kreza Darkthorn
-accept Show Them How It's Done | Riverglades 59.4 45.6 | Krom'rosh
-accept Stick 'Em | Riverglades 58.1 45.3 | Tan'jani
+do Gaseous Gold | Riverglades 61.8 58.3
+do A Taste of the Sea | Riverglades 72.9 68.0
+do Saltwater Savages | Riverglades 73.3 67.2
+turnin WANTED: Trapclaw | Riverglades 79.0 54.2 | Fimbo Greasemitz
+turnin A Taste of the Sea | Riverglades 79.0 54.2 | Fimbo Greasemitz
 accept Key Ingredients | Riverglades 59.9 46.0 | Kreza Darkthorn
-do A Gift From Our Enemies | Riverglades 61.4 43.4 ?
-do The Goblin Trader | Riverglades 61.4 43.4 ?
-do Show Them How It's Done | Riverglades 61.4 43.4 ?
-do Stick 'Em | Riverglades 61.4 43.4 ?
-do Key Ingredients | Riverglades 61.4 43.4 ?
-turnin A Gift From Our Enemies | Riverglades 59.4 45.6 ?
-turnin The Goblin Trader | Riverglades 59.9 46.0 ?
-turnin Show Them How It's Done | Riverglades 59.4 45.6 ?
-turnin Stick 'Em | Riverglades 58.1 45.3 ?
-turnin Key Ingredients | Riverglades 59.9 46.0 ?
-accept A Serving of Strength | Riverglades 58.6 44.6 | Gorg
-accept Encroaching Twilight | Riverglades 59.5 44.0 | Tran'gul
-accept Twilight Missives | Riverglades 59.5 44.0 | Tran'gul
-do A Serving of Strength | Riverglades 61.4 43.4 ?
-do Encroaching Twilight | Riverglades 61.4 43.4 ?
-do Twilight Missives | Riverglades 61.4 43.4 ?
-turnin A Serving of Strength | Riverglades 58.6 44.6 ?
-turnin Encroaching Twilight | Riverglades 59.5 44.0 ?
-turnin Twilight Missives | Riverglades 59.5 44.0 ?
-accept Digging for Answers | Riverglades 59.5 44.0 | Tran'gul
-turnin Feathers for Fletching | Riverglades 60.5 47.9 ?
+turnin Feathers for Fletching | Riverglades 60.5 47.9 | Neza Bloodsnout
+turnin A Feast for Buzzards | Riverglades 60.5 47.9 | Neza Bloodsnout
+accept Song of the Strider | Riverglades 60.5 47.9 | Neza Bloodsnout
 accept Poison Tips | Riverglades 60.5 47.9 | Neza Bloodsnout
-accept WANTED: Ghostmaw | Riverglades 59.5 47.0 | WANTED!
-accept WANTED: Scoutmaster Vargas | Riverglades 59.6 47.0 | Wanted
-do Digging for Answers | Riverglades 61.4 43.4 ?
-do Poison Tips | Riverglades 61.4 43.4 ?
-do WANTED: Ghostmaw | Riverglades 61.4 43.4 ?
-do WANTED: Scoutmaster Vargas | Riverglades 61.4 43.4 ?
-turnin Digging for Answers | Riverglades 59.5 44.0 ?
-accept Sickening Lights | Riverglades 50.0 47.0 | Clubtoe
-accept The Purple Ones | Riverglades 50.0 47.0 | Clubtoe
-turnin Biting the Hand | Riverglades 47.3 51.4 ?
-accept A Token of Vengeance | Riverglades 33.5 37.9 | Da'grosh
-accept Clear 'em Out | Riverglades 30.2 69.1 | Gelinda Coppergleam
-accept Proof of Profit | Riverglades 30.2 69.1 | Gelinda Coppergleam
-accept Terrors From the Deep | Riverglades 72.3 61.9 | Painted Hide
-turnin Frazzlespark's Crate | Riverglades 77.1 52.9 ?
-turnin Not My Circus | Riverglades 76.0 52.6 ?
-accept Smuggler's Paradise | Riverglades 77.1 52.9 | Friz Frazzlespark
-turnin Saltwater Savages | Riverglades 79.5 52.7 ?
-accept Unfriendly Competition | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
-turnin A Taste of the Sea | Riverglades 79.0 54.2 ?
-turnin WANTED: Trapclaw | Riverglades 78.5 53.9 ?
-turnin Gaseous Gold | Riverglades 68.2 48.6 ?
-accept Rock 'em and Sock 'em | Riverglades 68.2 48.6 | Sleebo Fizzlespout
-do Sickening Lights | Riverglades 61.4 43.4 ?
-do The Purple Ones | Riverglades 61.4 43.4 ?
-do A Token of Vengeance | Riverglades 61.4 43.4 ?
-do Clear 'em Out | Riverglades 61.4 43.4 ?
-do Proof of Profit | Riverglades 61.4 43.4 ?
-do Terrors From the Deep | Riverglades 61.4 43.4 ?
-do Smuggler's Paradise | Riverglades 61.4 43.4 ?
-do Unfriendly Competition | Riverglades 61.4 43.4 ?
-do Rock 'em and Sock 'em | Riverglades 61.4 43.4 ?
-turnin Poison Tips | Riverglades 60.5 47.9 ?
-turnin WANTED: Ghostmaw | Riverglades 59.5 47.0 ?
-turnin WANTED: Scoutmaster Vargas | Riverglades 59.6 47.0 ?
+do Song of the Strider | Riverglades 65.4 50.3
+do Poison Tips | Riverglades 61.8 58.5
+turnin Song of the Strider | Riverglades 60.5 47.9 | Neza Bloodsnout
+turnin Poison Tips | Riverglades 60.5 47.9 | Neza Bloodsnout
 accept A Hunter's Quiver | Riverglades 60.5 47.9 | Neza Bloodsnout
-accept On the Other Side | Riverglades 58.1 45.3 | Tan'jani
-accept Tome of Twilight | Riverglades 59.5 44.0 | Tran'gul
-do A Hunter's Quiver | Riverglades 61.4 43.4 ?
-do On the Other Side | Riverglades 61.4 43.4 ?
-do Tome of Twilight | Riverglades 61.4 43.4 ?
-turnin Tome of Twilight | Riverglades 59.5 44.0 ?
-turnin On the Other Side | Riverglades 58.1 45.3 ?
-turnin A Hunter's Quiver | Riverglades 60.5 47.9 ?
+accept King of the Wild Plains | Riverglades 60.5 47.9 | Neza Bloodsnout
+do A Hunter's Quiver | Riverglades 59.2 53.6
+do King of the Wild Plains | Riverglades 59.4 53.9
+turnin A Hunter's Quiver | Riverglades 60.5 47.9 | Neza Bloodsnout
 accept Gnoll Infestation | Riverglades 60.5 47.9 | Neza Bloodsnout
 accept Snargl's Snout | Riverglades 60.5 47.9 | Neza Bloodsnout
+accept WANTED: Ghostmaw | Riverglades 59.5 47.0 | WANTED!
+accept WANTED: Scoutmaster Vargas | Riverglades 59.6 47.0 | Wanted
 accept Bristle Hills Bandits | Riverglades 59.9 46.0 | Kreza Darkthorn
-do Gnoll Infestation | Riverglades 61.4 43.4 ?
-do Snargl's Snout | Riverglades 61.4 43.4 ?
-do Bristle Hills Bandits | Riverglades 61.4 43.4 ?
-turnin Bristle Hills Bandits | Riverglades 59.9 46.0 ?
-accept Eye of Mugg | Riverglades 59.4 45.6 | Krom'rosh
-do Eye of Mugg | Riverglades 61.4 43.4 ?
-turnin Eye of Mugg | Riverglades 59.4 45.6 ?
-turnin Gnoll Infestation | Riverglades 60.5 47.9 ?
-turnin Snargl's Snout | Riverglades 60.5 47.9 ?
-turnin Rock 'em and Sock 'em | Riverglades 68.2 48.6 ?
-turnin Smuggler's Paradise | Riverglades 77.1 52.9 ?
-accept Smuggler's Special | Riverglades 77.1 52.9 | Friz Frazzlespark
-turnin Unfriendly Competition | Riverglades 79.5 52.7 ?
-accept A Blast Ye Scurvy Dogs! | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
-accept Unchecked Expansion | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
-turnin Terrors From the Deep | Riverglades 72.3 61.9 ?
+do WANTED: Ghostmaw | Riverglades 59.9 41.3
+accept Biting the Hand | Riverglades 41.6 47.6 | Fuzzle
+do Biting the Hand | Riverglades 47.7 47.7
+turnin Biting the Hand | Riverglades 41.6 47.6 | Fuzzle
+accept A Token of Vengeance | Riverglades 33.5 37.9 | Da'grosh
+do Gnoll Infestation | Riverglades 30.6 61.1
+do Bristle Hills Bandits | Riverglades 30.6 61.1
+accept Clear 'em Out | Riverglades 30.2 69.1 | Gelinda Coppergleam
+accept Proof of Profit | Riverglades 30.2 69.1 | Gelinda Coppergleam
+do Clear 'em Out | Riverglades 30.1 72.9
+do Proof of Profit | Riverglades 30.1 73.3
+turnin Clear 'em Out | Riverglades 30.2 69.1 | Gelinda Coppergleam
+turnin Proof of Profit | Riverglades 30.2 69.1 | Gelinda Coppergleam
+do Borrowed Blades | Riverglades 39.9 62.3
+do A Message in Blood | Riverglades 45.6 80.8
+do Food for the Taking | Riverglades 45.8 81.5
+do Snargl's Snout | Riverglades 16.0 73.2
+accept Terrors From the Deep | Riverglades 72.4 61.9 | Painted Hide
+turnin Terrors From the Deep | Riverglades 80.0 52.5 | Argo Brinewhistle
 accept It Takes Guts | Riverglades 80.0 52.5 | Argo Brinewhistle
-do Smuggler's Special | Riverglades 61.4 43.4 ?
-do A Blast Ye Scurvy Dogs! | Riverglades 61.4 43.4 ?
-do Unchecked Expansion | Riverglades 61.4 43.4 ?
-do It Takes Guts | Riverglades 61.4 43.4 ?
+accept Unfriendly Competition | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+do It Takes Guts | Riverglades 65.2 59.6
+turnin Gaseous Gold | Riverglades 68.2 48.6 | Sleebo Fizzlespout
+accept Rock 'em and Sock 'em | Riverglades 68.2 48.6 | Sleebo Fizzlespout
+do Rock 'em and Sock 'em | Riverglades 68.2 48.7
+turnin Rock 'em and Sock 'em | Riverglades 68.2 48.6 | Sleebo Fizzlespout
+do WANTED: Scoutmaster Vargas | Riverglades 75.5 34.4
 accept Drive Them Back | Riverglades 70.7 28.1 | Na'zok
 accept Paletusk Harvesting | Riverglades 70.7 28.1 | Na'zok
-accept Jom-jom's Escape | Riverglades 73.4 24.7 | Jom-jom
-accept Our Ogre Friend | Riverglades 65.6 21.4 | Jezap Jinglesprocket
-do Drive Them Back | Riverglades 61.4 43.4 ?
-do Paletusk Harvesting | Riverglades 61.4 43.4 ?
-do Jom-jom's Escape | Riverglades 61.4 43.4 ?
-do Our Ogre Friend | Riverglades 61.4 43.4 ?
-turnin Sickening Lights | Riverglades 50.0 47.0 ?
-turnin The Purple Ones | Riverglades 50.0 47.0 ?
-accept Twilight No More! | Riverglades 50.0 47.0 | Clubtoe
-do Twilight No More! | Riverglades 61.4 43.4 ?
-turnin Twilight No More! | Riverglades 50.0 47.0 ?
-accept Spread the Word | Riverglades 50.0 47.0 | Clubtoe
-do Spread the Word | Riverglades 61.4 43.4 ?
-turnin Spread the Word | Riverglades 50.0 47.0 ?
-accept Land of Giants | Riverglades 59.5 44.0 | Tran'gul
-do Land of Giants | Riverglades 61.4 43.4 ?
-turnin Land of Giants | Riverglades 59.5 44.0 ?
-turnin A Feast for Buzzards | Riverglades 61.6 58.8 ?
-accept Song of the Strider | Riverglades 60.5 47.9 | Neza Bloodsnout
-do Song of the Strider | Riverglades 61.4 43.4 ?
-turnin Song of the Strider | Riverglades 60.5 47.9 ?
-accept King of the Wild Plains | Riverglades 60.5 47.9 | Neza Bloodsnout
-do King of the Wild Plains | Riverglades 61.4 43.4 ?
-turnin King of the Wild Plains | Riverglades 60.5 47.9 ?
-turnin Smuggler's Special | Riverglades 77.1 52.9 ?
-turnin A Blast Ye Scurvy Dogs! | Riverglades 79.5 52.7 ?
-turnin Unchecked Expansion | Riverglades 79.5 52.7 ?
-turnin It Takes Guts | Riverglades 80.0 52.5 ?
+do Paletusk Harvesting | Riverglades 68.8 29.5
+accept Our Ogre Friend | Riverglades 65.6 21.3 | Jezap Jinglesprocket
+accept Jom-jom's Escape | Riverglades 64.4 15.4 | Jom-jom
+turnin Our Ogre Friend | Riverglades 67.0 17.2 | Gobam
+accept A Boar's Delight | Riverglades 67.0 17.2 | Gobam
+do Drive Them Back | Riverglades 73.1 38.3
+do A Boar's Delight | Riverglades 79.1 36.2
+do Unfriendly Competition | Riverglades 86.3 37.5
+turnin It Takes Guts | Riverglades 80.0 52.5 | Argo Brinewhistle
+turnin Unfriendly Competition | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
 accept The Monster Surfaces | Riverglades 80.0 52.5 | Argo Brinewhistle
+accept A Blast Ye Scurvy Dogs! | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+accept Unchecked Expansion | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+do A Blast Ye Scurvy Dogs! | Riverglades 78.8 34.3
+do Unchecked Expansion | Riverglades 78.7 33.9
+turnin Paletusk Harvesting | Riverglades 70.7 28.1 | Na'zok
+turnin Drive Them Back | Riverglades 70.7 28.1 | Na'zok
+accept Tome of Twilight | Riverglades 59.5 44.0 | Tran'gul
+turnin A Message in Blood | Riverglades 59.4 45.6 | Krom'rosh
+turnin Food for the Taking | Riverglades 59.4 45.6 | Krom'rosh
+accept A Gift From Our Enemies | Riverglades 59.4 45.6 | Krom'rosh
+accept Show Them How It's Done | Riverglades 59.4 45.6 | Krom'rosh
+accept On the Other Side | Riverglades 58.1 45.3 | Tan'jani
+turnin A Gift From Our Enemies | Riverglades 58.6 44.6 | Gorg
+accept A Serving of Strength | Riverglades 58.6 44.6 | Gorg
+do A Serving of Strength | Riverglades 59.7 37.3
+turnin Borrowed Blades | Riverglades 59.9 46.0 | Kreza Darkthorn
+accept The Goblin Trader | Riverglades 59.9 46.0 | Kreza Darkthorn
+accept Eye of Mugg | Riverglades 59.4 45.6 | Krom'rosh
+turnin King of the Wild Plains | Riverglades 60.5 47.9 | Neza Bloodsnout
+turnin Gnoll Infestation | Riverglades 60.5 47.9 | Neza Bloodsnout
+turnin Snargl's Snout | Riverglades 60.5 47.9 | Neza Bloodsnout
+turnin WANTED: Scoutmaster Vargas | Riverglades 60.5 47.9 | Neza Bloodsnout
+do Show Them How It's Done | Riverglades 47.9 67.2
+do The Monster Surfaces | Riverglades 74.4 72.6
+turnin The Goblin Trader | Riverglades 77.1 52.9 | Friz Frazzlespark
+accept Smuggler's Paradise | Riverglades 77.1 52.9 | Friz Frazzlespark
+turnin A Blast Ye Scurvy Dogs! | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
 accept See Ya, Scallywags! | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
 accept Admiral Lamora | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+do Smuggler's Paradise | Riverglades 86.4 37.4
+do Admiral Lamora | Riverglades 90.6 30.3
+do See Ya, Scallywags! | Riverglades 88.3 25.8
+turnin A Boar's Delight | Riverglades 67.0 17.2 | Gobam
+accept A Treat for a Friend | Riverglades 67.0 17.2 | Gobam
+turnin Show Them How It's Done | Riverglades 59.4 45.6 | Krom'rosh
+accept Encroaching Twilight | Riverglades 59.5 44.0 | Tran'gul
+accept Twilight Missives | Riverglades 59.5 44.0 | Tran'gul
+do Encroaching Twilight | Riverglades 48.4 47.9
+do Twilight Missives | Riverglades 47.4 47.8
+turnin Encroaching Twilight | Riverglades 59.5 44.0 | Tran'gul
+turnin Twilight Missives | Riverglades 59.5 44.0 | Tran'gul
+accept Digging for Answers | Riverglades 59.5 44.0 | Tran'gul
+do Digging for Answers | Riverglades 50.0 47.0
+turnin Digging for Answers | Riverglades 50.0 47.0 | Clubtoe
+accept Sickening Lights | Riverglades 50.0 47.0 | Clubtoe
+accept The Purple Ones | Riverglades 50.0 47.0 | Clubtoe
+turnin The Purple Ones | Riverglades 48.0 48.0 | Twilight Brute
+do Sickening Lights | Riverglades 50.0 47.0 ?
+turnin Sickening Lights | Riverglades 50.0 47.0 | Clubtoe
+accept Twilight No More! | Riverglades 50.0 47.0 | Clubtoe
+do Twilight No More! | Riverglades 44.9 51.2
+turnin Twilight No More! | Riverglades 50.0 47.0 | Clubtoe
+accept Spread the Word | Riverglades 50.0 47.0 | Clubtoe
+turnin Spread the Word | Riverglades 59.5 44.0 | Tran'gul
+accept Land of Giants | Riverglades 59.5 44.0 | Tran'gul
+turnin Smuggler's Paradise | Riverglades 77.1 52.9 | Friz Frazzlespark
+accept Smuggler's Special | Riverglades 77.1 52.9 | Friz Frazzlespark
+turnin The Monster Surfaces | Riverglades 80.0 52.5 | Argo Brinewhistle
+turnin Unchecked Expansion | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+turnin Saltwater Savages | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+turnin Admiral Lamora | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+turnin See Ya, Scallywags! | Riverglades 79.5 52.7 | Wharfmaster Whizzbuzz
+turnin Smuggler's Special | Riverglades 91.3 39.7 | Captain Bentcoin
 accept Smuggler's Bargain | Riverglades 91.2 39.8 | Captain Haynes
-turnin Jom-jom's Escape | Riverglades 73.4 24.7 ?
-accept Might Makes Right | Riverglades 64.2 15.7 | Clugfist
-accept Unworthy Champion | Riverglades 64.2 15.7 | Clugfist
-turnin Our Ogre Friend | Riverglades 65.6 21.4 ?
-accept A Boar's Delight | Riverglades 67.0 17.2 | Gobam
-turnin Drive Them Back | Riverglades 70.7 28.1 ?
-turnin Paletusk Harvesting | Riverglades 70.7 28.1 ?
-do The Monster Surfaces | Riverglades 61.4 43.4 ?
-do See Ya, Scallywags! | Riverglades 61.4 43.4 ?
-do Admiral Lamora | Riverglades 61.4 43.4 ?
-do Smuggler's Bargain | Riverglades 61.4 43.4 ?
-do Might Makes Right | Riverglades 61.4 43.4 ?
-do Unworthy Champion | Riverglades 61.4 43.4 ?
-do A Boar's Delight | Riverglades 61.4 43.4 ?
-turnin The Monster Surfaces | Riverglades 80.0 52.5 ?
-turnin See Ya, Scallywags! | Riverglades 79.5 52.7 ?
-turnin Admiral Lamora | Riverglades 79.5 52.7 ?
-turnin Smuggler's Bargain | Riverglades 91.2 39.8 ?
+turnin Not My Circus | Riverglades 76.0 52.6 | Jasper Geartoggle
+turnin Smuggler's Bargain | Riverglades 77.1 52.9 | Friz Frazzlespark
 accept I Know a Guy | Riverglades 77.1 52.9 | Friz Frazzlespark
 accept Shipping and Handling | Riverglades 77.1 52.9 | Friz Frazzlespark
-do I Know a Guy | Riverglades 61.4 43.4 ?
-do Shipping and Handling | Riverglades 61.4 43.4 ?
 turnin I Know a Guy | Riverglades 77.1 52.9 ?
 turnin Shipping and Handling | Riverglades 77.1 52.9 ?
-turnin A Boar's Delight | Riverglades 67.0 17.2 ?
-accept A Treat for a Friend | Riverglades 67.0 17.2 | Gobam
-turnin Might Makes Right | Riverglades 64.2 15.7 ?
-turnin Unworthy Champion | Riverglades 64.2 15.7 ?
-accept Bloodmaster's Ring | Riverglades 64.2 15.7 | Clugfist
-accept Clugfist's Decree | Riverglades 64.2 15.7 | Clugfist
-accept Step One: Rock | Riverglades 69.7 25.9 | Gorgegut
-do A Treat for a Friend | Riverglades 61.4 43.4 ?
-do Bloodmaster's Ring | Riverglades 61.4 43.4 ?
-do Clugfist's Decree | Riverglades 61.4 43.4 ?
-do Step One: Rock | Riverglades 61.4 43.4 ?
-turnin Step One: Rock | Riverglades 69.7 25.9 ?
+do Key Ingredients | Riverglades 59.9 46.0 ?
+do Eye of Mugg | Riverglades 59.4 45.6 ?
+do Fetch 'n' Fletch | Riverglades 58.1 45.3 ?
+turnin Fetch 'n' Fletch | Riverglades 58.1 45.3 | Tan'jani
+accept Stick 'Em | Riverglades 58.1 45.3 | Tan'jani
+do Stick 'Em | Riverglades 49.4 69.5
+do On the Other Side | Riverglades 58.1 45.3 ?
+do Tome of Twilight | Riverglades 59.5 44.0 ?
+turnin Land of Giants | Riverglades 64.5 14.7 | Clugfist
+accept Might Makes Right | Riverglades 64.5 14.7 | Clugfist
+accept Unworthy Champion | Riverglades 64.5 14.7 | Clugfist
+do Unworthy Champion | Riverglades 73.9 26.7
+do Might Makes Right | Riverglades 76.0 28.7
+turnin Unworthy Champion | Riverglades 64.5 14.7 | Clugfist
+turnin Might Makes Right | Riverglades 64.5 14.7 | Clugfist
+accept Bloodmaster's Ring | Riverglades 64.5 14.7 | Clugfist
+accept Clugfist's Decree | Riverglades 64.5 14.7 | Clugfist
+accept Step One: Rock | Riverglades 69.6 25.9 | Gorgegut
+do Step One: Rock | Riverglades 67.1 27.6
+turnin Step One: Rock | Riverglades 67.2 21.8 | Hamur
 accept Step Two: More Rock | Riverglades 67.2 21.8 | Hamur
-turnin A Treat for a Friend | Riverglades 67.0 17.2 ?
-turnin Bloodmaster's Ring | Riverglades 64.2 15.7 ?
-turnin Clugfist's Decree | Riverglades 64.2 15.7 ?
-accept Pay to Play | Riverglades 65.6 21.4 | Jezap Jinglesprocket
+turnin Step Two: More Rock | Riverglades 67.2 21.8 | Hamur
+turnin A Treat for a Friend | Riverglades 65.6 21.3 | Jezap Jinglesprocket
+turnin Bloodmaster's Ring | Riverglades 65.6 21.3 | Jezap Jinglesprocket
+accept Pay to Play | Riverglades 65.6 21.3 | Jezap Jinglesprocket
+do Pay to Play | Riverglades 65.6 21.3 ?
+turnin Pay to Play | Riverglades 65.6 21.3 | Jezap Jinglesprocket
+turnin Clugfist's Decree | Riverglades 59.4 45.6 | Krom'rosh
 accept The Wayward Warrior | Riverglades 59.4 45.6 | Krom'rosh
-do Step Two: More Rock | Riverglades 61.4 43.4 ?
-do Pay to Play | Riverglades 61.4 43.4 ?
-do The Wayward Warrior | Riverglades 61.4 43.4 ?
-turnin The Wayward Warrior | Riverglades 59.4 45.6 ?
-turnin A Token of Vengeance | Riverglades 33.5 37.9 ?
+turnin The Wayward Warrior | Riverglades 33.5 37.9 | Da'grosh
 accept Rumblings of Discontent | Riverglades 33.5 37.9 | Da'grosh
 accept Break Their Chains | Riverglades 33.5 37.9 | Da'grosh
 accept Carving a Path | Riverglades 33.5 37.9 | Da'grosh
-do Rumblings of Discontent | Riverglades 61.4 43.4 ?
-do Break Their Chains | Riverglades 61.4 43.4 ?
-do Carving a Path | Riverglades 61.4 43.4 ?
-turnin Step Two: More Rock | Riverglades 67.2 21.8 ?
-turnin Pay to Play | Riverglades 65.6 21.4 ?
-turnin Rumblings of Discontent | Riverglades 33.5 37.9 ?
-turnin Break Their Chains | Riverglades 33.5 37.9 ?
-turnin Carving a Path | Riverglades 33.5 37.9 ?
+do Break Their Chains | Riverglades 28.0 42.7
+do Carving a Path | Riverglades 29.3 43.2
+turnin Break Their Chains | Riverglades 33.5 37.9 | Da'grosh
+turnin Carving a Path | Riverglades 33.5 37.9 | Da'grosh
 accept Bring Me His Head | Riverglades 33.5 37.9 | Da'grosh
-accept Rise Up! | Riverglades 27.7 36.5 | Crag'rog
-do Bring Me His Head | Riverglades 61.4 43.4 ?
-do Rise Up! | Riverglades 61.4 43.4 ?
-turnin Bring Me His Head | Riverglades 33.5 37.9 ?
+do Bring Me His Head | Riverglades 25.9 44.2
+turnin Bring Me His Head | Riverglades 33.5 37.9 | Da'grosh
 accept It Is Time, Brother... | Riverglades 33.5 37.9 | Da'grosh
-turnin Rise Up! | Riverglades 27.7 36.5 ?
-accept Death to the Executioner | Riverglades 27.7 36.5 | Crag'rog
-do It Is Time, Brother... | Riverglades 61.4 43.4 ?
-do Death to the Executioner | Riverglades 61.4 43.4 ?
-turnin It Is Time, Brother... | Riverglades 33.5 37.9 ?
-turnin Death to the Executioner | Riverglades 27.7 36.5 ?
-turnin Clear 'em Out | Riverglades 30.2 69.1 ?
-turnin Proof of Profit | Riverglades 30.2 69.1 ?
+do A Token of Vengeance | Riverglades 33.5 37.9 ?
+turnin A Token of Vengeance | Riverglades 33.5 37.9 ?
+do Rumblings of Discontent | Riverglades 33.5 37.9 ?
+turnin Rumblings of Discontent | Riverglades 27.3 37.0 | Crag'rog
+accept Rise Up! | Riverglades 27.3 37.0 | Crag'rog
+do Rise Up! | Riverglades 26.8 34.6
+turnin Rise Up! | Riverglades 27.3 37.0 | Crag'rog
+accept Death to the Executioner | Riverglades 27.3 37.0 | Crag'rog
+do Death to the Executioner | Riverglades 29.9 41.6
+turnin Tome of Twilight | Riverglades 59.5 44.0 ?
+turnin Eye of Mugg | Riverglades 59.4 45.6 ?
+turnin Key Ingredients | Riverglades 59.9 46.0 ?
+turnin Bristle Hills Bandits | Riverglades 59.9 46.0 | Kreza Darkthorn
+turnin Frazzlespark's Crate | Riverglades 59.4 45.6 | Krom'rosh
+turnin WANTED: Ghostmaw | Riverglades 58.1 45.3 | Tan'jani
+turnin A Serving of Strength | Riverglades 58.6 44.6 | Gorg
+turnin Stick 'Em | Riverglades 58.1 45.3 | Tan'jani
+turnin On the Other Side | Riverglades 58.1 45.3 ?
+turnin It Is Time, Brother... | Riverglades 59.4 45.6 | Krom'rosh
+turnin Death to the Executioner | Riverglades 64.5 14.7 | Clugfist
+do Jom-jom's Escape | Riverglades 64.4 15.4 ?
+turnin Jom-jom's Escape | Riverglades 64.5 14.7 | Clugfist
 ]==] },
 { name = "Shen'dralas 38-45 quests (Alliance)", faction = "A", text = [==[
 # Zone guide for Shen'dralas (Alliance): pick up quests, do them, turn them in.
@@ -1027,79 +944,75 @@ accept Ravaging Ravagers | Shen'dralas 20.9 22.7 | Nerlokh
 accept Outing Outcasts | Shen'dralas 20.9 22.7 | Nerlokh
 accept Bone Burying | Shen'dralas 20.9 22.7 | Nerlokh
 accept Saving Our Own | Shen'dralas 20.9 22.7 | Nerlokh
-accept Strange Pylons | Shen'dralas 43.7 34.4 | Shen'dralar Pylon
-do Ravaging Ravagers | Shen'dralas 44.8 53.9 ?
-do Outing Outcasts | Shen'dralas 44.8 53.9 ?
-do Bone Burying | Shen'dralas 44.8 53.9 ?
-do Saving Our Own | Shen'dralas 44.8 53.9 ?
-do Strange Pylons | Shen'dralas 44.8 53.9 ?
+accept Strange Pylons | Shen'dralas 43.7 34.7 | Shen'dralar Pylon
+do Strange Pylons | Shen'dralas 43.7 34.7
+do Bone Burying | Shen'dralas 46.3 31.9
+do Saving Our Own | Shen'dralas 48.0 29.1
 accept Long-Term Solutions | Shen'dralas 59.3 53.9 | Hagiak
 accept Threat of Starvation | Shen'dralas 59.3 53.9 | Hagiak
-do Long-Term Solutions | Shen'dralas 44.8 53.9 ?
-do Threat of Starvation | Shen'dralas 44.8 53.9 ?
-turnin Long-Term Solutions | Shen'dralas 59.3 53.9 ?
-turnin Threat of Starvation | Shen'dralas 59.3 53.9 ?
-accept Return to Orgrul | Shen'dralas 59.3 53.9 | Hagiak
-do Return to Orgrul | Shen'dralas 44.8 53.9 ?
-turnin Return to Orgrul | Shen'dralas 59.3 53.9 ?
-turnin Strange Pylons | Shen'dralas 43.7 34.4 ?
+do Long-Term Solutions | Shen'dralas 37.8 51.6
+turnin Strange Pylons | Shen'dralas 35.2 46.6 | Mordent Evenshade
 accept Fragments of the Pylons | Shen'dralas 35.2 46.6 | Mordent Evenshade
-do Fragments of the Pylons | Shen'dralas 44.8 53.9 ?
-turnin Fragments of the Pylons | Shen'dralas 35.2 46.6 ?
+do Threat of Starvation | Shen'dralas 30.6 72.9
+turnin Long-Term Solutions | Shen'dralas 59.3 53.9 | Hagiak
+turnin Threat of Starvation | Shen'dralas 59.3 53.9 | Hagiak
+accept Return to Orgrul | Shen'dralas 59.3 53.9 | Hagiak
+do Return to Orgrul | Shen'dralas 59.3 53.9 ?
+turnin Return to Orgrul | Shen'dralas 59.3 53.9 ?
+do Fragments of the Pylons | Shen'dralas 35.2 46.6 ?
+turnin Fragments of the Pylons | Shen'dralas 35.2 46.6 | Mordent Evenshade
 accept Powering the Pylons | Shen'dralas 35.2 46.6 | Mordent Evenshade
-do Powering the Pylons | Shen'dralas 44.8 53.9 ?
-turnin Powering the Pylons | Shen'dralas 35.2 46.6 ?
+do Powering the Pylons | Shen'dralas 43.7 34.7
+turnin Powering the Pylons | Shen'dralas 35.2 46.6 | Mordent Evenshade
 accept A Brief History Lesson | Shen'dralas 35.2 46.6 | Mordent Evenshade
-do A Brief History Lesson | Shen'dralas 44.8 53.9 ?
-turnin A Brief History Lesson | Shen'dralas 35.2 46.6 ?
+do A Brief History Lesson | Shen'dralas 35.2 46.6
+turnin A Brief History Lesson | Shen'dralas 35.2 46.6 | Mordent Evenshade
 accept Meeting the Magister | Shen'dralas 35.2 46.6 | Mordent Evenshade
-do Meeting the Magister | Shen'dralas 44.8 53.9 ?
 turnin Meeting the Magister | Shen'dralas 35.2 46.6 ?
 accept Phantasmal Problems | Shen'dralas 42.0 79.0 | Vindael
 accept A Heart of Crystal | Shen'dralas 46.0 78.2 | Historian Biraxas
 accept Forlorn Gardens | Shen'dralas 53.3 76.0 | Mithera
-do Phantasmal Problems | Shen'dralas 44.8 53.9 ?
-do A Heart of Crystal | Shen'dralas 44.8 53.9 ?
-do Forlorn Gardens | Shen'dralas 44.8 53.9 ?
+turnin Phantasmal Problems | Shen'dralas 42.0 79.0 ?
+accept Spectral Iron Ore | Shen'dralas 42.0 79.0 | Vindael
+do Spectral Iron Ore | Shen'dralas 44.2 88.9
+turnin Spectral Iron Ore | Shen'dralas 42.0 79.0 ?
+accept Tempered Expectations | Shen'dralas 42.0 79.0 | Vindael
+do Tempered Expectations | Shen'dralas 42.0 79.0 ?
+turnin Tempered Expectations | Shen'dralas 42.0 79.0 ?
+do Forlorn Gardens | Shen'dralas 53.3 76.0 ?
 turnin Forlorn Gardens | Shen'dralas 53.3 76.0 ?
 accept What They've Done to My Peonies | Shen'dralas 53.3 76.0 | Mithera
 accept Word of the Woods | Shen'dralas 53.3 76.0 | Mithera
+do What They've Done to My Peonies | Shen'dralas 67.4 75.1
+accept Passing the Blame | Shen'dralas 69.7 71.8 | Woodwyrd
+turnin What They've Done to My Peonies | Shen'dralas 53.3 76.0 ?
+do A Heart of Crystal | Shen'dralas 44.6 34.0
+accept Not on Squealing Terms | Shen'dralas 72.7 31.2 | Kog'thug the Brave
+do Not on Squealing Terms | Shen'dralas 72.7 31.2 ?
+turnin Not on Squealing Terms | Shen'dralas 58.1 14.8 | Quolga the Wise
+turnin Passing the Blame | Shen'dralas 72.7 31.2 | Kog'thug the Brave
+accept Agamaggan's Blood | Shen'dralas 72.7 31.2 | Kog'thug the Brave
+do Agamaggan's Blood | Shen'dralas 72.7 31.2 ?
+turnin Agamaggan's Blood | Shen'dralas 72.7 31.2 ?
+do Ravaging Ravagers | Shen'dralas 20.9 22.7 ?
+turnin Ravaging Ravagers | Shen'dralas 20.9 22.7 | Nerlokh
+do Outing Outcasts | Shen'dralas 20.9 22.7 ?
+turnin Outing Outcasts | Shen'dralas 20.9 22.7 | Nerlokh
+accept Facing the Truth | Shen'dralas 20.9 22.7 | Nerlokh
+do Facing the Truth | Shen'dralas 31.3 24.2
+turnin Saving Our Own | Shen'dralas 20.9 22.7 | Nerlokh
+turnin Bone Burying | Shen'dralas 20.9 22.7 | Nerlokh
+accept Going Home | Shen'dralas 34.1 77.9 | Rokren
 turnin A Heart of Crystal | Shen'dralas 46.0 78.2 ?
 accept Mana Mania | Shen'dralas 46.0 78.2 | Historian Biraxas
-turnin Phantasmal Problems | Shen'dralas 42.0 79.0 ?
-accept Spectral Iron Ore | Shen'dralas 42.0 79.0 | Vindael
-do What They've Done to My Peonies | Shen'dralas 44.8 53.9 ?
-do Word of the Woods | Shen'dralas 44.8 53.9 ?
-do Mana Mania | Shen'dralas 44.8 53.9 ?
-do Spectral Iron Ore | Shen'dralas 44.8 53.9 ?
-turnin What They've Done to My Peonies | Shen'dralas 53.3 76.0 ?
-turnin Word of the Woods | Shen'dralas 53.3 76.0 ?
-accept Passing the Blame | Shen'dralas 69.7 71.8 | Woodwyrd
+do Mana Mania | Shen'dralas 46.0 78.2 ?
 turnin Mana Mania | Shen'dralas 46.0 78.2 ?
-turnin Spectral Iron Ore | Shen'dralas 42.0 79.0 ?
-accept Tempered Expectations | Shen'dralas 42.0 79.0 | Vindael
-do Passing the Blame | Shen'dralas 44.8 53.9 ?
-do Tempered Expectations | Shen'dralas 44.8 53.9 ?
-turnin Tempered Expectations | Shen'dralas 42.0 79.0 ?
-turnin Passing the Blame | Shen'dralas 69.7 71.8 ?
-accept Agamaggan's Blood | Shen'dralas 72.7 31.2 | Kog'thug the Brave
-accept Not on Squealing Terms | Shen'dralas 72.7 31.2 | Kog'thug the Brave
-do Agamaggan's Blood | Shen'dralas 44.8 53.9 ?
-do Not on Squealing Terms | Shen'dralas 44.8 53.9 ?
-turnin Agamaggan's Blood | Shen'dralas 72.7 31.2 ?
-turnin Not on Squealing Terms | Shen'dralas 72.7 31.2 ?
-turnin Ravaging Ravagers | Shen'dralas 20.9 22.7 ?
-turnin Outing Outcasts | Shen'dralas 20.9 22.7 ?
-turnin Bone Burying | Shen'dralas 20.9 22.7 ?
-turnin Saving Our Own | Shen'dralas 20.9 22.7 ?
-accept Facing the Truth | Shen'dralas 20.9 22.7 | Nerlokh
-do Facing the Truth | Shen'dralas 44.8 53.9 ?
-accept Going Home | Shen'dralas 34.1 77.9 | Rokren
-do Going Home | Shen'dralas 44.8 53.9 ?
-turnin Going Home | Shen'dralas 34.1 77.9 ?
+do Going Home | Shen'dralas 34.1 77.9 ?
 turnin Facing the Truth | Shen'dralas 20.9 22.7 ?
+turnin Going Home | Shen'dralas 20.9 22.7 | Nerlokh
+turnin Word of the Woods | Shen'dralas 69.7 71.8 | Woodwyrd
 accept Rot and Regret | Shen'dralas 69.7 71.8 | Woodwyrd
-do Rot and Regret | Shen'dralas 44.8 53.9 ?
+do Rot and Regret | Shen'dralas 69.7 71.8 ?
 turnin Rot and Regret | Shen'dralas 69.7 71.8 ?
 ]==] },
 { name = "Shen'dralas 38-45 quests (Horde)", faction = "H", text = [==[
@@ -1111,83 +1024,79 @@ accept Outing Outcasts | Shen'dralas 20.9 22.7 | Nerlokh
 accept Bone Burying | Shen'dralas 20.9 22.7 | Nerlokh
 accept Khan Jehn | Shen'dralas 20.9 22.7 | Nerlokh
 accept Saving Our Own | Shen'dralas 20.9 22.7 | Nerlokh
-accept Strange Pylons | Shen'dralas 43.7 34.4 | Shen'dralar Pylon
-do Ravaging Ravagers | Shen'dralas 43.1 51.7 ?
-do Outing Outcasts | Shen'dralas 43.1 51.7 ?
-do Bone Burying | Shen'dralas 43.1 51.7 ?
-do Saving Our Own | Shen'dralas 43.1 51.7 ?
-do Strange Pylons | Shen'dralas 43.1 51.7 ?
+accept Strange Pylons | Shen'dralas 43.7 34.7 | Shen'dralar Pylon
+do Strange Pylons | Shen'dralas 43.7 34.7
+do Bone Burying | Shen'dralas 46.3 31.9
+do Saving Our Own | Shen'dralas 48.0 29.1
 accept Long-Term Solutions | Shen'dralas 59.3 53.9 | Hagiak
 accept Threat of Starvation | Shen'dralas 59.3 53.9 | Hagiak
-do Long-Term Solutions | Shen'dralas 43.1 51.7 ?
-do Threat of Starvation | Shen'dralas 43.1 51.7 ?
-turnin Long-Term Solutions | Shen'dralas 59.3 53.9 ?
-turnin Threat of Starvation | Shen'dralas 59.3 53.9 ?
-accept Return to Orgrul | Shen'dralas 59.3 53.9 | Hagiak
-do Return to Orgrul | Shen'dralas 43.1 51.7 ?
-turnin Return to Orgrul | Shen'dralas 59.3 53.9 ?
-turnin Strange Pylons | Shen'dralas 43.7 34.4 ?
+do Long-Term Solutions | Shen'dralas 37.8 51.6
+turnin Strange Pylons | Shen'dralas 35.2 46.6 | Mordent Evenshade
 accept Fragments of the Pylons | Shen'dralas 35.2 46.6 | Mordent Evenshade
-do Fragments of the Pylons | Shen'dralas 43.1 51.7 ?
-turnin Fragments of the Pylons | Shen'dralas 35.2 46.6 ?
+do Threat of Starvation | Shen'dralas 30.6 72.9
+turnin Long-Term Solutions | Shen'dralas 59.3 53.9 | Hagiak
+turnin Threat of Starvation | Shen'dralas 59.3 53.9 | Hagiak
+accept Return to Orgrul | Shen'dralas 59.3 53.9 | Hagiak
+do Return to Orgrul | Shen'dralas 59.3 53.9 ?
+turnin Return to Orgrul | Shen'dralas 59.3 53.9 ?
+do Fragments of the Pylons | Shen'dralas 35.2 46.6 ?
+turnin Fragments of the Pylons | Shen'dralas 35.2 46.6 | Mordent Evenshade
 accept Powering the Pylons | Shen'dralas 35.2 46.6 | Mordent Evenshade
-do Powering the Pylons | Shen'dralas 43.1 51.7 ?
-turnin Powering the Pylons | Shen'dralas 35.2 46.6 ?
+do Powering the Pylons | Shen'dralas 43.7 34.7
+turnin Powering the Pylons | Shen'dralas 35.2 46.6 | Mordent Evenshade
 accept A Brief History Lesson | Shen'dralas 35.2 46.6 | Mordent Evenshade
-do A Brief History Lesson | Shen'dralas 43.1 51.7 ?
-turnin A Brief History Lesson | Shen'dralas 35.2 46.6 ?
+do A Brief History Lesson | Shen'dralas 35.2 46.6
+turnin A Brief History Lesson | Shen'dralas 35.2 46.6 | Mordent Evenshade
 accept Meeting the Magister | Shen'dralas 35.2 46.6 | Mordent Evenshade
-do Meeting the Magister | Shen'dralas 43.1 51.7 ?
 turnin Meeting the Magister | Shen'dralas 35.2 46.6 ?
 accept Phantasmal Problems | Shen'dralas 42.0 79.0 | Vindael
 accept A Heart of Crystal | Shen'dralas 46.0 78.2 | Historian Biraxas
 accept Forlorn Gardens | Shen'dralas 53.3 76.0 | Mithera
-do Phantasmal Problems | Shen'dralas 43.1 51.7 ?
-do A Heart of Crystal | Shen'dralas 43.1 51.7 ?
-do Forlorn Gardens | Shen'dralas 43.1 51.7 ?
+turnin Phantasmal Problems | Shen'dralas 42.0 79.0 ?
+accept Spectral Iron Ore | Shen'dralas 42.0 79.0 | Vindael
+do Spectral Iron Ore | Shen'dralas 44.2 88.9
+turnin Spectral Iron Ore | Shen'dralas 42.0 79.0 ?
+accept Tempered Expectations | Shen'dralas 42.0 79.0 | Vindael
+do Tempered Expectations | Shen'dralas 42.0 79.0 ?
+turnin Tempered Expectations | Shen'dralas 42.0 79.0 ?
+do Forlorn Gardens | Shen'dralas 53.3 76.0 ?
 turnin Forlorn Gardens | Shen'dralas 53.3 76.0 ?
 accept What They've Done to My Peonies | Shen'dralas 53.3 76.0 | Mithera
 accept Word of the Woods | Shen'dralas 53.3 76.0 | Mithera
+do What They've Done to My Peonies | Shen'dralas 67.4 75.1
+accept Passing the Blame | Shen'dralas 69.7 71.8 | Woodwyrd
+turnin What They've Done to My Peonies | Shen'dralas 53.3 76.0 ?
+do A Heart of Crystal | Shen'dralas 44.6 34.0
+accept Not on Squealing Terms | Shen'dralas 72.7 31.2 | Kog'thug the Brave
+do Not on Squealing Terms | Shen'dralas 72.7 31.2 ?
+turnin Not on Squealing Terms | Shen'dralas 58.1 14.8 | Quolga the Wise
+turnin Passing the Blame | Shen'dralas 72.7 31.2 | Kog'thug the Brave
+accept Agamaggan's Blood | Shen'dralas 72.7 31.2 | Kog'thug the Brave
+do Agamaggan's Blood | Shen'dralas 72.7 31.2 ?
+turnin Agamaggan's Blood | Shen'dralas 72.7 31.2 ?
+turnin Bone Burying | Shen'dralas 20.9 22.7 | Nerlokh
+turnin Saving Our Own | Shen'dralas 20.9 22.7 | Nerlokh
+accept Checking Things Out | Shen'dralas 20.9 22.7 | Nerlokh
+do Ravaging Ravagers | Shen'dralas 20.9 22.7 ?
+turnin Ravaging Ravagers | Shen'dralas 20.9 22.7 | Nerlokh
+do Outing Outcasts | Shen'dralas 20.9 22.7 ?
+turnin Outing Outcasts | Shen'dralas 20.9 22.7 | Nerlokh
+accept Facing the Truth | Shen'dralas 20.9 22.7 | Nerlokh
+do Facing the Truth | Shen'dralas 31.3 24.2
+do Checking Things Out | Shen'dralas 20.9 22.7 ?
+accept Going Home | Shen'dralas 34.1 77.9 | Rokren
 turnin A Heart of Crystal | Shen'dralas 46.0 78.2 ?
 accept Mana Mania | Shen'dralas 46.0 78.2 | Historian Biraxas
-turnin Phantasmal Problems | Shen'dralas 42.0 79.0 ?
-accept Spectral Iron Ore | Shen'dralas 42.0 79.0 | Vindael
-do What They've Done to My Peonies | Shen'dralas 43.1 51.7 ?
-do Word of the Woods | Shen'dralas 43.1 51.7 ?
-do Mana Mania | Shen'dralas 43.1 51.7 ?
-do Spectral Iron Ore | Shen'dralas 43.1 51.7 ?
-turnin What They've Done to My Peonies | Shen'dralas 53.3 76.0 ?
-turnin Word of the Woods | Shen'dralas 53.3 76.0 ?
-accept Passing the Blame | Shen'dralas 69.7 71.8 | Woodwyrd
+do Mana Mania | Shen'dralas 46.0 78.2 ?
 turnin Mana Mania | Shen'dralas 46.0 78.2 ?
-turnin Spectral Iron Ore | Shen'dralas 42.0 79.0 ?
-accept Tempered Expectations | Shen'dralas 42.0 79.0 | Vindael
-do Passing the Blame | Shen'dralas 43.1 51.7 ?
-do Tempered Expectations | Shen'dralas 43.1 51.7 ?
-accept Not on Squealing Terms | Shen'dralas 72.7 31.2 | Kog'thug the Brave
-do Not on Squealing Terms | Shen'dralas 43.1 51.7 ?
-turnin Tempered Expectations | Shen'dralas 42.0 79.0 ?
-turnin Passing the Blame | Shen'dralas 69.7 71.8 ?
-turnin Not on Squealing Terms | Shen'dralas 72.7 31.2 ?
-accept Agamaggan's Blood | Shen'dralas 72.7 31.2 | Kog'thug the Brave
-do Agamaggan's Blood | Shen'dralas 43.1 51.7 ?
-turnin Agamaggan's Blood | Shen'dralas 72.7 31.2 ?
-turnin Ravaging Ravagers | Shen'dralas 20.9 22.7 ?
-turnin Outing Outcasts | Shen'dralas 20.9 22.7 ?
-turnin Bone Burying | Shen'dralas 20.9 22.7 ?
-turnin Saving Our Own | Shen'dralas 20.9 22.7 ?
-accept Facing the Truth | Shen'dralas 20.9 22.7 | Nerlokh
-accept Checking Things Out | Shen'dralas 20.9 22.7 | Nerlokh
-do Facing the Truth | Shen'dralas 43.1 51.7 ?
-do Checking Things Out | Shen'dralas 43.1 51.7 ?
-accept Going Home | Shen'dralas 34.1 77.9 | Rokren
-do Going Home | Shen'dralas 43.1 51.7 ?
-turnin Going Home | Shen'dralas 34.1 77.9 ?
+do Going Home | Shen'dralas 34.1 77.9 ?
+turnin Checking Things Out | Shen'dralas 20.9 22.7 | Nerlokh
 turnin Facing the Truth | Shen'dralas 20.9 22.7 ?
-turnin Checking Things Out | Shen'dralas 20.9 22.7 ?
+turnin Going Home | Shen'dralas 20.9 22.7 | Nerlokh
 do Khan Jehn | Desolace 66.0 80.4
+turnin Word of the Woods | Shen'dralas 69.7 71.8 | Woodwyrd
 accept Rot and Regret | Shen'dralas 69.7 71.8 | Woodwyrd
-do Rot and Regret | Shen'dralas 43.1 51.7 ?
+do Rot and Regret | Shen'dralas 69.7 71.8 ?
 turnin Rot and Regret | Shen'dralas 69.7 71.8 ?
 # Turned in outside Shen'dralas: on your way out of the zone.
 turnin Khan Jehn | Desolace 36.2 79.2 | Uthek the Wise
@@ -1197,380 +1106,349 @@ turnin Khan Jehn | Desolace 36.2 79.2 | Uthek the Wise
 # '?' = about here: the arrow follows the game's quest marker for that step.
 # Giver data: community guides (wowforeveraddon.com, bindonforever.com). Unverified.
 accept Area Denial Skunks | Mount Hyjal 43.9 37.8 | Johun "Punchy" Dillas
+do Area Denial Skunks | Mount Hyjal 43.0 36.2
 accept Siphoned Ephemeral Essence | Mount Hyjal 43.8 32.2 | Elaena Moonwhisper
 accept Stemming the Demon Tide | Mount Hyjal 43.7 31.9 | Witherbeard
-accept Kits and Cats | Mount Hyjal 31.3 50.3 | Shalla'kal
-accept Sacred Refreshment | Mount Hyjal 32.9 54.4 | Galvinquam Leafsyre
-accept Barkskin Breakout | Mount Hyjal 31.5 58.6 | Barkskin Matriarch
-accept Anywhere But Here | Mount Hyjal 20.4 59.4 | Veteran of the Third War
-accept Eyes of the Watchers | Mount Hyjal 18.8 62.0 | Eluneth
-accept Blight No More | Mount Hyjal 15.7 54.7 | Sefira Everbright
-accept Ewe Wandered Off | Mount Hyjal 15.9 52.7 | Mirt
-accept Feathers in Flight | Mount Hyjal 15.6 50.0 | Hnaz Blunderflame
-accept Now We're Cooking | Mount Hyjal 15.6 50.0 | Hnaz Blunderflame
-accept Disturbed Grave | Mount Hyjal 22.5 48.7 | Unmarked Grave
-accept Beads for Brerufa | Mount Hyjal 20.6 71.7 | Brerufa
-accept Balance Through Strength | Mount Hyjal 20.6 71.7 | Brerufa
-accept Branch Out | Mount Hyjal 25.3 75.9 | Fenwick Togglespring
-accept Barkskin Beginnings | Mount Hyjal 21.8 79.0 | Elder Mistpaw
-accept Burrow Beetles | Mount Hyjal 21.0 78.6 | Dala Fairmaw
-accept Burrow Bonding | Mount Hyjal 21.8 79.4 | Elder Pinespeaker
-accept Wicked Wisdom | Mount Hyjal 21.8 79.4 | Elder Pinespeaker
-do Area Denial Skunks | Mount Hyjal 45.4 61.6 ?
-do Siphoned Ephemeral Essence | Mount Hyjal 45.4 61.6 ?
-do Stemming the Demon Tide | Mount Hyjal 45.4 61.6 ?
-do Kits and Cats | Mount Hyjal 45.4 61.6 ?
-do Sacred Refreshment | Mount Hyjal 45.4 61.6 ?
-do Barkskin Breakout | Mount Hyjal 45.4 61.6 ?
-do Anywhere But Here | Mount Hyjal 45.4 61.6 ?
-do Eyes of the Watchers | Mount Hyjal 45.4 61.6 ?
-do Blight No More | Mount Hyjal 45.4 61.6 ?
-do Ewe Wandered Off | Mount Hyjal 45.4 61.6 ?
-do Feathers in Flight | Mount Hyjal 45.4 61.6 ?
-do Now We're Cooking | Mount Hyjal 45.4 61.6 ?
-do Disturbed Grave | Mount Hyjal 45.4 61.6 ?
-do Beads for Brerufa | Mount Hyjal 45.4 61.6 ?
-do Balance Through Strength | Mount Hyjal 45.4 61.6 ?
-do Branch Out | Mount Hyjal 45.4 61.6 ?
-do Barkskin Beginnings | Mount Hyjal 45.4 61.6 ?
-do Burrow Beetles | Mount Hyjal 45.4 61.6 ?
-do Burrow Bonding | Mount Hyjal 45.4 61.6 ?
-do Wicked Wisdom | Mount Hyjal 45.4 61.6 ?
-turnin Barkskin Breakout | Mount Hyjal 31.5 58.6 ?
-accept Open Season | Mount Hyjal 31.5 58.6 | Barkskin Matriarch
-turnin Sacred Refreshment | Mount Hyjal 32.9 54.4 ?
-turnin Kits and Cats | Mount Hyjal 31.3 50.3 ?
-turnin Disturbed Grave | Mount Hyjal 22.5 48.7 ?
-turnin Feathers in Flight | Mount Hyjal 15.6 50.0 ?
-turnin Now We're Cooking | Mount Hyjal 15.6 50.0 ?
-turnin Ewe Wandered Off | Mount Hyjal 15.9 52.7 ?
-turnin Blight No More | Mount Hyjal 15.7 54.7 ?
-accept More Work? | Mount Hyjal 15.7 54.7 | Sefira Everbright
-turnin Anywhere But Here | Mount Hyjal 20.4 59.4 ?
-turnin Eyes of the Watchers | Mount Hyjal 18.8 62.0 ?
-accept Ends Meet | Mount Hyjal 27.5 50.9 | Veteran of the Third War
-accept Trail Assist | Mount Hyjal 32.9 54.4 | Galvinquam Leafsyre
-accept Past Wing and Claw | Mount Hyjal 42.1 52.1 | Lisbael Highfeather
-accept Fetid Corruption | Mount Hyjal 48.5 56.4 | Corrupted Growth
-accept Highfeather Helper | Mount Hyjal 54.5 63.9 | Phoebe Highfeather
-accept Tarnished Treasures | Mount Hyjal 54.5 63.9 | Phoebe Highfeather
-accept Spear of the Skylord | Mount Hyjal 54.3 64.0 | Skylord Omnuron
+do Stemming the Demon Tide | Mount Hyjal 50.9 36.4
+do Siphoned Ephemeral Essence | Mount Hyjal 64.4 35.4
 accept Kindling, Kinda | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
-do Open Season | Mount Hyjal 45.4 61.6 ?
-do More Work? | Mount Hyjal 45.4 61.6 ?
-do Ends Meet | Mount Hyjal 45.4 61.6 ?
-do Trail Assist | Mount Hyjal 45.4 61.6 ?
-do Past Wing and Claw | Mount Hyjal 45.4 61.6 ?
-do Fetid Corruption | Mount Hyjal 45.4 61.6 ?
-do Highfeather Helper | Mount Hyjal 45.4 61.6 ?
-do Tarnished Treasures | Mount Hyjal 45.4 61.6 ?
-do Spear of the Skylord | Mount Hyjal 45.4 61.6 ?
-do Kindling, Kinda | Mount Hyjal 45.4 61.6 ?
-turnin Fetid Corruption | Mount Hyjal 48.5 56.4 ?
-turnin Past Wing and Claw | Mount Hyjal 42.1 52.1 ?
-turnin Trail Assist | Mount Hyjal 32.9 54.4 ?
-turnin Open Season | Mount Hyjal 31.5 58.6 ?
-turnin Ends Meet | Mount Hyjal 27.5 50.9 ?
-accept Soldier's Solace | Mount Hyjal 27.5 50.9 | Veteran of the Third War
-accept Battle Recall | Mount Hyjal 8.8 46.5 | Embroidered Scabbard
-turnin More Work? | Mount Hyjal 15.7 54.7 ?
-accept Final Death | Mount Hyjal 15.7 54.7 | Sefira Everbright
-accept More of the Same | Mount Hyjal 15.6 52.1 | Daythor Brellan
-turnin Beads for Brerufa | Mount Hyjal 20.6 71.7 ?
-turnin Balance Through Strength | Mount Hyjal 20.6 71.7 ?
-accept Of Friend and Fur | Mount Hyjal 20.6 71.7 | Brerufa
-turnin Burrow Beetles | Mount Hyjal 21.0 78.6 ?
-accept Herbs of the Hollow | Mount Hyjal 20.2 78.0 | Fennar Mossmane
-accept Water of Hyjal | Mount Hyjal 20.2 78.0 | Fennar Mossmane
-turnin Barkskin Beginnings | Mount Hyjal 21.8 79.0 ?
-turnin Burrow Bonding | Mount Hyjal 21.8 79.4 ?
-turnin Wicked Wisdom | Mount Hyjal 21.8 79.4 ?
-turnin Branch Out | Mount Hyjal 25.3 75.9 ?
-accept Tree Free | Mount Hyjal 25.3 75.9 | Fenwick Togglespring
-accept The Dying God | Mount Hyjal 36.7 78.3 | Velician
-accept A Curious Question | Mount Hyjal 48.3 85.7 | Curious Crow
-accept Notation, Notation, Notation | Mount Hyjal 48.3 85.7 | Curious Crow
-accept Leaves to Ligatures | Mount Hyjal 54.0 84.4 | Hyacinth
-accept Rub Some Dirt In It | Mount Hyjal 54.0 84.4 | Hyacinth
-turnin Highfeather Helper | Mount Hyjal 54.5 63.9 ?
-turnin Tarnished Treasures | Mount Hyjal 54.5 63.9 ?
-turnin Spear of the Skylord | Mount Hyjal 54.3 64.0 ?
-turnin Kindling, Kinda | Mount Hyjal 60.1 61.2 ?
 accept Premiere Parts | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
 accept Rubble Rummage | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
-accept A Thorn in the Paw | Mount Hyjal 68.8 50.6 | Tiala Whitemane
-accept Cult Closure | Mount Hyjal 69.0 50.0 | Thisalee Crow
-turnin Area Denial Skunks | Mount Hyjal 43.9 37.8 ?
-accept Fox Hole | Mount Hyjal 43.9 37.8 | Johun "Punchy" Dillas
-turnin Siphoned Ephemeral Essence | Mount Hyjal 43.8 32.2 ?
-turnin Stemming the Demon Tide | Mount Hyjal 43.7 31.9 ?
-accept Drawing Down the Malevolent | Mount Hyjal 43.8 32.2 | Elaena Moonwhisper
-accept Blademaster's Bonfires | Mount Hyjal 49.3 32.6 | Yashiro
-do Soldier's Solace | Mount Hyjal 45.4 61.6 ?
-do Battle Recall | Mount Hyjal 45.4 61.6 ?
-do Final Death | Mount Hyjal 45.4 61.6 ?
-do More of the Same | Mount Hyjal 45.4 61.6 ?
-do Of Friend and Fur | Mount Hyjal 45.4 61.6 ?
-do Herbs of the Hollow | Mount Hyjal 45.4 61.6 ?
-do Water of Hyjal | Mount Hyjal 45.4 61.6 ?
-do Tree Free | Mount Hyjal 45.4 61.6 ?
-do The Dying God | Mount Hyjal 45.4 61.6 ?
-do A Curious Question | Mount Hyjal 45.4 61.6 ?
-do Notation, Notation, Notation | Mount Hyjal 45.4 61.6 ?
-do Leaves to Ligatures | Mount Hyjal 45.4 61.6 ?
-do Rub Some Dirt In It | Mount Hyjal 45.4 61.6 ?
-do Premiere Parts | Mount Hyjal 45.4 61.6 ?
-do Rubble Rummage | Mount Hyjal 45.4 61.6 ?
-do A Thorn in the Paw | Mount Hyjal 45.4 61.6 ?
-do Cult Closure | Mount Hyjal 45.4 61.6 ?
-do Fox Hole | Mount Hyjal 45.4 61.6 ?
-do Drawing Down the Malevolent | Mount Hyjal 45.4 61.6 ?
-do Blademaster's Bonfires | Mount Hyjal 45.4 61.6 ?
-turnin Premiere Parts | Mount Hyjal 60.1 61.2 ?
-turnin Rubble Rummage | Mount Hyjal 60.1 61.2 ?
-accept Siegecraft | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
-turnin A Thorn in the Paw | Mount Hyjal 68.8 50.6 ?
-turnin Cult Closure | Mount Hyjal 69.0 50.0 ?
-accept A Thorny Solution | Mount Hyjal 68.8 50.6 | Tiala Whitemane
-accept Memory Mist | Mount Hyjal 69.0 50.0 | Thisalee Crow
-accept Return to Jereman | Mount Hyjal 68.8 50.6 | Tiala Whitemane
-turnin Blademaster's Bonfires | Mount Hyjal 49.3 32.6 ?
-accept Yashiro's Windwalk | Mount Hyjal 49.3 32.6 | Yashiro
-turnin Drawing Down the Malevolent | Mount Hyjal 43.8 32.2 ?
-accept As the Crow Flies | Mount Hyjal 43.8 32.2 | Elaena Moonwhisper
-turnin Fox Hole | Mount Hyjal 43.9 37.8 ?
-accept Resupply | Mount Hyjal 43.9 37.8 | Johun "Punchy" Dillas
-turnin Soldier's Solace | Mount Hyjal 27.5 50.9 ?
-turnin More of the Same | Mount Hyjal 15.6 52.1 ?
-turnin Final Death | Mount Hyjal 15.7 54.7 ?
-accept Belle's Ring | Mount Hyjal 15.7 54.7 | Sefira Everbright
-accept To the Summit of Eternity | Mount Hyjal 15.7 54.7 | Sefira Everbright
-turnin Battle Recall | Mount Hyjal 8.8 46.5 ?
-accept Lifted by Legacy | Mount Hyjal 8.8 46.5 | Veteran of the Third War
-accept Wake Memories | Mount Hyjal 8.8 46.5 | Veteran of the Third War
-turnin Of Friend and Fur | Mount Hyjal 20.6 71.7 ?
-turnin Tree Free | Mount Hyjal 25.3 75.9 ?
-accept Supply Drop | Mount Hyjal 25.3 75.9 | Fenwick Togglespring
-turnin Herbs of the Hollow | Mount Hyjal 20.2 78.0 ?
-turnin Water of Hyjal | Mount Hyjal 20.2 78.0 ?
-accept Sweetpaw Jam | Mount Hyjal 21.1 80.2 | Osi Mistpaw
-turnin The Dying God | Mount Hyjal 36.7 78.3 ?
-turnin Leaves to Ligatures | Mount Hyjal 54.0 84.4 ?
-turnin Rub Some Dirt In It | Mount Hyjal 54.0 84.4 ?
-accept Bark Bite | Mount Hyjal 54.0 84.4 | Hyacinth
-accept Celastrus the Bitter | Mount Hyjal 54.8 84.6 | Thylaen
-turnin A Curious Question | Mount Hyjal 48.3 85.7 ?
-turnin Notation, Notation, Notation | Mount Hyjal 48.3 85.7 ?
-accept A Prolific Source | Mount Hyjal 48.3 85.7 | Curious Crow
-accept Prickly Pinecones | Mount Hyjal 48.3 85.7 | Curious Crow
-accept Taste of Ash | Mount Hyjal 48.6 73.5 | Felflick
-do Siegecraft | Mount Hyjal 45.4 61.6 ?
-do A Thorny Solution | Mount Hyjal 45.4 61.6 ?
-do Memory Mist | Mount Hyjal 45.4 61.6 ?
-do Return to Jereman | Mount Hyjal 45.4 61.6 ?
-do Yashiro's Windwalk | Mount Hyjal 45.4 61.6 ?
-do As the Crow Flies | Mount Hyjal 45.4 61.6 ?
-do Resupply | Mount Hyjal 45.4 61.6 ?
-do Belle's Ring | Mount Hyjal 45.4 61.6 ?
-do To the Summit of Eternity | Mount Hyjal 45.4 61.6 ?
-do Lifted by Legacy | Mount Hyjal 45.4 61.6 ?
-do Wake Memories | Mount Hyjal 45.4 61.6 ?
-do Supply Drop | Mount Hyjal 45.4 61.6 ?
-do Sweetpaw Jam | Mount Hyjal 45.4 61.6 ?
-do Bark Bite | Mount Hyjal 45.4 61.6 ?
-do Celastrus the Bitter | Mount Hyjal 45.4 61.6 ?
-do A Prolific Source | Mount Hyjal 45.4 61.6 ?
-do Prickly Pinecones | Mount Hyjal 45.4 61.6 ?
-do Taste of Ash | Mount Hyjal 45.4 61.6 ?
-turnin Taste of Ash | Mount Hyjal 48.6 73.5 ?
-accept Crystalline Collection | Mount Hyjal 48.6 73.5 | Felflick
-turnin Bark Bite | Mount Hyjal 54.0 84.4 ?
-turnin Celastrus the Bitter | Mount Hyjal 54.8 84.6 ?
-accept Fine Feathered Friend | Mount Hyjal 53.4 84.3 | Fraxinus
-accept The Dying Ancients | Mount Hyjal 53.4 84.3 | Fraxinus
-turnin A Prolific Source | Mount Hyjal 48.3 85.7 ?
-turnin Prickly Pinecones | Mount Hyjal 48.3 85.7 ?
-accept The Experimental Method | Mount Hyjal 48.3 85.7 | Curious Crow
+do Kindling, Kinda | Mount Hyjal 64.0 69.4
+accept One Person's Trash | Mount Hyjal 75.3 77.4 | Loose Cog
 accept Hope for Hatchlings | Mount Hyjal 73.3 81.9 | Ketharas
 accept Seeds for a New Season | Mount Hyjal 73.3 81.9 | Ketharas
 accept Aid from Moonglade | Mount Hyjal 73.3 81.9 | Ketharas
-turnin Siegecraft | Mount Hyjal 60.1 61.2 ?
-accept Drum Up Trouble | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
-turnin A Thorny Solution | Mount Hyjal 68.8 50.6 ?
-turnin Memory Mist | Mount Hyjal 69.0 50.0 ?
-turnin Return to Jereman | Mount Hyjal 68.8 50.6 ?
-accept Summit Sentries | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+accept Taking to New Heights | Mount Hyjal 73.3 81.9 | Ketharas
+accept The Capricious Corvid | Mount Hyjal 73.3 81.9 | Ketharas
+do Hope for Hatchlings | Mount Hyjal 76.9 74.1
+do Seeds for a New Season | Mount Hyjal 77.3 73.4
+accept Venom Maws | Mount Hyjal 79.8 70.7 | Quintus Wainworth
+turnin Seeds for a New Season | Mount Hyjal 73.3 81.9 | Ketharas
+accept Violence Into Verdure | Mount Hyjal 73.3 81.9 | Ketharas
+accept Leaves to Ligatures | Mount Hyjal 54.0 84.4 | Hyacinth
+accept Rub Some Dirt In It | Mount Hyjal 54.0 84.4 | Hyacinth
+accept Celastrus the Bitter | Mount Hyjal 54.8 84.6 | Thylaen
+do Rub Some Dirt In It | Mount Hyjal 61.2 83.2
+do Celastrus the Bitter | Mount Hyjal 65.6 72.5
+do Leaves to Ligatures | Mount Hyjal 64.0 69.4
+turnin Taking to New Heights | Mount Hyjal 54.3 64.0 | Skylord Omnuron
+accept A Bit of the Sky | Mount Hyjal 54.3 64.0 | Skylord Omnuron
+accept Highfeather Helper | Mount Hyjal 54.5 63.9 | Phoebe Highfeather
+accept Tarnished Treasures | Mount Hyjal 54.5 63.9 | Phoebe Highfeather
+accept Spear of the Skylord | Mount Hyjal 54.3 64.0 | Skylord Omnuron
+do Highfeather Helper | Mount Hyjal 51.5 58.3
+do Spear of the Skylord | Mount Hyjal 50.8 58.0
+do A Bit of the Sky | Mount Hyjal 47.8 59.5
+do Tarnished Treasures | Mount Hyjal 48.8 58.7
+accept Fetid Corruption | Mount Hyjal 48.5 56.3 | Corrupted Growth
+do Fetid Corruption | Mount Hyjal 48.5 56.3
+accept Past Wing and Claw | Mount Hyjal 42.1 52.1 | Lisbael Highfeather
+accept Sacred Refreshment | Mount Hyjal 32.9 54.4 | Galvinquam Leafsyre
+turnin Area Denial Skunks | Mount Hyjal 43.9 37.8 | Johun "Punchy" Dillas
+accept Fox Hole | Mount Hyjal 43.9 37.8 | Johun "Punchy" Dillas
+do Fox Hole | Mount Hyjal 43.2 34.1
+turnin Siphoned Ephemeral Essence | Mount Hyjal 43.8 32.2 | Elaena Moonwhisper
+accept Drawing Down the Malevolent | Mount Hyjal 43.8 32.2 | Elaena Moonwhisper
+turnin Fox Hole | Mount Hyjal 43.9 37.8 | Johun "Punchy" Dillas
+accept Resupply | Mount Hyjal 43.9 37.8 | Johun "Punchy" Dillas
+do Rubble Rummage | Mount Hyjal 52.8 33.3
+do Drawing Down the Malevolent | Mount Hyjal 58.5 33.2
+turnin Stemming the Demon Tide | Mount Hyjal 43.7 31.9 | Witherbeard
+turnin Drawing Down the Malevolent | Mount Hyjal 43.8 32.2 | Elaena Moonwhisper
+accept As the Crow Flies | Mount Hyjal 43.8 32.2 | Elaena Moonwhisper
+accept Kits and Cats | Mount Hyjal 31.3 50.3 | Shalla'kal
+do Kits and Cats | Mount Hyjal 38.5 47.3
+turnin Kits and Cats | Mount Hyjal 31.3 50.3 | Shalla'kal
+accept Ends Meet | Mount Hyjal 27.5 50.9 | Veteran of the Third War
+turnin Highfeather Helper | Mount Hyjal 54.5 63.9 | Phoebe Highfeather
+turnin Spear of the Skylord | Mount Hyjal 54.3 64.0 | Skylord Omnuron
+turnin Tarnished Treasures | Mount Hyjal 54.5 63.9 | Phoebe Highfeather
+turnin Fetid Corruption | Mount Hyjal 54.5 63.9 | Phoebe Highfeather
+turnin Past Wing and Claw | Mount Hyjal 54.5 63.9 | Phoebe Highfeather
+turnin Rubble Rummage | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
+accept Siegecraft | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
+accept A Thorn in the Paw | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+accept Cult Closure | Mount Hyjal 69.0 50.0 | Thisalee Crow
+accept Return to Jereman | Mount Hyjal 68.8 50.6 | Tiala Whitemane
 accept Mending Communications | Mount Hyjal 70.9 51.5 | Sebelia
 accept Blackthorne Blackout | Mount Hyjal 70.7 51.2 | Rhylin Stonethorn
-turnin Yashiro's Windwalk | Mount Hyjal 49.3 32.6 ?
-turnin As the Crow Flies | Mount Hyjal 43.8 32.2 ?
-turnin Resupply | Mount Hyjal 43.9 37.8 ?
-accept Avalanche of Corruption | Mount Hyjal 43.9 37.8 | Johun "Punchy" Dillas
-accept Maerion's Misery | Mount Hyjal 63.3 25.9 | Maerion Thaelemaches
-accept Challenger of the Gods | Mount Hyjal 76.9 35.4 | Bookshelf
-do Crystalline Collection | Mount Hyjal 45.4 61.6 ?
-do Fine Feathered Friend | Mount Hyjal 45.4 61.6 ?
-do The Dying Ancients | Mount Hyjal 45.4 61.6 ?
-do The Experimental Method | Mount Hyjal 45.4 61.6 ?
-do Hope for Hatchlings | Mount Hyjal 45.4 61.6 ?
-do Seeds for a New Season | Mount Hyjal 45.4 61.6 ?
-do Aid from Moonglade | Mount Hyjal 45.4 61.6 ?
-do Drum Up Trouble | Mount Hyjal 45.4 61.6 ?
-do Summit Sentries | Mount Hyjal 45.4 61.6 ?
-do Mending Communications | Mount Hyjal 45.4 61.6 ?
-do Blackthorne Blackout | Mount Hyjal 45.4 61.6 ?
-do Avalanche of Corruption | Mount Hyjal 45.4 61.6 ?
-do Maerion's Misery | Mount Hyjal 45.4 61.6 ?
-do Challenger of the Gods | Mount Hyjal 45.4 61.6 ?
-turnin Crystalline Collection | Mount Hyjal 48.6 73.5 ?
-accept A Revenge So Sweet | Mount Hyjal 48.6 73.5 | Felflick
-turnin Fine Feathered Friend | Mount Hyjal 53.4 84.3 ?
-turnin The Dying Ancients | Mount Hyjal 53.4 84.3 ?
-turnin The Experimental Method | Mount Hyjal 48.3 85.7 ?
-accept The Western Post | Mount Hyjal 48.3 85.7 | Curious Crow
-accept The Hydra's Head | Mount Hyjal 48.6 73.5 | Felflick
-turnin Drum Up Trouble | Mount Hyjal 60.1 61.2 ?
-turnin Summit Sentries | Mount Hyjal 68.8 50.6 ?
 accept Twisted Tools | Mount Hyjal 68.9 48.4 | Toron Rockhoof
 accept Cleansing Winds | Mount Hyjal 68.3 46.7 | Marn Euhorn
 accept Power Wash | Mount Hyjal 68.3 46.7 | Marn Euhorn
+do Cult Closure | Mount Hyjal 72.3 40.4
+do Twisted Tools | Mount Hyjal 72.3 40.4
+do A Thorn in the Paw | Mount Hyjal 74.7 40.3
+do Blackthorne Blackout | Mount Hyjal 76.2 31.2
+turnin Twisted Tools | Mount Hyjal 68.9 48.4 | Toron Rockhoof
+turnin Cult Closure | Mount Hyjal 69.0 50.0 | Thisalee Crow
+turnin A Thorn in the Paw | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+accept A Thorny Solution | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+accept Memory Mist | Mount Hyjal 69.0 50.0 | Thisalee Crow
+accept Summit Sentries | Mount Hyjal 68.8 50.6 | Tiala Whitemane
 turnin Mending Communications | Mount Hyjal 70.9 51.5 ?
-turnin Blackthorne Blackout | Mount Hyjal 70.7 51.2 ?
-turnin Challenger of the Gods | Mount Hyjal 76.9 35.4 ?
-turnin Maerion's Misery | Mount Hyjal 63.3 25.9 ?
-accept Blind Vengeance | Mount Hyjal 63.3 25.9 | Maerion Thaelemaches
-turnin Avalanche of Corruption | Mount Hyjal 43.9 37.8 ?
-accept Gathering Storm | Mount Hyjal 43.9 37.8 | Johun "Punchy" Dillas
-do A Revenge So Sweet | Mount Hyjal 45.4 61.6 ?
-do The Western Post | Mount Hyjal 45.4 61.6 ?
-do The Hydra's Head | Mount Hyjal 45.4 61.6 ?
-do Twisted Tools | Mount Hyjal 45.4 61.6 ?
-do Cleansing Winds | Mount Hyjal 45.4 61.6 ?
-do Power Wash | Mount Hyjal 45.4 61.6 ?
-do Blind Vengeance | Mount Hyjal 45.4 61.6 ?
-do Gathering Storm | Mount Hyjal 45.4 61.6 ?
-turnin A Revenge So Sweet | Mount Hyjal 48.6 73.5 ?
-turnin The Hydra's Head | Mount Hyjal 48.6 73.5 ?
+turnin Blackthorne Blackout | Mount Hyjal 70.7 51.2 | Rhylin Stonethorn
+accept Blademaster's Bonfires | Mount Hyjal 49.3 32.6 | Yashiro
+do Blademaster's Bonfires | Mount Hyjal 49.3 32.6 ?
+turnin Blademaster's Bonfires | Mount Hyjal 49.3 32.6 | Yashiro
+accept Yashiro's Windwalk | Mount Hyjal 49.3 32.6 | Yashiro
+do Yashiro's Windwalk | Mount Hyjal 61.5 31.7
+turnin Yashiro's Windwalk | Mount Hyjal 49.3 32.6 | Yashiro
+accept Maerion's Misery | Mount Hyjal 63.4 26.1 | Maerion Thaelemaches
+do Maerion's Misery | Mount Hyjal 64.4 35.4
+turnin Maerion's Misery | Mount Hyjal 63.4 26.1 | Maerion Thaelemaches
+accept Blind Vengeance | Mount Hyjal 63.4 26.1 | Maerion Thaelemaches
+do Blind Vengeance | Mount Hyjal 63.4 26.1 ?
+turnin Blind Vengeance | Mount Hyjal 63.4 26.1 | Maerion Thaelemaches
+accept Challenger of the Gods | Mount Hyjal 76.9 35.5 | Bookshelf
+do A Thorny Solution | Mount Hyjal 68.8 50.6 ?
+do Summit Sentries | Mount Hyjal 68.8 50.6 ?
+do Memory Mist | Mount Hyjal 69.0 50.0 ?
+do Power Wash | Mount Hyjal 68.3 46.7 ?
+do Cleansing Winds | Mount Hyjal 36.5 66.8
+accept Barkskin Breakout | Mount Hyjal 31.5 58.6 | Barkskin Matriarch
+do Barkskin Breakout | Mount Hyjal 30.2 58.0
+turnin Barkskin Breakout | Mount Hyjal 31.5 58.6 | Barkskin Matriarch
+accept Open Season | Mount Hyjal 31.5 58.6 | Barkskin Matriarch
+accept Anywhere But Here | Mount Hyjal 20.4 59.3 | Veteran of the Third War
+accept Eyes of the Watchers | Mount Hyjal 18.8 62.0 | Eluneth
+accept Blight No More | Mount Hyjal 15.7 54.7 | Sefira Everbright
+accept Final Death | Mount Hyjal 15.7 54.7 | Sefira Everbright
+do Eyes of the Watchers | Mount Hyjal 24.6 53.1
+do Blight No More | Mount Hyjal 23.6 52.9
+do Final Death | Mount Hyjal 26.4 55.2
+turnin Eyes of the Watchers | Mount Hyjal 18.8 62.0 | Eluneth
+turnin Blight No More | Mount Hyjal 15.7 54.7 | Sefira Everbright
+turnin Final Death | Mount Hyjal 15.7 54.7 | Sefira Everbright
+accept More Work? | Mount Hyjal 15.7 54.7 | Sefira Everbright
+accept To the Summit of Eternity | Mount Hyjal 15.7 54.7 | Sefira Everbright
+turnin More Work? | Mount Hyjal 15.6 52.1 | Daythor Brellan
+accept Ewe Wandered Off | Mount Hyjal 15.9 52.7 | Mirt
+accept More of the Same | Mount Hyjal 15.6 52.1 | Daythor Brellan
+turnin More of the Same | Mount Hyjal 15.7 54.7 | Sefira Everbright
+accept Belle's Ring | Mount Hyjal 15.7 54.7 | Sefira Everbright
+accept Feathers in Flight | Mount Hyjal 15.6 50.0 | Hnaz Blunderflame
+turnin Anywhere But Here | Mount Hyjal 8.8 46.5 | Embroidered Scabbard
+accept Battle Recall | Mount Hyjal 8.8 46.5 | Embroidered Scabbard
+do Battle Recall | Mount Hyjal 8.8 46.5 ?
+turnin Battle Recall | Mount Hyjal 8.8 46.5 | Veteran of the Third War
+accept Lifted by Legacy | Mount Hyjal 8.8 46.5 | Veteran of the Third War
+turnin Lifted by Legacy | Mount Hyjal 8.8 46.5 ?
+accept Wake Memories | Mount Hyjal 8.8 46.5 | Veteran of the Third War
+turnin Wake Memories | Mount Hyjal 8.8 46.5 ?
+accept Now We're Cooking | Mount Hyjal 15.6 50.0 | Hnaz Blunderflame
+accept Disturbed Grave | Mount Hyjal 22.5 48.6 | Unmarked Grave
+do Disturbed Grave | Mount Hyjal 24.6 53.8
+accept Beads for Brerufa | Mount Hyjal 20.6 71.7 | Brerufa
+do Beads for Brerufa | Mount Hyjal 20.6 71.7 ?
+accept Balance Through Strength | Mount Hyjal 20.6 71.7 | Brerufa
+do Balance Through Strength | Mount Hyjal 37.9 68.4
+turnin Balance Through Strength | Mount Hyjal 20.6 71.7 | Brerufa
+accept Of Friend and Fur | Mount Hyjal 20.6 71.7 | Brerufa
+do Of Friend and Fur | Mount Hyjal 20.6 71.7 ?
+accept Barkskin Beginnings | Mount Hyjal 21.8 79.0 | Elder Mistpaw
+accept Burrow Beetles | Mount Hyjal 21.1 78.5 | Dala Fairmaw
+turnin The Capricious Corvid | Mount Hyjal 48.3 85.7 | Curious Crow
+accept A Curious Question | Mount Hyjal 48.3 85.7 | Curious Crow
+turnin Rub Some Dirt In It | Mount Hyjal 54.0 84.4 | Hyacinth
+turnin Celastrus the Bitter | Mount Hyjal 54.8 84.6 | Thylaen
+turnin Leaves to Ligatures | Mount Hyjal 54.0 84.4 | Hyacinth
+accept Bark Bite | Mount Hyjal 54.0 84.4 | Hyacinth
+do Bark Bite | Mount Hyjal 53.3 84.3
+turnin Bark Bite | Mount Hyjal 53.3 84.3 | Fraxinus
+accept Fine Feathered Friend | Mount Hyjal 53.3 84.3 | Fraxinus
+accept The Dying Ancients | Mount Hyjal 53.3 84.3 | Fraxinus
+accept Notation, Notation, Notation | Mount Hyjal 48.3 85.7 | Curious Crow
+accept Heading Up the Mountain | Mount Hyjal 48.3 85.7 | Curious Crow
+turnin A Curious Question | Mount Hyjal 48.6 73.5 | Felflick
+accept Taste of Ash | Mount Hyjal 48.6 73.5 | Felflick
+do Notation, Notation, Notation | Mount Hyjal 49.3 69.5
+do Taste of Ash | Mount Hyjal 49.3 69.5
+turnin Taste of Ash | Mount Hyjal 48.6 73.5 | Felflick
+accept Crystalline Collection | Mount Hyjal 48.6 73.5 | Felflick
+do Crystalline Collection | Mount Hyjal 44.9 77.5
+turnin Crystalline Collection | Mount Hyjal 48.6 73.5 | Felflick
+accept A Revenge So Sweet | Mount Hyjal 48.6 73.5 | Felflick
+do A Revenge So Sweet | Mount Hyjal 49.2 70.4
+accept The Hydra's Head | Mount Hyjal 48.6 73.5 | Felflick
+do The Hydra's Head | Mount Hyjal 46.3 68.7
+turnin The Hydra's Head | Mount Hyjal 48.6 73.5 | Felflick
 accept A Fitting End | Mount Hyjal 48.6 73.5 | Felflick
-do A Fitting End | Mount Hyjal 45.4 61.6 ?
-turnin A Fitting End | Mount Hyjal 48.6 73.5 ?
-accept Amalgamated Marrow | Mount Hyjal 40.8 80.2 | Bone Pile
-turnin The Western Post | Mount Hyjal 48.3 85.7 ?
-turnin Hope for Hatchlings | Mount Hyjal 73.3 81.9 ?
-turnin Seeds for a New Season | Mount Hyjal 73.3 81.9 ?
-turnin Aid from Moonglade | Mount Hyjal 73.3 81.9 ?
-accept Violence Into Verdure | Mount Hyjal 73.3 81.9 | Ketharas
-accept Taking to New Heights | Mount Hyjal 73.3 81.9 | Ketharas
-accept The Capricious Corvid | Mount Hyjal 73.3 81.9 | Ketharas
-accept One Person's Trash | Mount Hyjal 75.3 77.4 | Loose Cog
-accept Venom Maws | Mount Hyjal 79.8 70.7 | Quintus Wainworth
-turnin Twisted Tools | Mount Hyjal 68.9 48.4 ?
-turnin Cleansing Winds | Mount Hyjal 68.3 46.7 ?
-turnin Power Wash | Mount Hyjal 68.3 46.7 ?
-accept Arch Absolution | Mount Hyjal 68.3 46.7 | Marn Euhorn
-accept Bait the Beast | Mount Hyjal 68.7 46.8 | Fayran Elthas
-accept Rootwork | Mount Hyjal 68.3 46.7 | Marn Euhorn
-turnin Blind Vengeance | Mount Hyjal 63.3 25.9 ?
-turnin Gathering Storm | Mount Hyjal 43.9 37.8 ?
-accept A Shaw Deal | Mount Hyjal 43.9 37.8 | Johun "Punchy" Dillas
-do Amalgamated Marrow | Mount Hyjal 45.4 61.6 ?
-do Violence Into Verdure | Mount Hyjal 45.4 61.6 ?
-do Taking to New Heights | Mount Hyjal 45.4 61.6 ?
-do The Capricious Corvid | Mount Hyjal 45.4 61.6 ?
-do One Person's Trash | Mount Hyjal 45.4 61.6 ?
-do Venom Maws | Mount Hyjal 45.4 61.6 ?
-do Arch Absolution | Mount Hyjal 45.4 61.6 ?
-do Bait the Beast | Mount Hyjal 45.4 61.6 ?
-do Rootwork | Mount Hyjal 45.4 61.6 ?
-do A Shaw Deal | Mount Hyjal 45.4 61.6 ?
-turnin Amalgamated Marrow | Mount Hyjal 40.8 80.2 ?
+do A Fitting End | Mount Hyjal 40.8 80.3
+turnin A Fitting End | Mount Hyjal 40.8 80.3 | Bone Pile
+accept Amalgamated Marrow | Mount Hyjal 40.8 80.3 | Bone Pile
+do Amalgamated Marrow | Mount Hyjal 40.7 80.4
+turnin Notation, Notation, Notation | Mount Hyjal 48.3 85.7 | Curious Crow
+accept A Prolific Source | Mount Hyjal 48.3 85.7 | Curious Crow
+accept Prickly Pinecones | Mount Hyjal 48.3 85.7 | Curious Crow
+turnin A Revenge So Sweet | Mount Hyjal 48.6 73.5 | Felflick
+turnin Amalgamated Marrow | Mount Hyjal 48.6 73.5 | Felflick
 accept A Revenge Now Bitter | Mount Hyjal 48.6 73.5 | Felflick
-do A Revenge Now Bitter | Mount Hyjal 45.4 61.6 ?
-turnin A Revenge Now Bitter | Mount Hyjal 48.6 73.5 ?
-turnin Supply Drop | Mount Hyjal 25.3 75.9 ?
+do A Revenge Now Bitter | Mount Hyjal 48.6 73.5
+do Prickly Pinecones | Mount Hyjal 48.6 87.3
+accept The Dying God | Mount Hyjal 36.7 78.2 | Velician
+do A Prolific Source | Mount Hyjal 71.0 77.5
+do Feathers in Flight | Mount Hyjal 73.7 77.9
+turnin Prickly Pinecones | Mount Hyjal 48.3 85.7 | Curious Crow
+turnin A Prolific Source | Mount Hyjal 48.3 85.7 | Curious Crow
+accept The Experimental Method | Mount Hyjal 48.3 85.7 | Curious Crow
+accept Branch Out | Mount Hyjal 25.3 75.9 | Fenwick Togglespring
+do Branch Out | Mount Hyjal 24.8 77.7
+turnin Branch Out | Mount Hyjal 25.3 75.9 | Fenwick Togglespring
+accept Tree Free | Mount Hyjal 25.3 75.9 | Fenwick Togglespring
+do Tree Free | Mount Hyjal 25.3 76.3
+turnin Tree Free | Mount Hyjal 25.3 75.9 | Fenwick Togglespring
+accept Supply Drop | Mount Hyjal 25.3 75.9 | Fenwick Togglespring
+turnin Supply Drop | Mount Hyjal 25.5 74.6 | Personal Survival Pack
 accept Contents Under Pressure | Mount Hyjal 25.5 74.6 | Personal Survival Pack
-turnin Sweetpaw Jam | Mount Hyjal 21.1 80.2 ?
+do Burrow Beetles | Mount Hyjal 21.5 78.5
+accept Herbs of the Hollow | Mount Hyjal 20.2 78.0 | Fennar Mossmane
+accept Burrow Bonding | Mount Hyjal 21.8 79.4 | Elder Pinespeaker
+turnin Now We're Cooking | Mount Hyjal 15.6 50.0 | Hnaz Blunderflame
+turnin Feathers in Flight | Mount Hyjal 15.6 50.0 | Hnaz Blunderflame
+do Herbs of the Hollow | Mount Hyjal 20.2 78.0 ?
+accept Water of Hyjal | Mount Hyjal 20.2 78.0 | Fennar Mossmane
+do Water of Hyjal | Mount Hyjal 20.2 78.0 ?
+turnin Of Friend and Fur | Mount Hyjal 21.1 80.2 | Osi Mistpaw
+accept Sweetpaw Jam | Mount Hyjal 21.1 80.2 | Osi Mistpaw
+do Sweetpaw Jam | Mount Hyjal 30.3 76.6
+turnin Sweetpaw Jam | Mount Hyjal 21.1 80.2 | Osi Mistpaw
 accept Meet the Elders | Mount Hyjal 21.1 80.2 | Osi Mistpaw
-do Contents Under Pressure | Mount Hyjal 45.4 61.6 ?
-do Meet the Elders | Mount Hyjal 45.4 61.6 ?
-turnin Contents Under Pressure | Mount Hyjal 25.5 74.6 ?
-turnin Meet the Elders | Mount Hyjal 21.1 80.2 ?
+do Meet the Elders | Mount Hyjal 21.8 79.4
+turnin Meet the Elders | Mount Hyjal 21.8 79.0 | Elder Mistpaw
 accept Barkbound Blessings | Mount Hyjal 20.8 79.8 | Suma Mossmane
 accept Deal Dread to Deadwood | Mount Hyjal 21.8 79.0 | Elder Mistpaw
+do Barkbound Blessings | Mount Hyjal 31.2 78.9
+do Deal Dread to Deadwood | Mount Hyjal 33.1 69.8
+turnin Water of Hyjal | Mount Hyjal 20.2 78.0 | Fennar Mossmane
+turnin Herbs of the Hollow | Mount Hyjal 20.2 78.0 | Fennar Mossmane
+turnin Barkbound Blessings | Mount Hyjal 20.8 79.8 | Suma Mossmane
+turnin Burrow Beetles | Mount Hyjal 21.1 78.5 | Dala Fairmaw
+turnin Deal Dread to Deadwood | Mount Hyjal 21.8 79.4 | Elder Pinespeaker
+accept Wicked Wisdom | Mount Hyjal 21.8 79.4 | Elder Pinespeaker
+do Burrow Bonding | Mount Hyjal 21.8 79.4 ?
+turnin Burrow Bonding | Mount Hyjal 21.8 79.4 | Elder Pinespeaker
 accept Windswept Wards | Mount Hyjal 18.5 78.6 | Thobon Sapclaw
-turnin Belle's Ring | Mount Hyjal 15.7 54.7 ?
-turnin To the Summit of Eternity | Mount Hyjal 15.7 54.7 ?
-turnin Lifted by Legacy | Mount Hyjal 8.8 46.5 ?
-turnin Wake Memories | Mount Hyjal 8.8 46.5 ?
-do Barkbound Blessings | Mount Hyjal 45.4 61.6 ?
-do Deal Dread to Deadwood | Mount Hyjal 45.4 61.6 ?
-do Windswept Wards | Mount Hyjal 45.4 61.6 ?
-turnin A Shaw Deal | Mount Hyjal 43.9 37.8 ?
-turnin Arch Absolution | Mount Hyjal 68.3 46.7 ?
-turnin Bait the Beast | Mount Hyjal 68.7 46.8 ?
-turnin Rootwork | Mount Hyjal 68.3 46.7 ?
-turnin Venom Maws | Mount Hyjal 79.8 70.7 ?
-turnin One Person's Trash | Mount Hyjal 75.3 77.4 ?
-turnin Violence Into Verdure | Mount Hyjal 73.3 81.9 ?
-turnin Taking to New Heights | Mount Hyjal 73.3 81.9 ?
-turnin The Capricious Corvid | Mount Hyjal 73.3 81.9 ?
+do Barkskin Beginnings | Mount Hyjal 21.8 79.0 ?
+turnin Barkskin Beginnings | Mount Hyjal 21.8 79.0 | Elder Mistpaw
+do Wicked Wisdom | Mount Hyjal 21.8 79.4 ?
+turnin Wicked Wisdom | Mount Hyjal 21.8 79.4 | Elder Pinespeaker
+do Contents Under Pressure | Mount Hyjal 25.5 74.6 ?
+turnin Contents Under Pressure | Mount Hyjal 25.5 74.6 | Personal Survival Pack
+do Windswept Wards | Mount Hyjal 51.3 58.3
+turnin Cleansing Winds | Mount Hyjal 68.3 46.7 | Marn Euhorn
+accept Arch Absolution | Mount Hyjal 68.3 46.7 | Marn Euhorn
+accept Rootwork | Mount Hyjal 68.3 46.7 | Marn Euhorn
+do Rootwork | Mount Hyjal 68.3 46.7 ?
+do Premiere Parts | Mount Hyjal 60.1 61.2 ?
+do Siegecraft | Mount Hyjal 60.1 61.2 ?
+turnin Siegecraft | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
+accept Drum Up Trouble | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
+do Drum Up Trouble | Mount Hyjal 60.5 62.6
+turnin Drum Up Trouble | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
+accept Bait the Beast | Mount Hyjal 68.7 46.8 | Fayran Elthas
+do Bait the Beast | Mount Hyjal 69.2 24.0
+do Venom Maws | Mount Hyjal 79.8 70.7 ?
+turnin Hope for Hatchlings | Mount Hyjal 73.3 81.9 | Ketharas
+do Aid from Moonglade | Mount Hyjal 73.3 81.9 ?
+do Violence Into Verdure | Mount Hyjal 73.3 81.9 ?
+do One Person's Trash | Mount Hyjal 75.3 77.4 ?
+turnin One Person's Trash | Mount Hyjal 73.3 81.9 | Ketharas
 accept The Bounty of Nature | Mount Hyjal 73.3 81.9 | Ketharas
 accept Woods Workshop | Mount Hyjal 73.3 81.9 | Ketharas
-accept Heading Up the Mountain | Mount Hyjal 48.3 85.7 | Curious Crow
-accept A Bit of the Sky | Mount Hyjal 54.3 64.0 | Skylord Omnuron
-do The Bounty of Nature | Mount Hyjal 45.4 61.6 ?
-do Woods Workshop | Mount Hyjal 45.4 61.6 ?
-do Heading Up the Mountain | Mount Hyjal 45.4 61.6 ?
-do A Bit of the Sky | Mount Hyjal 45.4 61.6 ?
-turnin A Bit of the Sky | Mount Hyjal 54.3 64.0 ?
-turnin Heading Up the Mountain | Mount Hyjal 48.3 85.7 ?
-turnin The Bounty of Nature | Mount Hyjal 73.3 81.9 ?
-turnin Woods Workshop | Mount Hyjal 73.3 81.9 ?
+do The Bounty of Nature | Mount Hyjal 77.0 74.1
+turnin Violence Into Verdure | Mount Hyjal 73.3 81.9 | Ketharas
+turnin The Bounty of Nature | Mount Hyjal 73.3 81.9 | Ketharas
 accept Rites of Respect | Mount Hyjal 73.3 81.9 | Ketharas
-do Rites of Respect | Mount Hyjal 45.4 61.6 ?
-accept Violent Venison | Mount Hyjal 41.3 45.3 | Jereman
-accept The Balance of Life and Death | Mount Hyjal 41.3 45.3 | Jereman
-accept A Clever Creature | Mount Hyjal 41.3 45.3 | Jereman
-do Violent Venison | Mount Hyjal 45.4 61.6 ?
-do The Balance of Life and Death | Mount Hyjal 45.4 61.6 ?
-do A Clever Creature | Mount Hyjal 45.4 61.6 ?
-turnin Violent Venison | Mount Hyjal 41.3 45.3 ?
-turnin The Balance of Life and Death | Mount Hyjal 41.3 45.3 ?
-turnin A Clever Creature | Mount Hyjal 41.3 45.3 ?
+do Rites of Respect | Mount Hyjal 73.3 81.9 ?
+turnin Rites of Respect | Mount Hyjal 73.3 81.9 | Ketharas
+accept Ancient Allies | Mount Hyjal 73.3 81.9 | Ketharas
+turnin Ancient Allies | Mount Hyjal 53.3 84.3 | Fraxinus
+do The Dying Ancients | Mount Hyjal 53.3 84.3 ?
+turnin The Dying Ancients | Mount Hyjal 53.3 84.3 | Fraxinus
+turnin Premiere Parts | Mount Hyjal 60.1 61.2 | Nami
+turnin Kindling, Kinda | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
+turnin Woods Workshop | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
+turnin Windswept Wards | Mount Hyjal 18.5 78.6 | Thobon Sapclaw
+do Open Season | Mount Hyjal 31.5 58.6 ?
+turnin Beads for Brerufa | Mount Hyjal 20.6 71.7 ?
+turnin Open Season | Mount Hyjal 20.6 71.7 | Brerufa
+turnin Belle's Ring | Mount Hyjal 15.6 52.1 | Daythor Brellan
+do Ewe Wandered Off | Mount Hyjal 15.9 52.7 ?
+turnin Ewe Wandered Off | Mount Hyjal 15.9 52.7 ?
+do Ends Meet | Mount Hyjal 27.5 50.9 ?
+turnin Ends Meet | Mount Hyjal 27.5 50.9 | Veteran of the Third War
+accept Soldier's Solace | Mount Hyjal 27.5 50.9 | Veteran of the Third War
+do Soldier's Solace | Mount Hyjal 27.5 50.9 ?
+turnin Soldier's Solace | Mount Hyjal 29.0 52.8 | Battle Cache
+do Sacred Refreshment | Mount Hyjal 32.9 54.4 ?
+turnin Sacred Refreshment | Mount Hyjal 32.9 54.4 | Galvinquam Leafsyre
+accept Trail Assist | Mount Hyjal 32.9 54.4 | Galvinquam Leafsyre
+turnin Bait the Beast | Mount Hyjal 68.7 46.8 | Fayran Elthas
+turnin Rootwork | Mount Hyjal 68.3 46.7 | Marn Euhorn
+turnin Arch Absolution | Mount Hyjal 68.3 46.7 | Marn Euhorn
+turnin Power Wash | Mount Hyjal 68.3 46.7 | Marn Euhorn
+turnin Trail Assist | Mount Hyjal 68.3 46.7 | Marn Euhorn
+do Resupply | Mount Hyjal 43.9 37.8 ?
+turnin Resupply | Mount Hyjal 43.9 37.8 | Johun "Punchy" Dillas
+accept Avalanche of Corruption | Mount Hyjal 43.9 37.8 | Johun "Punchy" Dillas
+do Avalanche of Corruption | Mount Hyjal 43.9 37.8 ?
+turnin Avalanche of Corruption | Mount Hyjal 43.9 37.8 | Johun "Punchy" Dillas
+accept Gathering Storm | Mount Hyjal 43.9 37.8 | Johun "Punchy" Dillas
+turnin Gathering Storm | Mount Hyjal 43.9 37.8 | Johun "Punchy" Dillas
+accept A Shaw Deal | Mount Hyjal 43.9 37.8 | Johun "Punchy" Dillas
+turnin A Shaw Deal | Mount Hyjal 43.9 37.8 ?
+turnin A Revenge Now Bitter | Mount Hyjal 48.3 85.7 | Curious Crow
+turnin Fine Feathered Friend | Mount Hyjal 48.3 85.7 | Curious Crow
+turnin The Dying God | Mount Hyjal 48.3 85.7 | Curious Crow
+do Heading Up the Mountain | Mount Hyjal 48.3 85.7 ?
+do The Experimental Method | Mount Hyjal 48.3 85.7 ?
+turnin The Experimental Method | Mount Hyjal 48.3 85.7 | Curious Crow
+accept The Western Post | Mount Hyjal 48.3 85.7 | Curious Crow
+turnin Return to Jereman | Mount Hyjal 41.1 45.2 | Jereman
+turnin Heading Up the Mountain | Mount Hyjal 41.1 45.2 | Jereman
+accept Violent Venison | Mount Hyjal 41.1 45.2 | Jereman
+accept The Balance of Life and Death | Mount Hyjal 41.1 45.2 | Jereman
+accept A Clever Creature | Mount Hyjal 41.1 45.2 | Jereman
+turnin Violent Venison | Mount Hyjal 28.7 43.0 | Kala'th
 accept Prey and Predator | Mount Hyjal 28.7 43.0 | Kala'th
+do Prey and Predator | Mount Hyjal 35.2 41.8
+turnin Prey and Predator | Mount Hyjal 28.7 43.0 | Kala'th
+turnin The Balance of Life and Death | Mount Hyjal 27.1 50.0 | Marrosis
 accept Bone Sweet Bone | Mount Hyjal 27.1 50.0 | Marrosis
 accept Stolen Life | Mount Hyjal 27.1 50.0 | Marrosis
-do Prey and Predator | Mount Hyjal 45.4 61.6 ?
-do Bone Sweet Bone | Mount Hyjal 45.4 61.6 ?
-do Stolen Life | Mount Hyjal 45.4 61.6 ?
+do Bone Sweet Bone | Mount Hyjal 24.4 52.4
+do Stolen Life | Mount Hyjal 24.6 53.8
+turnin Bone Sweet Bone | Mount Hyjal 27.1 50.0 | Marrosis
+turnin Disturbed Grave | Mount Hyjal 15.7 54.7 | Sefira Everbright
+turnin The Western Post | Mount Hyjal 15.7 54.7 | Sefira Everbright
+turnin A Clever Creature | Mount Hyjal 60.0 49.4 | Renalard
 accept Ashes of the Legion Ascent | Mount Hyjal 60.0 49.4 | Renalard
 accept To Outfox a Demon | Mount Hyjal 60.0 49.4 | Renalard
-do Ashes of the Legion Ascent | Mount Hyjal 45.4 61.6 ?
-do To Outfox a Demon | Mount Hyjal 45.4 61.6 ?
-turnin Ashes of the Legion Ascent | Mount Hyjal 60.0 49.4 ?
-turnin To Outfox a Demon | Mount Hyjal 60.0 49.4 ?
-turnin Prey and Predator | Mount Hyjal 28.7 43.0 ?
-turnin Bone Sweet Bone | Mount Hyjal 27.1 50.0 ?
-turnin Stolen Life | Mount Hyjal 27.1 50.0 ?
-turnin Barkbound Blessings | Mount Hyjal 20.8 79.8 ?
-turnin Deal Dread to Deadwood | Mount Hyjal 21.8 79.0 ?
-turnin Windswept Wards | Mount Hyjal 18.5 78.6 ?
-turnin Rites of Respect | Mount Hyjal 73.3 81.9 ?
-accept Ancient Allies | Mount Hyjal 73.3 81.9 | Ketharas
+do To Outfox a Demon | Mount Hyjal 52.4 35.1
+do Ashes of the Legion Ascent | Mount Hyjal 49.4 34.5
+turnin To Outfox a Demon | Mount Hyjal 60.0 49.4 | Renalard
+turnin A Bit of the Sky | Mount Hyjal 73.3 81.9 | Ketharas
+turnin Stolen Life | Mount Hyjal 73.3 81.9 | Ketharas
+turnin Ashes of the Legion Ascent | Mount Hyjal 73.3 81.9 | Ketharas
 accept The Staff of the Mountain | Mount Hyjal 73.3 81.9 | Ketharas
-do Ancient Allies | Mount Hyjal 45.4 61.6 ?
-do The Staff of the Mountain | Mount Hyjal 45.4 61.6 ?
-turnin Ancient Allies | Mount Hyjal 73.3 81.9 ?
-turnin The Staff of the Mountain | Mount Hyjal 73.3 81.9 ?
+turnin The Staff of the Mountain | Mount Hyjal 68.8 50.6 | Tiala Whitemane
 accept Paying Back the Pact | Mount Hyjal 68.8 50.6 | Tiala Whitemane
-do Paying Back the Pact | Mount Hyjal 45.4 61.6 ?
-turnin Paying Back the Pact | Mount Hyjal 68.8 50.6 ?
+do Paying Back the Pact | Mount Hyjal 68.8 50.6 ?
+turnin Paying Back the Pact | Mount Hyjal 68.8 50.6 | Tiala Whitemane
 accept Ve'han's Fall | Mount Hyjal 68.8 50.6 | Tiala Whitemane
-do Ve'han's Fall | Mount Hyjal 45.4 61.6 ?
-turnin Ve'han's Fall | Mount Hyjal 68.8 50.6 ?
+do Ve'han's Fall | Mount Hyjal 75.9 34.1
+turnin Memory Mist | Mount Hyjal 69.0 50.0 | Thisalee Crow
+turnin Summit Sentries | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+turnin A Thorny Solution | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+turnin Challenger of the Gods | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+turnin As the Crow Flies | Mount Hyjal 69.0 50.0 | Thisalee Crow
+turnin To the Summit of Eternity | Mount Hyjal 69.0 50.0 | Thisalee Crow
+turnin Ve'han's Fall | Mount Hyjal 68.8 50.6 | Tiala Whitemane
 accept Work Well Done | Mount Hyjal 68.8 50.6 | Tiala Whitemane
-do Work Well Done | Mount Hyjal 45.4 61.6 ?
-turnin Work Well Done | Mount Hyjal 68.8 50.6 ?
+turnin Aid from Moonglade | Mount Hyjal 73.3 81.9 ?
+turnin Venom Maws | Mount Hyjal 73.3 81.9 | Ketharas
+turnin Work Well Done | Mount Hyjal 73.3 81.9 | Ketharas
 ]==] },
 { name = "Mount Hyjal 56-60 quests (Horde)", faction = "H", text = [==[
 # Zone guide for Mount Hyjal (Horde): pick up quests, do them, turn them in.
@@ -1578,355 +1456,328 @@ turnin Work Well Done | Mount Hyjal 68.8 50.6 ?
 # Giver data: community guides (wowforeveraddon.com, bindonforever.com). Unverified.
 accept A Rest Without Pain | Mount Hyjal 12.9 52.9 | Ortak Lomgok
 accept Herbs for the Bruised and Weary | Mount Hyjal 12.9 52.9 | Ortak Lomgok
-accept Now We're Cooking | Mount Hyjal 13.0 52.8 | Ortak Lomgok
+accept Now We're Cooking | Mount Hyjal 12.9 52.9 | Ortak Lomgok
 accept Flags of Our Forebears | Mount Hyjal 13.8 53.1 | Kal'tinzan
 accept Feathers in Flight | Mount Hyjal 13.8 54.8 | Zet'gan
 accept Blight No More | Mount Hyjal 13.8 54.8 | Zet'gan
-accept Anywhere But Here | Mount Hyjal 20.4 59.4 | Veteran of the Third War
+accept Anywhere But Here | Mount Hyjal 20.4 59.3 | Veteran of the Third War
 accept Eyes of the Watchers | Mount Hyjal 18.8 62.0 | Eluneth
 accept Beads for Brerufa | Mount Hyjal 20.6 71.7 | Brerufa
 accept Balance Through Strength | Mount Hyjal 20.6 71.7 | Brerufa
-accept Burrow Beetles | Mount Hyjal 21.0 78.6 | Dala Fairmaw
+accept Burrow Beetles | Mount Hyjal 21.1 78.5 | Dala Fairmaw
 accept Herbs of the Hollow | Mount Hyjal 20.2 78.0 | Fennar Mossmane
 accept Water of Hyjal | Mount Hyjal 20.2 78.0 | Fennar Mossmane
+do Burrow Beetles | Mount Hyjal 21.5 78.5
 accept Barkskin Beginnings | Mount Hyjal 21.8 79.0 | Elder Mistpaw
 accept Burrow Bonding | Mount Hyjal 21.8 79.4 | Elder Pinespeaker
 accept Wicked Wisdom | Mount Hyjal 21.8 79.4 | Elder Pinespeaker
-accept The Dying God | Mount Hyjal 36.7 78.3 | Velician
-accept A Curious Question | Mount Hyjal 48.3 85.7 | Curious Crow
-accept Notation, Notation, Notation | Mount Hyjal 48.3 85.7 | Curious Crow
-accept Leaves to Ligatures | Mount Hyjal 54.0 84.4 | Hyacinth
-do A Rest Without Pain | Mount Hyjal 45.8 62.3 ?
-do Herbs for the Bruised and Weary | Mount Hyjal 45.8 62.3 ?
-do Now We're Cooking | Mount Hyjal 45.8 62.3 ?
-do Flags of Our Forebears | Mount Hyjal 45.8 62.3 ?
-do Feathers in Flight | Mount Hyjal 45.8 62.3 ?
-do Blight No More | Mount Hyjal 45.8 62.3 ?
-do Anywhere But Here | Mount Hyjal 45.8 62.3 ?
-do Eyes of the Watchers | Mount Hyjal 45.8 62.3 ?
-do Beads for Brerufa | Mount Hyjal 45.8 62.3 ?
-do Balance Through Strength | Mount Hyjal 45.8 62.3 ?
-do Burrow Beetles | Mount Hyjal 45.8 62.3 ?
-do Herbs of the Hollow | Mount Hyjal 45.8 62.3 ?
-do Water of Hyjal | Mount Hyjal 45.8 62.3 ?
-do Barkskin Beginnings | Mount Hyjal 45.8 62.3 ?
-do Burrow Bonding | Mount Hyjal 45.8 62.3 ?
-do Wicked Wisdom | Mount Hyjal 45.8 62.3 ?
-do The Dying God | Mount Hyjal 45.8 62.3 ?
-do A Curious Question | Mount Hyjal 45.8 62.3 ?
-do Notation, Notation, Notation | Mount Hyjal 45.8 62.3 ?
-do Leaves to Ligatures | Mount Hyjal 45.8 62.3 ?
-turnin The Dying God | Mount Hyjal 36.7 78.3 ?
-turnin A Curious Question | Mount Hyjal 48.3 85.7 ?
-turnin Notation, Notation, Notation | Mount Hyjal 48.3 85.7 ?
-accept A Prolific Source | Mount Hyjal 48.3 85.7 | Curious Crow
-accept Prickly Pinecones | Mount Hyjal 48.3 85.7 | Curious Crow
-turnin Leaves to Ligatures | Mount Hyjal 54.0 84.4 ?
-accept Rub Some Dirt In It | Mount Hyjal 54.0 84.4 | Hyacinth
-accept Celastrus the Bitter | Mount Hyjal 54.8 84.6 | Thylaen
-do A Prolific Source | Mount Hyjal 45.8 62.3 ?
-do Prickly Pinecones | Mount Hyjal 45.8 62.3 ?
-do Rub Some Dirt In It | Mount Hyjal 45.8 62.3 ?
-do Celastrus the Bitter | Mount Hyjal 45.8 62.3 ?
-turnin A Prolific Source | Mount Hyjal 48.3 85.7 ?
-turnin Prickly Pinecones | Mount Hyjal 48.3 85.7 ?
-accept The Experimental Method | Mount Hyjal 48.3 85.7 | Curious Crow
-turnin Rub Some Dirt In It | Mount Hyjal 54.0 84.4 ?
-turnin Celastrus the Bitter | Mount Hyjal 54.8 84.6 ?
-accept Bark Bite | Mount Hyjal 54.0 84.4 | Hyacinth
-accept Taste of Ash | Mount Hyjal 48.6 73.5 | Felflick
-accept Highfeather Helper | Mount Hyjal 54.5 63.9 | Phoebe Highfeather
-do The Experimental Method | Mount Hyjal 45.8 62.3 ?
-do Bark Bite | Mount Hyjal 45.8 62.3 ?
-do Taste of Ash | Mount Hyjal 45.8 62.3 ?
-do Highfeather Helper | Mount Hyjal 45.8 62.3 ?
-turnin Highfeather Helper | Mount Hyjal 54.5 63.9 ?
-accept Tarnished Treasures | Mount Hyjal 54.5 63.9 | Phoebe Highfeather
-turnin Taste of Ash | Mount Hyjal 48.6 73.5 ?
-accept Crystalline Collection | Mount Hyjal 48.6 73.5 | Felflick
-turnin Bark Bite | Mount Hyjal 54.0 84.4 ?
-accept Fine Feathered Friend | Mount Hyjal 53.4 84.3 | Fraxinus
-turnin The Experimental Method | Mount Hyjal 48.3 85.7 ?
-accept The Western Post | Mount Hyjal 48.3 85.7 | Curious Crow
-turnin Burrow Beetles | Mount Hyjal 21.0 78.6 ?
-turnin Barkskin Beginnings | Mount Hyjal 21.8 79.0 ?
-turnin Burrow Bonding | Mount Hyjal 21.8 79.4 ?
-turnin Wicked Wisdom | Mount Hyjal 21.8 79.4 ?
-turnin Herbs of the Hollow | Mount Hyjal 20.2 78.0 ?
-turnin Water of Hyjal | Mount Hyjal 20.2 78.0 ?
-turnin Beads for Brerufa | Mount Hyjal 20.6 71.7 ?
-turnin Balance Through Strength | Mount Hyjal 20.6 71.7 ?
-accept Of Friend and Fur | Mount Hyjal 20.6 71.7 | Brerufa
+accept The Dying God | Mount Hyjal 36.7 78.2 | Velician
+do Balance Through Strength | Mount Hyjal 37.9 68.4
 accept Barkskin Breakout | Mount Hyjal 31.5 58.6 | Barkskin Matriarch
+do Barkskin Breakout | Mount Hyjal 30.2 58.0
 accept Sacred Refreshment | Mount Hyjal 32.9 54.4 | Galvinquam Leafsyre
 accept Kits and Cats | Mount Hyjal 31.3 50.3 | Shalla'kal
-accept Ends Meet | Mount Hyjal 27.5 50.9 | Veteran of the Third War
-turnin Feathers in Flight | Mount Hyjal 13.8 54.8 ?
-turnin Blight No More | Mount Hyjal 13.8 54.8 ?
+do Herbs for the Bruised and Weary | Mount Hyjal 32.0 45.0
+do Kits and Cats | Mount Hyjal 38.5 47.3
+turnin Kits and Cats | Mount Hyjal 31.3 50.3 | Shalla'kal
+do Blight No More | Mount Hyjal 23.6 52.9
+do Eyes of the Watchers | Mount Hyjal 24.6 53.1
+turnin Barkskin Breakout | Mount Hyjal 31.5 58.6 | Barkskin Matriarch
+accept Open Season | Mount Hyjal 31.5 58.6 | Barkskin Matriarch
+turnin Eyes of the Watchers | Mount Hyjal 18.8 62.0 | Eluneth
+turnin Blight No More | Mount Hyjal 13.8 54.8 | Zet'gan
 accept Leather for Inclement Weather | Mount Hyjal 13.8 54.8 | Zet'gan
-accept Final Death | Mount Hyjal 13.8 54.8 | Zet'gan
-accept Head Scratcher | Mount Hyjal 13.8 54.8 | Zet'gan
-turnin A Rest Without Pain | Mount Hyjal 12.9 52.9 ?
-turnin Herbs for the Bruised and Weary | Mount Hyjal 12.9 52.9 ?
-turnin Now We're Cooking | Mount Hyjal 13.0 52.8 ?
-turnin Flags of Our Forebears | Mount Hyjal 13.8 53.1 ?
-turnin Anywhere But Here | Mount Hyjal 20.4 59.4 ?
-turnin Eyes of the Watchers | Mount Hyjal 18.8 62.0 ?
+turnin Anywhere But Here | Mount Hyjal 8.8 46.5 | Embroidered Scabbard
 accept Battle Recall | Mount Hyjal 8.8 46.5 | Embroidered Scabbard
+do Battle Recall | Mount Hyjal 8.8 46.5 ?
+turnin Battle Recall | Mount Hyjal 8.8 46.5 | Veteran of the Third War
+accept Lifted by Legacy | Mount Hyjal 8.8 46.5 | Veteran of the Third War
+accept Wake Memories | Mount Hyjal 8.8 46.5 | Veteran of the Third War
+turnin Lifted by Legacy | Mount Hyjal 8.8 46.5 ?
+turnin Wake Memories | Mount Hyjal 8.8 46.5 ?
+accept Ends Meet | Mount Hyjal 27.5 50.9 | Veteran of the Third War
 accept Past Wing and Claw | Mount Hyjal 42.1 52.1 | Lisbael Highfeather
-accept Fetid Corruption | Mount Hyjal 48.5 56.4 | Corrupted Growth
+accept Fetid Corruption | Mount Hyjal 48.5 56.3 | Corrupted Growth
+do Fetid Corruption | Mount Hyjal 48.5 56.3
+accept Highfeather Helper | Mount Hyjal 54.5 63.9 | Phoebe Highfeather
+accept Tarnished Treasures | Mount Hyjal 54.5 63.9 | Phoebe Highfeather
 accept Spear of the Skylord | Mount Hyjal 54.3 64.0 | Skylord Omnuron
+do Highfeather Helper | Mount Hyjal 51.5 58.3
+do Spear of the Skylord | Mount Hyjal 50.8 58.0
+do Tarnished Treasures | Mount Hyjal 48.8 58.7
 accept Kindling, Kinda | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
 accept Premiere Parts | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
 accept Rubble Rummage | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
+do Kindling, Kinda | Mount Hyjal 64.0 69.4
 accept A Thorn in the Paw | Mount Hyjal 68.8 50.6 | Tiala Whitemane
-do Tarnished Treasures | Mount Hyjal 45.8 62.3 ?
-do Crystalline Collection | Mount Hyjal 45.8 62.3 ?
-do Fine Feathered Friend | Mount Hyjal 45.8 62.3 ?
-do The Western Post | Mount Hyjal 45.8 62.3 ?
-do Of Friend and Fur | Mount Hyjal 45.8 62.3 ?
-do Barkskin Breakout | Mount Hyjal 45.8 62.3 ?
-do Sacred Refreshment | Mount Hyjal 45.8 62.3 ?
-do Kits and Cats | Mount Hyjal 45.8 62.3 ?
-do Ends Meet | Mount Hyjal 45.8 62.3 ?
-do Leather for Inclement Weather | Mount Hyjal 45.8 62.3 ?
-do Final Death | Mount Hyjal 45.8 62.3 ?
-do Head Scratcher | Mount Hyjal 45.8 62.3 ?
-do Battle Recall | Mount Hyjal 45.8 62.3 ?
-do Past Wing and Claw | Mount Hyjal 45.8 62.3 ?
-do Fetid Corruption | Mount Hyjal 45.8 62.3 ?
-do Spear of the Skylord | Mount Hyjal 45.8 62.3 ?
-do Kindling, Kinda | Mount Hyjal 45.8 62.3 ?
-do Premiere Parts | Mount Hyjal 45.8 62.3 ?
-do Rubble Rummage | Mount Hyjal 45.8 62.3 ?
-do A Thorn in the Paw | Mount Hyjal 45.8 62.3 ?
-turnin Fetid Corruption | Mount Hyjal 48.5 56.4 ?
-turnin Past Wing and Claw | Mount Hyjal 42.1 52.1 ?
-turnin Sacred Refreshment | Mount Hyjal 32.9 54.4 ?
-accept Trail Assist | Mount Hyjal 32.9 54.4 | Galvinquam Leafsyre
-turnin Kits and Cats | Mount Hyjal 31.3 50.3 ?
-turnin Ends Meet | Mount Hyjal 27.5 50.9 ?
-accept Soldier's Solace | Mount Hyjal 27.5 50.9 | Veteran of the Third War
-turnin Barkskin Breakout | Mount Hyjal 31.5 58.6 ?
-accept Open Season | Mount Hyjal 31.5 58.6 | Barkskin Matriarch
-do Trail Assist | Mount Hyjal 45.8 62.3 ?
-do Soldier's Solace | Mount Hyjal 45.8 62.3 ?
-do Open Season | Mount Hyjal 45.8 62.3 ?
-turnin Tarnished Treasures | Mount Hyjal 54.5 63.9 ?
-turnin Spear of the Skylord | Mount Hyjal 54.3 64.0 ?
-turnin Kindling, Kinda | Mount Hyjal 60.1 61.2 ?
-turnin Premiere Parts | Mount Hyjal 60.1 61.2 ?
-turnin Rubble Rummage | Mount Hyjal 60.1 61.2 ?
-accept Siegecraft | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
-turnin A Thorn in the Paw | Mount Hyjal 68.8 50.6 ?
-accept A Thorny Solution | Mount Hyjal 68.8 50.6 | Tiala Whitemane
 accept Cult Closure | Mount Hyjal 69.0 50.0 | Thisalee Crow
 accept Return to Jereman | Mount Hyjal 68.8 50.6 | Tiala Whitemane
-accept Summit Sentries | Mount Hyjal 68.8 50.6 | Tiala Whitemane
-accept Mending Communications | Mount Hyjal 70.9 51.5 | Sebelia
-accept Blackthorne Blackout | Mount Hyjal 70.7 51.2 | Rhylin Stonethorn
-accept Twisted Tools | Mount Hyjal 68.9 48.4 | Toron Rockhoof
-accept Cleansing Winds | Mount Hyjal 68.3 46.7 | Marn Euhorn
-do Siegecraft | Mount Hyjal 45.8 62.3 ?
-do A Thorny Solution | Mount Hyjal 45.8 62.3 ?
-do Cult Closure | Mount Hyjal 45.8 62.3 ?
-do Return to Jereman | Mount Hyjal 45.8 62.3 ?
-do Summit Sentries | Mount Hyjal 45.8 62.3 ?
-do Mending Communications | Mount Hyjal 45.8 62.3 ?
-do Blackthorne Blackout | Mount Hyjal 45.8 62.3 ?
-do Twisted Tools | Mount Hyjal 45.8 62.3 ?
-do Cleansing Winds | Mount Hyjal 45.8 62.3 ?
-turnin Crystalline Collection | Mount Hyjal 48.6 73.5 ?
-accept A Revenge So Sweet | Mount Hyjal 48.6 73.5 | Felflick
-turnin Fine Feathered Friend | Mount Hyjal 53.4 84.3 ?
-accept The Dying Ancients | Mount Hyjal 53.4 84.3 | Fraxinus
-turnin The Western Post | Mount Hyjal 48.3 85.7 ?
-accept The Hydra's Head | Mount Hyjal 48.6 73.5 | Felflick
-do A Revenge So Sweet | Mount Hyjal 45.8 62.3 ?
-do The Dying Ancients | Mount Hyjal 45.8 62.3 ?
-do The Hydra's Head | Mount Hyjal 45.8 62.3 ?
-turnin A Revenge So Sweet | Mount Hyjal 48.6 73.5 ?
-turnin The Hydra's Head | Mount Hyjal 48.6 73.5 ?
-accept A Fitting End | Mount Hyjal 48.6 73.5 | Felflick
-turnin The Dying Ancients | Mount Hyjal 53.4 84.3 ?
-accept Hope for Hatchlings | Mount Hyjal 73.3 81.9 | Ketharas
-accept Seeds for a New Season | Mount Hyjal 73.3 81.9 | Ketharas
-turnin Siegecraft | Mount Hyjal 60.1 61.2 ?
-accept Drum Up Trouble | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
-turnin A Thorny Solution | Mount Hyjal 68.8 50.6 ?
-turnin Cult Closure | Mount Hyjal 69.0 50.0 ?
-turnin Return to Jereman | Mount Hyjal 68.8 50.6 ?
-turnin Summit Sentries | Mount Hyjal 68.8 50.6 ?
+do Cult Closure | Mount Hyjal 72.3 40.4
+do A Thorn in the Paw | Mount Hyjal 74.7 40.3
+turnin Cult Closure | Mount Hyjal 69.0 50.0 | Thisalee Crow
+turnin A Thorn in the Paw | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+accept A Thorny Solution | Mount Hyjal 68.8 50.6 | Tiala Whitemane
 accept Memory Mist | Mount Hyjal 69.0 50.0 | Thisalee Crow
-turnin Cleansing Winds | Mount Hyjal 68.3 46.7 ?
-accept Arch Absolution | Mount Hyjal 68.3 46.7 | Marn Euhorn
-accept Power Wash | Mount Hyjal 68.3 46.7 | Marn Euhorn
-accept Rootwork | Mount Hyjal 68.3 46.7 | Marn Euhorn
-turnin Twisted Tools | Mount Hyjal 68.9 48.4 ?
-turnin Mending Communications | Mount Hyjal 70.9 51.5 ?
-turnin Blackthorne Blackout | Mount Hyjal 70.7 51.2 ?
-accept Tribal Colors | Mount Hyjal 61.6 41.5 | Troll Remains
-accept Blademaster's Bonfires | Mount Hyjal 49.3 32.6 | Yashiro
+accept Summit Sentries | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+do Rubble Rummage | Mount Hyjal 52.8 33.3
+do Flags of Our Forebears | Mount Hyjal 50.8 34.2
 accept Siphoned Ephemeral Essence | Mount Hyjal 43.8 32.2 | Elaena Moonwhisper
 accept Stemming the Demon Tide | Mount Hyjal 43.7 31.9 | Witherbeard
-turnin Trail Assist | Mount Hyjal 32.9 54.4 ?
-turnin Open Season | Mount Hyjal 31.5 58.6 ?
-turnin Soldier's Solace | Mount Hyjal 27.5 50.9 ?
-turnin Leather for Inclement Weather | Mount Hyjal 13.8 54.8 ?
-turnin Final Death | Mount Hyjal 13.8 54.8 ?
-turnin Head Scratcher | Mount Hyjal 13.8 54.8 ?
-accept To the Summit of Eternity | Mount Hyjal 13.8 54.8 | Zet'gan
-turnin Battle Recall | Mount Hyjal 8.8 46.5 ?
-accept Lifted by Legacy | Mount Hyjal 8.8 46.5 | Veteran of the Third War
-accept Wake Memories | Mount Hyjal 8.8 46.5 | Veteran of the Third War
-turnin Of Friend and Fur | Mount Hyjal 20.6 71.7 ?
-accept Sweetpaw Jam | Mount Hyjal 21.1 80.2 | Osi Mistpaw
-do A Fitting End | Mount Hyjal 45.8 62.3 ?
-do Hope for Hatchlings | Mount Hyjal 45.8 62.3 ?
-do Seeds for a New Season | Mount Hyjal 45.8 62.3 ?
-do Drum Up Trouble | Mount Hyjal 45.8 62.3 ?
-do Memory Mist | Mount Hyjal 45.8 62.3 ?
-do Arch Absolution | Mount Hyjal 45.8 62.3 ?
-do Power Wash | Mount Hyjal 45.8 62.3 ?
-do Rootwork | Mount Hyjal 45.8 62.3 ?
-do Tribal Colors | Mount Hyjal 45.8 62.3 ?
-do Blademaster's Bonfires | Mount Hyjal 45.8 62.3 ?
-do Siphoned Ephemeral Essence | Mount Hyjal 45.8 62.3 ?
-do Stemming the Demon Tide | Mount Hyjal 45.8 62.3 ?
-do To the Summit of Eternity | Mount Hyjal 45.8 62.3 ?
-do Lifted by Legacy | Mount Hyjal 45.8 62.3 ?
-do Wake Memories | Mount Hyjal 45.8 62.3 ?
-do Sweetpaw Jam | Mount Hyjal 45.8 62.3 ?
-turnin A Fitting End | Mount Hyjal 48.6 73.5 ?
-accept Amalgamated Marrow | Mount Hyjal 40.8 80.2 | Bone Pile
-do Amalgamated Marrow | Mount Hyjal 45.8 62.3 ?
-turnin Drum Up Trouble | Mount Hyjal 60.1 61.2 ?
-turnin Arch Absolution | Mount Hyjal 68.3 46.7 ?
-turnin Power Wash | Mount Hyjal 68.3 46.7 ?
-turnin Rootwork | Mount Hyjal 68.3 46.7 ?
-accept Bait the Beast | Mount Hyjal 68.7 46.8 | Fayran Elthas
-turnin Memory Mist | Mount Hyjal 69.0 50.0 ?
-accept Challenger of the Gods | Mount Hyjal 76.9 35.4 | Bookshelf
-accept Maerion's Misery | Mount Hyjal 63.3 25.9 | Maerion Thaelemaches
-turnin Blademaster's Bonfires | Mount Hyjal 49.3 32.6 ?
-accept Yashiro's Windwalk | Mount Hyjal 49.3 32.6 | Yashiro
-turnin Siphoned Ephemeral Essence | Mount Hyjal 43.8 32.2 ?
-turnin Stemming the Demon Tide | Mount Hyjal 43.7 31.9 ?
+do Siphoned Ephemeral Essence | Mount Hyjal 64.4 35.4
+do Stemming the Demon Tide | Mount Hyjal 50.9 36.4
+turnin Siphoned Ephemeral Essence | Mount Hyjal 43.8 32.2 | Elaena Moonwhisper
 accept Drawing Down the Malevolent | Mount Hyjal 43.8 32.2 | Elaena Moonwhisper
-turnin Tribal Colors | Mount Hyjal 61.6 41.5 ?
-do Bait the Beast | Mount Hyjal 45.8 62.3 ?
-do Challenger of the Gods | Mount Hyjal 45.8 62.3 ?
-do Maerion's Misery | Mount Hyjal 45.8 62.3 ?
-do Yashiro's Windwalk | Mount Hyjal 45.8 62.3 ?
-do Drawing Down the Malevolent | Mount Hyjal 45.8 62.3 ?
-turnin Amalgamated Marrow | Mount Hyjal 40.8 80.2 ?
+do Drawing Down the Malevolent | Mount Hyjal 58.5 33.2
+turnin Stemming the Demon Tide | Mount Hyjal 43.7 31.9 | Witherbeard
+turnin Drawing Down the Malevolent | Mount Hyjal 43.8 32.2 | Elaena Moonwhisper
+accept As the Crow Flies | Mount Hyjal 43.8 32.2 | Elaena Moonwhisper
+turnin Rubble Rummage | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
+accept Siegecraft | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
+do Feathers in Flight | Mount Hyjal 73.7 77.9
+accept A Curious Question | Mount Hyjal 48.3 85.7 | Curious Crow
+accept Notation, Notation, Notation | Mount Hyjal 48.3 85.7 | Curious Crow
+turnin A Curious Question | Mount Hyjal 48.6 73.5 | Felflick
+accept Taste of Ash | Mount Hyjal 48.6 73.5 | Felflick
+do Taste of Ash | Mount Hyjal 49.3 69.5
+turnin Taste of Ash | Mount Hyjal 48.6 73.5 | Felflick
+accept Crystalline Collection | Mount Hyjal 48.6 73.5 | Felflick
+do Crystalline Collection | Mount Hyjal 44.9 77.5
+turnin Crystalline Collection | Mount Hyjal 48.6 73.5 | Felflick
+accept A Revenge So Sweet | Mount Hyjal 48.6 73.5 | Felflick
+do A Revenge So Sweet | Mount Hyjal 49.2 70.4
+accept The Hydra's Head | Mount Hyjal 48.6 73.5 | Felflick
+do The Hydra's Head | Mount Hyjal 46.3 68.7
+turnin The Hydra's Head | Mount Hyjal 48.6 73.5 | Felflick
+accept A Fitting End | Mount Hyjal 48.6 73.5 | Felflick
+do A Fitting End | Mount Hyjal 40.8 80.3
+turnin A Fitting End | Mount Hyjal 40.8 80.3 | Bone Pile
+accept Amalgamated Marrow | Mount Hyjal 40.8 80.3 | Bone Pile
+do Amalgamated Marrow | Mount Hyjal 40.7 80.4
+turnin A Revenge So Sweet | Mount Hyjal 48.6 73.5 | Felflick
+turnin Amalgamated Marrow | Mount Hyjal 48.6 73.5 | Felflick
 accept A Revenge Now Bitter | Mount Hyjal 48.6 73.5 | Felflick
-do A Revenge Now Bitter | Mount Hyjal 45.8 62.3 ?
-turnin A Revenge Now Bitter | Mount Hyjal 48.6 73.5 ?
-turnin Hope for Hatchlings | Mount Hyjal 73.3 81.9 ?
-turnin Seeds for a New Season | Mount Hyjal 73.3 81.9 ?
+do A Revenge Now Bitter | Mount Hyjal 48.6 73.5
+do Notation, Notation, Notation | Mount Hyjal 49.3 69.5
+turnin Notation, Notation, Notation | Mount Hyjal 48.3 85.7 | Curious Crow
+accept A Prolific Source | Mount Hyjal 48.3 85.7 | Curious Crow
+do A Prolific Source | Mount Hyjal 71.0 77.5
+turnin A Prolific Source | Mount Hyjal 48.3 85.7 | Curious Crow
+accept Prickly Pinecones | Mount Hyjal 48.3 85.7 | Curious Crow
+do Prickly Pinecones | Mount Hyjal 48.6 87.3
+turnin Prickly Pinecones | Mount Hyjal 48.3 85.7 | Curious Crow
+accept The Experimental Method | Mount Hyjal 48.3 85.7 | Curious Crow
+do The Experimental Method | Mount Hyjal 48.3 85.7 ?
+turnin The Experimental Method | Mount Hyjal 48.3 85.7 | Curious Crow
+accept The Western Post | Mount Hyjal 48.3 85.7 | Curious Crow
+turnin Balance Through Strength | Mount Hyjal 20.6 71.7 | Brerufa
+accept Of Friend and Fur | Mount Hyjal 20.6 71.7 | Brerufa
+turnin Feathers in Flight | Mount Hyjal 13.8 54.8 | Zet'gan
+accept Final Death | Mount Hyjal 13.8 54.8 | Zet'gan
+accept Head Scratcher | Mount Hyjal 13.8 54.8 | Zet'gan
+do Final Death | Mount Hyjal 26.4 55.2
+turnin The Western Post | Mount Hyjal 13.8 54.8 | Zet'gan
+turnin Final Death | Mount Hyjal 13.8 54.8 | Zet'gan
+accept To the Summit of Eternity | Mount Hyjal 13.8 54.8 | Zet'gan
+do Head Scratcher | Mount Hyjal 35.0 72.4
+accept Leaves to Ligatures | Mount Hyjal 54.0 84.4 | Hyacinth
+do Leaves to Ligatures | Mount Hyjal 64.0 69.4
+turnin Leaves to Ligatures | Mount Hyjal 54.0 84.4 | Hyacinth
+accept Rub Some Dirt In It | Mount Hyjal 54.0 84.4 | Hyacinth
+do Rub Some Dirt In It | Mount Hyjal 61.2 83.2
+turnin Rub Some Dirt In It | Mount Hyjal 54.0 84.4 | Hyacinth
+accept Bark Bite | Mount Hyjal 54.0 84.4 | Hyacinth
+do Bark Bite | Mount Hyjal 53.3 84.3
+turnin Bark Bite | Mount Hyjal 53.3 84.3 | Fraxinus
+accept Fine Feathered Friend | Mount Hyjal 53.3 84.3 | Fraxinus
+accept The Dying Ancients | Mount Hyjal 53.3 84.3 | Fraxinus
+do The Dying Ancients | Mount Hyjal 53.3 84.3 ?
+accept Celastrus the Bitter | Mount Hyjal 54.8 84.6 | Thylaen
+do Celastrus the Bitter | Mount Hyjal 65.6 72.5
+turnin Celastrus the Bitter | Mount Hyjal 54.8 84.6 | Thylaen
+accept Hope for Hatchlings | Mount Hyjal 73.3 81.9 | Ketharas
+accept Seeds for a New Season | Mount Hyjal 73.3 81.9 | Ketharas
+do Hope for Hatchlings | Mount Hyjal 76.9 74.1
+do Seeds for a New Season | Mount Hyjal 77.3 73.4
+turnin Seeds for a New Season | Mount Hyjal 73.3 81.9 | Ketharas
 accept Violence Into Verdure | Mount Hyjal 73.3 81.9 | Ketharas
+do Violence Into Verdure | Mount Hyjal 73.3 81.9 ?
 accept Aid from Moonglade | Mount Hyjal 73.3 81.9 | Ketharas
+do Aid from Moonglade | Mount Hyjal 73.3 81.9 ?
 accept Taking to New Heights | Mount Hyjal 73.3 81.9 | Ketharas
 accept The Capricious Corvid | Mount Hyjal 73.3 81.9 | Ketharas
-accept One Person's Trash | Mount Hyjal 75.3 77.4 | Loose Cog
-accept Farsight Guided | Mount Hyjal 79.9 70.7 | Thark Gorax
-turnin Bait the Beast | Mount Hyjal 68.7 46.8 ?
-turnin Challenger of the Gods | Mount Hyjal 76.9 35.4 ?
-turnin Maerion's Misery | Mount Hyjal 63.3 25.9 ?
-accept Blind Vengeance | Mount Hyjal 63.3 25.9 | Maerion Thaelemaches
-turnin Yashiro's Windwalk | Mount Hyjal 49.3 32.6 ?
-turnin Drawing Down the Malevolent | Mount Hyjal 43.8 32.2 ?
-accept As the Crow Flies | Mount Hyjal 43.8 32.2 | Elaena Moonwhisper
-do Violence Into Verdure | Mount Hyjal 45.8 62.3 ?
-do Aid from Moonglade | Mount Hyjal 45.8 62.3 ?
-do Taking to New Heights | Mount Hyjal 45.8 62.3 ?
-do The Capricious Corvid | Mount Hyjal 45.8 62.3 ?
-do One Person's Trash | Mount Hyjal 45.8 62.3 ?
-do Farsight Guided | Mount Hyjal 45.8 62.3 ?
-do Blind Vengeance | Mount Hyjal 45.8 62.3 ?
-do As the Crow Flies | Mount Hyjal 45.8 62.3 ?
-turnin To the Summit of Eternity | Mount Hyjal 13.8 54.8 ?
-accept Wrap Return | Mount Hyjal 13.8 54.8 | Zet'gan
-turnin Lifted by Legacy | Mount Hyjal 8.8 46.5 ?
-turnin Wake Memories | Mount Hyjal 8.8 46.5 ?
-do Wrap Return | Mount Hyjal 45.8 62.3 ?
-turnin As the Crow Flies | Mount Hyjal 43.8 32.2 ?
-turnin Blind Vengeance | Mount Hyjal 63.3 25.9 ?
-turnin Farsight Guided | Mount Hyjal 79.9 70.7 ?
-turnin One Person's Trash | Mount Hyjal 75.3 77.4 ?
-turnin Violence Into Verdure | Mount Hyjal 73.3 81.9 ?
-turnin Aid from Moonglade | Mount Hyjal 73.3 81.9 ?
-turnin Taking to New Heights | Mount Hyjal 73.3 81.9 ?
-turnin The Capricious Corvid | Mount Hyjal 73.3 81.9 ?
-accept The Bounty of Nature | Mount Hyjal 73.3 81.9 | Ketharas
-accept Woods Workshop | Mount Hyjal 73.3 81.9 | Ketharas
-accept Heading Up the Mountain | Mount Hyjal 48.3 85.7 | Curious Crow
+turnin Tarnished Treasures | Mount Hyjal 54.5 63.9 | Phoebe Highfeather
+turnin Spear of the Skylord | Mount Hyjal 54.3 64.0 | Skylord Omnuron
+turnin Highfeather Helper | Mount Hyjal 54.5 63.9 | Phoebe Highfeather
+turnin Fetid Corruption | Mount Hyjal 54.5 63.9 | Phoebe Highfeather
+turnin Past Wing and Claw | Mount Hyjal 54.5 63.9 | Phoebe Highfeather
+turnin Taking to New Heights | Mount Hyjal 54.3 64.0 | Skylord Omnuron
 accept A Bit of the Sky | Mount Hyjal 54.3 64.0 | Skylord Omnuron
-do The Bounty of Nature | Mount Hyjal 45.8 62.3 ?
-do Woods Workshop | Mount Hyjal 45.8 62.3 ?
-do Heading Up the Mountain | Mount Hyjal 45.8 62.3 ?
-do A Bit of the Sky | Mount Hyjal 45.8 62.3 ?
-turnin A Bit of the Sky | Mount Hyjal 54.3 64.0 ?
-turnin Heading Up the Mountain | Mount Hyjal 48.3 85.7 ?
-turnin The Bounty of Nature | Mount Hyjal 73.3 81.9 ?
-turnin Woods Workshop | Mount Hyjal 73.3 81.9 ?
-accept Rites of Respect | Mount Hyjal 73.3 81.9 | Ketharas
-do Rites of Respect | Mount Hyjal 45.8 62.3 ?
-accept Violent Venison | Mount Hyjal 41.3 45.3 | Jereman
-accept The Balance of Life and Death | Mount Hyjal 41.3 45.3 | Jereman
-accept A Clever Creature | Mount Hyjal 41.3 45.3 | Jereman
-do Violent Venison | Mount Hyjal 45.8 62.3 ?
-do The Balance of Life and Death | Mount Hyjal 45.8 62.3 ?
-do A Clever Creature | Mount Hyjal 45.8 62.3 ?
-turnin Violent Venison | Mount Hyjal 41.3 45.3 ?
-turnin The Balance of Life and Death | Mount Hyjal 41.3 45.3 ?
-turnin A Clever Creature | Mount Hyjal 41.3 45.3 ?
-accept Prey and Predator | Mount Hyjal 28.7 43.0 | Kala'th
-accept Bone Sweet Bone | Mount Hyjal 27.1 50.0 | Marrosis
-accept Stolen Life | Mount Hyjal 27.1 50.0 | Marrosis
+do A Bit of the Sky | Mount Hyjal 47.8 59.5
+accept Twisted Tools | Mount Hyjal 68.9 48.4 | Toron Rockhoof
+do Twisted Tools | Mount Hyjal 72.3 40.4
+turnin Twisted Tools | Mount Hyjal 68.9 48.4 | Toron Rockhoof
+accept Cleansing Winds | Mount Hyjal 68.3 46.7 | Marn Euhorn
+accept Power Wash | Mount Hyjal 68.3 46.7 | Marn Euhorn
+do Memory Mist | Mount Hyjal 69.0 50.0 ?
+accept Mending Communications | Mount Hyjal 70.9 51.5 | Sebelia
+accept Blackthorne Blackout | Mount Hyjal 70.7 51.2 | Rhylin Stonethorn
+do Blackthorne Blackout | Mount Hyjal 76.2 31.2
+turnin Mending Communications | Mount Hyjal 70.9 51.5 ?
+turnin Blackthorne Blackout | Mount Hyjal 70.7 51.2 | Rhylin Stonethorn
+do Power Wash | Mount Hyjal 68.3 46.7 ?
+accept Tribal Colors | Mount Hyjal 61.6 41.5 | Troll Remains
+do Cleansing Winds | Mount Hyjal 36.5 66.8
+turnin Head Scratcher | Mount Hyjal 13.8 54.8 | Zet'gan
+turnin Tribal Colors | Mount Hyjal 13.8 54.8 | Zet'gan
+accept Wrap Return | Mount Hyjal 13.8 54.8 | Zet'gan
 turnin Wrap Return | Mount Hyjal 13.8 54.8 ?
-turnin Sweetpaw Jam | Mount Hyjal 21.1 80.2 ?
-accept Meet the Elders | Mount Hyjal 21.1 80.2 | Osi Mistpaw
-do Prey and Predator | Mount Hyjal 45.8 62.3 ?
-do Bone Sweet Bone | Mount Hyjal 45.8 62.3 ?
-do Stolen Life | Mount Hyjal 45.8 62.3 ?
-do Meet the Elders | Mount Hyjal 45.8 62.3 ?
+do Leather for Inclement Weather | Mount Hyjal 13.8 54.8 ?
+turnin Leather for Inclement Weather | Mount Hyjal 13.8 54.8 | Zet'gan
+do A Rest Without Pain | Mount Hyjal 12.9 52.9 ?
+accept Blademaster's Bonfires | Mount Hyjal 49.3 32.6 | Yashiro
+accept Maerion's Misery | Mount Hyjal 63.4 26.1 | Maerion Thaelemaches
+do Maerion's Misery | Mount Hyjal 64.4 35.4
+turnin Maerion's Misery | Mount Hyjal 63.4 26.1 | Maerion Thaelemaches
+accept Blind Vengeance | Mount Hyjal 63.4 26.1 | Maerion Thaelemaches
+accept Challenger of the Gods | Mount Hyjal 76.9 35.5 | Bookshelf
+turnin Cleansing Winds | Mount Hyjal 68.3 46.7 | Marn Euhorn
+accept Arch Absolution | Mount Hyjal 68.3 46.7 | Marn Euhorn
+accept Rootwork | Mount Hyjal 68.3 46.7 | Marn Euhorn
+accept Farsight Guided | Mount Hyjal 79.9 70.7 | Thark Gorax
+accept One Person's Trash | Mount Hyjal 75.3 77.4 | Loose Cog
+turnin Fine Feathered Friend | Mount Hyjal 48.3 85.7 | Curious Crow
+turnin The Dying God | Mount Hyjal 48.3 85.7 | Curious Crow
+turnin A Revenge Now Bitter | Mount Hyjal 48.3 85.7 | Curious Crow
+turnin The Capricious Corvid | Mount Hyjal 48.3 85.7 | Curious Crow
+accept Heading Up the Mountain | Mount Hyjal 48.3 85.7 | Curious Crow
+do Heading Up the Mountain | Mount Hyjal 48.3 85.7 ?
+turnin Heading Up the Mountain | Mount Hyjal 41.1 45.2 | Jereman
+accept Violent Venison | Mount Hyjal 41.1 45.2 | Jereman
+accept The Balance of Life and Death | Mount Hyjal 41.1 45.2 | Jereman
+turnin Violent Venison | Mount Hyjal 28.7 43.0 | Kala'th
+accept Prey and Predator | Mount Hyjal 28.7 43.0 | Kala'th
+do Prey and Predator | Mount Hyjal 35.2 41.8
+turnin Prey and Predator | Mount Hyjal 28.7 43.0 | Kala'th
+turnin The Balance of Life and Death | Mount Hyjal 27.1 50.0 | Marrosis
+accept Bone Sweet Bone | Mount Hyjal 27.1 50.0 | Marrosis
+do Bone Sweet Bone | Mount Hyjal 24.4 52.4
+turnin Bone Sweet Bone | Mount Hyjal 27.1 50.0 | Marrosis
+accept Stolen Life | Mount Hyjal 27.1 50.0 | Marrosis
+do Stolen Life | Mount Hyjal 24.6 53.8
+do Ends Meet | Mount Hyjal 27.5 50.9 ?
+turnin Ends Meet | Mount Hyjal 27.5 50.9 | Veteran of the Third War
+accept Soldier's Solace | Mount Hyjal 27.5 50.9 | Veteran of the Third War
+do Soldier's Solace | Mount Hyjal 27.5 50.9 ?
+turnin Soldier's Solace | Mount Hyjal 29.0 52.8 | Battle Cache
+turnin Return to Jereman | Mount Hyjal 41.1 45.2 | Jereman
+accept A Clever Creature | Mount Hyjal 41.1 45.2 | Jereman
+turnin A Clever Creature | Mount Hyjal 60.0 49.4 | Renalard
 accept Ashes of the Legion Ascent | Mount Hyjal 60.0 49.4 | Renalard
 accept To Outfox a Demon | Mount Hyjal 60.0 49.4 | Renalard
-do Ashes of the Legion Ascent | Mount Hyjal 45.8 62.3 ?
-do To Outfox a Demon | Mount Hyjal 45.8 62.3 ?
-turnin Ashes of the Legion Ascent | Mount Hyjal 60.0 49.4 ?
-turnin To Outfox a Demon | Mount Hyjal 60.0 49.4 ?
-turnin Prey and Predator | Mount Hyjal 28.7 43.0 ?
-turnin Bone Sweet Bone | Mount Hyjal 27.1 50.0 ?
-turnin Stolen Life | Mount Hyjal 27.1 50.0 ?
-turnin Meet the Elders | Mount Hyjal 21.1 80.2 ?
+do Ashes of the Legion Ascent | Mount Hyjal 49.4 34.5
+do Blademaster's Bonfires | Mount Hyjal 49.3 32.6 ?
+turnin Blademaster's Bonfires | Mount Hyjal 49.3 32.6 | Yashiro
+accept Yashiro's Windwalk | Mount Hyjal 49.3 32.6 | Yashiro
+do Yashiro's Windwalk | Mount Hyjal 61.5 31.7
+turnin Yashiro's Windwalk | Mount Hyjal 49.3 32.6 | Yashiro
+do To Outfox a Demon | Mount Hyjal 52.4 35.1
+turnin To Outfox a Demon | Mount Hyjal 60.0 49.4 | Renalard
+turnin A Bit of the Sky | Mount Hyjal 73.3 81.9 | Ketharas
+turnin Stolen Life | Mount Hyjal 73.3 81.9 | Ketharas
+turnin Ashes of the Legion Ascent | Mount Hyjal 73.3 81.9 | Ketharas
+accept The Staff of the Mountain | Mount Hyjal 73.3 81.9 | Ketharas
+turnin The Staff of the Mountain | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+accept Paying Back the Pact | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+do A Thorny Solution | Mount Hyjal 68.8 50.6 ?
+do Summit Sentries | Mount Hyjal 68.8 50.6 ?
+do Paying Back the Pact | Mount Hyjal 68.8 50.6 ?
+turnin Paying Back the Pact | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+accept Ve'han's Fall | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+do Ve'han's Fall | Mount Hyjal 75.9 34.1
+turnin Summit Sentries | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+turnin A Thorny Solution | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+turnin Memory Mist | Mount Hyjal 69.0 50.0 | Thisalee Crow
+turnin As the Crow Flies | Mount Hyjal 69.0 50.0 | Thisalee Crow
+turnin To the Summit of Eternity | Mount Hyjal 69.0 50.0 | Thisalee Crow
+turnin Challenger of the Gods | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+turnin Ve'han's Fall | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+accept Work Well Done | Mount Hyjal 68.8 50.6 | Tiala Whitemane
+do Rootwork | Mount Hyjal 68.3 46.7 ?
+turnin Hope for Hatchlings | Mount Hyjal 73.3 81.9 | Ketharas
+do One Person's Trash | Mount Hyjal 75.3 77.4 ?
+turnin One Person's Trash | Mount Hyjal 73.3 81.9 | Ketharas
+accept The Bounty of Nature | Mount Hyjal 73.3 81.9 | Ketharas
+accept Woods Workshop | Mount Hyjal 73.3 81.9 | Ketharas
+do The Bounty of Nature | Mount Hyjal 77.0 74.1
+turnin Work Well Done | Mount Hyjal 73.3 81.9 | Ketharas
+turnin Violence Into Verdure | Mount Hyjal 73.3 81.9 | Ketharas
+turnin Aid from Moonglade | Mount Hyjal 73.3 81.9 ?
+turnin The Bounty of Nature | Mount Hyjal 73.3 81.9 | Ketharas
+accept Rites of Respect | Mount Hyjal 73.3 81.9 | Ketharas
+do Rites of Respect | Mount Hyjal 73.3 81.9 ?
+turnin Rites of Respect | Mount Hyjal 73.3 81.9 | Ketharas
+accept Ancient Allies | Mount Hyjal 73.3 81.9 | Ketharas
+turnin The Dying Ancients | Mount Hyjal 53.3 84.3 | Fraxinus
+turnin Ancient Allies | Mount Hyjal 53.3 84.3 | Fraxinus
+turnin Kindling, Kinda | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
+turnin Woods Workshop | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
+do Premiere Parts | Mount Hyjal 60.1 61.2 ?
+turnin Premiere Parts | Mount Hyjal 60.1 61.2 | Nami
+do Siegecraft | Mount Hyjal 60.1 61.2 ?
+turnin Siegecraft | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
+accept Drum Up Trouble | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
+do Drum Up Trouble | Mount Hyjal 60.5 62.6
+turnin Drum Up Trouble | Mount Hyjal 60.1 61.2 | Kaylaena Springwhisper
+accept Bait the Beast | Mount Hyjal 68.7 46.8 | Fayran Elthas
+do Bait the Beast | Mount Hyjal 69.2 24.0
+do Blind Vengeance | Mount Hyjal 63.4 26.1 ?
+turnin Blind Vengeance | Mount Hyjal 63.4 26.1 | Maerion Thaelemaches
+do Sacred Refreshment | Mount Hyjal 32.9 54.4 ?
+turnin Sacred Refreshment | Mount Hyjal 32.9 54.4 | Galvinquam Leafsyre
+accept Trail Assist | Mount Hyjal 32.9 54.4 | Galvinquam Leafsyre
+do Open Season | Mount Hyjal 31.5 58.6 ?
+turnin Open Season | Mount Hyjal 20.6 71.7 | Brerufa
+do Beads for Brerufa | Mount Hyjal 20.6 71.7 ?
+turnin Beads for Brerufa | Mount Hyjal 20.6 71.7 ?
+do Of Friend and Fur | Mount Hyjal 20.6 71.7 ?
+turnin Of Friend and Fur | Mount Hyjal 21.1 80.2 | Osi Mistpaw
+accept Sweetpaw Jam | Mount Hyjal 21.1 80.2 | Osi Mistpaw
+do Sweetpaw Jam | Mount Hyjal 30.3 76.6
+turnin Sweetpaw Jam | Mount Hyjal 21.1 80.2 | Osi Mistpaw
+accept Meet the Elders | Mount Hyjal 21.1 80.2 | Osi Mistpaw
+do Meet the Elders | Mount Hyjal 21.8 79.4
+turnin Meet the Elders | Mount Hyjal 21.8 79.0 | Elder Mistpaw
 accept Barkbound Blessings | Mount Hyjal 20.8 79.8 | Suma Mossmane
 accept Deal Dread to Deadwood | Mount Hyjal 21.8 79.0 | Elder Mistpaw
 accept Windswept Wards | Mount Hyjal 18.5 78.6 | Thobon Sapclaw
-do Barkbound Blessings | Mount Hyjal 45.8 62.3 ?
-do Deal Dread to Deadwood | Mount Hyjal 45.8 62.3 ?
-do Windswept Wards | Mount Hyjal 45.8 62.3 ?
-turnin Rites of Respect | Mount Hyjal 73.3 81.9 ?
-accept Ancient Allies | Mount Hyjal 73.3 81.9 | Ketharas
-accept The Staff of the Mountain | Mount Hyjal 73.3 81.9 | Ketharas
-do Ancient Allies | Mount Hyjal 45.8 62.3 ?
-do The Staff of the Mountain | Mount Hyjal 45.8 62.3 ?
-turnin Barkbound Blessings | Mount Hyjal 20.8 79.8 ?
-turnin Deal Dread to Deadwood | Mount Hyjal 21.8 79.0 ?
-turnin Windswept Wards | Mount Hyjal 18.5 78.6 ?
-turnin Ancient Allies | Mount Hyjal 73.3 81.9 ?
-turnin The Staff of the Mountain | Mount Hyjal 73.3 81.9 ?
-accept Paying Back the Pact | Mount Hyjal 68.8 50.6 | Tiala Whitemane
-do Paying Back the Pact | Mount Hyjal 45.8 62.3 ?
-turnin Paying Back the Pact | Mount Hyjal 68.8 50.6 ?
-accept Ve'han's Fall | Mount Hyjal 68.8 50.6 | Tiala Whitemane
-do Ve'han's Fall | Mount Hyjal 45.8 62.3 ?
-turnin Ve'han's Fall | Mount Hyjal 68.8 50.6 ?
-accept Work Well Done | Mount Hyjal 68.8 50.6 | Tiala Whitemane
-do Work Well Done | Mount Hyjal 45.8 62.3 ?
-turnin Work Well Done | Mount Hyjal 68.8 50.6 ?
+do Barkbound Blessings | Mount Hyjal 31.2 78.9
+do Deal Dread to Deadwood | Mount Hyjal 33.1 69.8
+do Windswept Wards | Mount Hyjal 51.3 58.3
+turnin Bait the Beast | Mount Hyjal 68.7 46.8 | Fayran Elthas
+turnin Rootwork | Mount Hyjal 68.3 46.7 | Marn Euhorn
+turnin Power Wash | Mount Hyjal 68.3 46.7 | Marn Euhorn
+turnin Arch Absolution | Mount Hyjal 68.3 46.7 | Marn Euhorn
+turnin Trail Assist | Mount Hyjal 68.3 46.7 | Marn Euhorn
+do Farsight Guided | Mount Hyjal 79.9 70.7 ?
+turnin Burrow Beetles | Mount Hyjal 21.1 78.5 | Dala Fairmaw
+turnin Barkbound Blessings | Mount Hyjal 20.8 79.8 | Suma Mossmane
+turnin Deal Dread to Deadwood | Mount Hyjal 21.8 79.4 | Elder Pinespeaker
+turnin Windswept Wards | Mount Hyjal 18.5 78.6 | Thobon Sapclaw
+do Herbs of the Hollow | Mount Hyjal 20.2 78.0 ?
+turnin Herbs of the Hollow | Mount Hyjal 20.2 78.0 | Fennar Mossmane
+do Water of Hyjal | Mount Hyjal 20.2 78.0 ?
+turnin Water of Hyjal | Mount Hyjal 20.2 78.0 | Fennar Mossmane
+do Barkskin Beginnings | Mount Hyjal 21.8 79.0 ?
+turnin Barkskin Beginnings | Mount Hyjal 21.8 79.0 | Elder Mistpaw
+do Burrow Bonding | Mount Hyjal 21.8 79.4 ?
+turnin Burrow Bonding | Mount Hyjal 21.8 79.4 | Elder Pinespeaker
+do Wicked Wisdom | Mount Hyjal 21.8 79.4 ?
+turnin Wicked Wisdom | Mount Hyjal 21.8 79.4 | Elder Pinespeaker
+turnin A Rest Without Pain | Mount Hyjal 12.9 52.9 ?
+turnin Herbs for the Bruised and Weary | Mount Hyjal 12.9 52.9 | Ortak Lomgok
+turnin Now We're Cooking | Mount Hyjal 12.9 52.9 | Ortak Lomgok
+turnin Flags of Our Forebears | Mount Hyjal 13.8 53.1 | Kal'tinzan
+turnin Farsight Guided | Mount Hyjal 12.9 52.9 | Ortak Lomgok
 ]==] },
 { name = "Durotar 1-45 quests (Horde)", faction = "H", text = [==[
 # Zone guide for Durotar (Horde): pick up quests, do them, turn them in.
@@ -1942,10 +1793,8 @@ do Sarkoth | Durotar 40.5 66.8
 do Vile Familiars | Durotar 46.2 56.1
 turnin Sarkoth | Durotar 40.6 62.6 | Hana'zua
 accept Sarkoth | Durotar 40.6 62.6 | Hana'zua
-turnin Your Place In The World | Durotar 42.1 68.3 | Gornek
 turnin Cutting Teeth | Durotar 42.1 68.3 | Gornek
 turnin Vile Familiars | Durotar 42.6 69.0 | Ruzan
-turnin Sarkoth | Durotar 42.1 68.3 | Gornek
 accept Encrypted Parchment | Durotar 42.1 68.3 | Gornek
 accept Encrypted Tablet | Durotar 42.1 68.3 | Gornek
 accept Etched Parchment | Durotar 42.1 68.3 | Gornek
@@ -1960,12 +1809,8 @@ accept Tainted Parchment | Durotar 42.1 68.3 | Gornek
 accept Galgar's Cactus Apple Surprise | Durotar 42.7 67.2 | Galgar
 accept Sting of the Scorpid | Durotar 42.1 68.3 | Gornek
 accept Vile Familiars | Durotar 42.6 69.0 | Ruzan
-turnin Encrypted Parchment | Durotar 41.3 68.0 | Rwag
-turnin Encrypted Tablet | Durotar 41.3 68.0 | Rwag
 do Sting of the Scorpid | Durotar 40.5 66.8
 do Galgar's Cactus Apple Surprise | Durotar 42.0 66.1
-turnin Sting of the Scorpid | Durotar 42.1 68.3 | Gornek
-turnin Galgar's Cactus Apple Surprise | Durotar 42.7 67.2 | Galgar
 accept Lazy Peons | Durotar 44.6 68.6 | Foreman Thazz'ril
 do Lazy Peons | Durotar 43.9 57.8
 accept The Admiral's Orders | Durotar 52.0 43.5 | Gar'Thok
@@ -1973,27 +1818,15 @@ accept Vanquish the Betrayers | Durotar 52.0 43.5 | Gar'Thok
 do Vanquish the Betrayers | Durotar 57.1 53.1
 turnin Vanquish the Betrayers | Durotar 52.0 43.5 | Gar'Thok
 accept From The Wreckage.... | Durotar 52.0 43.5 | Gar'Thok
-turnin A Peon's Burden | Durotar 51.5 41.6 | Innkeeper Grosk
 do From The Wreckage.... | Durotar 64.8 53.6
-turnin From The Wreckage.... | Durotar 52.0 43.5 | Gar'Thok
 turnin Lazy Peons | Durotar 44.6 68.6 | Foreman Thazz'ril
 accept Thazz'ril's Pick | Durotar 44.6 68.6 | Foreman Thazz'ril
-turnin Etched Parchment | Durotar 42.8 69.3 | Jen'shan
-turnin Etched Tablet | Durotar 42.8 69.3 | Jen'shan
-turnin Glyphic Tablet | Durotar 42.5 69.0 | Mai'ah
-turnin Hallowed Tablet | Durotar 42.4 68.8 | Ken'jai
-turnin Rune-Inscribed Parchment | Durotar 42.4 69.0 | Shikrik
-turnin Rune-Inscribed Tablet | Durotar 42.4 69.0 | Shikrik
-turnin Simple Parchment | Durotar 42.9 69.4 | Frang
-turnin Simple Tablet | Durotar 42.9 69.4 | Frang
 turnin Vile Familiars | Durotar 42.8 69.2 | Zureetha Fargaze
 accept Call of Earth | Durotar 42.4 69.2 | Canaga Earthcaller
 accept Earth Sapta | Durotar 42.4 69.2 | Canaga Earthcaller
 accept In Favor of Spirituality | Durotar 42.4 68.8 | Ken'jai
 accept Vile Familiars | Durotar 42.8 69.2 | Zureetha Fargaze
 accept Burning Blade Medallion | Durotar 42.8 69.2 | Zureetha Fargaze
-turnin Earth Sapta | Durotar 42.4 69.2 | Canaga Earthcaller
-turnin Tainted Parchment | Durotar 40.6 68.5 | Nartok
 do Vile Familiars | Durotar 46.2 56.1
 do Thazz'ril's Pick | Durotar 43.7 53.8
 do Burning Blade Medallion | Durotar 42.7 53.0
@@ -2002,7 +1835,6 @@ accept Carry Your Weight | Durotar 49.9 40.4 | Furl Scornbrow
 turnin In Favor of Spirituality | Durotar 54.3 42.9 | Tai'jin
 accept Garments of Spirituality | Durotar 54.3 42.9 | Tai'jin
 do Garments of Spirituality | Durotar 53.1 46.5
-turnin Garments of Spirituality | Durotar 54.3 42.9 | Tai'jin
 accept Thwarting Kolkar Aggression | Durotar 54.2 73.3 | Lar Prowltusk
 accept A Solvent Spirit | Durotar 55.9 74.4 | Master Vornal
 accept Report to Orgnil | Durotar 56.0 74.7 | Master Gadrin
@@ -2014,12 +1846,8 @@ do Thwarting Kolkar Aggression | Durotar 49.8 81.3
 do Practical Prey | Durotar 64.7 81.0
 do Zalazane | Durotar 67.8 83.5
 do Minshina's Skull | Durotar 67.4 87.8
-turnin Practical Prey | Durotar 56.0 73.9 | Vel'rin Fang
-turnin Zalazane | Durotar 56.0 74.7 | Master Gadrin
-turnin Minshina's Skull | Durotar 56.0 74.7 | Master Gadrin
 turnin Thwarting Kolkar Aggression | Durotar 54.2 73.3 | Lar Prowltusk
 turnin Thazz'ril's Pick | Durotar 44.6 68.6 | Foreman Thazz'ril
-turnin Vile Familiars | Durotar 42.8 69.2 | Zureetha Fargaze
 turnin Burning Blade Medallion | Durotar 42.8 69.2 | Zureetha Fargaze
 turnin Call of Earth | Durotar 42.4 69.2 | Canaga Earthcaller
 accept Call of Earth | Durotar 42.4 69.2 | Canaga Earthcaller
@@ -2028,14 +1856,12 @@ turnin Call of Earth | Durotar 44.0 76.2 | Minor Manifestation of Earth
 accept Call of Earth | Durotar 44.0 76.2 | Minor Manifestation of Earth
 turnin Call of Earth | Durotar 42.4 69.2 | Canaga Earthcaller
 accept Call of Earth | Durotar 44.0 76.2 | Minor Manifestation of Earth
-turnin Report to Sen'jin Village | Durotar 56.0 74.7 | Master Gadrin
 do A Solvent Spirit | Durotar 65.2 49.8
 turnin Report to Orgnil | Durotar 52.2 43.2 | Orgnil Soulscar
 accept Break a Few Eggs | Durotar 51.1 42.4 | Cook Torka
 accept Encroachment | Durotar 52.0 43.5 | Gar'Thok
 accept Dark Storms | Durotar 52.2 43.2 | Orgnil Soulscar
 do Encroachment | Durotar 44.0 49.6
-turnin Encroachment | Durotar 52.0 43.5 | Gar'Thok
 turnin Carry Your Weight | Durotar 49.9 40.4 | Furl Scornbrow
 accept Lost But Not Forgotten | Durotar 43.1 30.2 | Misha Tor'kren
 do Dark Storms | Durotar 42.1 26.7
@@ -2057,8 +1883,6 @@ do Skull Rock | Durotar 53.2 29.1
 turnin Skull Rock | Durotar 56.4 20.0 | Margoz
 accept Neeru Fireblade | Durotar 56.4 20.0 | Margoz
 do Break a Few Eggs | Durotar 64.9 82.4
-turnin A Solvent Spirit | Durotar 55.9 74.4 | Master Vornal
-turnin Break a Few Eggs | Durotar 51.1 42.4 | Cook Torka
 accept Taming the Beast | Durotar 51.8 43.5 | Thotar
 accept The Hunter's Path | Durotar 51.8 43.5 | Thotar
 accept Therzok | Durotar 52.0 43.7 | Kaplak
@@ -2074,15 +1898,30 @@ accept Taming the Beast | Durotar 51.8 43.5 | Thotar
 turnin Taming the Beast | Durotar 51.8 43.5 | Thotar
 accept Training the Beast | Durotar 51.8 43.5 | Thotar
 accept Fire Sapta | Durotar 38.6 59.0 | Telf Joolam
-turnin Fire Sapta | Durotar 38.6 59.0 | Telf Joolam
 accept Ju-Ju Heaps | Durotar 56.3 75.1 | Un'Thuwa
 do Ju-Ju Heaps | Durotar 67.0 87.8
-turnin Ju-Ju Heaps | Durotar 56.3 75.1 | Un'Thuwa
+turnin Your Place In The World | Durotar 42.1 68.3 | Gornek
+turnin Sarkoth | Durotar 42.1 68.3 | Gornek
+turnin Galgar's Cactus Apple Surprise | Durotar 42.7 67.2 | Galgar
+turnin Encrypted Parchment | Durotar 41.3 68.0 | Rwag
+turnin Tainted Parchment | Durotar 40.6 68.5 | Nartok
+turnin Encrypted Tablet | Durotar 41.3 68.0 | Rwag
+turnin Sting of the Scorpid | Durotar 42.1 68.3 | Gornek
+turnin Vile Familiars | Durotar 42.8 69.2 | Zureetha Fargaze
+turnin Etched Parchment | Durotar 42.8 69.3 | Jen'shan
+turnin Etched Tablet | Durotar 42.8 69.3 | Jen'shan
+turnin Glyphic Tablet | Durotar 42.5 69.0 | Mai'ah
+turnin Hallowed Tablet | Durotar 42.4 68.8 | Ken'jai
+turnin Rune-Inscribed Parchment | Durotar 42.4 69.0 | Shikrik
+turnin Rune-Inscribed Tablet | Durotar 42.4 69.0 | Shikrik
+turnin Simple Parchment | Durotar 42.9 69.4 | Frang
+turnin Simple Tablet | Durotar 42.9 69.4 | Frang
+turnin Earth Sapta | Durotar 42.4 69.2 | Canaga Earthcaller
 accept Hex of Weakness | Durotar 42.4 68.8 | Ken'jai
 accept The Hunter's Path | Durotar 42.8 69.3 | Jen'shan
 accept Call of Fire | Durotar 38.6 59.0 | Telf Joolam
-turnin The Hunter's Path | Durotar 51.8 43.5 | Thotar
 do Call of Fire | The Barrens 54.4 25.0
+turnin Fire Sapta | Durotar 38.6 59.0 | Telf Joolam
 turnin Call of Fire | Durotar 38.6 59.0 | Telf Joolam
 accept Call of Fire | Durotar 38.6 59.0 | Telf Joolam
 do Call of Fire | Durotar 38.7 58.3
@@ -2094,16 +1933,28 @@ accept Satyr Hooves | Durotar 56.3 74.3 | Ula'elek
 do Satyr Hooves | Ashenvale 78.3 43.7
 turnin Satyr Hooves | Durotar 56.3 74.3 | Ula'elek
 accept Brutal Gauntlets | Durotar 56.3 74.3 | Ula'elek
-turnin Brutal Gauntlets | Durotar 56.3 74.3 | Ula'elek
 accept The Spider God | Durotar 56.0 74.7 | Master Gadrin
 turnin The Spider God | Durotar 56.0 74.7 | Master Gadrin
 accept Summoning Shadra | Durotar 56.0 74.7 | Master Gadrin
 accept Incoming Gumdrop | Durotar 56.1 74.2 | Kali Remik
-turnin Incoming Gumdrop | Durotar 56.1 74.2 | Kali Remik
+turnin A Peon's Burden | Durotar 51.5 41.6 | Innkeeper Grosk
+turnin Encroachment | Durotar 52.0 43.5 | Gar'Thok
+turnin Break a Few Eggs | Durotar 51.1 42.4 | Cook Torka
+turnin From The Wreckage.... | Durotar 52.0 43.5 | Gar'Thok
+turnin The Hunter's Path | Durotar 51.8 43.5 | Thotar
+turnin Garments of Spirituality | Durotar 54.3 42.9 | Tai'jin
 accept Runetotem the Elder | Durotar 53.2 43.7 | Elder Runetotem
 turnin Runetotem the Elder | Durotar 53.2 43.7 | Elder Runetotem
 accept Honoring a Hero | Durotar 46.1 13.8 | Javnir Nashak
 turnin Honoring a Hero | Durotar 46.1 13.8 | Javnir Nashak
+turnin Incoming Gumdrop | Durotar 56.1 74.2 | Kali Remik
+turnin Brutal Gauntlets | Durotar 56.3 74.3 | Ula'elek
+turnin Report to Sen'jin Village | Durotar 56.0 74.7 | Master Gadrin
+turnin Practical Prey | Durotar 56.0 73.9 | Vel'rin Fang
+turnin Zalazane | Durotar 56.0 74.7 | Master Gadrin
+turnin Minshina's Skull | Durotar 56.0 74.7 | Master Gadrin
+turnin A Solvent Spirit | Durotar 55.9 74.4 | Master Vornal
+turnin Ju-Ju Heaps | Durotar 56.3 75.1 | Un'Thuwa
 accept Ivory Raptor Replacement | Durotar 55.2 75.6 | Zjolnir
 accept Red Raptor Replacement | Durotar 55.2 75.6 | Zjolnir
 turnin Ivory Raptor Replacement | Durotar 55.2 75.6 | Zjolnir
@@ -2147,10 +1998,6 @@ accept Simple Note | Mulgore 44.5 77.5 | Grull Hawkwind
 accept Verdant Note | Mulgore 44.5 77.5 | Grull Hawkwind
 accept Rites of the Earthmother | Mulgore 43.9 76.7 | Chief Hawkwind
 accept The Hunt Continues | Mulgore 44.5 77.5 | Grull Hawkwind
-turnin Etched Note | Mulgore 44.0 76.4 | Lanka Farshot
-turnin Rune-Inscribed Note | Mulgore 44.6 76.6 | Meela Dawnstrider
-turnin Simple Note | Mulgore 43.8 76.7 | Harutt Thunderhorn
-turnin Verdant Note | Mulgore 44.6 76.6 | Gart Mistrunner
 do The Hunt Continues | Mulgore 53.6 91.7
 turnin Rites of the Earthmother | Mulgore 42.5 90.1 | Seer Graytongue
 accept Rite of Strength | Mulgore 42.5 90.1 | Seer Graytongue
@@ -2162,10 +2009,6 @@ accept Break Sharptusk! | Mulgore 44.2 77.0 | Brave Windfeather
 accept Rites of the Earthmother | Mulgore 43.9 76.7 | Chief Hawkwind
 do The Battleboars | Mulgore 61.8 78.2
 do Break Sharptusk! | Mulgore 61.0 78.0
-turnin The Battleboars | Mulgore 44.5 77.5 | Grull Hawkwind
-turnin Break Sharptusk! | Mulgore 44.2 77.0 | Brave Windfeather
-turnin Sharing the Land | Mulgore 46.7 63.4 | Baine Bloodhoof
-turnin A Task Unfinished | Mulgore 45.9 64.2 | Innkeeper Kauth
 turnin Rites of the Earthmother | Mulgore 46.7 63.4 | Baine Bloodhoof
 accept Rite of Vision | Mulgore 46.7 63.4 | Baine Bloodhoof
 turnin Rite of Vision | Mulgore 46.9 61.2 | Zarlman Two-Moons
@@ -2176,11 +2019,9 @@ do Rite of Vision | Mulgore 43.9 50.4
 do Swoop Hunting | Mulgore 52.8 44.4
 turnin Rite of Vision | Mulgore 46.9 61.2 | Zarlman Two-Moons
 accept Rite of Vision | Mulgore 46.9 61.2 | Zarlman Two-Moons
-turnin Swoop Hunting | Mulgore 47.7 62.7 | Harken Windtotem
 accept Call of Earth | Mulgore 44.4 76.8 | Seer Ravenfeather
 accept Earth Sapta | Mulgore 44.4 76.8 | Seer Ravenfeather
 do Poison Water | Mulgore 35.6 74.5
-turnin Earth Sapta | Mulgore 44.4 76.8 | Seer Ravenfeather
 do Call of Earth | Mulgore 62.2 78.1
 turnin Call of Earth | Mulgore 44.4 76.8 | Seer Ravenfeather
 accept Call of Earth | Mulgore 44.4 76.8 | Seer Ravenfeather
@@ -2200,10 +2041,7 @@ turnin Thunderhorn Totem | Mulgore 47.5 63.6 | Mull Thunderhorn
 accept Thunderhorn Cleansing | Mulgore 47.5 63.6 | Mull Thunderhorn
 turnin Thunderhorn Cleansing | Mulgore 47.5 63.6 | Mull Thunderhorn
 accept Wildmane Totem | Mulgore 47.5 63.6 | Mull Thunderhorn
-turnin Dangers of the Windfury | Mulgore 46.5 64.9 | Ruul Eagletalon
-turnin Mazzranache | Mulgore 46.2 60.8 | Maur Raincaller
 accept Dwarven Digging | Mulgore 46.7 63.4 | Baine Bloodhoof
-turnin Dwarven Digging | Mulgore 46.7 63.4 | Baine Bloodhoof
 turnin The Ravaged Caravan | Mulgore 51.9 53.4 | Sealed Supply Crate
 accept The Ravaged Caravan | Mulgore 51.9 53.4 | Sealed Supply Crate
 do Wildmane Totem | Mulgore 57.9 36.3
@@ -2218,7 +2056,6 @@ turnin Supervisor Fizsprocket | Mulgore 54.8 64.3 | Morin Cloudstalker
 turnin The Venture Co. | Mulgore 54.8 64.3 | Morin Cloudstalker
 turnin Wildmane Totem | Mulgore 47.5 63.6 | Mull Thunderhorn
 accept Wildmane Cleansing | Mulgore 47.5 63.6 | Mull Thunderhorn
-turnin Wildmane Cleansing | Mulgore 47.5 63.6 | Mull Thunderhorn
 accept A Sacred Burial | Mulgore 57.0 34.6 | Lorekeeper Raintotem
 do A Sacred Burial | Mulgore 57.4 31.5
 turnin A Sacred Burial | Mulgore 57.0 34.6 | Lorekeeper Raintotem
@@ -2230,17 +2067,31 @@ accept The Hunter's Way | Mulgore 46.0 63.4 | Skorn Whitecloud
 accept Veteran Uzzek | Mulgore 48.4 63.7 | Krang Stonehoof
 accept The Hunter's Path | Mulgore 44.0 76.4 | Lanka Farshot
 turnin Taming the Beast | Mulgore 46.9 59.6 | Yaw Sharpmane
-turnin The Hunter's Path | Mulgore 46.9 59.6 | Yaw Sharpmane
 accept Taming the Beast | Mulgore 46.9 59.6 | Yaw Sharpmane
 turnin Taming the Beast | Mulgore 46.9 59.6 | Yaw Sharpmane
 accept Taming the Beast | Mulgore 46.9 59.6 | Yaw Sharpmane
 turnin Taming the Beast | Mulgore 46.9 59.6 | Yaw Sharpmane
 accept Training the Beast | Mulgore 46.9 59.6 | Yaw Sharpmane
 do The Hunter's Way | Mulgore 51.8 22.6
+turnin Earth Sapta | Mulgore 44.4 76.8 | Seer Ravenfeather
+turnin Break Sharptusk! | Mulgore 44.2 77.0 | Brave Windfeather
+turnin The Battleboars | Mulgore 44.5 77.5 | Grull Hawkwind
+turnin Verdant Note | Mulgore 44.6 76.6 | Gart Mistrunner
+turnin Simple Note | Mulgore 43.8 76.7 | Harutt Thunderhorn
+turnin Rune-Inscribed Note | Mulgore 44.6 76.6 | Meela Dawnstrider
+turnin Etched Note | Mulgore 44.0 76.4 | Lanka Farshot
 accept Heeding the Call | Mulgore 44.6 76.6 | Gart Mistrunner
+turnin Dangers of the Windfury | Mulgore 46.5 64.9 | Ruul Eagletalon
+turnin A Task Unfinished | Mulgore 45.9 64.2 | Innkeeper Kauth
+turnin Dwarven Digging | Mulgore 46.7 63.4 | Baine Bloodhoof
+turnin Swoop Hunting | Mulgore 47.7 62.7 | Harken Windtotem
+turnin Sharing the Land | Mulgore 46.7 63.4 | Baine Bloodhoof
+turnin Wildmane Cleansing | Mulgore 47.5 63.6 | Mull Thunderhorn
 accept Call of Water | Mulgore 47.4 62.5 | Narm Skychaser
 accept Bloodhoof the Elder | Mulgore 47.5 57.8 | Elder Bloodhoof
 turnin Bloodhoof the Elder | Mulgore 47.5 57.8 | Elder Bloodhoof
+turnin The Hunter's Path | Mulgore 46.9 59.6 | Yaw Sharpmane
+turnin Mazzranache | Mulgore 46.2 60.8 | Maur Raincaller
 accept New Kodo - Green | Mulgore 46.6 62.1 | Harb Clawhoof
 accept New Kodo - Teal | Mulgore 46.6 62.1 | Harb Clawhoof
 turnin New Kodo - Green | Mulgore 46.6 62.1 | Harb Clawhoof
@@ -2268,7 +2119,6 @@ accept WANTED: Baron Longshore | The Barrens 62.6 37.5 | WANTED
 do Southsea Freebooters | The Barrens 64.4 46.7
 do WANTED: Baron Longshore | The Barrens 64.2 47.1
 turnin Southsea Freebooters | The Barrens 62.7 36.2 | Gazlowe
-turnin WANTED: Baron Longshore | The Barrens 62.7 36.2 | Gazlowe
 accept The Missing Shipment | The Barrens 62.7 36.2 | Gazlowe
 turnin The Missing Shipment | The Barrens 63.4 38.4 | Wharfmaster Dizzywig
 accept The Missing Shipment | The Barrens 63.4 38.4 | Wharfmaster Dizzywig
@@ -2279,13 +2129,10 @@ do Stolen Booty | The Barrens 62.6 49.6
 do Raptor Horns | The Barrens 57.0 53.0
 accept Deviate Hides | The Barrens 46.0 35.7 | Nalpak
 do Deviate Hides | The Barrens 46.0 33.6
-turnin Deviate Hides | The Barrens 46.0 35.7 | Nalpak
-turnin Stolen Booty | The Barrens 62.7 36.2 | Gazlowe
 turnin Raptor Horns | The Barrens 62.4 37.6 | Mebok Mizzyrix
 accept Miner's Fortune | The Barrens 63.4 38.4 | Wharfmaster Dizzywig
 accept Smart Drinks | The Barrens 62.4 37.6 | Mebok Mizzyrix
 do Smart Drinks | The Barrens 47.6 32.6
-turnin Smart Drinks | The Barrens 62.4 37.6 | Mebok Mizzyrix
 accept Ignition | The Barrens 56.5 7.4 | Wizzlecrank's Shredder
 do Ignition | The Barrens 56.3 8.6
 do Miner's Fortune | The Barrens 60.2 3.5
@@ -2299,18 +2146,13 @@ accept Samophlange | The Barrens 52.4 11.6 | Control Console
 do Samophlange | The Barrens 52.8 10.4
 turnin Samophlange | The Barrens 52.4 11.6 | Control Console
 accept Samophlange | The Barrens 52.4 11.6 | Control Console
-turnin Miner's Fortune | The Barrens 63.4 38.4 | Wharfmaster Dizzywig
-turnin The Escape | The Barrens 63.0 37.2 | Sputtervalve
-turnin Samophlange | The Barrens 63.0 37.2 | Sputtervalve
 accept Trouble at the Docks | The Barrens 63.1 37.6 | Crane Operator Bigglefuzz
 do Trouble at the Docks | The Barrens 45.7 33.6
-turnin Trouble at the Docks | The Barrens 63.1 37.6 | Crane Operator Bigglefuzz
 accept Deepmoss Spider Eggs | The Barrens 62.4 37.6 | Mebok Mizzyrix
 do Root Samples | Dun Morogh 46.8 41.2
 do Deepmoss Spider Eggs | Stonetalon Mountains 61.0 64.1
-turnin Root Samples | The Barrens 62.4 37.6 | Mebok Mizzyrix
-turnin Deepmoss Spider Eggs | The Barrens 62.4 37.6 | Mebok Mizzyrix
 accept Ziz Fizziks | The Barrens 63.0 37.2 | Sputtervalve
+turnin Deviate Hides | The Barrens 46.0 35.7 | Nalpak
 accept Deviate Eradication | The Barrens 46.0 35.7 | Ebru
 turnin Deviate Eradication | The Barrens 46.0 35.7 | Ebru
 accept Heartswood | The Barrens 49.3 57.1 | Takar the Seer
@@ -2321,11 +2163,10 @@ accept In Nightmares | The Barrens 48.2 32.8 | Falla Sagewind
 accept Blueleaf Tubers | The Barrens 62.4 37.6 | Mebok Mizzyrix
 accept Further Instructions | The Barrens 63.0 37.2 | Sputtervalve
 do Blueleaf Tubers | The Barrens 62.3 37.6
-turnin Blueleaf Tubers | The Barrens 62.4 37.6 | Mebok Mizzyrix
+accept Mending Old Wounds | The Barrens 61.2 37.8 | Mupsi Shacklefridd
 accept Passage to Booty Bay | The Barrens 63.4 38.4 | Wharfmaster Dizzywig
 accept The Binding | The Barrens 62.6 35.5 | Strahad Farsan
 accept Tome of the Cabal | The Barrens 62.6 35.5 | Strahad Farsan
-turnin The Binding | The Barrens 62.6 35.5 | Strahad Farsan
 accept Goblin Sponsorship | The Barrens 62.7 36.2 | Gazlowe
 accept The Affray | The Barrens 68.6 49.2 | Klannoc Macleod
 turnin The Affray | The Barrens 68.6 49.2 | Klannoc Macleod
@@ -2345,35 +2186,45 @@ accept Components for the Enchanted Gold Bloodrobe | The Barrens 62.5 35.4 | Men
 do Components for the Enchanted Gold Bloodrobe | Arathi Highlands 25.6 28.5
 turnin Components for the Enchanted Gold Bloodrobe | The Barrens 62.5 35.4 | Menara Voidrender
 accept The Completed Robe | The Barrens 62.5 35.4 | Menara Voidrender
-turnin The Completed Robe | The Barrens 62.5 35.4 | Menara Voidrender
 accept Fragments of the Orb of Orahil | The Barrens 62.5 35.4 | Menara Voidrender
 accept Shard of a Felhound | The Barrens 62.6 35.3 | Acolyte Wytula
 accept Shard of an Infernal | The Barrens 62.6 35.2 | Acolyte Magaz
 accept The Completed Orb of Dar'Orahil | The Barrens 62.5 35.4 | Menara Voidrender
 accept The Completed Orb of Noh'Orahil | The Barrens 62.5 35.4 | Menara Voidrender
-turnin Shard of a Felhound | The Barrens 62.5 35.4 | Menara Voidrender
-turnin Shard of an Infernal | The Barrens 62.5 35.4 | Menara Voidrender
-turnin The Completed Orb of Dar'Orahil | The Barrens 62.5 35.4 | Menara Voidrender
-turnin The Completed Orb of Noh'Orahil | The Barrens 62.5 35.4 | Menara Voidrender
 do Fragments of the Orb of Orahil | Desolace 80.3 77.0
 accept Summon Felsteed | The Barrens 62.6 35.5 | Strahad Farsan
-turnin Summon Felsteed | The Barrens 62.6 35.5 | Strahad Farsan
 accept Gnome Engineering | The Barrens 62.7 36.3 | Tinkerwiz
 accept Goblin Engineering | The Barrens 62.7 36.3 | Tinkerwiz
 accept Membership Card Renewal | The Barrens 62.7 36.2 | Vazario Linkgrease
-turnin Membership Card Renewal | The Barrens 62.7 36.2 | Vazario Linkgrease
 accept Cleansed Water Returns to Felwood | The Barrens 65.8 43.8 | Islen Waterseer
 accept Volcanic Activity | The Barrens 62.4 38.7 | Liv Rizzlefix
 do Volcanic Activity | Un'Goro Crater 45.1 48.5
-turnin Volcanic Activity | The Barrens 62.4 38.7 | Liv Rizzlefix
-accept Mending Old Wounds | The Barrens 61.2 37.8 | Mupsi Shacklefridd
 accept Windtotem the Elder | The Barrens 62.7 36.7 | Elder Windtotem
-turnin Windtotem the Elder | The Barrens 62.7 36.7 | Elder Windtotem
 accept Moonwarden the Elder | The Barrens 51.4 30.7 | Elder Moonwarden
 turnin Moonwarden the Elder | The Barrens 51.4 30.7 | Elder Moonwarden
 accept High Mountain the Elder | The Barrens 45.1 57.9 | Elder High Mountain
 turnin High Mountain the Elder | The Barrens 45.1 57.9 | Elder High Mountain
 do Mending Old Wounds | Duskwood 25.1 38.2
+turnin Volcanic Activity | The Barrens 62.4 38.7 | Liv Rizzlefix
+turnin Windtotem the Elder | The Barrens 62.7 36.7 | Elder Windtotem
+turnin WANTED: Baron Longshore | The Barrens 62.7 36.2 | Gazlowe
+turnin Stolen Booty | The Barrens 62.7 36.2 | Gazlowe
+turnin The Binding | The Barrens 62.6 35.5 | Strahad Farsan
+turnin The Completed Robe | The Barrens 62.5 35.4 | Menara Voidrender
+turnin Shard of a Felhound | The Barrens 62.5 35.4 | Menara Voidrender
+turnin Shard of an Infernal | The Barrens 62.5 35.4 | Menara Voidrender
+turnin The Completed Orb of Dar'Orahil | The Barrens 62.5 35.4 | Menara Voidrender
+turnin The Completed Orb of Noh'Orahil | The Barrens 62.5 35.4 | Menara Voidrender
+turnin Summon Felsteed | The Barrens 62.6 35.5 | Strahad Farsan
+turnin Membership Card Renewal | The Barrens 62.7 36.2 | Vazario Linkgrease
+turnin Blueleaf Tubers | The Barrens 62.4 37.6 | Mebok Mizzyrix
+turnin Samophlange | The Barrens 63.0 37.2 | Sputtervalve
+turnin The Escape | The Barrens 63.0 37.2 | Sputtervalve
+turnin Miner's Fortune | The Barrens 63.4 38.4 | Wharfmaster Dizzywig
+turnin Smart Drinks | The Barrens 62.4 37.6 | Mebok Mizzyrix
+turnin Trouble at the Docks | The Barrens 63.1 37.6 | Crane Operator Bigglefuzz
+turnin Root Samples | The Barrens 62.4 37.6 | Mebok Mizzyrix
+turnin Deepmoss Spider Eggs | The Barrens 62.4 37.6 | Mebok Mizzyrix
 turnin Mending Old Wounds | The Barrens 61.2 37.8 | Mupsi Shacklefridd
 # Turned in outside The Barrens: on your way out of the zone.
 turnin Heartswood | Stormwind City 39.2 85.2 | Gakin the Darkbinder
@@ -2425,7 +2276,6 @@ do Harpy Raiders | The Barrens 40.6 16.5
 accept Path of Defense | The Barrens 61.4 21.1 | Uzzek
 accept Flawed Power Stone | The Barrens 62.3 20.0 | Flawed Power Stone
 accept The Demon Seed | The Barrens 62.3 20.1 | Ak'Zeloth
-turnin Flawed Power Stone | The Barrens 62.3 20.0 | Flawed Power Stone
 accept Crossroads Conscription | The Barrens 62.3 19.4 | Kargal Battlescar
 turnin Samophlange | The Barrens 52.4 11.6 | Control Console
 accept Samophlange | The Barrens 52.4 11.6 | Control Console
@@ -2437,7 +2287,6 @@ turnin Samophlange | The Barrens 52.4 11.6 | Control Console
 accept Samophlange | The Barrens 52.4 11.6 | Control Console
 do The Demon Seed | The Barrens 48.0 19.1
 turnin Kolkar Leaders | The Barrens 45.3 28.4 | Regthar Deathgate
-turnin Centaur Bracers | The Barrens 45.3 28.4 | Regthar Deathgate
 accept Verog the Dervish | The Barrens 45.3 28.4 | Regthar Deathgate
 turnin Verog the Dervish | The Barrens 45.3 28.4 | Regthar Deathgate
 accept Hezrul Bloodmark | The Barrens 45.3 28.4 | Regthar Deathgate
@@ -2448,7 +2297,6 @@ turnin Plainstrider Menace | The Barrens 52.2 31.0 | Sergra Darkthorn
 turnin Fungal Spores | The Barrens 51.4 30.2 | Apothecary Helbrim
 turnin Raptor Thieves | The Barrens 51.9 30.3 | Gazrog
 turnin Harpy Raiders | The Barrens 51.6 30.9 | Darsok Swiftdagger
-turnin Crossroads Conscription | The Barrens 52.2 31.0 | Sergra Darkthorn
 accept Ride to Orgrimmar | The Barrens 51.5 30.3 | Devrak
 accept Ride to Thunder Bluff | The Barrens 51.5 30.3 | Devrak
 accept The Zhevra | The Barrens 52.2 31.0 | Sergra Darkthorn
@@ -2462,19 +2310,15 @@ accept Gathering the Cure | The Barrens 52.3 31.9 | Tonga Runetotem
 accept The Stagnant Oasis | The Barrens 52.3 31.9 | Tonga Runetotem
 do Supplies for the Crossroads | The Barrens 59.4 24.9
 do The Disruption Ends | The Barrens 59.1 25.1
-turnin The Demon Seed | The Barrens 62.3 20.1 | Ak'Zeloth
 do The Zhevra | The Barrens 50.7 12.7
 accept Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 turnin Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 accept Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
-turnin Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 accept Ignition | The Barrens 56.5 7.4 | Wizzlecrank's Shredder
 do Ignition | The Barrens 56.3 8.6
 turnin Ignition | The Barrens 56.5 7.4 | Wizzlecrank's Shredder
 accept The Escape | The Barrens 56.5 7.4 | Wizzlecrank's Shredder
 do Harpy Lieutenants | The Barrens 37.8 16.0
-turnin Supplies for the Crossroads | The Barrens 51.5 30.9 | Thork
-turnin The Disruption Ends | The Barrens 51.5 30.9 | Thork
 turnin The Zhevra | The Barrens 52.2 31.0 | Sergra Darkthorn
 turnin Harpy Lieutenants | The Barrens 51.6 30.9 | Darsok Swiftdagger
 accept Prowlers of the Barrens | The Barrens 52.2 31.0 | Sergra Darkthorn
@@ -2484,19 +2328,14 @@ accept Serena Bloodfeather | The Barrens 51.6 30.9 | Darsok Swiftdagger
 do Prowlers of the Barrens | The Barrens 43.0 33.1
 do Hezrul Bloodmark | The Barrens 46.0 41.1
 do The Stagnant Oasis | The Barrens 55.6 42.8
-turnin Wharfmaster Dizzywig | The Barrens 63.4 38.4 | Wharfmaster Dizzywig
-turnin Chen's Empty Keg | The Barrens 62.3 38.4 | Brewmaster Drohn
 turnin Samophlange | The Barrens 63.0 37.2 | Sputtervalve
-turnin The Escape | The Barrens 63.0 37.2 | Sputtervalve
 accept Wenikee Boltbucket | The Barrens 63.0 37.2 | Sputtervalve
 accept Miner's Fortune | The Barrens 63.4 38.4 | Wharfmaster Dizzywig
 accept Raptor Horns | The Barrens 62.4 37.6 | Mebok Mizzyrix
 accept Trouble at the Docks | The Barrens 63.1 37.6 | Crane Operator Bigglefuzz
-turnin WANTED: Baron Longshore | The Barrens 62.7 36.2 | Gazlowe
 turnin Southsea Freebooters | The Barrens 62.7 36.2 | Gazlowe
 accept The Missing Shipment | The Barrens 62.7 36.2 | Gazlowe
 accept Plundering the Plunderers | The Barrens 63.1 36.3 | Wrenix the Wretched
-turnin Plundering the Plunderers | The Barrens 63.1 36.3 | Wrenix the Wretched
 accept Deepmoss Spider Eggs | The Barrens 62.4 37.6 | Mebok Mizzyrix
 turnin The Missing Shipment | The Barrens 63.4 38.4 | Wharfmaster Dizzywig
 accept The Missing Shipment | The Barrens 63.4 38.4 | Wharfmaster Dizzywig
@@ -2511,7 +2350,6 @@ accept The Angry Scytheclaws | The Barrens 52.2 31.0 | Sergra Darkthorn
 do Trouble at the Docks | The Barrens 45.7 33.6
 turnin Hezrul Bloodmark | The Barrens 45.3 28.4 | Regthar Deathgate
 accept Counterattack! | The Barrens 45.3 28.4 | Regthar Deathgate
-turnin Counterattack! | The Barrens 45.3 28.4 | Regthar Deathgate
 accept Report to Kadrak | The Barrens 51.5 30.9 | Thork
 do Altered Beings | The Barrens 56.0 42.8
 do The Angry Scytheclaws | The Barrens 52.6 46.1
@@ -2520,42 +2358,32 @@ do Consumed by Hatred | The Barrens 47.2 53.8
 do Stolen Silver | The Barrens 58.0 53.9
 do Raptor Horns | The Barrens 57.0 53.0
 do Stolen Booty | The Barrens 62.6 49.6
-turnin Trouble at the Docks | The Barrens 63.1 37.6 | Crane Operator Bigglefuzz
 turnin Raptor Horns | The Barrens 62.4 37.6 | Mebok Mizzyrix
-turnin Stolen Booty | The Barrens 62.7 36.2 | Gazlowe
 accept Smart Drinks | The Barrens 62.4 37.6 | Mebok Mizzyrix
 accept The Guns of Northwatch | The Barrens 62.3 39.0 | Captain Thalo'thas Brightsun
 accept Ziz Fizziks | The Barrens 63.0 37.2 | Sputtervalve
 turnin Altered Beings | The Barrens 52.3 31.9 | Tonga Runetotem
 turnin The Angry Scytheclaws | The Barrens 52.2 31.0 | Sergra Darkthorn
-turnin Lost in Battle | The Barrens 52.0 31.6 | Mankrik
-turnin Consumed by Hatred | The Barrens 52.0 31.6 | Mankrik
 accept Mura Runetotem | The Barrens 52.3 31.9 | Tonga Runetotem
 accept Hamuul Runetotem | The Barrens 52.3 31.9 | Tonga Runetotem
 accept Jorn Skyseer | The Barrens 52.2 31.0 | Sergra Darkthorn
-turnin Stolen Silver | The Barrens 51.9 30.3 | Gazrog
 accept News of Dogran | The Barrens 51.9 30.3 | Gazrog
 accept Egg Hunt | The Barrens 51.1 29.6 | Korran
 do Smart Drinks | The Barrens 47.6 32.6
-turnin Smart Drinks | The Barrens 62.4 37.6 | Mebok Mizzyrix
+accept In Nightmares | The Barrens 48.2 32.8 | Falla Sagewind
+turnin Chen's Empty Keg | The Barrens 62.3 38.4 | Brewmaster Drohn
 accept Chen's Empty Keg | The Barrens 62.3 38.4 | Brewmaster Drohn
-do The Guns of Northwatch | The Barrens 61.8 54.6
-turnin The Guns of Northwatch | The Barrens 62.3 39.0 | Captain Thalo'thas Brightsun
 accept Blueleaf Tubers | The Barrens 62.4 37.6 | Mebok Mizzyrix
+do The Guns of Northwatch | The Barrens 61.8 54.6
+accept Free From the Hold | The Barrens 62.0 55.0 | Gilthares Firebough
 do Blueleaf Tubers | The Barrens 62.3 37.6
-turnin Blueleaf Tubers | The Barrens 62.4 37.6 | Mebok Mizzyrix
+accept Mending Old Wounds | The Barrens 61.2 37.8 | Mupsi Shacklefridd
 accept Further Instructions | The Barrens 63.0 37.2 | Sputtervalve
-turnin Jorn Skyseer | The Barrens 44.9 59.1 | Jorn Skyseer
 accept Journey to the Crossroads | The Barrens 44.9 58.6 | Kirge Sternhorn
 do Egg Hunt | The Barrens 44.9 72.6
 do Chen's Empty Keg | The Barrens 43.8 73.9
-turnin Chen's Empty Keg | The Barrens 62.3 38.4 | Brewmaster Drohn
 accept Water Sapta | The Barrens 65.8 43.8 | Islen Waterseer
-turnin Water Sapta | The Barrens 65.8 43.8 | Islen Waterseer
 accept Call of Water | The Barrens 65.8 43.8 | Islen Waterseer
-turnin Journey to the Crossroads | The Barrens 51.5 30.9 | Thork
-turnin Egg Hunt | The Barrens 51.1 29.6 | Korran
-accept In Nightmares | The Barrens 48.2 32.8 | Falla Sagewind
 accept Deviate Hides | The Barrens 46.0 35.7 | Nalpak
 do Deviate Hides | The Barrens 46.0 33.6
 turnin Deviate Hides | The Barrens 46.0 35.7 | Nalpak
@@ -2564,9 +2392,8 @@ turnin Deviate Eradication | The Barrens 46.0 35.7 | Ebru
 accept Dig Rat Stew | The Barrens 55.3 31.8 | Grub
 turnin Wenikee Boltbucket | The Barrens 49.0 11.2 | Wenikee Boltbucket
 accept Nugget Slugs | The Barrens 49.0 11.2 | Wenikee Boltbucket
-turnin Report to Kadrak | The Barrens 48.1 5.4 | Kadrak
 accept The Warsong Reports | The Barrens 48.1 5.4 | Kadrak
-turnin The Warsong Reports | The Barrens 48.1 5.4 | Kadrak
+accept Horde Presence | The Barrens 48.1 5.4 | Kadrak
 accept Mission: Possible But Not Probable | The Barrens 55.4 5.6 | Taskmaster Fizzule
 do Nugget Slugs | The Barrens 55.9 6.8
 do Mission: Possible But Not Probable | The Barrens 54.7 5.7
@@ -2576,11 +2403,8 @@ accept Rilli Greasygob | The Barrens 49.0 11.2 | Wenikee Boltbucket
 do Serena Bloodfeather | The Barrens 39.2 12.2
 turnin Serena Bloodfeather | The Barrens 51.6 30.9 | Darsok Swiftdagger
 accept Letter to Jin'Zil | The Barrens 51.6 30.9 | Darsok Swiftdagger
-turnin Miner's Fortune | The Barrens 63.4 38.4 | Wharfmaster Dizzywig
-accept Free From the Hold | The Barrens 62.0 55.0 | Gilthares Firebough
-turnin Free From the Hold | The Barrens 62.3 39.0 | Captain Thalo'thas Brightsun
 accept The Orb of Soran'ruk | The Barrens 49.3 57.2 | Doan Karhan
-turnin The Orb of Soran'ruk | The Barrens 49.3 57.2 | Doan Karhan
+turnin Jorn Skyseer | The Barrens 44.9 59.1 | Jorn Skyseer
 accept Ishamuhale | The Barrens 44.9 59.1 | Jorn Skyseer
 turnin Ishamuhale | The Barrens 44.9 59.1 | Jorn Skyseer
 accept Enraged Thunder Lizards | The Barrens 44.9 59.1 | Jorn Skyseer
@@ -2596,55 +2420,53 @@ accept Call of Water | The Barrens 43.4 77.4 | Brine
 do Dig Rat Stew | The Barrens 49.4 83.9
 turnin Enraged Thunder Lizards | The Barrens 44.9 59.1 | Jorn Skyseer
 accept Cry of the Thunderhawk | The Barrens 44.9 59.1 | Jorn Skyseer
+turnin The Orb of Soran'ruk | The Barrens 49.3 57.2 | Doan Karhan
 do Cry of the Thunderhawk | The Barrens 48.5 56.7
-turnin Cry of the Thunderhawk | The Barrens 44.9 59.1 | Jorn Skyseer
 accept Dogran's Captivity | The Barrens 44.6 59.3 | Grunt Logmar
+accept The Ashenvale Hunt | The Barrens 44.9 59.1 | Jorn Skyseer
+accept Weapons of Choice | The Barrens 45.1 57.7 | Tatternack Steelforge
 turnin Dogran's Captivity | The Barrens 43.3 47.9 | Grunt Dogran
 accept Love's Gift | The Barrens 43.3 47.9 | Grunt Dogran
 turnin Dig Rat Stew | The Barrens 55.3 31.8 | Grub
 turnin Call of Water | The Barrens 65.8 43.8 | Islen Waterseer
 accept Call of Water | The Barrens 65.8 43.8 | Islen Waterseer
-accept The Ashenvale Hunt | The Barrens 44.9 59.1 | Jorn Skyseer
 do Root Samples | Dun Morogh 46.8 41.2
-turnin Root Samples | The Barrens 62.4 37.6 | Mebok Mizzyrix
-accept Weapons of Choice | The Barrens 45.1 57.7 | Tatternack Steelforge
 do Weapons of Choice | The Barrens 44.3 80.0
-turnin Weapons of Choice | The Barrens 45.1 57.7 | Tatternack Steelforge
+turnin Cry of the Thunderhawk | The Barrens 44.9 59.1 | Jorn Skyseer
 accept Mahren Skyseer | The Barrens 44.9 59.1 | Jorn Skyseer
+accept Trial at the Field of Giants | The Barrens 44.7 59.4 | Ruga Ragetotem
 turnin Mahren Skyseer | The Barrens 65.8 43.9 | Mahren Skyseer
 accept Isha Awak | The Barrens 65.8 43.9 | Mahren Skyseer
 do Isha Awak | The Barrens 63.5 53.8
-turnin Isha Awak | The Barrens 65.8 43.9 | Mahren Skyseer
+turnin Weapons of Choice | The Barrens 45.1 57.7 | Tatternack Steelforge
 accept A New Ore Sample | The Barrens 45.1 57.7 | Tatternack Steelforge
 do Path of Defense | Durotar 40.5 29.8
+turnin The Demon Seed | The Barrens 62.3 20.1 | Ak'Zeloth
+turnin Flawed Power Stone | The Barrens 62.3 20.0 | Flawed Power Stone
 turnin Path of Defense | The Barrens 61.4 21.1 | Uzzek
 accept Thun'grim Firegaze | The Barrens 61.4 21.1 | Uzzek
 turnin Thun'grim Firegaze | The Barrens 57.2 30.3 | Thun'grim Firegaze
 accept Forged Steel | The Barrens 57.2 30.3 | Thun'grim Firegaze
 do Forged Steel | The Barrens 55.0 26.6
-turnin Forged Steel | The Barrens 57.2 30.3 | Thun'grim Firegaze
 accept Nether-lace Garment | The Barrens 52.2 31.7 | Kil'hala
-turnin Nether-lace Garment | The Barrens 52.2 31.7 | Kil'hala
 accept Avenge My Village | The Barrens 35.2 27.8 | Makaba Flathoof
+accept Kaya's Alive | The Barrens 35.2 27.8 | Makaba Flathoof
 do Gathering the Cure | Westfall 30.4 49.6
 turnin Gathering the Cure | The Barrens 52.3 31.9 | Tonga Runetotem
 accept Curing the Sick | The Barrens 52.3 31.9 | Tonga Runetotem
 do Deepmoss Spider Eggs | Stonetalon Mountains 61.0 64.1
 do Avenge My Village | Stonetalon Mountains 82.6 88.2
-turnin Deepmoss Spider Eggs | The Barrens 62.4 37.6 | Mebok Mizzyrix
-accept Trial at the Field of Giants | The Barrens 44.7 59.4 | Ruga Ragetotem
 do Trial at the Field of Giants | The Barrens 44.9 72.6
 turnin Trial at the Field of Giants | The Barrens 44.7 59.4 | Ruga Ragetotem
 accept Speak with Thun'grim | The Barrens 44.7 59.4 | Ruga Ragetotem
+accept Melor Sends Word | The Barrens 44.9 59.1 | Jorn Skyseer
+accept Tribes at War | The Barrens 44.6 59.3 | Mangletooth
 turnin Speak with Thun'grim | The Barrens 57.2 30.3 | Thun'grim Firegaze
 accept Brutal Armor | The Barrens 57.2 30.3 | Thun'grim Firegaze
-turnin Avenge My Village | The Barrens 35.2 27.8 | Makaba Flathoof
-accept Kaya's Alive | The Barrens 35.2 27.8 | Makaba Flathoof
 do Call of Water | Silverpine Forest 38.8 44.3
 do A New Ore Sample | Thousand Needles 11.8 21.3
-turnin A New Ore Sample | The Barrens 45.1 57.7 | Tatternack Steelforge
-accept Melor Sends Word | The Barrens 44.9 59.1 | Jorn Skyseer
 do Brutal Armor | Stonetalon Mountains 75.0 59.4
+turnin Forged Steel | The Barrens 57.2 30.3 | Thun'grim Firegaze
 turnin Brutal Armor | The Barrens 57.2 30.3 | Thun'grim Firegaze
 accept Brutal Hauberk | The Barrens 57.2 30.3 | Thun'grim Firegaze
 turnin Brutal Hauberk | The Barrens 57.2 30.3 | Thun'grim Firegaze
@@ -2653,20 +2475,20 @@ accept Ula'elek and the Brutal Gauntlets | The Barrens 57.2 30.3 | Thun'grim Fir
 accept Velora Nitely and the Brutal Legguards | The Barrens 57.2 30.3 | Thun'grim Firegaze
 accept The Swarm Grows | The Barrens 51.1 29.6 | Korran
 accept Parts of the Swarm | The Barrens 51.1 29.6 | Korran
+turnin Counterattack! | The Barrens 45.3 28.4 | Regthar Deathgate
+turnin Centaur Bracers | The Barrens 45.3 28.4 | Regthar Deathgate
 accept The Kolkar of Desolace | The Barrens 45.3 28.4 | Regthar Deathgate
+turnin Avenge My Village | The Barrens 35.2 27.8 | Makaba Flathoof
 accept Kill Grundig Darkcloud | The Barrens 35.2 27.8 | Makaba Flathoof
 accept Goblin Invaders | The Barrens 35.3 27.9 | Seereth Stonebreak
+turnin Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 accept Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 accept Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
 accept Outrider Basic Care Package | The Barrens 46.6 8.4 | Kelm Hargunth
-accept Horde Presence | The Barrens 48.1 5.4 | Kadrak
 turnin Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 turnin Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
-turnin Outrider Basic Care Package | The Barrens 46.6 8.4 | Kelm Hargunth
 accept Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 accept Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
-turnin Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
-turnin Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
 accept The Binding | The Barrens 62.6 35.5 | Strahad Farsan
 accept Tome of the Cabal | The Barrens 62.6 35.5 | Strahad Farsan
 accept Components for the Enchanted Gold Bloodrobe | The Barrens 62.5 35.4 | Menara Voidrender
@@ -2675,10 +2497,8 @@ accept Parts for Kravel | The Barrens 63.4 38.4 | Wharfmaster Dizzywig
 accept The Affray | The Barrens 68.6 49.2 | Klannoc Macleod
 turnin The Affray | The Barrens 68.6 49.2 | Klannoc Macleod
 accept The Windwatcher | The Barrens 68.6 49.2 | Klannoc Macleod
-turnin The Binding | The Barrens 62.6 35.5 | Strahad Farsan
 turnin Components for the Enchanted Gold Bloodrobe | The Barrens 62.5 35.4 | Menara Voidrender
 accept Components for the Enchanted Gold Bloodrobe | The Barrens 62.5 35.4 | Menara Voidrender
-accept Tribes at War | The Barrens 44.6 59.3 | Mangletooth
 do Tribes at War | The Barrens 47.2 53.8
 turnin Tribes at War | The Barrens 44.6 59.3 | Mangletooth
 accept Blood Shards of Agamaggan | The Barrens 44.6 59.3 | Mangletooth
@@ -2697,12 +2517,6 @@ do Razorhide | The Barrens 43.2 47.7
 do Rising Spirit | The Barrens 43.2 47.7
 do Spirit of the Wind | The Barrens 43.2 47.7
 do Wisdom of Agamaggan | The Barrens 43.2 47.7
-turnin Agamaggan's Agility | The Barrens 44.6 59.3 | Mangletooth
-turnin Agamaggan's Strength | The Barrens 44.6 59.3 | Mangletooth
-turnin Razorhide | The Barrens 44.6 59.3 | Mangletooth
-turnin Rising Spirit | The Barrens 44.6 59.3 | Mangletooth
-turnin Spirit of the Wind | The Barrens 44.6 59.3 | Mangletooth
-turnin Wisdom of Agamaggan | The Barrens 44.6 59.3 | Mangletooth
 accept Gann's Reclamation | The Barrens 45.9 77.0 | Gann Stonespire
 do Betrayal from Within | The Barrens 45.1 80.1
 accept The Tear of the Moons | The Barrens 49.0 86.3 | Feegly the Exiled
@@ -2721,7 +2535,8 @@ do Revenge of Gann | The Barrens 47.0 85.6
 turnin Revenge of Gann | The Barrens 45.9 77.0 | Gann Stonespire
 turnin Betrayal from Within | The Barrens 44.6 59.3 | Mangletooth
 accept Betrayal from Within | The Barrens 44.6 59.3 | Mangletooth
-turnin Betrayal from Within | The Barrens 51.5 30.9 | Thork
+turnin Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
+turnin Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 accept Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 accept Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
 do Components for the Enchanted Gold Bloodrobe | The Barrens 39.2 11.8
@@ -2729,30 +2544,25 @@ turnin Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 turnin Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
 accept Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 accept Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
-turnin Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
-turnin Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
 accept Fragments of the Orb of Orahil | The Barrens 62.5 35.4 | Menara Voidrender
 accept Shard of a Felhound | The Barrens 62.6 35.3 | Acolyte Wytula
 accept Shard of an Infernal | The Barrens 62.6 35.2 | Acolyte Magaz
 accept The Completed Orb of Dar'Orahil | The Barrens 62.5 35.4 | Menara Voidrender
 accept The Completed Orb of Noh'Orahil | The Barrens 62.5 35.4 | Menara Voidrender
-turnin Shard of a Felhound | The Barrens 62.5 35.4 | Menara Voidrender
-turnin Shard of an Infernal | The Barrens 62.5 35.4 | Menara Voidrender
-turnin The Completed Orb of Dar'Orahil | The Barrens 62.5 35.4 | Menara Voidrender
-turnin The Completed Orb of Noh'Orahil | The Barrens 62.5 35.4 | Menara Voidrender
 do Kill Grundig Darkcloud | Stonetalon Mountains 77.8 85.7
 do Goblin Invaders | Stonetalon Mountains 72.4 51.5
 do Horde Presence | Stonetalon Mountains 29.7 16.9
 do Fragments of the Orb of Orahil | Desolace 80.3 77.0
-turnin Kill Grundig Darkcloud | The Barrens 35.2 27.8 | Makaba Flathoof
 turnin Goblin Invaders | The Barrens 35.3 27.9 | Seereth Stonebreak
 accept The Elder Crone | The Barrens 35.3 27.9 | Seereth Stonebreak
 accept Shredding Machines | The Barrens 35.3 27.9 | Seereth Stonebreak
+turnin Report to Kadrak | The Barrens 48.1 5.4 | Kadrak
+turnin The Warsong Reports | The Barrens 48.1 5.4 | Kadrak
 turnin Horde Presence | The Barrens 48.1 5.4 | Kadrak
 do Shredding Machines | Stonetalon Mountains 64.1 46.4
+turnin Kill Grundig Darkcloud | The Barrens 35.2 27.8 | Makaba Flathoof
 turnin Shredding Machines | The Barrens 35.3 27.9 | Seereth Stonebreak
 accept Outrider Standard Care Package | The Barrens 46.6 8.4 | Kelm Hargunth
-turnin Outrider Standard Care Package | The Barrens 46.6 8.4 | Kelm Hargunth
 accept Components for the Enchanted Gold Bloodrobe | The Barrens 62.5 35.4 | Menara Voidrender
 do Components for the Enchanted Gold Bloodrobe | Desolace 78.4 14.1
 turnin Components for the Enchanted Gold Bloodrobe | The Barrens 62.5 35.4 | Menara Voidrender
@@ -2761,25 +2571,26 @@ do Components for the Enchanted Gold Bloodrobe | Arathi Highlands 25.6 28.5
 turnin Components for the Enchanted Gold Bloodrobe | The Barrens 62.5 35.4 | Menara Voidrender
 accept The Completed Robe | The Barrens 62.5 35.4 | Menara Voidrender
 accept Summon Felsteed | The Barrens 62.6 35.5 | Strahad Farsan
-turnin The Completed Robe | The Barrens 62.5 35.4 | Menara Voidrender
-turnin Summon Felsteed | The Barrens 62.6 35.5 | Strahad Farsan
 accept Gnome Engineering | The Barrens 62.7 36.3 | Tinkerwiz
 accept Goblin Engineering | The Barrens 62.7 36.3 | Tinkerwiz
 accept Membership Card Renewal | The Barrens 62.7 36.2 | Vazario Linkgrease
-turnin Membership Card Renewal | The Barrens 62.7 36.2 | Vazario Linkgrease
-accept Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
-accept Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
+accept Windtotem the Elder | The Barrens 62.7 36.7 | Elder Windtotem
 turnin Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 turnin Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
 accept Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 accept Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
 turnin Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 turnin Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
+accept Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
+accept Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
 accept Zapper Fuel | The Barrens 62.4 38.7 | Liv Rizzlefix
+turnin Isha Awak | The Barrens 65.8 43.9 | Mahren Skyseer
+turnin Water Sapta | The Barrens 65.8 43.8 | Islen Waterseer
 accept Cleansed Water Returns to Felwood | The Barrens 65.8 43.8 | Islen Waterseer
 accept Volcanic Activity | The Barrens 62.4 38.7 | Liv Rizzlefix
 do Volcanic Activity | Un'Goro Crater 45.1 48.5
-turnin Volcanic Activity | The Barrens 62.4 38.7 | Liv Rizzlefix
+turnin Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
+turnin Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 accept Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 accept Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
 accept For Great Honor | The Barrens 46.7 8.7 | Horde Warbringer
@@ -2789,24 +2600,64 @@ turnin Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 turnin Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
 turnin For Great Honor | The Barrens 46.7 8.7 | Horde Warbringer
 turnin Invaders of Alterac Valley | The Barrens 46.7 8.7 | Horde Warbringer
-turnin Outrider Advanced Care Package | The Barrens 46.6 8.4 | Kelm Hargunth
 accept Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 accept Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
 accept For Great Honor | The Barrens 46.7 8.7 | Horde Warbringer
 accept Invaders of Alterac Valley | The Barrens 46.7 8.7 | Horde Warbringer
-turnin Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
-turnin Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
-turnin For Great Honor | The Barrens 46.7 8.7 | Horde Warbringer
-turnin Invaders of Alterac Valley | The Barrens 46.7 8.7 | Horde Warbringer
+turnin Betrayal from Within | The Barrens 51.5 30.9 | Thork
+turnin Consumed by Hatred | The Barrens 52.0 31.6 | Mankrik
+turnin Lost in Battle | The Barrens 52.0 31.6 | Mankrik
+turnin The Disruption Ends | The Barrens 51.5 30.9 | Thork
+turnin Supplies for the Crossroads | The Barrens 51.5 30.9 | Thork
+turnin Crossroads Conscription | The Barrens 52.2 31.0 | Sergra Darkthorn
+turnin Journey to the Crossroads | The Barrens 51.5 30.9 | Thork
+turnin Nether-lace Garment | The Barrens 52.2 31.7 | Kil'hala
+turnin Stolen Silver | The Barrens 51.9 30.3 | Gazrog
+turnin Egg Hunt | The Barrens 51.1 29.6 | Korran
 accept Moonwarden the Elder | The Barrens 51.4 30.7 | Elder Moonwarden
 turnin Moonwarden the Elder | The Barrens 51.4 30.7 | Elder Moonwarden
-accept Mending Old Wounds | The Barrens 61.2 37.8 | Mupsi Shacklefridd
-accept Windtotem the Elder | The Barrens 62.7 36.7 | Elder Windtotem
-turnin Windtotem the Elder | The Barrens 62.7 36.7 | Elder Windtotem
+turnin A New Ore Sample | The Barrens 45.1 57.7 | Tatternack Steelforge
+turnin Agamaggan's Agility | The Barrens 44.6 59.3 | Mangletooth
+turnin Agamaggan's Strength | The Barrens 44.6 59.3 | Mangletooth
+turnin Razorhide | The Barrens 44.6 59.3 | Mangletooth
+turnin Rising Spirit | The Barrens 44.6 59.3 | Mangletooth
+turnin Spirit of the Wind | The Barrens 44.6 59.3 | Mangletooth
+turnin Wisdom of Agamaggan | The Barrens 44.6 59.3 | Mangletooth
 accept High Mountain the Elder | The Barrens 45.1 57.9 | Elder High Mountain
 turnin High Mountain the Elder | The Barrens 45.1 57.9 | Elder High Mountain
 do Mending Old Wounds | Duskwood 25.1 38.2
+turnin Windtotem the Elder | The Barrens 62.7 36.7 | Elder Windtotem
+turnin The Completed Orb of Noh'Orahil | The Barrens 62.5 35.4 | Menara Voidrender
+turnin The Completed Orb of Dar'Orahil | The Barrens 62.5 35.4 | Menara Voidrender
+turnin Shard of an Infernal | The Barrens 62.5 35.4 | Menara Voidrender
+turnin Shard of a Felhound | The Barrens 62.5 35.4 | Menara Voidrender
+turnin Stolen Booty | The Barrens 62.7 36.2 | Gazlowe
+turnin Membership Card Renewal | The Barrens 62.7 36.2 | Vazario Linkgrease
+turnin Deepmoss Spider Eggs | The Barrens 62.4 37.6 | Mebok Mizzyrix
+turnin Free From the Hold | The Barrens 62.3 39.0 | Captain Thalo'thas Brightsun
+turnin Chen's Empty Keg | The Barrens 62.3 38.4 | Brewmaster Drohn
+turnin Smart Drinks | The Barrens 62.4 37.6 | Mebok Mizzyrix
+turnin Root Samples | The Barrens 62.4 37.6 | Mebok Mizzyrix
+turnin Summon Felsteed | The Barrens 62.6 35.5 | Strahad Farsan
+turnin The Completed Robe | The Barrens 62.5 35.4 | Menara Voidrender
+turnin The Binding | The Barrens 62.6 35.5 | Strahad Farsan
+turnin Plundering the Plunderers | The Barrens 63.1 36.3 | Wrenix the Wretched
+turnin WANTED: Baron Longshore | The Barrens 62.7 36.2 | Gazlowe
+turnin Miner's Fortune | The Barrens 63.4 38.4 | Wharfmaster Dizzywig
+turnin The Escape | The Barrens 63.0 37.2 | Sputtervalve
+turnin The Guns of Northwatch | The Barrens 62.3 39.0 | Captain Thalo'thas Brightsun
+turnin Wharfmaster Dizzywig | The Barrens 63.4 38.4 | Wharfmaster Dizzywig
+turnin Trouble at the Docks | The Barrens 63.1 37.6 | Crane Operator Bigglefuzz
+turnin Volcanic Activity | The Barrens 62.4 38.7 | Liv Rizzlefix
+turnin Blueleaf Tubers | The Barrens 62.4 37.6 | Mebok Mizzyrix
 turnin Mending Old Wounds | The Barrens 61.2 37.8 | Mupsi Shacklefridd
+turnin Invaders of Alterac Valley | The Barrens 46.7 8.7 | Horde Warbringer
+turnin For Great Honor | The Barrens 46.7 8.7 | Horde Warbringer
+turnin Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
+turnin Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
+turnin Outrider Advanced Care Package | The Barrens 46.6 8.4 | Kelm Hargunth
+turnin Outrider Standard Care Package | The Barrens 46.6 8.4 | Kelm Hargunth
+turnin Outrider Basic Care Package | The Barrens 46.6 8.4 | Kelm Hargunth
 accept Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
 accept Conquering Arathi Basin | The Barrens 46.7 8.7 | Horde Warbringer
 turnin Battle of Warsong Gulch | The Barrens 46.7 8.7 | Horde Warbringer
@@ -2864,11 +2715,9 @@ turnin Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier 
 accept Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 accept Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 turnin Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
-turnin Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 accept Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 turnin Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 accept Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
-turnin Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 accept Foreboding Plans | Alterac Mountains 58.3 67.9 | Syndicate Documents
 accept Encrypted Letter | Alterac Mountains 58.3 67.9 | Syndicate Documents
 accept You're a Mean One... | Alterac Mountains 35.4 72.5 | Strange Snowman
@@ -2876,15 +2725,15 @@ do You're a Mean One... | Alterac Mountains 37.3 71.2
 accept Ansirem's Key | Alterac Mountains 18.8 78.5 | Archmage Ansirem Runeweaver
 accept Essence of the Exile | Alterac Mountains 79.3 66.8 | Bath'rah's Cauldron
 do Essence of the Exile | Arathi Highlands 81.9 37.2
+turnin Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
+turnin Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
+accept Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
+accept Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
+turnin Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
+turnin Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
+accept Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
+accept Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 turnin Essence of the Exile | Alterac Mountains 79.3 66.8 | Bath'rah's Cauldron
-accept Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
-accept Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
-turnin Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
-turnin Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
-accept Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
-accept Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
-turnin Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
-turnin Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 accept Cyclonian | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
 do Cyclonian | Duskwood 65.4 67.8
 turnin Cyclonian | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
@@ -2892,16 +2741,18 @@ accept The Summoning | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
 turnin The Summoning | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
 accept Whirlwind Weapon | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
 turnin Whirlwind Weapon | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
+turnin Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
+turnin Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 accept Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 accept Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 turnin Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 turnin Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 accept Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 accept Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
-turnin Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
-turnin Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 accept Sealed Azure Bag | Alterac Mountains 86.0 78.9 | Lord Jorach Ravenholdt
 do Sealed Azure Bag | Azshara 42.8 18.4
+turnin Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
+turnin Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 accept Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 accept Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 accept Concerted Efforts | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
@@ -2927,10 +2778,6 @@ turnin Towers and Bunkers | Alterac Mountains 36.8 77.2 | Sergeant Durgen Stormp
 turnin The Battle of Alterac | Alterac Mountains 40.6 79.6 | Prospector Stonehewer
 accept Hero of the Stormpike | Alterac Mountains 40.6 79.6 | Prospector Stonehewer
 turnin Hero of the Stormpike | Alterac Mountains 40.6 79.6 | Prospector Stonehewer
-turnin Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
-turnin Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
-turnin Concerted Efforts | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
-turnin Remember Alterac Valley! | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 turnin Rise and Be Recognized | Alterac Mountains 39.5 81.2 | Lieutenant Haggerdin
 accept Honored Amongst the Guard | Alterac Mountains 39.5 81.2 | Lieutenant Haggerdin
 turnin Honored Amongst the Guard | Alterac Mountains 39.5 81.2 | Lieutenant Haggerdin
@@ -2959,6 +2806,10 @@ turnin A Bubbling Cauldron | Alterac Mountains 89.6 75.7 | Fragrant Cauldron
 turnin Syndicate Emblems | Alterac Mountains 81.4 76.9 | Ravenholdt Guard
 do Junkboxes Needed | Dustwallow Marsh 69.6 49.8
 turnin Junkboxes Needed | Alterac Mountains 84.4 80.3 | Fahrad
+turnin Remember Alterac Valley! | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
+turnin Concerted Efforts | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
+turnin Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
+turnin Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 accept Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 accept Fight for Warsong Gulch | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
 turnin Claiming Arathi Basin | Alterac Mountains 39.3 82.3 | Alliance Brigadier General
@@ -2989,18 +2840,18 @@ accept Cyclonian | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
 accept Taretha's Gift | Alterac Mountains 39.3 14.3 | Elysa
 do Essence of the Exile | Arathi Highlands 81.9 37.2
 do Cyclonian | Duskwood 65.4 67.8
-turnin Essence of the Exile | Alterac Mountains 79.3 66.8 | Bath'rah's Cauldron
 turnin Cyclonian | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
 accept The Summoning | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
 turnin The Summoning | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
 accept Whirlwind Weapon | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
-turnin Whirlwind Weapon | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
 accept Mastering the Elements | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
 accept Spirit Totem | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
 accept Sealed Azure Bag | Alterac Mountains 86.0 78.9 | Lord Jorach Ravenholdt
 do Mastering the Elements | Westfall 68.6 73.5
 do Spirit Totem | Western Plaguelands 33.4 56.2
 do Sealed Azure Bag | Azshara 42.8 18.4
+turnin Whirlwind Weapon | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
+turnin Essence of the Exile | Alterac Mountains 79.3 66.8 | Bath'rah's Cauldron
 turnin Mastering the Elements | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
 turnin Spirit Totem | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
 accept Da Voodoo | Alterac Mountains 80.5 66.9 | Bath'rah the Windwatcher
@@ -3066,9 +2917,7 @@ accept Wanted!  Marez Cowl | Arathi Highlands 46.0 47.8 | Wanted Board
 accept The Battle for Arathi Basin! | Arathi Highlands 45.8 45.5 | Field Marshal Oslight
 accept Arathor Basic Care Package | Arathi Highlands 46.0 45.2 | Samuel Hawke
 turnin The Battle for Arathi Basin! | Arathi Highlands 45.8 45.5 | Field Marshal Oslight
-turnin Arathor Basic Care Package | Arathi Highlands 46.0 45.2 | Samuel Hawke
 accept The Battle for Arathi Basin! | Arathi Highlands 45.8 45.5 | Field Marshal Oslight
-turnin The Battle for Arathi Basin! | Arathi Highlands 45.8 45.5 | Field Marshal Oslight
 do Worth Its Weight in Gold | Arathi Highlands 35.1 46.2
 do Northfold Manor | Arathi Highlands 32.2 31.9
 accept The Princess Trapped | Arathi Highlands 62.5 33.7 | Shards of Myzrael
@@ -3082,21 +2931,20 @@ accept Wand over Fist | Arathi Highlands 46.6 47.0 | Skuerto
 do Wanted!  Marez Cowl | Arathi Highlands 29.6 63.0
 do Stromgarde Badges | Arathi Highlands 25.4 63.4
 do Wand over Fist | Arathi Highlands 54.8 81.9
-turnin Wanted!  Marez Cowl | Arathi Highlands 45.8 47.6 | Captain Nials
-turnin Stromgarde Badges | Arathi Highlands 45.8 47.6 | Captain Nials
 turnin Wand over Fist | Arathi Highlands 46.6 47.0 | Skuerto
 accept Trelane's Defenses | Arathi Highlands 46.6 47.0 | Skuerto
 accept Wanted!  Otto and Falconcrest | Arathi Highlands 46.0 47.8 | Wanted Board
 do Wanted!  Otto and Falconcrest | Arathi Highlands 26.2 65.6
 do Trelane's Defenses | Arathi Highlands 18.7 66.5
 do Stones of Binding | Arathi Highlands 25.6 28.5
-turnin Wanted!  Otto and Falconcrest | Arathi Highlands 45.8 47.6 | Captain Nials
 turnin Trelane's Defenses | Arathi Highlands 46.2 47.8 | Apprentice Kryten
 accept An Apprentice's Enchantment | Arathi Highlands 46.2 47.8 | Apprentice Kryten
 turnin An Apprentice's Enchantment | Arathi Highlands 46.6 47.0 | Skuerto
 accept Attack on the Tower | Arathi Highlands 46.6 47.0 | Skuerto
-turnin Stones of Binding | Arathi Highlands 36.2 57.4 | Stone of Inner Binding
 do Attack on the Tower | Arathi Highlands 18.2 68.1
+turnin Wanted!  Otto and Falconcrest | Arathi Highlands 45.8 47.6 | Captain Nials
+turnin Wanted!  Marez Cowl | Arathi Highlands 45.8 47.6 | Captain Nials
+turnin Stromgarde Badges | Arathi Highlands 45.8 47.6 | Captain Nials
 turnin Attack on the Tower | Arathi Highlands 46.6 47.0 | Skuerto
 accept Malin's Request | Arathi Highlands 46.6 47.0 | Skuerto
 do Hints of a New Plague? | Hillsbrad Foothills 45.2 28.3
@@ -3109,27 +2957,30 @@ accept Hints of a New Plague? | Arathi Highlands 60.2 53.8 | Quae
 accept Land Ho! | Arathi Highlands 31.8 82.7 | Lolo the Lookout
 turnin Land Ho! | Arathi Highlands 32.3 81.4 | Shakes O'Breen
 accept Deep Sea Salvage | Arathi Highlands 32.8 81.5 | First Mate Nilzlix
-do Deep Sea Salvage | Arathi Highlands 23.0 84.5
-turnin Deep Sea Salvage | Arathi Highlands 32.8 81.5 | First Mate Nilzlix
 accept Drowned Sorrows | Arathi Highlands 34.0 80.8 | Captain Steelgut
 accept Sunken Treasure | Arathi Highlands 33.9 80.6 | Professor Phizzlethorpe
+do Deep Sea Salvage | Arathi Highlands 23.0 84.5
 do Drowned Sorrows | Arathi Highlands 23.4 86.4
 turnin Sunken Treasure | Arathi Highlands 33.9 80.4 | Doctor Draxlegauge
-turnin Drowned Sorrows | Arathi Highlands 34.0 80.8 | Captain Steelgut
 accept Sunken Treasure | Arathi Highlands 33.9 80.4 | Doctor Draxlegauge
 do Sunken Treasure | Arathi Highlands 21.0 90.2
 turnin Sunken Treasure | Arathi Highlands 33.9 80.4 | Doctor Draxlegauge
 accept Sunken Treasure | Arathi Highlands 33.9 80.4 | Doctor Draxlegauge
 turnin Sunken Treasure | Arathi Highlands 32.3 81.4 | Shakes O'Breen
 accept Sunken Treasure | Arathi Highlands 32.3 81.4 | Shakes O'Breen
+turnin Stones of Binding | Arathi Highlands 36.2 57.4 | Stone of Inner Binding
 accept Breaking the Keystone | Arathi Highlands 36.2 57.4 | Stone of Inner Binding
 do Breaking the Keystone | Arathi Highlands 67.7 37.6
 turnin Breaking the Keystone | Arathi Highlands 36.1 58.1 | Keystone
 accept Myzrael's Allies | Arathi Highlands 36.1 58.1 | Keystone
 accept Arathor Standard Care Package | Arathi Highlands 46.0 45.2 | Samuel Hawke
-turnin Arathor Standard Care Package | Arathi Highlands 46.0 45.2 | Samuel Hawke
+turnin Drowned Sorrows | Arathi Highlands 34.0 80.8 | Captain Steelgut
+turnin Deep Sea Salvage | Arathi Highlands 32.8 81.5 | First Mate Nilzlix
 accept Death From Below | Arathi Highlands 32.3 81.4 | Shakes O'Breen
 turnin Death From Below | Arathi Highlands 32.3 81.4 | Shakes O'Breen
+turnin Arathor Standard Care Package | Arathi Highlands 46.0 45.2 | Samuel Hawke
+turnin Arathor Basic Care Package | Arathi Highlands 46.0 45.2 | Samuel Hawke
+turnin The Battle for Arathi Basin! | Arathi Highlands 45.8 45.5 | Field Marshal Oslight
 accept The Battle for Arathi Basin! | Arathi Highlands 45.8 45.5 | Field Marshal Oslight
 turnin The Battle for Arathi Basin! | Arathi Highlands 45.8 45.5 | Field Marshal Oslight
 accept The Battle for Arathi Basin! | Arathi Highlands 45.8 45.5 | Field Marshal Oslight
@@ -3160,9 +3011,7 @@ accept Raising Spirits | Arathi Highlands 74.7 36.3 | Tor'gan
 accept The Battle for Arathi Basin! | Arathi Highlands 73.2 29.7 | Deathmaster Dwire
 accept Defiler's Basic Care Package | Arathi Highlands 73.4 29.7 | Rutherford Twing
 turnin The Battle for Arathi Basin! | Arathi Highlands 73.2 29.7 | Deathmaster Dwire
-turnin Defiler's Basic Care Package | Arathi Highlands 73.4 29.7 | Rutherford Twing
 accept The Battle for Arathi Basin! | Arathi Highlands 73.2 29.7 | Deathmaster Dwire
-turnin The Battle for Arathi Basin! | Arathi Highlands 73.2 29.7 | Deathmaster Dwire
 accept The Princess Trapped | Arathi Highlands 62.5 33.7 | Shards of Myzrael
 do The Princess Trapped | Arathi Highlands 81.9 37.2
 turnin The Princess Trapped | Arathi Highlands 84.3 31.0 | Iridescent Shards
@@ -3174,9 +3023,7 @@ do Foul Magics | Arathi Highlands 32.2 31.9
 do Stones of Binding | Arathi Highlands 25.6 28.5
 do Raising Spirits | Arathi Highlands 27.2 20.7
 do Sigil of Strom | Arathi Highlands 25.4 63.4
-turnin Stones of Binding | Arathi Highlands 36.2 57.4 | Stone of Inner Binding
 do Call to Arms | Arathi Highlands 54.7 78.3
-turnin Foul Magics | Arathi Highlands 74.7 36.3 | Tor'gan
 turnin Raising Spirits | Arathi Highlands 74.7 36.3 | Tor'gan
 accept Raising Spirits | Arathi Highlands 74.7 36.3 | Tor'gan
 turnin Sigil of Strom | Arathi Highlands 73.8 34.0 | Zengu
@@ -3192,17 +3039,15 @@ do Guile of the Raptor | Arathi Highlands 47.5 80.7
 do Call to Arms | Arathi Highlands 18.7 66.5
 do The Real Threat | Arathi Highlands 18.6 66.2
 do The Broken Sigil | Arathi Highlands 22.1 59.6
+turnin Foul Magics | Arathi Highlands 74.7 36.3 | Tor'gan
 turnin Guile of the Raptor | Arathi Highlands 74.7 36.3 | Tor'gan
 turnin The Broken Sigil | Arathi Highlands 74.7 36.3 | Tor'gan
 accept Guile of the Raptor | Arathi Highlands 74.7 36.3 | Tor'gan
 accept Sigil of Thoradin | Arathi Highlands 74.7 36.3 | Tor'gan
-turnin Call to Arms | Arathi Highlands 74.2 33.9 | Drum Fel
-turnin The Real Threat | Arathi Highlands 74.0 33.1 | Korin Fel
 turnin Sigil of Thoradin | Arathi Highlands 73.8 34.0 | Zengu
 accept Sigil of Arathor | Arathi Highlands 73.8 34.0 | Zengu
 turnin Guile of the Raptor | Arathi Highlands 72.6 33.9 | Gor'mul
 accept Guile of the Raptor | Arathi Highlands 72.6 33.9 | Gor'mul
-turnin Guile of the Raptor | Arathi Highlands 74.7 36.3 | Tor'gan
 accept Foul Magics | Arathi Highlands 74.7 36.3 | Tor'gan
 do Sigil of Arathor | Arathi Highlands 33.5 52.1
 do Foul Magics | Arathi Highlands 29.6 63.0
@@ -3213,8 +3058,6 @@ do Drowned Sorrows | Arathi Highlands 23.4 86.4
 turnin Land Ho! | Arathi Highlands 32.3 81.4 | Shakes O'Breen
 accept Deep Sea Salvage | Arathi Highlands 32.8 81.5 | First Mate Nilzlix
 do Deep Sea Salvage | Arathi Highlands 23.0 84.5
-turnin Drowned Sorrows | Arathi Highlands 34.0 80.8 | Captain Steelgut
-turnin Deep Sea Salvage | Arathi Highlands 32.8 81.5 | First Mate Nilzlix
 turnin Sunken Treasure | Arathi Highlands 33.9 80.4 | Doctor Draxlegauge
 accept Sunken Treasure | Arathi Highlands 33.9 80.4 | Doctor Draxlegauge
 do Sunken Treasure | Arathi Highlands 21.0 90.2
@@ -3222,7 +3065,6 @@ turnin Sunken Treasure | Arathi Highlands 33.9 80.4 | Doctor Draxlegauge
 accept Sunken Treasure | Arathi Highlands 33.9 80.4 | Doctor Draxlegauge
 turnin Sunken Treasure | Arathi Highlands 32.3 81.4 | Shakes O'Breen
 accept Sunken Treasure | Arathi Highlands 32.3 81.4 | Shakes O'Breen
-turnin Foul Magics | Arathi Highlands 74.7 36.3 | Tor'gan
 turnin Sigil of Arathor | Arathi Highlands 73.8 34.0 | Zengu
 accept Sigil of Trollbane | Arathi Highlands 73.8 34.0 | Zengu
 do Sigil of Trollbane | Arathi Highlands 28.4 58.1
@@ -3230,25 +3072,34 @@ turnin Sigil of Trollbane | Arathi Highlands 73.8 34.0 | Zengu
 accept Trol'kalar | Arathi Highlands 73.8 34.0 | Zengu
 turnin Trol'kalar | Arathi Highlands 28.9 59.6 | Trollbane's Tomb
 accept Trol'kalar | Arathi Highlands 28.9 59.6 | Trollbane's Tomb
+turnin The Real Threat | Arathi Highlands 74.0 33.1 | Korin Fel
+turnin Call to Arms | Arathi Highlands 74.2 33.9 | Drum Fel
 turnin Trol'kalar | Arathi Highlands 73.8 34.0 | Zengu
+turnin Stones of Binding | Arathi Highlands 36.2 57.4 | Stone of Inner Binding
 accept Breaking the Keystone | Arathi Highlands 36.2 57.4 | Stone of Inner Binding
 do Breaking the Keystone | Arathi Highlands 67.7 37.6
 turnin Breaking the Keystone | Arathi Highlands 36.1 58.1 | Keystone
 accept Myzrael's Allies | Arathi Highlands 36.1 58.1 | Keystone
-turnin Myzrael's Allies | Arathi Highlands 74.5 35.6 | Zaruk
 accept Defiler's Standard Care Package | Arathi Highlands 73.4 29.7 | Rutherford Twing
-turnin Defiler's Standard Care Package | Arathi Highlands 73.4 29.7 | Rutherford Twing
+turnin Drowned Sorrows | Arathi Highlands 34.0 80.8 | Captain Steelgut
+turnin Deep Sea Salvage | Arathi Highlands 32.8 81.5 | First Mate Nilzlix
 accept Death From Below | Arathi Highlands 32.3 81.4 | Shakes O'Breen
 turnin Death From Below | Arathi Highlands 32.3 81.4 | Shakes O'Breen
+turnin Myzrael's Allies | Arathi Highlands 74.5 35.6 | Zaruk
+turnin Guile of the Raptor | Arathi Highlands 74.7 36.3 | Tor'gan
+turnin Foul Magics | Arathi Highlands 74.7 36.3 | Tor'gan
 accept Triage | Arathi Highlands 73.4 36.9 | Doctor Gregory Victor
+turnin The Battle for Arathi Basin! | Arathi Highlands 73.2 29.7 | Deathmaster Dwire
 accept The Battle for Arathi Basin! | Arathi Highlands 73.2 29.7 | Deathmaster Dwire
 turnin The Battle for Arathi Basin! | Arathi Highlands 73.2 29.7 | Deathmaster Dwire
 turnin Triage | Arathi Highlands 73.4 36.9 | Doctor Gregory Victor
 accept The Battle for Arathi Basin! | Arathi Highlands 73.2 29.7 | Deathmaster Dwire
-turnin The Battle for Arathi Basin! | Arathi Highlands 73.2 29.7 | Deathmaster Dwire
 accept Elemental Leatherworking | Arathi Highlands 28.3 45.1 | Brumn Winterhoof
 do Elemental Leatherworking | Feralas 45.4 68.0
 turnin Elemental Leatherworking | Arathi Highlands 28.3 45.1 | Brumn Winterhoof
+turnin The Battle for Arathi Basin! | Arathi Highlands 73.2 29.7 | Deathmaster Dwire
+turnin Defiler's Basic Care Package | Arathi Highlands 73.4 29.7 | Rutherford Twing
+turnin Defiler's Standard Care Package | Arathi Highlands 73.4 29.7 | Rutherford Twing
 accept Defiler's Advanced Care Package | Arathi Highlands 73.4 29.7 | Rutherford Twing
 turnin Defiler's Advanced Care Package | Arathi Highlands 73.4 29.7 | Rutherford Twing
 accept Take Five Bases | Arathi Highlands 73.2 29.7 | Deathmaster Dwire
@@ -3267,11 +3118,11 @@ accept Flash Bomb Recipe | Badlands 42.4 52.9 | Rigglefuzz
 accept Pearl Diving | Badlands 42.4 52.9 | Rigglefuzz
 accept Indurium | Badlands 42.2 52.7 | Martek the Exiled
 accept Barbecued Buzzard Wings | Badlands 42.4 52.9 | Rigglefuzz
-turnin Flash Bomb Recipe | Badlands 42.4 52.9 | Rigglefuzz
 do Indurium | Badlands 49.7 64.3
 turnin Indurium | Badlands 42.2 52.7 | Martek the Exiled
 accept News for Fizzle | Badlands 42.2 52.7 | Martek the Exiled
 do Power Stones | Badlands 44.4 9.9
+turnin Flash Bomb Recipe | Badlands 42.4 52.9 | Rigglefuzz
 turnin Power Stones | Badlands 42.4 52.9 | Rigglefuzz
 do Pearl Diving | Stranglethorn Vale 24.4 24.8
 do Barbecued Buzzard Wings | Arathi Highlands 28.1 34.4
@@ -3284,7 +3135,6 @@ accept A Sign of Hope | Badlands 53.0 33.9 | Crumpled Map
 do A Dwarf and His Tools | Badlands 52.4 31.2
 do Mirages | Badlands 66.9 23.4
 turnin A Sign of Hope | Badlands 53.4 43.4 | Prospector Ryedol
-turnin A Dwarf and His Tools | Badlands 53.4 43.4 | Prospector Ryedol
 turnin Mirages | Badlands 53.8 43.3 | Sigrun Ironhew
 accept A Sign of Hope | Badlands 53.4 43.4 | Prospector Ryedol
 accept Scrounging | Badlands 53.8 43.3 | Sigrun Ironhew
@@ -3298,14 +3148,11 @@ do Study of the Elements: Rock | Badlands 45.4 81.4
 accept Solution to Doom | Badlands 51.4 76.9 | Theldurin the Lost
 accept The Lost Fragments | Badlands 51.4 76.9 | Theldurin the Lost
 do The Lost Fragments | Badlands 53.7 82.4
-turnin The Lost Fragments | Badlands 51.4 76.9 | Theldurin the Lost
-turnin Scrounging | Badlands 53.8 43.3 | Sigrun Ironhew
 turnin Study of the Elements: Rock | Badlands 26.0 44.9 | Lotwil Veriatus
 accept Study of the Elements: Rock | Badlands 26.0 44.9 | Lotwil Veriatus
 do Study of the Elements: Rock | Badlands 5.5 77.0
 turnin Study of the Elements: Rock | Badlands 26.0 44.9 | Lotwil Veriatus
 accept Stone Is Better than Cloth | Badlands 25.8 44.2 | Lucien Tosselwrench
-turnin Stone Is Better than Cloth | Badlands 25.8 44.2 | Lucien Tosselwrench
 do Coolant Heads Prevail | Un'Goro Crater 47.2 31.9
 do Solution to Doom | Loch Modan 38.6 93.2
 turnin Coolant Heads Prevail | Badlands 26.0 44.9 | Lotwil Veriatus
@@ -3318,24 +3165,28 @@ accept Liquid Stone | Badlands 25.8 44.2 | Lucien Tosselwrench
 accept This Is Going to Be Hard | Badlands 26.0 44.9 | Lotwil Veriatus
 turnin This Is Going to Be Hard | Badlands 25.8 44.2 | Lucien Tosselwrench
 accept This Is Going to Be Hard | Badlands 25.8 44.2 | Lucien Tosselwrench
-turnin This Is Going to Be Hard | Badlands 26.0 44.9 | Lotwil Veriatus
 accept Murdaloc | Badlands 50.9 62.4 | Battered Dwarven Skeleton
 do Murdaloc | Badlands 49.6 66.3
 do Liquid Stone | Duskwood 25.1 38.2
-turnin Liquid Stone | Badlands 25.8 44.2 | Lucien Tosselwrench
 accept Tremors of the Earth | Badlands 61.9 54.3 | Garek
 do Tremors of the Earth | Badlands 12.6 75.5
-turnin Tremors of the Earth | Badlands 61.9 54.3 | Garek
 accept Fiery Blaze Enchantments | Badlands 53.8 43.3 | Sigrun Ironhew
+turnin Liquid Stone | Badlands 25.8 44.2 | Lucien Tosselwrench
+turnin Stone Is Better than Cloth | Badlands 25.8 44.2 | Lucien Tosselwrench
+turnin This Is Going to Be Hard | Badlands 26.0 44.9 | Lotwil Veriatus
 accept This Is Going to Be Hard | Badlands 26.0 44.9 | Lotwil Veriatus
 turnin This Is Going to Be Hard | Badlands 26.0 44.9 | Lotwil Veriatus
 do Fiery Blaze Enchantments | Badlands 82.1 51.8
+turnin A Dwarf and His Tools | Badlands 53.4 43.4 | Prospector Ryedol
+turnin Scrounging | Badlands 53.8 43.3 | Sigrun Ironhew
 turnin Fiery Blaze Enchantments | Badlands 53.8 43.3 | Sigrun Ironhew
+turnin Tremors of the Earth | Badlands 61.9 54.3 | Garek
 accept Tremors of the Earth | Badlands 61.9 54.3 | Garek
 turnin Tremors of the Earth | Badlands 61.9 54.3 | Garek
 accept Seal of the Earth | Badlands 81.5 49.9 | Seal of the Earth
 do Seal of the Earth | Badlands 83.5 32.8
 turnin Seal of the Earth | Badlands 81.5 49.9 | Seal of the Earth
+turnin The Lost Fragments | Badlands 51.4 76.9 | Theldurin the Lost
 accept Summoning the Princess | Badlands 51.4 76.9 | Theldurin the Lost
 # Turned in outside Badlands: on your way out of the zone.
 turnin A Sign of Hope | Loch Modan 37.3 85.8 | Hammertoe Grez
@@ -3354,12 +3205,10 @@ accept Flash Bomb Recipe | Badlands 42.4 52.9 | Rigglefuzz
 accept Pearl Diving | Badlands 42.4 52.9 | Rigglefuzz
 accept Indurium | Badlands 42.2 52.7 | Martek the Exiled
 accept Barbecued Buzzard Wings | Badlands 42.4 52.9 | Rigglefuzz
-turnin Flash Bomb Recipe | Badlands 42.4 52.9 | Rigglefuzz
 do Indurium | Badlands 49.7 64.3
 accept Solution to Doom | Badlands 51.4 76.9 | Theldurin the Lost
 accept The Lost Fragments | Badlands 51.4 76.9 | Theldurin the Lost
 do The Lost Fragments | Badlands 53.7 82.4
-turnin The Lost Fragments | Badlands 51.4 76.9 | Theldurin the Lost
 turnin Indurium | Badlands 42.2 52.7 | Martek the Exiled
 accept News for Fizzle | Badlands 42.2 52.7 | Martek the Exiled
 accept Coolant Heads Prevail | Badlands 26.0 44.9 | Lotwil Veriatus
@@ -3375,14 +3224,13 @@ do Coyote Thieves | Badlands 49.8 46.2
 do Study of the Elements: Rock | Badlands 45.4 81.4
 turnin Study of the Elements: Rock | Badlands 26.0 44.9 | Lotwil Veriatus
 accept Study of the Elements: Rock | Badlands 26.0 44.9 | Lotwil Veriatus
-turnin Coyote Thieves | Badlands 6.5 47.2 | Neeka Bloodscar
 turnin Badlands Reagent Run | Badlands 2.4 46.1 | Jarkal Mossmeld
 accept Uldaman Reagent Run | Badlands 2.4 46.1 | Jarkal Mossmeld
 do Study of the Elements: Rock | Badlands 5.5 77.0
 turnin Study of the Elements: Rock | Badlands 26.0 44.9 | Lotwil Veriatus
 accept Stone Is Better than Cloth | Badlands 25.8 44.2 | Lucien Tosselwrench
-turnin Stone Is Better than Cloth | Badlands 25.8 44.2 | Lucien Tosselwrench
 do Power Stones | Badlands 44.4 9.9
+turnin Flash Bomb Recipe | Badlands 42.4 52.9 | Rigglefuzz
 turnin Power Stones | Badlands 42.4 52.9 | Rigglefuzz
 do Pearl Diving | Stranglethorn Vale 24.4 24.8
 do Barbecued Buzzard Wings | Arathi Highlands 28.1 34.4
@@ -3393,7 +3241,6 @@ turnin Pearl Diving | Badlands 42.4 52.9 | Rigglefuzz
 turnin Barbecued Buzzard Wings | Badlands 42.4 52.9 | Rigglefuzz
 turnin Coolant Heads Prevail | Badlands 26.0 44.9 | Lotwil Veriatus
 accept Gyro... What? | Badlands 26.0 44.9 | Lotwil Veriatus
-turnin Uldaman Reagent Run | Badlands 2.4 46.1 | Jarkal Mossmeld
 accept Translating the Journal | Badlands 2.4 46.1 | Jarkal Mossmeld
 turnin Translating the Journal | Badlands 2.4 46.1 | Jarkal Mossmeld
 accept Find the Gems and Power Source | Badlands 2.4 46.1 | Jarkal Mossmeld
@@ -3409,38 +3256,32 @@ turnin This Is Going to Be Hard | Badlands 25.8 44.2 | Lucien Tosselwrench
 accept This Is Going to Be Hard | Badlands 25.8 44.2 | Lucien Tosselwrench
 turnin This Is Going to Be Hard | Badlands 26.0 44.9 | Lotwil Veriatus
 accept This Is Going to Be Hard | Badlands 26.0 44.9 | Lotwil Veriatus
-turnin This Is Going to Be Hard | Badlands 26.0 44.9 | Lotwil Veriatus
 do Liquid Stone | Duskwood 25.1 38.2
-turnin Liquid Stone | Badlands 25.8 44.2 | Lucien Tosselwrench
+turnin Uldaman Reagent Run | Badlands 2.4 46.1 | Jarkal Mossmeld
 accept Broken Alliances | Badlands 2.9 45.6 | Gorn
 accept Badlands Reagent Run II | Badlands 2.4 46.1 | Jarkal Mossmeld
-turnin Badlands Reagent Run II | Badlands 2.4 46.1 | Jarkal Mossmeld
 do Broken Alliances | Badlands 12.6 75.5
 turnin Broken Alliances | Badlands 2.9 45.6 | Gorn
 accept Broken Alliances | Badlands 2.9 45.6 | Gorn
-turnin Broken Alliances | Badlands 2.9 45.6 | Gorn
+turnin The Lost Fragments | Badlands 51.4 76.9 | Theldurin the Lost
 accept Summoning the Princess | Badlands 51.4 76.9 | Theldurin the Lost
 accept Seal of the Earth | Badlands 81.5 49.9 | Seal of the Earth
 do Seal of the Earth | Badlands 83.5 32.8
-turnin Seal of the Earth | Badlands 81.5 49.9 | Seal of the Earth
 accept Disharmony of Flame | Badlands 3.3 48.3 | Thunderheart
 accept Dreadmaul Rock | Badlands 3.4 48.1 | Thal'trak Proudtusk
 accept KILL ON SIGHT: Dark Iron Dwarves | Badlands 3.7 47.4 | WANTED
 accept The Last Element | Badlands 2.9 47.8 | Shadowmage Vivian Lagrave
 turnin Disharmony of Flame | Badlands 3.3 48.3 | Thunderheart
-turnin Dreadmaul Rock | Badlands 3.4 48.1 ?
 turnin KILL ON SIGHT: Dark Iron Dwarves | Badlands 5.8 47.5 | Warlord Goretooth
 accept Commander Gor'shak | Badlands 6.0 47.7 | Galamav the Marksman
-turnin Commander Gor'shak | Badlands 6.0 47.7 ?
 do The Last Element | Searing Gorge 51.2 46.8
-turnin The Last Element | Badlands 2.9 47.8 | Shadowmage Vivian Lagrave
+turnin Badlands Reagent Run II | Badlands 2.4 46.1 | Jarkal Mossmeld
+turnin Broken Alliances | Badlands 2.9 45.6 | Gorn
 accept KILL ON SIGHT: High Ranking Dark Iron Officials | Badlands 3.9 46.7 | KILL ON SIGHT
 accept Lost Thunderbrew Recipe | Badlands 2.9 47.8 | Shadowmage Vivian Lagrave
-turnin Lost Thunderbrew Recipe | Badlands 2.9 47.8 | Shadowmage Vivian Lagrave
 accept Disharmony of Fire | Badlands 3.3 48.3 | Thunderheart
-turnin Disharmony of Fire | Badlands 3.3 48.3 | Thunderheart
-turnin KILL ON SIGHT: High Ranking Dark Iron Officials | Badlands 5.8 47.5 | Warlord Goretooth
 accept Dragonscale Leatherworking | Badlands 62.7 57.4 | Thorkaf Dragoneye
+turnin Seal of the Earth | Badlands 81.5 49.9 | Seal of the Earth
 accept Seal of the Earth | Badlands 81.5 49.9 | Seal of the Earth
 do Seal of the Earth | Badlands 83.5 32.8
 turnin Seal of the Earth | Badlands 81.5 49.9 | Seal of the Earth
@@ -3450,9 +3291,15 @@ accept The Rise of the Machines | Badlands 3.0 47.8 | Hierophant Theodora Mulvad
 do The Rise of the Machines | Burning Steppes 61.1 35.4
 turnin The Rise of the Machines | Badlands 3.0 47.8 | Hierophant Theodora Mulvadania
 accept The Rise of the Machines | Badlands 3.0 47.8 | Hierophant Theodora Mulvadania
+turnin Liquid Stone | Badlands 25.8 44.2 | Lucien Tosselwrench
+turnin This Is Going to Be Hard | Badlands 26.0 44.9 | Lotwil Veriatus
+turnin Stone Is Better than Cloth | Badlands 25.8 44.2 | Lucien Tosselwrench
 turnin The Rise of the Machines | Badlands 26.0 44.9 | Lotwil Veriatus
 accept The Rise of the Machines | Badlands 26.0 44.9 | Lotwil Veriatus
 turnin The Rise of the Machines | Badlands 26.0 44.9 | Lotwil Veriatus
+turnin KILL ON SIGHT: High Ranking Dark Iron Officials | Badlands 5.8 47.5 | Warlord Goretooth
+turnin Commander Gor'shak | Badlands 6.0 47.7 ?
+turnin Coyote Thieves | Badlands 6.5 47.2 | Neeka Bloodscar
 accept Grark Lorkrub | Badlands 5.9 47.6 | Lexlort
 accept Operation: Death to Angerforge | Badlands 5.8 47.5 | Warlord Goretooth
 turnin Operation: Death to Angerforge | Badlands 5.8 47.5 | Warlord Goretooth
@@ -3464,6 +3311,10 @@ turnin The Pack Mistress | Badlands 6.0 47.7 | Galamav the Marksman
 do Warlord's Command | Redridge Mountains 64.7 56.1
 turnin Warlord's Command | Badlands 5.8 47.5 | Warlord Goretooth
 accept Eitrigg's Wisdom | Badlands 5.8 47.5 | Warlord Goretooth
+turnin Dreadmaul Rock | Badlands 3.4 48.1 ?
+turnin The Last Element | Badlands 2.9 47.8 | Shadowmage Vivian Lagrave
+turnin Lost Thunderbrew Recipe | Badlands 2.9 47.8 | Shadowmage Vivian Lagrave
+turnin Disharmony of Fire | Badlands 3.3 48.3 | Thunderheart
 accept The Darkstone Tablet | Badlands 2.9 47.8 | Shadowmage Vivian Lagrave
 turnin The Darkstone Tablet | Badlands 2.9 47.8 | Shadowmage Vivian Lagrave
 # Turned in outside Badlands: on your way out of the zone.
@@ -3606,7 +3457,6 @@ accept Piercing the Veil | Tirisfal Glades 31.0 66.4 | Venya Marthand
 do Piercing the Veil | Tirisfal Glades 34.6 64.4
 accept A Rogue's Deal | Tirisfal Glades 38.2 56.8 | Calvin Montague
 accept Rude Awakening | Tirisfal Glades 30.2 71.6 | Undertaker Mordo
-turnin Piercing the Veil | Tirisfal Glades 31.0 66.4 | Venya Marthand
 turnin Rude Awakening | Tirisfal Glades 30.8 66.2 | Shadow Priest Sarvis
 accept The Mindless Ones | Tirisfal Glades 30.8 66.2 | Shadow Priest Sarvis
 do The Mindless Ones | Tirisfal Glades 34.6 62.8
@@ -3620,12 +3470,6 @@ accept The Damned | Tirisfal Glades 30.9 66.0 | Novice Elreth
 accept Rattling the Rattlecages | Tirisfal Glades 30.8 66.2 | Shadow Priest Sarvis
 do Rattling the Rattlecages | Tirisfal Glades 34.6 64.4
 do The Damned | Tirisfal Glades 36.9 63.5
-turnin Encrypted Scroll | Tirisfal Glades 32.5 65.6 | David Trias
-turnin Simple Scroll | Tirisfal Glades 32.7 65.6 | Dannal Stern
-turnin Glyphic Scroll | Tirisfal Glades 30.9 66.1 | Isabella
-turnin Hallowed Scroll | Tirisfal Glades 31.1 66.0 | Dark Cleric Duesten
-turnin Tainted Scroll | Tirisfal Glades 30.9 66.3 | Maximillion
-turnin Rattling the Rattlecages | Tirisfal Glades 30.8 66.2 | Shadow Priest Sarvis
 turnin The Damned | Tirisfal Glades 30.9 66.0 | Novice Elreth
 accept Scavenging Deathknell | Tirisfal Glades 31.6 65.6 | Deathguard Saltain
 accept Night Web's Hollow | Tirisfal Glades 32.2 66.0 | Executor Arren
@@ -3633,8 +3477,6 @@ accept Marla's Last Wish | Tirisfal Glades 30.9 66.0 | Novice Elreth
 do Marla's Last Wish | Tirisfal Glades 31.2 65.1
 do Scavenging Deathknell | Tirisfal Glades 32.9 64.6
 do Night Web's Hollow | Tirisfal Glades 27.8 57.0
-turnin Marla's Last Wish | Tirisfal Glades 30.9 66.0 | Novice Elreth
-turnin Scavenging Deathknell | Tirisfal Glades 31.6 65.6 | Deathguard Saltain
 turnin Night Web's Hollow | Tirisfal Glades 32.2 66.0 | Executor Arren
 accept The Scarlet Crusade | Tirisfal Glades 32.2 66.0 | Executor Arren
 do The Scarlet Crusade | Tirisfal Glades 38.3 65.1
@@ -3644,7 +3486,6 @@ do The Red Messenger | Tirisfal Glades 36.6 68.5
 turnin The Red Messenger | Tirisfal Glades 32.2 66.0 | Executor Arren
 accept Vital Intelligence | Tirisfal Glades 32.2 66.0 | Executor Arren
 turnin A Rogue's Deal | Tirisfal Glades 61.7 52.0 | Innkeeper Renee
-turnin Vital Intelligence | Tirisfal Glades 60.6 51.8 | Executor Zygand
 accept Graverobbers | Tirisfal Glades 61.3 50.8 | Magistrate Sevren
 accept A Putrid Task | Tirisfal Glades 58.2 51.4 | Deathguard Dillinger
 do A Putrid Task | Tirisfal Glades 52.2 52.3
@@ -3653,16 +3494,24 @@ accept A Rogue's Deal | Tirisfal Glades 38.2 56.8 | Calvin Montague
 turnin A Rogue's Deal | Tirisfal Glades 38.2 56.8 | Calvin Montague
 do Fields of Grief | Tirisfal Glades 32.6 47.0
 do Graverobbers | Tirisfal Glades 57.7 41.9
-turnin A Putrid Task | Tirisfal Glades 58.2 51.4 | Deathguard Dillinger
+turnin Vital Intelligence | Tirisfal Glades 60.6 51.8 | Executor Zygand
 turnin Fields of Grief | Tirisfal Glades 59.4 52.4 | Apothecary Johaan
 accept Fields of Grief | Tirisfal Glades 59.4 52.4 | Apothecary Johaan
 turnin Graverobbers | Tirisfal Glades 61.3 50.8 | Magistrate Sevren
-turnin Fields of Grief | Tirisfal Glades 62.0 51.3 | Captured Scarlet Zealot
 accept At War With The Scarlet Crusade | Tirisfal Glades 60.6 51.8 | Executor Zygand
 accept The Prodigal Lich | Tirisfal Glades 61.3 50.8 | Magistrate Sevren
 accept Gordo's Task | Tirisfal Glades 43.1 54.7 | Gordo
 do Gordo's Task | Tirisfal Glades 46.3 53.5
 do At War With The Scarlet Crusade | Tirisfal Glades 31.8 51.1
+turnin Scavenging Deathknell | Tirisfal Glades 31.6 65.6 | Deathguard Saltain
+turnin Marla's Last Wish | Tirisfal Glades 30.9 66.0 | Novice Elreth
+turnin Piercing the Veil | Tirisfal Glades 31.0 66.4 | Venya Marthand
+turnin Glyphic Scroll | Tirisfal Glades 30.9 66.1 | Isabella
+turnin Simple Scroll | Tirisfal Glades 32.7 65.6 | Dannal Stern
+turnin Encrypted Scroll | Tirisfal Glades 32.5 65.6 | David Trias
+turnin Hallowed Scroll | Tirisfal Glades 31.1 66.0 | Dark Cleric Duesten
+turnin Tainted Scroll | Tirisfal Glades 30.9 66.3 | Maximillion
+turnin Rattling the Rattlecages | Tirisfal Glades 30.8 66.2 | Shadow Priest Sarvis
 accept In Favor of Darkness | Tirisfal Glades 31.1 66.0 | Dark Cleric Duesten
 turnin Gordo's Task | Tirisfal Glades 57.4 48.8 | Junior Apothecary Holland
 accept Doom Weed | Tirisfal Glades 57.4 48.8 | Junior Apothecary Holland
@@ -3682,16 +3531,13 @@ accept At War With The Scarlet Crusade | Tirisfal Glades 60.6 51.8 | Executor Zy
 accept Forsaken Duties | Tirisfal Glades 61.3 50.8 | Magistrate Sevren
 accept Wanted: Maggot Eye | Tirisfal Glades 60.7 51.5 | Wanted!
 accept A New Plague | Tirisfal Glades 59.4 52.4 | Apothecary Johaan
+turnin A Putrid Task | Tirisfal Glades 58.2 51.4 | Deathguard Dillinger
 accept The Mills Overrun | Tirisfal Glades 58.2 51.4 | Deathguard Dillinger
 do Garments of Darkness | Tirisfal Glades 59.2 46.5
 do Wanted: Maggot Eye | Tirisfal Glades 58.7 30.8
 do The Mills Overrun | Tirisfal Glades 49.1 31.6
 do Proof of Demise | Tirisfal Glades 31.8 51.1
 do At War With The Scarlet Crusade | Tirisfal Glades 46.1 65.1
-turnin The Mills Overrun | Tirisfal Glades 58.2 51.4 | Deathguard Dillinger
-turnin Garments of Darkness | Tirisfal Glades 61.6 52.2 | Dark Cleric Beryl
-turnin Wanted: Maggot Eye | Tirisfal Glades 60.6 51.8 | Executor Zygand
-turnin Proof of Demise | Tirisfal Glades 60.9 52.0 | Deathguard Burgess
 turnin At War With The Scarlet Crusade | Tirisfal Glades 60.6 51.8 | Executor Zygand
 accept At War With The Scarlet Crusade | Tirisfal Glades 60.6 51.8 | Executor Zygand
 accept The Haunted Mills | Tirisfal Glades 61.7 52.3 | Coleman Farthing
@@ -3704,10 +3550,8 @@ do The Chill of Death | Tirisfal Glades 75.6 55.8
 do At War With The Scarlet Crusade | Tirisfal Glades 78.8 56.1
 do Rear Guard Patrol | Tirisfal Glades 77.8 59.5
 do A New Plague | Tirisfal Glades 88.2 41.7
-turnin Return to the Magistrate | Tirisfal Glades 61.3 50.8 | Magistrate Sevren
 turnin At War With The Scarlet Crusade | Tirisfal Glades 60.6 51.8 | Executor Zygand
 accept At War With The Scarlet Crusade | Tirisfal Glades 60.6 51.8 | Executor Zygand
-turnin The Chill of Death | Tirisfal Glades 61.9 52.7 | Gretchen Dedmar
 turnin A New Plague | Tirisfal Glades 59.4 52.4 | Apothecary Johaan
 accept A New Plague | Tirisfal Glades 59.4 52.4 | Apothecary Johaan
 do The Haunted Mills | Tirisfal Glades 47.3 40.8
@@ -3715,7 +3559,6 @@ do Deaths in the Family | Tirisfal Glades 46.7 29.3
 do A New Plague | Tirisfal Glades 34.3 44.2
 turnin A New Plague | Tirisfal Glades 59.4 52.4 | Apothecary Johaan
 accept A New Plague | Tirisfal Glades 59.4 52.4 | Apothecary Johaan
-turnin The Haunted Mills | Tirisfal Glades 61.7 52.3 | Coleman Farthing
 turnin Deaths in the Family | Tirisfal Glades 61.7 52.3 | Coleman Farthing
 accept Speak with Sevren | Tirisfal Glades 61.7 52.3 | Coleman Farthing
 turnin Speak with Sevren | Tirisfal Glades 61.3 50.8 | Magistrate Sevren
@@ -3724,12 +3567,9 @@ turnin Rear Guard Patrol | Tirisfal Glades 65.5 60.2 | Deathguard Linnea
 do A New Plague | Tirisfal Glades 86.0 52.5
 do At War With The Scarlet Crusade | Tirisfal Glades 79.5 25.2
 do The Family Crypt | Tirisfal Glades 52.7 29.3
-turnin At War With The Scarlet Crusade | Tirisfal Glades 60.6 51.8 | Executor Zygand
-turnin The Family Crypt | Tirisfal Glades 61.3 50.8 | Magistrate Sevren
 turnin A New Plague | Tirisfal Glades 59.4 52.4 | Apothecary Johaan
 accept Delivery to Silverpine Forest | Tirisfal Glades 59.4 52.4 | Apothecary Johaan
 accept A New Plague | Tirisfal Glades 59.4 52.4 | Apothecary Johaan
-turnin A New Plague | Tirisfal Glades 61.9 51.4 | Captured Mountaineer
 do The Dormant Shade | Stranglethorn Vale 35.5 62.7
 turnin The Dormant Shade | Tirisfal Glades 66.6 44.9 | Lillith's Dinner Table
 accept Halgar's Summons | Tirisfal Glades 61.6 52.7 | Ageron Kargal
@@ -3738,6 +3578,7 @@ accept Speak with Anastasia | Tirisfal Glades 62.0 52.5 | Cain Firesong
 accept Speak with Dillinger | Tirisfal Glades 61.8 52.5 | Austil de Mon
 accept Touch of Weakness | Tirisfal Glades 61.6 52.2 | Dark Cleric Beryl
 accept Raleigh and the Undercity | Tirisfal Glades 61.3 50.8 | Magistrate Sevren
+turnin The Mills Overrun | Tirisfal Glades 58.2 51.4 | Deathguard Dillinger
 turnin Speak with Dillinger | Tirisfal Glades 58.2 51.4 | Deathguard Dillinger
 accept Ulag the Cleaver | Tirisfal Glades 58.2 51.4 | Deathguard Dillinger
 turnin Ulag the Cleaver | Tirisfal Glades 58.2 51.4 | Deathguard Dillinger
@@ -3747,14 +3588,12 @@ accept Agamand Heirlooms | Tirisfal Glades 61.7 52.3 | Coleman Farthing
 do Agamand Heirlooms | Tirisfal Glades 51.7 25.7
 turnin Agamand Heirlooms | Tirisfal Glades 61.7 52.3 | Coleman Farthing
 accept Heirloom Weapon | Tirisfal Glades 61.7 52.3 | Coleman Farthing
-turnin Heirloom Weapon | Tirisfal Glades 61.7 52.3 | Coleman Farthing
 accept Scarlet Diversions | Tirisfal Glades 83.1 68.9 | High Executor Derrington
 accept Argent Dawn Commission | Tirisfal Glades 83.2 68.4 | Argent Officer Garush
 accept Corruptor's Scourgestones | Tirisfal Glades 83.2 68.4 | Argent Officer Garush
 accept Invader's Scourgestones | Tirisfal Glades 83.2 68.4 | Argent Officer Garush
 accept Minion's Scourgestones | Tirisfal Glades 83.2 68.4 | Argent Officer Garush
 turnin Scarlet Diversions | Tirisfal Glades 83.1 68.9 | High Executor Derrington
-turnin Argent Dawn Commission | Tirisfal Glades 83.2 68.4 | Argent Officer Garush
 accept The Scourge Cauldrons | Tirisfal Glades 83.1 68.9 | High Executor Derrington
 accept All Along the Watchtowers | Tirisfal Glades 83.1 68.9 | High Executor Derrington
 turnin The Scourge Cauldrons | Tirisfal Glades 83.0 71.9 | Shadow Priestess Vandis
@@ -3767,18 +3606,13 @@ do Invader's Scourgestones | Western Plaguelands 45.1 68.8
 do All Along the Watchtowers | Western Plaguelands 42.3 66.2
 do Minion's Scourgestones | Western Plaguelands 39.3 54.9
 do A Plague Upon Thee | Eastern Plaguelands 38.3 20.2
-turnin Corruptor's Scourgestones | Tirisfal Glades 83.2 68.4 | Argent Officer Garush
-turnin Invader's Scourgestones | Tirisfal Glades 83.2 68.4 | Argent Officer Garush
 turnin All Along the Watchtowers | Tirisfal Glades 83.1 68.9 | High Executor Derrington
-turnin Minion's Scourgestones | Tirisfal Glades 83.2 68.4 | Argent Officer Garush
 turnin A Plague Upon Thee | Tirisfal Glades 83.3 72.3 | Mickey Levine
 accept A Plague Upon Thee | Tirisfal Glades 83.3 72.3 | Mickey Levine
 accept Target: Gahrron's Withering | Tirisfal Glades 83.0 71.9 | Shadow Priestess Vandis
 accept Barov Family Fortune | Tirisfal Glades 83.1 71.6 | Alexi Barov
 accept Mission Accomplished! | Tirisfal Glades 83.1 68.9 | High Executor Derrington
 accept Alas, Andorhal | Tirisfal Glades 83.1 68.9 | High Executor Derrington
-turnin Mission Accomplished! | Tirisfal Glades 83.1 68.9 | High Executor Derrington
-turnin Alas, Andorhal | Tirisfal Glades 83.1 68.9 | High Executor Derrington
 turnin Barov Family Fortune | Tirisfal Glades 83.1 71.6 | Alexi Barov
 accept The Last Barov | Tirisfal Glades 83.1 71.6 | Alexi Barov
 do The Last Barov | Western Plaguelands 43.4 83.7
@@ -3789,18 +3623,35 @@ accept Chromatic Mantle of the Dawn | Tirisfal Glades 83.3 68.1 | Argent Quarter
 accept Mantles of the Dawn | Tirisfal Glades 83.3 68.1 | Argent Quartermaster Hasana
 turnin Scholomance | Tirisfal Glades 83.3 69.2 | Apothecary Dithers
 turnin Araj's Scarab | Tirisfal Glades 83.3 69.2 | Apothecary Dithers
-turnin Chromatic Mantle of the Dawn | Tirisfal Glades 83.3 68.1 | Argent Quartermaster Hasana
-turnin Mantles of the Dawn | Tirisfal Glades 83.3 68.1 | Argent Quartermaster Hasana
 accept Skeletal Fragments | Tirisfal Glades 83.3 69.2 | Apothecary Dithers
 accept The Key to Scholomance | Tirisfal Glades 83.1 68.9 | High Executor Derrington
-turnin The Key to Scholomance | Tirisfal Glades 83.1 68.9 | High Executor Derrington
 accept Dearest Elenia, | Tirisfal Glades 60.7 59.5 | Deathguard Tor
+turnin Heirloom Weapon | Tirisfal Glades 61.7 52.3 | Coleman Farthing
+turnin Fields of Grief | Tirisfal Glades 62.0 51.3 | Captured Scarlet Zealot
+turnin Return to the Magistrate | Tirisfal Glades 61.3 50.8 | Magistrate Sevren
+turnin The Family Crypt | Tirisfal Glades 61.3 50.8 | Magistrate Sevren
+turnin A New Plague | Tirisfal Glades 61.9 51.4 | Captured Mountaineer
+turnin At War With The Scarlet Crusade | Tirisfal Glades 60.6 51.8 | Executor Zygand
+turnin Garments of Darkness | Tirisfal Glades 61.6 52.2 | Dark Cleric Beryl
+turnin Wanted: Maggot Eye | Tirisfal Glades 60.6 51.8 | Executor Zygand
+turnin Proof of Demise | Tirisfal Glades 60.9 52.0 | Deathguard Burgess
+turnin The Haunted Mills | Tirisfal Glades 61.7 52.3 | Coleman Farthing
+turnin The Chill of Death | Tirisfal Glades 61.9 52.7 | Gretchen Dedmar
 accept Graveborn the Elder | Tirisfal Glades 61.9 53.8 | Elder Graveborn
 turnin Graveborn the Elder | Tirisfal Glades 61.9 53.8 | Elder Graveborn
 accept Rotten Eggs | Tirisfal Glades 55.6 69.9 | Darkcaller Yanka
 accept Stinking Up Southshore | Tirisfal Glades 55.6 69.9 | Darkcaller Yanka
 do Skeletal Fragments | Western Plaguelands 39.3 54.9
 do Stinking Up Southshore | Hillsbrad Foothills 49.8 57.9
+turnin The Key to Scholomance | Tirisfal Glades 83.1 68.9 | High Executor Derrington
+turnin Mantles of the Dawn | Tirisfal Glades 83.3 68.1 | Argent Quartermaster Hasana
+turnin Chromatic Mantle of the Dawn | Tirisfal Glades 83.3 68.1 | Argent Quartermaster Hasana
+turnin Alas, Andorhal | Tirisfal Glades 83.1 68.9 | High Executor Derrington
+turnin Mission Accomplished! | Tirisfal Glades 83.1 68.9 | High Executor Derrington
+turnin Minion's Scourgestones | Tirisfal Glades 83.2 68.4 | Argent Officer Garush
+turnin Invader's Scourgestones | Tirisfal Glades 83.2 68.4 | Argent Officer Garush
+turnin Corruptor's Scourgestones | Tirisfal Glades 83.2 68.4 | Argent Officer Garush
+turnin Argent Dawn Commission | Tirisfal Glades 83.2 68.4 | Argent Officer Garush
 turnin Skeletal Fragments | Tirisfal Glades 83.3 69.2 | Apothecary Dithers
 accept Mold Rhymes With... | Tirisfal Glades 83.3 69.2 | Apothecary Dithers
 turnin Stinking Up Southshore | Tirisfal Glades 55.6 69.9 | Darkcaller Yanka
@@ -3848,7 +3699,6 @@ turnin The Dead Fields | Silverpine Forest 43.4 40.9 | High Executor Hadrec
 accept Supplying the Sepulcher | Silverpine Forest 43.4 41.7 | Deathguard Podrig
 accept Report to Hadrec | Silverpine Forest 42.8 40.9 | Apothecary Renferrel
 accept The Decrepit Ferry | Silverpine Forest 43.4 40.9 | High Executor Hadrec
-turnin Report to Hadrec | Silverpine Forest 43.4 40.9 | High Executor Hadrec
 turnin Supplying the Sepulcher | Silverpine Forest 45.6 42.6 | Karos Razok
 accept Ride to the Undercity | Silverpine Forest 45.6 42.6 | Karos Razok
 turnin The Decrepit Ferry | Silverpine Forest 58.4 34.9 | Corpse Laden Boat
@@ -3881,38 +3731,39 @@ accept Pyrewood Ambush | Silverpine Forest 46.5 74.4 | Deathstalker Faerleia
 do Arugal's Folly | Silverpine Forest 47.4 74.0
 turnin Pyrewood Ambush | Silverpine Forest 46.5 74.4 | Deathstalker Faerleia
 turnin Maps and Runes | Silverpine Forest 44.0 40.9 | Shadow Priest Allister
-turnin Arugal's Folly | Silverpine Forest 44.2 39.8 | Dalar Dawnweaver
 accept Dalar's Analysis | Silverpine Forest 44.0 40.9 | Shadow Priest Allister
 turnin Dalar's Analysis | Silverpine Forest 44.2 39.8 | Dalar Dawnweaver
 accept Dalaran's Intentions | Silverpine Forest 44.2 39.8 | Dalar Dawnweaver
 turnin Dalaran's Intentions | Silverpine Forest 44.0 40.9 | Shadow Priest Allister
 accept Ambermill Investigations | Silverpine Forest 44.0 40.9 | Shadow Priest Allister
 do Ambermill Investigations | Silverpine Forest 58.5 66.5
-turnin Ambermill Investigations | Silverpine Forest 44.0 40.9 | Shadow Priest Allister
 accept A Recipe For Death | Silverpine Forest 42.8 40.9 | Apothecary Renferrel
 do A Recipe For Death | Silverpine Forest 70.0 33.6
 accept The Hidden Niche | Silverpine Forest 67.9 24.8 | Shallow Grave
 turnin The Hidden Niche | Silverpine Forest 65.4 24.8 | Dusty Shelf
 accept Wand to Bethor | Silverpine Forest 65.4 24.8 | Dusty Shelf
+turnin Ambermill Investigations | Silverpine Forest 44.0 40.9 | Shadow Priest Allister
 accept Beren's Peril | Silverpine Forest 44.0 40.9 | Shadow Priest Allister
 accept The Weaver | Silverpine Forest 44.0 40.9 | Shadow Priest Allister
 do The Weaver | Silverpine Forest 63.4 64.3
 do Beren's Peril | Silverpine Forest 60.3 74.0
-turnin The Weaver | Silverpine Forest 44.0 40.9 | Shadow Priest Allister
-turnin Beren's Peril | Silverpine Forest 44.0 40.9 | Shadow Priest Allister
+turnin Report to Hadrec | Silverpine Forest 43.4 40.9 | High Executor Hadrec
 accept Journey to Hillsbrad Foothills | Silverpine Forest 42.8 40.9 | Apothecary Renferrel
 accept Assault on Fenris Isle | Silverpine Forest 43.4 40.9 | High Executor Hadrec
 accept Deathstalkers in Shadowfang | Silverpine Forest 43.4 40.9 | High Executor Hadrec
-turnin Deathstalkers in Shadowfang | Silverpine Forest 43.4 40.9 ?
 do Assault on Fenris Isle | Silverpine Forest 65.7 23.7
+turnin Deathstalkers in Shadowfang | Silverpine Forest 43.4 40.9 ?
+turnin Beren's Peril | Silverpine Forest 44.0 40.9 | Shadow Priest Allister
+turnin The Weaver | Silverpine Forest 44.0 40.9 | Shadow Priest Allister
+accept Obsidian the Elder | Silverpine Forest 45.0 41.1 | Elder Obsidian
 turnin Assault on Fenris Isle | Silverpine Forest 43.4 40.9 | High Executor Hadrec
 accept Call of Water | Silverpine Forest 38.3 44.6 | Brazier of Everfount
 turnin Call of Water | Silverpine Forest 38.3 44.6 ?
 accept Call of Water | Silverpine Forest 37.3 44.2 | Tiev Mordune
 turnin Call of Water | Silverpine Forest 37.3 44.2 | Tiev Mordune
+turnin Arugal's Folly | Silverpine Forest 44.2 39.8 | Dalar Dawnweaver
 accept Arugal Must Die | Silverpine Forest 44.2 39.8 | Dalar Dawnweaver
 turnin Arugal Must Die | Silverpine Forest 44.2 39.8 | Dalar Dawnweaver
-accept Obsidian the Elder | Silverpine Forest 45.0 41.1 | Elder Obsidian
 turnin Obsidian the Elder | Silverpine Forest 45.0 41.1 | Elder Obsidian
 accept Scrying Goggles? No Problem! | Silverpine Forest 46.2 86.7 | Inconspicuous Crate
 # Turned in outside Silverpine Forest: on your way out of the zone.
@@ -3934,7 +3785,6 @@ accept The Wildlife Suffers Too | Western Plaguelands 53.7 64.7 | Mulgris Deepri
 accept Return to the Bulwark | Western Plaguelands 53.0 65.6 | Scourge Cauldron
 accept Writhing Haunt Cauldron | Western Plaguelands 53.0 65.6 | Scourge Cauldron
 do Writhing Haunt Cauldron | Western Plaguelands 54.6 66.1
-turnin Writhing Haunt Cauldron | Western Plaguelands 53.0 65.6 | Scourge Cauldron
 accept Little Pamela | Western Plaguelands 49.2 78.6 | Marlene Redpath
 accept A Strange Historian | Western Plaguelands 49.2 78.6 | Marlene Redpath
 do A Strange Historian | Western Plaguelands 49.7 76.8
@@ -3986,16 +3836,9 @@ do Counting Out Time | Western Plaguelands 40.8 67.1
 turnin Counting Out Time | Western Plaguelands 39.5 66.8 | Chromie
 accept Counting Out Time | Western Plaguelands 39.5 66.8 | Chromie
 do Counting Out Time | Western Plaguelands 40.8 67.1
-turnin Counting Out Time | Western Plaguelands 39.5 66.8 | Chromie
 turnin Better Late Than Never | Western Plaguelands 38.7 55.2 | Janice's Parcel
-turnin Two Halves Become One | Western Plaguelands 38.4 54.0 | Janice Felstone
 accept Better Late Than Never | Western Plaguelands 38.7 55.2 | Janice's Parcel
-turnin Dalson's Tears Cauldron | Western Plaguelands 46.2 51.9 | Scourge Cauldron
-turnin Argent Dawn Commission | Western Plaguelands 43.0 83.6 | Argent Officer Pureheart
 turnin Clear the Way | Western Plaguelands 42.7 84.0 | Commander Ashlam Valorfist
-turnin Invader's Scourgestones | Western Plaguelands 43.0 83.6 | Argent Officer Pureheart
-turnin Corruptor's Scourgestones | Western Plaguelands 43.0 83.6 | Argent Officer Pureheart
-turnin Minion's Scourgestones | Western Plaguelands 43.0 83.6 | Argent Officer Pureheart
 accept The Scourge Cauldrons | Western Plaguelands 42.7 84.0 | Commander Ashlam Valorfist
 accept All Along the Watchtowers | Western Plaguelands 42.7 84.0 | Commander Ashlam Valorfist
 accept Araj's Scarab | Western Plaguelands 42.7 83.8 | Alchemist Arbington
@@ -4005,8 +3848,6 @@ accept Mantles of the Dawn | Western Plaguelands 42.8 83.7 | Argent Quartermaste
 turnin The Scourge Cauldrons | Western Plaguelands 43.0 84.5 | High Priestess MacDonnell
 turnin Araj's Scarab | Western Plaguelands 42.7 83.8 | Alchemist Arbington
 turnin Barov Family Fortune | Western Plaguelands 43.4 83.7 | Weldon Barov
-turnin Chromatic Mantle of the Dawn | Western Plaguelands 42.8 83.7 | Argent Quartermaster Lightspark
-turnin Mantles of the Dawn | Western Plaguelands 42.8 83.7 | Argent Quartermaster Lightspark
 accept Target: Felstone Field | Western Plaguelands 43.0 84.5 | High Priestess MacDonnell
 accept The Key to Scholomance | Western Plaguelands 42.7 83.8 | Alchemist Arbington
 accept The Last Barov | Western Plaguelands 43.4 83.7 | Weldon Barov
@@ -4018,7 +3859,6 @@ accept Felstone Field Cauldron | Western Plaguelands 37.2 56.8 | Scourge Cauldro
 accept Return to Chillwind Camp | Western Plaguelands 37.2 56.8 | Scourge Cauldron
 do Felstone Field Cauldron | Western Plaguelands 39.3 54.9
 turnin Felstone Field Cauldron | Western Plaguelands 37.2 56.8 | Scourge Cauldron
-turnin The Key to Scholomance | Western Plaguelands 42.7 83.8 | Alchemist Arbington
 turnin All Along the Watchtowers | Western Plaguelands 42.7 84.0 | Commander Ashlam Valorfist
 turnin Return to Chillwind Camp | Western Plaguelands 43.0 84.5 | High Priestess MacDonnell
 accept Scholomance | Western Plaguelands 42.7 84.0 | Commander Ashlam Valorfist
@@ -4026,13 +3866,14 @@ accept Target: Dalson's Tears | Western Plaguelands 43.0 84.5 | High Priestess M
 accept Alas, Andorhal | Western Plaguelands 42.7 84.0 | Commander Ashlam Valorfist
 accept The Eastern Plagues | Western Plaguelands 43.6 84.5 | Flint Shadowmore
 turnin Scholomance | Western Plaguelands 42.7 83.8 | Alchemist Arbington
-turnin Alas, Andorhal | Western Plaguelands 42.7 84.0 | Commander Ashlam Valorfist
 accept Skeletal Fragments | Western Plaguelands 42.7 83.8 | Alchemist Arbington
 accept Catalogue of the Wayward | Western Plaguelands 39.4 66.8 | Jeziba
 turnin Catalogue of the Wayward | Western Plaguelands 39.4 66.6 | Catalogue of the Wayward
 accept Breastplate of the Chromatic Flight | Western Plaguelands 39.4 66.6 | Catalogue of the Wayward
 accept Legplates of the Chromatic Defier | Western Plaguelands 39.4 66.6 | Catalogue of the Wayward
+turnin Two Halves Become One | Western Plaguelands 38.4 54.0 | Janice Felstone
 do Skeletal Fragments | Western Plaguelands 39.3 54.9
+turnin Dalson's Tears Cauldron | Western Plaguelands 46.2 51.9 | Scourge Cauldron
 turnin Target: Dalson's Tears | Western Plaguelands 46.2 51.9 | Scourge Cauldron
 accept Return to Chillwind Camp | Western Plaguelands 46.2 51.9 | Scourge Cauldron
 do Breastplate of the Chromatic Flight | Western Plaguelands 62.4 57.5
@@ -4045,7 +3886,6 @@ turnin Doctor Theolen Krastinov, the Butcher | Western Plaguelands 70.2 73.7 | E
 accept Krastinov's Bag of Horrors | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
 accept The Lich, Ras Frostwhisper | Western Plaguelands 70.6 74.1 | Magistrate Marduke
 turnin Krastinov's Bag of Horrors | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
-turnin The Lich, Ras Frostwhisper | Western Plaguelands 70.6 74.1 | Magistrate Marduke
 accept Kirtonos the Herald | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
 accept Of Love and Family | Western Plaguelands 65.8 75.4 | Artist Renfray
 turnin Moonstrike the Elder | Western Plaguelands 69.2 73.4 | Elder Moonstrike
@@ -4059,9 +3899,10 @@ turnin Inert Scourgestones | Western Plaguelands 42.7 84.0 | Commander Ashlam Va
 accept Forging the Mightstone | Western Plaguelands 42.7 84.0 | Commander Ashlam Valorfist
 accept Target: Writhing Haunt | Western Plaguelands 43.0 84.5 | High Priestess MacDonnell
 accept Mold Rhymes With... | Western Plaguelands 42.7 83.8 | Alchemist Arbington
-turnin Forging the Mightstone | Western Plaguelands 42.7 84.0 | Commander Ashlam Valorfist
+turnin Counting Out Time | Western Plaguelands 39.5 66.8 | Chromie
 turnin Breastplate of the Chromatic Flight | Western Plaguelands 39.4 66.8 | Jeziba
 turnin Legplates of the Chromatic Defier | Western Plaguelands 39.4 66.8 | Jeziba
+turnin Writhing Haunt Cauldron | Western Plaguelands 53.0 65.6 | Scourge Cauldron
 turnin Target: Writhing Haunt | Western Plaguelands 53.0 65.6 | Scourge Cauldron
 accept Return to Chillwind Camp | Western Plaguelands 53.0 65.6 | Scourge Cauldron
 turnin Return to Chillwind Camp | Western Plaguelands 43.0 84.5 | High Priestess MacDonnell
@@ -4073,7 +3914,6 @@ do Gahrron's Withering Cauldron | Western Plaguelands 62.5 60.2
 turnin Gahrron's Withering Cauldron | Western Plaguelands 62.5 58.5 | Scourge Cauldron
 turnin Return to Chillwind Point | Western Plaguelands 43.0 84.5 | High Priestess MacDonnell
 accept Mission Accomplished! | Western Plaguelands 42.7 84.0 | Commander Ashlam Valorfist
-turnin Mission Accomplished! | Western Plaguelands 42.7 84.0 | Commander Ashlam Valorfist
 turnin Scarlet Subterfuge | Western Plaguelands 42.0 14.8 | Highlord Taelan Fordring
 accept In Dreams | Western Plaguelands 42.0 14.8 | Highlord Taelan Fordring
 do A Plague Upon Thee | Eastern Plaguelands 38.3 20.2
@@ -4082,13 +3922,24 @@ do The Last Barov | Tirisfal Glades 83.1 71.6
 do The Human, Ras Frostwhisper | Arathi Highlands 17.9 69.4
 turnin A Plague Upon Thee | Western Plaguelands 43.4 84.8 | Nathaniel Dumah
 turnin The Eastern Plagues | Western Plaguelands 43.6 84.5 | Flint Shadowmore
-turnin The Last Barov | Western Plaguelands 43.4 83.7 | Weldon Barov
 accept A Plague Upon Thee | Western Plaguelands 43.4 84.8 | Nathaniel Dumah
 accept The Blightcaller Cometh | Western Plaguelands 43.6 84.5 | Flint Shadowmore
+turnin The Lich, Ras Frostwhisper | Western Plaguelands 70.6 74.1 | Magistrate Marduke
 turnin The Human, Ras Frostwhisper | Western Plaguelands 70.6 74.1 | Magistrate Marduke
 accept The Dying, Ras Frostwhisper | Western Plaguelands 70.6 74.1 | Magistrate Marduke
 turnin A Plague Upon Thee | Western Plaguelands 48.3 32.0 | Termite Barrel
 accept A Plague Upon Thee | Western Plaguelands 48.3 32.0 | Termite Barrel
+turnin The Last Barov | Western Plaguelands 43.4 83.7 | Weldon Barov
+turnin Alas, Andorhal | Western Plaguelands 42.7 84.0 | Commander Ashlam Valorfist
+turnin The Key to Scholomance | Western Plaguelands 42.7 83.8 | Alchemist Arbington
+turnin Argent Dawn Commission | Western Plaguelands 43.0 83.6 | Argent Officer Pureheart
+turnin Invader's Scourgestones | Western Plaguelands 43.0 83.6 | Argent Officer Pureheart
+turnin Corruptor's Scourgestones | Western Plaguelands 43.0 83.6 | Argent Officer Pureheart
+turnin Minion's Scourgestones | Western Plaguelands 43.0 83.6 | Argent Officer Pureheart
+turnin Chromatic Mantle of the Dawn | Western Plaguelands 42.8 83.7 | Argent Quartermaster Lightspark
+turnin Mantles of the Dawn | Western Plaguelands 42.8 83.7 | Argent Quartermaster Lightspark
+turnin Forging the Mightstone | Western Plaguelands 42.7 84.0 | Commander Ashlam Valorfist
+turnin Mission Accomplished! | Western Plaguelands 42.7 84.0 | Commander Ashlam Valorfist
 turnin A Plague Upon Thee | Western Plaguelands 43.4 84.8 | Nathaniel Dumah
 # Turned in outside Western Plaguelands: on your way out of the zone.
 turnin Better Late Than Never | Stormwind City 57.2 48.1 | Royal Factor Bathrilor
@@ -4111,7 +3962,6 @@ accept The Wildlife Suffers Too | Western Plaguelands 53.7 64.7 | Mulgris Deepri
 accept Return to the Bulwark | Western Plaguelands 53.0 65.6 | Scourge Cauldron
 accept Writhing Haunt Cauldron | Western Plaguelands 53.0 65.6 | Scourge Cauldron
 do Writhing Haunt Cauldron | Western Plaguelands 54.6 66.1
-turnin Writhing Haunt Cauldron | Western Plaguelands 53.0 65.6 | Scourge Cauldron
 accept Little Pamela | Western Plaguelands 49.2 78.6 | Marlene Redpath
 accept A Strange Historian | Western Plaguelands 49.2 78.6 | Marlene Redpath
 do A Strange Historian | Western Plaguelands 49.7 76.8
@@ -4143,7 +3993,7 @@ do Dalson's Tears Cauldron | Western Plaguelands 54.6 66.1
 turnin The Wildlife Suffers Too | Western Plaguelands 53.7 64.7 | Mulgris Deepriver
 accept The Wildlife Suffers Too | Western Plaguelands 53.7 64.7 | Mulgris Deepriver
 do The Wildlife Suffers Too | Western Plaguelands 59.1 59.6
-turnin Gahrron's Withering Cauldron | Western Plaguelands 62.5 58.5 | Scourge Cauldron
+turnin Writhing Haunt Cauldron | Western Plaguelands 53.0 65.6 | Scourge Cauldron
 turnin The Wildlife Suffers Too | Western Plaguelands 53.7 64.7 | Mulgris Deepriver
 accept Glyphed Oaken Branch | Western Plaguelands 53.7 64.7 | Mulgris Deepriver
 turnin A Strange Historian | Western Plaguelands 39.5 66.8 | Chromie
@@ -4157,12 +4007,9 @@ do Counting Out Time | Western Plaguelands 40.8 67.1
 turnin Counting Out Time | Western Plaguelands 39.5 66.8 | Chromie
 accept Counting Out Time | Western Plaguelands 39.5 66.8 | Chromie
 do Counting Out Time | Western Plaguelands 40.8 67.1
-turnin Counting Out Time | Western Plaguelands 39.5 66.8 | Chromie
-turnin Felstone Field Cauldron | Western Plaguelands 37.2 56.8 | Scourge Cauldron
 turnin Better Late Than Never | Western Plaguelands 38.7 55.2 | Janice's Parcel
 turnin Two Halves Become One | Western Plaguelands 38.4 54.0 | Janice Felstone
 accept Better Late Than Never | Western Plaguelands 38.7 55.2 | Janice's Parcel
-turnin Dalson's Tears Cauldron | Western Plaguelands 46.2 51.9 | Scourge Cauldron
 accept The Battle of Darrowshire | Western Plaguelands 39.5 66.8 | Chromie
 accept Oculus Illusions | Western Plaguelands 50.8 77.8 | Myranda the Hag
 accept Scarlet Subterfuge | Western Plaguelands 50.8 77.8 | Myranda the Hag
@@ -4172,31 +4019,35 @@ accept Of Love and Family | Western Plaguelands 65.8 75.4 | Artist Renfray
 accept Doctor Theolen Krastinov, the Butcher | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
 accept Moonstrike the Elder | Western Plaguelands 69.2 73.4 | Elder Moonstrike
 turnin Doctor Theolen Krastinov, the Butcher | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
-turnin Moonstrike the Elder | Western Plaguelands 69.2 73.4 | Elder Moonstrike
 accept Krastinov's Bag of Horrors | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
 turnin Krastinov's Bag of Horrors | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
 accept Kirtonos the Herald | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
-turnin Kirtonos the Herald | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
 accept Meadowrun the Elder | Western Plaguelands 66.0 47.8 | Elder Meadowrun
 turnin Meadowrun the Elder | Western Plaguelands 66.0 47.8 | Elder Meadowrun
 turnin Scarlet Subterfuge | Western Plaguelands 42.0 14.8 | Highlord Taelan Fordring
 accept In Dreams | Western Plaguelands 42.0 14.8 | Highlord Taelan Fordring
+turnin Dalson's Tears Cauldron | Western Plaguelands 46.2 51.9 | Scourge Cauldron
 accept Return to the Bulwark | Western Plaguelands 46.2 51.9 | Scourge Cauldron
 accept Breastplate of the Chromatic Flight | Western Plaguelands 39.4 66.6 | Catalogue of the Wayward
 accept Catalogue of the Wayward | Western Plaguelands 39.4 66.8 | Jeziba
 accept Legplates of the Chromatic Defier | Western Plaguelands 39.4 66.6 | Catalogue of the Wayward
-turnin Catalogue of the Wayward | Western Plaguelands 39.4 66.6 | Catalogue of the Wayward
 do Breastplate of the Chromatic Flight | Western Plaguelands 62.4 57.5
 do Legplates of the Chromatic Defier | Western Plaguelands 62.4 57.5
+turnin Moonstrike the Elder | Western Plaguelands 69.2 73.4 | Elder Moonstrike
+turnin Kirtonos the Herald | Western Plaguelands 70.2 73.7 | Eva Sarkhoff
 accept The Dying, Ras Frostwhisper | Western Plaguelands 70.6 74.1 | Magistrate Marduke
 accept The Human, Ras Frostwhisper | Western Plaguelands 70.6 74.1 | Magistrate Marduke
 accept The Lich, Ras Frostwhisper | Western Plaguelands 70.6 74.1 | Magistrate Marduke
-turnin The Lich, Ras Frostwhisper | Western Plaguelands 70.6 74.1 | Magistrate Marduke
+turnin Catalogue of the Wayward | Western Plaguelands 39.4 66.6 | Catalogue of the Wayward
+turnin Counting Out Time | Western Plaguelands 39.5 66.8 | Chromie
 turnin Breastplate of the Chromatic Flight | Western Plaguelands 39.4 66.8 | Jeziba
 turnin Legplates of the Chromatic Defier | Western Plaguelands 39.4 66.8 | Jeziba
 do The Human, Ras Frostwhisper | Arathi Highlands 17.9 69.4
+turnin The Lich, Ras Frostwhisper | Western Plaguelands 70.6 74.1 | Magistrate Marduke
 turnin The Human, Ras Frostwhisper | Western Plaguelands 70.6 74.1 | Magistrate Marduke
+turnin Gahrron's Withering Cauldron | Western Plaguelands 62.5 58.5 | Scourge Cauldron
 accept Return to the Bulwark | Western Plaguelands 62.5 58.5 | Scourge Cauldron
+turnin Felstone Field Cauldron | Western Plaguelands 37.2 56.8 | Scourge Cauldron
 accept Return to the Bulwark | Western Plaguelands 37.2 56.8 | Scourge Cauldron
 # Turned in outside Western Plaguelands: on your way out of the zone.
 turnin Better Late Than Never | Undercity 69.8 43.2 | Royal Overseer Bauhaus
@@ -4227,8 +4078,6 @@ accept Villains of Darrowshire | Eastern Plaguelands 71.7 50.0 | Carlin Redpath
 accept Snowcrown the Elder | Eastern Plaguelands 71.7 50.7 | Elder Snowcrown
 accept That's Asking A Lot | Eastern Plaguelands 70.9 48.4 | Smokey LaRue
 accept Zaeldarr the Outcast | Eastern Plaguelands 69.9 53.7 | Caretaker Alen
-turnin Argent Dawn Commission | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
-turnin Snowcrown the Elder | Eastern Plaguelands 71.7 50.7 | Elder Snowcrown
 turnin That's Asking A Lot | Eastern Plaguelands 70.9 48.4 | Smokey LaRue
 accept When Smokey Sings, I Get Violent | Eastern Plaguelands 70.9 48.4 | Smokey LaRue
 do Villains of Darrowshire | Eastern Plaguelands 44.3 41.2
@@ -4236,7 +4085,6 @@ accept Fragments of the Past | Eastern Plaguelands 46.5 16.0 | Aurora Skycaller
 do When Smokey Sings, I Get Violent | Eastern Plaguelands 19.5 15.9
 accept Augustus' Receipt Book | Eastern Plaguelands 11.4 26.4 | Augustus the Touched
 do Augustus' Receipt Book | Eastern Plaguelands 14.0 24.2
-turnin Augustus' Receipt Book | Eastern Plaguelands 11.4 26.4 | Augustus the Touched
 accept Blood Tinged Skies | Eastern Plaguelands 5.2 35.6 | Tirion Fordring
 accept Carrion Grubbage | Eastern Plaguelands 5.2 35.6 | Tirion Fordring
 accept Demon Dogs | Eastern Plaguelands 5.2 35.6 | Tirion Fordring
@@ -4251,7 +4099,6 @@ turnin Pamela's Doll | Eastern Plaguelands 31.2 78.0 | Pamela Redpath
 turnin Hidden Treasures | Eastern Plaguelands 30.9 77.8 | Joseph's Chest
 accept Auntie Marlene | Eastern Plaguelands 31.2 78.0 | Pamela Redpath
 accept Uncle Carlin | Eastern Plaguelands 31.2 78.0 | Pamela Redpath
-turnin Villains of Darrowshire | Eastern Plaguelands 71.7 50.0 | Carlin Redpath
 turnin Uncle Carlin | Eastern Plaguelands 71.7 50.0 | Carlin Redpath
 accept Defenders of Darrowshire | Eastern Plaguelands 71.7 50.0 | Carlin Redpath
 accept Plagued Hatchlings | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
@@ -4260,121 +4107,82 @@ accept Binding the Dreadnaught | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Bonescythe Digs | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Chromatic Mantle of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
 accept Cryptstalker Armor Doesn't Make Itself... | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Defenders of Darrowshire | Eastern Plaguelands 71.7 50.0 | Carlin Redpath
-turnin Plagued Hatchlings | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
 turnin Above and Beyond | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
-turnin Chromatic Mantle of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
 accept Epic Armaments of Battle - Exalted Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
 accept Epic Armaments of Battle - Friend of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
 accept Epic Armaments of Battle - Honored Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
 accept Epic Armaments of Battle - Revered Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Epic Armaments of Battle - Exalted Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Epic Armaments of Battle - Friend of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Epic Armaments of Battle - Honored Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Epic Armaments of Battle - Revered Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
 accept Establishing New Outposts | Eastern Plaguelands 71.5 49.7 | Emmisary Whitebeard
 accept Lord Maxwell Tyrosus | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
 accept Mantles of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
 accept Savage Flora | Eastern Plaguelands 71.4 49.4 | Rayne
-turnin Mantles of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
 accept Shadows of Doom | Eastern Plaguelands 71.2 50.6 | Commander Thomas Helleran
-turnin Shadows of Doom | Eastern Plaguelands 71.2 50.6 | Commander Thomas Helleran
 accept Superior Armaments of Battle - Exalted Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Superior Armaments of Battle - Exalted Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
 accept Superior Armaments of Battle - Friend of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Superior Armaments of Battle - Friend of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
 accept Superior Armaments of Battle - Honored Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Superior Armaments of Battle - Honored Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
 accept Superior Armaments of Battle - Revered Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Superior Armaments of Battle - Revered Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
 accept The Archivist | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
-turnin The Archivist | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
 accept The Elemental Equation | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
-turnin When Smokey Sings, I Get Violent | Eastern Plaguelands 70.9 48.4 | Smokey LaRue
-turnin Lord Maxwell Tyrosus | Eastern Plaguelands 71.9 48.4 | Lord Maxwell Tyrosus
 accept Betina Bigglezink | Eastern Plaguelands 71.9 48.3 | Leonid Barthalomew the Revered
 accept Houses of the Holy | Eastern Plaguelands 71.9 48.3 | Leonid Barthalomew the Revered
-turnin Houses of the Holy | Eastern Plaguelands 71.9 48.3 | Leonid Barthalomew the Revered
 accept Menethil's Gift | Eastern Plaguelands 71.9 48.3 | Leonid Barthalomew the Revered
-turnin Menethil's Gift | Eastern Plaguelands 71.9 48.3 ?
 accept Soulbound Keepsake | Eastern Plaguelands 71.9 48.3 | Leonid Barthalomew the Revered
 turnin Betina Bigglezink | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
 accept Dawn's Gambit | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
-turnin Dawn's Gambit | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
 accept The Flesh Does Not Lie | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
 turnin The Flesh Does Not Lie | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
 accept The Active Agent | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
-turnin The Active Agent | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
 accept Under the Shadow | Eastern Plaguelands 71.2 50.6 | Commander Thomas Helleran
 turnin Under the Shadow | Eastern Plaguelands 71.2 50.6 | Commander Thomas Helleran
 accept Major Healing Potion | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
-turnin Major Healing Potion | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
 accept Blessed Wizard Oil | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
-turnin Blessed Wizard Oil | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
 accept Major Mana Potion | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
-turnin Major Mana Potion | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
 accept Tabard of the Argent Dawn | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
-turnin Tabard of the Argent Dawn | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
 accept Argent Dawn Gloves | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
-turnin Argent Dawn Gloves | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
 accept Consecrated Sharpening Stones | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
-turnin Consecrated Sharpening Stones | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
 accept Glacial Cloak | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Glacial Gloves | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Glacial Vest | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Glacial Wrists | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Icebane Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Icebane Breastplate | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Icebane Gauntlets | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Icy Scale Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Icy Scale Breastplate | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Icy Scale Gauntlets | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Polar Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Polar Gloves | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Polar Tunic | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
 turnin Zaeldarr the Outcast | Eastern Plaguelands 69.9 53.7 | Caretaker Alen
 accept The Restless Souls | Eastern Plaguelands 69.9 53.7 | Caretaker Alen
 do Glacial Cloak | Eastern Plaguelands 54.9 71.1
 do Establishing New Outposts | Eastern Plaguelands 34.1 64.1
-turnin Glacial Cloak | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Establishing New Outposts | Eastern Plaguelands 71.5 49.7 | Emmisary Whitebeard
-accept Glacial Gloves | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept Glacial Vest | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Windrun the Elder | Eastern Plaguelands 34.1 64.1 | Elder Windrun
 do Glacial Gloves | Eastern Plaguelands 54.9 71.1
 do Glacial Vest | Eastern Plaguelands 54.9 71.1
-turnin Glacial Gloves | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Glacial Vest | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept Glacial Wrists | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept Icebane Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
 do Glacial Wrists | Eastern Plaguelands 54.9 71.1
 do Icebane Bracers | Eastern Plaguelands 54.9 71.1
-turnin Glacial Wrists | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Icebane Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept Icebane Breastplate | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept Icebane Gauntlets | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
 do Icebane Breastplate | Eastern Plaguelands 54.9 71.1
 do Icebane Gauntlets | Eastern Plaguelands 54.9 71.1
-turnin Icebane Breastplate | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Icebane Gauntlets | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept Icy Scale Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept Icy Scale Breastplate | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
 do Icy Scale Bracers | Eastern Plaguelands 54.9 71.1
 do Icy Scale Breastplate | Eastern Plaguelands 54.9 71.1
-turnin Icy Scale Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Icy Scale Breastplate | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept Icy Scale Gauntlets | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept Polar Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
 do Icy Scale Gauntlets | Eastern Plaguelands 54.9 71.1
 do Polar Bracers | Eastern Plaguelands 54.9 71.1
-turnin Icy Scale Gauntlets | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Polar Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept Polar Gloves | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept Polar Tunic | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
 do Polar Gloves | Eastern Plaguelands 54.9 71.1
 do Polar Tunic | Eastern Plaguelands 54.9 71.1
-turnin Polar Gloves | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Polar Tunic | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Lord Maxwell Tyrosus | Eastern Plaguelands 71.9 48.4 | Lord Maxwell Tyrosus
 accept The Dread Citadel - Naxxramas | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
 accept The Ice Guard | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
 turnin The Dread Citadel - Naxxramas | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
-turnin The Ice Guard | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
 accept Echoes of War | Eastern Plaguelands 71.7 48.6 | Commander Eligor Dawnbringer
 accept The Argent Hold | Eastern Plaguelands 71.9 48.4 | Lord Maxwell Tyrosus
 turnin Echoes of War | Eastern Plaguelands 71.7 48.6 | Commander Eligor Dawnbringer
-turnin The Argent Hold | Eastern Plaguelands 72.0 48.4 | The Argent Hold
 accept Belt of Faith | Eastern Plaguelands 71.7 48.6 | Father Inigo Montoy
 accept Bindings of Faith | Eastern Plaguelands 71.7 48.6 | Father Inigo Montoy
 do Carrion Grubbage | Eastern Plaguelands 57.2 21.2
 do Hameya's Plea | Eastern Plaguelands 62.0 11.1
 do Cryptstalker Armor Doesn't Make Itself... | Eastern Plaguelands 11.4 24.9
+turnin Augustus' Receipt Book | Eastern Plaguelands 11.4 26.4 | Augustus the Touched
 turnin The Restless Souls | Eastern Plaguelands 11.4 26.6 | Egan
 accept The Restless Souls | Eastern Plaguelands 11.4 26.6 | Egan
 turnin The Restless Souls | Eastern Plaguelands 11.4 26.6 | Egan
@@ -4394,101 +4202,142 @@ accept Anthion's Parting Words | Eastern Plaguelands 26.1 11.3 | Anthion Harmon
 accept Anthion's Strange Request | Eastern Plaguelands 26.1 11.3 | Anthion Harmon
 accept Dead Man's Plea | Eastern Plaguelands 26.1 11.3 | Anthion Harmon
 turnin Anthion's Strange Request | Eastern Plaguelands 26.1 11.3 | Anthion Harmon
-turnin Dead Man's Plea | Eastern Plaguelands 26.1 11.3 ?
 accept Anthion's Old Friend | Eastern Plaguelands 26.1 11.3 | Anthion Harmon
-turnin Anthion's Old Friend | Eastern Plaguelands 26.1 11.3 ?
 do Of Lost Honor | Eastern Plaguelands 62.5 26.8
 turnin Cryptstalker Armor Doesn't Make Itself... | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Bonescythe Bracers | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Bonescythe Breastplate | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Bonescythe Gauntlets | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
-turnin Bonescythe Bracers | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
-turnin Bonescythe Breastplate | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
-turnin Bonescythe Gauntlets | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Bonescythe Helmet | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Bonescythe Legplates | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Bonescythe Pauldrons | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
-turnin Bonescythe Helmet | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
-turnin Bonescythe Legplates | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
-turnin Bonescythe Pauldrons | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Bonescythe Sabatons | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Bonescythe Waistguard | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Circlet of Faith | Eastern Plaguelands 71.7 48.6 | Father Inigo Montoy
-turnin Bonescythe Sabatons | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
-turnin Bonescythe Waistguard | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
-turnin Circlet of Faith | Eastern Plaguelands 71.7 48.6 | Father Inigo Montoy
 accept Crypt Fiend Parts | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Cryptstalker Boots | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Cryptstalker Girdle | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Cryptstalker Boots | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Cryptstalker Girdle | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Cryptstalker Handguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Cryptstalker Headpiece | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Cryptstalker Handguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Cryptstalker Headpiece | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Cryptstalker Legguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Cryptstalker Spaulders | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Cryptstalker Legguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Cryptstalker Spaulders | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Cryptstalker Tunic | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Cryptstalker Wristguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Cryptstalker Tunic | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Cryptstalker Wristguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Dreadnaught Bracers | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Dreadnaught Breastplate | Eastern Plaguelands 72.0 48.5 | Korfax
-turnin Dreadnaught Bracers | Eastern Plaguelands 72.0 48.5 | Korfax
-turnin Dreadnaught Breastplate | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Dreadnaught Gauntlets | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Dreadnaught Helmet | Eastern Plaguelands 72.0 48.5 | Korfax
-turnin Dreadnaught Gauntlets | Eastern Plaguelands 72.0 48.5 | Korfax
-turnin Dreadnaught Helmet | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Dreadnaught Legplates | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Dreadnaught Pauldrons | Eastern Plaguelands 72.0 48.5 | Korfax
-turnin Dreadnaught Legplates | Eastern Plaguelands 72.0 48.5 | Korfax
-turnin Dreadnaught Pauldrons | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Dreadnaught Sabatons | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Dreadnaught Waistguard | Eastern Plaguelands 72.0 48.5 | Korfax
-turnin Dreadnaught Sabatons | Eastern Plaguelands 72.0 48.5 | Korfax
-turnin Dreadnaught Waistguard | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Dreamwalker Boots | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Dreamwalker Girdle | Eastern Plaguelands 71.4 49.4 | Rayne
-turnin Dreamwalker Boots | Eastern Plaguelands 71.4 49.4 | Rayne
-turnin Dreamwalker Girdle | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Dreamwalker Handguards | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Dreamwalker Headpiece | Eastern Plaguelands 71.4 49.4 | Rayne
-turnin Dreamwalker Handguards | Eastern Plaguelands 71.4 49.4 | Rayne
-turnin Dreamwalker Headpiece | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Dreamwalker Legguards | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Dreamwalker Spaulders | Eastern Plaguelands 71.4 49.4 | Rayne
-turnin Dreamwalker Legguards | Eastern Plaguelands 71.4 49.4 | Rayne
-turnin Dreamwalker Spaulders | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Dreamwalker Tunic | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Dreamwalker Wristguards | Eastern Plaguelands 71.4 49.4 | Rayne
-turnin Dreamwalker Tunic | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Earthshatter Boots | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
-turnin Earthshatter Boots | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Earthshatter Girdle | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
-turnin Earthshatter Girdle | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Earthshatter Handguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
-turnin Earthshatter Handguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Earthshatter Headpiece | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
-turnin Earthshatter Headpiece | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Earthshatter Legguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
-turnin Earthshatter Legguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Earthshatter Spaulders | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
-turnin Earthshatter Spaulders | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Earthshatter Tunic | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
-turnin Earthshatter Tunic | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Earthshatter Wristguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
-turnin Earthshatter Wristguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Frostfire Belt | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
 turnin Hameya's Plea | Eastern Plaguelands 23.6 73.8 | Mound of Dirt
-accept Windrun the Elder | Eastern Plaguelands 34.1 64.1 | Elder Windrun
 turnin Windrun the Elder | Eastern Plaguelands 34.1 64.1 | Elder Windrun
+turnin Cryptstalker Girdle | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
+turnin Cryptstalker Boots | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
+turnin Circlet of Faith | Eastern Plaguelands 71.7 48.6 | Father Inigo Montoy
+turnin Bonescythe Waistguard | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
+turnin Bonescythe Sabatons | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
+turnin Bonescythe Pauldrons | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
+turnin Bonescythe Legplates | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
+turnin Bonescythe Helmet | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
+turnin Bonescythe Gauntlets | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
+turnin Bonescythe Breastplate | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
+turnin Bonescythe Bracers | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
+turnin Polar Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Icy Scale Gauntlets | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Icebane Gauntlets | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Icebane Breastplate | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Glacial Vest | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Glacial Gloves | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Consecrated Sharpening Stones | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
+turnin Argent Dawn Gloves | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
+turnin Tabard of the Argent Dawn | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
+turnin Major Mana Potion | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
+turnin Blessed Wizard Oil | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
+turnin Major Healing Potion | Eastern Plaguelands 71.3 50.0 | Argent Quartermaster
+turnin The Active Agent | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
+turnin Dawn's Gambit | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
+turnin The Archivist | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
+turnin Superior Armaments of Battle - Revered Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Superior Armaments of Battle - Honored Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Superior Armaments of Battle - Friend of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Superior Armaments of Battle - Exalted Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Shadows of Doom | Eastern Plaguelands 71.2 50.6 | Commander Thomas Helleran
+turnin Mantles of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Epic Armaments of Battle - Revered Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Epic Armaments of Battle - Honored Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Epic Armaments of Battle - Friend of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Epic Armaments of Battle - Exalted Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Chromatic Mantle of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Plagued Hatchlings | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
+turnin Defenders of Darrowshire | Eastern Plaguelands 71.7 50.0 | Carlin Redpath
+turnin Villains of Darrowshire | Eastern Plaguelands 71.7 50.0 | Carlin Redpath
+turnin Argent Dawn Commission | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
+turnin Snowcrown the Elder | Eastern Plaguelands 71.7 50.7 | Elder Snowcrown
+turnin Glacial Cloak | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Establishing New Outposts | Eastern Plaguelands 71.5 49.7 | Emmisary Whitebeard
+turnin Glacial Wrists | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Icebane Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Icy Scale Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Icy Scale Breastplate | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Polar Gloves | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Polar Tunic | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin When Smokey Sings, I Get Violent | Eastern Plaguelands 70.9 48.4 | Smokey LaRue
+turnin Houses of the Holy | Eastern Plaguelands 71.9 48.3 | Leonid Barthalomew the Revered
+turnin Menethil's Gift | Eastern Plaguelands 71.9 48.3 ?
+turnin The Ice Guard | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
+turnin The Argent Hold | Eastern Plaguelands 72.0 48.4 | The Argent Hold
 accept Frostfire Bindings | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
 do Crypt Fiend Parts | Eastern Plaguelands 11.4 24.9
 turnin Of Lost Honor | Eastern Plaguelands 5.2 35.6 | Tirion Fordring
 accept Of Love and Family | Eastern Plaguelands 5.2 35.6 | Tirion Fordring
+turnin Cryptstalker Handguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
+turnin Cryptstalker Headpiece | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
+turnin Cryptstalker Legguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
+turnin Cryptstalker Spaulders | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
+turnin Cryptstalker Tunic | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
+turnin Cryptstalker Wristguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
+turnin Dreadnaught Bracers | Eastern Plaguelands 72.0 48.5 | Korfax
+turnin Dreadnaught Breastplate | Eastern Plaguelands 72.0 48.5 | Korfax
+turnin Dreadnaught Gauntlets | Eastern Plaguelands 72.0 48.5 | Korfax
+turnin Dreadnaught Helmet | Eastern Plaguelands 72.0 48.5 | Korfax
+turnin Dreadnaught Legplates | Eastern Plaguelands 72.0 48.5 | Korfax
+turnin Dreadnaught Pauldrons | Eastern Plaguelands 72.0 48.5 | Korfax
+turnin Dreadnaught Sabatons | Eastern Plaguelands 72.0 48.5 | Korfax
+turnin Dreadnaught Waistguard | Eastern Plaguelands 72.0 48.5 | Korfax
+turnin Dreamwalker Boots | Eastern Plaguelands 71.4 49.4 | Rayne
+turnin Dreamwalker Girdle | Eastern Plaguelands 71.4 49.4 | Rayne
+turnin Dreamwalker Handguards | Eastern Plaguelands 71.4 49.4 | Rayne
+turnin Dreamwalker Headpiece | Eastern Plaguelands 71.4 49.4 | Rayne
+turnin Dreamwalker Legguards | Eastern Plaguelands 71.4 49.4 | Rayne
+turnin Dreamwalker Spaulders | Eastern Plaguelands 71.4 49.4 | Rayne
+turnin Dreamwalker Tunic | Eastern Plaguelands 71.4 49.4 | Rayne
+turnin Earthshatter Boots | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
+turnin Earthshatter Girdle | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
+turnin Earthshatter Handguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
+turnin Earthshatter Headpiece | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
+turnin Earthshatter Legguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
+turnin Earthshatter Spaulders | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
+turnin Earthshatter Tunic | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
+turnin Earthshatter Wristguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 turnin Crypt Fiend Parts | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Frostfire Circlet | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
 turnin Frostfire Circlet | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
@@ -4614,6 +4463,8 @@ turnin Dark Iron Scraps | Eastern Plaguelands 72.0 48.5 | Korfax
 turnin Core of Elements | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
 turnin Savage Fronds | Eastern Plaguelands 71.4 49.4 | Rayne
 turnin The Dread Citadel - Naxxramas | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
+turnin Anthion's Old Friend | Eastern Plaguelands 26.1 11.3 ?
+turnin Dead Man's Plea | Eastern Plaguelands 26.1 11.3 ?
 accept Anthion's Parting Words | Eastern Plaguelands 26.1 11.3 | Anthion Harmon
 accept Anthion's Parting Words | Eastern Plaguelands 26.1 11.3 | Anthion Harmon
 accept Anthion's Parting Words | Eastern Plaguelands 26.1 11.3 | Anthion Harmon
@@ -4661,18 +4512,7 @@ accept Savage Flora | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Shadows of Doom | Eastern Plaguelands 71.2 50.6 | Commander Thomas Helleran
 accept Snowcrown the Elder | Eastern Plaguelands 71.7 50.7 | Elder Snowcrown
 accept Superior Armaments of Battle - Exalted Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Argent Dawn Commission | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
-turnin Plagued Hatchlings | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
 turnin Above and Beyond | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
-turnin Chromatic Mantle of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Epic Armaments of Battle - Exalted Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Epic Armaments of Battle - Friend of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Epic Armaments of Battle - Honored Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Epic Armaments of Battle - Revered Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Mantles of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Shadows of Doom | Eastern Plaguelands 71.2 50.6 | Commander Thomas Helleran
-turnin Snowcrown the Elder | Eastern Plaguelands 71.7 50.7 | Elder Snowcrown
-turnin Superior Armaments of Battle - Exalted Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
 accept Lord Maxwell Tyrosus | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
 accept Superior Armaments of Battle - Friend of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
 accept Superior Armaments of Battle - Honored Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
@@ -4690,45 +4530,42 @@ accept Menethil's Gift | Eastern Plaguelands 71.9 48.3 | Leonid Barthalomew the 
 accept Soulbound Keepsake | Eastern Plaguelands 71.9 48.3 | Leonid Barthalomew the Revered
 accept The Active Agent | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
 turnin That's Asking A Lot | Eastern Plaguelands 70.9 48.4 | Smokey LaRue
-turnin Houses of the Holy | Eastern Plaguelands 71.9 48.3 | Leonid Barthalomew the Revered
-turnin Menethil's Gift | Eastern Plaguelands 71.9 48.3 ?
 accept When Smokey Sings, I Get Violent | Eastern Plaguelands 70.9 48.4 | Smokey LaRue
 accept The Argent Hold | Eastern Plaguelands 71.9 48.4 | Lord Maxwell Tyrosus
 accept The Great Fras Siabi | Eastern Plaguelands 70.9 48.4 | Smokey LaRue
-turnin The Argent Hold | Eastern Plaguelands 72.0 48.4 | The Argent Hold
-turnin The Great Fras Siabi | Eastern Plaguelands 70.9 48.4 | Smokey LaRue
 accept They Call Me "The Rooster" | Eastern Plaguelands 71.3 48.0 | Dispatch Commander Metz
 turnin They Call Me "The Rooster" | Eastern Plaguelands 71.3 48.0 | Dispatch Commander Metz
 accept Bolstering Our Defenses | Eastern Plaguelands 70.4 47.9 | Emmisary Gormok
 accept Craftsman's Writ | Eastern Plaguelands 71.3 48.0 | Dispatch Commander Metz
-turnin Craftsman's Writ | Eastern Plaguelands 71.3 48.0 | Dispatch Commander Metz
-turnin Superior Armaments of Battle - Friend of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Superior Armaments of Battle - Honored Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin Superior Armaments of Battle - Revered Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
-turnin The Archivist | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
 turnin Betina Bigglezink | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
-turnin The Active Agent | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
 accept Dawn's Gambit | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
 accept Under the Shadow | Eastern Plaguelands 71.2 50.6 | Commander Thomas Helleran
 accept Zaeldarr the Outcast | Eastern Plaguelands 69.9 53.7 | Caretaker Alen
 accept The Restless Souls | Eastern Plaguelands 69.9 53.7 | Caretaker Alen
-turnin Dawn's Gambit | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
 turnin Under the Shadow | Eastern Plaguelands 71.2 50.6 | Commander Thomas Helleran
 accept Blessed Wizard Oil | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
 accept Consecrated Sharpening Stones | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
 accept Major Healing Potion | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
 accept Tabard of the Argent Dawn | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
 accept Argent Dawn Gloves | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
-turnin Blessed Wizard Oil | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
-turnin Consecrated Sharpening Stones | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
-turnin Major Healing Potion | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
-turnin Tabard of the Argent Dawn | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
-turnin Argent Dawn Gloves | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
 accept Glacial Cloak | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
 accept Glacial Gloves | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
 accept Glacial Vest | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
 accept Glacial Wrists | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
 accept Icebane Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept The Ice Guard | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
+accept Icebane Breastplate | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Icebane Gauntlets | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Icy Scale Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Icy Scale Breastplate | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Icy Scale Gauntlets | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Major Mana Potion | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
+accept Polar Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Polar Gloves | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept Polar Tunic | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept The Dread Citadel - Naxxramas | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
+accept The Only Song I Know... | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+accept The Shadow Guard | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
 do Glacial Cloak | Eastern Plaguelands 54.9 71.1
 do Glacial Gloves | Eastern Plaguelands 54.9 71.1
 do Glacial Vest | Eastern Plaguelands 54.9 71.1
@@ -4737,26 +4574,7 @@ do Icebane Bracers | Eastern Plaguelands 54.9 71.1
 do Bolstering Our Defenses | Eastern Plaguelands 34.1 64.1
 do Zaeldarr the Outcast | Eastern Plaguelands 23.1 72.6
 do Villains of Darrowshire | Eastern Plaguelands 44.3 41.2
-turnin Bolstering Our Defenses | Eastern Plaguelands 70.4 47.9 | Emmisary Gormok
-accept The Ice Guard | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
-turnin Glacial Cloak | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Glacial Gloves | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Glacial Vest | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Glacial Wrists | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Icebane Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Villains of Darrowshire | Eastern Plaguelands 71.7 50.0 | Carlin Redpath
-turnin The Ice Guard | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
-accept Icebane Breastplate | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept Icebane Gauntlets | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept Icy Scale Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept Icy Scale Breastplate | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept Icy Scale Gauntlets | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept Major Mana Potion | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
-accept Polar Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Major Mana Potion | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
-accept Polar Gloves | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
 turnin Zaeldarr the Outcast | Eastern Plaguelands 69.9 53.7 | Caretaker Alen
-accept Polar Tunic | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
 do Icebane Breastplate | Eastern Plaguelands 54.9 71.1
 do Icebane Gauntlets | Eastern Plaguelands 54.9 71.1
 do Icy Scale Bracers | Eastern Plaguelands 54.9 71.1
@@ -4765,129 +4583,67 @@ do Icy Scale Gauntlets | Eastern Plaguelands 54.9 71.1
 do Polar Bracers | Eastern Plaguelands 54.9 71.1
 do Polar Gloves | Eastern Plaguelands 54.9 71.1
 do Polar Tunic | Eastern Plaguelands 54.9 71.1
-turnin Icebane Breastplate | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Icebane Gauntlets | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Icy Scale Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Icy Scale Breastplate | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Icy Scale Gauntlets | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Polar Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Polar Gloves | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-turnin Polar Tunic | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept The Dread Citadel - Naxxramas | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
-accept The Only Song I Know... | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
-accept The Shadow Guard | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
 turnin The Dread Citadel - Naxxramas | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
-turnin The Shadow Guard | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
 accept Echoes of War | Eastern Plaguelands 71.7 48.6 | Commander Eligor Dawnbringer
 accept The Dread Citadel - Naxxramas | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
 accept The Fate of Ramaladni | Eastern Plaguelands 72.0 48.5 | Korfax
 turnin Echoes of War | Eastern Plaguelands 71.7 48.6 | Commander Eligor Dawnbringer
-turnin The Fate of Ramaladni | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Belt of Faith | Eastern Plaguelands 71.7 48.6 | Father Inigo Montoy
 accept Bindings of Faith | Eastern Plaguelands 71.7 48.6 | Father Inigo Montoy
 accept Bonescythe Bracers | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Bonescythe Breastplate | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Bonescythe Gauntlets | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Bonescythe Helmet | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
-turnin Bonescythe Bracers | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
-turnin Bonescythe Breastplate | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
-turnin Bonescythe Gauntlets | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
-turnin Bonescythe Helmet | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Bonescythe Legplates | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Bonescythe Pauldrons | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Bonescythe Sabatons | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Bonescythe Waistguard | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
-turnin Bonescythe Legplates | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
-turnin Bonescythe Pauldrons | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
-turnin Bonescythe Sabatons | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
-turnin Bonescythe Waistguard | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 accept Circlet of Faith | Eastern Plaguelands 71.7 48.6 | Father Inigo Montoy
 accept Cryptstalker Boots | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Cryptstalker Girdle | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Cryptstalker Handguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Circlet of Faith | Eastern Plaguelands 71.7 48.6 | Father Inigo Montoy
-turnin Cryptstalker Boots | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Cryptstalker Girdle | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Cryptstalker Handguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Cryptstalker Headpiece | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Cryptstalker Legguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Cryptstalker Spaulders | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Cryptstalker Tunic | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Cryptstalker Headpiece | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Cryptstalker Legguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Cryptstalker Spaulders | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Cryptstalker Tunic | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Cryptstalker Wristguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Dreadnaught Bracers | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Dreadnaught Breastplate | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Dreadnaught Gauntlets | Eastern Plaguelands 72.0 48.5 | Korfax
-turnin Cryptstalker Wristguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
-turnin Dreadnaught Bracers | Eastern Plaguelands 72.0 48.5 | Korfax
-turnin Dreadnaught Breastplate | Eastern Plaguelands 72.0 48.5 | Korfax
-turnin Dreadnaught Gauntlets | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Dreadnaught Helmet | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Dreadnaught Legplates | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Dreadnaught Pauldrons | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Dreadnaught Sabatons | Eastern Plaguelands 72.0 48.5 | Korfax
-turnin Dreadnaught Helmet | Eastern Plaguelands 72.0 48.5 | Korfax
-turnin Dreadnaught Legplates | Eastern Plaguelands 72.0 48.5 | Korfax
-turnin Dreadnaught Pauldrons | Eastern Plaguelands 72.0 48.5 | Korfax
-turnin Dreadnaught Sabatons | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Dreadnaught Waistguard | Eastern Plaguelands 72.0 48.5 | Korfax
 accept Dreamwalker Boots | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Dreamwalker Girdle | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Dreamwalker Handguards | Eastern Plaguelands 71.4 49.4 | Rayne
-turnin Dreadnaught Waistguard | Eastern Plaguelands 72.0 48.5 | Korfax
-turnin Dreamwalker Boots | Eastern Plaguelands 71.4 49.4 | Rayne
-turnin Dreamwalker Girdle | Eastern Plaguelands 71.4 49.4 | Rayne
-turnin Dreamwalker Handguards | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Dreamwalker Headpiece | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Dreamwalker Legguards | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Dreamwalker Spaulders | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Dreamwalker Tunic | Eastern Plaguelands 71.4 49.4 | Rayne
-turnin Dreamwalker Headpiece | Eastern Plaguelands 71.4 49.4 | Rayne
-turnin Dreamwalker Legguards | Eastern Plaguelands 71.4 49.4 | Rayne
-turnin Dreamwalker Spaulders | Eastern Plaguelands 71.4 49.4 | Rayne
-turnin Dreamwalker Tunic | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Dreamwalker Wristguards | Eastern Plaguelands 71.4 49.4 | Rayne
 accept Earthshatter Boots | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Earthshatter Girdle | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Earthshatter Handguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
-turnin Earthshatter Boots | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
-turnin Earthshatter Girdle | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
-turnin Earthshatter Handguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Earthshatter Headpiece | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Earthshatter Legguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Earthshatter Spaulders | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
-turnin Earthshatter Headpiece | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
-turnin Earthshatter Legguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
-turnin Earthshatter Spaulders | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Earthshatter Tunic | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Earthshatter Wristguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Frostfire Belt | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
-turnin Earthshatter Tunic | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
-turnin Earthshatter Wristguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
 accept Frostfire Bindings | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
 accept Frostfire Circlet | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
-turnin Frostfire Circlet | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
 accept Frostfire Gloves | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
-turnin Frostfire Gloves | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
 accept Frostfire Leggings | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
-turnin Frostfire Leggings | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
 accept Frostfire Robe | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
-turnin Frostfire Robe | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
 accept Frostfire Sandals | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
-turnin Frostfire Sandals | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
 accept Frostfire Shoulderpads | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
-turnin Frostfire Shoulderpads | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
 accept Gloves of Faith | Eastern Plaguelands 71.7 48.6 | Father Inigo Montoy
-turnin Gloves of Faith | Eastern Plaguelands 71.7 48.6 | Father Inigo Montoy
 accept Leggings of Faith | Eastern Plaguelands 71.7 48.6 | Father Inigo Montoy
-turnin Leggings of Faith | Eastern Plaguelands 71.7 48.6 | Father Inigo Montoy
 accept Plagueheart Belt | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
-do The Only Song I Know... | Eastern Plaguelands 51.9 67.3
-turnin The Only Song I Know... | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
 accept Plagueheart Bindings | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
+do The Only Song I Know... | Eastern Plaguelands 51.9 67.3
 do When Smokey Sings, I Get Violent | Eastern Plaguelands 19.5 15.9
 do Cryptstalker Armor Doesn't Make Itself... | Eastern Plaguelands 11.4 24.9
 turnin The Restless Souls | Eastern Plaguelands 11.4 26.6 | Egan
@@ -4897,30 +4653,95 @@ turnin Augustus' Receipt Book | Eastern Plaguelands 11.4 26.4 | Augustus the Tou
 accept The Restless Souls | Eastern Plaguelands 11.4 26.6 | Egan
 turnin The Restless Souls | Eastern Plaguelands 11.4 26.6 | Egan
 accept Blood Tinged Skies | Eastern Plaguelands 5.2 35.6 | Tirion Fordring
-do Blood Tinged Skies | Eastern Plaguelands 11.8 64.2
-turnin Blood Tinged Skies | Eastern Plaguelands 5.2 35.6 | Tirion Fordring
 accept Carrion Grubbage | Eastern Plaguelands 5.2 35.6 | Tirion Fordring
+accept Demon Dogs | Eastern Plaguelands 5.2 35.6 | Tirion Fordring
+do Blood Tinged Skies | Eastern Plaguelands 11.8 64.2
 do Carrion Grubbage | Eastern Plaguelands 57.2 21.2
-turnin When Smokey Sings, I Get Violent | Eastern Plaguelands 70.9 48.4 | Smokey LaRue
+turnin The Fate of Ramaladni | Eastern Plaguelands 72.0 48.5 | Korfax
 turnin Cryptstalker Armor Doesn't Make Itself... | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Crypt Fiend Parts | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Plagueheart Circlet | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
-turnin Plagueheart Circlet | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
 accept Plagueheart Gloves | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
-turnin Plagueheart Gloves | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
 accept Plagueheart Leggings | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
-turnin Plagueheart Leggings | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
 accept Plagueheart Robe | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
-turnin Plagueheart Robe | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
 accept Plagueheart Sandals | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
-turnin Plagueheart Sandals | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
 accept Plagueheart Shoulderpads | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
-turnin Plagueheart Shoulderpads | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
 accept Ramaladni's Icy Grasp | Eastern Plaguelands 72.0 48.5 | Korfax
 do Crypt Fiend Parts | Eastern Plaguelands 11.4 24.9
-turnin Carrion Grubbage | Eastern Plaguelands 5.2 35.6 | Tirion Fordring
-accept Demon Dogs | Eastern Plaguelands 5.2 35.6 | Tirion Fordring
 do Demon Dogs | Eastern Plaguelands 38.9 74.2
+turnin Dreamwalker Girdle | Eastern Plaguelands 71.4 49.4 | Rayne
+turnin Dreamwalker Boots | Eastern Plaguelands 71.4 49.4 | Rayne
+turnin Dreadnaught Waistguard | Eastern Plaguelands 72.0 48.5 | Korfax
+turnin Dreadnaught Sabatons | Eastern Plaguelands 72.0 48.5 | Korfax
+turnin Dreadnaught Pauldrons | Eastern Plaguelands 72.0 48.5 | Korfax
+turnin Dreadnaught Legplates | Eastern Plaguelands 72.0 48.5 | Korfax
+turnin Dreadnaught Helmet | Eastern Plaguelands 72.0 48.5 | Korfax
+turnin Dreadnaught Gauntlets | Eastern Plaguelands 72.0 48.5 | Korfax
+turnin Dreadnaught Breastplate | Eastern Plaguelands 72.0 48.5 | Korfax
+turnin Dreadnaught Bracers | Eastern Plaguelands 72.0 48.5 | Korfax
+turnin Cryptstalker Wristguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
+turnin Cryptstalker Tunic | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
+turnin Cryptstalker Spaulders | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
+turnin Cryptstalker Legguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
+turnin Cryptstalker Headpiece | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
+turnin Cryptstalker Handguards | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
+turnin Cryptstalker Girdle | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
+turnin Cryptstalker Boots | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
+turnin Circlet of Faith | Eastern Plaguelands 71.7 48.6 | Father Inigo Montoy
+turnin Bonescythe Waistguard | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
+turnin Bonescythe Sabatons | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
+turnin Bonescythe Pauldrons | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
+turnin Bonescythe Legplates | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
+turnin Bonescythe Helmet | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
+turnin Bonescythe Gauntlets | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
+turnin Bonescythe Breastplate | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
+turnin Bonescythe Bracers | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
+turnin The Shadow Guard | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
+turnin Polar Tunic | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Polar Gloves | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Polar Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Icy Scale Gauntlets | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Icy Scale Breastplate | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Icy Scale Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Icebane Gauntlets | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Icebane Breastplate | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Argent Dawn Gloves | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
+turnin Tabard of the Argent Dawn | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
+turnin Major Healing Potion | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
+turnin Consecrated Sharpening Stones | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
+turnin Blessed Wizard Oil | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
+turnin Craftsman's Writ | Eastern Plaguelands 71.3 48.0 | Dispatch Commander Metz
+turnin The Great Fras Siabi | Eastern Plaguelands 70.9 48.4 | Smokey LaRue
+turnin Bolstering Our Defenses | Eastern Plaguelands 70.4 47.9 | Emmisary Gormok
+turnin The Argent Hold | Eastern Plaguelands 72.0 48.4 | The Argent Hold
+turnin Menethil's Gift | Eastern Plaguelands 71.9 48.3 ?
+turnin Houses of the Holy | Eastern Plaguelands 71.9 48.3 | Leonid Barthalomew the Revered
+turnin Dawn's Gambit | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
+turnin The Active Agent | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
+turnin The Archivist | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
+turnin Superior Armaments of Battle - Revered Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Superior Armaments of Battle - Honored Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Superior Armaments of Battle - Friend of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Superior Armaments of Battle - Exalted Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Snowcrown the Elder | Eastern Plaguelands 71.7 50.7 | Elder Snowcrown
+turnin Shadows of Doom | Eastern Plaguelands 71.2 50.6 | Commander Thomas Helleran
+turnin Mantles of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Epic Armaments of Battle - Revered Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Epic Armaments of Battle - Honored Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Epic Armaments of Battle - Friend of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Epic Armaments of Battle - Exalted Amongst the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Chromatic Mantle of the Dawn | Eastern Plaguelands 71.8 50.2 | Quartermaster Miranda Breechlock
+turnin Plagued Hatchlings | Eastern Plaguelands 71.7 49.9 | Betina Bigglezink
+turnin Argent Dawn Commission | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
+turnin Glacial Cloak | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Glacial Gloves | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Glacial Vest | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Glacial Wrists | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Icebane Bracers | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
+turnin Villains of Darrowshire | Eastern Plaguelands 71.7 50.0 | Carlin Redpath
+turnin The Ice Guard | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
+turnin Major Mana Potion | Eastern Plaguelands 71.1 49.8 | Argent Outfitter
+turnin The Only Song I Know... | Eastern Plaguelands 71.2 49.9 | Craftsman Wilhelm
 turnin Crypt Fiend Parts | Eastern Plaguelands 71.7 48.9 | Huntsman Leopold
 accept Redemption Boots | Eastern Plaguelands 71.7 48.6 | Commander Eligor Dawnbringer
 turnin Redemption Boots | Eastern Plaguelands 71.7 48.6 | Commander Eligor Dawnbringer
@@ -4952,6 +4773,8 @@ accept Un-Life's Little Annoyances | Eastern Plaguelands 22.2 63.5 | Nathanos Bl
 do Un-Life's Little Annoyances | Eastern Plaguelands 46.5 42.8
 turnin Un-Life's Little Annoyances | Eastern Plaguelands 22.2 63.5 | Nathanos Blightcaller
 accept Nathanos' Ruse | Eastern Plaguelands 22.2 63.5 | Nathanos Blightcaller
+turnin Carrion Grubbage | Eastern Plaguelands 5.2 35.6 | Tirion Fordring
+turnin Blood Tinged Skies | Eastern Plaguelands 5.2 35.6 | Tirion Fordring
 turnin Demon Dogs | Eastern Plaguelands 5.2 35.6 | Tirion Fordring
 accept Redemption | Eastern Plaguelands 5.2 35.6 | Tirion Fordring
 turnin Redemption | Eastern Plaguelands 5.2 35.6 | Tirion Fordring
@@ -4971,9 +4794,37 @@ do Minion's Scourgestones | Western Plaguelands 39.3 54.9
 do Bonescythe Digs | Western Plaguelands 39.3 54.9
 do Ramaladni's Icy Grasp | Western Plaguelands 45.0 52.0
 do Heroes of Darrowshire | Western Plaguelands 42.5 19.0
+turnin Dreamwalker Handguards | Eastern Plaguelands 71.4 49.4 | Rayne
+turnin Dreamwalker Headpiece | Eastern Plaguelands 71.4 49.4 | Rayne
+turnin Dreamwalker Legguards | Eastern Plaguelands 71.4 49.4 | Rayne
+turnin Dreamwalker Spaulders | Eastern Plaguelands 71.4 49.4 | Rayne
+turnin Dreamwalker Tunic | Eastern Plaguelands 71.4 49.4 | Rayne
+turnin Earthshatter Boots | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
+turnin Earthshatter Girdle | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
+turnin Earthshatter Handguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
+turnin Earthshatter Headpiece | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
+turnin Earthshatter Legguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
+turnin Earthshatter Spaulders | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
+turnin Earthshatter Tunic | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
+turnin Earthshatter Wristguards | Eastern Plaguelands 71.3 49.4 | Rimblat Earthshatter
+turnin Frostfire Circlet | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
+turnin Frostfire Gloves | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
+turnin Frostfire Leggings | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
+turnin Frostfire Robe | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
+turnin Frostfire Sandals | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
+turnin Frostfire Shoulderpads | Eastern Plaguelands 71.7 48.7 | Archmage Angela Dosantos
 turnin Corruptor's Scourgestones | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
 turnin Invader's Scourgestones | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
 turnin Minion's Scourgestones | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
+turnin Gloves of Faith | Eastern Plaguelands 71.7 48.6 | Father Inigo Montoy
+turnin Leggings of Faith | Eastern Plaguelands 71.7 48.6 | Father Inigo Montoy
+turnin When Smokey Sings, I Get Violent | Eastern Plaguelands 70.9 48.4 | Smokey LaRue
+turnin Plagueheart Circlet | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
+turnin Plagueheart Gloves | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
+turnin Plagueheart Leggings | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
+turnin Plagueheart Robe | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
+turnin Plagueheart Sandals | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
+turnin Plagueheart Shoulderpads | Eastern Plaguelands 71.6 48.6 | Mataus the Wrathcaster
 turnin Bonescythe Digs | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
 turnin Heroes of Darrowshire | Eastern Plaguelands 71.7 50.0 | Carlin Redpath
 accept Bone Fragments | Eastern Plaguelands 71.6 48.9 | Rohan the Assassin
@@ -5086,6 +4937,8 @@ accept Soothing Turtle Bisque | Hillsbrad Foothills 51.9 58.7 | Chef Jessen
 accept Hints of a New Plague? | Hillsbrad Foothills 50.4 59.0 | Phin Odelic
 accept Crushridge Bounty | Hillsbrad Foothills 49.5 58.7 | Marshal Redpath
 accept Letter to Stormpike | Hillsbrad Foothills 50.6 57.1 | Loremaster Dibbs
+accept Preserving Knowledge | Hillsbrad Foothills 50.6 57.1 | Loremaster Dibbs
+accept Stormpike's Deciphering | Hillsbrad Foothills 50.6 57.1 | Loremaster Dibbs
 accept Bartolo's Yeti Fur Cloak | Hillsbrad Foothills 49.4 55.5 | Bartolo Ginsetti
 accept Costly Menace | Hillsbrad Foothills 52.4 56.0 | Darren Malvew
 accept Syndicate Assassins | Hillsbrad Foothills 48.1 59.1 | Magistrate Henry Maleb
@@ -5115,8 +4968,6 @@ turnin Syndicate Assassins | Hillsbrad Foothills 48.1 59.1 | Magistrate Henry Ma
 turnin Crushridge Bounty | Hillsbrad Foothills 49.5 58.7 | Marshal Redpath
 turnin Noble Deaths | Hillsbrad Foothills 48.1 59.1 | Magistrate Henry Maleb
 turnin Costly Menace | Hillsbrad Foothills 52.4 56.0 | Darren Malvew
-accept Preserving Knowledge | Hillsbrad Foothills 50.6 57.1 | Loremaster Dibbs
-accept Stormpike's Deciphering | Hillsbrad Foothills 50.6 57.1 | Loremaster Dibbs
 do Preserving Knowledge | Alterac Mountains 45.3 37.9
 turnin Preserving Knowledge | Hillsbrad Foothills 50.6 57.1 | Loremaster Dibbs
 accept Return to Milton | Hillsbrad Foothills 50.6 57.1 | Loremaster Dibbs
@@ -5152,7 +5003,6 @@ accept Hinott's Assistance | Hillsbrad Foothills 61.6 19.2 | Serge Hinott
 accept The Rescue | Hillsbrad Foothills 63.2 20.7 | Krusk
 accept WANTED: Syndicate Personnel | Hillsbrad Foothills 62.6 20.8 | WANTED
 accept Battle of Hillsbrad | Hillsbrad Foothills 62.3 20.4 | High Executor Darthalia
-turnin Hinott's Assistance | Hillsbrad Foothills 61.6 19.2 | Serge Hinott
 accept Elixir of Suffering | Hillsbrad Foothills 61.4 19.1 | Apothecary Lydon
 accept Blood of Innocents | Hillsbrad Foothills 61.4 19.1 | Apothecary Lydon
 do The Rescue | Hillsbrad Foothills 75.3 41.5
@@ -5162,10 +5012,7 @@ do Battle of Hillsbrad | Hillsbrad Foothills 36.4 39.8
 accept Time To Strike | Hillsbrad Foothills 20.8 47.4 | Deathstalker Lesh
 turnin Blood of Innocents | Hillsbrad Foothills 61.4 19.1 | Apothecary Lydon
 accept Return to Thunder Bluff | Hillsbrad Foothills 61.4 19.1 | Apothecary Lydon
-turnin The Rescue | Hillsbrad Foothills 63.2 20.7 | Krusk
-turnin WANTED: Syndicate Personnel | Hillsbrad Foothills 62.3 20.4 | High Executor Darthalia
 turnin Battle of Hillsbrad | Hillsbrad Foothills 62.3 20.4 | High Executor Darthalia
-turnin Time To Strike | Hillsbrad Foothills 62.3 20.4 | High Executor Darthalia
 accept Battle of Hillsbrad | Hillsbrad Foothills 62.3 20.4 | High Executor Darthalia
 accept Souvenirs of Death | Hillsbrad Foothills 62.1 19.7 | Deathguard Samsa
 accept Dangerous! | Hillsbrad Foothills 62.6 19.7 | Dangerous!
@@ -5174,9 +5021,7 @@ do Souvenirs of Death | Hillsbrad Foothills 67.9 47.2
 do Elixir of Pain | Hillsbrad Foothills 56.0 50.4
 do Battle of Hillsbrad | Hillsbrad Foothills 29.8 43.8
 do Dangerous! | Hillsbrad Foothills 29.5 42.4
-turnin Souvenirs of Death | Hillsbrad Foothills 62.1 19.7 | Deathguard Samsa
 turnin Battle of Hillsbrad | Hillsbrad Foothills 62.3 20.4 | High Executor Darthalia
-turnin Dangerous! | Hillsbrad Foothills 62.3 20.4 | High Executor Darthalia
 accept Battle of Hillsbrad | Hillsbrad Foothills 62.3 20.4 | High Executor Darthalia
 turnin Elixir of Pain | Hillsbrad Foothills 61.4 19.1 | Apothecary Lydon
 accept Elixir of Pain | Hillsbrad Foothills 61.4 19.1 | Apothecary Lydon
@@ -5188,13 +5033,12 @@ do Battle of Hillsbrad | Hillsbrad Foothills 29.7 41.6
 turnin Battle of Hillsbrad | Hillsbrad Foothills 62.3 20.4 | High Executor Darthalia
 accept Battle of Hillsbrad | Hillsbrad Foothills 62.3 20.4 | High Executor Darthalia
 do Battle of Hillsbrad | Hillsbrad Foothills 31.2 56.0
-turnin Battle of Hillsbrad | Hillsbrad Foothills 62.3 20.4 | High Executor Darthalia
 do Elixir of Suffering | Alterac Mountains 51.8 69.1
 turnin Elixir of Suffering | Hillsbrad Foothills 61.4 19.1 | Apothecary Lydon
 accept Elixir of Suffering | Hillsbrad Foothills 61.4 19.1 | Apothecary Lydon
-turnin Elixir of Suffering | Hillsbrad Foothills 61.6 19.1 | Umpi
 accept Elixir of Agony | Hillsbrad Foothills 61.4 19.1 | Apothecary Lydon
 do Elixir of Agony | Hillsbrad Foothills 63.5 62.5
+turnin Battle of Hillsbrad | Hillsbrad Foothills 62.3 20.4 | High Executor Darthalia
 turnin Elixir of Agony | Hillsbrad Foothills 61.4 19.1 | Apothecary Lydon
 accept Elixir of Agony | Hillsbrad Foothills 61.4 19.1 | Apothecary Lydon
 accept Elixir of Agony | Hillsbrad Foothills 61.4 19.1 | Apothecary Lydon
@@ -5206,12 +5050,10 @@ accept Battle of Hillsbrad | Hillsbrad Foothills 62.3 20.4 | High Executor Darth
 turnin Elixir of Agony | Hillsbrad Foothills 61.4 19.1 | Apothecary Lydon
 accept Elixir of Agony | Hillsbrad Foothills 61.4 19.1 | Apothecary Lydon
 accept Humbert's Sword | Hillsbrad Foothills 62.8 20.2 | Deathguard Humbert
-turnin Elixir of Agony | Hillsbrad Foothills 62.8 18.7 | Dusty Rug
 do Humbert's Sword | Hillsbrad Foothills 69.0 78.2
-turnin Humbert's Sword | Hillsbrad Foothills 62.8 20.2 | Deathguard Humbert
+turnin The Rescue | Hillsbrad Foothills 63.2 20.7 | Krusk
 accept Soothing Turtle Bisque | Hillsbrad Foothills 62.3 19.0 | Christoph Jeffcoat
 do Soothing Turtle Bisque | Alterac Mountains 72.5 68.6
-turnin Soothing Turtle Bisque | Hillsbrad Foothills 62.3 19.0 | Christoph Jeffcoat
 accept Helcular's Revenge | Hillsbrad Foothills 63.9 19.7 | Novice Thaivand
 accept Infiltration | Hillsbrad Foothills 63.2 20.7 | Krusk
 do Helcular's Revenge | Hillsbrad Foothills 46.4 30.6
@@ -5220,10 +5062,19 @@ accept Helcular's Revenge | Hillsbrad Foothills 63.9 19.7 | Novice Thaivand
 do Helcular's Revenge | Hillsbrad Foothills 43.9 28.1
 turnin Helcular's Revenge | Hillsbrad Foothills 52.8 53.4 | Helcular's Grave
 do Infiltration | Alterac Mountains 57.7 67.6
+turnin Elixir of Agony | Hillsbrad Foothills 62.8 18.7 | Dusty Rug
+turnin Elixir of Suffering | Hillsbrad Foothills 61.6 19.1 | Umpi
+turnin Time To Strike | Hillsbrad Foothills 62.3 20.4 | High Executor Darthalia
+turnin WANTED: Syndicate Personnel | Hillsbrad Foothills 62.3 20.4 | High Executor Darthalia
+turnin Hinott's Assistance | Hillsbrad Foothills 61.6 19.2 | Serge Hinott
+turnin Souvenirs of Death | Hillsbrad Foothills 62.1 19.7 | Deathguard Samsa
+turnin Dangerous! | Hillsbrad Foothills 62.3 20.4 | High Executor Darthalia
+turnin Humbert's Sword | Hillsbrad Foothills 62.8 20.2 | Deathguard Humbert
 turnin Infiltration | Hillsbrad Foothills 63.2 20.7 | Krusk
 accept Gol'dir | Hillsbrad Foothills 63.2 20.7 | Krusk
 do Gol'dir | Alterac Mountains 63.1 43.4
 accept Stone Tokens | Hillsbrad Foothills 61.5 20.9 | Keeper Bel'varil
+turnin Soothing Turtle Bisque | Hillsbrad Foothills 62.3 19.0 | Christoph Jeffcoat
 accept The Hammer May Fall | Hillsbrad Foothills 61.9 19.6 | Tallow
 accept Prison Break In | Hillsbrad Foothills 61.6 20.8 | Magus Wordeen Voidglare
 accept Regthar Deathgate | Hillsbrad Foothills 63.2 20.7 | Krusk
@@ -5287,30 +5138,30 @@ do Witherbark Cages | The Hinterlands 23.3 58.8
 turnin Rhapsody Shindigger | The Hinterlands 26.9 48.6 | Rhapsody Shindigger
 accept Rhapsody's Kalimdor Kocktail | The Hinterlands 26.9 48.6 | Rhapsody Shindigger
 do Skulk Rock Clean-up | The Hinterlands 49.5 48.6
+accept Highpeak the Elder | The Hinterlands 50.0 48.0 | Elder Highpeak
 do Troll Necklace Bounty | The Hinterlands 47.9 63.3
 do Food for Baby | The Hinterlands 68.6 52.8
-turnin Skulk Rock Clean-up | The Hinterlands 14.8 44.6 | Fraggar Thundermantle
 turnin Troll Necklace Bounty | The Hinterlands 14.8 44.6 | Fraggar Thundermantle
 turnin Food for Baby | The Hinterlands 14.2 43.6 | Agnar Beastamer
 accept Troll Necklace Bounty | The Hinterlands 14.8 44.6 | Fraggar Thundermantle
 accept Becoming a Parent | The Hinterlands 14.2 43.6 | Agnar Beastamer
-turnin Becoming a Parent | The Hinterlands 14.2 43.6 | Agnar Beastamer
 turnin Witherbark Cages | The Hinterlands 9.8 44.5 | Gryphon Master Talonaxe
 accept The Altar of Zul | The Hinterlands 9.8 44.5 | Gryphon Master Talonaxe
 turnin The Altar of Zul | The Hinterlands 9.8 44.5 | Gryphon Master Talonaxe
 accept Thadius Grimshade | The Hinterlands 9.8 44.5 | Gryphon Master Talonaxe
+accept Saving Sharpbeak | The Hinterlands 9.8 44.5 | Gryphon Master Talonaxe
 do Troll Necklace Bounty | The Hinterlands 47.9 63.3
+turnin Becoming a Parent | The Hinterlands 14.2 43.6 | Agnar Beastamer
+turnin Skulk Rock Clean-up | The Hinterlands 14.8 44.6 | Fraggar Thundermantle
 turnin Troll Necklace Bounty | The Hinterlands 14.8 44.6 | Fraggar Thundermantle
 do Rhapsody's Kalimdor Kocktail | Feralas 43.1 23.9
 turnin Rhapsody's Kalimdor Kocktail | The Hinterlands 26.9 48.6 | Rhapsody Shindigger
 accept Rhapsody's Tale | The Hinterlands 26.9 48.6 | Rhapsody Shindigger
 accept Rescue OOX-09/HL! | The Hinterlands 49.4 37.7 | Homing Robot OOX-09/HL
-accept Saving Sharpbeak | The Hinterlands 9.8 44.5 | Gryphon Master Talonaxe
 accept Jammal'an the Prophet | The Hinterlands 33.8 75.2 | Atal'ai Exile
 turnin Jammal'an the Prophet | The Hinterlands 33.8 75.2 | Atal'ai Exile
 do Saving Sharpbeak | The Hinterlands 53.4 67.1
 turnin Saving Sharpbeak | The Hinterlands 9.8 44.5 | Gryphon Master Talonaxe
-accept Highpeak the Elder | The Hinterlands 50.0 48.0 | Elder Highpeak
 turnin Highpeak the Elder | The Hinterlands 50.0 48.0 | Elder Highpeak
 # Turned in outside The Hinterlands: on your way out of the zone.
 turnin Rhapsody's Tale | Stormwind City 69.4 40.4 | Brohann Caskbelly
@@ -5330,7 +5181,6 @@ accept Vilebranch Hooligans | The Hinterlands 77.2 80.1 | Smith Slagtree
 accept Lard Lost His Lunch | The Hinterlands 78.1 81.4 | Lard
 accept Snapjaws, Mon! | The Hinterlands 80.3 81.5 | Katoom the Angler
 do Snapjaws, Mon! | The Hinterlands 77.4 86.5
-turnin Lard Lost His Lunch | The Hinterlands 78.1 81.4 | Lard
 turnin Snapjaws, Mon! | The Hinterlands 80.3 81.5 | Katoom the Angler
 accept Gammerita, Mon! | The Hinterlands 80.3 81.5 | Katoom the Angler
 do Gammerita, Mon! | The Hinterlands 80.4 58.2
@@ -5343,21 +5193,17 @@ accept Rin'ji is Trapped! | The Hinterlands 30.7 46.9 | Rin'ji
 accept A Sticky Situation | The Hinterlands 26.7 48.6 | Gilveradin Sunchaser
 accept Venom Bottles | The Hinterlands 23.5 58.8 | Venom Bottle
 accept Return to Fel'Zerul | The Hinterlands 33.8 75.2 | Atal'ai Exile
+accept Jammal'an the Prophet | The Hinterlands 33.8 75.2 | Atal'ai Exile
 do Stalking the Stalkers | The Hinterlands 44.0 61.8
 do Cannibalistic Cousins | The Hinterlands 50.6 65.9
 do A Sticky Situation | The Hinterlands 60.0 42.5
 turnin Rin'ji is Trapped! | The Hinterlands 86.3 59.0 | Rin'ji's Secret
 accept Rin'ji's Secret | The Hinterlands 86.3 59.0 | Rin'ji's Secret
-turnin Avenging the Fallen | The Hinterlands 79.2 79.5 | Huntsman Markhor
-turnin Hunt the Savages | The Hinterlands 79.2 79.5 | Huntsman Markhor
 turnin Message to the Wildhammer | The Hinterlands 79.4 79.1 | Otho Moji'ko
-turnin Stalking the Stalkers | The Hinterlands 79.2 79.5 | Huntsman Markhor
-turnin Cannibalistic Cousins | The Hinterlands 78.8 78.2 | Mystic Yayo'jin
 accept Another Message to the Wildhammer | The Hinterlands 79.4 79.1 | Otho Moji'ko
 accept Separation Anxiety | The Hinterlands 79.2 79.5 | Huntsman Markhor
 accept Job Opening: Guard Captain of Revantusk Village | The Hinterlands 79.1 79.0 | Call to Arms!
 accept Wanted: Vile Priestess Hexx and Her Minions | The Hinterlands 79.1 79.0 | Call to Arms!
-turnin Vilebranch Hooligans | The Hinterlands 77.2 80.1 | Smith Slagtree
 accept Dark Vessels | The Hinterlands 78.2 81.2 | Primal Torntusk
 accept Kidnapped Elder Torntusk! | The Hinterlands 78.2 81.2 | Primal Torntusk
 turnin Gammerita, Mon! | The Hinterlands 80.3 81.5 | Katoom the Angler
@@ -5370,7 +5216,8 @@ do Recover the Key! | The Hinterlands 57.3 86.6
 turnin Recover the Key! | The Hinterlands 59.7 77.8 | Elder Torntusk
 accept Return to Primal Torntusk | The Hinterlands 59.7 77.8 | Elder Torntusk
 do Separation Anxiety | The Hinterlands 58.6 64.8
-turnin Separation Anxiety | The Hinterlands 79.2 79.5 | Huntsman Markhor
+turnin Vilebranch Hooligans | The Hinterlands 77.2 80.1 | Smith Slagtree
+turnin Lard Lost His Lunch | The Hinterlands 78.1 81.4 | Lard
 turnin Dark Vessels | The Hinterlands 78.2 81.2 | Primal Torntusk
 turnin Job Opening: Guard Captain of Revantusk Village | The Hinterlands 78.2 81.2 | Primal Torntusk
 turnin Wanted: Vile Priestess Hexx and Her Minions | The Hinterlands 78.2 81.2 | Primal Torntusk
@@ -5378,10 +5225,14 @@ turnin Return to Primal Torntusk | The Hinterlands 78.2 81.2 | Primal Torntusk
 turnin A Sticky Situation | The Hinterlands 26.7 48.6 | Gilveradin Sunchaser
 accept Ripple Delivery | The Hinterlands 26.7 48.6 | Gilveradin Sunchaser
 do Another Message to the Wildhammer | Hillsbrad Foothills 78.7 34.9
+turnin Separation Anxiety | The Hinterlands 79.2 79.5 | Huntsman Markhor
+turnin Avenging the Fallen | The Hinterlands 79.2 79.5 | Huntsman Markhor
+turnin Hunt the Savages | The Hinterlands 79.2 79.5 | Huntsman Markhor
+turnin Stalking the Stalkers | The Hinterlands 79.2 79.5 | Huntsman Markhor
+turnin Cannibalistic Cousins | The Hinterlands 78.8 78.2 | Mystic Yayo'jin
 turnin Another Message to the Wildhammer | The Hinterlands 79.4 79.1 | Otho Moji'ko
 accept The Final Message to the Wildhammer | The Hinterlands 79.4 79.1 | Otho Moji'ko
 turnin The Final Message to the Wildhammer | The Hinterlands 79.4 79.1 | Otho Moji'ko
-accept Jammal'an the Prophet | The Hinterlands 33.8 75.2 | Atal'ai Exile
 turnin Jammal'an the Prophet | The Hinterlands 33.8 75.2 | Atal'ai Exile
 accept Highpeak the Elder | The Hinterlands 50.0 48.0 | Elder Highpeak
 turnin Highpeak the Elder | The Hinterlands 50.0 48.0 | Elder Highpeak
@@ -5397,10 +5248,10 @@ turnin Ripple Delivery | Orgrimmar 59.5 36.6 | Dran Droffers
 # '?' = about here: the arrow follows the game's quest marker for that step.
 # Quest data: derived from QuestieDB (GPL v3). Our own ordering.
 accept Winter's Presents | Dun Morogh 53.2 35.6 | Wonderform Operator
+accept Investigate the Scourge of Ironforge | Dun Morogh 53.0 35.0 | Lieutenant Nevell
 accept Guarded Thunderbrew Barrel | Dun Morogh 47.7 52.7 | Guarded Thunder Ale Barrel
 turnin Guarded Thunderbrew Barrel | Dun Morogh 47.7 52.7 | Guarded Thunder Ale Barrel
 accept Distracting Jarven | Dun Morogh 47.6 52.7 | Jarven Thunderbrew
-turnin Distracting Jarven | Dun Morogh 47.6 52.7 | Jarven Thunderbrew
 accept Beginnings | Dun Morogh 28.6 66.1 | Alamar Grimm
 accept Dwarven Outfitters | Dun Morogh 29.9 71.2 | Sten Stoutarm
 accept Supplies to Tannok | Dun Morogh 33.8 72.2 | Hands Springsprocket
@@ -5414,22 +5265,15 @@ accept The Stolen Journal | Dun Morogh 25.1 75.7 | Grelin Whitebeard
 do The Stolen Journal | Dun Morogh 30.5 80.2
 turnin The Stolen Journal | Dun Morogh 25.1 75.7 | Grelin Whitebeard
 accept Senir's Observations | Dun Morogh 25.1 75.7 | Grelin Whitebeard
-turnin The Boar Hunter | Dun Morogh 22.6 71.4 | Talin Keeneye
-turnin Beginnings | Dun Morogh 28.6 66.1 | Alamar Grimm
 turnin Senir's Observations | Dun Morogh 33.5 71.8 | Mountaineer Thalos
 accept Senir's Observations | Dun Morogh 33.5 71.8 | Mountaineer Thalos
-turnin Supplies to Tannok | Dun Morogh 47.2 52.2 | Tannok Frosthammer
 accept Tools for Steelgrill | Dun Morogh 46.0 51.7 | Tharek Blackstone
-turnin Tools for Steelgrill | Dun Morogh 50.4 49.1 | Beldin Steelgrill
 accept Stocking Jetsteam | Dun Morogh 49.4 48.4 | Pilot Bellowfiz
-turnin Senir's Observations | Dun Morogh 46.7 53.8 | Senir Whitebeard
 accept Bitter Rivals | Dun Morogh 30.2 45.5 | Marleth Barleybrew
 accept A Refugee's Quandary | Dun Morogh 28.6 67.6 | Felix Whindlebolt
 do A Refugee's Quandary | Dun Morogh 20.9 76.1
-turnin A Refugee's Quandary | Dun Morogh 28.6 67.6 | Felix Whindlebolt
 turnin Bitter Rivals | Dun Morogh 47.7 52.7 | Unguarded Thunder Ale Barrel
 accept Return to Marleth | Dun Morogh 47.7 52.7 | Unguarded Thunder Ale Barrel
-turnin Return to Marleth | Dun Morogh 30.2 45.5 | Marleth Barleybrew
 accept CLUCK! | Dun Morogh 67.1 3.8 | Chicken
 turnin CLUCK! | Dun Morogh 67.1 3.8 | Chicken
 do Dwarven Outfitters | Elwynn Forest 45.9 40.3
@@ -5449,21 +5293,13 @@ accept Coldridge Valley Mail Delivery | Dun Morogh 29.9 71.2 | Sten Stoutarm
 do A New Threat | Dun Morogh 26.2 71.9
 turnin A New Threat | Dun Morogh 29.7 71.2 | Balir Frosthammer
 accept Scalding Mornbrew Delivery | Dun Morogh 25.0 76.0 | Nori Pridedrift
+turnin The Boar Hunter | Dun Morogh 22.6 71.4 | Talin Keeneye
 turnin Coldridge Valley Mail Delivery | Dun Morogh 22.6 71.4 | Talin Keeneye
 accept Coldridge Valley Mail Delivery | Dun Morogh 22.6 71.4 | Talin Keeneye
-turnin Coldridge Valley Mail Delivery | Dun Morogh 25.1 75.7 | Grelin Whitebeard
-turnin Consecrated Rune | Dun Morogh 28.8 68.3 | Bromos Grummner
-turnin Encrypted Memorandum | Dun Morogh 28.4 67.5 | Solm Hargrin
-turnin Encrypted Rune | Dun Morogh 28.4 67.5 | Solm Hargrin
-turnin Etched Rune | Dun Morogh 29.2 67.4 | Thorgas Grimson
-turnin Simple Memorandum | Dun Morogh 28.8 67.2 | Thran Khorman
-turnin Simple Rune | Dun Morogh 28.8 67.2 | Thran Khorman
-turnin Glyphic Memorandum | Dun Morogh 28.7 66.4 | Marryk Nurribit
-turnin Hallowed Rune | Dun Morogh 28.6 66.4 | Branstock Khalder
-turnin Tainted Memorandum | Dun Morogh 28.6 66.1 | Alamar Grimm
 turnin Scalding Mornbrew Delivery | Dun Morogh 28.8 66.4 | Durnan Furcutter
 accept In Favor of the Light | Dun Morogh 28.6 66.4 | Branstock Khalder
 accept Bring Back the Mug | Dun Morogh 28.8 66.4 | Durnan Furcutter
+turnin Coldridge Valley Mail Delivery | Dun Morogh 25.1 75.7 | Grelin Whitebeard
 turnin Bring Back the Mug | Dun Morogh 25.0 76.0 | Nori Pridedrift
 accept The Perfect Stout | Dun Morogh 30.2 45.7 | Rejold Barleybrew
 do The Perfect Stout | Dun Morogh 40.3 42.9
@@ -5477,17 +5313,15 @@ accept Beer Basted Boar Ribs | Dun Morogh 46.8 52.4 | Ragnar Thunderbrew
 do Garments of the Light | Dun Morogh 45.8 54.6
 do Ammo for Rumbleshot | Dun Morogh 44.1 57.0
 do The Grizzled Den | Dun Morogh 39.2 49.3
-turnin Garments of the Light | Dun Morogh 47.3 52.2 | Maxan Anvol
-turnin The Grizzled Den | Dun Morogh 49.6 48.6 | Pilot Stonegear
+turnin Senir's Observations | Dun Morogh 46.7 53.8 | Senir Whitebeard
 accept Operation Recombobulation | Dun Morogh 45.8 49.4 | Razzle Sprysprocket
 accept Frostmane Hold | Dun Morogh 46.7 53.8 | Senir Whitebeard
-accept Investigate the Scourge of Ironforge | Dun Morogh 53.0 35.0 | Lieutenant Nevell
 do Operation Recombobulation | Dun Morogh 27.6 36.4
 do Frostmane Hold | Dun Morogh 26.0 51.5
-turnin The Perfect Stout | Dun Morogh 30.2 45.7 | Rejold Barleybrew
 turnin Evershine | Dun Morogh 30.2 45.7 | Rejold Barleybrew
 accept A Favor for Evershine | Dun Morogh 30.2 45.7 | Rejold Barleybrew
 do A Favor for Evershine | Dun Morogh 30.6 35.1
+turnin The Perfect Stout | Dun Morogh 30.2 45.7 | Rejold Barleybrew
 turnin A Favor for Evershine | Dun Morogh 30.2 45.7 | Rejold Barleybrew
 accept Return to Bellowfiz | Dun Morogh 30.2 45.7 | Rejold Barleybrew
 accept Tundra MacGrann's Stolen Stash | Dun Morogh 34.6 51.6 | Tundra MacGrann
@@ -5496,11 +5330,9 @@ turnin Tundra MacGrann's Stolen Stash | Dun Morogh 34.6 51.6 | Tundra MacGrann
 do Beer Basted Boar Ribs | Dun Morogh 26.6 69.7
 turnin Ammo for Rumbleshot | Dun Morogh 40.7 65.1 | Hegnar Rumbleshot
 turnin Frostmane Hold | Dun Morogh 46.7 53.8 | Senir Whitebeard
-turnin Beer Basted Boar Ribs | Dun Morogh 46.8 52.4 | Ragnar Thunderbrew
 accept The Reports | Dun Morogh 46.7 53.8 | Senir Whitebeard
-turnin Return to Bellowfiz | Dun Morogh 49.4 48.4 | Pilot Bellowfiz
 accept Rejold's New Brew | Dun Morogh 49.4 48.4 | Pilot Bellowfiz
-turnin Operation Recombobulation | Dun Morogh 45.8 49.4 | Razzle Sprysprocket
+turnin Return to Marleth | Dun Morogh 30.2 45.5 | Marleth Barleybrew
 turnin Rejold's New Brew | Dun Morogh 30.2 45.7 | Rejold Barleybrew
 accept Shimmer Stout | Dun Morogh 30.2 45.7 | Rejold Barleybrew
 accept Protecting the Herd | Dun Morogh 63.1 49.8 | Rudra Amberstill
@@ -5511,7 +5343,6 @@ do Those Blasted Troggs! | Dun Morogh 70.8 54.0
 do The Public Servant | Dun Morogh 70.6 55.3
 turnin Those Blasted Troggs! | Dun Morogh 69.1 56.3 | Foreman Stonebrow
 turnin The Public Servant | Dun Morogh 68.7 56.0 | Senator Mehr Stonehallow
-turnin Protecting the Herd | Dun Morogh 63.1 49.8 | Rudra Amberstill
 accept The Lost Pilot | Dun Morogh 83.9 39.2 | Pilot Hammerfoot
 turnin The Lost Pilot | Dun Morogh 79.7 36.2 | A Dwarven Corpse
 accept A Pilot's Revenge | Dun Morogh 79.7 36.2 | A Dwarven Corpse
@@ -5520,7 +5351,6 @@ turnin A Pilot's Revenge | Dun Morogh 83.9 39.2 | Pilot Hammerfoot
 turnin Shimmer Stout | Dun Morogh 86.3 48.8 | Mountaineer Barleybrew
 accept Stout to Kadrell | Dun Morogh 86.3 48.8 | Mountaineer Barleybrew
 do Investigate the Scourge of Ironforge | Elwynn Forest 34.0 55.6
-turnin Investigate the Scourge of Ironforge | Dun Morogh 53.0 35.0 | Lieutenant Nevell
 accept Desperate Prayer | Dun Morogh 47.3 52.2 | Maxan Anvol
 accept Muren Stormpike | Dun Morogh 47.4 52.6 | Granis Swiftaxe
 accept Returning Home | Dun Morogh 47.3 52.2 | Maxan Anvol
@@ -5533,9 +5363,19 @@ turnin Taming the Beast | Dun Morogh 45.8 53.0 | Grif Wildheart
 accept Taming the Beast | Dun Morogh 45.8 53.0 | Grif Wildheart
 turnin Taming the Beast | Dun Morogh 45.8 53.0 | Grif Wildheart
 accept Training the Beast | Dun Morogh 45.8 53.0 | Grif Wildheart
+turnin Tainted Memorandum | Dun Morogh 28.6 66.1 | Alamar Grimm
+turnin Hallowed Rune | Dun Morogh 28.6 66.4 | Branstock Khalder
+turnin Glyphic Memorandum | Dun Morogh 28.7 66.4 | Marryk Nurribit
+turnin Simple Rune | Dun Morogh 28.8 67.2 | Thran Khorman
+turnin Simple Memorandum | Dun Morogh 28.8 67.2 | Thran Khorman
+turnin Etched Rune | Dun Morogh 29.2 67.4 | Thorgas Grimson
+turnin Encrypted Rune | Dun Morogh 28.4 67.5 | Solm Hargrin
+turnin Encrypted Memorandum | Dun Morogh 28.4 67.5 | Solm Hargrin
+turnin Consecrated Rune | Dun Morogh 28.8 68.3 | Bromos Grummner
+turnin A Refugee's Quandary | Dun Morogh 28.6 67.6 | Felix Whindlebolt
+turnin Beginnings | Dun Morogh 28.6 66.1 | Alamar Grimm
 accept The Hunter's Path | Dun Morogh 29.2 67.4 | Thorgas Grimson
 accept Onin's Report | Dun Morogh 25.2 44.4 | Onin MacHammar
-turnin The Hunter's Path | Dun Morogh 45.8 53.0 | Grif Wildheart
 accept Tome of Divinity | Dun Morogh 47.6 52.1 | Azar Stronghammer
 accept The Tome of Divinity | Dun Morogh 78.3 58.1 | Narm Faulk
 do The Tome of Divinity | Dun Morogh 77.0 60.9
@@ -5544,27 +5384,38 @@ accept Search for Incendicite | Dun Morogh 49.6 48.6 | Pilot Stonegear
 accept The Test of Righteousness | Dun Morogh 52.5 36.9 | Jordan Stilwell
 turnin The Test of Righteousness | Dun Morogh 52.5 36.9 | Jordan Stilwell
 accept The Test of Righteousness | Dun Morogh 52.5 36.9 | Jordan Stilwell
-turnin The Test of Righteousness | Dun Morogh 52.5 36.9 | Jordan Stilwell
 do Search for Incendicite | Wetlands 50.0 58.8
-turnin Search for Incendicite | Dun Morogh 49.6 48.6 | Pilot Stonegear
+turnin Operation Recombobulation | Dun Morogh 45.8 49.4 | Razzle Sprysprocket
 accept Gnogaine | Dun Morogh 45.9 49.4 | Ozzie Togglevolt
 turnin Gnogaine | Dun Morogh 45.9 49.4 | Ozzie Togglevolt
 accept The Only Cure is More Green Glow | Dun Morogh 45.9 49.4 | Ozzie Togglevolt
 turnin The Only Cure is More Green Glow | Dun Morogh 45.9 49.4 | Ozzie Togglevolt
+turnin Garments of the Light | Dun Morogh 47.3 52.2 | Maxan Anvol
+turnin Distracting Jarven | Dun Morogh 47.6 52.7 | Jarven Thunderbrew
+turnin Supplies to Tannok | Dun Morogh 47.2 52.2 | Tannok Frosthammer
+turnin Beer Basted Boar Ribs | Dun Morogh 46.8 52.4 | Ragnar Thunderbrew
+turnin The Hunter's Path | Dun Morogh 45.8 53.0 | Grif Wildheart
 accept Hurley Blackbreath | Dun Morogh 46.8 52.4 | Ragnar Thunderbrew
 turnin Hurley Blackbreath | Dun Morogh 46.8 52.4 | Ragnar Thunderbrew
 accept Goldwell the Elder | Dun Morogh 46.7 51.6 | Elder Goldwell
 turnin Goldwell the Elder | Dun Morogh 46.7 51.6 | Elder Goldwell
 accept Honoring a Hero | Dun Morogh 52.6 36.0 | Wagner Hammerstrike
-turnin Honoring a Hero | Dun Morogh 52.6 36.0 | Wagner Hammerstrike
+turnin Search for Incendicite | Dun Morogh 49.6 48.6 | Pilot Stonegear
+turnin Return to Bellowfiz | Dun Morogh 49.4 48.4 | Pilot Bellowfiz
+turnin Tools for Steelgrill | Dun Morogh 50.4 49.1 | Beldin Steelgrill
+turnin The Grizzled Den | Dun Morogh 49.6 48.6 | Pilot Stonegear
 accept Icy Blue Mechanostrider Replacement | Dun Morogh 49.1 48.0 | Milli Featherwhistle
 accept White Mechanostrider Replacement | Dun Morogh 49.1 48.0 | Milli Featherwhistle
 turnin Icy Blue Mechanostrider Replacement | Dun Morogh 49.1 48.0 | Milli Featherwhistle
 turnin White Mechanostrider Replacement | Dun Morogh 49.1 48.0 | Milli Featherwhistle
+turnin Protecting the Herd | Dun Morogh 63.1 49.8 | Rudra Amberstill
 accept Black Ram Exchange | Dun Morogh 63.5 50.6 | Veron Amberstill
 accept Frost Ram Exchange | Dun Morogh 63.5 50.6 | Veron Amberstill
 turnin Black Ram Exchange | Dun Morogh 63.5 50.6 | Veron Amberstill
 turnin Frost Ram Exchange | Dun Morogh 63.5 50.6 | Veron Amberstill
+turnin Honoring a Hero | Dun Morogh 52.6 36.0 | Wagner Hammerstrike
+turnin Investigate the Scourge of Ironforge | Dun Morogh 53.0 35.0 | Lieutenant Nevell
+turnin The Test of Righteousness | Dun Morogh 52.5 36.9 | Jordan Stilwell
 accept New Year Celebrations! | Dun Morogh 53.2 35.6 | Wonderform Operator
 # Turned in outside Dun Morogh: on your way out of the zone.
 turnin Winter's Presents | Ironforge 33.2 65.4 | Greatfather Winter
@@ -5614,15 +5465,8 @@ accept Prayer to Elune | Searing Gorge 29.6 26.3 | Zamael Lunthistle
 do Prayer to Elune | Searing Gorge 19.1 35.8
 turnin Divine Retribution | Searing Gorge 39.1 39.0 | Kalaran Windblade
 accept The Flawless Flame | Searing Gorge 39.1 39.0 | Kalaran Windblade
-turnin Incendosaurs? Whateverosaur is More Like It | Searing Gorge 38.6 27.8 | Hansel Heavyhands
-turnin What the Flux? | Searing Gorge 38.8 28.5 | Master Smith Burninate
-turnin JOB OPPORTUNITY: Culling the Competition | Searing Gorge 39.0 27.5 | Taskmaster Scrange
-turnin Curse These Fat Fingers | Searing Gorge 38.6 27.8 | Hansel Heavyhands
-turnin STOLEN: Smithing Tuyere and Lookout's Spyglass | Searing Gorge 39.0 27.5 | Taskmaster Scrange
-turnin Fiery Menace! | Searing Gorge 38.6 27.8 | Hansel Heavyhands
 accept Release Them | Searing Gorge 41.1 25.6 | Dying Archaeologist
 do Release Them | Searing Gorge 29.1 25.9
-turnin WANTED: Overseer Maltorius | Searing Gorge 37.7 26.6 | Lookout Captain Lolo Longstriker
 turnin Release Them | Searing Gorge 41.2 25.4 | Altar of Suntara
 accept Rise, Obsidion! | Searing Gorge 41.1 25.6 | Dying Archaeologist
 do Rise, Obsidion! | Searing Gorge 41.8 24.3
@@ -5658,14 +5502,21 @@ do Elemental Leatherworking | Feralas 45.4 68.0
 turnin Elemental Leatherworking | Searing Gorge 63.6 76.0 | Sarah Tanner
 accept Ironband the Elder | Searing Gorge 21.5 79.0 | Elder Ironband
 turnin Ironband the Elder | Searing Gorge 21.5 79.0 | Elder Ironband
+turnin What the Flux? | Searing Gorge 38.8 28.5 | Master Smith Burninate
 accept Gaining Acceptance | Searing Gorge 38.8 28.5 | Master Smith Burninate
 accept Restoring Fiery Flux Supplies via Heavy Leather | Searing Gorge 38.8 28.5 | Master Smith Burninate
 accept Restoring Fiery Flux Supplies via Iron | Searing Gorge 38.8 28.5 | Master Smith Burninate
 accept Restoring Fiery Flux Supplies via Kingsblood | Searing Gorge 38.8 28.5 | Master Smith Burninate
-turnin Gaining Acceptance | Searing Gorge 38.8 28.5 | Master Smith Burninate
 do Restoring Fiery Flux Supplies via Iron | Searing Gorge 51.2 29.2
 do Restoring Fiery Flux Supplies via Heavy Leather | Searing Gorge 49.9 39.0
 do Restoring Fiery Flux Supplies via Kingsblood | Searing Gorge 49.9 39.0
+turnin Gaining Acceptance | Searing Gorge 38.8 28.5 | Master Smith Burninate
+turnin Fiery Menace! | Searing Gorge 38.6 27.8 | Hansel Heavyhands
+turnin STOLEN: Smithing Tuyere and Lookout's Spyglass | Searing Gorge 39.0 27.5 | Taskmaster Scrange
+turnin Curse These Fat Fingers | Searing Gorge 38.6 27.8 | Hansel Heavyhands
+turnin WANTED: Overseer Maltorius | Searing Gorge 37.7 26.6 | Lookout Captain Lolo Longstriker
+turnin JOB OPPORTUNITY: Culling the Competition | Searing Gorge 39.0 27.5 | Taskmaster Scrange
+turnin Incendosaurs? Whateverosaur is More Like It | Searing Gorge 38.6 27.8 | Hansel Heavyhands
 turnin Restoring Fiery Flux Supplies via Iron | Searing Gorge 38.8 28.5 | Master Smith Burninate
 turnin Restoring Fiery Flux Supplies via Heavy Leather | Searing Gorge 38.8 28.5 | Master Smith Burninate
 turnin Restoring Fiery Flux Supplies via Kingsblood | Searing Gorge 38.8 28.5 | Master Smith Burninate
@@ -5699,13 +5550,6 @@ accept Shadoweaver | Searing Gorge 41.0 75.0 | Nilith Lokrav
 accept Caught! | Searing Gorge 65.6 62.2 | Wooden Outhouse
 do Caught! | Searing Gorge 69.4 32.7
 do Shadoweaver | Searing Gorge 59.6 25.3
-turnin Incendosaurs? Whateverosaur is More Like It | Searing Gorge 38.6 27.8 | Hansel Heavyhands
-turnin What the Flux? | Searing Gorge 38.8 28.5 | Master Smith Burninate
-turnin JOB OPPORTUNITY: Culling the Competition | Searing Gorge 39.0 27.5 | Taskmaster Scrange
-turnin Curse These Fat Fingers | Searing Gorge 38.6 27.8 | Hansel Heavyhands
-turnin STOLEN: Smithing Tuyere and Lookout's Spyglass | Searing Gorge 39.0 27.5 | Taskmaster Scrange
-turnin Fiery Menace! | Searing Gorge 38.6 27.8 | Hansel Heavyhands
-turnin WANTED: Overseer Maltorius | Searing Gorge 37.7 26.6 | Lookout Captain Lolo Longstriker
 turnin Divine Retribution | Searing Gorge 39.1 39.0 | Kalaran Windblade
 accept The Flawless Flame | Searing Gorge 39.1 39.0 | Kalaran Windblade
 do The Flawless Flame | Searing Gorge 27.8 64.4
@@ -5735,14 +5579,21 @@ do Ledger from Tanaris | Searing Gorge 65.5 62.2
 turnin Set Them Ablaze! | Searing Gorge 39.2 39.0 | Squire Maltrake
 accept Trinkets... | Searing Gorge 38.8 39.0 | Hoard of the Black Dragonflight
 turnin Trinkets... | Searing Gorge 38.8 39.0 | Hoard of the Black Dragonflight
+turnin What the Flux? | Searing Gorge 38.8 28.5 | Master Smith Burninate
 accept Gaining Acceptance | Searing Gorge 38.8 28.5 | Master Smith Burninate
 accept Restoring Fiery Flux Supplies via Heavy Leather | Searing Gorge 38.8 28.5 | Master Smith Burninate
 accept Restoring Fiery Flux Supplies via Iron | Searing Gorge 38.8 28.5 | Master Smith Burninate
 accept Restoring Fiery Flux Supplies via Kingsblood | Searing Gorge 38.8 28.5 | Master Smith Burninate
-turnin Gaining Acceptance | Searing Gorge 38.8 28.5 | Master Smith Burninate
 do Restoring Fiery Flux Supplies via Iron | Searing Gorge 51.2 29.2
 do Restoring Fiery Flux Supplies via Heavy Leather | Searing Gorge 49.9 39.0
 do Restoring Fiery Flux Supplies via Kingsblood | Searing Gorge 49.9 39.0
+turnin Gaining Acceptance | Searing Gorge 38.8 28.5 | Master Smith Burninate
+turnin Incendosaurs? Whateverosaur is More Like It | Searing Gorge 38.6 27.8 | Hansel Heavyhands
+turnin JOB OPPORTUNITY: Culling the Competition | Searing Gorge 39.0 27.5 | Taskmaster Scrange
+turnin Curse These Fat Fingers | Searing Gorge 38.6 27.8 | Hansel Heavyhands
+turnin WANTED: Overseer Maltorius | Searing Gorge 37.7 26.6 | Lookout Captain Lolo Longstriker
+turnin STOLEN: Smithing Tuyere and Lookout's Spyglass | Searing Gorge 39.0 27.5 | Taskmaster Scrange
+turnin Fiery Menace! | Searing Gorge 38.6 27.8 | Hansel Heavyhands
 turnin Restoring Fiery Flux Supplies via Iron | Searing Gorge 38.8 28.5 | Master Smith Burninate
 turnin Restoring Fiery Flux Supplies via Heavy Leather | Searing Gorge 38.8 28.5 | Master Smith Burninate
 turnin Restoring Fiery Flux Supplies via Kingsblood | Searing Gorge 38.8 28.5 | Master Smith Burninate
@@ -5765,11 +5616,9 @@ accept Libram of Rumination | Burning Steppes 65.0 23.6 | Mathredis Firestar
 accept Libram of Tenacity | Burning Steppes 65.0 23.6 | Mathredis Firestar
 accept Libram of Voracity | Burning Steppes 65.0 23.6 | Mathredis Firestar
 accept The Heart of the Mountain | Burning Steppes 65.2 23.9 | Maxwort Uberglint
-turnin Tablet of the Seven | Burning Steppes 65.2 23.9 | Maxwort Uberglint
 turnin Broodling Essence | Burning Steppes 65.2 24.0 | Tinkee Steamboil
-turnin The Heart of the Mountain | Burning Steppes 65.2 23.9 | Maxwort Uberglint
 accept Felnok Steelspring | Burning Steppes 65.2 24.0 | Tinkee Steamboil
-turnin Ribbly Screwspigot | Burning Steppes 66.1 22.0 | Yuka Screwspigot
+accept Dawnstrider the Elder | Burning Steppes 64.5 24.0 | Elder Dawnstrider
 do Libram of Resilience | Burning Steppes 74.6 47.2
 do Libram of Rumination | Burning Steppes 74.6 47.2
 do Libram of Tenacity | Burning Steppes 74.6 47.2
@@ -5782,38 +5631,26 @@ turnin The True Masters | Burning Steppes 84.7 69.0 | Marshal Maxwell
 accept Overmaster Pyron | Burning Steppes 85.4 70.1 | Jalinda Sprig
 accept Marshal Windsor | Burning Steppes 84.7 69.0 | Marshal Maxwell
 turnin Overmaster Pyron | Burning Steppes 85.4 70.1 | Jalinda Sprig
-turnin Marshal Windsor | Burning Steppes 84.7 69.0 ?
 accept Incendius! | Burning Steppes 85.4 70.1 | Jalinda Sprig
-turnin Incendius! | Burning Steppes 85.4 70.1 | Jalinda Sprig
-turnin The Good Stuff | Burning Steppes 84.6 68.7 | Oralius
 do Extinguish the Firegut | Burning Steppes 80.2 42.1
 do Dragonkin Menace | Burning Steppes 86.9 30.6
 accept A Taste of Flame | Burning Steppes 95.1 31.6 | Cyrus Therepentous
-turnin Libram of Resilience | Burning Steppes 65.0 23.6 | Mathredis Firestar
-turnin Libram of Rumination | Burning Steppes 65.0 23.6 | Mathredis Firestar
-turnin Libram of Tenacity | Burning Steppes 65.0 23.6 | Mathredis Firestar
 do FIFTY! YEP! | Burning Steppes 49.8 54.0
 do Libram of Voracity | Burning Steppes 48.7 57.6
 turnin Extinguish the Firegut | Burning Steppes 84.6 68.7 | Oralius
 turnin Dragonkin Menace | Burning Steppes 85.8 69.0 | Helendis Riverhorn
-turnin FIFTY! YEP! | Burning Steppes 84.6 68.7 | Oralius
 accept Gor'tesh the Brute Lord | Burning Steppes 84.6 68.7 | Oralius
 accept The True Masters | Burning Steppes 85.8 69.0 | Helendis Riverhorn
 accept Stormwind Rendezvous | Burning Steppes 84.7 69.0 | Marshal Maxwell
-turnin Stormwind Rendezvous | Burning Steppes 84.7 69.0 ?
 do Gor'tesh the Brute Lord | Burning Steppes 39.3 55.3
-turnin Libram of Voracity | Burning Steppes 65.0 23.6 | Mathredis Firestar
-accept Dawnstrider the Elder | Burning Steppes 64.5 24.0 | Elder Dawnstrider
-turnin Dawnstrider the Elder | Burning Steppes 64.5 24.0 | Elder Dawnstrider
 turnin Gor'tesh the Brute Lord | Burning Steppes 84.6 68.7 | Oralius
 accept Ogre Head On A Stick = Party | Burning Steppes 84.6 68.7 | Oralius
 do Ogre Head On A Stick = Party | Burning Steppes 81.0 46.8
-turnin Ogre Head On A Stick = Party | Burning Steppes 84.6 68.7 | Oralius
 do Libram of Constitution | Western Plaguelands 39.3 54.9
 do A Taste of Flame | Searing Gorge 38.6 45.1
-turnin Libram of Constitution | Burning Steppes 65.0 23.6 | Mathredis Firestar
 turnin A Taste of Flame | Burning Steppes 95.1 31.6 | Cyrus Therepentous
 accept A Taste of Flame | Burning Steppes 95.1 31.6 | Cyrus Therepentous
+turnin Ribbly Screwspigot | Burning Steppes 66.1 22.0 | Yuka Screwspigot
 accept En-Ay-Es-Tee-Why | Burning Steppes 65.9 21.9 | Kibler
 accept Kibler's Exotic Pets | Burning Steppes 65.9 21.9 | Kibler
 turnin En-Ay-Es-Tee-Why | Burning Steppes 65.9 21.9 | Kibler
@@ -5821,22 +5658,36 @@ turnin Kibler's Exotic Pets | Burning Steppes 65.9 21.9 | Kibler
 accept Put Her Down | Burning Steppes 85.8 69.0 | Helendis Riverhorn
 accept General Drakkisath's Demise | Burning Steppes 84.7 69.0 | Marshal Maxwell
 accept Maxwell's Mission | Burning Steppes 84.7 69.0 | Marshal Maxwell
-turnin Put Her Down | Burning Steppes 85.8 69.0 | Helendis Riverhorn
-turnin General Drakkisath's Demise | Burning Steppes 84.7 69.0 | Marshal Maxwell
-turnin Maxwell's Mission | Burning Steppes 84.7 69.0 | Marshal Maxwell
 accept Rumblerock the Elder | Burning Steppes 83.1 47.4 | Elder Rumblerock
 turnin Rumblerock the Elder | Burning Steppes 83.1 47.4 | Elder Rumblerock
 accept Mother's Milk | Burning Steppes 65.0 23.8 | Ragged John
-turnin Mother's Milk | Burning Steppes 65.0 23.8 | Ragged John
 do A Taste of Flame | Searing Gorge 38.6 45.1
 turnin A Taste of Flame | Burning Steppes 95.1 31.6 | Cyrus Therepentous
 accept A Taste of Flame | Burning Steppes 95.1 31.6 | Cyrus Therepentous
 turnin A Taste of Flame | Burning Steppes 95.1 31.6 | Cyrus Therepentous
+turnin Mother's Milk | Burning Steppes 65.0 23.8 | Ragged John
+turnin Dawnstrider the Elder | Burning Steppes 64.5 24.0 | Elder Dawnstrider
+turnin Libram of Voracity | Burning Steppes 65.0 23.6 | Mathredis Firestar
+turnin The Heart of the Mountain | Burning Steppes 65.2 23.9 | Maxwort Uberglint
+turnin Tablet of the Seven | Burning Steppes 65.2 23.9 | Maxwort Uberglint
+turnin Libram of Resilience | Burning Steppes 65.0 23.6 | Mathredis Firestar
+turnin Libram of Rumination | Burning Steppes 65.0 23.6 | Mathredis Firestar
+turnin Libram of Tenacity | Burning Steppes 65.0 23.6 | Mathredis Firestar
+turnin Libram of Constitution | Burning Steppes 65.0 23.6 | Mathredis Firestar
 accept Egg Freezing | Burning Steppes 65.2 24.0 | Tinkee Steamboil
 turnin Egg Freezing | Burning Steppes 65.2 24.0 | Tinkee Steamboil
 accept Egg Collection | Burning Steppes 65.2 24.0 | Tinkee Steamboil
 turnin Egg Collection | Burning Steppes 65.2 24.0 | Tinkee Steamboil
 accept Leonid Barthalomew | Burning Steppes 65.2 24.0 | Tinkee Steamboil
+turnin Maxwell's Mission | Burning Steppes 84.7 69.0 | Marshal Maxwell
+turnin General Drakkisath's Demise | Burning Steppes 84.7 69.0 | Marshal Maxwell
+turnin Put Her Down | Burning Steppes 85.8 69.0 | Helendis Riverhorn
+turnin Incendius! | Burning Steppes 85.4 70.1 | Jalinda Sprig
+turnin The Good Stuff | Burning Steppes 84.6 68.7 | Oralius
+turnin Marshal Windsor | Burning Steppes 84.7 69.0 ?
+turnin FIFTY! YEP! | Burning Steppes 84.6 68.7 | Oralius
+turnin Stormwind Rendezvous | Burning Steppes 84.7 69.0 ?
+turnin Ogre Head On A Stick = Party | Burning Steppes 84.6 68.7 | Oralius
 accept Doomrigger's Clasp | Burning Steppes 84.8 69.1 | Mayara Brightwing
 turnin Doomrigger's Clasp | Burning Steppes 84.8 69.1 | Mayara Brightwing
 accept Delivery to Ridgewell | Burning Steppes 84.8 69.1 | Mayara Brightwing
@@ -5849,12 +5700,12 @@ accept Doomsday Candle | Burning Steppes 12.7 31.6 | Mor'zul Bloodbringer
 accept Dreadsteed of Xoroth | Burning Steppes 12.7 31.6 | Mor'zul Bloodbringer
 accept Imp Delivery | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
 accept Wheel of the Black March | Burning Steppes 12.7 31.6 | Mor'zul Bloodbringer
-turnin Wildeyes | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
-turnin Arcanite | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
-turnin Bell of Dethmoora | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
-turnin Dreadsteed of Xoroth | Burning Steppes 12.7 31.6 ?
-turnin Imp Delivery | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
 do Doomsday Candle | Burning Steppes 90.5 37.3
+turnin Imp Delivery | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
+turnin Dreadsteed of Xoroth | Burning Steppes 12.7 31.6 ?
+turnin Bell of Dethmoora | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
+turnin Arcanite | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
+turnin Wildeyes | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
 turnin Doomsday Candle | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
 do Rage of Blood | Winterspring 61.2 29.8
 do Wheel of the Black March | Searing Gorge 62.8 62.3
@@ -5880,40 +5731,40 @@ accept Libram of Rumination | Burning Steppes 65.0 23.6 | Mathredis Firestar
 accept Libram of Tenacity | Burning Steppes 65.0 23.6 | Mathredis Firestar
 accept Libram of Voracity | Burning Steppes 65.0 23.6 | Mathredis Firestar
 accept The Heart of the Mountain | Burning Steppes 65.2 23.9 | Maxwort Uberglint
-turnin Tablet of the Seven | Burning Steppes 65.2 23.9 | Maxwort Uberglint
 turnin Broodling Essence | Burning Steppes 65.2 24.0 | Tinkee Steamboil
-turnin The Heart of the Mountain | Burning Steppes 65.2 23.9 | Maxwort Uberglint
 accept Felnok Steelspring | Burning Steppes 65.2 24.0 | Tinkee Steamboil
-turnin Ribbly Screwspigot | Burning Steppes 66.1 22.0 | Yuka Screwspigot
+accept Dawnstrider the Elder | Burning Steppes 64.5 24.0 | Elder Dawnstrider
 do Libram of Resilience | Burning Steppes 74.6 47.2
 do Libram of Rumination | Burning Steppes 74.6 47.2
 do Libram of Tenacity | Burning Steppes 74.6 47.2
 accept A Taste of Flame | Burning Steppes 95.1 31.6 | Cyrus Therepentous
-turnin Libram of Resilience | Burning Steppes 65.0 23.6 | Mathredis Firestar
-turnin Libram of Rumination | Burning Steppes 65.0 23.6 | Mathredis Firestar
-turnin Libram of Tenacity | Burning Steppes 65.0 23.6 | Mathredis Firestar
-accept Dawnstrider the Elder | Burning Steppes 64.5 24.0 | Elder Dawnstrider
-turnin Dawnstrider the Elder | Burning Steppes 64.5 24.0 | Elder Dawnstrider
 accept Precarious Predicament | Burning Steppes 40.2 34.2 | Grark Lorkrub
 do Libram of Voracity | Burning Steppes 48.7 57.6
-turnin Libram of Voracity | Burning Steppes 65.0 23.6 | Mathredis Firestar
 do Libram of Constitution | Western Plaguelands 39.3 54.9
 do A Taste of Flame | Searing Gorge 38.6 45.1
-turnin Libram of Constitution | Burning Steppes 65.0 23.6 | Mathredis Firestar
 turnin A Taste of Flame | Burning Steppes 95.1 31.6 | Cyrus Therepentous
 accept A Taste of Flame | Burning Steppes 95.1 31.6 | Cyrus Therepentous
 do A Taste of Flame | Searing Gorge 38.6 45.1
 turnin A Taste of Flame | Burning Steppes 95.1 31.6 | Cyrus Therepentous
 accept A Taste of Flame | Burning Steppes 95.1 31.6 | Cyrus Therepentous
 turnin A Taste of Flame | Burning Steppes 95.1 31.6 | Cyrus Therepentous
+turnin Ribbly Screwspigot | Burning Steppes 66.1 22.0 | Yuka Screwspigot
 accept En-Ay-Es-Tee-Why | Burning Steppes 65.9 21.9 | Kibler
 accept Kibler's Exotic Pets | Burning Steppes 65.9 21.9 | Kibler
 turnin En-Ay-Es-Tee-Why | Burning Steppes 65.9 21.9 | Kibler
 turnin Kibler's Exotic Pets | Burning Steppes 65.9 21.9 | Kibler
 accept Mother's Milk | Burning Steppes 65.0 23.8 | Ragged John
-turnin Mother's Milk | Burning Steppes 65.0 23.8 | Ragged John
 accept Rumblerock the Elder | Burning Steppes 83.1 47.4 | Elder Rumblerock
 turnin Rumblerock the Elder | Burning Steppes 83.1 47.4 | Elder Rumblerock
+turnin Mother's Milk | Burning Steppes 65.0 23.8 | Ragged John
+turnin Dawnstrider the Elder | Burning Steppes 64.5 24.0 | Elder Dawnstrider
+turnin Libram of Tenacity | Burning Steppes 65.0 23.6 | Mathredis Firestar
+turnin Libram of Rumination | Burning Steppes 65.0 23.6 | Mathredis Firestar
+turnin Libram of Resilience | Burning Steppes 65.0 23.6 | Mathredis Firestar
+turnin Tablet of the Seven | Burning Steppes 65.2 23.9 | Maxwort Uberglint
+turnin The Heart of the Mountain | Burning Steppes 65.2 23.9 | Maxwort Uberglint
+turnin Libram of Voracity | Burning Steppes 65.0 23.6 | Mathredis Firestar
+turnin Libram of Constitution | Burning Steppes 65.0 23.6 | Mathredis Firestar
 accept Egg Freezing | Burning Steppes 65.2 24.0 | Tinkee Steamboil
 turnin Egg Freezing | Burning Steppes 65.2 24.0 | Tinkee Steamboil
 accept Egg Collection | Burning Steppes 65.2 24.0 | Tinkee Steamboil
@@ -5928,12 +5779,12 @@ accept Doomsday Candle | Burning Steppes 12.7 31.6 | Mor'zul Bloodbringer
 accept Dreadsteed of Xoroth | Burning Steppes 12.7 31.6 | Mor'zul Bloodbringer
 accept Imp Delivery | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
 accept Wheel of the Black March | Burning Steppes 12.7 31.6 | Mor'zul Bloodbringer
-turnin Wildeyes | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
-turnin Arcanite | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
-turnin Bell of Dethmoora | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
-turnin Dreadsteed of Xoroth | Burning Steppes 12.7 31.6 ?
-turnin Imp Delivery | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
 do Doomsday Candle | Burning Steppes 90.5 37.3
+turnin Imp Delivery | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
+turnin Dreadsteed of Xoroth | Burning Steppes 12.7 31.6 ?
+turnin Bell of Dethmoora | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
+turnin Arcanite | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
+turnin Wildeyes | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
 turnin Doomsday Candle | Burning Steppes 12.4 31.6 | Gorzeeki Wildeyes
 do Rage of Blood | Winterspring 61.2 29.8
 do Wheel of the Black March | Searing Gorge 62.8 62.3
@@ -5971,16 +5822,9 @@ accept Brotherhood of Thieves | Elwynn Forest 48.2 42.9 | Deputy Willem
 do Wolves Across the Border | Elwynn Forest 45.9 40.3
 do Investigate Echo Ridge | Elwynn Forest 51.5 38.0
 do Brotherhood of Thieves | Elwynn Forest 53.2 45.6
-turnin The Stolen Tome | Elwynn Forest 49.9 42.6 | Drusilla La Salle
-turnin Consecrated Letter | Elwynn Forest 50.4 42.1 | Brother Sammuel
-turnin Simple Letter | Elwynn Forest 50.2 42.3 | Llane Beshere
-turnin Tainted Letter | Elwynn Forest 49.9 42.6 | Drusilla La Salle
 turnin Investigate Echo Ridge | Elwynn Forest 48.9 41.6 | Marshal McBride
 accept Skirmish at Echo Ridge | Elwynn Forest 48.9 41.6 | Marshal McBride
 do Skirmish at Echo Ridge | Elwynn Forest 47.8 31.6
-turnin Encrypted Letter | Elwynn Forest 50.3 39.9 | Jorik Kerridan
-turnin Glyphic Letter | Elwynn Forest 49.7 39.4 | Khelden Bremen
-turnin Hallowed Letter | Elwynn Forest 49.8 39.5 | Priestess Anetta
 turnin Wolves Across the Border | Elwynn Forest 48.9 40.2 | Eagan Peltskinner
 turnin Brotherhood of Thieves | Elwynn Forest 48.2 42.9 | Deputy Willem
 turnin Skirmish at Echo Ridge | Elwynn Forest 48.9 41.6 | Marshal McBride
@@ -5992,8 +5836,6 @@ turnin Bounty on Garrick Padfoot | Elwynn Forest 48.2 42.9 | Deputy Willem
 turnin Milly Osworth | Elwynn Forest 50.7 39.4 | Milly Osworth
 accept Milly's Harvest | Elwynn Forest 50.7 39.4 | Milly Osworth
 do Milly's Harvest | Elwynn Forest 53.6 50.4
-turnin Rest and Relaxation | Elwynn Forest 43.8 65.8 | Innkeeper Farley
-turnin Report to Goldshire | Elwynn Forest 42.1 65.9 | Marshal Dughan
 accept Kobold Candles | Elwynn Forest 43.3 65.7 | William Pestle
 accept The Fargodeep Mine | Elwynn Forest 42.1 65.9 | Marshal Dughan
 turnin The Fargodeep Mine | Elwynn Forest 42.1 65.9 | Marshal Dughan
@@ -6003,8 +5845,6 @@ accept Spawn of Jubjub | Elwynn Forest 43.3 70.3 | Morja
 do Kobold Candles | Elwynn Forest 40.4 80.3
 do Gold Dust Exchange | Elwynn Forest 40.4 80.3
 accept Give Gerard a Drink | Elwynn Forest 43.1 85.5 | Gerard Tiller
-turnin The Jasperlode Mine | Elwynn Forest 42.1 65.9 | Marshal Dughan
-turnin Gold Dust Exchange | Elwynn Forest 42.1 67.3 | Remy "Two Times"
 turnin Kobold Candles | Elwynn Forest 43.3 65.7 | William Pestle
 accept Shipment to Stormwind | Elwynn Forest 43.3 65.7 | William Pestle
 accept Lost Necklace | Elwynn Forest 34.5 84.2 | "Auntie" Bernice Stonefield
@@ -6021,8 +5861,8 @@ accept Note to William | Elwynn Forest 34.9 83.9 | Gramma Stonefield
 turnin Back to Billy | Elwynn Forest 43.1 85.7 | Billy Maclure
 accept Goldtooth | Elwynn Forest 43.1 85.7 | Billy Maclure
 do Goldtooth | Elwynn Forest 41.7 78.0
-turnin Goldtooth | Elwynn Forest 34.5 84.2 | "Auntie" Bernice Stonefield
 accept Princess Must Die! | Elwynn Forest 34.7 84.5 | Ma Stonefield
+turnin The Jasperlode Mine | Elwynn Forest 42.1 65.9 | Marshal Dughan
 turnin Note to William | Elwynn Forest 43.3 65.7 | William Pestle
 accept Collecting Kelp | Elwynn Forest 43.3 65.7 | William Pestle
 accept Westbrook Garrison Needs Help! | Elwynn Forest 42.1 65.9 | Marshal Dughan
@@ -6036,16 +5876,15 @@ turnin Milly's Harvest | Elwynn Forest 50.7 39.4 | Milly Osworth
 accept Grape Manifest | Elwynn Forest 50.7 39.4 | Milly Osworth
 accept In Favor of the Light | Elwynn Forest 49.8 39.5 | Priestess Anetta
 do Give Gerard a Drink | Elwynn Forest 48.9 36.4
-turnin Grape Manifest | Elwynn Forest 49.5 41.6 | Brother Neals
 do Red Linen Goods | Elwynn Forest 31.0 57.5
 turnin Westbrook Garrison Needs Help! | Elwynn Forest 24.2 74.4 | Deputy Rainer
 accept Riverpaw Gnoll Bounty | Elwynn Forest 24.2 74.4 | Deputy Rainer
 accept Wanted:  "Hogger" | Elwynn Forest 24.6 74.7 | Wanted Poster
 do Riverpaw Gnoll Bounty | Elwynn Forest 26.5 86.6
 do Wanted:  "Hogger" | Elwynn Forest 25.0 92.9
+turnin Goldtooth | Elwynn Forest 34.5 84.2 | "Auntie" Bernice Stonefield
 turnin Princess Must Die! | Elwynn Forest 34.7 84.5 | Ma Stonefield
 turnin Give Gerard a Drink | Elwynn Forest 43.1 85.5 | Gerard Tiller
-turnin Wanted:  "Hogger" | Elwynn Forest 42.1 65.9 | Marshal Dughan
 accept A Fishy Peril | Elwynn Forest 42.1 67.3 | Remy "Two Times"
 accept Manhunt | Elwynn Forest 42.1 65.9 | Marshal Dughan
 turnin Collecting Kelp | Elwynn Forest 43.3 65.7 | William Pestle
@@ -6055,7 +5894,6 @@ accept Garments of the Light | Elwynn Forest 43.3 65.7 | Priestess Josetta
 accept The Escape | Elwynn Forest 43.3 65.7 | William Pestle
 accept Further Concerns | Elwynn Forest 42.1 65.9 | Marshal Dughan
 do Garments of the Light | Elwynn Forest 48.2 68.0
-turnin Garments of the Light | Elwynn Forest 43.3 65.7 | Priestess Josetta
 turnin Riverpaw Gnoll Bounty | Elwynn Forest 24.2 74.4 | Deputy Rainer
 turnin The Escape | Elwynn Forest 43.2 89.6 | Maybell Maclure
 do Manhunt | Elwynn Forest 71.1 80.6
@@ -6064,7 +5902,6 @@ accept Bounty on Murlocs | Elwynn Forest 74.0 72.2 | Guard Thomas
 accept Find the Lost Guards | Elwynn Forest 74.0 72.2 | Guard Thomas
 accept Protect the Frontier | Elwynn Forest 74.0 72.2 | Guard Thomas
 do Protect the Frontier | Elwynn Forest 81.1 77.2
-turnin Red Linen Goods | Elwynn Forest 79.5 68.8 | Sara Timberlain
 do Bounty on Murlocs | Elwynn Forest 79.6 55.2
 turnin Find the Lost Guards | Elwynn Forest 72.7 60.3 | A half-eaten body
 accept Discover Rolf's Fate | Elwynn Forest 72.7 60.3 | A half-eaten body
@@ -6074,7 +5911,6 @@ turnin Protect the Frontier | Elwynn Forest 74.0 72.2 | Guard Thomas
 turnin Bounty on Murlocs | Elwynn Forest 74.0 72.2 | Guard Thomas
 turnin Report to Thomas | Elwynn Forest 74.0 72.2 | Guard Thomas
 accept Deliver Thomas' Report | Elwynn Forest 74.0 72.2 | Guard Thomas
-turnin Manhunt | Elwynn Forest 42.1 65.9 | Marshal Dughan
 turnin Deliver Thomas' Report | Elwynn Forest 42.1 65.9 | Marshal Dughan
 accept A Warrior's Training | Elwynn Forest 41.1 65.8 | Lyria Du Lac
 accept Cloth and Leather Armor | Elwynn Forest 42.1 65.9 | Marshal Dughan
@@ -6086,20 +5922,34 @@ accept Gakin's Summons | Elwynn Forest 44.5 66.3 | Remen Marcot
 accept Seek out SI: 7 | Elwynn Forest 43.9 65.9 | Keryn Sylvius
 accept Dead-tooth Jack | Elwynn Forest 84.6 69.4 | Marshal Haggard
 do Dead-tooth Jack | Elwynn Forest 89.3 78.9
-turnin Dead-tooth Jack | Elwynn Forest 84.6 69.4 | Marshal Haggard
+turnin Red Linen Goods | Elwynn Forest 79.5 68.8 | Sara Timberlain
 turnin Cloth and Leather Armor | Elwynn Forest 79.5 68.8 | Sara Timberlain
 do Spawn of Jubjub | Duskwood 79.0 44.4
-turnin Spawn of Jubjub | Elwynn Forest 43.3 70.3 | Morja
 accept Tome of Divinity | Elwynn Forest 41.1 66.0 | Brother Wilhelm
 accept The Tome of Divinity | Elwynn Forest 72.6 51.4 | Henze Faulk
 do The Tome of Divinity | Elwynn Forest 72.6 46.4
 accept Return to Verner | Elwynn Forest 41.7 65.5 | Smith Argus
 accept SI:7 | Elwynn Forest 43.9 65.9 | Keryn Sylvius
 accept A Watchful Eye | Elwynn Forest 65.2 69.7 | Theocritus
+turnin Hallowed Letter | Elwynn Forest 49.8 39.5 | Priestess Anetta
+turnin Glyphic Letter | Elwynn Forest 49.7 39.4 | Khelden Bremen
+turnin Encrypted Letter | Elwynn Forest 50.3 39.9 | Jorik Kerridan
+turnin Tainted Letter | Elwynn Forest 49.9 42.6 | Drusilla La Salle
+turnin Simple Letter | Elwynn Forest 50.2 42.3 | Llane Beshere
+turnin Consecrated Letter | Elwynn Forest 50.4 42.1 | Brother Sammuel
+turnin The Stolen Tome | Elwynn Forest 49.9 42.6 | Drusilla La Salle
+turnin Grape Manifest | Elwynn Forest 49.5 41.6 | Brother Neals
 accept Ink Supplies | Elwynn Forest 49.6 40.4 | Brother Paxton
 accept Return to Kristoff | Elwynn Forest 49.6 40.4 | Brother Paxton
+turnin Manhunt | Elwynn Forest 42.1 65.9 | Marshal Dughan
+turnin Report to Goldshire | Elwynn Forest 42.1 65.9 | Marshal Dughan
+turnin Gold Dust Exchange | Elwynn Forest 42.1 67.3 | Remy "Two Times"
+turnin Wanted:  "Hogger" | Elwynn Forest 42.1 65.9 | Marshal Dughan
+turnin Garments of the Light | Elwynn Forest 43.3 65.7 | Priestess Josetta
+turnin Rest and Relaxation | Elwynn Forest 43.8 65.8 | Innkeeper Farley
 accept The Legend of Stalvan | Elwynn Forest 43.8 65.8 | Innkeeper Farley
 do The Legend of Stalvan | Elwynn Forest 44.3 65.8
+turnin Dead-tooth Jack | Elwynn Forest 84.6 69.4 | Marshal Haggard
 accept The Legend of Stalvan | Elwynn Forest 84.6 69.4 | Marshal Haggard
 do The Legend of Stalvan | Elwynn Forest 85.7 69.5
 turnin The Legend of Stalvan | Elwynn Forest 84.6 69.4 | Marshal Haggard
@@ -6124,14 +5974,10 @@ accept Thorium Widget | Elwynn Forest 41.7 70.7 | Rinling
 accept Whirring Bronze Gizmo | Elwynn Forest 41.7 70.7 | Rinling
 turnin Big Black Mace | Elwynn Forest 40.5 69.9 | Kerri Hicks
 turnin Coarse Weightstone | Elwynn Forest 40.5 69.9 | Kerri Hicks
-turnin Green Fireworks | Elwynn Forest 41.7 70.7 | Rinling
 turnin Green Iron Bracers | Elwynn Forest 40.5 69.9 | Kerri Hicks
 turnin Heavy Grinding Stone | Elwynn Forest 40.5 69.9 | Kerri Hicks
-turnin Mechanical Repair Kits | Elwynn Forest 41.7 70.7 | Rinling
 turnin More Dense Grinding Stones | Elwynn Forest 40.5 69.9 | Kerri Hicks
-turnin More Thorium Widgets | Elwynn Forest 41.7 70.7 | Rinling
 turnin Rituals of Strength | Elwynn Forest 40.5 69.9 | Kerri Hicks
-turnin Thorium Widget | Elwynn Forest 41.7 70.7 | Rinling
 accept 10 Tickets - Last Month's Mutton | Elwynn Forest 41.5 68.9 | Gelvas Grimegate
 accept 12 Tickets - Lesser Darkmoon Prize | Elwynn Forest 41.5 68.9 | Gelvas Grimegate
 accept 1200 Tickets - Amulet of the Darkmoon | Elwynn Forest 41.5 68.9 | Gelvas Grimegate
@@ -6160,6 +6006,7 @@ accept Torn Bear Pelts | Elwynn Forest 40.2 69.5 | Yebb Neblegear
 accept Vibrant Plumes | Elwynn Forest 40.2 69.5 | Yebb Neblegear
 accept Stormbrow the Elder | Elwynn Forest 40.1 62.7 | Elder Stormbrow
 turnin Stormbrow the Elder | Elwynn Forest 40.1 62.7 | Elder Stormbrow
+turnin Spawn of Jubjub | Elwynn Forest 43.3 70.3 | Morja
 turnin Carnival Boots | Elwynn Forest 43.6 70.8 | Chronos
 turnin Carnival Jerkins | Elwynn Forest 43.6 70.8 | Chronos
 turnin Crocolisk Boy and the Bearded Murloc | Elwynn Forest 43.6 70.8 | Chronos
@@ -6178,6 +6025,10 @@ do Torn Bear Pelts | Alterac Mountains 51.8 69.1
 do Vibrant Plumes | The Hinterlands 33.9 63.2
 turnin Armor Kits | Elwynn Forest 43.6 70.8 | Chronos
 turnin More Armor Kits | Elwynn Forest 43.6 70.8 | Chronos
+turnin Thorium Widget | Elwynn Forest 41.7 70.7 | Rinling
+turnin More Thorium Widgets | Elwynn Forest 41.7 70.7 | Rinling
+turnin Mechanical Repair Kits | Elwynn Forest 41.7 70.7 | Rinling
+turnin Green Fireworks | Elwynn Forest 41.7 70.7 | Rinling
 turnin Copper Modulator | Elwynn Forest 41.7 70.7 | Rinling
 turnin Whirring Bronze Gizmo | Elwynn Forest 41.7 70.7 | Rinling
 turnin Evil Bat Eyes | Elwynn Forest 40.2 69.5 | Yebb Neblegear
@@ -6246,10 +6097,8 @@ turnin 50 Tickets - Darkmoon Storage Box | Elwynn Forest 41.5 68.9 | Gelvas Grim
 turnin 50 Tickets - Last Year's Mutton | Elwynn Forest 41.5 68.9 | Gelvas Grimegate
 turnin Big Black Mace | Elwynn Forest 40.5 69.9 | Kerri Hicks
 turnin Coarse Weightstone | Elwynn Forest 40.5 69.9 | Kerri Hicks
-turnin Green Fireworks | Elwynn Forest 41.7 70.7 | Rinling
 turnin Green Iron Bracers | Elwynn Forest 40.5 69.9 | Kerri Hicks
 turnin Heavy Grinding Stone | Elwynn Forest 40.5 69.9 | Kerri Hicks
-turnin Mechanical Repair Kits | Elwynn Forest 41.7 70.7 | Rinling
 turnin More Dense Grinding Stones | Elwynn Forest 40.5 69.9 | Kerri Hicks
 accept More Glowing Scorpid Blood | Elwynn Forest 40.2 69.5 | Yebb Neblegear
 accept More Thorium Widgets | Elwynn Forest 41.7 70.7 | Rinling
@@ -6267,12 +6116,10 @@ accept Carnival Jerkins | Elwynn Forest 43.6 70.8 | Chronos
 accept Crocolisk Boy and the Bearded Murloc | Elwynn Forest 43.6 70.8 | Chronos
 accept More Armor Kits | Elwynn Forest 43.6 70.8 | Chronos
 accept The World's Largest Gnome! | Elwynn Forest 43.6 70.8 | Chronos
-turnin Carnival Boots | Elwynn Forest 43.6 70.8 | Chronos
-turnin Carnival Jerkins | Elwynn Forest 43.6 70.8 | Chronos
-turnin Crocolisk Boy and the Bearded Murloc | Elwynn Forest 43.6 70.8 | Chronos
-turnin The World's Largest Gnome! | Elwynn Forest 43.6 70.8 | Chronos
 accept Stormbrow the Elder | Elwynn Forest 40.1 62.7 | Elder Stormbrow
 turnin Stormbrow the Elder | Elwynn Forest 40.1 62.7 | Elder Stormbrow
+turnin Mechanical Repair Kits | Elwynn Forest 41.7 70.7 | Rinling
+turnin Green Fireworks | Elwynn Forest 41.7 70.7 | Rinling
 turnin More Thorium Widgets | Elwynn Forest 41.7 70.7 | Rinling
 turnin Rituals of Strength | Elwynn Forest 40.5 69.9 | Kerri Hicks
 turnin Thorium Widget | Elwynn Forest 41.7 70.7 | Rinling
@@ -6291,6 +6138,10 @@ do Armor Kits | Tanaris 34.3 66.1
 do More Armor Kits | Tanaris 34.3 66.1
 turnin Copper Modulator | Elwynn Forest 41.7 70.7 | Rinling
 turnin Whirring Bronze Gizmo | Elwynn Forest 41.7 70.7 | Rinling
+turnin The World's Largest Gnome! | Elwynn Forest 43.6 70.8 | Chronos
+turnin Crocolisk Boy and the Bearded Murloc | Elwynn Forest 43.6 70.8 | Chronos
+turnin Carnival Jerkins | Elwynn Forest 43.6 70.8 | Chronos
+turnin Carnival Boots | Elwynn Forest 43.6 70.8 | Chronos
 turnin Spawn of Jubjub | Elwynn Forest 43.3 70.3 | Morja
 turnin Armor Kits | Elwynn Forest 43.6 70.8 | Chronos
 turnin More Armor Kits | Elwynn Forest 43.6 70.8 | Chronos
@@ -6319,7 +6170,6 @@ accept Eight-Legged Menaces | Duskwood 45.1 67.0 | Watcher Dodds
 do The Night Watch | Duskwood 21.8 47.4
 turnin Raven Hill | Duskwood 18.4 56.4 | Jitters
 accept Jitters' Growling Gut | Duskwood 18.4 56.4 | Jitters
-turnin Deliveries to Sven | Duskwood 7.8 34.1 | Sven Yorgen
 accept Wolves at Our Heels | Duskwood 7.7 33.2 | Lars
 accept Sven's Revenge | Duskwood 7.8 34.1 | Sven Yorgen
 turnin The Hermit | Duskwood 28.1 31.5 | Abercrombie
@@ -6332,7 +6182,6 @@ turnin Supplies from Darkshire | Duskwood 75.8 45.3 | Madame Eva
 accept Ghost Hair Thread | Duskwood 75.8 45.3 | Madame Eva
 accept The Totem of Infliction | Duskwood 75.8 45.3 | Madame Eva
 accept Look To The Stars | Duskwood 79.8 48.0 | Viktori Prism'Antras
-turnin The Night Watch | Duskwood 73.5 46.8 | Commander Althea Ebonlocke
 turnin Ghost Hair Thread | Duskwood 82.0 59.1 | Blind Mary
 accept Return the Comb | Duskwood 82.0 59.1 | Blind Mary
 turnin Return the Comb | Duskwood 75.8 45.3 | Madame Eva
@@ -6347,19 +6196,15 @@ do Seasoned Wolf Kabobs | Duskwood 30.5 25.6
 turnin Deliver the Thread | Duskwood 28.1 31.5 | Abercrombie
 accept Zombie Juice | Duskwood 28.1 31.5 | Abercrombie
 turnin Sven's Camp | Duskwood 7.8 34.1 | Sven Yorgen
-turnin Wolves at Our Heels | Duskwood 7.7 33.2 | Lars
 accept The Shadowy Figure | Duskwood 7.8 34.1 | Sven Yorgen
 turnin Dusky Crab Cakes | Duskwood 73.8 43.5 | Chef Grual
-turnin Seasoned Wolf Kabobs | Duskwood 73.8 43.5 | Chef Grual
 turnin Zombie Juice | Duskwood 73.8 44.5 | Tavernkeep Smitts
 accept Return to Jitters | Duskwood 73.8 43.5 | Chef Grual
 accept Gather Rot Blossoms | Duskwood 73.8 44.5 | Tavernkeep Smitts
 accept The Legend of Stalvan | Duskwood 73.8 44.5 | Tavernkeep Smitts
 accept Crime and Punishment | Duskwood 71.9 47.8 | Councilman Millstipe
-turnin Crime and Punishment | Duskwood 71.9 47.8 | Councilman Millstipe
 turnin The Legend of Stalvan | Duskwood 73.5 46.8 | Commander Althea Ebonlocke
 accept The Legend of Stalvan | Duskwood 72.5 46.9 | Clerk Daltry
-turnin The Totem of Infliction | Duskwood 75.8 45.3 | Madame Eva
 turnin The Shadowy Figure | Duskwood 75.8 45.3 | Madame Eva
 accept The Shadowy Search Continues | Duskwood 75.8 45.3 | Madame Eva
 turnin The Shadowy Search Continues | Duskwood 72.5 46.9 | Clerk Daltry
@@ -6375,6 +6220,7 @@ accept Proving Your Worth | Duskwood 7.8 34.1 | Sven Yorgen
 do Proving Your Worth | Duskwood 13.7 33.4
 turnin Proving Your Worth | Duskwood 7.8 34.1 | Sven Yorgen
 accept Seeking Wisdom | Duskwood 7.8 34.1 | Sven Yorgen
+accept Morbent Fel | Duskwood 7.8 34.1 | Sven Yorgen
 accept Worgen in the Woods | Duskwood 75.8 47.6 | Calor
 turnin Gather Rot Blossoms | Duskwood 73.8 44.5 | Tavernkeep Smitts
 accept Juice Delivery | Duskwood 73.8 44.5 | Tavernkeep Smitts
@@ -6387,7 +6233,6 @@ accept Worgen in the Woods | Duskwood 75.8 47.6 | Calor
 do Worgen in the Woods | Duskwood 62.6 79.8
 turnin Worgen in the Woods | Duskwood 75.8 47.6 | Calor
 accept Worgen in the Woods | Duskwood 75.8 47.6 | Calor
-turnin Worgen in the Woods | Duskwood 75.3 49.0 | Jonathan Carevin
 turnin Juice Delivery | Duskwood 28.1 31.5 | Abercrombie
 accept Ghoulish Effigy | Duskwood 28.1 31.5 | Abercrombie
 do Ghoulish Effigy | Duskwood 25.7 34.4
@@ -6396,7 +6241,9 @@ accept Ogre Thieves | Duskwood 28.1 31.5 | Abercrombie
 do Ogre Thieves | Duskwood 33.4 76.4
 turnin Ogre Thieves | Duskwood 28.1 31.5 | Abercrombie
 accept Note to the Mayor | Duskwood 28.1 31.5 | Abercrombie
+accept Digging Through the Dirt | Duskwood 28.9 30.8 | Eliza's Grave Dirt
 turnin Note to the Mayor | Duskwood 71.9 46.4 | Lord Ello Ebonlocke
+turnin The Night Watch | Duskwood 73.5 46.8 | Commander Althea Ebonlocke
 accept The Carevin Family | Duskwood 72.5 46.9 | Clerk Daltry
 accept Translate Abercrombie's Note | Duskwood 71.9 46.4 | Lord Ello Ebonlocke
 turnin Translate Abercrombie's Note | Duskwood 72.6 47.6 | Sirra Von'Indi
@@ -6406,14 +6253,13 @@ turnin Wait for Sirra to Finish | Duskwood 72.6 47.6 | Sirra Von'Indi
 accept Translation to Ello | Duskwood 72.6 47.6 | Sirra Von'Indi
 turnin Translation to Ello | Duskwood 71.9 46.4 | Lord Ello Ebonlocke
 accept Bride of the Embalmer | Duskwood 71.9 46.4 | Lord Ello Ebonlocke
-turnin Bride of the Embalmer | Duskwood 71.9 46.4 | Lord Ello Ebonlocke
 turnin The Carevin Family | Duskwood 75.3 49.0 | Jonathan Carevin
 accept The Scythe of Elune | Duskwood 75.3 49.0 | Jonathan Carevin
 do The Scythe of Elune | Duskwood 73.5 79.1
+turnin Worgen in the Woods | Duskwood 75.3 49.0 | Jonathan Carevin
 turnin The Scythe of Elune | Duskwood 75.3 49.0 | Jonathan Carevin
 accept Answered Questions | Duskwood 75.3 49.0 | Jonathan Carevin
 do The Night Watch | Duskwood 22.9 28.2
-turnin The Night Watch | Duskwood 73.5 46.8 | Commander Althea Ebonlocke
 do Look To The Stars | The Barrens 48.4 86.0
 turnin Look To The Stars | Duskwood 79.8 48.0 | Viktori Prism'Antras
 accept Look To The Stars | Duskwood 79.8 48.0 | Viktori Prism'Antras
@@ -6429,9 +6275,11 @@ accept The Missing Diplomat | Duskwood 74.8 44.2 | Watcher Backus
 turnin The Legend of Stalvan | Duskwood 72.5 46.9 | Clerk Daltry
 accept The Legend of Stalvan | Duskwood 72.5 46.9 | Clerk Daltry
 do The Missing Diplomat | Duskwood 23.9 72.1
-accept Morbent Fel | Duskwood 7.8 34.1 | Sven Yorgen
 do Morbent Fel | Duskwood 16.9 33.4
+turnin Wolves at Our Heels | Duskwood 7.7 33.2 | Lars
+turnin Deliveries to Sven | Duskwood 7.8 34.1 | Sven Yorgen
 turnin Morbent Fel | Duskwood 7.8 34.1 | Sven Yorgen
+turnin Seasoned Wolf Kabobs | Duskwood 73.8 43.5 | Chef Grual
 turnin The Missing Diplomat | Duskwood 74.8 44.2 | Watcher Backus
 accept The Missing Diplomat | Duskwood 74.8 44.2 | Watcher Backus
 accept The Legend of Stalvan | Duskwood 73.5 46.8 | Commander Althea Ebonlocke
@@ -6440,20 +6288,23 @@ accept The Legend of Stalvan | Duskwood 72.5 46.9 | Clerk Daltry
 turnin The Legend of Stalvan | Duskwood 73.5 46.8 | Commander Althea Ebonlocke
 accept The Legend of Stalvan | Duskwood 73.5 46.8 | Commander Althea Ebonlocke
 do The Legend of Stalvan | Duskwood 77.4 36.2
-turnin The Legend of Stalvan | Duskwood 75.8 45.3 | Madame Eva
-accept Digging Through the Dirt | Duskwood 28.9 30.8 | Eliza's Grave Dirt
 turnin Digging Through the Dirt | Duskwood 28.9 30.8 | Eliza's Grave Dirt
 accept The Weathered Grave | Duskwood 17.7 29.1 | A Weathered Grave
+turnin Bride of the Embalmer | Duskwood 71.9 46.4 | Lord Ello Ebonlocke
+turnin Crime and Punishment | Duskwood 71.9 47.8 | Councilman Millstipe
 turnin The Weathered Grave | Duskwood 72.6 47.6 | Sirra Von'Indi
 accept Morgan Ladimore | Duskwood 72.6 47.6 | Sirra Von'Indi
 turnin Morgan Ladimore | Duskwood 73.5 46.8 | Commander Althea Ebonlocke
 accept Mor'Ladim | Duskwood 73.5 46.8 | Commander Althea Ebonlocke
 do Mor'Ladim | Duskwood 16.7 37.4
+turnin The Night Watch | Duskwood 73.5 46.8 | Commander Althea Ebonlocke
 turnin Mor'Ladim | Duskwood 73.5 46.8 | Commander Althea Ebonlocke
 accept The Daughter Who Lived | Duskwood 73.5 46.8 | Commander Althea Ebonlocke
 turnin The Daughter Who Lived | Duskwood 74.0 47.8 | Watcher Ladimore
 accept A Daughter's Love | Duskwood 74.0 47.8 | Watcher Ladimore
 turnin A Daughter's Love | Duskwood 17.7 29.1 | A Weathered Grave
+turnin The Legend of Stalvan | Duskwood 75.8 45.3 | Madame Eva
+turnin The Totem of Infliction | Duskwood 75.8 45.3 | Madame Eva
 accept Supplies for Nethergarde | Duskwood 75.8 46.2 | Watchmaster Sorigal
 # Turned in outside Duskwood: on your way out of the zone.
 turnin Messenger to Darkshire | Redridge Mountains 24.9 44.4 | Magistrate Solomon
@@ -6471,7 +6322,6 @@ turnin Supplies for Nethergarde | Blasted Lands 66.5 21.4 | Quartermaster Lunger
 accept Stormpike's Order | Loch Modan 24.8 18.4 | Mountaineer Stormpike
 accept Filthy Paws | Loch Modan 24.8 18.4 | Mountaineer Stormpike
 do Filthy Paws | Loch Modan 35.5 19.9
-turnin Filthy Paws | Loch Modan 24.8 18.4 | Mountaineer Stormpike
 accept Rat Catching | Loch Modan 34.2 47.8 | Mountaineer Kadrell
 accept Mountaineer Stormpike's Task | Loch Modan 34.2 47.8 | Mountaineer Kadrell
 accept Thelsamar Blood Sausages | Loch Modan 34.8 49.3 | Vidra Hearthstove
@@ -6480,14 +6330,13 @@ accept Resupplying the Excavation | Loch Modan 37.2 47.4 | Jern Hornhelm
 turnin Honor Students | Loch Modan 33.9 51.0 | Thorgrum Borrelson
 accept Ride to Ironforge | Loch Modan 33.9 51.0 | Thorgrum Borrelson
 do Rat Catching | Loch Modan 35.8 26.8
+turnin Filthy Paws | Loch Modan 24.8 18.4 | Mountaineer Stormpike
 turnin Mountaineer Stormpike's Task | Loch Modan 24.8 18.4 | Mountaineer Stormpike
-turnin Rat Catching | Loch Modan 34.2 47.8 | Mountaineer Kadrell
 accept In Defense of the King's Lands | Loch Modan 22.1 73.1 | Mountaineer Cobbleflint
 accept The Trogg Threat | Loch Modan 23.2 73.7 | Captain Rugelfuss
 do In Defense of the King's Lands | Loch Modan 30.2 72.7
 do The Trogg Threat | Loch Modan 31.6 80.8
 turnin In Defense of the King's Lands | Loch Modan 22.1 73.1 | Mountaineer Cobbleflint
-turnin The Trogg Threat | Loch Modan 23.2 73.7 | Captain Rugelfuss
 accept In Defense of the King's Lands | Loch Modan 23.5 76.4 | Mountaineer Gravelgaw
 do In Defense of the King's Lands | Loch Modan 28.0 86.0
 turnin In Defense of the King's Lands | Loch Modan 23.5 76.4 | Mountaineer Gravelgaw
@@ -6496,12 +6345,12 @@ do In Defense of the King's Lands | Loch Modan 35.1 91.4
 turnin In Defense of the King's Lands | Loch Modan 23.5 74.5 | Mountaineer Wallbang
 accept In Defense of the King's Lands | Loch Modan 23.2 73.7 | Captain Rugelfuss
 do In Defense of the King's Lands | Loch Modan 34.8 90.4
+turnin The Trogg Threat | Loch Modan 23.2 73.7 | Captain Rugelfuss
 turnin In Defense of the King's Lands | Loch Modan 23.2 73.7 | Captain Rugelfuss
 turnin Resupplying the Excavation | Loch Modan 52.2 69.3 | Huldar
 accept After the Ambush | Loch Modan 52.2 69.3 | Huldar
 turnin After the Ambush | Loch Modan 52.2 69.4 | Miran
 accept Protecting the Shipment | Loch Modan 52.2 69.4 | Miran
-turnin Protecting the Shipment | Loch Modan 65.9 65.6 | Prospector Ironband
 accept Excavation Progress Report | Loch Modan 65.9 65.6 | Prospector Ironband
 accept Crocolisk Hunting | Loch Modan 81.8 61.7 | Marek Ironheart
 accept A Hunter's Boast | Loch Modan 83.5 65.5 | Daryl the Youngling
@@ -6521,12 +6370,9 @@ turnin Thelsamar Blood Sausages | Loch Modan 34.8 49.3 | Vidra Hearthstove
 turnin Crocolisk Hunting | Loch Modan 81.8 61.7 | Marek Ironheart
 accept Gathering Idols | Loch Modan 64.9 66.7 | Magmar Fellhew
 do Gathering Idols | Loch Modan 72.7 62.0
-turnin Gathering Idols | Loch Modan 64.9 66.7 | Magmar Fellhew
 accept Ironband's Excavation | Loch Modan 37.2 47.4 | Jern Hornhelm
-turnin Ironband's Excavation | Loch Modan 64.9 66.7 | Magmar Fellhew
 accept Mercenaries | Loch Modan 34.6 44.5 | Magistrate Bluntnose
 do Mercenaries | Loch Modan 69.7 25.5
-turnin Mercenaries | Loch Modan 34.6 44.5 | Magistrate Bluntnose
 accept Vyrin's Revenge | Loch Modan 81.7 64.1 | Vyrin Swiftwind
 do Vyrin's Revenge | Loch Modan 37.9 63.4
 turnin Vyrin's Revenge | Loch Modan 83.5 65.5 | Daryl the Youngling
@@ -6546,15 +6392,20 @@ accept A Dark Threat Looms | Loch Modan 50.6 14.3 | Explosive Charge
 turnin A Dark Threat Looms | Loch Modan 46.0 13.6 | Chief Engineer Hinderweir VII
 accept WANTED: Chok'sul | Loch Modan 37.3 46.5 | WANTED
 do WANTED: Chok'sul | Loch Modan 79.6 14.7
-turnin WANTED: Chok'sul | Loch Modan 34.6 44.5 | Magistrate Bluntnose
 accept Report to Mountaineer Rockgar | Loch Modan 34.2 47.8 | Mountaineer Kadrell
 turnin Report to Mountaineer Rockgar | Loch Modan 25.4 10.4 | Mountaineer Rockgar
 accept The Algaz Gauntlet | Loch Modan 25.4 10.4 | Mountaineer Rockgar
 do The Algaz Gauntlet | Wetlands 49.9 76.1
 accept Bailor's Ore Shipment | Loch Modan 36.0 44.9 | Bailor Stonehand
+turnin Rat Catching | Loch Modan 34.2 47.8 | Mountaineer Kadrell
 accept Stonegear's Search | Loch Modan 34.2 47.8 | Mountaineer Kadrell
 do Bailor's Ore Shipment | Loch Modan 68.6 31.8
+turnin Mercenaries | Loch Modan 34.6 44.5 | Magistrate Bluntnose
+turnin WANTED: Chok'sul | Loch Modan 34.6 44.5 | Magistrate Bluntnose
 turnin Bailor's Ore Shipment | Loch Modan 36.0 44.9 | Bailor Stonehand
+turnin Ironband's Excavation | Loch Modan 64.9 66.7 | Magmar Fellhew
+turnin Protecting the Shipment | Loch Modan 65.9 65.6 | Prospector Ironband
+turnin Gathering Idols | Loch Modan 64.9 66.7 | Magmar Fellhew
 accept Agmond's Fate | Loch Modan 65.9 65.6 | Prospector Ironband
 accept Find Agmond | Loch Modan 65.9 65.6 | Prospector Ironband
 do Agmond's Fate | Badlands 34.7 23.9
@@ -6593,7 +6444,6 @@ accept Hilary's Necklace | Redridge Mountains 24.2 53.6 | Shawn
 do Hilary's Necklace | Redridge Mountains 25.9 54.2
 accept A Free Lunch | Redridge Mountains 21.5 44.3 | Darcy
 accept Dry Times | Redridge Mountains 21.4 44.0 | Barkeep Daniels
-turnin Dry Times | Redridge Mountains 21.4 44.0 | Barkeep Daniels
 turnin Hilary's Necklace | Redridge Mountains 24.2 53.6 | Hilary
 turnin A Free Lunch | Redridge Mountains 10.2 71.5 | Guard Parker
 accept Visit the Herbalist | Redridge Mountains 10.2 71.5 | Guard Parker
@@ -6607,9 +6457,7 @@ accept Messenger to Westfall | Redridge Mountains 24.9 44.4 | Magistrate Solomon
 accept The Defias Brotherhood | Redridge Mountains 21.4 45.4 | Wiley the Black
 turnin Visit the Herbalist | Redridge Mountains 16.8 46.3 | Martie Jainrose
 accept Delivering Daffodils | Redridge Mountains 16.8 46.3 | Martie Jainrose
-turnin Delivering Daffodils | Redridge Mountains 21.5 44.3 | Darcy
 do Underbelly Scales | Redridge Mountains 37.6 29.6
-turnin Underbelly Scales | Redridge Mountains 25.9 47.3 | Verner Osgood
 do Assessing the Threat | Redridge Mountains 24.3 84.4
 turnin Assessing the Threat | Redridge Mountains 25.6 60.0 | Deputy Feldon
 accept The Lost Tools | Redridge Mountains 27.0 48.6 | Foreman Oslow
@@ -6624,15 +6472,12 @@ do The Lost Tools | Redridge Mountains 36.4 54.7
 do Alther's Mill | Redridge Mountains 47.0 44.7
 turnin The Lost Tools | Redridge Mountains 27.0 48.6 | Foreman Oslow
 accept The Everstill Bridge | Redridge Mountains 27.0 48.6 | Foreman Oslow
-turnin A Baying of Gnolls | Redridge Mountains 25.9 47.3 | Verner Osgood
 do The Everstill Bridge | Redridge Mountains 18.9 34.9
 do Horns of Nez'ra | Redridge Mountains 25.3 9.9
-turnin The Everstill Bridge | Redridge Mountains 27.0 48.6 | Foreman Oslow
 accept Selling Fish | Redridge Mountains 22.6 47.4 | Dockmaster Baren
 turnin Alther's Mill | Redridge Mountains 23.0 52.0 | Lucius
 turnin Horns of Nez'ra | Redridge Mountains 23.0 52.3 | Arantir
 do Selling Fish | Redridge Mountains 75.7 58.5
-turnin Selling Fish | Redridge Mountains 22.6 47.4 | Dockmaster Baren
 accept Messenger to Darkshire | Redridge Mountains 24.9 44.4 | Magistrate Solomon
 accept Solomon's Law | Redridge Mountains 24.6 44.3 | Bailiff Conacher
 accept Blackrock Menace | Redridge Mountains 28.4 49.0 | Marshal Marris
@@ -6641,8 +6486,6 @@ turnin Blackrock Menace | Redridge Mountains 28.4 49.0 | Marshal Marris
 accept Shadow Magic | Redridge Mountains 28.4 49.0 | Marshal Marris
 do Shadow Magic | Redridge Mountains 64.4 54.0
 do Solomon's Law | Redridge Mountains 76.2 56.5
-turnin Shadow Magic | Redridge Mountains 28.4 49.0 | Marshal Marris
-turnin Solomon's Law | Redridge Mountains 24.6 44.3 | Bailiff Conacher
 accept An Unwelcome Guest | Redridge Mountains 16.8 46.3 | Martie Jainrose
 do An Unwelcome Guest | Redridge Mountains 10.6 49.3
 turnin An Unwelcome Guest | Redridge Mountains 16.8 46.3 | Martie Jainrose
@@ -6651,6 +6494,8 @@ accept Murloc Poachers | Redridge Mountains 22.6 47.4 | Dockmaster Baren
 accept Wanted: Lieutenant Fangore | Redridge Mountains 21.7 46.4 | Wanted: Lieutenant Fangore
 accept Rethban Ore | Redridge Mountains 27.0 48.6 | Foreman Oslow
 accept Tharil'zun | Redridge Mountains 28.4 49.0 | Marshal Marris
+turnin Dry Times | Redridge Mountains 21.4 44.0 | Barkeep Daniels
+turnin Delivering Daffodils | Redridge Mountains 21.5 44.3 | Darcy
 turnin The Rethban Gauntlet | Redridge Mountains 21.5 44.7 | Yorus Barleybrew
 accept The Shieldsmith | Redridge Mountains 21.5 44.7 | Yorus Barleybrew
 do Rethban Ore | Redridge Mountains 11.0 17.1
@@ -6658,25 +6503,31 @@ do Wanted: Lieutenant Fangore | Redridge Mountains 75.1 37.1
 accept Looking Further | Redridge Mountains 79.4 46.8 | Old Lion Statue
 do Tharil'zun | Redridge Mountains 64.4 59.4
 turnin Looking Further | Redridge Mountains 58.2 49.8 | An Empty Jar
-turnin Tharil'zun | Redridge Mountains 28.4 49.0 | Marshal Marris
+turnin A Baying of Gnolls | Redridge Mountains 25.9 47.3 | Verner Osgood
 accept Howling in the Hills | Redridge Mountains 25.9 47.3 | Verner Osgood
 accept Blackrock Bounty | Redridge Mountains 26.4 57.8 | Guard Howe
-turnin Wanted: Lieutenant Fangore | Redridge Mountains 24.9 44.4 | Magistrate Solomon
 do Howling in the Hills | Redridge Mountains 22.6 21.4
 do Blackrock Bounty | Redridge Mountains 24.5 14.1
 accept Missing In Action | Redridge Mountains 23.3 12.6 | Corporal Keeshan
+turnin Underbelly Scales | Redridge Mountains 25.9 47.3 | Verner Osgood
 turnin Howling in the Hills | Redridge Mountains 25.9 47.3 | Verner Osgood
+turnin Tharil'zun | Redridge Mountains 28.4 49.0 | Marshal Marris
+turnin Shadow Magic | Redridge Mountains 28.4 49.0 | Marshal Marris
+turnin The Everstill Bridge | Redridge Mountains 27.0 48.6 | Foreman Oslow
 turnin Missing In Action | Redridge Mountains 28.4 49.0 | Marshal Marris
 turnin Blackrock Bounty | Redridge Mountains 26.4 57.8 | Guard Howe
 do Murloc Poachers | Westfall 55.9 7.6
+turnin Selling Fish | Redridge Mountains 22.6 47.4 | Dockmaster Baren
 turnin Murloc Poachers | Redridge Mountains 22.6 47.4 | Dockmaster Baren
 accept What Comes Around... | Redridge Mountains 21.2 46.6 | Guard Berton
 accept Wanted: Gath'Ilzogg | Redridge Mountains 24.5 46.2 | Wanted: Gath'Ilzogg
 turnin What Comes Around... | Redridge Mountains 21.2 46.6 | Guard Berton
 do Wanted: Gath'Ilzogg | Redridge Mountains 64.5 55.8
-turnin Wanted: Gath'Ilzogg | Redridge Mountains 24.9 44.4 | Magistrate Solomon
 accept Morganth | Redridge Mountains 79.4 46.8 | Old Lion Statue
 do Morganth | Redridge Mountains 75.0 49.5
+turnin Wanted: Gath'Ilzogg | Redridge Mountains 24.9 44.4 | Magistrate Solomon
+turnin Solomon's Law | Redridge Mountains 24.6 44.3 | Bailiff Conacher
+turnin Wanted: Lieutenant Fangore | Redridge Mountains 24.9 44.4 | Magistrate Solomon
 accept The True Masters | Redridge Mountains 24.9 44.4 | Magistrate Solomon
 accept The True Masters | Redridge Mountains 24.9 44.4 | Magistrate Solomon
 # Turned in outside Redridge Mountains: on your way out of the zone.
@@ -6706,7 +6557,6 @@ accept Hostile Takeover | Stranglethorn Vale 27.0 77.1 | Kebok
 accept Fine Gold Thread | Stranglethorn Vale 28.7 76.9 | Xizk Goodstitch
 accept The Haunted Isle | Stranglethorn Vale 26.9 77.2 | Krazek
 accept "Pretty Boy" Duncan | Stranglethorn Vale 27.3 77.5 | Catelyn the Blade
-turnin Investigate the Camp | Stranglethorn Vale 26.9 77.2 | Krazek
 turnin The Haunted Isle | Stranglethorn Vale 27.2 76.9 | Baron Revilgaz
 accept Rare Fish - Brownell's Blue Striped Racer | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
 accept Rare Fish - Dezian Queenfish | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
@@ -6718,10 +6568,8 @@ accept Goblin Sponsorship | Stranglethorn Vale 26.4 73.6 | Wharfmaster Lozgil
 do "Pretty Boy" Duncan | Stranglethorn Vale 27.4 69.4
 turnin The Stone of the Tides | Stranglethorn Vale 27.2 76.9 | Baron Revilgaz
 turnin Goblin Sponsorship | Stranglethorn Vale 27.2 76.9 | Baron Revilgaz
-turnin "Pretty Boy" Duncan | Stranglethorn Vale 27.3 77.5 | Catelyn the Blade
 accept Goblin Sponsorship | Stranglethorn Vale 27.2 76.9 | Baron Revilgaz
 accept Water Elementals | Stranglethorn Vale 27.2 76.9 | Baron Revilgaz
-turnin Fine Gold Thread | Stranglethorn Vale 28.7 76.9 | Xizk Goodstitch
 do Rare Fish - Brownell's Blue Striped Racer | Stranglethorn Vale 34.6 32.2
 do Rare Fish - Dezian Queenfish | Stranglethorn Vale 34.6 32.2
 do Rare Fish - Keefer's Angelfish | Stranglethorn Vale 34.6 32.2
@@ -6731,7 +6579,6 @@ do Goblin Sponsorship | Stranglethorn Vale 43.3 20.3
 do Supply and Demand | Stranglethorn Vale 39.9 14.4
 accept Welcome to the Jungle | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
 do Singing Blue Shards | Stranglethorn Vale 34.7 6.7
-turnin Supplies to Private Thorsen | Stranglethorn Vale 38.0 3.4 | Private Thorsen
 accept Jungle Secrets | Stranglethorn Vale 38.0 3.4 | Private Thorsen
 accept The Second Rebellion | Stranglethorn Vale 38.0 3.3 | Sergeant Yohwa
 accept Bad Medicine | Stranglethorn Vale 38.0 3.3 | Sergeant Yohwa
@@ -6763,7 +6610,6 @@ accept Kurzen's Mystery | Stranglethorn Vale 37.8 3.6 | Brother Nimetz
 accept Special Forces | Stranglethorn Vale 38.0 3.3 | Sergeant Yohwa
 turnin Patrol Schedules | Stranglethorn Vale 37.7 3.4 | Corporal Sethman
 accept Report to Doren | Stranglethorn Vale 37.7 3.4 | Corporal Sethman
-turnin Report to Doren | Stranglethorn Vale 38.0 3.0 | Lieutenant Doren
 do Special Forces | Stranglethorn Vale 44.2 7.9
 turnin Special Forces | Stranglethorn Vale 38.0 3.0 | Lieutenant Doren
 accept Colonel Kurzen | Stranglethorn Vale 38.0 3.0 | Lieutenant Doren
@@ -6775,34 +6621,27 @@ do Kurzen's Mystery | Stranglethorn Vale 29.5 19.1
 do Chapter I | Stranglethorn Vale 29.8 19.1
 do Tiger Mastery | Stranglethorn Vale 34.0 19.4
 turnin Panther Mastery | Stranglethorn Vale 35.6 10.6 | Sir S. J. Erlgadin
-turnin Chapter I | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
 turnin Tiger Mastery | Stranglethorn Vale 35.6 10.6 | Ajeck Rouack
 accept Tiger Mastery | Stranglethorn Vale 35.6 10.6 | Ajeck Rouack
 accept Panther Mastery | Stranglethorn Vale 35.6 10.6 | Sir S. J. Erlgadin
 accept Chapter II | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
+accept Chapter III | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
 turnin Kurzen's Mystery | Stranglethorn Vale 37.8 3.6 | Brother Nimetz
 accept Troll Witchery | Stranglethorn Vale 37.8 3.6 | Brother Nimetz
 do Colonel Kurzen | Stranglethorn Vale 46.8 6.5
-turnin Colonel Kurzen | Stranglethorn Vale 38.0 3.0 | Lieutenant Doren
-accept Chapter III | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
 do Tiger Mastery | Stranglethorn Vale 32.2 17.4
 do Chapter II | Stranglethorn Vale 29.8 19.1
 do Chapter III | Stranglethorn Vale 29.8 19.1
 do Raptor Mastery | Stranglethorn Vale 24.2 16.2
 do Bloodscalp Ears | Stranglethorn Vale 25.9 12.2
-turnin Tiger Mastery | Stranglethorn Vale 35.6 10.6 | Ajeck Rouack
-turnin Chapter II | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
-turnin Chapter III | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
 turnin Raptor Mastery | Stranglethorn Vale 35.7 10.8 | Hemet Nesingwary
 accept Raptor Mastery | Stranglethorn Vale 35.7 10.8 | Hemet Nesingwary
 accept Chapter IV | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
 accept The Green Hills of Stranglethorn | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
-turnin The Green Hills of Stranglethorn | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
 do Raptor Mastery | Stranglethorn Vale 39.3 19.1
 turnin Raptor Mastery | Stranglethorn Vale 35.7 10.8 | Hemet Nesingwary
 accept Raptor Mastery | Stranglethorn Vale 35.7 10.8 | Hemet Nesingwary
 do Chapter IV | Stranglethorn Vale 25.9 12.2
-turnin Chapter IV | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
 do Water Elementals | Stranglethorn Vale 19.9 24.5
 do Raptor Mastery | Stranglethorn Vale 27.3 43.4
 do Panther Mastery | Stranglethorn Vale 41.3 34.8
@@ -6811,15 +6650,9 @@ turnin Raptor Mastery | Stranglethorn Vale 35.7 10.8 | Hemet Nesingwary
 turnin Panther Mastery | Stranglethorn Vale 35.6 10.6 | Sir S. J. Erlgadin
 accept Panther Mastery | Stranglethorn Vale 35.6 10.6 | Sir S. J. Erlgadin
 accept Raptor Mastery | Stranglethorn Vale 35.7 10.8 | Hemet Nesingwary
-turnin Troll Witchery | Stranglethorn Vale 37.8 3.6 | Brother Nimetz
 do Panther Mastery | Stranglethorn Vale 49.6 24.0
-turnin Panther Mastery | Stranglethorn Vale 35.6 10.6 | Sir S. J. Erlgadin
 do Raptor Mastery | Stranglethorn Vale 28.7 44.8
-turnin Rare Fish - Brownell's Blue Striped Racer | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
-turnin Rare Fish - Dezian Queenfish | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
-turnin Rare Fish - Keefer's Angelfish | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
-turnin Apprentice Angler | Stranglethorn Vale 26.7 76.4 | Jang
-turnin Hostile Takeover | Stranglethorn Vale 27.0 77.1 | Kebok
+turnin "Pretty Boy" Duncan | Stranglethorn Vale 27.3 77.5 | Catelyn the Blade
 turnin Goblin Sponsorship | Stranglethorn Vale 27.2 76.9 | Baron Revilgaz
 turnin Supply and Demand | Stranglethorn Vale 28.3 77.6 | Drizzlik
 turnin Singing Blue Shards | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
@@ -6840,7 +6673,6 @@ accept Zanzil's Secret | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
 accept Stoley's Debt | Stranglethorn Vale 27.8 77.1 | "Sea Wolf" MacKinley
 accept Stranglethorn Fever | Stranglethorn Vale 27.6 76.7 | Fin Fizracket
 turnin Krazek's Cookery | Stranglethorn Vale 26.9 77.2 | Krazek
-turnin Stranglethorn Fever | Stranglethorn Vale 27.6 76.7 | Fin Fizracket
 accept Favor for Krazek | Stranglethorn Vale 26.9 77.2 | Krazek
 accept The Curse of the Tides | Stranglethorn Vale 27.3 77.5 | Catelyn the Blade
 accept Tran'rek | Stranglethorn Vale 26.9 77.2 | Krazek
@@ -6851,18 +6683,17 @@ accept The Bloodsail Buccaneers | Stranglethorn Vale 28.1 76.2 | First Mate Craz
 turnin The Bloodsail Buccaneers | Stranglethorn Vale 27.2 77.0 | Fleet Master Seahorn
 accept Up to Snuff | Stranglethorn Vale 26.9 77.4 | Deeg
 do Up to Snuff | Stranglethorn Vale 32.3 71.7
-turnin Up to Snuff | Stranglethorn Vale 26.9 77.4 | Deeg
 accept The Bloodsail Buccaneers | Stranglethorn Vale 27.2 77.0 | Fleet Master Seahorn
 do The Bloodsail Buccaneers | Stranglethorn Vale 33.8 86.2
 turnin The Bloodsail Buccaneers | Stranglethorn Vale 27.2 77.0 | Fleet Master Seahorn
 accept The Bloodsail Buccaneers | Stranglethorn Vale 27.2 77.0 | Fleet Master Seahorn
 do The Bloodsail Buccaneers | Stranglethorn Vale 32.9 88.2
+turnin Stranglethorn Fever | Stranglethorn Vale 27.6 76.7 | Fin Fizracket
 turnin The Bloodsail Buccaneers | Stranglethorn Vale 27.2 77.0 | Fleet Master Seahorn
 accept Membership Card Renewal | Stranglethorn Vale 28.4 76.4 | Oglethorpe Obnoticus
-turnin Membership Card Renewal | Stranglethorn Vale 28.4 76.4 | Oglethorpe Obnoticus
 accept Keep An Eye Out | Stranglethorn Vale 28.6 75.9 | Dizzy One-Eye
 do Keep An Eye Out | Stranglethorn Vale 32.3 71.7
-turnin Keep An Eye Out | Stranglethorn Vale 28.6 75.9 | Dizzy One-Eye
+accept Traitor to the Bloodsail | Stranglethorn Vale 31.8 70.9 | Bloodsail Traitor
 do Akiris by the Bundle | Stranglethorn Vale 27.9 61.6
 do Scaring Shaky | Stranglethorn Vale 34.4 62.5
 accept Stranglethorn Fever | Stranglethorn Vale 35.3 60.4 | Witch Doctor Unbagwa
@@ -6874,27 +6705,32 @@ turnin The Mithril Order | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 accept Smelt On, Smelt Off | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 turnin Smelt On, Smelt Off | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 accept Galvan's Finest Pupil | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
+accept The Art of the Imbue | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
+accept The Great Silver Deceiver | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 do Some Assembly Required | Stranglethorn Vale 41.4 20.7
 do Stranglethorn Fever | Stranglethorn Vale 36.6 16.8
+turnin Panther Mastery | Stranglethorn Vale 35.6 10.6 | Sir S. J. Erlgadin
+turnin Tiger Mastery | Stranglethorn Vale 35.6 10.6 | Ajeck Rouack
 turnin Raptor Mastery | Stranglethorn Vale 35.7 10.8 | Hemet Nesingwary
 accept Big Game Hunter | Stranglethorn Vale 35.7 10.8 | Hemet Nesingwary
 do The Curse of the Tides | Stranglethorn Vale 22.7 24.1
 do Big Game Hunter | Stranglethorn Vale 38.2 35.6
+turnin Chapter I | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
+turnin Chapter II | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
+turnin Chapter III | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
+turnin The Green Hills of Stranglethorn | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
+turnin Chapter IV | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
 turnin Big Game Hunter | Stranglethorn Vale 35.7 10.8 | Hemet Nesingwary
+turnin Troll Witchery | Stranglethorn Vale 37.8 3.6 | Brother Nimetz
+turnin Colonel Kurzen | Stranglethorn Vale 38.0 3.0 | Lieutenant Doren
 accept Mai'Zoth | Stranglethorn Vale 37.8 3.6 | Brother Nimetz
 do Mai'Zoth | Stranglethorn Vale 52.9 27.6
-turnin Mai'Zoth | Stranglethorn Vale 37.8 3.6 | Brother Nimetz
-accept The Art of the Imbue | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 turnin Stranglethorn Fever | Stranglethorn Vale 35.3 60.4 | Witch Doctor Unbagwa
 turnin Scaring Shaky | Stranglethorn Vale 26.9 73.6 | "Shaky" Phillipe
 accept Return to MacKinley | Stranglethorn Vale 26.9 73.6 | "Shaky" Phillipe
 accept The Captain's Chest | Stranglethorn Vale 26.7 73.6 | Captain Hecklebury Smotts
 turnin Akiris by the Bundle | Stranglethorn Vale 26.8 76.4 | Privateer Bloads
-turnin Fool's Stout | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
 turnin Zanzil's Secret | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
-turnin Venture Company Mining | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
-turnin Skullsplitter Tusks | Stranglethorn Vale 27.0 77.1 | Kebok
-turnin The Curse of the Tides | Stranglethorn Vale 27.2 76.9 | Baron Revilgaz
 turnin Return to MacKinley | Stranglethorn Vale 27.8 77.1 | "Sea Wolf" MacKinley
 accept Akiris by the Bundle | Stranglethorn Vale 26.8 76.4 | Privateer Bloads
 accept Voodoo Dues | Stranglethorn Vale 27.8 77.1 | "Sea Wolf" MacKinley
@@ -6905,19 +6741,15 @@ accept Excelsior | Stranglethorn Vale 28.3 77.6 | Drizzlik
 do The Captain's Chest | Stranglethorn Vale 37.0 69.7
 do Voodoo Dues | Stranglethorn Vale 35.3 51.3
 do Excelsior | Stranglethorn Vale 29.8 25.5
-accept The Great Silver Deceiver | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 turnin The Captain's Chest | Stranglethorn Vale 26.7 73.6 | Captain Hecklebury Smotts
 accept The Captain's Cutlass | Stranglethorn Vale 26.7 73.6 | Captain Hecklebury Smotts
 turnin The Captain's Cutlass | Stranglethorn Vale 26.7 73.6 | Sprogger
 accept Facing Negolash | Stranglethorn Vale 26.7 73.6 | Sprogger
 turnin Facing Negolash | Stranglethorn Vale 26.7 73.6 | Captain Hecklebury Smotts
 turnin Voodoo Dues | Stranglethorn Vale 27.8 77.1 | "Sea Wolf" MacKinley
-turnin Excelsior | Stranglethorn Vale 28.3 77.6 | Drizzlik
 accept Cracking Maury's Foot | Stranglethorn Vale 27.8 77.1 | "Sea Wolf" MacKinley
 accept An OOX of Your Own | Stranglethorn Vale 28.4 76.4 | Oglethorpe Obnoticus
-turnin An OOX of Your Own | Stranglethorn Vale 28.4 76.4 | Oglethorpe Obnoticus
 do Cracking Maury's Foot | Stranglethorn Vale 51.5 28.5
-turnin Cracking Maury's Foot | Stranglethorn Vale 27.8 77.1 | "Sea Wolf" MacKinley
 do Dream Dust in the Swamp | Swamp of Sorrows 14.3 61.3
 do Favor for Krazek | Arathi Highlands 83.5 35.5
 do The Art of the Imbue | Duskwood 25.1 38.2
@@ -6925,13 +6757,15 @@ do Whiskey Slim's Lost Grog | The Hinterlands 75.7 64.3
 do The Great Silver Deceiver | Badlands 9.6 93.4
 turnin Dream Dust in the Swamp | Stranglethorn Vale 26.9 77.2 | Krazek
 turnin Favor for Krazek | Stranglethorn Vale 26.9 77.2 | Krazek
-turnin Whiskey Slim's Lost Grog | Stranglethorn Vale 27.1 77.4 | Whiskey Slim
 accept Rumors for Kravel | Stranglethorn Vale 26.9 77.2 | Krazek
 accept Return to Corporal Kaleb | Stranglethorn Vale 26.9 77.2 | Krazek
+accept Winterhoof the Elder | Stranglethorn Vale 26.5 76.5 | Elder Winterhoof
 turnin The Art of the Imbue | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 turnin The Great Silver Deceiver | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 accept Expert Blacksmith! | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
-turnin Expert Blacksmith! | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
+turnin Mai'Zoth | Stranglethorn Vale 37.8 3.6 | Brother Nimetz
+turnin Supplies to Private Thorsen | Stranglethorn Vale 38.0 3.4 | Private Thorsen
+turnin Report to Doren | Stranglethorn Vale 38.0 3.0 | Lieutenant Doren
 turnin Return to Corporal Kaleb | Stranglethorn Vale 37.7 3.3 | Corporal Kaleb
 accept Message in a Bottle | Stranglethorn Vale 38.5 80.6 | Princess Poobah
 do Message in a Bottle | Stranglethorn Vale 41.0 83.9
@@ -6939,21 +6773,19 @@ turnin Message in a Bottle | Stranglethorn Vale 38.5 80.6 | Princess Poobah
 accept Enticing Negolash | Stranglethorn Vale 32.5 82.0 | Ruined Lifeboat
 turnin Enticing Negolash | Stranglethorn Vale 32.5 82.0 | Ruined Lifeboat
 accept Dressing the Part | Stranglethorn Vale 30.6 90.6 | Fleet Master Firallon
-turnin Dressing the Part | Stranglethorn Vale 30.6 90.6 | Fleet Master Firallon
 accept Arena Grandmaster | Stranglethorn Vale 29.6 47.4 | Short John Mithril
 turnin Arena Grandmaster | Stranglethorn Vale 29.6 47.4 | Short John Mithril
+turnin Expert Blacksmith! | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 accept Enchanted Azsharite Fel Weaponry | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 turnin Enchanted Azsharite Fel Weaponry | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 accept Return to the Blasted Lands | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 accept Starglade the Elder | Stranglethorn Vale 53.1 18.4 | Elder Starglade
 turnin Starglade the Elder | Stranglethorn Vale 53.1 18.4 | Elder Starglade
-accept Traitor to the Bloodsail | Stranglethorn Vale 31.8 70.9 | Bloodsail Traitor
 accept Avast Ye, Scallywag | Stranglethorn Vale 27.4 69.4 | "Pretty Boy" Duncan
-accept Winterhoof the Elder | Stranglethorn Vale 26.5 76.5 | Elder Winterhoof
-turnin Winterhoof the Elder | Stranglethorn Vale 26.5 76.5 | Elder Winterhoof
-turnin Avast Ye, Scallywag | Stranglethorn Vale 30.6 90.6 | Fleet Master Firallon
 accept Avast Ye, Admiral! | Stranglethorn Vale 30.6 90.6 | Fleet Master Firallon
 do Avast Ye, Admiral! | Stranglethorn Vale 27.2 76.9
+turnin Avast Ye, Scallywag | Stranglethorn Vale 30.6 90.6 | Fleet Master Firallon
+turnin Dressing the Part | Stranglethorn Vale 30.6 90.6 | Fleet Master Firallon
 turnin Avast Ye, Admiral! | Stranglethorn Vale 30.6 90.6 | Fleet Master Firallon
 do Traitor to the Bloodsail | Duskwood 25.1 38.2
 turnin Traitor to the Bloodsail | Stranglethorn Vale 31.8 70.9 | Bloodsail Traitor
@@ -7093,6 +6925,25 @@ turnin The Eye of Zuldazar | Stranglethorn Vale 15.3 16.1 | Al'tabim the All-See
 turnin The Pebble of Kajaro | Stranglethorn Vale 15.3 16.1 | Al'tabim the All-Seeing
 accept Master Angler | Stranglethorn Vale 27.4 76.9 | Riggle Bassbait
 do Master Angler | Stranglethorn Vale 34.6 32.2
+turnin Winterhoof the Elder | Stranglethorn Vale 26.5 76.5 | Elder Winterhoof
+turnin Up to Snuff | Stranglethorn Vale 26.9 77.4 | Deeg
+turnin Hostile Takeover | Stranglethorn Vale 27.0 77.1 | Kebok
+turnin Apprentice Angler | Stranglethorn Vale 26.7 76.4 | Jang
+turnin Rare Fish - Keefer's Angelfish | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
+turnin Rare Fish - Dezian Queenfish | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
+turnin Rare Fish - Brownell's Blue Striped Racer | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
+turnin Investigate the Camp | Stranglethorn Vale 26.9 77.2 | Krazek
+turnin Fool's Stout | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
+turnin Venture Company Mining | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
+turnin Skullsplitter Tusks | Stranglethorn Vale 27.0 77.1 | Kebok
+turnin The Curse of the Tides | Stranglethorn Vale 27.2 76.9 | Baron Revilgaz
+turnin Cracking Maury's Foot | Stranglethorn Vale 27.8 77.1 | "Sea Wolf" MacKinley
+turnin Fine Gold Thread | Stranglethorn Vale 28.7 76.9 | Xizk Goodstitch
+turnin Membership Card Renewal | Stranglethorn Vale 28.4 76.4 | Oglethorpe Obnoticus
+turnin Whiskey Slim's Lost Grog | Stranglethorn Vale 27.1 77.4 | Whiskey Slim
+turnin Excelsior | Stranglethorn Vale 28.3 77.6 | Drizzlik
+turnin Keep An Eye Out | Stranglethorn Vale 28.6 75.9 | Dizzy One-Eye
+turnin An OOX of Your Own | Stranglethorn Vale 28.4 76.4 | Oglethorpe Obnoticus
 turnin Master Angler | Stranglethorn Vale 27.4 76.9 | Riggle Bassbait
 # Turned in outside Stranglethorn Vale: on your way out of the zone.
 turnin The Caravan Road | Duskwood 72.5 46.9 | Clerk Daltry
@@ -7121,8 +6972,6 @@ accept Singing Blue Shards | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
 accept Dream Dust in the Swamp | Stranglethorn Vale 26.9 77.2 | Krazek
 accept Hostile Takeover | Stranglethorn Vale 27.0 77.1 | Kebok
 accept Fine Gold Thread | Stranglethorn Vale 28.7 76.9 | Xizk Goodstitch
-turnin Investigate the Camp | Stranglethorn Vale 26.9 77.2 | Krazek
-turnin Gnomer-gooooone! | Stranglethorn Vale 27.6 77.5 | Scooty
 accept Rare Fish - Brownell's Blue Striped Racer | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
 accept Rare Fish - Dezian Queenfish | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
 accept Rare Fish - Keefer's Angelfish | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
@@ -7130,7 +6979,6 @@ accept Apprentice Angler | Stranglethorn Vale 26.7 76.4 | Jang
 accept Goblin Sponsorship | Stranglethorn Vale 26.4 73.6 | Wharfmaster Lozgil
 turnin Goblin Sponsorship | Stranglethorn Vale 27.2 76.9 | Baron Revilgaz
 accept Goblin Sponsorship | Stranglethorn Vale 27.2 76.9 | Baron Revilgaz
-turnin Fine Gold Thread | Stranglethorn Vale 28.7 76.9 | Xizk Goodstitch
 do Rare Fish - Brownell's Blue Striped Racer | Stranglethorn Vale 34.6 32.2
 do Rare Fish - Dezian Queenfish | Stranglethorn Vale 34.6 32.2
 do Rare Fish - Keefer's Angelfish | Stranglethorn Vale 34.6 32.2
@@ -7143,7 +6991,6 @@ accept The Vile Reef | Stranglethorn Vale 32.3 27.7 | Kin'weelay
 accept Trollbane | Stranglethorn Vale 32.2 27.7 | Nimboya
 accept Marg Speaks | Stranglethorn Vale 32.2 27.6 | Bubbling Cauldron
 do The Vile Reef | Stranglethorn Vale 24.8 23.0
-turnin The Vile Reef | Stranglethorn Vale 32.3 27.7 | Kin'weelay
 do The Defense of Grom'gol | Stranglethorn Vale 39.3 19.1
 do Goblin Sponsorship | Stranglethorn Vale 43.3 20.3
 do Hostile Takeover | Stranglethorn Vale 44.7 22.2
@@ -7159,7 +7006,6 @@ turnin Panther Mastery | Stranglethorn Vale 35.6 10.6 | Sir S. J. Erlgadin
 accept Tiger Mastery | Stranglethorn Vale 35.6 10.6 | Ajeck Rouack
 do Singing Blue Shards | Stranglethorn Vale 34.7 6.7
 do Tiger Mastery | Stranglethorn Vale 38.7 15.4
-turnin Tiger Mastery | Stranglethorn Vale 35.6 10.6 | Ajeck Rouack
 accept Panther Mastery | Stranglethorn Vale 35.6 10.6 | Sir S. J. Erlgadin
 do Panther Mastery | Stranglethorn Vale 28.9 15.9
 do Chapter I | Stranglethorn Vale 29.8 19.1
@@ -7167,9 +7013,8 @@ do Chapter II | Stranglethorn Vale 29.8 19.1
 do Bloodscalp Ears | Stranglethorn Vale 25.9 12.2
 do Hunt for Yenniku | Stranglethorn Vale 25.9 12.2
 do Bloody Bone Necklaces | Stranglethorn Vale 25.9 12.2
+turnin Tiger Mastery | Stranglethorn Vale 35.6 10.6 | Ajeck Rouack
 turnin Panther Mastery | Stranglethorn Vale 35.6 10.6 | Sir S. J. Erlgadin
-turnin Chapter I | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
-turnin Chapter II | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
 accept Tiger Mastery | Stranglethorn Vale 35.6 10.6 | Ajeck Rouack
 accept Raptor Mastery | Stranglethorn Vale 35.7 10.8 | Hemet Nesingwary
 accept Panther Mastery | Stranglethorn Vale 35.6 10.6 | Sir S. J. Erlgadin
@@ -7183,15 +7028,12 @@ turnin Bloody Bone Necklaces | Stranglethorn Vale 32.3 27.7 | Kin'weelay
 accept Headhunting | Stranglethorn Vale 32.2 27.7 | Nimboya
 accept The Defense of Grom'gol | Stranglethorn Vale 32.2 28.9 | Commander Aggro'gosh
 accept Grim Message | Stranglethorn Vale 32.2 27.7 | Nimboya
-turnin Grim Message | Stranglethorn Vale 32.2 27.7 | Nimboya
 accept Split Bone Necklace | Stranglethorn Vale 32.3 27.7 | Kin'weelay
 turnin Mok'thardin's Enchantment | Stranglethorn Vale 32.1 29.2 | Far Seer Mok'thardin
 accept Mok'thardin's Enchantment | Stranglethorn Vale 32.1 29.2 | Far Seer Mok'thardin
 do The Defense of Grom'gol | Stranglethorn Vale 35.6 30.9
-turnin The Defense of Grom'gol | Stranglethorn Vale 32.2 28.9 | Commander Aggro'gosh
 do Panther Mastery | Stranglethorn Vale 41.3 34.8
 do Split Bone Necklace | Stranglethorn Vale 47.2 38.6
-turnin Split Bone Necklace | Stranglethorn Vale 32.3 27.7 | Kin'weelay
 do Raptor Mastery | Stranglethorn Vale 24.2 16.2
 do Headhunting | Stranglethorn Vale 20.0 11.7
 turnin Tiger Mastery | Stranglethorn Vale 35.6 10.6 | Ajeck Rouack
@@ -7202,14 +7044,10 @@ accept Tiger Mastery | Stranglethorn Vale 35.6 10.6 | Ajeck Rouack
 accept Chapter III | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
 accept Chapter IV | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
 accept Panther Mastery | Stranglethorn Vale 35.6 10.6 | Sir S. J. Erlgadin
+accept The Green Hills of Stranglethorn | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
 do Tiger Mastery | Stranglethorn Vale 32.2 17.4
 do Chapter III | Stranglethorn Vale 29.8 19.1
 do Chapter IV | Stranglethorn Vale 25.9 12.2
-turnin Tiger Mastery | Stranglethorn Vale 35.6 10.6 | Ajeck Rouack
-turnin Chapter III | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
-turnin Chapter IV | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
-accept The Green Hills of Stranglethorn | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
-turnin The Green Hills of Stranglethorn | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
 do Raptor Mastery | Stranglethorn Vale 39.3 19.1
 do Panther Mastery | Stranglethorn Vale 49.6 24.0
 turnin Headhunting | Stranglethorn Vale 32.2 27.7 | Nimboya
@@ -7219,19 +7057,14 @@ turnin Mok'thardin's Enchantment | Stranglethorn Vale 32.1 29.2 | Far Seer Mok't
 accept Mok'thardin's Enchantment | Stranglethorn Vale 32.1 29.2 | Far Seer Mok'thardin
 do Bloodscalp Clan Heads | Stranglethorn Vale 23.4 8.1
 turnin Raptor Mastery | Stranglethorn Vale 35.7 10.8 | Hemet Nesingwary
-turnin Panther Mastery | Stranglethorn Vale 35.6 10.6 | Sir S. J. Erlgadin
 accept Raptor Mastery | Stranglethorn Vale 35.7 10.8 | Hemet Nesingwary
 turnin Bloodscalp Clan Heads | Stranglethorn Vale 32.2 27.6 | Bubbling Cauldron
 accept Speaking with Nezzliok | Stranglethorn Vale 32.2 27.6 | Bubbling Cauldron
+accept Speaking with Gan'zulah | Stranglethorn Vale 32.2 27.6 | Bubbling Cauldron
 do Speaking with Nezzliok | Stranglethorn Vale 46.1 32.3
 do Raptor Mastery | Stranglethorn Vale 27.3 43.4
 do Mok'thardin's Enchantment | Stranglethorn Vale 34.4 62.5
-turnin Rare Fish - Brownell's Blue Striped Racer | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
-turnin Rare Fish - Dezian Queenfish | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
-turnin Rare Fish - Keefer's Angelfish | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
-turnin Apprentice Angler | Stranglethorn Vale 26.7 76.4 | Jang
 turnin Goblin Sponsorship | Stranglethorn Vale 27.2 76.9 | Baron Revilgaz
-turnin Hostile Takeover | Stranglethorn Vale 27.0 77.1 | Kebok
 turnin Supply and Demand | Stranglethorn Vale 28.3 77.6 | Drizzlik
 turnin Singing Blue Shards | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
 turnin Bloodscalp Ears | Stranglethorn Vale 27.0 77.1 | Kebok
@@ -7248,7 +7081,6 @@ accept Fool's Stout | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
 accept Zanzil's Secret | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
 accept Stoley's Debt | Stranglethorn Vale 27.8 77.1 | "Sea Wolf" MacKinley
 accept Stranglethorn Fever | Stranglethorn Vale 27.6 76.7 | Fin Fizracket
-turnin Stranglethorn Fever | Stranglethorn Vale 27.6 76.7 | Fin Fizracket
 accept Tran'rek | Stranglethorn Vale 26.9 77.2 | Krazek
 turnin The Bloodsail Buccaneers | Stranglethorn Vale 27.3 69.5 | Bloodsail Correspondence
 accept The Bloodsail Buccaneers | Stranglethorn Vale 27.3 69.5 | Bloodsail Correspondence
@@ -7257,20 +7089,19 @@ accept The Bloodsail Buccaneers | Stranglethorn Vale 28.1 76.2 | First Mate Craz
 turnin The Bloodsail Buccaneers | Stranglethorn Vale 27.2 77.0 | Fleet Master Seahorn
 accept Up to Snuff | Stranglethorn Vale 26.9 77.4 | Deeg
 do Up to Snuff | Stranglethorn Vale 32.3 71.7
-turnin Up to Snuff | Stranglethorn Vale 26.9 77.4 | Deeg
 accept The Bloodsail Buccaneers | Stranglethorn Vale 27.2 77.0 | Fleet Master Seahorn
 do The Bloodsail Buccaneers | Stranglethorn Vale 33.8 86.2
 turnin The Bloodsail Buccaneers | Stranglethorn Vale 27.2 77.0 | Fleet Master Seahorn
 accept The Bloodsail Buccaneers | Stranglethorn Vale 27.2 77.0 | Fleet Master Seahorn
 do The Bloodsail Buccaneers | Stranglethorn Vale 32.9 88.2
+turnin Stranglethorn Fever | Stranglethorn Vale 27.6 76.7 | Fin Fizracket
 turnin The Bloodsail Buccaneers | Stranglethorn Vale 27.2 77.0 | Fleet Master Seahorn
 accept The Pledge of Secrecy | Stranglethorn Vale 28.4 76.4 | Oglethorpe Obnoticus
 turnin The Pledge of Secrecy | Stranglethorn Vale 28.4 76.4 | Oglethorpe Obnoticus
 accept Keep An Eye Out | Stranglethorn Vale 28.6 75.9 | Dizzy One-Eye
 do Keep An Eye Out | Stranglethorn Vale 32.3 71.7
-turnin Keep An Eye Out | Stranglethorn Vale 28.6 75.9 | Dizzy One-Eye
+accept Traitor to the Bloodsail | Stranglethorn Vale 31.8 70.9 | Bloodsail Traitor
 accept Show Your Work | Stranglethorn Vale 28.4 76.4 | Oglethorpe Obnoticus
-turnin Show Your Work | Stranglethorn Vale 28.4 76.4 | Oglethorpe Obnoticus
 do Akiris by the Bundle | Stranglethorn Vale 27.9 61.6
 do Scaring Shaky | Stranglethorn Vale 34.4 62.5
 accept Stranglethorn Fever | Stranglethorn Vale 35.3 60.4 | Witch Doctor Unbagwa
@@ -7280,8 +7111,6 @@ do Venture Company Mining | Stranglethorn Vale 41.7 43.9
 do Skullsplitter Tusks | Stranglethorn Vale 47.2 38.6
 turnin Mok'thardin's Enchantment | Stranglethorn Vale 32.1 29.2 | Far Seer Mok'thardin
 accept Mok'thardin's Enchantment | Stranglethorn Vale 32.1 29.2 | Far Seer Mok'thardin
-turnin Speaking with Nezzliok | Stranglethorn Vale 32.2 27.6 | Bubbling Cauldron
-accept Speaking with Gan'zulah | Stranglethorn Vale 32.2 27.6 | Bubbling Cauldron
 do Some Assembly Required | Stranglethorn Vale 41.4 20.7
 do Stranglethorn Fever | Stranglethorn Vale 36.6 16.8
 turnin Raptor Mastery | Stranglethorn Vale 35.7 10.8 | Hemet Nesingwary
@@ -7290,6 +7119,8 @@ turnin The Mithril Order | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 accept Smelt On, Smelt Off | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 turnin Smelt On, Smelt Off | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 accept Galvan's Finest Pupil | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
+accept The Art of the Imbue | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
+accept The Great Silver Deceiver | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 do Speaking with Gan'zulah | Stranglethorn Vale 46.2 43.0
 do Raptor Mastery | Stranglethorn Vale 28.7 44.8
 do Mok'thardin's Enchantment | Stranglethorn Vale 27.9 61.6
@@ -7299,11 +7130,7 @@ turnin Filling the Soul Gem | Stranglethorn Vale 39.0 58.4 | Yenniku
 turnin Scaring Shaky | Stranglethorn Vale 26.9 73.6 | "Shaky" Phillipe
 accept Return to MacKinley | Stranglethorn Vale 26.9 73.6 | "Shaky" Phillipe
 accept The Captain's Chest | Stranglethorn Vale 26.7 73.6 | Captain Hecklebury Smotts
-turnin Akiris by the Bundle | Stranglethorn Vale 26.8 76.4 | Privateer Bloads
-turnin Fool's Stout | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
 turnin Zanzil's Secret | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
-turnin Venture Company Mining | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
-turnin Skullsplitter Tusks | Stranglethorn Vale 27.0 77.1 | Kebok
 turnin Return to MacKinley | Stranglethorn Vale 27.8 77.1 | "Sea Wolf" MacKinley
 accept Voodoo Dues | Stranglethorn Vale 27.8 77.1 | "Sea Wolf" MacKinley
 accept Zanzil's Mixture and a Fool's Stout | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
@@ -7313,31 +7140,39 @@ accept Excelsior | Stranglethorn Vale 28.3 77.6 | Drizzlik
 do The Captain's Chest | Stranglethorn Vale 37.0 69.7
 do Voodoo Dues | Stranglethorn Vale 35.3 51.3
 do Excelsior | Stranglethorn Vale 29.8 25.5
+turnin Speaking with Nezzliok | Stranglethorn Vale 32.2 27.6 | Bubbling Cauldron
 turnin Speaking with Gan'zulah | Stranglethorn Vale 32.2 27.6 | Bubbling Cauldron
 accept The Fate of Yenniku | Stranglethorn Vale 32.2 27.6 | Bubbling Cauldron
 turnin The Fate of Yenniku | Stranglethorn Vale 32.3 27.7 | Kin'weelay
 accept The Singing Crystals | Stranglethorn Vale 32.3 27.7 | Kin'weelay
-turnin Mok'thardin's Enchantment | Stranglethorn Vale 32.1 29.2 | Far Seer Mok'thardin
-accept The Art of the Imbue | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
-accept The Great Silver Deceiver | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
+turnin Tiger Mastery | Stranglethorn Vale 35.6 10.6 | Ajeck Rouack
+turnin Panther Mastery | Stranglethorn Vale 35.6 10.6 | Sir S. J. Erlgadin
 turnin Raptor Mastery | Stranglethorn Vale 35.7 10.8 | Hemet Nesingwary
 accept Big Game Hunter | Stranglethorn Vale 35.7 10.8 | Hemet Nesingwary
 do Big Game Hunter | Stranglethorn Vale 38.2 35.6
 do The Singing Crystals | Stranglethorn Vale 42.7 47.8
 turnin The Singing Crystals | Stranglethorn Vale 32.3 27.7 | Kin'weelay
 accept The Mind's Eye | Stranglethorn Vale 32.3 27.7 | Kin'weelay
+turnin Chapter II | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
+turnin Chapter I | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
+turnin Chapter III | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
+turnin Chapter IV | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
+turnin The Green Hills of Stranglethorn | Stranglethorn Vale 35.7 10.5 | Barnil Stonepot
 turnin Big Game Hunter | Stranglethorn Vale 35.7 10.8 | Hemet Nesingwary
 do The Mind's Eye | Stranglethorn Vale 52.9 27.6
+turnin Mok'thardin's Enchantment | Stranglethorn Vale 32.1 29.2 | Far Seer Mok'thardin
+turnin The Defense of Grom'gol | Stranglethorn Vale 32.2 28.9 | Commander Aggro'gosh
+turnin Grim Message | Stranglethorn Vale 32.2 27.7 | Nimboya
+turnin The Vile Reef | Stranglethorn Vale 32.3 27.7 | Kin'weelay
+turnin Split Bone Necklace | Stranglethorn Vale 32.3 27.7 | Kin'weelay
 turnin The Mind's Eye | Stranglethorn Vale 32.3 27.7 | Kin'weelay
 accept Saving Yenniku | Stranglethorn Vale 32.3 27.7 | Kin'weelay
 turnin Saving Yenniku | Stranglethorn Vale 32.2 27.7 | Nimboya
 turnin The Captain's Chest | Stranglethorn Vale 26.7 73.6 | Captain Hecklebury Smotts
 accept The Captain's Cutlass | Stranglethorn Vale 26.7 73.6 | Captain Hecklebury Smotts
 turnin Voodoo Dues | Stranglethorn Vale 27.8 77.1 | "Sea Wolf" MacKinley
-turnin Excelsior | Stranglethorn Vale 28.3 77.6 | Drizzlik
 accept Cracking Maury's Foot | Stranglethorn Vale 27.8 77.1 | "Sea Wolf" MacKinley
 accept An OOX of Your Own | Stranglethorn Vale 28.4 76.4 | Oglethorpe Obnoticus
-turnin An OOX of Your Own | Stranglethorn Vale 28.4 76.4 | Oglethorpe Obnoticus
 turnin The Captain's Cutlass | Stranglethorn Vale 26.7 73.6 | Sprogger
 accept Facing Negolash | Stranglethorn Vale 26.7 73.6 | Sprogger
 turnin Facing Negolash | Stranglethorn Vale 26.7 73.6 | Captain Hecklebury Smotts
@@ -7345,39 +7180,35 @@ accept Message in a Bottle | Stranglethorn Vale 38.5 80.6 | Princess Poobah
 do Message in a Bottle | Stranglethorn Vale 41.0 83.9
 turnin Message in a Bottle | Stranglethorn Vale 38.5 80.6 | Princess Poobah
 do Cracking Maury's Foot | Stranglethorn Vale 51.5 28.5
-turnin Cracking Maury's Foot | Stranglethorn Vale 27.8 77.1 | "Sea Wolf" MacKinley
 do Dream Dust in the Swamp | Swamp of Sorrows 14.3 61.3
 do Marg Speaks | Dustwallow Marsh 54.2 46.1
 do Whiskey Slim's Lost Grog | The Hinterlands 75.7 64.3
 do The Art of the Imbue | Duskwood 25.1 38.2
 do The Great Silver Deceiver | Badlands 9.6 93.4
 turnin Dream Dust in the Swamp | Stranglethorn Vale 26.9 77.2 | Krazek
-turnin Whiskey Slim's Lost Grog | Stranglethorn Vale 27.1 77.4 | Whiskey Slim
 accept Rumors for Kravel | Stranglethorn Vale 26.9 77.2 | Krazek
+accept Winterhoof the Elder | Stranglethorn Vale 26.5 76.5 | Elder Winterhoof
 turnin The Art of the Imbue | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 turnin The Great Silver Deceiver | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 accept Expert Blacksmith! | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
-turnin Expert Blacksmith! | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 accept Enticing Negolash | Stranglethorn Vale 32.5 82.0 | Ruined Lifeboat
 turnin Enticing Negolash | Stranglethorn Vale 32.5 82.0 | Ruined Lifeboat
 accept Dressing the Part | Stranglethorn Vale 30.6 90.6 | Fleet Master Firallon
-turnin Dressing the Part | Stranglethorn Vale 30.6 90.6 | Fleet Master Firallon
 accept Arena Grandmaster | Stranglethorn Vale 29.6 47.4 | Short John Mithril
 turnin Arena Grandmaster | Stranglethorn Vale 29.6 47.4 | Short John Mithril
 accept Tribal Leatherworking | Stranglethorn Vale 36.6 34.1 | Se'Jib
 turnin Tribal Leatherworking | Stranglethorn Vale 36.6 34.1 | Se'Jib
+turnin Expert Blacksmith! | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 accept Enchanted Azsharite Fel Weaponry | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 turnin Enchanted Azsharite Fel Weaponry | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 accept Return to the Blasted Lands | Stranglethorn Vale 50.6 20.5 | Galvan the Ancient
 accept Starglade the Elder | Stranglethorn Vale 53.1 18.4 | Elder Starglade
 turnin Starglade the Elder | Stranglethorn Vale 53.1 18.4 | Elder Starglade
-accept Traitor to the Bloodsail | Stranglethorn Vale 31.8 70.9 | Bloodsail Traitor
 accept Avast Ye, Scallywag | Stranglethorn Vale 27.4 69.4 | "Pretty Boy" Duncan
-accept Winterhoof the Elder | Stranglethorn Vale 26.5 76.5 | Elder Winterhoof
-turnin Winterhoof the Elder | Stranglethorn Vale 26.5 76.5 | Elder Winterhoof
-turnin Avast Ye, Scallywag | Stranglethorn Vale 30.6 90.6 | Fleet Master Firallon
 accept Avast Ye, Admiral! | Stranglethorn Vale 30.6 90.6 | Fleet Master Firallon
 do Avast Ye, Admiral! | Stranglethorn Vale 27.2 76.9
+turnin Avast Ye, Scallywag | Stranglethorn Vale 30.6 90.6 | Fleet Master Firallon
+turnin Dressing the Part | Stranglethorn Vale 30.6 90.6 | Fleet Master Firallon
 turnin Avast Ye, Admiral! | Stranglethorn Vale 30.6 90.6 | Fleet Master Firallon
 do Traitor to the Bloodsail | Duskwood 25.1 38.2
 turnin Traitor to the Bloodsail | Stranglethorn Vale 31.8 70.9 | Bloodsail Traitor
@@ -7517,6 +7348,26 @@ turnin The Pebble of Kajaro | Stranglethorn Vale 15.3 16.1 | Al'tabim the All-Se
 turnin Vision of Voodress | Stranglethorn Vale 15.3 16.0 | Maywiki of Zuldazar
 accept Master Angler | Stranglethorn Vale 27.4 76.9 | Riggle Bassbait
 do Master Angler | Stranglethorn Vale 34.6 32.2
+turnin Winterhoof the Elder | Stranglethorn Vale 26.5 76.5 | Elder Winterhoof
+turnin Up to Snuff | Stranglethorn Vale 26.9 77.4 | Deeg
+turnin Gnomer-gooooone! | Stranglethorn Vale 27.6 77.5 | Scooty
+turnin Hostile Takeover | Stranglethorn Vale 27.0 77.1 | Kebok
+turnin Apprentice Angler | Stranglethorn Vale 26.7 76.4 | Jang
+turnin Rare Fish - Keefer's Angelfish | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
+turnin Rare Fish - Dezian Queenfish | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
+turnin Rare Fish - Brownell's Blue Striped Racer | Stranglethorn Vale 26.8 76.5 | Fishbot 5000
+turnin Investigate the Camp | Stranglethorn Vale 26.9 77.2 | Krazek
+turnin Akiris by the Bundle | Stranglethorn Vale 26.8 76.4 | Privateer Bloads
+turnin Fool's Stout | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
+turnin Venture Company Mining | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
+turnin Skullsplitter Tusks | Stranglethorn Vale 27.0 77.1 | Kebok
+turnin Cracking Maury's Foot | Stranglethorn Vale 27.8 77.1 | "Sea Wolf" MacKinley
+turnin Fine Gold Thread | Stranglethorn Vale 28.7 76.9 | Xizk Goodstitch
+turnin Keep An Eye Out | Stranglethorn Vale 28.6 75.9 | Dizzy One-Eye
+turnin Show Your Work | Stranglethorn Vale 28.4 76.4 | Oglethorpe Obnoticus
+turnin Whiskey Slim's Lost Grog | Stranglethorn Vale 27.1 77.4 | Whiskey Slim
+turnin Excelsior | Stranglethorn Vale 28.3 77.6 | Drizzlik
+turnin An OOX of Your Own | Stranglethorn Vale 28.4 76.4 | Oglethorpe Obnoticus
 turnin Master Angler | Stranglethorn Vale 27.4 76.9 | Riggle Bassbait
 # Turned in outside Stranglethorn Vale: on your way out of the zone.
 turnin Components for the Enchanted Gold Bloodrobe | The Barrens 62.5 35.4 | Menara Voidrender
@@ -7558,8 +7409,8 @@ accept War on the Shadowsworn | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the 
 do War on the Shadowsworn | Blasted Lands 63.9 40.9
 turnin War on the Shadowsworn | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
 accept Voodoo Feathers | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
-turnin Voodoo Feathers | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
 accept In Eranikus' Own Words | Swamp of Sorrows 13.7 71.7 | Itharius
+turnin Voodoo Feathers | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
 accept A Tale of Sorrow | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
 accept Kirith | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
 turnin A Tale of Sorrow | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
@@ -7596,9 +7447,9 @@ do Pool of Tears | Swamp of Sorrows 71.9 60.5
 turnin Lack of Surplus | Swamp of Sorrows 81.3 81.0 | Tok'Kar
 accept Lack of Surplus | Swamp of Sorrows 81.3 81.0 | Tok'Kar
 do Fresh Meat | Swamp of Sorrows 73.8 98.5
-turnin Fresh Meat | Swamp of Sorrows 44.7 57.2 | Dar
 turnin Pool of Tears | Swamp of Sorrows 47.9 54.8 | Fel'zerul
 accept The Atal'ai Exile | Swamp of Sorrows 47.9 54.8 | Fel'zerul
+accept The Temple of Atal'Hakkar | Swamp of Sorrows 47.9 54.8 | Fel'zerul
 do Draenethyst Crystals | Swamp of Sorrows 57.4 24.9
 accept Galen's Escape | Swamp of Sorrows 65.5 18.2 | Galen Goodward
 do Lack of Surplus | Swamp of Sorrows 76.8 5.8
@@ -7615,14 +7466,12 @@ turnin Threat From the Sea | Swamp of Sorrows 81.3 81.0 | Tok'Kar
 accept Continued Threat | Swamp of Sorrows 83.8 80.4 | Katar
 do Continued Threat | Swamp of Sorrows 62.3 81.0
 turnin Continued Threat | Swamp of Sorrows 83.8 80.4 | Katar
-accept The Temple of Atal'Hakkar | Swamp of Sorrows 47.9 54.8 | Fel'zerul
-turnin The Temple of Atal'Hakkar | Swamp of Sorrows 47.9 54.8 | Fel'zerul
 accept Fall From Grace | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
 turnin Fall From Grace | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
 accept The Disgraced One | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
+turnin The Temple of Atal'Hakkar | Swamp of Sorrows 47.9 54.8 | Fel'zerul
 turnin The Disgraced One | Swamp of Sorrows 47.8 54.9 | Dispatch Commander Ruag
 accept The Missing Orders | Swamp of Sorrows 47.8 54.9 | Dispatch Commander Ruag
-turnin The Missing Orders | Swamp of Sorrows 45.0 57.4 | Bengor
 accept Elemental Mastery | Swamp of Sorrows 48.2 57.9 | Haromm
 accept Warrior Kinship | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
 do Elemental Mastery | Westfall 68.6 73.5
@@ -7632,10 +7481,12 @@ accept War on the Shadowsworn | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the 
 do War on the Shadowsworn | Blasted Lands 63.9 40.9
 turnin War on the Shadowsworn | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
 accept Voodoo Feathers | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
-turnin Voodoo Feathers | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
+turnin The Missing Orders | Swamp of Sorrows 45.0 57.4 | Bengor
+turnin Fresh Meat | Swamp of Sorrows 44.7 57.2 | Dar
 accept The Swamp Talker | Swamp of Sorrows 45.0 57.4 | Bengor
 accept In Eranikus' Own Words | Swamp of Sorrows 13.7 71.7 | Itharius
 do The Swamp Talker | Swamp of Sorrows 62.6 88.1
+turnin Voodoo Feathers | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
 turnin The Swamp Talker | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
 accept A Tale of Sorrow | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
 turnin A Tale of Sorrow | Swamp of Sorrows 34.3 66.1 | Fallen Hero of the Horde
@@ -7675,52 +7526,48 @@ accept Westfall Stew | Westfall 59.9 19.4 | Verna Furlbrow
 accept The Forgotten Heirloom | Westfall 60.0 19.4 | Farmer Furlbrow
 accept Poor Old Blanchy | Westfall 59.9 19.4 | Verna Furlbrow
 do The Forgotten Heirloom | Westfall 49.3 19.3
-turnin The Forgotten Heirloom | Westfall 60.0 19.4 | Farmer Furlbrow
-turnin Goretusk Liver Pie | Westfall 56.4 30.5 | Salma Saldean
 turnin Westfall Stew | Westfall 56.4 30.5 | Salma Saldean
 accept Westfall Stew | Westfall 56.4 30.5 | Salma Saldean
 do Westfall Stew | Westfall 54.8 23.2
-turnin Westfall Stew | Westfall 56.4 30.5 | Salma Saldean
 do The Killing Fields | Westfall 38.0 47.8
 do Poor Old Blanchy | Westfall 45.6 69.8
 do Patrolling Westfall | Westfall 60.9 74.5
-turnin Report to Gryan Stoutmantle | Westfall 56.3 47.5 | Gryan Stoutmantle
 turnin The People's Militia | Westfall 56.3 47.5 | Gryan Stoutmantle
-turnin Patrolling Westfall | Westfall 56.4 47.6 | Captain Danuvin
 accept A Swift Message | Westfall 57.0 47.2 | Quartermaster Lewis
 accept The People's Militia | Westfall 56.3 47.5 | Gryan Stoutmantle
 turnin A Swift Message | Westfall 56.6 52.6 | Thor
 accept Continue to Stormwind | Westfall 56.6 52.6 | Thor
 do The People's Militia | Westfall 29.2 51.0
-turnin The People's Militia | Westfall 56.3 47.5 | Gryan Stoutmantle
+turnin Westfall Stew | Westfall 56.4 30.5 | Salma Saldean
+turnin Goretusk Liver Pie | Westfall 56.4 30.5 | Salma Saldean
 turnin The Killing Fields | Westfall 56.0 31.2 | Farmer Saldean
 accept Red Leather Bandanas | Westfall 54.0 53.0 | Scout Galiaan
 do Red Leather Bandanas | Westfall 49.3 77.3
 turnin Red Leather Bandanas | Westfall 54.0 53.0 | Scout Galiaan
+turnin The Forgotten Heirloom | Westfall 60.0 19.4 | Farmer Furlbrow
 turnin Poor Old Blanchy | Westfall 59.9 19.4 | Verna Furlbrow
 accept Captain Sander's Hidden Treasure | Westfall 25.9 47.8 | Captain's Footlocker
 turnin Captain Sander's Hidden Treasure | Westfall 40.5 47.8 | Broken Barrel
 accept Captain Sander's Hidden Treasure | Westfall 40.5 47.8 | Broken Barrel
 accept Thunderbrew Lager | Westfall 44.6 80.2 | Grimbooze Thunderbrew
 accept Keeper of the Flame | Westfall 30.0 86.0 | Captain Grayson
+accept The Coast Isn't Clear | Westfall 30.0 86.0 | Captain Grayson
+accept The Coastal Menace | Westfall 30.0 86.0 | Captain Grayson
 do Thunderbrew Lager | Westfall 49.0 33.8
 do Keeper of the Flame | Westfall 49.0 33.8
 turnin Captain Sander's Hidden Treasure | Westfall 40.6 17.0 | Old Jug
 accept Captain Sander's Hidden Treasure | Westfall 40.6 17.0 | Old Jug
 turnin Captain Sander's Hidden Treasure | Westfall 26.0 16.9 | Locked Chest
-turnin Thunderbrew Lager | Westfall 44.6 80.2 | Grimbooze Thunderbrew
-turnin Keeper of the Flame | Westfall 30.0 86.0 | Captain Grayson
-accept The People's Militia | Westfall 56.3 47.5 | Gryan Stoutmantle
-do The People's Militia | Westfall 46.4 78.3
 turnin The People's Militia | Westfall 56.3 47.5 | Gryan Stoutmantle
+accept The People's Militia | Westfall 56.3 47.5 | Gryan Stoutmantle
 accept Messenger to Westfall | Westfall 56.3 47.5 | Gryan Stoutmantle
 accept The Defias Brotherhood | Westfall 56.3 47.5 | Gryan Stoutmantle
+do The People's Militia | Westfall 46.4 78.3
 accept The Defias Brotherhood | Westfall 56.3 47.5 | Gryan Stoutmantle
-accept The Coast Isn't Clear | Westfall 30.0 86.0 | Captain Grayson
 do The Coast Isn't Clear | Westfall 28.4 70.3
-turnin The Coast Isn't Clear | Westfall 30.0 86.0 | Captain Grayson
-accept The Coastal Menace | Westfall 30.0 86.0 | Captain Grayson
 do The Coastal Menace | Westfall 29.3 76.0
+turnin The Coast Isn't Clear | Westfall 30.0 86.0 | Captain Grayson
+turnin Keeper of the Flame | Westfall 30.0 86.0 | Captain Grayson
 turnin The Coastal Menace | Westfall 30.0 86.0 | Captain Grayson
 accept The Defias Brotherhood | Westfall 56.3 47.5 | Gryan Stoutmantle
 do The Defias Brotherhood | Westfall 45.1 69.3
@@ -7729,15 +7576,14 @@ accept The Defias Brotherhood | Westfall 55.7 47.5 | The Defias Traitor
 turnin The Defias Brotherhood | Westfall 56.3 47.5 | Gryan Stoutmantle
 accept Red Silk Bandanas | Westfall 56.7 47.4 | Scout Riell
 accept The Defias Brotherhood | Westfall 56.3 47.5 | Gryan Stoutmantle
-turnin The Defias Brotherhood | Westfall 56.3 47.5 | Gryan Stoutmantle
 do Red Silk Bandanas | Westfall 42.9 72.6
-turnin Red Silk Bandanas | Westfall 56.7 47.4 | Scout Riell
 accept Klaven's Tower | Westfall 68.5 70.1 | Agent Kearnen
 do Klaven's Tower | Westfall 70.4 73.9
 accept The Tome of Valor | Westfall 41.7 89.2 | Daphne Stilwell
 turnin The Tome of Valor | Westfall 41.7 89.2 | Daphne Stilwell
 accept The Tome of Valor | Westfall 41.7 89.2 | Daphne Stilwell
 accept The Legend of Stalvan | Westfall 41.5 66.7 | Old Footlocker
+turnin Thunderbrew Lager | Westfall 44.6 80.2 | Grimbooze Thunderbrew
 accept Sweet Amber | Westfall 44.6 80.2 | Grimbooze Thunderbrew
 do Sweet Amber | Stranglethorn Vale 29.0 61.9
 turnin Sweet Amber | Westfall 44.6 80.2 | Grimbooze Thunderbrew
@@ -7753,6 +7599,11 @@ turnin Sweet Amber | Westfall 44.6 80.2 | Grimbooze Thunderbrew
 accept Sweet Amber | Westfall 44.6 80.2 | Grimbooze Thunderbrew
 do Sweet Amber | Searing Gorge 54.5 50.5
 turnin Sweet Amber | Westfall 44.6 80.2 | Grimbooze Thunderbrew
+turnin Red Silk Bandanas | Westfall 56.7 47.4 | Scout Riell
+turnin Patrolling Westfall | Westfall 56.4 47.6 | Captain Danuvin
+turnin Report to Gryan Stoutmantle | Westfall 56.3 47.5 | Gryan Stoutmantle
+turnin The People's Militia | Westfall 56.3 47.5 | Gryan Stoutmantle
+turnin The Defias Brotherhood | Westfall 56.3 47.5 | Gryan Stoutmantle
 accept Skychaser the Elder | Westfall 56.6 47.1 | Elder Skychaser
 turnin Skychaser the Elder | Westfall 56.6 47.1 | Elder Skychaser
 # Turned in outside Westfall: on your way out of the zone.
@@ -7778,15 +7629,12 @@ do Digging Through the Ooze | Wetlands 44.3 24.7
 accept A Dark Threat Looms | Wetlands 50.0 18.2 | Ashlan Stonesmirk
 do Young Crocolisk Skins | Wetlands 65.4 71.0
 turnin Digging Through the Ooze | Wetlands 11.8 58.0 | Sida
-turnin The Absent Minded Prospector | Wetlands 10.8 60.4 | Archaeologist Flagongut
-turnin Daily Delivery | Wetlands 8.6 55.7 | James Halloran
 turnin Young Crocolisk Skins | Wetlands 8.6 55.7 | James Halloran
 accept Apprentice's Duties | Wetlands 8.6 55.7 | James Halloran
 accept Claws from the Deep | Wetlands 8.3 58.6 | Karl Boran
 accept The Greenwarden | Wetlands 10.9 59.6 | First Mate Fitzsimmons
 do Claws from the Deep | Wetlands 12.2 39.1
 do Apprentice's Duties | Wetlands 19.2 23.0
-turnin The Greenwarden | Wetlands 56.4 40.4 | Rethiel the Greenwarden
 accept Tramping Paws | Wetlands 56.4 40.4 | Rethiel the Greenwarden
 do Tramping Paws | Wetlands 60.3 73.8
 turnin Tramping Paws | Wetlands 56.4 40.4 | Rethiel the Greenwarden
@@ -7795,6 +7643,7 @@ do Fire Taboo | Wetlands 45.6 34.4
 turnin Fire Taboo | Wetlands 56.4 40.4 | Rethiel the Greenwarden
 accept Blisters on The Land | Wetlands 56.4 40.4 | Rethiel the Greenwarden
 do Blisters on The Land | Wetlands 27.4 37.1
+turnin Daily Delivery | Wetlands 8.6 55.7 | James Halloran
 turnin Apprentice's Duties | Wetlands 8.6 55.7 | James Halloran
 turnin Claws from the Deep | Wetlands 8.3 58.6 | Karl Boran
 accept Reclaiming Goods | Wetlands 8.3 58.6 | Karl Boran
@@ -7808,6 +7657,7 @@ accept Return the Statuette | Wetlands 13.9 34.8 | Half-buried Barrel
 turnin Return the Statuette | Wetlands 8.3 58.6 | Karl Boran
 turnin In Search of The Excavation Team | Wetlands 38.9 52.3 | Merrin Rockweaver
 accept In Search of The Excavation Team | Wetlands 38.9 52.3 | Merrin Rockweaver
+turnin The Greenwarden | Wetlands 56.4 40.4 | Rethiel the Greenwarden
 turnin Blisters on The Land | Wetlands 56.4 40.4 | Rethiel the Greenwarden
 accept Ormer's Revenge | Wetlands 38.2 50.9 | Ormer Ironbraid
 do Ormer's Revenge | Wetlands 22.2 53.5
@@ -7828,7 +7678,6 @@ turnin The Lost Ingots | Wetlands 10.6 60.6 | Glorin Steelbrow
 accept Blessed Arm | Wetlands 10.6 60.6 | Glorin Steelbrow
 accept Lightforge Ingots | Wetlands 10.6 60.6 | Glorin Steelbrow
 do Lightforge Ingots | Wetlands 25.7 17.0
-turnin Lightforge Ingots | Wetlands 10.6 60.6 | Glorin Steelbrow
 do The Third Fleet | The Barrens 49.6 84.3
 turnin The Third Fleet | Wetlands 10.9 59.6 | First Mate Fitzsimmons
 accept The Cursed Crew | Wetlands 10.9 59.6 | First Mate Fitzsimmons
@@ -7842,19 +7691,17 @@ do Lifting the Curse | Wetlands 15.4 23.6
 turnin Lifting the Curse | Wetlands 14.4 24.0 | Intrepid's Locked Strongbox
 accept The Eye of Paleth | Wetlands 14.4 24.0 | Intrepid's Locked Strongbox
 do War Banners | Wetlands 45.8 45.4
-turnin War Banners | Wetlands 9.9 57.5 | Captain Stoutfist
 turnin The Eye of Paleth | Wetlands 10.6 60.6 | Glorin Steelbrow
 accept Cleansing the Eye | Wetlands 10.6 60.6 | Glorin Steelbrow
 accept Fall of Dun Modr | Wetlands 10.8 55.9 | Harlo Barnaby
 accept Uncovering the Past | Wetlands 38.8 52.4 | Prospector Whelgar
 do Uncovering the Past | Wetlands 36.2 50.0
 turnin Uncovering the Past | Wetlands 38.8 52.4 | Prospector Whelgar
-turnin Fall of Dun Modr | Wetlands 49.8 18.3 | Longbraid the Grim
 accept The Dark Iron War | Wetlands 49.7 18.2 | Motley Garmason
 do The Dark Iron War | Wetlands 59.9 23.0
 turnin The Dark Iron War | Wetlands 49.7 18.2 | Motley Garmason
 accept The Fury Runs Deep | Wetlands 49.7 18.2 | Motley Garmason
-turnin The Fury Runs Deep | Wetlands 49.7 18.2 | Motley Garmason
+turnin War Banners | Wetlands 9.9 57.5 | Captain Stoutfist
 accept Nek'rosh's Gambit | Wetlands 9.9 57.5 | Captain Stoutfist
 turnin Nek'rosh's Gambit | Wetlands 47.5 47.0 | Dragonmaw Catapult
 accept Defeat Nek'rosh | Wetlands 47.5 47.0 | Dragonmaw Catapult
@@ -7863,17 +7710,21 @@ turnin Defeat Nek'rosh | Wetlands 9.9 57.5 | Captain Stoutfist
 accept The Thandol Span | Wetlands 49.9 18.2 | Rhag Garmason
 accept A Grim Task | Wetlands 49.8 18.3 | Longbraid the Grim
 do A Grim Task | Wetlands 60.0 24.9
-turnin A Grim Task | Wetlands 49.8 18.3 | Longbraid the Grim
 turnin The Thandol Span | Wetlands 51.3 8.0 | Ebenezer Rustlocke's Corpse
 accept The Thandol Span | Wetlands 51.3 8.0 | Ebenezer Rustlocke's Corpse
 turnin The Thandol Span | Wetlands 49.9 18.2 | Rhag Garmason
 accept The Thandol Span | Wetlands 49.9 18.2 | Rhag Garmason
+turnin Lightforge Ingots | Wetlands 10.6 60.6 | Glorin Steelbrow
+turnin The Absent Minded Prospector | Wetlands 10.8 60.4 | Archaeologist Flagongut
 accept The Missing Diplomat | Wetlands 10.6 60.8 | Mikhail
 turnin The Missing Diplomat | Wetlands 10.6 60.8 | Mikhail
 accept The Missing Diplomat | Wetlands 10.5 60.3 | Tapoke "Slim" Jahn
 turnin The Missing Diplomat | Wetlands 10.6 60.8 | Mikhail
 accept The Missing Diplomat | Wetlands 10.6 60.8 | Mikhail
 do The Thandol Span | Arathi Highlands 48.8 88.0
+turnin Fall of Dun Modr | Wetlands 49.8 18.3 | Longbraid the Grim
+turnin The Fury Runs Deep | Wetlands 49.7 18.2 | Motley Garmason
+turnin A Grim Task | Wetlands 49.8 18.3 | Longbraid the Grim
 turnin The Thandol Span | Wetlands 49.9 18.2 | Rhag Garmason
 accept Plea To The Alliance | Wetlands 49.9 18.2 | Rhag Garmason
 accept James Hyal | Wetlands 8.4 61.8 | Vincent Hyal
@@ -7906,12 +7757,7 @@ accept The Balance of Nature | Teldrassil 58.7 44.3 | Conservator Ilthalaine
 accept The Woodland Protector | Teldrassil 57.8 45.2 | Tarindrella
 do The Woodland Protector | Teldrassil 55.8 41.6
 do The Balance of Nature | Teldrassil 60.0 36.0
-turnin Encrypted Sigil | Teldrassil 59.6 38.7 | Frahun Shadewhisper
-turnin Simple Sigil | Teldrassil 59.6 38.4 | Alyissia
 accept A Good Friend | Teldrassil 60.9 42.0 | Dirania Silvershine
-turnin Etched Sigil | Teldrassil 58.7 40.4 | Ayanna Everstride
-turnin Hallowed Sigil | Teldrassil 59.2 40.4 | Shanda
-turnin Verdant Sigil | Teldrassil 58.6 40.3 | Mardant Strongoak
 turnin The Woodland Protector | Teldrassil 57.8 45.2 | Tarindrella
 turnin The Balance of Nature | Teldrassil 58.7 44.3 | Conservator Ilthalaine
 accept Webwood Venom | Teldrassil 57.8 41.6 | Gilshalan Windwalker
@@ -7926,6 +7772,8 @@ do Iverron's Antidote | Teldrassil 56.3 34.6
 do Webwood Egg | Teldrassil 57.0 26.5
 turnin Webwood Egg | Teldrassil 57.8 41.6 | Gilshalan Windwalker
 accept Tenaron's Summons | Teldrassil 57.8 41.6 | Gilshalan Windwalker
+turnin Simple Sigil | Teldrassil 59.6 38.4 | Alyissia
+turnin Encrypted Sigil | Teldrassil 59.6 38.7 | Frahun Shadewhisper
 turnin Tenaron's Summons | Teldrassil 59.1 39.4 | Tenaron Stormgrip
 accept Crown of the Earth | Teldrassil 59.1 39.4 | Tenaron Stormgrip
 turnin Crown of the Earth | Teldrassil 59.1 39.4 | Tenaron Stormgrip
@@ -7959,8 +7807,6 @@ do The Emerald Dreamcatcher | Teldrassil 68.0 59.6
 turnin A Troubling Breeze | Teldrassil 66.3 58.5 | Gaerolas Talvethren
 accept Gnarlpine Corruption | Teldrassil 66.3 58.5 | Gaerolas Talvethren
 turnin Zenn's Bidding | Teldrassil 60.5 56.3 | Zenn Foulhoof
-turnin Elixirs for the Bladeleafs | Teldrassil 56.1 57.7 | Syral Bladeleaf
-turnin Twisted Hatred | Teldrassil 55.6 57.0 | Tallonkai Swiftroot
 turnin The Emerald Dreamcatcher | Teldrassil 55.6 57.0 | Tallonkai Swiftroot
 turnin Gnarlpine Corruption | Teldrassil 56.0 57.3 | Athridas Bearmantle
 accept Seek Redemption! | Teldrassil 56.1 57.7 | Syral Bladeleaf
@@ -7975,7 +7821,6 @@ do Ferocitas the Dream Eater | Teldrassil 68.6 52.3
 turnin Seek Redemption! | Teldrassil 60.5 56.3 | Zenn Foulhoof
 turnin The Relics of Wakening | Teldrassil 56.0 57.3 | Athridas Bearmantle
 turnin In Favor of Elune | Teldrassil 55.6 56.8 | Laurna Morninglight
-turnin Ferocitas the Dream Eater | Teldrassil 55.6 57.0 | Tallonkai Swiftroot
 accept Garments of the Moon | Teldrassil 55.6 56.8 | Laurna Morninglight
 accept Ursal the Mauler | Teldrassil 56.0 57.3 | Athridas Bearmantle
 do Garments of the Moon | Teldrassil 57.2 63.5
@@ -7985,18 +7830,12 @@ turnin Crown of the Earth | Teldrassil 56.1 61.7 | Corithras Moonrage
 accept Crown of the Earth | Teldrassil 56.1 61.7 | Corithras Moonrage
 turnin Crown of the Earth | Teldrassil 56.1 61.7 | Corithras Moonrage
 accept Crown of the Earth | Teldrassil 56.1 61.7 | Corithras Moonrage
-turnin Dolanaar Delivery | Teldrassil 55.6 59.8 | Innkeeper Keldamyr
 turnin The Road to Darnassus | Teldrassil 54.6 58.5 | Moon Priestess Amara
-turnin Garments of the Moon | Teldrassil 55.6 56.8 | Laurna Morninglight
 turnin Druid of the Claw | Teldrassil 44.9 61.6 | Oben Rageclaw
 accept The Glowing Fruit | Teldrassil 42.6 76.2 | Strange Fruited Plant
 do Ursal the Mauler | Teldrassil 38.8 79.8
-turnin Timberling Sprouts | Teldrassil 60.9 68.5 | Denalan
 turnin Timberling Seeds | Teldrassil 60.9 68.5 | Denalan
-turnin Oakenscowl | Teldrassil 60.9 68.5 | Denalan
-turnin The Glowing Fruit | Teldrassil 60.9 68.5 | Denalan
 accept Rellian Greenspyre | Teldrassil 60.9 68.5 | Denalan
-turnin Ursal the Mauler | Teldrassil 56.0 57.3 | Athridas Bearmantle
 accept The Enchanted Glade | Teldrassil 38.3 34.4 | Sentinel Arynia Cloudsbreak
 accept The Shimmering Frond | Teldrassil 34.6 28.8 | Strange Fronded Plant
 accept Mist | Teldrassil 31.5 31.6 | Mist
@@ -8004,13 +7843,15 @@ do The Enchanted Glade | Teldrassil 37.9 43.7
 turnin Mist | Teldrassil 38.3 34.4 | Sentinel Arynia Cloudsbreak
 turnin The Enchanted Glade | Teldrassil 38.3 34.4 | Sentinel Arynia Cloudsbreak
 accept Teldrassil | Teldrassil 38.3 34.4 | Sentinel Arynia Cloudsbreak
+turnin The Glowing Fruit | Teldrassil 60.9 68.5 | Denalan
+turnin Oakenscowl | Teldrassil 60.9 68.5 | Denalan
+turnin Timberling Sprouts | Teldrassil 60.9 68.5 | Denalan
 turnin The Shimmering Frond | Teldrassil 60.9 68.5 | Denalan
 accept The Sprouted Fronds | Teldrassil 60.8 68.6 | Sprouted Frond
 accept Planting the Heart | Teldrassil 60.9 68.5 | Denalan
 turnin The Sprouted Fronds | Teldrassil 60.8 68.6 | Sprouted Frond
 turnin Planting the Heart | Teldrassil 60.8 68.6 | Denalan's Planter
 do Recipe of the Kaldorei | Elwynn Forest 62.0 47.9
-turnin Recipe of the Kaldorei | Teldrassil 57.1 61.3 | Zarrin
 accept Heeding the Call | Teldrassil 56.0 61.6 | Kal
 accept Elanaria | Teldrassil 56.2 59.2 | Kyra Windblade
 accept Taming the Beast | Teldrassil 56.7 59.5 | Dazalar
@@ -8023,19 +7864,24 @@ turnin Taming the Beast | Teldrassil 56.7 59.5 | Dazalar
 accept Taming the Beast | Teldrassil 56.7 59.5 | Dazalar
 turnin Taming the Beast | Teldrassil 56.7 59.5 | Dazalar
 accept Training the Beast | Teldrassil 56.7 59.5 | Dazalar
+turnin Verdant Sigil | Teldrassil 58.6 40.3 | Mardant Strongoak
+turnin Hallowed Sigil | Teldrassil 59.2 40.4 | Shanda
+turnin Etched Sigil | Teldrassil 58.7 40.4 | Ayanna Everstride
 accept The Hunter's Path | Teldrassil 58.7 40.4 | Ayanna Everstride
-turnin The Hunter's Path | Teldrassil 56.7 59.5 | Dazalar
 accept The Bounty of Teldrassil | Teldrassil 56.3 92.4 | Nessa Shadowsong
+accept Flickering Flames in Kalimdor | Teldrassil 56.5 92.2 | Festival Loremaster
+accept Flickering Flames in the Eastern Kingdoms | Teldrassil 56.5 92.2 | Festival Loremaster
 turnin The Bounty of Teldrassil | Teldrassil 58.4 94.0 | Vesprystus
 accept Flight to Auberdine | Teldrassil 58.4 94.0 | Vesprystus
 accept Erion Shadewhisper | Teldrassil 56.4 60.1 | Jannok Breezesong
+turnin Garments of the Moon | Teldrassil 55.6 56.8 | Laurna Morninglight
+turnin Ferocitas the Dream Eater | Teldrassil 55.6 57.0 | Tallonkai Swiftroot
+turnin Elixirs for the Bladeleafs | Teldrassil 56.1 57.7 | Syral Bladeleaf
+turnin Twisted Hatred | Teldrassil 55.6 57.0 | Tallonkai Swiftroot
+turnin Ursal the Mauler | Teldrassil 56.0 57.3 | Athridas Bearmantle
 accept Elune's Grace | Teldrassil 55.6 56.8 | Laurna Morninglight
-accept Flickering Flames in Kalimdor | Teldrassil 56.5 92.2 | Festival Loremaster
-accept Flickering Flames in the Eastern Kingdoms | Teldrassil 56.5 92.2 | Festival Loremaster
 do Flickering Flames in Kalimdor | Ashenvale 64.8 71.6
 do Flickering Flames in the Eastern Kingdoms | Hillsbrad Foothills 54.4 34.0
-turnin Flickering Flames in Kalimdor | Teldrassil 56.6 91.9 | Festival Flamekeeper
-turnin Flickering Flames in the Eastern Kingdoms | Teldrassil 56.6 91.9 | Festival Flamekeeper
 accept Favored of Elune? | Teldrassil 55.5 92.0 | Erelas Ambersky
 accept Feralas: A History | Teldrassil 55.2 91.5 | Feralas: A History
 accept Return to Troyas | Teldrassil 55.4 92.2 | Daryn Lightwind
@@ -8054,13 +7900,18 @@ accept A Thief's Reward | Teldrassil 56.5 92.2 | Festival Loremaster
 accept The Festival of Fire | Teldrassil 56.5 92.2 | Festival Loremaster
 accept Wild Fires in Kalimdor | Teldrassil 56.6 91.9 | Festival Flamekeeper
 accept Wild Fires in the Eastern Kingdoms | Teldrassil 56.6 91.9 | Festival Flamekeeper
-turnin A Light in Dark Places | Teldrassil 56.6 91.9 | Festival Flamekeeper
-turnin A Thief's Reward | Teldrassil 56.5 92.2 | Festival Loremaster
+turnin Recipe of the Kaldorei | Teldrassil 57.1 61.3 | Zarrin
+turnin Dolanaar Delivery | Teldrassil 55.6 59.8 | Innkeeper Keldamyr
+turnin The Hunter's Path | Teldrassil 56.7 59.5 | Dazalar
 accept Bladeleaf the Elder | Teldrassil 57.3 60.8 | Elder Bladeleaf
 turnin Bladeleaf the Elder | Teldrassil 57.3 60.8 | Elder Bladeleaf
 do The Festival of Fire | Stormwind City 49.7 72.3
 do Wild Fires in Kalimdor | Azshara 41.4 43.2
 do Wild Fires in the Eastern Kingdoms | Blasted Lands 54.1 31.1
+turnin A Thief's Reward | Teldrassil 56.5 92.2 | Festival Loremaster
+turnin A Light in Dark Places | Teldrassil 56.6 91.9 | Festival Flamekeeper
+turnin Flickering Flames in the Eastern Kingdoms | Teldrassil 56.6 91.9 | Festival Flamekeeper
+turnin Flickering Flames in Kalimdor | Teldrassil 56.6 91.9 | Festival Flamekeeper
 turnin The Festival of Fire | Teldrassil 56.5 92.2 | Festival Loremaster
 turnin Wild Fires in Kalimdor | Teldrassil 56.6 91.9 | Festival Flamekeeper
 turnin Wild Fires in the Eastern Kingdoms | Teldrassil 56.6 91.9 | Festival Flamekeeper
@@ -8091,7 +7942,6 @@ turnin Tyrande and Remulos | Moonglade 36.2 41.8 | Keeper Remulos
 # Quest data: derived from QuestieDB (GPL v3). Our own ordering.
 accept The Fall of Ameth'Aran | Darkshore 40.3 59.7 | Sentinel Tysha Moonblade
 do The Fall of Ameth'Aran | Darkshore 43.3 58.7
-turnin The Fall of Ameth'Aran | Darkshore 40.3 59.7 | Sentinel Tysha Moonblade
 accept Buzzbox 827 | Darkshore 37.0 44.1 | Wizbang Cranktoggle
 accept Return to Nessa | Darkshore 36.8 44.3 | Laird
 accept Gaffer Jacks | Darkshore 37.0 44.1 | Wizbang Cranktoggle
@@ -8107,7 +7957,6 @@ turnin Plagued Lands | Darkshore 38.8 43.4 | Tharnariun Treetender
 accept How Big a Threat? | Darkshore 39.4 43.5 | Terenthis
 accept Cleansing of the Infected | Darkshore 38.8 43.4 | Tharnariun Treetender
 turnin Gaffer Jacks | Darkshore 37.0 44.1 | Wizbang Cranktoggle
-turnin The Family and the Fishing Pole | Darkshore 36.1 44.9 | Gubber Blump
 accept Electropellers | Darkshore 37.0 44.1 | Wizbang Cranktoggle
 accept For Love Eternal | Darkshore 35.7 43.7 | Cerellean Whiteclaw
 turnin Buzzbox 827 | Darkshore 36.6 46.3 | Buzzbox 827
@@ -8116,22 +7965,19 @@ accept Washed Ashore | Darkshore 36.6 45.6 | Gwennyth Bly'Leggonde
 accept Thundris Windweaver | Darkshore 39.4 43.5 | Terenthis
 do Washed Ashore | Darkshore 36.4 50.9
 do How Big a Threat? | Darkshore 39.6 56.3
+turnin The Fall of Ameth'Aran | Darkshore 40.3 59.7 | Sentinel Tysha Moonblade
 do Tools of the Highborne | Darkshore 41.7 59.2
 do For Love Eternal | Darkshore 41.8 60.7
 do Buzzbox 411 | Darkshore 30.8 59.2
 accept Onu is meditating | Darkshore 43.6 76.3 | Onu
-turnin Onu is meditating | Darkshore 43.6 76.3 ?
 accept One Shot. One Kill. | Darkshore 45.9 90.3 | Sentinel Aynasha
 turnin Washed Ashore | Darkshore 36.6 45.6 | Gwennyth Bly'Leggonde
 accept Washed Ashore | Darkshore 36.6 45.6 | Gwennyth Bly'Leggonde
 do Washed Ashore | Darkshore 31.8 46.3
-turnin Electropellers | Darkshore 37.0 44.1 | Wizbang Cranktoggle
-turnin For Love Eternal | Darkshore 35.7 43.7 | Cerellean Whiteclaw
 accept The Red Crystal | Darkshore 37.7 43.4 | Sentinel Glynda Nal'Shea
 accept Cave Mushrooms | Darkshore 37.3 43.6 | Barithras Moonshade
 turnin The Red Crystal | Darkshore 37.7 43.4 | Sentinel Glynda Nal'Shea
 accept As Water Cascades | Darkshore 37.7 43.4 | Sentinel Glynda Nal'Shea
-turnin How Big a Threat? | Darkshore 39.4 43.5 | Terenthis
 do Cleansing of the Infected | Darkshore 44.7 33.0
 do Easy Strider Living | Darkshore 45.4 27.4
 do Cave Mushrooms | Darkshore 55.1 34.6
@@ -8144,11 +7990,9 @@ do Bashal'Aran | Darkshore 45.4 39.7
 turnin Bashal'Aran | Darkshore 44.2 36.3 | Asterion
 accept Bashal'Aran | Darkshore 44.2 36.3 | Asterion
 turnin Thundris Windweaver | Darkshore 37.4 40.1 | Thundris Windweaver
-turnin Tools of the Highborne | Darkshore 37.4 40.1 | Thundris Windweaver
-turnin Easy Strider Living | Darkshore 37.7 40.7 | Alanndarian Nightsong
 accept The Cliffspring River | Darkshore 37.4 40.1 | Thundris Windweaver
 accept Deep Ocean, Vast Sea | Darkshore 38.1 41.2 | Gorbold Steelhand
-turnin The Cliffspring River | Darkshore 37.4 40.1 | Thundris Windweaver
+turnin How Big a Threat? | Darkshore 39.4 43.5 | Terenthis
 turnin Cleansing of the Infected | Darkshore 38.8 43.4 | Tharnariun Treetender
 accept Tharnariun's Hope | Darkshore 38.8 43.4 | Tharnariun Treetender
 accept The Tower of Althalaxx | Darkshore 39.0 43.6 | Sentinel Elissa Starbreeze
@@ -8176,20 +8020,14 @@ turnin Onu | Darkshore 43.6 76.3 | Onu
 turnin Return to Onu | Darkshore 43.6 76.3 | Onu
 accept The Master's Glaive | Darkshore 43.6 76.3 | Onu
 accept Mathystra Relics | Darkshore 43.6 76.3 | Onu
-turnin The Master's Glaive | Darkshore 43.6 76.3 ?
-turnin Beached Sea Creature | Darkshore 36.6 45.6 | Gwennyth Bly'Leggonde
 turnin Beached Sea Turtle | Darkshore 36.6 45.6 | Gwennyth Bly'Leggonde
 accept Fruit of the Sea | Darkshore 36.1 44.9 | Gubber Blump
 accept WANTED: Murkdeep! | Darkshore 37.2 44.2 | WANTED: Murkdeep!
-turnin Deep Ocean, Vast Sea | Darkshore 38.1 41.2 | Gorbold Steelhand
+turnin The Cliffspring River | Darkshore 37.4 40.1 | Thundris Windweaver
 accept The Blackwood Corrupted | Darkshore 37.4 40.1 | Thundris Windweaver
 accept The Absent Minded Prospector | Darkshore 37.4 41.8 | Archaeologist Hollee
-turnin Tharnariun's Hope | Darkshore 38.8 43.4 | Tharnariun Treetender
-turnin The Fragments Within | Darkshore 37.7 43.4 | Sentinel Glynda Nal'Shea
-turnin WANTED: Murkdeep! | Darkshore 37.7 43.4 | Sentinel Glynda Nal'Shea
 turnin A Lost Master | Darkshore 39.4 43.5 | Terenthis
 accept A Lost Master | Darkshore 39.4 43.5 | Terenthis
-turnin The Blackwood Corrupted | Darkshore 37.4 40.1 | Thundris Windweaver
 turnin Bashal'Aran | Darkshore 44.2 36.3 | Asterion
 turnin Buzzbox 411 | Darkshore 42.0 28.6 | Buzzbox 411
 accept Buzzbox 323 | Darkshore 42.0 28.6 | Buzzbox 411
@@ -8200,10 +8038,12 @@ accept Gyromast's Retrieval | Darkshore 56.7 13.5 | Gelkak Gyromast
 do Mathystra Relics | Darkshore 60.8 23.2
 turnin Buzzbox 323 | Darkshore 51.3 24.6 | Buzzbox 323
 accept Buzzbox 525 | Darkshore 51.3 24.6 | Buzzbox 323
+turnin Beached Sea Creature | Darkshore 36.6 45.6 | Gwennyth Bly'Leggonde
 turnin Beached Sea Turtle | Darkshore 36.6 45.6 | Gwennyth Bly'Leggonde
-turnin Fruit of the Sea | Darkshore 36.1 44.9 | Gubber Blump
 accept Beached Sea Turtle | Darkshore 37.1 62.2 | Beached Sea Turtle
 accept Beached Sea Creature | Darkshore 36.0 70.9 | Beached Sea Creature
+turnin The Master's Glaive | Darkshore 43.6 76.3 ?
+turnin Onu is meditating | Darkshore 43.6 76.3 ?
 turnin Mathystra Relics | Darkshore 43.6 76.3 | Onu
 accept The Sleeper Has Awakened | Darkshore 44.4 76.4 | Kerlonian Evershade
 do The Sleeper Has Awakened | Darkshore 44.4 76.3
@@ -8217,8 +8057,6 @@ turnin The Absent Minded Prospector | Darkshore 35.7 83.7 | Prospector Remtravel
 accept The Absent Minded Prospector | Darkshore 35.7 83.7 | Prospector Remtravel
 turnin Beached Sea Turtle | Darkshore 36.6 45.6 | Gwennyth Bly'Leggonde
 turnin Beached Sea Creature | Darkshore 36.6 45.6 | Gwennyth Bly'Leggonde
-turnin Escape Through Stealth | Darkshore 39.4 43.5 | Terenthis
-turnin Escape Through Force | Darkshore 39.4 43.5 | Terenthis
 accept Researching the Corruption | Darkshore 38.3 43.0 | Gershala Nightwhisper
 turnin The Absent Minded Prospector | Darkshore 37.4 41.8 | Archaeologist Hollee
 accept The Absent Minded Prospector | Darkshore 37.4 41.8 | Archaeologist Hollee
@@ -8227,17 +8065,18 @@ accept Beached Sea Turtle | Darkshore 31.7 83.7 | Beached Sea Turtle
 do Researching the Corruption | Darkshore 30.9 92.7
 turnin Beached Sea Creature | Darkshore 36.6 45.6 | Gwennyth Bly'Leggonde
 turnin Beached Sea Turtle | Darkshore 36.6 45.6 | Gwennyth Bly'Leggonde
-turnin Researching the Corruption | Darkshore 38.3 43.0 | Gershala Nightwhisper
 accept Beached Sea Turtle | Darkshore 31.2 85.6 | Beached Sea Turtle
 accept Beached Sea Creature | Darkshore 31.3 87.4 | Beached Sea Creature
-turnin Beached Sea Turtle | Darkshore 36.6 45.6 | Gwennyth Bly'Leggonde
-turnin Beached Sea Creature | Darkshore 36.6 45.6 | Gwennyth Bly'Leggonde
 turnin Gyromast's Retrieval | Darkshore 56.7 13.5 | Gelkak Gyromast
 accept Gyromast's Revenge | Darkshore 56.7 13.5 | Gelkak Gyromast
 do Gyromast's Revenge | Darkshore 55.8 18.3
 turnin Gyromast's Revenge | Darkshore 56.7 13.5 | Gelkak Gyromast
 accept Seeking the Kor Gem | Darkshore 37.4 40.1 | Thundris Windweaver
 do Seeking the Kor Gem | Darkshore 30.4 92.1
+turnin The Blackwood Corrupted | Darkshore 37.4 40.1 | Thundris Windweaver
+turnin Deep Ocean, Vast Sea | Darkshore 38.1 41.2 | Gorbold Steelhand
+turnin Tools of the Highborne | Darkshore 37.4 40.1 | Thundris Windweaver
+turnin Easy Strider Living | Darkshore 37.7 40.7 | Alanndarian Nightsong
 turnin Seeking the Kor Gem | Darkshore 37.4 40.1 | Thundris Windweaver
 do Gathering the Cure | Westfall 30.4 49.6
 turnin Gathering the Cure | Darkshore 37.7 40.7 | Alanndarian Nightsong
@@ -8246,6 +8085,18 @@ accept The Tower of Althalaxx | Darkshore 55.0 24.9 | Balthule Shadowstrike
 do The Tower of Althalaxx | Darkshore 56.0 26.3
 turnin The Tower of Althalaxx | Darkshore 55.0 24.9 | Balthule Shadowstrike
 accept The Tower of Althalaxx | Darkshore 55.0 24.9 | Balthule Shadowstrike
+turnin WANTED: Murkdeep! | Darkshore 37.7 43.4 | Sentinel Glynda Nal'Shea
+turnin Tharnariun's Hope | Darkshore 38.8 43.4 | Tharnariun Treetender
+turnin Escape Through Force | Darkshore 39.4 43.5 | Terenthis
+turnin Escape Through Stealth | Darkshore 39.4 43.5 | Terenthis
+turnin Researching the Corruption | Darkshore 38.3 43.0 | Gershala Nightwhisper
+turnin The Fragments Within | Darkshore 37.7 43.4 | Sentinel Glynda Nal'Shea
+turnin Beached Sea Creature | Darkshore 36.6 45.6 | Gwennyth Bly'Leggonde
+turnin The Family and the Fishing Pole | Darkshore 36.1 44.9 | Gubber Blump
+turnin Electropellers | Darkshore 37.0 44.1 | Wizbang Cranktoggle
+turnin For Love Eternal | Darkshore 35.7 43.7 | Cerellean Whiteclaw
+turnin Fruit of the Sea | Darkshore 36.1 44.9 | Gubber Blump
+turnin Beached Sea Turtle | Darkshore 36.6 45.6 | Gwennyth Bly'Leggonde
 accept Starweave the Elder | Darkshore 36.8 46.8 | Elder Starweave
 turnin Starweave the Elder | Darkshore 36.8 46.8 | Elder Starweave
 # Turned in outside Darkshore: on your way out of the zone.
@@ -8276,16 +8127,12 @@ turnin Raene's Cleansing | Ashenvale 20.3 42.3 | Teronis' Corpse
 accept Raene's Cleansing | Ashenvale 20.3 42.3 | Teronis' Corpse
 do Raene's Cleansing | Ashenvale 20.0 45.1
 do The Tower of Althalaxx | Ashenvale 25.3 60.7
-turnin Culling the Threat | Ashenvale 36.6 49.6 | Raene Wolfrunner
 turnin Raene's Cleansing | Ashenvale 36.6 49.6 | Raene Wolfrunner
 accept Raene's Cleansing | Ashenvale 36.6 49.6 | Raene Wolfrunner
 accept An Aggressive Defense | Ashenvale 36.6 49.6 | Raene Wolfrunner
 do An Aggressive Defense | Ashenvale 54.7 61.9
-turnin Raene's Cleansing | Ashenvale 53.5 46.2 | Shael'dryn
-turnin An Aggressive Defense | Ashenvale 36.6 49.6 | Raene Wolfrunner
 turnin The Tower of Althalaxx | Ashenvale 26.2 38.7 | Delgren the Purifier
 accept Supplies to Auberdine | Ashenvale 26.2 38.9 | Feero Ironhand
-turnin Supplies to Auberdine | Ashenvale 26.2 38.7 | Delgren the Purifier
 accept The Ancient Statuette | Ashenvale 14.8 31.3 | Talen
 do The Ancient Statuette | Ashenvale 14.2 20.6
 do The Zoram Strand | Ashenvale 8.3 15.2
@@ -8297,6 +8144,7 @@ turnin Bathran's Hair | Ashenvale 26.4 38.6 | Orendil Broadleaf
 accept Orendil's Cure | Ashenvale 26.4 38.6 | Orendil Broadleaf
 turnin The Zoram Strand | Ashenvale 34.7 48.8 | Shindrell Swiftfire
 accept Pridewings of Stonetalon | Ashenvale 34.7 48.8 | Shindrell Swiftfire
+accept Reception from Tyrande | Ashenvale 34.9 49.8 | Sentinel Thenysil
 turnin Orendil's Cure | Ashenvale 37.4 51.8 | Pelturas Whitemoon
 accept Elune's Tear | Ashenvale 37.4 51.8 | Pelturas Whitemoon
 do Elune's Tear | Ashenvale 46.3 45.9
@@ -8306,13 +8154,12 @@ do The Ruins of Stardust | Ashenvale 33.1 68.6
 accept Elemental Bracers | Ashenvale 49.8 67.2 | Sentinel Velene Starstrike
 turnin Elemental Bracers | Ashenvale 49.8 67.2 | Sentinel Velene Starstrike
 accept Mage Summoner | Ashenvale 49.8 67.2 | Sentinel Velene Starstrike
-turnin The Ruins of Stardust | Ashenvale 37.4 51.8 | Pelturas Whitemoon
 do Ruuzel | Ashenvale 7.2 13.1
 turnin Ruuzel | Ashenvale 14.8 31.3 | Talen
 do Pridewings of Stonetalon | Stonetalon Mountains 54.1 43.5
 do Mage Summoner | The Barrens 48.2 19.2
-turnin Pridewings of Stonetalon | Ashenvale 34.7 48.8 | Shindrell Swiftfire
 turnin Mage Summoner | Ashenvale 49.8 67.2 | Sentinel Velene Starstrike
+turnin Raene's Cleansing | Ashenvale 53.5 46.2 | Shael'dryn
 accept Raene's Cleansing | Ashenvale 53.5 46.2 | Shael'dryn
 do Raene's Cleansing | Ashenvale 54.4 35.4
 turnin Raene's Cleansing | Ashenvale 53.5 46.2 | Shael'dryn
@@ -8323,7 +8170,6 @@ turnin Raene's Cleansing | Ashenvale 56.4 49.2 | Hidden Shrine
 accept Raene's Cleansing | Ashenvale 56.4 49.2 | Hidden Shrine
 turnin Raene's Cleansing | Ashenvale 53.5 46.2 | Shael'dryn
 accept Raene's Cleansing | Ashenvale 53.5 46.2 | Shael'dryn
-accept Reception from Tyrande | Ashenvale 34.9 49.8 | Sentinel Thenysil
 turnin Raene's Cleansing | Ashenvale 36.6 49.6 | Raene Wolfrunner
 accept Raene's Cleansing | Ashenvale 36.6 49.6 | Raene Wolfrunner
 accept The Tower of Althalaxx | Ashenvale 26.2 38.7 | Delgren the Purifier
@@ -8333,7 +8179,10 @@ accept Raene's Cleansing | Ashenvale 50.8 75.1 | Krolg
 do Raene's Cleansing | Ashenvale 54.8 79.6
 turnin Raene's Cleansing | Ashenvale 50.8 75.1 | Krolg
 accept Raene's Cleansing | Ashenvale 50.8 75.1 | Krolg
+turnin Culling the Threat | Ashenvale 36.6 49.6 | Raene Wolfrunner
+turnin An Aggressive Defense | Ashenvale 36.6 49.6 | Raene Wolfrunner
 turnin Raene's Cleansing | Ashenvale 36.6 49.6 | Raene Wolfrunner
+turnin Supplies to Auberdine | Ashenvale 26.2 38.7 | Delgren the Purifier
 turnin The Tower of Althalaxx | Ashenvale 26.2 38.7 | Delgren the Purifier
 accept The Tower of Althalaxx | Ashenvale 26.2 38.7 | Delgren the Purifier
 accept Kayneth Stillwind | Ashenvale 34.7 48.8 | Shindrell Swiftfire
@@ -8344,6 +8193,7 @@ turnin Forsaken Diseases | Ashenvale 85.2 44.7 | Kayneth Stillwind
 accept Insane Druids | Ashenvale 85.2 44.7 | Kayneth Stillwind
 do Insane Druids | Ashenvale 77.2 74.0
 turnin Insane Druids | Ashenvale 85.2 44.7 | Kayneth Stillwind
+turnin The Ruins of Stardust | Ashenvale 37.4 51.8 | Pelturas Whitemoon
 accept Fallen Sky Lake | Ashenvale 37.4 51.8 | Pelturas Whitemoon
 accept The Howling Vale | Ashenvale 22.2 53.0 | Sentinel Melyria Frostshadow
 do The Howling Vale | Ashenvale 50.5 39.1
@@ -8365,6 +8215,7 @@ accept Sentinel Standard Care Package | Ashenvale 61.5 83.9 | Illiyana Moonblaze
 turnin Sentinel Standard Care Package | Ashenvale 61.5 83.9 | Illiyana Moonblaze
 accept Sentinel Advanced Care Package | Ashenvale 61.5 83.9 | Illiyana Moonblaze
 turnin Sentinel Advanced Care Package | Ashenvale 61.5 83.9 | Illiyana Moonblaze
+turnin Pridewings of Stonetalon | Ashenvale 34.7 48.8 | Shindrell Swiftfire
 accept Riversong the Elder | Ashenvale 34.6 48.5 | Elder Riversong
 turnin Riversong the Elder | Ashenvale 34.6 48.5 | Elder Riversong
 # Turned in outside Ashenvale: on your way out of the zone.
@@ -8381,51 +8232,51 @@ turnin Velinde Starsong | Darnassus 61.8 39.2 | Thyn'tel Bladeweaver
 accept Naga at the Zoram Strand | Ashenvale 11.7 34.9 | Marukai
 accept Warsong Runner Update | Ashenvale 12.2 34.2 | Warsong Runner
 accept The Essence of Aku'Mai | Ashenvale 11.6 34.3 | Je'neu Sancrea
-turnin Warsong Runner Update | Ashenvale 12.2 34.2 | Warsong Runner
 do Naga at the Zoram Strand | Ashenvale 8.3 15.2
-turnin Naga at the Zoram Strand | Ashenvale 11.7 34.9 | Marukai
 accept Warsong Scout Update | Ashenvale 71.0 68.4 | Warsong Scout
-turnin Warsong Scout Update | Ashenvale 71.0 68.4 | Warsong Scout
 accept Ashenvale Outrunners | Ashenvale 71.1 68.1 | Kuray'bin
 do Ashenvale Outrunners | Ashenvale 71.8 74.6
-turnin Ashenvale Outrunners | Ashenvale 71.1 68.1 | Kuray'bin
 do The Essence of Aku'Mai | Darkshore 32.0 92.8
-turnin The Essence of Aku'Mai | Ashenvale 11.6 34.3 | Je'neu Sancrea
 accept Troll Charm | Ashenvale 11.6 34.8 | Mitsuwa
+accept Allegiance to the Old Gods | Ashenvale 11.6 34.3 | Je'neu Sancrea
 accept Freedom to Ruul | Ashenvale 41.5 34.5 | Ruul Snowhoof
 do Troll Charm | Ashenvale 41.7 34.5
-turnin Troll Charm | Ashenvale 11.6 34.8 | Mitsuwa
-accept Allegiance to the Old Gods | Ashenvale 11.6 34.3 | Je'neu Sancrea
-turnin Allegiance to the Old Gods | Ashenvale 11.6 34.3 | Je'neu Sancrea
-turnin Freedom to Ruul | Ashenvale 74.1 60.9 | Yama Snowhoof
 accept The Ashenvale Hunt | Ashenvale 73.8 61.5 | Senani Thunderheart
-turnin The Ashenvale Hunt | Ashenvale 73.8 61.5 | Senani Thunderheart
 accept Warsong Outrider Update | Ashenvale 81.8 53.5 | Warsong Outrider
 turnin Warsong Outrider Update | Ashenvale 81.8 53.5 | Warsong Outrider
 accept Torek's Assault | Ashenvale 68.3 75.3 | Torek
-turnin Torek's Assault | Ashenvale 73.0 62.5 | Ertog Ragetusk
 accept Vorsha the Lasher | Ashenvale 12.1 34.6 | Muglash
-turnin Vorsha the Lasher | Ashenvale 12.2 34.2 | Warsong Runner
 accept Between a Rock and a Thistlefur | Ashenvale 11.9 34.5 | Karang Amakkar
 accept Amongst the Ruins | Ashenvale 11.6 34.3 | Je'neu Sancrea
-turnin Amongst the Ruins | Ashenvale 11.6 34.3 | Je'neu Sancrea
 do Between a Rock and a Thistlefur | Ashenvale 33.5 36.6
 turnin Between a Rock and a Thistlefur | Ashenvale 11.9 34.5 | Karang Amakkar
 accept King of the Foulweald | Ashenvale 11.9 34.5 | Karang Amakkar
-turnin King of the Foulweald | Ashenvale 11.9 34.5 | Karang Amakkar
 accept Satyr Horns | Ashenvale 73.1 61.5 | Pixel
 do Satyr Horns | Ashenvale 78.3 43.7
-turnin Satyr Horns | Ashenvale 73.1 61.5 | Pixel
 accept Warsong Saw Blades | Ashenvale 73.1 61.5 | Pixel
 accept Warsong Supplies | Ashenvale 71.4 67.6 | Locke Okarr
-turnin Warsong Saw Blades | Ashenvale 73.1 61.5 | Pixel
 do Warsong Supplies | Ashenvale 50.0 61.3
+turnin Warsong Scout Update | Ashenvale 71.0 68.4 | Warsong Scout
+turnin Ashenvale Outrunners | Ashenvale 71.1 68.1 | Kuray'bin
 turnin Warsong Supplies | Ashenvale 71.4 67.6 | Locke Okarr
 accept Stonetalon Standstill | Ashenvale 73.7 60.0 | Mastok Wrilehiss
 accept Je'neu of the Earthen Ring | Ashenvale 73.7 60.0 | Mastok Wrilehiss
 do Stonetalon Standstill | Ashenvale 45.1 69.3
-turnin Stonetalon Standstill | Ashenvale 73.7 60.0 | Mastok Wrilehiss
+turnin King of the Foulweald | Ashenvale 11.9 34.5 | Karang Amakkar
+turnin Allegiance to the Old Gods | Ashenvale 11.6 34.3 | Je'neu Sancrea
+turnin Troll Charm | Ashenvale 11.6 34.8 | Mitsuwa
+turnin Naga at the Zoram Strand | Ashenvale 11.7 34.9 | Marukai
+turnin Warsong Runner Update | Ashenvale 12.2 34.2 | Warsong Runner
+turnin The Essence of Aku'Mai | Ashenvale 11.6 34.3 | Je'neu Sancrea
+turnin Vorsha the Lasher | Ashenvale 12.2 34.2 | Warsong Runner
+turnin Amongst the Ruins | Ashenvale 11.6 34.3 | Je'neu Sancrea
 turnin Je'neu of the Earthen Ring | Ashenvale 11.6 34.3 | Je'neu Sancrea
+turnin Stonetalon Standstill | Ashenvale 73.7 60.0 | Mastok Wrilehiss
+turnin Freedom to Ruul | Ashenvale 74.1 60.9 | Yama Snowhoof
+turnin Warsong Saw Blades | Ashenvale 73.1 61.5 | Pixel
+turnin Satyr Horns | Ashenvale 73.1 61.5 | Pixel
+turnin Torek's Assault | Ashenvale 73.0 62.5 | Ertog Ragetusk
+turnin The Ashenvale Hunt | Ashenvale 73.8 61.5 | Senani Thunderheart
 accept The Hunt Completed | Ashenvale 73.8 61.5 | Senani Thunderheart
 turnin The Hunt Completed | Ashenvale 73.8 61.5 | Senani Thunderheart
 accept The Lost Pages | Ashenvale 70.0 71.2 | Gurda Ragescar
@@ -8447,8 +8298,6 @@ do Salt Flat Venom | Thousand Needles 86.6 68.6
 do A Bump in the Road | Thousand Needles 76.9 60.9
 do Rocket Car Parts | Thousand Needles 69.9 58.9
 do Hardened Shells | Thousand Needles 81.3 52.7
-turnin Salt Flat Venom | Thousand Needles 78.1 77.1 | Fizzle Brassbolts
-turnin Rocket Car Parts | Thousand Needles 77.8 77.3 | Kravel Koalbeard
 turnin Hardened Shells | Thousand Needles 78.1 77.1 | Wizzle Brassbolts
 accept Encrusted Tail Fins | Thousand Needles 78.1 77.1 | Wizzle Brassbolts
 accept Load Lightening | Thousand Needles 80.2 75.9 | Pozzik
@@ -8456,6 +8305,8 @@ turnin A Bump in the Road | Thousand Needles 81.6 78.0 | Trackmaster Zherin
 do Load Lightening | Thousand Needles 88.2 66.1
 turnin Load Lightening | Thousand Needles 80.2 75.9 | Pozzik
 do Encrusted Tail Fins | Stranglethorn Vale 24.4 24.8
+turnin Rocket Car Parts | Thousand Needles 77.8 77.3 | Kravel Koalbeard
+turnin Salt Flat Venom | Thousand Needles 78.1 77.1 | Fizzle Brassbolts
 turnin Encrusted Tail Fins | Thousand Needles 78.1 77.1 | Wizzle Brassbolts
 accept Get the Scoop | Thousand Needles 78.3 75.7 | Magus Tirth
 turnin Get the Scoop | Thousand Needles 78.3 75.7 | Magus Tirth
@@ -8514,8 +8365,6 @@ accept Message to Freewind Post | Thousand Needles 32.2 22.2 | Brave Moonhorn
 accept Protect Kanati Greycloud | Thousand Needles 21.2 32.1 | Kanati Greycloud
 accept Hypercapacitor Gizmo | Thousand Needles 21.4 32.6 | Wizlo Bearingshiner
 do Hypercapacitor Gizmo | Thousand Needles 22.8 24.6
-turnin Protect Kanati Greycloud | Thousand Needles 21.2 32.1 | Kanati Greycloud
-turnin Hypercapacitor Gizmo | Thousand Needles 21.4 32.6 | Wizlo Bearingshiner
 turnin Message to Freewind Post | Thousand Needles 45.7 50.7 | Cliffwatcher Longhorn
 accept Pacify the Centaur | Thousand Needles 45.7 50.7 | Cliffwatcher Longhorn
 accept Alien Egg | Thousand Needles 44.6 50.3 | Hagar Lightninghoof
@@ -8535,20 +8384,17 @@ do Wanted - Arnak Grimtotem | Thousand Needles 38.1 26.9
 do Test of Strength | Thousand Needles 25.8 42.1
 accept Homeward Bound | Thousand Needles 17.9 40.6 | Pao'ka Swiftmountain
 do Wind Rider | Thousand Needles 11.1 34.5
-turnin Homeward Bound | Thousand Needles 21.5 32.4 | Motega Firemane
 turnin Alien Egg | Thousand Needles 44.6 50.3 | Hagar Lightninghoof
-turnin Wind Rider | Thousand Needles 44.9 48.9 | Elu
 accept Serpent Wild | Thousand Needles 44.6 50.3 | Hagar Lightninghoof
 turnin Pacify the Centaur | Thousand Needles 45.7 50.7 | Cliffwatcher Longhorn
-turnin The Sacred Flame | Thousand Needles 46.1 51.7 | Rau Cliffrunner
-turnin Free at Last | Thousand Needles 46.0 51.6 | Thalia Amberhide
-turnin Wanted - Arnak Grimtotem | Thousand Needles 45.7 50.7 | Cliffwatcher Longhorn
 accept Grimtotem Spying | Thousand Needles 45.7 50.7 | Cliffwatcher Longhorn
 do Grimtotem Spying | Thousand Needles 33.8 40.0
+turnin Homeward Bound | Thousand Needles 21.5 32.4 | Motega Firemane
+turnin Protect Kanati Greycloud | Thousand Needles 21.2 32.1 | Kanati Greycloud
+turnin Hypercapacitor Gizmo | Thousand Needles 21.4 32.6 | Wizlo Bearingshiner
 turnin Serpent Wild | Thousand Needles 21.5 32.4 | Motega Firemane
 accept Sacred Fire | Thousand Needles 21.5 32.4 | Motega Firemane
 do Sacred Fire | Thousand Needles 36.6 38.8
-turnin Grimtotem Spying | Thousand Needles 45.7 50.7 | Cliffwatcher Longhorn
 turnin Test of Strength | Thousand Needles 54.0 41.5 | Dorn Plainstalker
 accept Test of Lore | Thousand Needles 54.0 41.5 | Dorn Plainstalker
 accept Hardened Shells | Thousand Needles 78.1 77.1 | Wizzle Brassbolts
@@ -8558,9 +8404,7 @@ accept Rocket Car Parts | Thousand Needles 77.8 77.3 | Kravel Koalbeard
 do Salt Flat Venom | Thousand Needles 86.6 68.6
 do Hardened Shells | Thousand Needles 81.3 52.7
 do Rocket Car Parts | Thousand Needles 69.9 58.9
-turnin Salt Flat Venom | Thousand Needles 78.1 77.1 | Fizzle Brassbolts
 turnin Hardened Shells | Thousand Needles 78.1 77.1 | Wizzle Brassbolts
-turnin Rocket Car Parts | Thousand Needles 77.8 77.3 | Kravel Koalbeard
 accept Encrusted Tail Fins | Thousand Needles 78.1 77.1 | Wizzle Brassbolts
 accept Martek the Exiled | Thousand Needles 78.1 77.1 | Fizzle Brassbolts
 accept A Bump in the Road | Thousand Needles 81.6 78.0 | Trackmaster Zherin
@@ -8568,11 +8412,8 @@ do A Bump in the Road | Thousand Needles 76.9 60.9
 turnin A Bump in the Road | Thousand Needles 81.6 78.0 | Trackmaster Zherin
 accept Load Lightening | Thousand Needles 80.2 75.9 | Pozzik
 do Load Lightening | Thousand Needles 88.2 66.1
-turnin Load Lightening | Thousand Needles 80.2 75.9 | Pozzik
 do Encrusted Tail Fins | Stranglethorn Vale 24.4 24.8
-turnin Encrusted Tail Fins | Thousand Needles 78.1 77.1 | Wizzle Brassbolts
 accept Get the Scoop | Thousand Needles 78.3 75.7 | Magus Tirth
-turnin Get the Scoop | Thousand Needles 78.3 75.7 | Magus Tirth
 accept The Swarm Grows | Thousand Needles 67.6 63.9 | Moktar Krin
 do The Swarm Grows | Thousand Needles 71.8 86.0
 turnin The Swarm Grows | Thousand Needles 67.6 63.9 | Moktar Krin
@@ -8580,11 +8421,16 @@ accept Delivery to the Gnomes | Thousand Needles 77.8 77.3 | Kravel Koalbeard
 accept Wharfmaster Dizzywig | Thousand Needles 77.8 77.3 | Kravel Koalbeard
 turnin Delivery to the Gnomes | Thousand Needles 78.1 77.1 | Fizzle Brassbolts
 accept The Rumormonger | Thousand Needles 77.8 77.3 | Kravel Koalbeard
+turnin Load Lightening | Thousand Needles 80.2 75.9 | Pozzik
 accept Goblin Sponsorship | Thousand Needles 80.2 75.9 | Pozzik
 accept The Eighteenth Pilot | Thousand Needles 80.2 75.9 | Pozzik
-turnin The Eighteenth Pilot | Thousand Needles 80.3 76.1 | Razzeric
 accept Family Tree | Thousand Needles 45.7 50.7 | Cliffwatcher Longhorn
+turnin Rocket Car Parts | Thousand Needles 77.8 77.3 | Kravel Koalbeard
+turnin Salt Flat Venom | Thousand Needles 78.1 77.1 | Fizzle Brassbolts
+turnin Encrusted Tail Fins | Thousand Needles 78.1 77.1 | Wizzle Brassbolts
+turnin Get the Scoop | Thousand Needles 78.3 75.7 | Magus Tirth
 accept Rituals of Power | Thousand Needles 78.3 75.7 | Magus Tirth
+turnin The Eighteenth Pilot | Thousand Needles 80.3 76.1 | Razzeric
 accept Keeping Pace | Thousand Needles 80.2 75.9 | Pozzik
 accept Razzeric's Tweaking | Thousand Needles 80.3 76.1 | Razzeric
 accept Zamek's Distraction | Thousand Needles 79.8 77.0 | Zamek
@@ -8607,6 +8453,11 @@ accept Gahz'rilla | Thousand Needles 78.1 77.1 | Wizzle Brassbolts
 turnin Gahz'rilla | Thousand Needles 78.1 77.1 | Wizzle Brassbolts
 accept Morningdew the Elder | Thousand Needles 79.7 77.3 | Elder Morningdew
 turnin Morningdew the Elder | Thousand Needles 79.7 77.3 | Elder Morningdew
+turnin Wind Rider | Thousand Needles 44.9 48.9 | Elu
+turnin Wanted - Arnak Grimtotem | Thousand Needles 45.7 50.7 | Cliffwatcher Longhorn
+turnin Free at Last | Thousand Needles 46.0 51.6 | Thalia Amberhide
+turnin The Sacred Flame | Thousand Needles 46.1 51.7 | Rau Cliffrunner
+turnin Grimtotem Spying | Thousand Needles 45.7 50.7 | Cliffwatcher Longhorn
 accept Skyseer the Elder | Thousand Needles 45.3 50.0 | Elder Skyseer
 turnin Skyseer the Elder | Thousand Needles 45.3 50.0 | Elder Skyseer
 # Turned in outside Thousand Needles: on your way out of the zone.
@@ -8630,7 +8481,6 @@ turnin Report Back to Fizzlebub | Stranglethorn Vale 27.1 77.2 | Crank Fizzlebub
 accept Gerenzo's Orders | Stonetalon Mountains 71.9 60.0 | Piznik
 turnin Gerenzo's Orders | Stonetalon Mountains 71.9 60.0 | Piznik
 accept Gerenzo's Orders | Stonetalon Mountains 71.9 60.0 | Piznik
-turnin Gerenzo's Orders | Stonetalon Mountains 59.0 62.6 | Ziz Fizziks
 accept Super Reaper 6000 | Stonetalon Mountains 59.0 62.6 | Ziz Fizziks
 accept On Guard in Stonetalon | Stonetalon Mountains 59.9 66.8 | Kaela Shadowspear
 accept Covert Ops - Alpha | Stonetalon Mountains 59.5 67.2 | Gaxim Rustfizzle
@@ -8643,6 +8493,7 @@ do Covert Ops - Alpha | Stonetalon Mountains 66.1 51.3
 do A Gnome's Respite | Stonetalon Mountains 66.3 51.1
 turnin Super Reaper 6000 | Stonetalon Mountains 59.0 62.6 | Ziz Fizziks
 accept Further Instructions | Stonetalon Mountains 59.0 62.6 | Ziz Fizziks
+accept Gerenzo Wrenchwhistle | Stonetalon Mountains 59.0 62.6 | Ziz Fizziks
 turnin Covert Ops - Beta | Stonetalon Mountains 59.5 67.2 | Gaxim Rustfizzle
 turnin Covert Ops - Alpha | Stonetalon Mountains 59.5 67.2 | Gaxim Rustfizzle
 turnin A Gnome's Respite | Stonetalon Mountains 59.5 67.2 | Gaxim Rustfizzle
@@ -8652,9 +8503,8 @@ accept Kaela's Update | Stonetalon Mountains 59.5 67.2 | Gaxim Rustfizzle
 turnin Kaela's Update | Stonetalon Mountains 59.9 66.8 | Kaela Shadowspear
 accept Enraged Spirits | Stonetalon Mountains 59.9 66.8 | Kaela Shadowspear
 do Enraged Spirits | Stonetalon Mountains 34.5 59.9
-turnin Enraged Spirits | Stonetalon Mountains 59.9 66.8 | Kaela Shadowspear
-accept Gerenzo Wrenchwhistle | Stonetalon Mountains 59.0 62.6 | Ziz Fizziks
 do Gerenzo Wrenchwhistle | Stonetalon Mountains 64.5 40.2
+turnin Gerenzo's Orders | Stonetalon Mountains 59.0 62.6 | Ziz Fizziks
 turnin Gerenzo Wrenchwhistle | Stonetalon Mountains 59.0 62.6 | Ziz Fizziks
 accept Reclaiming the Charred Vale | Stonetalon Mountains 37.1 8.1 | Keeper Albagorm
 do Reclaiming the Charred Vale | Stonetalon Mountains 30.8 65.3
@@ -8662,6 +8512,7 @@ turnin Reclaiming the Charred Vale | Stonetalon Mountains 37.1 8.1 | Keeper Alba
 accept Reclaiming the Charred Vale | Stonetalon Mountains 37.1 8.1 | Keeper Albagorm
 accept Wounded Ancients | Stonetalon Mountains 59.9 66.8 | Kaela Shadowspear
 do Wounded Ancients | Stonetalon Mountains 34.2 67.6
+turnin Enraged Spirits | Stonetalon Mountains 59.9 66.8 | Kaela Shadowspear
 turnin Wounded Ancients | Stonetalon Mountains 59.9 66.8 | Kaela Shadowspear
 accept Update for Sentinel Thenysil | Stonetalon Mountains 59.9 66.8 | Kaela Shadowspear
 accept Castpipe's Task | Stonetalon Mountains 59.5 67.2 | Gaxim Rustfizzle
@@ -8692,12 +8543,10 @@ accept Report to Kadrak | Stonetalon Mountains 73.2 94.9 | Darn Talongrip
 accept Protect Kaya | Stonetalon Mountains 73.5 85.6 | Kaya Flathoof
 do Blood Feeders | Stonetalon Mountains 59.0 73.8
 turnin Super Reaper 6000 | Stonetalon Mountains 59.0 62.6 | Ziz Fizziks
-turnin Gerenzo's Orders | Stonetalon Mountains 59.0 62.6 | Ziz Fizziks
 accept Further Instructions | Stonetalon Mountains 59.0 62.6 | Ziz Fizziks
-turnin Arachnophobia | Stonetalon Mountains 47.2 61.2 | Maggran Earthbinder
+accept Gerenzo Wrenchwhistle | Stonetalon Mountains 59.0 62.6 | Ziz Fizziks
 turnin Boulderslide Ravine | Stonetalon Mountains 47.2 64.0 | Mor'rogal
 accept Earthen Arise | Stonetalon Mountains 47.2 64.0 | Mor'rogal
-turnin Earthen Arise | Stonetalon Mountains 47.2 64.0 | Mor'rogal
 accept Cycle of Rebirth | Stonetalon Mountains 47.5 58.4 | Tammra Windfield
 do Cycle of Rebirth | Stonetalon Mountains 49.7 45.1
 turnin Cycle of Rebirth | Stonetalon Mountains 47.5 58.4 | Tammra Windfield
@@ -8709,22 +8558,24 @@ accept Ken'zigla's Draught | Stonetalon Mountains 73.2 95.1 | Ken'zigla
 accept Elemental War | Stonetalon Mountains 47.4 64.2 | Tsunaman
 accept Cenarius' Legacy | Stonetalon Mountains 45.9 60.4 | Braelyn Firehand
 do Elemental War | Stonetalon Mountains 34.5 59.9
+turnin Earthen Arise | Stonetalon Mountains 47.2 64.0 | Mor'rogal
 turnin Elemental War | Stonetalon Mountains 47.4 64.2 | Tsunaman
 do Cenarius' Legacy | Stonetalon Mountains 35.4 15.3
-turnin Cenarius' Legacy | Stonetalon Mountains 45.9 60.4 | Braelyn Firehand
 accept Harpies Threaten | Stonetalon Mountains 47.2 61.2 | Maggran Earthbinder
 do Harpies Threaten | Stonetalon Mountains 30.8 65.3
 turnin Harpies Threaten | Stonetalon Mountains 47.2 61.2 | Maggran Earthbinder
 accept Bloodfury Bloodline | Stonetalon Mountains 47.2 61.2 | Maggran Earthbinder
 do Bloodfury Bloodline | Stonetalon Mountains 30.8 61.9
-turnin Bloodfury Bloodline | Stonetalon Mountains 47.2 61.2 | Maggran Earthbinder
 accept Jin'Zil's Forest Magic | Stonetalon Mountains 74.5 97.9 | Witch Doctor Jin'Zil
 do Jin'Zil's Forest Magic | Stonetalon Mountains 38.8 10.3
 turnin Jin'Zil's Forest Magic | Stonetalon Mountains 74.5 97.9 | Witch Doctor Jin'Zil
-accept Gerenzo Wrenchwhistle | Stonetalon Mountains 59.0 62.6 | Ziz Fizziks
 do Gerenzo Wrenchwhistle | Stonetalon Mountains 64.5 40.2
+turnin Gerenzo's Orders | Stonetalon Mountains 59.0 62.6 | Ziz Fizziks
 turnin Gerenzo Wrenchwhistle | Stonetalon Mountains 59.0 62.6 | Ziz Fizziks
+turnin Bloodfury Bloodline | Stonetalon Mountains 47.2 61.2 | Maggran Earthbinder
+turnin Arachnophobia | Stonetalon Mountains 47.2 61.2 | Maggran Earthbinder
 accept Calling in the Reserves | Stonetalon Mountains 47.2 61.2 | Maggran Earthbinder
+turnin Cenarius' Legacy | Stonetalon Mountains 45.9 60.4 | Braelyn Firehand
 accept Ordanus | Stonetalon Mountains 45.9 60.4 | Braelyn Firehand
 do Ordanus | Ashenvale 62.0 51.4
 turnin Ordanus | Stonetalon Mountains 45.9 60.4 | Braelyn Firehand
@@ -8766,9 +8617,7 @@ do Sceptre of Light | Desolace 55.2 30.2
 do Centaur Bounty | Desolace 69.4 42.5
 accept Bodyguard for Hire | Desolace 66.8 58.1 | Cork Gizelton
 do Reagents for Reclaimers Inc. | Desolace 64.1 57.7
-turnin Bodyguard for Hire | Desolace 60.9 61.9 | Smeed Scrabblescrew
 accept Kodo Roundup | Desolace 60.9 61.9 | Smeed Scrabblescrew
-turnin Kodo Roundup | Desolace 60.9 61.9 | Smeed Scrabblescrew
 turnin Brutal Politics | Desolace 75.0 68.2 | Warug
 accept Assault on the Kolkar | Desolace 75.0 68.2 | Warug
 do Assault on the Kolkar | Desolace 68.6 45.7
@@ -8794,7 +8643,6 @@ turnin Sceptre of Light | Desolace 38.9 27.2 | Azore Aldamort
 accept Book of the Ancients | Desolace 38.9 27.2 | Azore Aldamort
 turnin Book of the Ancients | Desolace 38.9 27.2 | Azore Aldamort
 turnin Claim Rackmore's Treasure! | Desolace 30.0 8.7 | Rackmore's Chest
-turnin Centaur Bounty | Desolace 66.7 10.9 | Corporal Melkins
 turnin Reagents for Reclaimers Inc. | Desolace 66.2 9.6 | Kreldig Ungor
 accept The Karnitol Shipwreck | Desolace 66.2 9.6 | Kreldig Ungor
 accept Reagents for Reclaimers Inc. | Desolace 66.2 9.6 | Kreldig Ungor
@@ -8807,23 +8655,25 @@ turnin Search for Tyranis | Desolace 54.9 26.1 | Dalinda Malem
 accept Return to Vahlarriel | Desolace 54.9 26.1 | Dalinda Malem
 accept Bone Collector | Desolace 62.3 39.0 | Bibbly F'utzbuckle
 accept Gizelton Caravan | Desolace 66.7 58.6 | Rigger Gizelton
+turnin Kodo Roundup | Desolace 60.9 61.9 | Smeed Scrabblescrew
+turnin Bodyguard for Hire | Desolace 60.9 61.9 | Smeed Scrabblescrew
 turnin Gizelton Caravan | Desolace 60.9 61.9 | Smeed Scrabblescrew
 do Bone Collector | Desolace 48.9 58.8
 accept Ghost-o-plasm Round Up | Desolace 47.8 61.8 | Hornizz Brimbuzzle
-turnin Ghost-o-plasm Round Up | Desolace 47.8 61.8 | Hornizz Brimbuzzle
 accept Get Me Out of Here! | Desolace 34.0 53.5 | Melizza Brimbuzzle
+turnin Ghost-o-plasm Round Up | Desolace 47.8 61.8 | Hornizz Brimbuzzle
 turnin Get Me Out of Here! | Desolace 47.8 61.8 | Hornizz Brimbuzzle
 do Reagents for Reclaimers Inc. | Desolace 51.6 85.7
-turnin Bone Collector | Desolace 62.3 39.0 | Bibbly F'utzbuckle
 accept Down the Scarlet Path | Desolace 66.5 7.9 | Brother Anton
 turnin Reagents for Reclaimers Inc. | Desolace 66.2 9.6 | Kreldig Ungor
 accept Reagents for Reclaimers Inc. | Desolace 66.2 9.6 | Kreldig Ungor
-turnin Return to Vahlarriel | Desolace 66.4 11.8 | Vahlarriel Demonslayer
 turnin The Karnitol Shipwreck | Desolace 36.1 30.4 | Karnitol's Chest
 accept The Karnitol Shipwreck | Desolace 36.1 30.4 | Karnitol's Chest
 turnin The Karnitol Shipwreck | Desolace 66.2 9.6 | Kreldig Ungor
 accept The Karnitol Shipwreck | Desolace 66.2 9.6 | Kreldig Ungor
 do The Karnitol Shipwreck | Desolace 28.7 12.5
+turnin Return to Vahlarriel | Desolace 66.4 11.8 | Vahlarriel Demonslayer
+turnin Centaur Bounty | Desolace 66.7 10.9 | Corporal Melkins
 turnin The Karnitol Shipwreck | Desolace 66.2 9.6 | Kreldig Ungor
 accept The Karnitol Shipwreck | Desolace 66.2 9.6 | Kreldig Ungor
 do Down the Scarlet Path | Desolace 63.9 87.2
@@ -8842,6 +8692,7 @@ accept Twisted Evils | Desolace 62.2 39.6 | Willow
 accept Vyletongue Corruption | Desolace 68.5 8.9 | Talendria
 turnin Vyletongue Corruption | Desolace 68.5 8.9 | Talendria
 do Twisted Evils | Desolace 30.4 60.2
+turnin Bone Collector | Desolace 62.3 39.0 | Bibbly F'utzbuckle
 turnin Twisted Evils | Desolace 62.2 39.6 | Willow
 accept The Pariah's Instructions | Desolace 50.4 86.6 | Centaur Pariah
 turnin The Pariah's Instructions | Desolace 50.4 86.6 | Centaur Pariah
@@ -8866,8 +8717,6 @@ accept Magram Alliance | Desolace 56.3 59.7 | Gurda Wildmane
 accept Khan Dez'hepah | Desolace 56.2 59.6 | Felgur Twocuts
 accept Kodo Roundup | Desolace 60.9 61.9 | Smeed Scrabblescrew
 accept Bodyguard for Hire | Desolace 66.8 58.1 | Cork Gizelton
-turnin Kodo Roundup | Desolace 60.9 61.9 | Smeed Scrabblescrew
-turnin Bodyguard for Hire | Desolace 60.9 61.9 | Smeed Scrabblescrew
 turnin Alliance Relations | Desolace 52.2 53.4 | Maurin Bonesplitter
 accept The Burning of Spirits | Desolace 52.2 53.4 | Maurin Bonesplitter
 turnin The Burning of Spirits | Desolace 52.2 53.4 | Maurin Bonesplitter
@@ -8883,7 +8732,6 @@ accept Book of the Ancients | Desolace 38.9 27.2 | Azore Aldamort
 turnin Book of the Ancients | Desolace 38.9 27.2 | Azore Aldamort
 accept Catch of the Day | Desolace 55.4 55.8 | Nataka Longhorn
 turnin Catch of the Day | Desolace 55.4 55.8 | Nataka Longhorn
-turnin Befouled by Satyr | Desolace 52.6 54.4 | Takata Steelblade
 turnin The Corrupter | Desolace 52.2 53.4 | Maurin Bonesplitter
 accept The Corrupter | Desolace 52.2 53.4 | Maurin Bonesplitter
 turnin Khan Dez'hepah | Desolace 56.2 59.6 | Felgur Twocuts
@@ -8905,8 +8753,9 @@ accept Portals of the Legion | Desolace 25.8 68.2 | Taiga Wisemane
 turnin Portals of the Legion | Desolace 25.8 68.2 | Taiga Wisemane
 do Claim Rackmore's Treasure! | Desolace 20.5 77.7
 do Fish in a Bucket | Desolace 20.5 77.7
-turnin Fish in a Bucket | Desolace 22.4 73.1 | Jinar'Zillen
 accept Gizelton Caravan | Desolace 66.7 58.6 | Rigger Gizelton
+turnin Bodyguard for Hire | Desolace 60.9 61.9 | Smeed Scrabblescrew
+turnin Kodo Roundup | Desolace 60.9 61.9 | Smeed Scrabblescrew
 turnin Gizelton Caravan | Desolace 60.9 61.9 | Smeed Scrabblescrew
 do Stealing Supplies | Desolace 72.4 78.5
 turnin Broken Tears | Desolace 75.0 68.2 | Warug
@@ -8914,12 +8763,11 @@ accept Gizmo for Warug | Desolace 75.0 68.2 | Warug
 turnin Gizmo for Warug | Desolace 75.0 68.2 | Warug
 accept Khan Shaka | Desolace 75.0 68.2 | Warug
 accept Ghost-o-plasm Round Up | Desolace 47.8 61.8 | Hornizz Brimbuzzle
-turnin Ghost-o-plasm Round Up | Desolace 47.8 61.8 | Hornizz Brimbuzzle
 accept Get Me Out of Here! | Desolace 34.0 53.5 | Melizza Brimbuzzle
+turnin Ghost-o-plasm Round Up | Desolace 47.8 61.8 | Hornizz Brimbuzzle
 turnin Get Me Out of Here! | Desolace 47.8 61.8 | Hornizz Brimbuzzle
 accept Bone Collector | Desolace 62.3 39.0 | Bibbly F'utzbuckle
 do Bone Collector | Desolace 48.9 58.8
-turnin Bone Collector | Desolace 62.3 39.0 | Bibbly F'utzbuckle
 do Clam Bait | Desolace 36.7 24.2
 do Other Fish to Fry | Desolace 34.6 17.6
 do The Corrupter | Desolace 33.9 10.2
@@ -8932,8 +8780,10 @@ do The Corrupter | Desolace 57.0 75.7
 do Khan Shaka | Desolace 40.5 95.5
 turnin Stealing Supplies | Desolace 36.2 79.2 | Uthek the Wise
 accept Ongeku | Desolace 36.2 79.2 | Uthek the Wise
+turnin Fish in a Bucket | Desolace 22.4 73.1 | Jinar'Zillen
 turnin Clam Bait | Desolace 22.6 72.0 | Mai'Lahii
 turnin Other Fish to Fry | Desolace 23.3 72.9 | Drulzegar Skraghook
+turnin Befouled by Satyr | Desolace 52.6 54.4 | Takata Steelblade
 turnin The Corrupter | Desolace 52.6 54.4 | Takata Steelblade
 turnin Khan Shaka | Desolace 75.0 68.2 | Warug
 accept Khan Hratha | Desolace 75.0 68.2 | Warug
@@ -8949,6 +8799,7 @@ accept Vyletongue Corruption | Desolace 23.2 70.3 | Vark Battlescar
 turnin Vyletongue Corruption | Desolace 23.2 70.3 | Vark Battlescar
 accept Twisted Evils | Desolace 62.2 39.6 | Willow
 do Twisted Evils | Desolace 30.4 60.2
+turnin Bone Collector | Desolace 62.3 39.0 | Bibbly F'utzbuckle
 turnin Twisted Evils | Desolace 62.2 39.6 | Willow
 accept The Pariah's Instructions | Desolace 50.4 86.6 | Centaur Pariah
 turnin The Pariah's Instructions | Desolace 50.4 86.6 | Centaur Pariah
@@ -8987,20 +8838,18 @@ do The Mark of Quality | Feralas 55.9 58.8
 accept Rescue OOX-22/FE! | Feralas 53.4 55.7 | Homing Robot OOX-22/FE
 do The High Wilderness | Feralas 59.6 64.6
 accept The Crone of the Kraul | Feralas 89.6 46.6 | Falfindel Waywarder
-turnin The Crone of the Kraul | Feralas 89.6 46.6 | Falfindel Waywarder
 accept Freedom for All Creatures | Feralas 65.9 45.6 | Kindal Moonweaver
 turnin Freedom for All Creatures | Feralas 65.9 45.6 | Kindal Moonweaver
 accept Doling Justice | Feralas 66.0 45.6 | Jer'kai Moonweaver
 do Doling Justice | Feralas 69.0 40.2
 turnin Doling Justice | Feralas 66.0 45.6 | Jer'kai Moonweaver
 accept Doling Justice | Feralas 66.0 45.6 | Jer'kai Moonweaver
+accept An Orphan Looking For a Home | Feralas 65.9 45.6 | Kindal Moonweaver
 turnin Boat Wreckage | Feralas 31.9 45.1 | Ginro Hearthkindle
-turnin The High Wilderness | Feralas 31.8 45.6 | Angelas Moonbreeze
 accept The Knife Revealed | Feralas 31.9 45.1 | Ginro Hearthkindle
 accept In Search of Knowledge | Feralas 31.8 45.5 | Troyas Moonbreeze
 turnin Against Lord Shalzaru | Feralas 30.4 46.2 | Latronicus Moonspear
 accept Delivering the Relic | Feralas 30.4 46.2 | Latronicus Moonspear
-turnin Delivering the Relic | Feralas 30.1 45.1 | Vestia Moonspear
 turnin The Mark of Quality | Feralas 30.6 42.7 | Pratt McGrubben
 accept Improved Quality | Feralas 30.6 42.7 | Pratt McGrubben
 turnin The Knife Revealed | Feralas 32.4 43.8 | Quintis Jonespyre
@@ -9013,8 +8862,6 @@ accept To the Top | Feralas 45.8 16.5 | Marli Wishrunner
 turnin To the Top | Feralas 45.8 16.5 | Marli Wishrunner
 turnin The Stave of Equinex | Feralas 38.8 13.2 | Equinex Monolith
 accept The Morrow Stone | Feralas 38.8 13.2 | Equinex Monolith
-turnin Improved Quality | Feralas 30.6 42.7 | Pratt McGrubben
-turnin The Morrow Stone | Feralas 31.8 45.5 | Troyas Moonbreeze
 accept The Giant Guardian | Feralas 42.4 22.0 | Rockbiter
 turnin The Giant Guardian | Feralas 38.2 10.3 | Shay Leafrunner
 accept Wandering Shay | Feralas 38.2 10.3 | Shay Leafrunner
@@ -9022,13 +8869,13 @@ do Wandering Shay | Feralas 38.2 10.3
 turnin Wandering Shay | Feralas 42.4 22.0 | Rockbiter
 accept Fuel for the Zapping | Feralas 44.8 43.4 | Zorbin Fandazzle
 accept Zapped Giants | Feralas 44.8 43.4 | Zorbin Fandazzle
-turnin Zapped Giants | Feralas 44.8 43.4 | Zorbin Fandazzle
 do Fuel for the Zapping | Feralas 45.4 68.0
-turnin Fuel for the Zapping | Feralas 44.8 43.4 | Zorbin Fandazzle
 turnin The Woodpaw Gnolls | Feralas 73.3 56.3 | Large Leather Backpacks
 accept The Writhing Deep | Feralas 73.3 56.3 | Large Leather Backpacks
 turnin The Writhing Deep | Feralas 72.1 63.7 | Zukk'ash Pod
 accept Freed from the Hive | Feralas 72.1 63.7 | Zukk'ash Pod
+turnin The Morrow Stone | Feralas 31.8 45.5 | Troyas Moonbreeze
+turnin The High Wilderness | Feralas 31.8 45.6 | Angelas Moonbreeze
 turnin Freed from the Hive | Feralas 31.9 45.1 | Ginro Hearthkindle
 accept A Hero's Welcome | Feralas 31.9 45.1 | Ginro Hearthkindle
 turnin A Hero's Welcome | Feralas 30.3 46.2 | Shandris Feathermoon
@@ -9052,30 +8899,34 @@ turnin Wild Leather Shoulders | Feralas 30.6 42.7 | Pratt McGrubben
 turnin Wild Leather Vest | Feralas 30.6 42.7 | Pratt McGrubben
 accept Master of the Wild Leather | Feralas 30.6 42.7 | Pratt McGrubben
 accept Jonespyre's Request | Feralas 31.0 43.5 | Innkeeper Shyria
-turnin Jonespyre's Request | Feralas 32.4 43.8 | Quintis Jonespyre
 accept The Mystery of Morrowgrain | Feralas 32.4 43.8 | Quintis Jonespyre
 accept The Sunken Temple | Feralas 31.8 45.6 | Angelas Moonbreeze
-turnin The Mystery of Morrowgrain | Feralas 32.4 43.8 | Quintis Jonespyre
 accept Haze of Evil | Feralas 45.1 25.6 | Gregan Brewspewer
 accept The Videre Elixir | Feralas 45.1 25.6 | Gregan Brewspewer
 do The Videre Elixir | Feralas 44.5 10.1
 turnin The Videre Elixir | Feralas 45.1 25.6 | Gregan Brewspewer
-accept An Orphan Looking For a Home | Feralas 65.9 45.6 | Kindal Moonweaver
+turnin Fuel for the Zapping | Feralas 44.8 43.4 | Zorbin Fandazzle
+turnin Zapped Giants | Feralas 44.8 43.4 | Zorbin Fandazzle
 accept Again With the Zapped Giants | Feralas 44.8 43.4 | Zorbin Fandazzle
 accept Refuel for the Zapping | Feralas 44.8 43.4 | Zorbin Fandazzle
-turnin Again With the Zapped Giants | Feralas 44.8 43.4 | Zorbin Fandazzle
+turnin The Mystery of Morrowgrain | Feralas 32.4 43.8 | Quintis Jonespyre
 accept Morrowgrain to Feathermoon Stronghold | Feralas 32.4 43.8 | Quintis Jonespyre
-turnin Morrowgrain to Feathermoon Stronghold | Feralas 32.4 43.8 | Quintis Jonespyre
 do Refuel for the Zapping | Feralas 45.4 68.0
+turnin Again With the Zapped Giants | Feralas 44.8 43.4 | Zorbin Fandazzle
 turnin Refuel for the Zapping | Feralas 44.8 43.4 | Zorbin Fandazzle
+turnin The Crone of the Kraul | Feralas 89.6 46.6 | Falfindel Waywarder
 accept Tribal Leatherworking | Feralas 89.4 46.6 | Caryssia Moonhunter
 turnin Tribal Leatherworking | Feralas 89.4 46.6 | Caryssia Moonhunter
 accept Pusillin and the Elder Azj'Tordin | Feralas 76.9 37.4 | Azj'Tordin
 accept Grimtotem the Elder | Feralas 76.7 37.9 | Elder Grimtotem
 turnin Pusillin and the Elder Azj'Tordin | Feralas 76.9 37.4 | Azj'Tordin
 turnin Grimtotem the Elder | Feralas 76.7 37.9 | Elder Grimtotem
+turnin Delivering the Relic | Feralas 30.1 45.1 | Vestia Moonspear
 accept Lethtendris's Web | Feralas 30.4 46.2 | Latronicus Moonspear
 turnin Lethtendris's Web | Feralas 30.4 46.2 | Latronicus Moonspear
+turnin Improved Quality | Feralas 30.6 42.7 | Pratt McGrubben
+turnin Morrowgrain to Feathermoon Stronghold | Feralas 32.4 43.8 | Quintis Jonespyre
+turnin Jonespyre's Request | Feralas 32.4 43.8 | Quintis Jonespyre
 accept Elven Legends | Feralas 31.6 43.4 | Scholar Runethorn
 turnin Elven Legends | Feralas 31.6 43.4 | Scholar Runethorn
 # Turned in outside Feralas: on your way out of the zone.
@@ -9101,7 +8952,6 @@ accept Wild Leather Armor | Feralas 74.4 42.9 | Jangdor Swiftstrider
 accept The Mark of Quality | Feralas 74.4 42.9 | Jangdor Swiftstrider
 accept Testing the Vessel | Feralas 74.4 43.4 | Witch Doctor Uzer'i
 accept Gordunni Cobalt | Feralas 75.7 44.3 | Orwin Gizzmick
-turnin Gordunni Cobalt | Feralas 75.7 44.3 | Orwin Gizzmick
 do War on the Woodpaw | Feralas 71.2 53.8
 do A New Cloak's Sheen | Feralas 65.5 47.4
 accept Rescue OOX-22/FE! | Feralas 53.4 55.7 | Homing Robot OOX-22/FE
@@ -9117,7 +8967,6 @@ accept The Gordunni Orb | Feralas 75.8 43.6 | Rok Orhan
 accept Improved Quality | Feralas 74.4 42.9 | Jangdor Swiftstrider
 turnin Hippogryph Muisek | Feralas 74.4 43.4 | Witch Doctor Uzer'i
 accept Faerie Dragon Muisek | Feralas 74.4 43.4 | Witch Doctor Uzer'i
-turnin Faerie Dragon Muisek | Feralas 74.4 43.4 | Witch Doctor Uzer'i
 do The Ogres of Feralas | Feralas 75.4 33.0
 turnin A New Cloak's Sheen | Feralas 75.9 42.7 | Krueg Skullsplitter
 turnin The Ogres of Feralas | Feralas 75.8 43.6 | Rok Orhan
@@ -9130,13 +8979,12 @@ do Improved Quality | Feralas 55.0 32.5
 accept To the Top | Feralas 45.8 16.5 | Marli Wishrunner
 turnin To the Top | Feralas 45.8 16.5 | Marli Wishrunner
 turnin Alpha Strike | Feralas 74.9 42.5 | Hadoken Swiftstrider
-turnin Improved Quality | Feralas 74.4 42.9 | Jangdor Swiftstrider
 accept Woodpaw Investigation | Feralas 74.9 42.5 | Hadoken Swiftstrider
 turnin A Grim Discovery | Feralas 75.9 42.7 | Krueg Skullsplitter
-turnin The Ogres of Feralas | Feralas 75.8 43.6 | Rok Orhan
 accept A Grim Discovery | Feralas 75.9 42.7 | Krueg Skullsplitter
 turnin Woodpaw Investigation | Feralas 71.6 55.9 | Woodpaw Battle Map
 accept The Battle Plans | Feralas 71.6 55.9 | Woodpaw Battle Map
+turnin Faerie Dragon Muisek | Feralas 74.4 43.4 | Witch Doctor Uzer'i
 turnin The Battle Plans | Feralas 74.9 42.5 | Hadoken Swiftstrider
 accept Zukk'ash Infestation | Feralas 74.9 42.5 | Hadoken Swiftstrider
 accept Stinglasher | Feralas 74.9 42.5 | Hadoken Swiftstrider
@@ -9144,21 +8992,18 @@ accept Natural Materials | Feralas 74.4 43.4 | Witch Doctor Uzer'i
 accept Treant Muisek | Feralas 74.4 43.4 | Witch Doctor Uzer'i
 turnin Treant Muisek | Feralas 74.4 43.4 | Witch Doctor Uzer'i
 accept Mountain Giant Muisek | Feralas 74.4 43.4 | Witch Doctor Uzer'i
-turnin Mountain Giant Muisek | Feralas 74.4 43.4 | Witch Doctor Uzer'i
 do Stinglasher | Feralas 77.0 61.6
 do Zukk'ash Infestation | Feralas 78.0 64.1
 turnin Stinglasher | Feralas 74.9 42.5 | Hadoken Swiftstrider
 turnin Zukk'ash Infestation | Feralas 74.9 42.5 | Hadoken Swiftstrider
 accept Zukk'ash Report | Feralas 74.9 42.5 | Hadoken Swiftstrider
 do Natural Materials | Feralas 44.0 23.0
+turnin Mountain Giant Muisek | Feralas 74.4 43.4 | Witch Doctor Uzer'i
 turnin Natural Materials | Feralas 74.4 43.4 | Witch Doctor Uzer'i
 accept Weapons of Spirit | Feralas 74.4 43.4 | Witch Doctor Uzer'i
-turnin Weapons of Spirit | Feralas 74.4 43.4 | Witch Doctor Uzer'i
 accept Fuel for the Zapping | Feralas 44.8 43.4 | Zorbin Fandazzle
 accept Zapped Giants | Feralas 44.8 43.4 | Zorbin Fandazzle
-turnin Zapped Giants | Feralas 44.8 43.4 | Zorbin Fandazzle
 do Fuel for the Zapping | Feralas 45.4 68.0
-turnin Fuel for the Zapping | Feralas 44.8 43.4 | Zorbin Fandazzle
 do Wild Leather Armor | Dustwallow Marsh 43.0 82.1
 turnin Wild Leather Armor | Feralas 74.4 42.9 | Jangdor Swiftstrider
 accept Wild Leather Helmet | Feralas 74.4 42.9 | Jangdor Swiftstrider
@@ -9168,9 +9013,7 @@ accept Wild Leather Vest | Feralas 74.4 42.9 | Jangdor Swiftstrider
 accept Wild Leather Boots | Feralas 74.4 42.9 | Jangdor Swiftstrider
 accept Dark Heart | Feralas 76.2 43.8 | Talo Thornhoof
 accept Vengeance on the Northspring | Feralas 76.2 43.8 | Talo Thornhoof
-turnin Dark Heart | Feralas 76.2 43.8 | Talo Thornhoof
 do Vengeance on the Northspring | Feralas 37.8 15.9
-turnin Vengeance on the Northspring | Feralas 76.2 43.8 | Talo Thornhoof
 do Wild Leather Helmet | Stranglethorn Vale 29.8 19.1
 do Wild Leather Leggings | Stranglethorn Vale 29.8 19.1
 do Wild Leather Shoulders | Stranglethorn Vale 29.8 19.1
@@ -9188,13 +9031,21 @@ accept The Videre Elixir | Feralas 45.1 25.6 | Gregan Brewspewer
 do The Videre Elixir | Feralas 44.5 10.1
 turnin The Videre Elixir | Feralas 45.1 25.6 | Gregan Brewspewer
 do The Strength of Corruption | Felwood 56.5 21.2
-turnin The Strength of Corruption | Feralas 76.2 43.8 | Talo Thornhoof
+turnin Fuel for the Zapping | Feralas 44.8 43.4 | Zorbin Fandazzle
+turnin Zapped Giants | Feralas 44.8 43.4 | Zorbin Fandazzle
 accept Again With the Zapped Giants | Feralas 44.8 43.4 | Zorbin Fandazzle
 accept Refuel for the Zapping | Feralas 44.8 43.4 | Zorbin Fandazzle
-turnin Again With the Zapped Giants | Feralas 44.8 43.4 | Zorbin Fandazzle
 do Refuel for the Zapping | Feralas 45.4 68.0
+turnin Again With the Zapped Giants | Feralas 44.8 43.4 | Zorbin Fandazzle
 turnin Refuel for the Zapping | Feralas 44.8 43.4 | Zorbin Fandazzle
+turnin The Strength of Corruption | Feralas 76.2 43.8 | Talo Thornhoof
+turnin Dark Heart | Feralas 76.2 43.8 | Talo Thornhoof
+turnin Gordunni Cobalt | Feralas 75.7 44.3 | Orwin Gizzmick
+turnin The Ogres of Feralas | Feralas 75.8 43.6 | Rok Orhan
+turnin Vengeance on the Northspring | Feralas 76.2 43.8 | Talo Thornhoof
 accept Lethtendris's Web | Feralas 76.2 43.8 | Talo Thornhoof
+turnin Weapons of Spirit | Feralas 74.4 43.4 | Witch Doctor Uzer'i
+turnin Improved Quality | Feralas 74.4 42.9 | Jangdor Swiftstrider
 accept Elven Legends | Feralas 75.2 43.8 | Sage Korolusk
 accept Pusillin and the Elder Azj'Tordin | Feralas 76.9 37.4 | Azj'Tordin
 accept Grimtotem the Elder | Feralas 76.7 37.9 | Elder Grimtotem
@@ -9232,16 +9083,12 @@ accept Lieutenant Paval Reethe | Dustwallow Marsh 29.8 48.2 | Theramore Guard Ba
 accept Hidden Secrets | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept Items of Power | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept Mage's Wand | Dustwallow Marsh 46.1 57.1 | Tabetha
-turnin Mage's Wand | Dustwallow Marsh 46.1 57.1 | Tabetha
-turnin Stinky's Escape | Dustwallow Marsh 66.3 45.5 | Morgan Stern
 accept Journey to Astranaar | Dustwallow Marsh 66.5 45.2 | Fiora Longears
 accept Highperch Venom | Dustwallow Marsh 66.5 45.2 | Fiora Longears
 accept They Call Him Smiling Jim | Dustwallow Marsh 66.2 46.1 | Guard Byron
 accept Mudrock Soup and Bugs | Dustwallow Marsh 66.3 45.5 | Morgan Stern
-turnin Suspicious Hoofprints | Dustwallow Marsh 68.2 48.6 | Captain Garran Vimes
 turnin The Black Shield | Dustwallow Marsh 68.2 48.6 | Captain Garran Vimes
 turnin Lieutenant Paval Reethe | Dustwallow Marsh 68.2 48.6 | Captain Garran Vimes
-turnin They Call Him Smiling Jim | Dustwallow Marsh 68.2 48.6 | Captain Garran Vimes
 accept The Black Shield | Dustwallow Marsh 68.2 48.6 | Captain Garran Vimes
 accept The Missing Diplomat | Dustwallow Marsh 68.0 48.7 | Commander Samaul
 accept Lieutenant Paval Reethe | Dustwallow Marsh 68.2 48.6 | Captain Garran Vimes
@@ -9255,8 +9102,6 @@ turnin The Black Shield | Dustwallow Marsh 64.8 50.4 | Caz Twosprocket
 accept The Black Shield | Dustwallow Marsh 64.8 50.4 | Caz Twosprocket
 turnin The Orc Report | Dustwallow Marsh 67.1 53.2 | Theramore Lieutenant
 accept Captain Vimes | Dustwallow Marsh 67.1 53.2 | Theramore Lieutenant
-turnin The Black Shield | Dustwallow Marsh 68.2 48.6 | Captain Garran Vimes
-turnin Captain Vimes | Dustwallow Marsh 68.2 48.6 | Captain Garran Vimes
 accept Cleansing of the Orb of Orahil | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept The Infernal Orb | Dustwallow Marsh 46.1 57.1 | Tabetha
 turnin Cleansing of the Orb of Orahil | Dustwallow Marsh 46.1 57.1 | Tabetha
@@ -9272,16 +9117,13 @@ accept Jarl Needs a Blade | Dustwallow Marsh 55.4 26.3 | "Swamp Eye" Jarl
 turnin Jarl Needs a Blade | Dustwallow Marsh 55.4 26.3 | "Swamp Eye" Jarl
 turnin Mudrock Soup and Bugs | Dustwallow Marsh 66.3 45.5 | Morgan Stern
 accept ... and Bugs | Dustwallow Marsh 66.3 45.5 | Morgan Stern
-turnin The Deserters | Dustwallow Marsh 68.2 48.6 | Captain Garran Vimes
 turnin The Missing Diplomat | Dustwallow Marsh 66.4 49.3 | Archmage Tervosh
 accept The Missing Diplomat | Dustwallow Marsh 66.4 49.3 | Archmage Tervosh
-turnin The Missing Diplomat | Dustwallow Marsh 66.3 49.0 | Lady Jaina Proudmoore
 turnin Hungry! | Dustwallow Marsh 35.2 38.3 | Mudcrush Durtfeet
 do Items of Power | Duskwood 25.1 38.2
 do Highperch Venom | Thousand Needles 10.9 39.2
 do The Infernal Orb | Desolace 80.3 77.0
 do ... and Bugs | Swamp of Sorrows 78.9 5.3
-turnin Items of Power | Dustwallow Marsh 46.1 57.1 | Tabetha
 turnin The Infernal Orb | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept The Exorcism | Dustwallow Marsh 46.1 57.1 | Tabetha
 turnin The Exorcism | Dustwallow Marsh 46.1 57.1 | Tabetha
@@ -9290,16 +9132,25 @@ turnin Power in Uldaman | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept Mana Surges | Dustwallow Marsh 46.1 57.1 | Tabetha
 turnin Mana Surges | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept Celestial Power | Dustwallow Marsh 46.1 57.1 | Tabetha
-turnin Celestial Power | Dustwallow Marsh 46.1 57.1 | Tabetha
+turnin The Missing Diplomat | Dustwallow Marsh 66.3 49.0 | Lady Jaina Proudmoore
 accept Shadowshard Fragments | Dustwallow Marsh 66.4 49.3 | Archmage Tervosh
+turnin Stinky's Escape | Dustwallow Marsh 66.3 45.5 | Morgan Stern
 turnin Highperch Venom | Dustwallow Marsh 66.5 45.2 | Fiora Longears
 turnin ... and Bugs | Dustwallow Marsh 66.3 45.5 | Morgan Stern
 do Shadowshard Fragments | Desolace 26.6 53.4
 turnin Shadowshard Fragments | Dustwallow Marsh 66.4 49.3 | Archmage Tervosh
+turnin The Deserters | Dustwallow Marsh 68.2 48.6 | Captain Garran Vimes
+turnin Suspicious Hoofprints | Dustwallow Marsh 68.2 48.6 | Captain Garran Vimes
+turnin They Call Him Smiling Jim | Dustwallow Marsh 68.2 48.6 | Captain Garran Vimes
+turnin The Black Shield | Dustwallow Marsh 68.2 48.6 | Captain Garran Vimes
+turnin Captain Vimes | Dustwallow Marsh 68.2 48.6 | Captain Garran Vimes
 accept Triage | Dustwallow Marsh 67.8 49.0 | Doctor Gustaf VanHowzen
 turnin Triage | Dustwallow Marsh 67.8 49.0 | Doctor Gustaf VanHowzen
 accept Nat Pagle, Angler Extreme | Dustwallow Marsh 58.6 60.1 | Nat Pagle
 turnin Nat Pagle, Angler Extreme | Dustwallow Marsh 58.6 60.1 | Nat Pagle
+turnin Celestial Power | Dustwallow Marsh 46.1 57.1 | Tabetha
+turnin Items of Power | Dustwallow Marsh 46.1 57.1 | Tabetha
+turnin Mage's Wand | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept Tiara of the Deep | Dustwallow Marsh 46.1 57.1 | Tabetha
 turnin Tiara of the Deep | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept Cortello's Riddle | Dustwallow Marsh 31.1 66.1 | Musty Scroll
@@ -9329,21 +9180,18 @@ accept Lieutenant Paval Reethe | Dustwallow Marsh 29.8 48.2 | Theramore Guard Ba
 accept Hidden Secrets | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept Items of Power | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept Mage's Wand | Dustwallow Marsh 46.1 57.1 | Tabetha
-turnin Mage's Wand | Dustwallow Marsh 46.1 57.1 | Tabetha
 do Theramore Spies | Dustwallow Marsh 40.9 25.5
 turnin Jarl Needs Eyes | Dustwallow Marsh 55.4 26.3 | "Swamp Eye" Jarl
 accept Jarl Needs a Blade | Dustwallow Marsh 55.4 26.3 | "Swamp Eye" Jarl
 accept The Severed Head | Dustwallow Marsh 55.4 25.9 | Loose Dirt
 turnin Jarl Needs a Blade | Dustwallow Marsh 55.4 26.3 | "Swamp Eye" Jarl
 do Hungry! | Dustwallow Marsh 57.1 15.0
-turnin Suspicious Hoofprints | Dustwallow Marsh 36.4 31.9 | Krog
 turnin The Black Shield | Dustwallow Marsh 36.4 31.9 | Krog
 turnin Lieutenant Paval Reethe | Dustwallow Marsh 36.4 31.9 | Krog
 accept The Black Shield | Dustwallow Marsh 36.4 31.9 | Krog
 accept Questioning Reethe | Dustwallow Marsh 41.0 36.7 | Ogron
 turnin Hungry! | Dustwallow Marsh 35.2 38.3 | Mudcrush Durtfeet
 turnin The Black Shield | Dustwallow Marsh 36.5 30.8 | Do'gol
-turnin Questioning Reethe | Dustwallow Marsh 36.4 31.9 | Krog
 accept The Black Shield | Dustwallow Marsh 36.5 30.8 | Do'gol
 do The Black Shield | Dustwallow Marsh 32.5 23.3
 turnin Theramore Spies | Dustwallow Marsh 35.2 30.7 | Nazeer Bloodpike
@@ -9359,10 +9207,8 @@ accept The Infernal Orb | Dustwallow Marsh 46.1 57.1 | Tabetha
 turnin Cleansing of the Orb of Orahil | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept Returning the Cleansed Orb | Dustwallow Marsh 46.1 57.1 | Tabetha
 do The Theramore Docks | Dustwallow Marsh 71.5 51.2
-turnin The Theramore Docks | Dustwallow Marsh 35.2 30.7 | Nazeer Bloodpike
 do Items of Power | Duskwood 25.1 38.2
 do The Infernal Orb | Desolace 80.3 77.0
-turnin Items of Power | Dustwallow Marsh 46.1 57.1 | Tabetha
 turnin The Infernal Orb | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept The Exorcism | Dustwallow Marsh 46.1 57.1 | Tabetha
 turnin The Exorcism | Dustwallow Marsh 46.1 57.1 | Tabetha
@@ -9371,7 +9217,6 @@ turnin Power in Uldaman | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept Mana Surges | Dustwallow Marsh 46.1 57.1 | Tabetha
 turnin Mana Surges | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept Celestial Power | Dustwallow Marsh 46.1 57.1 | Tabetha
-turnin Celestial Power | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept Identifying the Brood | Dustwallow Marsh 37.2 33.1 | Draz'Zilb
 accept Army of the Black Dragon | Dustwallow Marsh 37.4 31.4 | Tharg
 accept Overlord Mok'Morokk's Concern | Dustwallow Marsh 36.3 31.4 | Overlord Mok'Morokk
@@ -9380,18 +9225,24 @@ do Identifying the Brood | Dustwallow Marsh 51.1 74.2
 do Army of the Black Dragon | Dustwallow Marsh 45.0 82.1
 turnin Identifying the Brood | Dustwallow Marsh 37.2 33.1 | Draz'Zilb
 accept The Brood of Onyxia | Dustwallow Marsh 37.2 33.1 | Draz'Zilb
-turnin Overlord Mok'Morokk's Concern | Dustwallow Marsh 36.3 31.4 | Overlord Mok'Morokk
-turnin Army of the Black Dragon | Dustwallow Marsh 37.4 31.4 | Tharg
 turnin The Brood of Onyxia | Dustwallow Marsh 36.3 31.4 | Overlord Mok'Morokk
 accept The Brood of Onyxia | Dustwallow Marsh 36.3 31.4 | Overlord Mok'Morokk
 turnin The Brood of Onyxia | Dustwallow Marsh 37.2 33.1 | Draz'Zilb
 accept The Brood of Onyxia | Dustwallow Marsh 37.2 33.1 | Draz'Zilb
 do The Brood of Onyxia | Dustwallow Marsh 56.0 81.9
+turnin Army of the Black Dragon | Dustwallow Marsh 37.4 31.4 | Tharg
+turnin Overlord Mok'Morokk's Concern | Dustwallow Marsh 36.3 31.4 | Overlord Mok'Morokk
+turnin Suspicious Hoofprints | Dustwallow Marsh 36.4 31.9 | Krog
+turnin Questioning Reethe | Dustwallow Marsh 36.4 31.9 | Krog
 turnin The Brood of Onyxia | Dustwallow Marsh 37.2 33.1 | Draz'Zilb
+turnin The Theramore Docks | Dustwallow Marsh 35.2 30.7 | Nazeer Bloodpike
 accept Challenge Overlord Mok'Morokk | Dustwallow Marsh 36.3 31.4 | Overlord Mok'Morokk
 turnin Challenge Overlord Mok'Morokk | Dustwallow Marsh 37.2 33.1 | Draz'Zilb
 accept Nat Pagle, Angler Extreme | Dustwallow Marsh 58.6 60.1 | Nat Pagle
 turnin Nat Pagle, Angler Extreme | Dustwallow Marsh 58.6 60.1 | Nat Pagle
+turnin Celestial Power | Dustwallow Marsh 46.1 57.1 | Tabetha
+turnin Items of Power | Dustwallow Marsh 46.1 57.1 | Tabetha
+turnin Mage's Wand | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept Tiara of the Deep | Dustwallow Marsh 46.1 57.1 | Tabetha
 turnin Tiara of the Deep | Dustwallow Marsh 46.1 57.1 | Tabetha
 accept Cortello's Riddle | Dustwallow Marsh 31.1 66.1 | Musty Scroll
@@ -9441,12 +9292,9 @@ accept The Super Snapper FX | Tanaris 52.4 26.9 | Curgle Cranklehop
 accept Gadgetzan Water Survey | Tanaris 50.2 27.5 | Senior Surveyor Fizzledowser
 turnin Gadgetzan Water Survey | Tanaris 50.2 27.5 | Senior Surveyor Fizzledowser
 accept Noxious Lair Investigation | Tanaris 50.2 27.5 | Senior Surveyor Fizzledowser
-turnin Scarab Shells | Tanaris 51.6 26.8 | Tran'rek
 turnin Show Your Work | Tanaris 52.5 27.3 | Nixx Sprocketspring
 accept Membership Card Renewal | Tanaris 52.5 27.3 | Nixx Sprocketspring
 accept The Dunemaul Compound | Tanaris 52.8 27.4 | Andi Lynn
-turnin Divino-matic Rod | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
-turnin Membership Card Renewal | Tanaris 52.5 27.3 | Nixx Sprocketspring
 do Water Pouch Bounty | Tanaris 60.8 32.9
 do Wastewander Justice | Tanaris 63.8 29.2
 accept Southsea Shakedown | Tanaris 67.1 23.9 | Security Chief Bilgewhizzle
@@ -9461,7 +9309,6 @@ accept The Ancient Egg | Tanaris 67.0 22.4 | Yeh'kinya
 turnin A Good Head On Your Shoulders | Tanaris 51.4 28.8 | Trenton Lighthammer
 turnin The Mithril Kid | Tanaris 51.4 28.8 | Trenton Lighthammer
 turnin The World At Your Feet | Tanaris 51.4 28.8 | Trenton Lighthammer
-turnin Troll Temper | Tanaris 51.4 28.8 | Trenton Lighthammer
 turnin Water Pouch Bounty | Tanaris 52.5 28.4 | Spigot Operator Luglunket
 turnin Wastewander Justice | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
 accept More Wastewander Justice | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
@@ -9473,10 +9320,6 @@ do More Wastewander Justice | Tanaris 60.8 32.9
 do Water Pouch Bounty | Tanaris 60.8 32.9
 do WANTED: Caliph Scorpidsting | Tanaris 61.8 38.2
 accept Gahz'ridian | Tanaris 52.7 45.9 | Marvon Rivetseeker
-turnin Did You Lose This? | Tanaris 51.4 28.8 | Trenton Lighthammer
-turnin More Wastewander Justice | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
-turnin Water Pouch Bounty | Tanaris 52.5 28.4 | Spigot Operator Luglunket
-turnin WANTED: Caliph Scorpidsting | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
 do Noxious Lair Investigation | Tanaris 34.8 45.6
 do Thistleshrub Valley | Tanaris 27.5 63.4
 do The Thirsty Goblin | Tanaris 30.7 67.2
@@ -9489,23 +9332,17 @@ do Southsea Shakedown | Tanaris 72.7 48.0
 do Stoley's Shipment | Tanaris 72.2 46.8
 do Pirate Hats Ahoy! | Tanaris 72.7 48.0
 do WANTED: Andre Firebeard | Tanaris 73.4 47.1
-turnin Gahz'ridian | Tanaris 52.7 45.9 | Marvon Rivetseeker
 accept The Stone Circle | Tanaris 52.7 45.9 | Marvon Rivetseeker
 turnin The Thirsty Goblin | Tanaris 51.8 28.7 | Marin Noggenfogger
 accept In Good Taste | Tanaris 51.8 28.7 | Marin Noggenfogger
-turnin Thistleshrub Valley | Tanaris 51.6 26.8 | Tran'rek
-turnin The Dunemaul Compound | Tanaris 52.8 27.4 | Andi Lynn
 turnin Noxious Lair Investigation | Tanaris 50.9 27.0 | Alchemist Pestlezugg
 turnin In Good Taste | Tanaris 51.1 26.9 | Sprinkle
 accept The Scrimshank Redemption | Tanaris 50.2 27.5 | Senior Surveyor Fizzledowser
 accept Sprinkle's Secret Ingredient | Tanaris 51.1 26.9 | Sprinkle
 turnin Tooga's Quest | Tanaris 66.6 25.7 | Torta
-turnin Southsea Shakedown | Tanaris 67.1 23.9 | Security Chief Bilgewhizzle
 turnin Stoley's Shipment | Tanaris 67.1 24.0 | Stoley
-turnin WANTED: Andre Firebeard | Tanaris 67.1 23.9 | Security Chief Bilgewhizzle
 accept Deliver to MacKinley | Tanaris 67.1 24.0 | Stoley
 accept Yuka Screwspigot | Tanaris 67.0 24.0 | Yorba Screwspigot
-turnin Pirate Hats Ahoy! | Tanaris 66.6 22.3 | Haughty Modiste
 accept A Grave Situation | Tanaris 53.9 23.3 | Gaeriyan
 turnin A Grave Situation | Tanaris 53.8 29.1 | A Conspicuous Gravestone
 accept Linken's Sword | Tanaris 53.8 29.1 | A Conspicuous Gravestone
@@ -9522,17 +9359,15 @@ do The Ancient Egg | The Hinterlands 57.6 86.8
 do Sprinkle's Secret Ingredient | The Hinterlands 41.6 58.9
 do The Stone Circle | The Barrens 62.5 38.5
 do Super Sticky | Un'Goro Crater 48.1 22.4
-turnin Clamlette Surprise | Tanaris 52.6 28.1 | Dirge Quikcleave
 turnin Sprinkle's Secret Ingredient | Tanaris 51.1 26.9 | Sprinkle
-turnin Super Sticky | Tanaris 51.6 26.8 | Tran'rek
 accept Delivery for Marin | Tanaris 51.1 26.9 | Sprinkle
 turnin Delivery for Marin | Tanaris 51.8 28.7 | Marin Noggenfogger
 accept Noggenfogger Elixir | Tanaris 51.8 28.7 | Marin Noggenfogger
-turnin Noggenfogger Elixir | Tanaris 51.8 28.7 | Marin Noggenfogger
 turnin The Ancient Egg | Tanaris 67.0 22.4 | Yeh'kinya
 accept The God Hakkar | Tanaris 67.0 22.4 | Yeh'kinya
 turnin The God Hakkar | Tanaris 67.0 22.4 | Yeh'kinya
 accept Bungle in the Jungle | Tanaris 50.9 27.0 | Alchemist Pestlezugg
+turnin Gahz'ridian | Tanaris 52.7 45.9 | Marvon Rivetseeker
 turnin The Stone Circle | Tanaris 52.7 45.9 | Marvon Rivetseeker
 accept Into the Depths | Tanaris 52.7 45.9 | Marvon Rivetseeker
 accept Secret of the Circle | Tanaris 52.7 45.9 | Marvon Rivetseeker
@@ -9543,12 +9378,18 @@ turnin Bungle in the Jungle | Tanaris 50.9 27.0 | Alchemist Pestlezugg
 accept Pawn Captures Queen | Tanaris 50.9 27.0 | Alchemist Pestlezugg
 turnin Pawn Captures Queen | Tanaris 50.9 27.0 | Alchemist Pestlezugg
 accept Calm Before the Storm | Tanaris 50.9 27.0 | Alchemist Pestlezugg
+accept Dreamseer the Elder | Tanaris 51.6 27.0 | Elder Dreamseer
+accept War at Sea | Tanaris 50.4 26.2 | Rumsen Fizzlebrack
+accept The Super Egg-O-Matic | Tanaris 52.4 27.0 | Egg-O-Matic
+turnin WANTED: Andre Firebeard | Tanaris 67.1 23.9 | Security Chief Bilgewhizzle
+turnin Southsea Shakedown | Tanaris 67.1 23.9 | Security Chief Bilgewhizzle
 accept The Lost Tablets of Mosh'aru | Tanaris 66.9 24.0 | Prospector Ironboot
 do The Lost Tablets of Mosh'aru | Eastern Plaguelands 63.4 7.8
 turnin The Lost Tablets of Mosh'aru | Tanaris 66.9 24.0 | Prospector Ironboot
 accept The Final Tablets | Tanaris 66.9 24.0 | Prospector Ironboot
 turnin The Final Tablets | Tanaris 66.9 24.0 | Prospector Ironboot
 accept Confront Yeh'kinya | Tanaris 66.9 24.0 | Prospector Ironboot
+turnin Pirate Hats Ahoy! | Tanaris 66.6 22.3 | Haughty Modiste
 turnin Confront Yeh'kinya | Tanaris 67.0 22.4 | Yeh'kinya
 accept The Hand of Rastakhan | Tanaris 66.9 24.0 | Prospector Ironboot
 accept Fire Plume Forged | Tanaris 51.5 28.8 | Krinkle Goodsteel
@@ -9561,17 +9402,6 @@ accept Imperial Plate Chest | Tanaris 51.4 28.7 | Derotain Mudsipper
 accept Imperial Plate Helm | Tanaris 51.4 28.7 | Derotain Mudsipper
 accept Imperial Plate Leggings | Tanaris 51.4 28.7 | Derotain Mudsipper
 accept Imperial Plate Shoulders | Tanaris 51.4 28.7 | Derotain Mudsipper
-turnin Imperial Plate Belt | Tanaris 51.4 28.7 | Derotain Mudsipper
-turnin Imperial Plate Boots | Tanaris 51.4 28.7 | Derotain Mudsipper
-turnin Imperial Plate Bracer | Tanaris 51.4 28.7 | Derotain Mudsipper
-turnin Imperial Plate Chest | Tanaris 51.4 28.7 | Derotain Mudsipper
-turnin Imperial Plate Helm | Tanaris 51.4 28.7 | Derotain Mudsipper
-turnin Imperial Plate Leggings | Tanaris 51.4 28.7 | Derotain Mudsipper
-turnin Imperial Plate Shoulders | Tanaris 51.4 28.7 | Derotain Mudsipper
-accept Dreamseer the Elder | Tanaris 51.6 27.0 | Elder Dreamseer
-accept The Super Egg-O-Matic | Tanaris 52.4 27.0 | Egg-O-Matic
-accept War at Sea | Tanaris 50.4 26.2 | Rumsen Fizzlebrack
-turnin Dreamseer the Elder | Tanaris 51.6 27.0 | Elder Dreamseer
 accept Ragetotem the Elder | Tanaris 36.0 80.1 | Elder Ragetotem
 turnin Ragetotem the Elder | Tanaris 36.0 80.1 | Elder Ragetotem
 do The Super Egg-O-Matic | Feralas 58.6 75.5
@@ -9582,13 +9412,7 @@ accept The Super Egg-O-Matic | Tanaris 52.4 27.0 | Egg-O-Matic
 accept A Fine Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
 accept An Extraordinary Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
 accept An Ordinary Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
-turnin A Bad Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
-turnin A Fine Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
-turnin An Extraordinary Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
-turnin An Ordinary Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
-turnin War at Sea | Tanaris 50.4 26.2 | Rumsen Fizzlebrack
 do The Super Egg-O-Matic | Feralas 58.6 75.5
-turnin The Super Egg-O-Matic | Tanaris 52.4 27.0 | Egg-O-Matic
 accept The Ectoplasmic Distiller | Tanaris 52.5 27.2 | Mux Manascrambler
 do The Ectoplasmic Distiller | Burning Steppes 50.3 35.2
 turnin The Ectoplasmic Distiller | Tanaris 52.5 27.2 | Mux Manascrambler
@@ -9604,7 +9428,6 @@ accept Return to Deliana | Tanaris 52.5 27.2 | Mux Manascrambler
 accept Dirge's Kickin' Chimaerok Chops | Tanaris 52.6 28.1 | Dirge Quikcleave
 accept Return to Narain | Tanaris 52.6 28.1 | Dirge Quikcleave
 accept The Isle of Dread! | Tanaris 52.6 28.1 | Dirge Quikcleave
-turnin Return to Narain | Tanaris 65.2 18.6 | Narain Soothfancy
 accept Decoy! | Tanaris 65.2 18.6 | Narain Soothfancy
 accept Draconic for Dummies | Tanaris 65.2 18.6 | Narain Soothfancy
 accept Never Ask Me About My Business | Tanaris 65.2 18.6 | Narain Soothfancy
@@ -9613,11 +9436,6 @@ accept The Good News and The Bad News | Tanaris 65.2 18.6 | Narain Soothfancy
 accept The Only Prescription | Tanaris 65.2 18.6 | Narain Soothfancy
 accept The Wrath of Neptulon | Tanaris 65.2 18.6 | Narain Soothfancy
 accept Translating the Ledger | Tanaris 65.2 18.6 | Narain Soothfancy
-turnin Decoy! | Tanaris 65.2 18.6 | Narain Soothfancy
-turnin Draconic for Dummies | Tanaris 65.2 18.6 ?
-turnin The Only Prescription | Tanaris 65.2 18.6 | Narain Soothfancy
-turnin Translating the Ledger | Tanaris 65.2 18.6 | Narain Soothfancy
-turnin Never Ask Me About My Business | Tanaris 52.6 28.1 | Dirge Quikcleave
 turnin The Wrath of Neptulon | Tanaris 65.3 50.0 | Anachronos
 accept Atiesh, Greatstaff of the Guardian | Tanaris 65.3 50.0 | Anachronos
 accept Atiesh, the Befouled Greatstaff | Tanaris 65.3 50.0 | Anachronos
@@ -9671,12 +9489,45 @@ turnin The Path of the Conqueror | Tanaris 65.3 50.0 | Anachronos
 turnin The Path of the Invoker | Tanaris 65.3 50.0 | Anachronos
 turnin The Path of the Protector | Tanaris 65.3 50.0 | Anachronos
 accept Love Song for Narain | Tanaris 59.4 96.0 | Meridith the Mermaiden
-turnin Love Song for Narain | Tanaris 65.2 18.6 | Narain Soothfancy
 do Dirge's Kickin' Chimaerok Chops | Silithus 60.9 58.4
 do The Isle of Dread! | Feralas 28.2 74.5
 do The Good News and The Bad News | Azshara 56.7 79.8
+turnin Never Ask Me About My Business | Tanaris 52.6 28.1 | Dirge Quikcleave
+turnin Imperial Plate Shoulders | Tanaris 51.4 28.7 | Derotain Mudsipper
+turnin Imperial Plate Leggings | Tanaris 51.4 28.7 | Derotain Mudsipper
+turnin Imperial Plate Helm | Tanaris 51.4 28.7 | Derotain Mudsipper
+turnin Imperial Plate Chest | Tanaris 51.4 28.7 | Derotain Mudsipper
+turnin Imperial Plate Bracer | Tanaris 51.4 28.7 | Derotain Mudsipper
+turnin Imperial Plate Boots | Tanaris 51.4 28.7 | Derotain Mudsipper
+turnin Imperial Plate Belt | Tanaris 51.4 28.7 | Derotain Mudsipper
+turnin WANTED: Caliph Scorpidsting | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
+turnin Water Pouch Bounty | Tanaris 52.5 28.4 | Spigot Operator Luglunket
+turnin More Wastewander Justice | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
+turnin Dreamseer the Elder | Tanaris 51.6 27.0 | Elder Dreamseer
+turnin Membership Card Renewal | Tanaris 52.5 27.3 | Nixx Sprocketspring
+turnin Scarab Shells | Tanaris 51.6 26.8 | Tran'rek
+turnin Thistleshrub Valley | Tanaris 51.6 26.8 | Tran'rek
+turnin War at Sea | Tanaris 50.4 26.2 | Rumsen Fizzlebrack
+turnin Did You Lose This? | Tanaris 51.4 28.8 | Trenton Lighthammer
+turnin Divino-matic Rod | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
+turnin Troll Temper | Tanaris 51.4 28.8 | Trenton Lighthammer
+turnin Noggenfogger Elixir | Tanaris 51.8 28.7 | Marin Noggenfogger
+turnin Clamlette Surprise | Tanaris 52.6 28.1 | Dirge Quikcleave
+turnin The Dunemaul Compound | Tanaris 52.8 27.4 | Andi Lynn
+turnin Super Sticky | Tanaris 51.6 26.8 | Tran'rek
+turnin A Bad Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
+turnin A Fine Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
+turnin An Extraordinary Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
+turnin An Ordinary Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
+turnin The Super Egg-O-Matic | Tanaris 52.4 27.0 | Egg-O-Matic
 turnin Dirge's Kickin' Chimaerok Chops | Tanaris 52.6 28.1 | Dirge Quikcleave
 turnin The Isle of Dread! | Tanaris 52.6 28.1 | Dirge Quikcleave
+turnin Love Song for Narain | Tanaris 65.2 18.6 | Narain Soothfancy
+turnin Return to Narain | Tanaris 65.2 18.6 | Narain Soothfancy
+turnin Decoy! | Tanaris 65.2 18.6 | Narain Soothfancy
+turnin Draconic for Dummies | Tanaris 65.2 18.6 ?
+turnin The Only Prescription | Tanaris 65.2 18.6 | Narain Soothfancy
+turnin Translating the Ledger | Tanaris 65.2 18.6 | Narain Soothfancy
 turnin The Good News and The Bad News | Tanaris 65.2 18.6 | Narain Soothfancy
 # Turned in outside Tanaris: on your way out of the zone.
 turnin Safety First | Thousand Needles 80.3 76.1 | Razzeric
@@ -9718,12 +9569,9 @@ accept Show Your Work | Tanaris 52.5 27.3 | Nixx Sprocketspring
 accept Gadgetzan Water Survey | Tanaris 50.2 27.5 | Senior Surveyor Fizzledowser
 turnin Gadgetzan Water Survey | Tanaris 50.2 27.5 | Senior Surveyor Fizzledowser
 accept Noxious Lair Investigation | Tanaris 50.2 27.5 | Senior Surveyor Fizzledowser
-turnin Scarab Shells | Tanaris 51.6 26.8 | Tran'rek
 turnin Show Your Work | Tanaris 52.5 27.3 | Nixx Sprocketspring
 accept Membership Card Renewal | Tanaris 52.5 27.3 | Nixx Sprocketspring
 accept The Dunemaul Compound | Tanaris 52.8 27.4 | Andi Lynn
-turnin Divino-matic Rod | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
-turnin Membership Card Renewal | Tanaris 52.5 27.3 | Nixx Sprocketspring
 do Water Pouch Bounty | Tanaris 60.8 32.9
 do Slake That Thirst | Tanaris 60.8 32.9
 do Wastewander Justice | Tanaris 63.8 29.2
@@ -9739,7 +9587,6 @@ accept The Ancient Egg | Tanaris 67.0 22.4 | Yeh'kinya
 turnin A Good Head On Your Shoulders | Tanaris 51.4 28.8 | Trenton Lighthammer
 turnin The Mithril Kid | Tanaris 51.4 28.8 | Trenton Lighthammer
 turnin The World At Your Feet | Tanaris 51.4 28.8 | Trenton Lighthammer
-turnin Troll Temper | Tanaris 51.4 28.8 | Trenton Lighthammer
 turnin Water Pouch Bounty | Tanaris 52.5 28.4 | Spigot Operator Luglunket
 turnin Slake That Thirst | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
 turnin Wastewander Justice | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
@@ -9754,11 +9601,6 @@ do Water Pouch Bounty | Tanaris 60.8 32.9
 do Another Power Source? | Tanaris 60.8 32.9
 do WANTED: Caliph Scorpidsting | Tanaris 61.8 38.2
 accept Gahz'ridian | Tanaris 52.7 45.9 | Marvon Rivetseeker
-turnin Did You Lose This? | Tanaris 51.4 28.8 | Trenton Lighthammer
-turnin More Wastewander Justice | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
-turnin Water Pouch Bounty | Tanaris 52.5 28.4 | Spigot Operator Luglunket
-turnin Another Power Source? | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
-turnin WANTED: Caliph Scorpidsting | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
 accept The Stone Circle | Tanaris 52.7 45.9 | Marvon Rivetseeker
 do Noxious Lair Investigation | Tanaris 34.8 45.6
 do Thistleshrub Valley | Tanaris 27.5 63.4
@@ -9772,11 +9614,8 @@ do Southsea Shakedown | Tanaris 72.7 48.0
 do Stoley's Shipment | Tanaris 72.2 46.8
 do Pirate Hats Ahoy! | Tanaris 72.7 48.0
 do WANTED: Andre Firebeard | Tanaris 73.4 47.1
-turnin Gahz'ridian | Tanaris 52.7 45.9 | Marvon Rivetseeker
 turnin The Thirsty Goblin | Tanaris 51.8 28.7 | Marin Noggenfogger
 accept In Good Taste | Tanaris 51.8 28.7 | Marin Noggenfogger
-turnin Thistleshrub Valley | Tanaris 51.6 26.8 | Tran'rek
-turnin The Dunemaul Compound | Tanaris 52.8 27.4 | Andi Lynn
 turnin Noxious Lair Investigation | Tanaris 50.9 27.0 | Alchemist Pestlezugg
 turnin In Good Taste | Tanaris 51.1 26.9 | Sprinkle
 accept The Scrimshank Redemption | Tanaris 50.2 27.5 | Senior Surveyor Fizzledowser
@@ -9785,12 +9624,9 @@ accept A Grave Situation | Tanaris 53.9 23.3 | Gaeriyan
 turnin A Grave Situation | Tanaris 53.8 29.1 | A Conspicuous Gravestone
 accept Linken's Sword | Tanaris 53.8 29.1 | A Conspicuous Gravestone
 turnin Tooga's Quest | Tanaris 66.6 25.7 | Torta
-turnin Southsea Shakedown | Tanaris 67.1 23.9 | Security Chief Bilgewhizzle
 turnin Stoley's Shipment | Tanaris 67.1 24.0 | Stoley
-turnin WANTED: Andre Firebeard | Tanaris 67.1 23.9 | Security Chief Bilgewhizzle
 accept Deliver to MacKinley | Tanaris 67.1 24.0 | Stoley
 accept Yuka Screwspigot | Tanaris 67.0 24.0 | Yorba Screwspigot
-turnin Pirate Hats Ahoy! | Tanaris 66.6 22.3 | Haughty Modiste
 do The Scrimshank Redemption | Tanaris 56.0 71.2
 turnin The Scrimshank Redemption | Tanaris 50.2 27.5 | Senior Surveyor Fizzledowser
 accept Insect Part Analysis | Tanaris 50.2 27.5 | Senior Surveyor Fizzledowser
@@ -9804,17 +9640,15 @@ do The Ancient Egg | The Hinterlands 57.6 86.8
 do Sprinkle's Secret Ingredient | The Hinterlands 41.6 58.9
 do The Stone Circle | The Barrens 62.5 38.5
 do Super Sticky | Un'Goro Crater 48.1 22.4
-turnin Clamlette Surprise | Tanaris 52.6 28.1 | Dirge Quikcleave
 turnin Sprinkle's Secret Ingredient | Tanaris 51.1 26.9 | Sprinkle
-turnin Super Sticky | Tanaris 51.6 26.8 | Tran'rek
 accept Delivery for Marin | Tanaris 51.1 26.9 | Sprinkle
 turnin Delivery for Marin | Tanaris 51.8 28.7 | Marin Noggenfogger
 accept Noggenfogger Elixir | Tanaris 51.8 28.7 | Marin Noggenfogger
-turnin Noggenfogger Elixir | Tanaris 51.8 28.7 | Marin Noggenfogger
 accept Bungle in the Jungle | Tanaris 50.9 27.0 | Alchemist Pestlezugg
 turnin The Ancient Egg | Tanaris 67.0 22.4 | Yeh'kinya
 accept The God Hakkar | Tanaris 67.0 22.4 | Yeh'kinya
 turnin The God Hakkar | Tanaris 67.0 22.4 | Yeh'kinya
+turnin Gahz'ridian | Tanaris 52.7 45.9 | Marvon Rivetseeker
 turnin The Stone Circle | Tanaris 52.7 45.9 | Marvon Rivetseeker
 accept Into the Depths | Tanaris 52.7 45.9 | Marvon Rivetseeker
 accept Secret of the Circle | Tanaris 52.7 45.9 | Marvon Rivetseeker
@@ -9825,12 +9659,18 @@ turnin Bungle in the Jungle | Tanaris 50.9 27.0 | Alchemist Pestlezugg
 accept Pawn Captures Queen | Tanaris 50.9 27.0 | Alchemist Pestlezugg
 turnin Pawn Captures Queen | Tanaris 50.9 27.0 | Alchemist Pestlezugg
 accept Calm Before the Storm | Tanaris 50.9 27.0 | Alchemist Pestlezugg
+accept Dreamseer the Elder | Tanaris 51.6 27.0 | Elder Dreamseer
+accept War at Sea | Tanaris 50.4 26.2 | Rumsen Fizzlebrack
+accept The Super Egg-O-Matic | Tanaris 52.4 27.0 | Egg-O-Matic
+turnin WANTED: Andre Firebeard | Tanaris 67.1 23.9 | Security Chief Bilgewhizzle
+turnin Southsea Shakedown | Tanaris 67.1 23.9 | Security Chief Bilgewhizzle
 accept The Lost Tablets of Mosh'aru | Tanaris 66.9 24.0 | Prospector Ironboot
 do The Lost Tablets of Mosh'aru | Eastern Plaguelands 63.4 7.8
 turnin The Lost Tablets of Mosh'aru | Tanaris 66.9 24.0 | Prospector Ironboot
 accept The Final Tablets | Tanaris 66.9 24.0 | Prospector Ironboot
 turnin The Final Tablets | Tanaris 66.9 24.0 | Prospector Ironboot
 accept Confront Yeh'kinya | Tanaris 66.9 24.0 | Prospector Ironboot
+turnin Pirate Hats Ahoy! | Tanaris 66.6 22.3 | Haughty Modiste
 turnin Confront Yeh'kinya | Tanaris 67.0 22.4 | Yeh'kinya
 accept The Hand of Rastakhan | Tanaris 66.9 24.0 | Prospector Ironboot
 accept Fire Plume Forged | Tanaris 51.5 28.8 | Krinkle Goodsteel
@@ -9843,17 +9683,6 @@ accept Imperial Plate Chest | Tanaris 51.4 28.7 | Derotain Mudsipper
 accept Imperial Plate Helm | Tanaris 51.4 28.7 | Derotain Mudsipper
 accept Imperial Plate Leggings | Tanaris 51.4 28.7 | Derotain Mudsipper
 accept Imperial Plate Shoulders | Tanaris 51.4 28.7 | Derotain Mudsipper
-accept Dreamseer the Elder | Tanaris 51.6 27.0 | Elder Dreamseer
-accept The Super Egg-O-Matic | Tanaris 52.4 27.0 | Egg-O-Matic
-accept War at Sea | Tanaris 50.4 26.2 | Rumsen Fizzlebrack
-turnin Dreamseer the Elder | Tanaris 51.6 27.0 | Elder Dreamseer
-turnin Imperial Plate Belt | Tanaris 51.4 28.7 | Derotain Mudsipper
-turnin Imperial Plate Boots | Tanaris 51.4 28.7 | Derotain Mudsipper
-turnin Imperial Plate Bracer | Tanaris 51.4 28.7 | Derotain Mudsipper
-turnin Imperial Plate Chest | Tanaris 51.4 28.7 | Derotain Mudsipper
-turnin Imperial Plate Helm | Tanaris 51.4 28.7 | Derotain Mudsipper
-turnin Imperial Plate Leggings | Tanaris 51.4 28.7 | Derotain Mudsipper
-turnin Imperial Plate Shoulders | Tanaris 51.4 28.7 | Derotain Mudsipper
 accept Ragetotem the Elder | Tanaris 36.0 80.1 | Elder Ragetotem
 turnin Ragetotem the Elder | Tanaris 36.0 80.1 | Elder Ragetotem
 do The Super Egg-O-Matic | Feralas 58.6 75.5
@@ -9864,15 +9693,9 @@ accept The Super Egg-O-Matic | Tanaris 52.4 27.0 | Egg-O-Matic
 accept A Fine Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
 accept An Extraordinary Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
 accept An Ordinary Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
-turnin A Bad Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
-turnin A Fine Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
-turnin An Extraordinary Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
-turnin An Ordinary Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
-turnin War at Sea | Tanaris 50.4 26.2 | Rumsen Fizzlebrack
 accept The Ectoplasmic Distiller | Tanaris 52.5 27.2 | Mux Manascrambler
 do The Super Egg-O-Matic | Feralas 58.6 75.5
 do The Ectoplasmic Distiller | Burning Steppes 50.3 35.2
-turnin The Super Egg-O-Matic | Tanaris 52.4 27.0 | Egg-O-Matic
 turnin The Ectoplasmic Distiller | Tanaris 52.5 27.2 | Mux Manascrambler
 accept Hunting for Ectoplasm | Tanaris 52.5 27.2 | Mux Manascrambler
 do Hunting for Ectoplasm | Silithus 60.9 58.4
@@ -9886,7 +9709,6 @@ accept Return to Mokvar | Tanaris 52.5 27.2 | Mux Manascrambler
 accept Dirge's Kickin' Chimaerok Chops | Tanaris 52.6 28.1 | Dirge Quikcleave
 accept Return to Narain | Tanaris 52.6 28.1 | Dirge Quikcleave
 accept The Isle of Dread! | Tanaris 52.6 28.1 | Dirge Quikcleave
-turnin Return to Narain | Tanaris 65.2 18.6 | Narain Soothfancy
 accept Decoy! | Tanaris 65.2 18.6 | Narain Soothfancy
 accept Draconic for Dummies | Tanaris 65.2 18.6 | Narain Soothfancy
 accept Never Ask Me About My Business | Tanaris 65.2 18.6 | Narain Soothfancy
@@ -9895,11 +9717,6 @@ accept The Good News and The Bad News | Tanaris 65.2 18.6 | Narain Soothfancy
 accept The Only Prescription | Tanaris 65.2 18.6 | Narain Soothfancy
 accept The Wrath of Neptulon | Tanaris 65.2 18.6 | Narain Soothfancy
 accept Translating the Ledger | Tanaris 65.2 18.6 | Narain Soothfancy
-turnin Decoy! | Tanaris 65.2 18.6 | Narain Soothfancy
-turnin Draconic for Dummies | Tanaris 65.2 18.6 ?
-turnin The Only Prescription | Tanaris 65.2 18.6 | Narain Soothfancy
-turnin Translating the Ledger | Tanaris 65.2 18.6 | Narain Soothfancy
-turnin Never Ask Me About My Business | Tanaris 52.6 28.1 | Dirge Quikcleave
 turnin The Wrath of Neptulon | Tanaris 65.3 50.0 | Anachronos
 accept Atiesh, Greatstaff of the Guardian | Tanaris 65.3 50.0 | Anachronos
 accept Atiesh, the Befouled Greatstaff | Tanaris 65.3 50.0 | Anachronos
@@ -9953,12 +9770,46 @@ turnin The Path of the Conqueror | Tanaris 65.3 50.0 | Anachronos
 turnin The Path of the Invoker | Tanaris 65.3 50.0 | Anachronos
 turnin The Path of the Protector | Tanaris 65.3 50.0 | Anachronos
 accept Love Song for Narain | Tanaris 59.4 96.0 | Meridith the Mermaiden
-turnin Love Song for Narain | Tanaris 65.2 18.6 | Narain Soothfancy
 do Dirge's Kickin' Chimaerok Chops | Silithus 60.9 58.4
 do The Isle of Dread! | Feralas 28.2 74.5
 do The Good News and The Bad News | Azshara 56.7 79.8
+turnin Never Ask Me About My Business | Tanaris 52.6 28.1 | Dirge Quikcleave
+turnin Imperial Plate Shoulders | Tanaris 51.4 28.7 | Derotain Mudsipper
+turnin Imperial Plate Leggings | Tanaris 51.4 28.7 | Derotain Mudsipper
+turnin Imperial Plate Helm | Tanaris 51.4 28.7 | Derotain Mudsipper
+turnin Imperial Plate Chest | Tanaris 51.4 28.7 | Derotain Mudsipper
+turnin Imperial Plate Bracer | Tanaris 51.4 28.7 | Derotain Mudsipper
+turnin Imperial Plate Boots | Tanaris 51.4 28.7 | Derotain Mudsipper
+turnin Imperial Plate Belt | Tanaris 51.4 28.7 | Derotain Mudsipper
+turnin Troll Temper | Tanaris 51.4 28.8 | Trenton Lighthammer
+turnin Dreamseer the Elder | Tanaris 51.6 27.0 | Elder Dreamseer
+turnin The Dunemaul Compound | Tanaris 52.8 27.4 | Andi Lynn
+turnin Divino-matic Rod | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
+turnin Did You Lose This? | Tanaris 51.4 28.8 | Trenton Lighthammer
+turnin Noggenfogger Elixir | Tanaris 51.8 28.7 | Marin Noggenfogger
+turnin Clamlette Surprise | Tanaris 52.6 28.1 | Dirge Quikcleave
+turnin WANTED: Caliph Scorpidsting | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
+turnin Another Power Source? | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
+turnin Water Pouch Bounty | Tanaris 52.5 28.4 | Spigot Operator Luglunket
+turnin More Wastewander Justice | Tanaris 52.5 28.5 | Chief Engineer Bilgewhizzle
+turnin Super Sticky | Tanaris 51.6 26.8 | Tran'rek
+turnin Membership Card Renewal | Tanaris 52.5 27.3 | Nixx Sprocketspring
+turnin Scarab Shells | Tanaris 51.6 26.8 | Tran'rek
+turnin War at Sea | Tanaris 50.4 26.2 | Rumsen Fizzlebrack
+turnin Thistleshrub Valley | Tanaris 51.6 26.8 | Tran'rek
+turnin A Bad Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
+turnin A Fine Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
+turnin An Extraordinary Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
+turnin An Ordinary Egg | Tanaris 52.4 26.9 | Curgle Cranklehop
+turnin The Super Egg-O-Matic | Tanaris 52.4 27.0 | Egg-O-Matic
 turnin Dirge's Kickin' Chimaerok Chops | Tanaris 52.6 28.1 | Dirge Quikcleave
 turnin The Isle of Dread! | Tanaris 52.6 28.1 | Dirge Quikcleave
+turnin Love Song for Narain | Tanaris 65.2 18.6 | Narain Soothfancy
+turnin Return to Narain | Tanaris 65.2 18.6 | Narain Soothfancy
+turnin Decoy! | Tanaris 65.2 18.6 | Narain Soothfancy
+turnin Draconic for Dummies | Tanaris 65.2 18.6 ?
+turnin The Only Prescription | Tanaris 65.2 18.6 | Narain Soothfancy
+turnin Translating the Ledger | Tanaris 65.2 18.6 | Narain Soothfancy
 turnin The Good News and The Bad News | Tanaris 65.2 18.6 | Narain Soothfancy
 # Turned in outside Tanaris: on your way out of the zone.
 turnin Safety First | Thousand Needles 80.3 76.1 | Razzeric
@@ -10015,12 +9866,10 @@ accept The Ichor of Undeath | Azshara 42.4 42.6 | Ogtinc
 accept Wavethrashing | Azshara 42.4 42.6 | Ogtinc
 turnin The Siren's Coral | Azshara 29.2 40.2 | Archmage Xylem
 accept Destroy Morphaz | Azshara 29.2 40.2 | Archmage Xylem
-turnin Destroy Morphaz | Azshara 29.2 40.2 | Archmage Xylem
 turnin Kim'jael's "Missing" Equipment | Azshara 53.4 21.8 | Kim'jael
 do Wavethrashing | Azshara 84.2 11.8
 turnin Wavethrashing | Azshara 42.4 42.6 | Ogtinc
 accept The Green Drake | Azshara 42.4 42.6 | Ogtinc
-turnin The Green Drake | Azshara 42.4 42.6 | Ogtinc
 accept Loramus | Azshara 60.8 66.4 | Loramus Thalipedes
 turnin Loramus | Azshara 60.8 66.4 | Loramus Thalipedes
 accept Breaking the Ward | Azshara 60.8 66.4 | Loramus Thalipedes
@@ -10041,15 +9890,16 @@ accept The Formation of Felbane | Azshara 60.8 66.4 | Loramus Thalipedes
 do Dragonscale Leatherworking | Feralas 54.4 10.2
 do The Ichor of Undeath | Stranglethorn Vale 41.3 57.0
 turnin Dragonscale Leatherworking | Azshara 37.6 65.4 | Peter Galen
+turnin The Green Drake | Azshara 42.4 42.6 | Ogtinc
 turnin The Ichor of Undeath | Azshara 42.4 42.6 | Ogtinc
 accept Blood of Morphaz | Azshara 42.4 42.6 | Ogtinc
 accept Poisoned Water | Azshara 79.3 73.7 | Duke Hydraxis
 accept Stormers and Rumblers | Azshara 79.3 73.7 | Duke Hydraxis
-turnin Poisoned Water | Azshara 79.3 73.7 | Duke Hydraxis
 do Stormers and Rumblers | Silithus 22.6 19.5
-turnin Stormers and Rumblers | Azshara 79.3 73.7 | Duke Hydraxis
 accept Skygleam the Elder | Azshara 72.6 85.2 | Elder Skygleam
 turnin Skygleam the Elder | Azshara 72.6 85.2 | Elder Skygleam
+turnin Stormers and Rumblers | Azshara 79.3 73.7 | Duke Hydraxis
+turnin Poisoned Water | Azshara 79.3 73.7 | Duke Hydraxis
 accept Eye of the Emberseer | Azshara 79.3 73.7 | Duke Hydraxis
 turnin Eye of the Emberseer | Azshara 79.3 73.7 | Duke Hydraxis
 accept The Molten Core | Azshara 79.3 73.7 | Duke Hydraxis
@@ -10062,8 +9912,9 @@ turnin Agent of Hydraxis | Azshara 79.3 73.7 | Duke Hydraxis
 turnin Hands of the Enemy | Azshara 79.3 73.7 | Duke Hydraxis
 accept Fragmented Magic | Azshara 29.2 40.2 | Archmage Xylem
 accept Warlord Krellian | Azshara 29.2 40.2 | Archmage Xylem
-turnin Fragmented Magic | Azshara 29.2 40.2 | Archmage Xylem
 do Warlord Krellian | Azshara 41.0 53.0
+turnin Fragmented Magic | Azshara 29.2 40.2 | Archmage Xylem
+turnin Destroy Morphaz | Azshara 29.2 40.2 | Archmage Xylem
 turnin Warlord Krellian | Azshara 29.2 40.2 | Archmage Xylem
 # Turned in outside Azshara: on your way out of the zone.
 turnin The Azure Key | Alterac Mountains 86.0 78.9 | Lord Jorach Ravenholdt
@@ -10117,7 +9968,6 @@ turnin The Siren's Coral | Azshara 29.2 40.2 | Archmage Xylem
 turnin Delivery to Archmage Xylem | Azshara 29.2 40.2 | Archmage Xylem
 accept Destroy Morphaz | Azshara 29.2 40.2 | Archmage Xylem
 accept Xylem's Payment to Jediga | Azshara 29.2 40.2 | Archmage Xylem
-turnin Destroy Morphaz | Azshara 29.2 40.2 | Archmage Xylem
 turnin Xylem's Payment to Jediga | Azshara 22.6 51.4 | Jediga
 accept A Land Filled with Hatred | Azshara 11.4 78.2 | Loh'atu
 accept Spiritual Unrest | Azshara 11.4 78.2 | Loh'atu
@@ -10141,21 +9991,21 @@ do Wavethrashing | Azshara 84.2 11.8
 turnin Kim'jael's "Missing" Equipment | Azshara 53.4 21.8 | Kim'jael
 turnin Wavethrashing | Azshara 42.4 42.6 | Ogtinc
 accept The Green Drake | Azshara 42.4 42.6 | Ogtinc
-turnin The Green Drake | Azshara 42.4 42.6 | Ogtinc
 turnin The Name of the Beast | Azshara 60.8 66.4 | Loramus Thalipedes
 accept Azsharite | Azshara 60.8 66.4 | Loramus Thalipedes
 do Azsharite | Azshara 55.6 83.3
 turnin Azsharite | Azshara 60.8 66.4 | Loramus Thalipedes
 accept The Formation of Felbane | Azshara 60.8 66.4 | Loramus Thalipedes
 do The Ichor of Undeath | Stranglethorn Vale 41.3 57.0
+turnin The Green Drake | Azshara 42.4 42.6 | Ogtinc
 turnin The Ichor of Undeath | Azshara 42.4 42.6 | Ogtinc
 accept Blood of Morphaz | Azshara 42.4 42.6 | Ogtinc
 accept Poisoned Water | Azshara 79.3 73.7 | Duke Hydraxis
 accept Stormers and Rumblers | Azshara 79.3 73.7 | Duke Hydraxis
-turnin Poisoned Water | Azshara 79.3 73.7 | Duke Hydraxis
 accept Skygleam the Elder | Azshara 72.6 85.2 | Elder Skygleam
 turnin Skygleam the Elder | Azshara 72.6 85.2 | Elder Skygleam
 do Stormers and Rumblers | Silithus 22.6 19.5
+turnin Poisoned Water | Azshara 79.3 73.7 | Duke Hydraxis
 turnin Stormers and Rumblers | Azshara 79.3 73.7 | Duke Hydraxis
 accept Eye of the Emberseer | Azshara 79.3 73.7 | Duke Hydraxis
 turnin Eye of the Emberseer | Azshara 79.3 73.7 | Duke Hydraxis
@@ -10169,8 +10019,9 @@ turnin Agent of Hydraxis | Azshara 79.3 73.7 | Duke Hydraxis
 turnin Hands of the Enemy | Azshara 79.3 73.7 | Duke Hydraxis
 accept Fragmented Magic | Azshara 29.2 40.2 | Archmage Xylem
 accept Warlord Krellian | Azshara 29.2 40.2 | Archmage Xylem
-turnin Fragmented Magic | Azshara 29.2 40.2 | Archmage Xylem
 do Warlord Krellian | Azshara 41.0 53.0
+turnin Fragmented Magic | Azshara 29.2 40.2 | Archmage Xylem
+turnin Destroy Morphaz | Azshara 29.2 40.2 | Archmage Xylem
 turnin Warlord Krellian | Azshara 29.2 40.2 | Archmage Xylem
 # Turned in outside Azshara: on your way out of the zone.
 turnin The Azure Key | Alterac Mountains 86.0 78.9 | Lord Jorach Ravenholdt
@@ -10198,7 +10049,8 @@ accept Deadwood of the North | Felwood 64.8 8.1 | Nafien
 do Deadwood of the North | Felwood 63.7 6.0
 accept Runecloth | Felwood 65.7 2.8 | Meilosh
 accept Sacred Cloth | Felwood 65.7 2.8 | Meilosh
-turnin Sacred Cloth | Felwood 65.7 2.8 | Meilosh
+accept The Brokering of Peace | Felwood 65.2 2.7 | Gorn One Eye
+accept The Root of All Evil | Felwood 65.2 2.7 | Gorn One Eye
 turnin Deadwood of the North | Felwood 64.8 8.1 | Nafien
 accept Feathers for Nafien | Felwood 64.8 8.1 | Nafien
 accept Speak to Salfa | Felwood 64.8 8.1 | Nafien
@@ -10253,7 +10105,6 @@ do Feathers for Grazle | Felwood 49.7 88.2
 turnin Feathers for Grazle | Felwood 50.9 85.0 | Grazle
 turnin Felbound Ancients | Felwood 51.4 81.5 | Eridan Bluewind
 accept Purified! | Felwood 51.4 81.5 | Eridan Bluewind
-turnin Purified! | Felwood 51.4 81.5 | Eridan Bluewind
 turnin Corrupted Songflower | Felwood 48.5 76.7 | Corrupted Songflower
 accept Corrupted Songflower | Felwood 46.2 85.5 | Corrupted Songflower
 turnin Corrupted Songflower | Felwood 46.2 85.5 | Corrupted Songflower
@@ -10280,8 +10131,6 @@ turnin Corrupted Windblossom | Felwood 50.0 80.0 | Corrupted Windblossom
 turnin The Corruption of the Jadefire | Felwood 51.4 81.5 | Eridan Bluewind
 turnin Forces of Jaedenar | Felwood 51.2 82.1 | Greta Mosshoof
 turnin Dousing the Flames of Protection | Felwood 51.2 82.1 | Greta Mosshoof
-turnin The Remains of Trey Lightforge | Felwood 51.4 82.0 | Jessir Moonbow
-turnin Verifying the Corruption | Felwood 50.9 81.6 | Taronn Redfeather
 accept Collection of the Corrupt Water | Felwood 51.2 82.1 | Greta Mosshoof
 accept Further Corruption | Felwood 51.4 81.5 | Eridan Bluewind
 accept A Final Blow | Felwood 51.2 82.1 | Greta Mosshoof
@@ -10292,9 +10141,6 @@ do Further Corruption | Felwood 41.7 21.7
 do Silver Heart | Felwood 53.4 23.1
 do Cleansing Felwood | Felwood 57.2 21.9
 accept Mystery Goo | Felwood 60.2 5.8 | Deadwood Cauldron
-accept The Brokering of Peace | Felwood 65.2 2.7 | Gorn One Eye
-accept The Root of All Evil | Felwood 65.2 2.7 | Gorn One Eye
-turnin The Root of All Evil | Felwood 65.2 2.7 | Gorn One Eye
 turnin Feathers for Nafien | Felwood 64.8 8.1 | Nafien
 turnin Speak to Nafien | Felwood 64.8 8.1 | Nafien
 turnin Corrupted Whipper Root | Felwood 50.6 18.2 | Corrupted Whipper Root
@@ -10308,6 +10154,9 @@ accept Corrupted Whipper Root | Felwood 45.2 21.6 | Corrupted Whipper Root
 turnin Corrupted Whipper Root | Felwood 45.2 21.6 | Corrupted Whipper Root
 accept Corrupted Whipper Root | Felwood 40.6 20.4 | Corrupted Whipper Root
 turnin Corrupted Whipper Root | Felwood 40.6 20.4 | Corrupted Whipper Root
+turnin Verifying the Corruption | Felwood 50.9 81.6 | Taronn Redfeather
+turnin The Remains of Trey Lightforge | Felwood 51.4 82.0 | Jessir Moonbow
+turnin Purified! | Felwood 51.4 81.5 | Eridan Bluewind
 turnin A Final Blow | Felwood 51.2 82.1 | Greta Mosshoof
 turnin Further Corruption | Felwood 51.4 81.5 | Eridan Bluewind
 turnin Silver Heart | Felwood 51.4 81.5 | Eridan Bluewind
@@ -10322,8 +10171,6 @@ turnin Salve via Disenchanting | Felwood 54.2 86.8 | Arathandris Silversky
 turnin Salve via Skinning | Felwood 54.2 86.8 | Arathandris Silversky
 accept Salve via Disenchanting | Felwood 54.2 86.8 | Arathandris Silversky
 accept Salve via Skinning | Felwood 54.2 86.8 | Arathandris Silversky
-turnin Salve via Disenchanting | Felwood 54.2 86.8 | Arathandris Silversky
-turnin Salve via Skinning | Felwood 54.2 86.8 | Arathandris Silversky
 do Salve via Hunting | Felwood 40.0 48.1
 turnin Salve via Hunting | Felwood 54.2 86.8 | Arathandris Silversky
 accept Salve via Hunting | Felwood 54.2 86.8 | Arathandris Silversky
@@ -10332,12 +10179,13 @@ accept Ulathek the Traitor | Felwood 35.9 44.4 | Lord Banehollow
 do Ulathek the Traitor | Felwood 40.8 48.4
 turnin Ulathek the Traitor | Felwood 35.9 44.4 | Lord Banehollow
 accept Xorothian Stardust | Felwood 35.9 44.4 | Lord Banehollow
-turnin Salve via Hunting | Felwood 54.2 86.8 | Arathandris Silversky
 do Runecloth | Elwynn Forest 32.1 50.0
 do Hot and Itchy | Blasted Lands 57.7 50.6
 do Flawless Fel Essence | Azshara 66.0 16.5
 do Salve via Gathering | Western Plaguelands 49.6 32.9
 do Salve via Mining | Badlands 10.8 55.3
+turnin The Root of All Evil | Felwood 65.2 2.7 | Gorn One Eye
+turnin Sacred Cloth | Felwood 65.7 2.8 | Meilosh
 turnin Runecloth | Felwood 65.7 2.8 | Meilosh
 turnin Hot and Itchy | Felwood 41.4 45.0 | Impsy
 turnin Flawless Fel Essence | Felwood 41.4 45.0 | Impsy
@@ -10349,6 +10197,9 @@ turnin Kroshius' Infernal Core | Felwood 41.4 44.8 | Niby the Almighty
 turnin The Wrong Stuff | Felwood 41.4 45.0 | Impsy
 accept Trolls of a Feather | Felwood 41.4 45.0 | Impsy
 turnin Trolls of a Feather | Felwood 41.4 45.0 | Impsy
+turnin Salve via Hunting | Felwood 54.2 86.8 | Arathandris Silversky
+turnin Salve via Skinning | Felwood 54.2 86.8 | Arathandris Silversky
+turnin Salve via Disenchanting | Felwood 54.2 86.8 | Arathandris Silversky
 turnin Salve via Gathering | Felwood 54.2 86.8 | Arathandris Silversky
 turnin Salve via Mining | Felwood 54.2 86.8 | Arathandris Silversky
 accept Salve via Gathering | Felwood 54.2 86.8 | Arathandris Silversky
@@ -10383,7 +10234,8 @@ accept Deadwood of the North | Felwood 64.8 8.1 | Nafien
 do Deadwood of the North | Felwood 63.7 6.0
 accept Runecloth | Felwood 65.7 2.8 | Meilosh
 accept Sacred Cloth | Felwood 65.7 2.8 | Meilosh
-turnin Sacred Cloth | Felwood 65.7 2.8 | Meilosh
+accept The Brokering of Peace | Felwood 65.2 2.7 | Gorn One Eye
+accept The Root of All Evil | Felwood 65.2 2.7 | Gorn One Eye
 turnin Deadwood of the North | Felwood 64.8 8.1 | Nafien
 accept Feathers for Nafien | Felwood 64.8 8.1 | Nafien
 accept Speak to Salfa | Felwood 64.8 8.1 | Nafien
@@ -10419,7 +10271,6 @@ turnin Corrupted Songflower | Felwood 40.4 56.7 | Corrupted Songflower
 turnin Corrupted Night Dragon | Felwood 35.2 59.1 | Corrupted Night Dragon
 turnin Well of Corruption | Felwood 34.2 52.3 | Winna Hazzard
 accept Corrupted Sabers | Felwood 34.2 52.3 | Winna Hazzard
-turnin Corrupted Sabers | Felwood 34.2 52.3 | Winna Hazzard
 turnin Corrupted Windblossom | Felwood 44.8 41.7 | Corrupted Windblossom
 accept Corrupted Windblossom | Felwood 44.8 41.6 | Corrupted Windblossom
 turnin Corrupted Windblossom | Felwood 44.8 41.6 | Corrupted Windblossom
@@ -10441,7 +10292,6 @@ turnin Corrupted Night Dragon | Felwood 52.4 86.1 | Corrupted Night Dragon
 accept Corrupted Night Dragon | Felwood 49.0 87.5 | Corrupted Night Dragon
 do Feathers for Nafien | Felwood 49.7 88.2
 do Timbermaw Ally | Felwood 49.7 88.2
-turnin Corrupted Night Dragon | Felwood 49.0 87.5 | Corrupted Night Dragon
 accept Cleansing Felwood | Felwood 46.8 83.1 | Maybess Riverbreeze
 turnin Corrupted Windblossom | Felwood 50.0 80.0 | Corrupted Windblossom
 turnin Corrupted Songflower | Felwood 48.5 76.7 | Corrupted Songflower
@@ -10453,6 +10303,7 @@ turnin Corrupted Songflower | Felwood 52.9 89.0 | Corrupted Songflower
 turnin Timbermaw Ally | Felwood 50.9 85.0 | Grazle
 accept Feathers for Grazle | Felwood 50.9 85.0 | Grazle
 accept Speak to Nafien | Felwood 50.9 85.0 | Grazle
+turnin Corrupted Night Dragon | Felwood 49.0 87.5 | Corrupted Night Dragon
 do Feathers for Grazle | Felwood 49.7 88.2
 turnin Feathers for Grazle | Felwood 50.9 85.0 | Grazle
 do Forces of Jaedenar | Felwood 38.4 61.1
@@ -10467,9 +10318,6 @@ do Cleansing Felwood | Felwood 57.2 21.9
 accept Mystery Goo | Felwood 60.2 5.8 | Deadwood Cauldron
 turnin Feathers for Nafien | Felwood 64.8 8.1 | Nafien
 turnin Speak to Nafien | Felwood 64.8 8.1 | Nafien
-accept The Brokering of Peace | Felwood 65.2 2.7 | Gorn One Eye
-accept The Root of All Evil | Felwood 65.2 2.7 | Gorn One Eye
-turnin The Root of All Evil | Felwood 65.2 2.7 | Gorn One Eye
 turnin Corrupted Whipper Root | Felwood 50.6 18.2 | Corrupted Whipper Root
 accept Corrupted Whipper Root | Felwood 50.6 18.3 | Corrupted Whipper Root
 turnin Corrupted Whipper Root | Felwood 50.6 18.3 | Corrupted Whipper Root
@@ -10482,7 +10330,6 @@ turnin Corrupted Whipper Root | Felwood 45.2 21.6 | Corrupted Whipper Root
 accept Corrupted Whipper Root | Felwood 40.6 20.4 | Corrupted Whipper Root
 turnin Corrupted Whipper Root | Felwood 40.6 20.4 | Corrupted Whipper Root
 turnin Nightwind the Elder | Felwood 37.6 53.0 | Elder Nightwind
-turnin A Husband's Last Battle | Felwood 34.8 52.7 | Dreka'Sur
 turnin Cleansing Felwood | Felwood 46.8 83.1 | Maybess Riverbreeze
 accept Salve via Disenchanting | Felwood 46.8 83.1 | Maybess Riverbreeze
 accept Salve via Gathering | Felwood 46.8 83.1 | Maybess Riverbreeze
@@ -10493,12 +10340,8 @@ turnin Salve via Disenchanting | Felwood 46.8 83.1 | Maybess Riverbreeze
 turnin Salve via Skinning | Felwood 46.8 83.1 | Maybess Riverbreeze
 accept Salve via Disenchanting | Felwood 46.8 83.1 | Maybess Riverbreeze
 accept Salve via Skinning | Felwood 46.8 83.1 | Maybess Riverbreeze
-turnin Salve via Disenchanting | Felwood 46.8 83.1 | Maybess Riverbreeze
-turnin Salve via Skinning | Felwood 46.8 83.1 | Maybess Riverbreeze
 turnin Forces of Jaedenar | Felwood 51.2 82.1 | Greta Mosshoof
 turnin Dousing the Flames of Protection | Felwood 51.2 82.1 | Greta Mosshoof
-turnin The Remains of Trey Lightforge | Felwood 51.4 82.0 | Jessir Moonbow
-turnin Verifying the Corruption | Felwood 50.9 81.6 | Taronn Redfeather
 turnin Silver Heart | Felwood 51.4 81.5 | Eridan Bluewind
 accept Collection of the Corrupt Water | Felwood 51.2 82.1 | Greta Mosshoof
 accept Aquementas | Felwood 51.4 81.5 | Eridan Bluewind
@@ -10509,9 +10352,10 @@ do Salve via Hunting | Felwood 40.0 48.1
 do A Final Blow | Felwood 38.8 46.9
 turnin Salve via Hunting | Felwood 46.8 83.1 | Maybess Riverbreeze
 accept Salve via Hunting | Felwood 46.8 83.1 | Maybess Riverbreeze
+turnin Verifying the Corruption | Felwood 50.9 81.6 | Taronn Redfeather
+turnin The Remains of Trey Lightforge | Felwood 51.4 82.0 | Jessir Moonbow
 turnin A Final Blow | Felwood 51.2 82.1 | Greta Mosshoof
 do Salve via Hunting | Felwood 40.0 48.1
-turnin Salve via Hunting | Felwood 46.8 83.1 | Maybess Riverbreeze
 accept Ulathek the Traitor | Felwood 35.9 44.4 | Lord Banehollow
 do Ulathek the Traitor | Felwood 40.8 48.4
 turnin Ulathek the Traitor | Felwood 35.9 44.4 | Lord Banehollow
@@ -10522,6 +10366,8 @@ do Flawless Fel Essence | Azshara 66.0 16.5
 do Wild Guardians | Winterspring 61.2 29.8
 do Salve via Gathering | Western Plaguelands 49.6 32.9
 do Salve via Mining | Badlands 10.8 55.3
+turnin The Root of All Evil | Felwood 65.2 2.7 | Gorn One Eye
+turnin Sacred Cloth | Felwood 65.7 2.8 | Meilosh
 turnin Runecloth | Felwood 65.7 2.8 | Meilosh
 turnin Hot and Itchy | Felwood 41.4 45.0 | Impsy
 turnin Flawless Fel Essence | Felwood 41.4 45.0 | Impsy
@@ -10544,9 +10390,14 @@ do Salve via Gathering | Western Plaguelands 49.6 32.9
 do Salve via Mining | Badlands 10.8 55.3
 turnin Wild Guardians | Felwood 34.7 52.8 | Trull Failbane
 accept Wild Guardians | Felwood 34.7 52.8 | Trull Failbane
+turnin Salve via Disenchanting | Felwood 46.8 83.1 | Maybess Riverbreeze
+turnin Salve via Skinning | Felwood 46.8 83.1 | Maybess Riverbreeze
+turnin Salve via Hunting | Felwood 46.8 83.1 | Maybess Riverbreeze
 turnin Salve via Gathering | Felwood 46.8 83.1 | Maybess Riverbreeze
 turnin Salve via Mining | Felwood 46.8 83.1 | Maybess Riverbreeze
 do Wild Guardians | Winterspring 63.6 19.0
+turnin A Husband's Last Battle | Felwood 34.8 52.7 | Dreka'Sur
+turnin Corrupted Sabers | Felwood 34.2 52.3 | Winna Hazzard
 turnin Wild Guardians | Felwood 34.7 52.8 | Trull Failbane
 # Turned in outside Felwood: on your way out of the zone.
 turnin Seeking Spiritual Aid | The Barrens 65.8 43.8 | Islen Waterseer
@@ -10602,8 +10453,6 @@ turnin Toxic Test | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
 turnin The Scent of Lar'korwi | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
 accept A Better Ingredient | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
 accept The Bait for Lar'korwi | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
-turnin A Better Ingredient | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
-turnin The Bait for Lar'korwi | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
 accept Finding the Source | Un'Goro Crater 30.9 50.4 | Krakle
 do Finding the Source | Un'Goro Crater 54.0 55.2
 turnin Finding the Source | Un'Goro Crater 30.9 50.4 | Krakle
@@ -10613,16 +10462,9 @@ turnin Chasing A-Me 01 | Un'Goro Crater 67.7 16.8 | A-Me 01
 accept Chasing A-Me 01 | Un'Goro Crater 67.7 16.8 | A-Me 01
 turnin Shizzle's Flyer | Un'Goro Crater 44.2 11.6 | Shizzle
 turnin Muigin and Larion | Un'Goro Crater 42.9 9.6 | Muigin
-turnin Bloodpetal Sprouts | Un'Goro Crater 42.9 9.6 | Muigin
-turnin A Little Help From My Friends | Un'Goro Crater 43.6 8.5 | Spraggle Frock
-turnin Beware of Pterrordax | Un'Goro Crater 43.6 8.5 | Spraggle Frock
 accept A Visit to Gregan | Un'Goro Crater 42.9 9.6 | Muigin
-turnin Alien Ecology | Un'Goro Crater 43.9 7.2 | Hol'anyee Marshal
 turnin Linken's Adventure | Un'Goro Crater 44.7 8.1 | Linken
-turnin Expedition Salvation | Un'Goro Crater 44.0 7.1 | Williden Marshal
-turnin Dadanga is Hungry! | Un'Goro Crater 43.6 7.2 | Dadanga
 turnin It's a Secret to Everybody | Un'Goro Crater 44.7 8.1 | Linken
-turnin Roll the Bones | Un'Goro Crater 43.5 7.4 | Spark Nilminer
 accept It's a Secret to Everybody | Un'Goro Crater 44.7 8.1 | Linken
 accept It's Dangerous to Go Alone | Un'Goro Crater 44.7 8.1 | Linken
 turnin Crystals of Power | Un'Goro Crater 41.9 2.7 | J.D. Collie
@@ -10643,6 +10485,13 @@ accept Crystal Yield | Un'Goro Crater 23.9 59.2 | Western Crystal Pylon
 do Crystal Restore | Un'Goro Crater 27.5 70.2
 do Crystal Ward | Un'Goro Crater 34.6 22.4
 do Crystal Yield | Un'Goro Crater 34.6 22.4
+turnin Roll the Bones | Un'Goro Crater 43.5 7.4 | Spark Nilminer
+turnin Dadanga is Hungry! | Un'Goro Crater 43.6 7.2 | Dadanga
+turnin Expedition Salvation | Un'Goro Crater 44.0 7.1 | Williden Marshal
+turnin Alien Ecology | Un'Goro Crater 43.9 7.2 | Hol'anyee Marshal
+turnin Beware of Pterrordax | Un'Goro Crater 43.6 8.5 | Spraggle Frock
+turnin Bloodpetal Sprouts | Un'Goro Crater 42.9 9.6 | Muigin
+turnin A Little Help From My Friends | Un'Goro Crater 43.6 8.5 | Spraggle Frock
 turnin It's Dangerous to Go Alone | Un'Goro Crater 44.7 8.1 | Linken
 turnin Crystal Charge | Un'Goro Crater 56.5 12.5 | Northern Crystal Pylon
 turnin Crystal Restore | Un'Goro Crater 56.5 12.5 | Northern Crystal Pylon
@@ -10659,6 +10508,8 @@ do Crystal Spire | Un'Goro Crater 34.6 22.4
 do The Mighty U'cha | Un'Goro Crater 68.1 12.6
 turnin Crystal Force | Un'Goro Crater 77.2 50.0 | Eastern Crystal Pylon
 turnin Crystal Spire | Un'Goro Crater 77.2 50.0 | Eastern Crystal Pylon
+turnin A Better Ingredient | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
+turnin The Bait for Lar'korwi | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
 turnin The Mighty U'cha | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
 do Chasing A-Me 01 | Searing Gorge 34.7 51.9
 turnin Chasing A-Me 01 | Un'Goro Crater 67.7 16.8 | A-Me 01
@@ -10689,7 +10540,6 @@ turnin A Gnome's Assistance | Un'Goro Crater 41.9 2.7 | J.D. Collie
 accept Crystals of Power | Un'Goro Crater 41.9 2.7 | J.D. Collie
 accept Linken's Adventure | Un'Goro Crater 41.9 2.7 | J.D. Collie
 accept Linken's Memory | Un'Goro Crater 41.9 2.7 | J.D. Collie
-turnin Alien Ecology | Un'Goro Crater 43.9 7.2 | Hol'anyee Marshal
 turnin Linken's Adventure | Un'Goro Crater 44.7 8.1 | Linken
 accept It's Dangerous to Go Alone | Un'Goro Crater 44.7 8.1 | Linken
 do Crystals of Power | Un'Goro Crater 34.6 22.4
@@ -10720,6 +10570,7 @@ turnin Chasing A-Me 01 | Un'Goro Crater 67.7 16.8 | A-Me 01
 accept Chasing A-Me 01 | Un'Goro Crater 67.7 16.8 | A-Me 01
 turnin Larion and Muigin | Un'Goro Crater 45.5 8.7 | Larion
 turnin Bloodpetal Zapper | Un'Goro Crater 45.5 8.7 | Larion
+turnin Alien Ecology | Un'Goro Crater 43.9 7.2 | Hol'anyee Marshal
 turnin It's a Secret to Everybody | Un'Goro Crater 44.7 8.1 | Linken
 turnin It's Dangerous to Go Alone | Un'Goro Crater 44.7 8.1 | Linken
 accept It's a Secret to Everybody | Un'Goro Crater 44.7 8.1 | Linken
@@ -10742,7 +10593,6 @@ turnin Making Sense of It | Un'Goro Crater 41.9 2.7 | J.D. Collie
 accept Crystal Charge | Un'Goro Crater 56.5 12.5 | Northern Crystal Pylon
 accept Crystal Restore | Un'Goro Crater 56.5 12.5 | Northern Crystal Pylon
 do Crystal Charge | Un'Goro Crater 34.6 22.4
-turnin Crystal Charge | Un'Goro Crater 56.5 12.5 | Northern Crystal Pylon
 accept Crystal Force | Un'Goro Crater 77.2 50.0 | Eastern Crystal Pylon
 accept Crystal Spire | Un'Goro Crater 77.2 50.0 | Eastern Crystal Pylon
 turnin The Fare of Lar'korwi | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
@@ -10755,8 +10605,6 @@ turnin Toxic Test | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
 turnin The Scent of Lar'korwi | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
 accept A Better Ingredient | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
 accept The Bait for Lar'korwi | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
-turnin A Better Ingredient | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
-turnin The Bait for Lar'korwi | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
 do Crystal Restore | Un'Goro Crater 27.5 70.2
 accept Crystal Ward | Un'Goro Crater 23.9 59.2 | Western Crystal Pylon
 accept Crystal Yield | Un'Goro Crater 23.9 59.2 | Western Crystal Pylon
@@ -10764,10 +10612,13 @@ do Crystal Force | Un'Goro Crater 34.6 22.4
 do Crystal Spire | Un'Goro Crater 34.6 22.4
 do Crystal Ward | Un'Goro Crater 34.6 22.4
 do Crystal Yield | Un'Goro Crater 34.6 22.4
+turnin Crystal Charge | Un'Goro Crater 56.5 12.5 | Northern Crystal Pylon
 turnin Crystal Restore | Un'Goro Crater 56.5 12.5 | Northern Crystal Pylon
 do The Mighty U'cha | Un'Goro Crater 68.1 12.6
 turnin Crystal Force | Un'Goro Crater 77.2 50.0 | Eastern Crystal Pylon
 turnin Crystal Spire | Un'Goro Crater 77.2 50.0 | Eastern Crystal Pylon
+turnin The Bait for Lar'korwi | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
+turnin A Better Ingredient | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
 turnin The Mighty U'cha | Un'Goro Crater 71.6 76.0 | Torwa Pathfinder
 accept Thunderhorn the Elder | Un'Goro Crater 50.4 76.1 | Elder Thunderhorn
 turnin Thunderhorn the Elder | Un'Goro Crater 50.4 76.1 | Elder Thunderhorn
@@ -10798,12 +10649,12 @@ accept Trial of the Sea Lion | Moonglade 36.5 40.1 | Tajarri
 turnin Trial of the Sea Lion | Moonglade 56.2 30.6 | Dendrite Starblaze
 accept Aquatic Form | Moonglade 56.2 30.6 | Dendrite Starblaze
 accept Festival Dumplings | Moonglade 53.6 35.3 | Valadar Starsong
-turnin Festival Dumplings | Moonglade 53.6 35.3 | Valadar Starsong
 accept Uncovering Past Secrets | Moonglade 44.9 35.6 | Umber
 turnin Uncovering Past Secrets | Moonglade 51.7 45.1 | Rabine Saturna
 accept Wasteland | Moonglade 51.7 45.1 | Rabine Saturna
 accept Under the Chitin Was... | Moonglade 44.9 35.6 | Umber
 turnin Under the Chitin Was... | Moonglade 44.9 35.6 | Umber
+turnin Festival Dumplings | Moonglade 53.6 35.3 | Valadar Starsong
 accept Cluster Launcher | Moonglade 53.8 35.3 | Fariel Starsong
 accept Cluster Rockets | Moonglade 53.8 35.3 | Fariel Starsong
 accept Elune's Blessing | Moonglade 53.6 35.3 | Valadar Starsong
@@ -10862,12 +10713,12 @@ accept Trial of the Sea Lion | Moonglade 36.5 40.1 | Tajarri
 turnin Trial of the Sea Lion | Moonglade 56.2 30.6 | Dendrite Starblaze
 accept Aquatic Form | Moonglade 56.2 30.6 | Dendrite Starblaze
 accept Festival Dumplings | Moonglade 53.6 35.3 | Valadar Starsong
-turnin Festival Dumplings | Moonglade 53.6 35.3 | Valadar Starsong
 accept Uncovering Past Secrets | Moonglade 44.9 35.6 | Umber
 turnin Uncovering Past Secrets | Moonglade 51.7 45.1 | Rabine Saturna
 accept Wasteland | Moonglade 51.7 45.1 | Rabine Saturna
 accept Under the Chitin Was... | Moonglade 44.9 35.6 | Umber
 turnin Under the Chitin Was... | Moonglade 44.9 35.6 | Umber
+turnin Festival Dumplings | Moonglade 53.6 35.3 | Valadar Starsong
 accept Cluster Launcher | Moonglade 53.8 35.3 | Fariel Starsong
 accept Cluster Rockets | Moonglade 53.8 35.3 | Fariel Starsong
 accept Elune's Blessing | Moonglade 53.6 35.3 | Valadar Starsong
@@ -10927,7 +10778,6 @@ accept Deadly Desert Venom | Silithus 51.6 38.6 | Beetix Ficklespragg
 accept Securing the Supply Lines | Silithus 51.2 38.3 | Windcaller Proudhorn
 accept Desert Recipe | Silithus 51.9 39.2 | Calandrath
 accept Wanted - Deathclasp, Terror of the Sands | Silithus 51.4 38.3 | Wanted Poster: Deathclasp
-turnin Bladesing the Elder | Silithus 49.0 37.7 | Elder Bladesing
 do Deadly Desert Venom | Silithus 68.5 42.7
 accept The Spirits of Southwind | Silithus 81.9 18.9 | Layo Starstrike
 do The Spirits of Southwind | Silithus 64.6 54.2
@@ -10945,7 +10795,6 @@ turnin Sharing the Knowledge | Silithus 51.9 39.2 | Calandrath
 turnin Noggle's Last Hope | Silithus 51.6 38.6 | Beetix Ficklespragg
 accept Kitchen Assistance | Silithus 51.9 39.2 | Calandrath
 accept Noggle's Lost Satchel | Silithus 51.6 38.5 | Noggle Ficklespragg
-turnin Kitchen Assistance | Silithus 51.9 39.2 | Calandrath
 turnin Wanted - Deathclasp, Terror of the Sands | Silithus 50.8 33.6 | Vish Kozus
 accept Secret Communication | Silithus 48.6 37.8 | Bor Wildmane
 do Secret Communication | Silithus 25.1 34.0
@@ -10959,19 +10808,14 @@ turnin Securing the Supply Lines | Silithus 51.2 38.3 | Windcaller Proudhorn
 accept Stepping Up Security | Silithus 51.2 38.3 | Windcaller Proudhorn
 do Encrypted Twilight Texts | Silithus 25.1 34.0
 do Stepping Up Security | Silithus 20.0 47.3
-turnin Encrypted Twilight Texts | Silithus 48.6 37.8 | Bor Wildmane
-turnin Stepping Up Security | Silithus 51.2 38.3 | Windcaller Proudhorn
 turnin The Deserter | Silithus 67.2 69.8 | Hermit Ortell
 accept The Twilight Lexicon | Silithus 67.2 69.8 | Hermit Ortell
 do Noggle's Lost Satchel | Silithus 44.6 91.4
-turnin Noggle's Lost Satchel | Silithus 51.6 38.5 | Noggle Ficklespragg
 accept A Humble Offering | Silithus 52.0 38.2 | Aurel Goldleaf
-turnin A Humble Offering | Silithus 52.0 38.2 | Aurel Goldleaf
 do The Twilight Lexicon | Silithus 26.4 36.6
 turnin The Twilight Lexicon | Silithus 67.2 69.8 | Hermit Ortell
 accept True Believers | Silithus 67.2 69.8 | Hermit Ortell
 accept A Terrible Purpose | Silithus 67.2 69.8 | Hermit Ortell
-turnin A Terrible Purpose | Silithus 49.2 34.2 | Commander Mar'alith
 do True Believers | Silithus 25.1 34.0
 turnin True Believers | Silithus 67.2 69.8 | Hermit Ortell
 accept Still Believing | Silithus 67.2 69.8 | Hermit Ortell
@@ -10981,6 +10825,10 @@ turnin The Spirits of Southwind | Silithus 81.9 18.9 | Layo Starstrike
 accept Hive in the Tower | Silithus 81.9 18.9 | Layo Starstrike
 turnin Hive in the Tower | Silithus 81.9 18.9 | Layo Starstrike
 accept Umber, Archivist | Silithus 81.9 18.9 | Layo Starstrike
+turnin A Humble Offering | Silithus 52.0 38.2 | Aurel Goldleaf
+turnin Noggle's Lost Satchel | Silithus 51.6 38.5 | Noggle Ficklespragg
+turnin Kitchen Assistance | Silithus 51.9 39.2 | Calandrath
+turnin Stepping Up Security | Silithus 51.2 38.3 | Windcaller Proudhorn
 accept Band of Unending Life | Silithus 52.0 38.2 | Windcaller Yessendra
 accept Band of Vaulted Secrets | Silithus 52.0 38.2 | Windcaller Yessendra
 accept Band of Veiled Shadows | Silithus 52.0 38.2 | Windcaller Yessendra
@@ -11041,23 +10889,16 @@ accept Abyssal Crests | Silithus 48.6 37.8 | Bor Wildmane
 accept Abyssal Scepters | Silithus 48.6 37.8 | Bor Wildmane
 accept Abyssal Signets | Silithus 48.6 37.8 | Bor Wildmane
 accept Allegiance to Cenarion Circle | Silithus 50.0 36.4 | Windcaller Kaldon
-turnin Abyssal Contacts | Silithus 48.6 37.8 | Bor Wildmane
-turnin Abyssal Crests | Silithus 48.6 37.8 | Bor Wildmane
-turnin Abyssal Scepters | Silithus 48.6 37.8 | Bor Wildmane
-turnin Abyssal Signets | Silithus 48.6 37.8 | Bor Wildmane
 accept Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
 accept Aurel Goldleaf | Silithus 48.6 37.9 | Huum Wildmane
 accept Goldleaf's Discovery | Silithus 48.6 37.9 | Huum Wildmane
 accept Scepter of the Council | Silithus 48.6 37.8 | Bor Wildmane
 turnin Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
-turnin Scepter of the Council | Silithus 48.6 37.8 | Bor Wildmane
 accept Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
 accept Signet of the Dukes | Silithus 48.6 37.8 | Bor Wildmane
 turnin Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
-turnin Signet of the Dukes | Silithus 48.6 37.8 | Bor Wildmane
 accept Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
 accept The Calling | Silithus 49.7 37.5 | Geologist Larksbane
-turnin Allegiance to Cenarion Circle | Silithus 50.0 36.4 | Windcaller Kaldon
 turnin Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
 turnin The Calling | Silithus 49.7 37.5 | Geologist Larksbane
 accept Anachronos | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
@@ -11069,9 +10910,7 @@ turnin Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
 accept Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
 turnin Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
 accept Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
-turnin Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
 accept Field Duty | Silithus 50.0 36.4 | Windcaller Kaldon
-turnin Field Duty | Silithus 50.0 36.4 | Windcaller Kaldon
 accept Only One May Rise | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
 turnin Only One May Rise | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
 accept The Hand of the Righteous | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
@@ -11101,27 +10940,39 @@ accept Dearest Natalia | Silithus 49.2 34.2 | Commander Mar'alith
 accept Into The Maw of Madness | Silithus 49.2 34.2 | Commander Mar'alith
 do The Hand of the Righteous | Silithus 45.7 26.8
 do The Path of the Righteous | Silithus 45.7 26.8
-turnin Into The Maw of Madness | Silithus 49.2 34.2 | Commander Mar'alith
-turnin What Tomorrow Brings | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
-turnin The Hand of the Righteous | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
-turnin The Path of the Righteous | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
 do Twilight Geolords | Silithus 24.8 38.5
 accept Thunderaan the Windseeker | Silithus 21.7 8.6 | Highlord Demitrian
 turnin Thunderaan the Windseeker | Silithus 21.7 8.6 | Highlord Demitrian
-turnin Twilight Geolords | Silithus 48.6 37.9 | Huum Wildmane
 do Vyral the Vile | Silithus 72.4 15.6
-turnin Vyral the Vile | Silithus 48.6 37.9 | Huum Wildmane
 accept Breaking the Code | Silithus 40.8 88.9 | Frankal Stonebridge
 accept Glyph Chasing | Silithus 41.3 88.4 | Rutgar Glyphshaper
 accept Unraveling the Mystery | Silithus 41.3 88.4 | Rutgar Glyphshaper
 do Dearest Natalia | Silithus 40.6 89.2
-turnin Glyph Chasing | Silithus 41.3 88.4 | Rutgar Glyphshaper
 accept A Pawn on the Eternal Board | Silithus 28.7 89.1 | Crystalline Tear
 accept Treasure of the Timeless One | Silithus 25.9 91.0 | Jonathan the Revelator
 turnin Treasure of the Timeless One | Silithus 25.9 91.0 | Jonathan the Revelator
 do Breaking the Code | Silithus 24.1 61.7
+turnin Glyph Chasing | Silithus 41.3 88.4 | Rutgar Glyphshaper
 turnin Breaking the Code | Silithus 40.8 88.9 | Frankal Stonebridge
+turnin Vyral the Vile | Silithus 48.6 37.9 | Huum Wildmane
+turnin Bladesing the Elder | Silithus 49.0 37.7 | Elder Bladesing
+turnin Abyssal Contacts | Silithus 48.6 37.8 | Bor Wildmane
+turnin Abyssal Crests | Silithus 48.6 37.8 | Bor Wildmane
+turnin Abyssal Scepters | Silithus 48.6 37.8 | Bor Wildmane
+turnin Abyssal Signets | Silithus 48.6 37.8 | Bor Wildmane
+turnin Scepter of the Council | Silithus 48.6 37.8 | Bor Wildmane
+turnin Signet of the Dukes | Silithus 48.6 37.8 | Bor Wildmane
+turnin Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
+turnin Allegiance to Cenarion Circle | Silithus 50.0 36.4 | Windcaller Kaldon
+turnin What Tomorrow Brings | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
+turnin The Hand of the Righteous | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
+turnin The Path of the Righteous | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
+turnin Field Duty | Silithus 50.0 36.4 | Windcaller Kaldon
+turnin Encrypted Twilight Texts | Silithus 48.6 37.8 | Bor Wildmane
+turnin Twilight Geolords | Silithus 48.6 37.9 | Huum Wildmane
 turnin Unraveling the Mystery | Silithus 49.7 37.5 | Geologist Larksbane
+turnin Into The Maw of Madness | Silithus 49.2 34.2 | Commander Mar'alith
+turnin A Terrible Purpose | Silithus 49.2 34.2 | Commander Mar'alith
 turnin Dearest Natalia | Silithus 49.2 34.2 | Commander Mar'alith
 # Turned in outside Silithus: on your way out of the zone.
 turnin Umber, Archivist | Moonglade 44.9 35.6 | Umber
@@ -11145,7 +10996,6 @@ accept Deadly Desert Venom | Silithus 51.6 38.6 | Beetix Ficklespragg
 accept Securing the Supply Lines | Silithus 51.2 38.3 | Windcaller Proudhorn
 accept Desert Recipe | Silithus 51.9 39.2 | Calandrath
 accept Wanted - Deathclasp, Terror of the Sands | Silithus 51.4 38.3 | Wanted Poster: Deathclasp
-turnin Bladesing the Elder | Silithus 49.0 37.7 | Elder Bladesing
 do Deadly Desert Venom | Silithus 68.5 42.7
 accept The Spirits of Southwind | Silithus 81.9 18.9 | Layo Starstrike
 do The Spirits of Southwind | Silithus 64.6 54.2
@@ -11160,7 +11010,6 @@ turnin Deadly Desert Venom | Silithus 51.6 38.6 | Beetix Ficklespragg
 turnin Sharing the Knowledge | Silithus 51.9 39.2 | Calandrath
 accept Kitchen Assistance | Silithus 51.9 39.2 | Calandrath
 accept Noggle's Last Hope | Silithus 51.6 38.6 | Beetix Ficklespragg
-turnin Kitchen Assistance | Silithus 51.9 39.2 | Calandrath
 turnin Wanted - Deathclasp, Terror of the Sands | Silithus 50.8 33.6 | Vish Kozus
 do Securing the Supply Lines | Silithus 36.5 15.9
 do The Twilight Mystery | Silithus 22.0 14.5
@@ -11176,23 +11025,18 @@ do Stepping Up Security | Silithus 20.0 47.3
 do Noggle's Last Hope | Silithus 47.7 69.8
 turnin The Deserter | Silithus 67.2 69.8 | Hermit Ortell
 accept The Twilight Lexicon | Silithus 67.2 69.8 | Hermit Ortell
-turnin Stepping Up Security | Silithus 51.2 38.3 | Windcaller Proudhorn
 turnin Noggle's Last Hope | Silithus 51.6 38.6 | Beetix Ficklespragg
 accept Noggle's Lost Satchel | Silithus 51.6 38.5 | Noggle Ficklespragg
 turnin Secret Communication | Silithus 48.6 37.8 | Bor Wildmane
 accept Encrypted Twilight Texts | Silithus 48.6 37.8 | Bor Wildmane
 do The Twilight Lexicon | Silithus 26.4 36.6
 do Encrypted Twilight Texts | Silithus 25.1 34.0
-turnin Encrypted Twilight Texts | Silithus 48.6 37.8 | Bor Wildmane
 accept A Humble Offering | Silithus 52.0 38.2 | Aurel Goldleaf
-turnin A Humble Offering | Silithus 52.0 38.2 | Aurel Goldleaf
 turnin The Twilight Lexicon | Silithus 67.2 69.8 | Hermit Ortell
 accept True Believers | Silithus 67.2 69.8 | Hermit Ortell
 accept A Terrible Purpose | Silithus 67.2 69.8 | Hermit Ortell
 do Noggle's Lost Satchel | Silithus 44.6 91.4
 do True Believers | Silithus 25.1 34.0
-turnin A Terrible Purpose | Silithus 49.2 34.2 | Commander Mar'alith
-turnin Noggle's Lost Satchel | Silithus 51.6 38.5 | Noggle Ficklespragg
 turnin True Believers | Silithus 67.2 69.8 | Hermit Ortell
 accept Still Believing | Silithus 67.2 69.8 | Hermit Ortell
 do Still Believing | Silithus 25.1 34.0
@@ -11201,6 +11045,10 @@ turnin The Spirits of Southwind | Silithus 81.9 18.9 | Layo Starstrike
 accept Hive in the Tower | Silithus 81.9 18.9 | Layo Starstrike
 turnin Hive in the Tower | Silithus 81.9 18.9 | Layo Starstrike
 accept Umber, Archivist | Silithus 81.9 18.9 | Layo Starstrike
+turnin Noggle's Lost Satchel | Silithus 51.6 38.5 | Noggle Ficklespragg
+turnin Stepping Up Security | Silithus 51.2 38.3 | Windcaller Proudhorn
+turnin Kitchen Assistance | Silithus 51.9 39.2 | Calandrath
+turnin A Humble Offering | Silithus 52.0 38.2 | Aurel Goldleaf
 accept Band of Unending Life | Silithus 52.0 38.2 | Windcaller Yessendra
 accept Band of Vaulted Secrets | Silithus 52.0 38.2 | Windcaller Yessendra
 accept Band of Veiled Shadows | Silithus 52.0 38.2 | Windcaller Yessendra
@@ -11261,23 +11109,16 @@ accept Abyssal Crests | Silithus 48.6 37.8 | Bor Wildmane
 accept Abyssal Scepters | Silithus 48.6 37.8 | Bor Wildmane
 accept Abyssal Signets | Silithus 48.6 37.8 | Bor Wildmane
 accept Allegiance to Cenarion Circle | Silithus 50.0 36.4 | Windcaller Kaldon
-turnin Abyssal Contacts | Silithus 48.6 37.8 | Bor Wildmane
-turnin Abyssal Crests | Silithus 48.6 37.8 | Bor Wildmane
-turnin Abyssal Scepters | Silithus 48.6 37.8 | Bor Wildmane
-turnin Abyssal Signets | Silithus 48.6 37.8 | Bor Wildmane
 accept Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
 accept Aurel Goldleaf | Silithus 48.6 37.9 | Huum Wildmane
 accept Goldleaf's Discovery | Silithus 48.6 37.9 | Huum Wildmane
 accept Scepter of the Council | Silithus 48.6 37.8 | Bor Wildmane
 turnin Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
-turnin Scepter of the Council | Silithus 48.6 37.8 | Bor Wildmane
 accept Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
 accept Signet of the Dukes | Silithus 48.6 37.8 | Bor Wildmane
 turnin Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
-turnin Signet of the Dukes | Silithus 48.6 37.8 | Bor Wildmane
 accept Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
 accept The Calling | Silithus 49.7 37.5 | Geologist Larksbane
-turnin Allegiance to Cenarion Circle | Silithus 50.0 36.4 | Windcaller Kaldon
 turnin Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
 turnin The Calling | Silithus 49.7 37.5 | Geologist Larksbane
 accept Anachronos | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
@@ -11289,9 +11130,7 @@ turnin Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
 accept Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
 turnin Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
 accept Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
-turnin Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
 accept Field Duty | Silithus 50.0 36.4 | Windcaller Kaldon
-turnin Field Duty | Silithus 50.0 36.4 | Windcaller Kaldon
 accept Only One May Rise | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
 turnin Only One May Rise | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
 accept The Hand of the Righteous | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
@@ -11321,29 +11160,41 @@ accept Dearest Natalia | Silithus 49.2 34.2 | Commander Mar'alith
 accept Into The Maw of Madness | Silithus 49.2 34.2 | Commander Mar'alith
 do The Hand of the Righteous | Silithus 45.7 26.8
 do The Path of the Righteous | Silithus 45.7 26.8
-turnin Into The Maw of Madness | Silithus 49.2 34.2 | Commander Mar'alith
-turnin What Tomorrow Brings | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
-turnin The Hand of the Righteous | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
-turnin The Path of the Righteous | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
 do Twilight Geolords | Silithus 24.8 38.5
 accept Thunderaan the Windseeker | Silithus 21.7 8.6 | Highlord Demitrian
 turnin Thunderaan the Windseeker | Silithus 21.7 8.6 | Highlord Demitrian
-turnin Twilight Geolords | Silithus 48.6 37.9 | Huum Wildmane
 accept Field Duty Papers | Silithus 52.2 68.4 | Krug Skullsplit
 turnin Field Duty Papers | Silithus 52.2 68.4 | Krug Skullsplit
 accept Breaking the Code | Silithus 40.8 88.9 | Frankal Stonebridge
 accept Glyph Chasing | Silithus 41.3 88.4 | Rutgar Glyphshaper
 accept Unraveling the Mystery | Silithus 41.3 88.4 | Rutgar Glyphshaper
 do Dearest Natalia | Silithus 40.6 89.2
-turnin Glyph Chasing | Silithus 41.3 88.4 | Rutgar Glyphshaper
 accept A Pawn on the Eternal Board | Silithus 28.7 89.1 | Crystalline Tear
 accept Treasure of the Timeless One | Silithus 25.9 91.0 | Jonathan the Revelator
 turnin Treasure of the Timeless One | Silithus 25.9 91.0 | Jonathan the Revelator
 do Breaking the Code | Silithus 24.1 61.7
+turnin Glyph Chasing | Silithus 41.3 88.4 | Rutgar Glyphshaper
 turnin Breaking the Code | Silithus 40.8 88.9 | Frankal Stonebridge
-turnin Unraveling the Mystery | Silithus 49.7 37.5 | Geologist Larksbane
+turnin Into The Maw of Madness | Silithus 49.2 34.2 | Commander Mar'alith
+turnin A Terrible Purpose | Silithus 49.2 34.2 | Commander Mar'alith
 turnin Dearest Natalia | Silithus 49.2 34.2 | Commander Mar'alith
 do Vyral the Vile | Silithus 72.4 15.6
+turnin Unraveling the Mystery | Silithus 49.7 37.5 | Geologist Larksbane
+turnin Field Duty | Silithus 50.0 36.4 | Windcaller Kaldon
+turnin The Path of the Righteous | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
+turnin The Hand of the Righteous | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
+turnin What Tomorrow Brings | Silithus 49.4 36.4 | Baristolth of the Shifting Sands
+turnin Bladesing the Elder | Silithus 49.0 37.7 | Elder Bladesing
+turnin Abyssal Contacts | Silithus 48.6 37.8 | Bor Wildmane
+turnin Abyssal Crests | Silithus 48.6 37.8 | Bor Wildmane
+turnin Abyssal Scepters | Silithus 48.6 37.8 | Bor Wildmane
+turnin Abyssal Signets | Silithus 48.6 37.8 | Bor Wildmane
+turnin Scepter of the Council | Silithus 48.6 37.8 | Bor Wildmane
+turnin Signet of the Dukes | Silithus 48.6 37.8 | Bor Wildmane
+turnin Allegiance to Cenarion Circle | Silithus 50.0 36.4 | Windcaller Kaldon
+turnin Armaments of War | Silithus 49.7 37.5 | Geologist Larksbane
+turnin Encrypted Twilight Texts | Silithus 48.6 37.8 | Bor Wildmane
+turnin Twilight Geolords | Silithus 48.6 37.9 | Huum Wildmane
 turnin Vyral the Vile | Silithus 48.6 37.9 | Huum Wildmane
 # Turned in outside Silithus: on your way out of the zone.
 turnin Umber, Archivist | Moonglade 44.9 35.6 | Umber
@@ -11373,8 +11224,6 @@ accept Toxic Horrors | Winterspring 31.3 45.2 | Donova Snowden
 accept Words of the High Chief | Winterspring 31.3 45.2 | Donova Snowden
 do Threat of the Winterfall | Winterspring 30.9 36.7
 turnin The Videre Elixir | Winterspring 31.3 45.2 | Donova Snowden
-turnin Strange Sources | Winterspring 31.3 45.2 | Donova Snowden
-turnin Threat of the Winterfall | Winterspring 31.3 45.2 | Donova Snowden
 accept Meet at the Grave | Winterspring 31.3 45.2 | Donova Snowden
 accept The Ruins of Kel'Theril | Winterspring 52.0 30.4 | Wynd Nightchaser
 accept Enraged Wildkin | Winterspring 52.1 30.4 | Jaron Stoneshaper
@@ -11398,26 +11247,18 @@ accept Corruption | Winterspring 61.3 37.2 | Seril Scourgebane
 accept Past Endeavors | Winterspring 61.9 38.4 | Storm Shadowhoof
 accept Stonespire the Elder | Winterspring 61.4 37.8 | Elder Stonespire
 do Are We There, Yeti? | Winterspring 70.2 38.8
-turnin Corruption | Winterspring 61.3 37.2 | Seril Scourgebane
-turnin Past Endeavors | Winterspring 61.9 38.4 | Storm Shadowhoof
-turnin Stonespire the Elder | Winterspring 61.4 37.8 | Elder Stonespire
 turnin Are We There, Yeti? | Winterspring 60.9 37.6 | Umi Rumplesnicker
 accept Are We There, Yeti? | Winterspring 60.9 37.6 | Umi Rumplesnicker
 accept Snakestone of the Shadow Huntress | Winterspring 61.3 37.1 | Kilram
 accept Sweet Serenity | Winterspring 61.3 37.1 | Lilith the Lithe
 do Are We There, Yeti? | Winterspring 61.5 38.6
-turnin Snakestone of the Shadow Huntress | Winterspring 61.3 37.1 | Kilram
-turnin Sweet Serenity | Winterspring 61.3 37.1 | Lilith the Lithe
 turnin Are We There, Yeti? | Winterspring 60.9 37.6 | Umi Rumplesnicker
 accept A Little Luck | Winterspring 61.1 38.4 | Harlo Wigglesworth
 accept A Yeti of Your Own | Winterspring 60.9 37.6 | Umi Rumplesnicker
 accept Fiery Plate Gauntlets | Winterspring 61.0 38.8 | Malyfous Darkhammer
 accept Luck Be With You | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
-turnin A Little Luck | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
-turnin A Yeti of Your Own | Winterspring 60.9 37.6 | Umi Rumplesnicker
 accept Making Amends | Winterspring 59.8 39.7 | Bronn Fitzwrench
 accept Drakefire Amulet | Winterspring 54.6 51.2 | Haleh
-turnin Drakefire Amulet | Winterspring 54.6 51.2 | Haleh
 accept Guardians of the Altar | Winterspring 63.1 59.5 | Ranshalla
 do Luck Be With You | Winterspring 65.7 69.3
 accept Lorax's Tale | Winterspring 63.8 73.8 | Lorax
@@ -11434,21 +11275,15 @@ accept Ice Thistle E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 accept Shardtooth E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 accept Wildkin E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 do Ice Thistle E'ko | Winterspring 67.5 41.8
-turnin Ice Thistle E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 accept Winterfall E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 do Winterfall E'ko | Winterspring 65.2 37.8
-turnin Winterfall E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 do Wildkin E'ko | Winterspring 61.2 29.8
-turnin Wildkin E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 do Shardtooth E'ko | Winterspring 69.0 48.3
 do Chillwind E'ko | Winterspring 68.5 52.8
-turnin Shardtooth E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
-turnin Chillwind E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 accept Leggings of Arcana | Winterspring 61.0 38.8 | Malyfous's Catalogue
 accept Breastplate of Bloodthirst | Winterspring 61.0 38.8 | Malyfous's Catalogue
 accept Cap of the Scarlet Savant | Winterspring 61.0 38.8 | Malyfous's Catalogue
-turnin Leggings of Arcana | Winterspring 61.0 38.8 | Malyfous Darkhammer
-turnin Breastplate of Bloodthirst | Winterspring 61.0 38.8 | Malyfous Darkhammer
+turnin Drakefire Amulet | Winterspring 54.6 51.2 | Haleh
 accept Wrath of the Blue Flight | Winterspring 54.6 51.2 | Haleh
 turnin Wrath of the Blue Flight | Winterspring 54.6 51.2 | Haleh
 accept Wrath of the Blue Flight | Winterspring 54.6 51.2 | Haleh
@@ -11461,12 +11296,10 @@ do Frostsaber E'ko | Winterspring 54.6 10.7
 accept Frostsaber Provisions | Winterspring 49.9 9.8 | Rivern Frostwind
 accept Rampaging Giants | Winterspring 49.9 9.8 | Rivern Frostwind
 accept Winterfall Intrusion | Winterspring 49.9 9.8 | Rivern Frostwind
-turnin Frostsaber E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 do Winterfall Intrusion | Winterspring 67.5 39.8
 do Frostsaber Provisions | Winterspring 69.0 48.3
 do Frostmaul E'ko | Winterspring 65.7 69.3
 do Rampaging Giants | Winterspring 65.7 69.3
-turnin Frostmaul E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 turnin Winterfall Intrusion | Winterspring 49.9 9.8 | Rivern Frostwind
 turnin Frostsaber Provisions | Winterspring 49.9 9.8 | Rivern Frostwind
 turnin Rampaging Giants | Winterspring 49.9 9.8 | Rivern Frostwind
@@ -11483,13 +11316,31 @@ do Cap of the Scarlet Savant | Feralas 74.2 61.8
 turnin Toxic Horrors | Winterspring 31.3 45.2 | Donova Snowden
 accept Winterfall Runners | Winterspring 31.3 45.2 | Donova Snowden
 turnin Making Amends | Winterspring 59.8 39.7 | Bronn Fitzwrench
-turnin Fiery Plate Gauntlets | Winterspring 61.0 38.8 | Malyfous Darkhammer
-turnin Cap of the Scarlet Savant | Winterspring 61.0 38.8 | Malyfous Darkhammer
 do Winterfall Runners | Felwood 60.2 5.8
 turnin Winterfall Runners | Winterspring 31.3 45.2 | Donova Snowden
 accept High Chief Winterfall | Winterspring 31.3 45.2 | Donova Snowden
 do High Chief Winterfall | Winterspring 69.6 38.3
+turnin Threat of the Winterfall | Winterspring 31.3 45.2 | Donova Snowden
+turnin Strange Sources | Winterspring 31.3 45.2 | Donova Snowden
 turnin High Chief Winterfall | Winterspring 31.3 45.2 | Donova Snowden
+turnin Cap of the Scarlet Savant | Winterspring 61.0 38.8 | Malyfous Darkhammer
+turnin Fiery Plate Gauntlets | Winterspring 61.0 38.8 | Malyfous Darkhammer
+turnin Frostsaber E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
+turnin Breastplate of Bloodthirst | Winterspring 61.0 38.8 | Malyfous Darkhammer
+turnin Leggings of Arcana | Winterspring 61.0 38.8 | Malyfous Darkhammer
+turnin Chillwind E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
+turnin Shardtooth E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
+turnin A Yeti of Your Own | Winterspring 60.9 37.6 | Umi Rumplesnicker
+turnin Sweet Serenity | Winterspring 61.3 37.1 | Lilith the Lithe
+turnin Snakestone of the Shadow Huntress | Winterspring 61.3 37.1 | Kilram
+turnin Corruption | Winterspring 61.3 37.2 | Seril Scourgebane
+turnin Winterfall E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
+turnin Ice Thistle E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
+turnin Past Endeavors | Winterspring 61.9 38.4 | Storm Shadowhoof
+turnin Stonespire the Elder | Winterspring 61.4 37.8 | Elder Stonespire
+turnin A Little Luck | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
+turnin Wildkin E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
+turnin Frostmaul E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 accept Tinkee Steamboil | Winterspring 61.6 38.6 | Felnok Steelspring
 # Turned in outside Winterspring: on your way out of the zone.
 turnin Duke Nicholas Zverenhoff | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
@@ -11526,8 +11377,6 @@ accept Toxic Horrors | Winterspring 31.3 45.2 | Donova Snowden
 accept Words of the High Chief | Winterspring 31.3 45.2 | Donova Snowden
 do Threat of the Winterfall | Winterspring 30.9 36.7
 turnin The Videre Elixir | Winterspring 31.3 45.2 | Donova Snowden
-turnin Strange Sources | Winterspring 31.3 45.2 | Donova Snowden
-turnin Threat of the Winterfall | Winterspring 31.3 45.2 | Donova Snowden
 accept Meet at the Grave | Winterspring 31.3 45.2 | Donova Snowden
 turnin Are We There, Yeti? | Winterspring 60.9 37.6 | Umi Rumplesnicker
 accept Ursius of the Shardtooth | Winterspring 61.9 38.4 | Storm Shadowhoof
@@ -11541,28 +11390,21 @@ accept Are We There, Yeti? | Winterspring 60.9 37.6 | Umi Rumplesnicker
 accept Corruption | Winterspring 61.3 37.2 | Seril Scourgebane
 accept Stonespire the Elder | Winterspring 61.4 37.8 | Elder Stonespire
 do Are We There, Yeti? | Winterspring 61.5 38.6
-turnin Corruption | Winterspring 61.3 37.2 | Seril Scourgebane
-turnin Stonespire the Elder | Winterspring 61.4 37.8 | Elder Stonespire
-turnin Are We There, Yeti? | Winterspring 60.9 37.6 | Umi Rumplesnicker
 accept Snakestone of the Shadow Huntress | Winterspring 61.3 37.1 | Kilram
 accept Sweet Serenity | Winterspring 61.3 37.1 | Lilith the Lithe
-turnin Snakestone of the Shadow Huntress | Winterspring 61.3 37.1 | Kilram
-turnin Sweet Serenity | Winterspring 61.3 37.1 | Lilith the Lithe
 do Ursius of the Shardtooth | Winterspring 64.0 24.1
 turnin Ursius of the Shardtooth | Winterspring 61.9 38.4 | Storm Shadowhoof
 accept Brumeran of the Chillwind | Winterspring 61.9 38.4 | Storm Shadowhoof
 do Brumeran of the Chillwind | Winterspring 62.5 57.9
+turnin Are We There, Yeti? | Winterspring 60.9 37.6 | Umi Rumplesnicker
 turnin Brumeran of the Chillwind | Winterspring 61.9 38.4 | Storm Shadowhoof
 accept Shy-Rotam | Winterspring 61.9 38.4 | Storm Shadowhoof
 turnin Shy-Rotam | Winterspring 61.9 38.4 | Storm Shadowhoof
 accept Past Endeavors | Winterspring 61.9 38.4 | Storm Shadowhoof
-turnin Past Endeavors | Winterspring 61.9 38.4 | Storm Shadowhoof
 accept A Little Luck | Winterspring 61.1 38.4 | Harlo Wigglesworth
 accept A Yeti of Your Own | Winterspring 60.9 37.6 | Umi Rumplesnicker
 accept Fiery Plate Gauntlets | Winterspring 61.0 38.8 | Malyfous Darkhammer
 accept Luck Be With You | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
-turnin A Little Luck | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
-turnin A Yeti of Your Own | Winterspring 60.9 37.6 | Umi Rumplesnicker
 do Luck Be With You | Winterspring 65.7 69.3
 turnin Luck Be With You | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 accept Cache of Mau'ari | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
@@ -11578,7 +11420,6 @@ accept Shardtooth E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 accept Wildkin E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 accept Winterfall E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 do Winterfall E'ko | Winterspring 65.2 37.8
-turnin Winterfall E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 do Ice Thistle E'ko | Winterspring 67.5 41.8
 do Shardtooth E'ko | Winterspring 69.0 48.3
 do Chillwind E'ko | Winterspring 68.5 52.8
@@ -11588,23 +11429,15 @@ turnin Lorax's Tale | Winterspring 63.8 73.8 | Lorax
 accept The Demon Forge | Winterspring 63.8 73.8 | Lorax
 turnin The Demon Forge | Winterspring 63.8 73.8 | Lorax
 do Wildkin E'ko | Winterspring 61.2 29.8
-turnin Ice Thistle E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
-turnin Shardtooth E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
-turnin Chillwind E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
-turnin Frostmaul E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
-turnin Wildkin E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 accept Leggings of Arcana | Winterspring 61.0 38.8 | Malyfous's Catalogue
 accept Breastplate of Bloodthirst | Winterspring 61.0 38.8 | Malyfous's Catalogue
 accept Cap of the Scarlet Savant | Winterspring 61.0 38.8 | Malyfous's Catalogue
-turnin Leggings of Arcana | Winterspring 61.0 38.8 | Malyfous Darkhammer
-turnin Breastplate of Bloodthirst | Winterspring 61.0 38.8 | Malyfous Darkhammer
 accept Wrath of the Blue Flight | Winterspring 54.6 51.2 | Haleh
 turnin Wrath of the Blue Flight | Winterspring 54.6 51.2 | Haleh
 accept Wrath of the Blue Flight | Winterspring 54.6 51.2 | Haleh
 accept Winterfall Activity | Winterspring 27.7 34.5 | Salfa
 do Frostsaber E'ko | Winterspring 54.6 10.7
 do Winterfall Activity | Winterspring 67.5 39.8
-turnin Frostsaber E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 turnin Winterfall Activity | Winterspring 27.7 34.5 | Salfa
 accept Beads for Salfa | Winterspring 27.7 34.5 | Salfa
 do Beads for Salfa | Winterspring 65.2 37.8
@@ -11616,13 +11449,31 @@ do Cap of the Scarlet Savant | Feralas 74.2 61.8
 turnin Toxic Horrors | Winterspring 31.3 45.2 | Donova Snowden
 accept Winterfall Runners | Winterspring 31.3 45.2 | Donova Snowden
 turnin Making Amends | Winterspring 59.8 39.7 | Bronn Fitzwrench
-turnin Fiery Plate Gauntlets | Winterspring 61.0 38.8 | Malyfous Darkhammer
-turnin Cap of the Scarlet Savant | Winterspring 61.0 38.8 | Malyfous Darkhammer
 do Winterfall Runners | Felwood 60.2 5.8
 turnin Winterfall Runners | Winterspring 31.3 45.2 | Donova Snowden
 accept High Chief Winterfall | Winterspring 31.3 45.2 | Donova Snowden
 do High Chief Winterfall | Winterspring 69.6 38.3
+turnin Threat of the Winterfall | Winterspring 31.3 45.2 | Donova Snowden
+turnin Strange Sources | Winterspring 31.3 45.2 | Donova Snowden
 turnin High Chief Winterfall | Winterspring 31.3 45.2 | Donova Snowden
+turnin Cap of the Scarlet Savant | Winterspring 61.0 38.8 | Malyfous Darkhammer
+turnin Fiery Plate Gauntlets | Winterspring 61.0 38.8 | Malyfous Darkhammer
+turnin Breastplate of Bloodthirst | Winterspring 61.0 38.8 | Malyfous Darkhammer
+turnin Leggings of Arcana | Winterspring 61.0 38.8 | Malyfous Darkhammer
+turnin Wildkin E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
+turnin Frostmaul E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
+turnin Chillwind E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
+turnin Shardtooth E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
+turnin Ice Thistle E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
+turnin Corruption | Winterspring 61.3 37.2 | Seril Scourgebane
+turnin Stonespire the Elder | Winterspring 61.4 37.8 | Elder Stonespire
+turnin Snakestone of the Shadow Huntress | Winterspring 61.3 37.1 | Kilram
+turnin Sweet Serenity | Winterspring 61.3 37.1 | Lilith the Lithe
+turnin Past Endeavors | Winterspring 61.9 38.4 | Storm Shadowhoof
+turnin A Little Luck | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
+turnin A Yeti of Your Own | Winterspring 60.9 37.6 | Umi Rumplesnicker
+turnin Winterfall E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
+turnin Frostsaber E'ko | Winterspring 61.9 38.3 | Witch Doctor Mau'ari
 accept Tinkee Steamboil | Winterspring 61.6 38.6 | Felnok Steelspring
 # Turned in outside Winterspring: on your way out of the zone.
 turnin Duke Nicholas Zverenhoff | Eastern Plaguelands 71.6 50.1 | Duke Nicholas Zverenhoff
@@ -11648,9 +11499,7 @@ accept Package for Thurman | Stormwind City 58.1 67.5 | Rema Schneider
 accept Wine Shop Advert | Stormwind City 63.8 73.6 | Renato Gallina
 accept Investigate the Scourge of Stormwind | Stormwind City 69.0 82.8 | Lieutenant Orrin
 turnin Wine Shop Advert | Stormwind City 60.3 76.8 | Suzetta Gallina
-turnin Package for Thurman | Stormwind City 52.6 83.4 | Thurman Schneider
 do Investigate the Scourge of Stormwind | Elwynn Forest 34.0 55.6
-turnin Investigate the Scourge of Stormwind | Stormwind City 69.0 82.8 | Lieutenant Orrin
 accept Snatch and Grab | Stormwind City 78.3 70.7 | Master Mathias Shaw
 accept Dungar Longdrink | Stormwind City 77.2 61.0 | Osric Strang
 accept Bartleby the Drunk | Stormwind City 77.1 53.3 | Harry Burlguard
@@ -11667,23 +11516,17 @@ accept Returning Home | Stormwind City 49.5 45.2 | Brother Joshua
 accept Desperate Prayer | Stormwind City 35.7 63.2 | Nara Meideros
 accept Surena Caledon | Stormwind City 39.2 85.2 | Gakin the Darkbinder
 accept Mirror Lake | Stormwind City 49.6 85.8 | Jennea Cannon
-turnin Mirror Lake | Stormwind City 49.6 85.8 | Jennea Cannon
 turnin Dungar Longdrink | Stormwind City 71.0 72.5 | Dungar Longdrink
 accept Return to Lewis | Stormwind City 71.0 72.5 | Dungar Longdrink
-turnin Desperate Prayer | Stormwind City 49.5 44.6 | High Priestess Laurena
 do Snatch and Grab | Elwynn Forest 48.1 87.0
 do Surena Caledon | Elwynn Forest 71.0 80.8
 do Humble Beginnings | Westfall 36.2 54.5
-turnin Snatch and Grab | Stormwind City 78.3 70.7 | Master Mathias Shaw
-turnin Humble Beginnings | Stormwind City 57.7 47.9 | Baros Alexston
 turnin Surena Caledon | Stormwind City 39.2 85.2 | Gakin the Darkbinder
 accept The Binding | Stormwind City 39.2 85.2 | Gakin the Darkbinder
-turnin The Binding | Stormwind City 39.2 85.2 | Gakin the Darkbinder
 accept Returning Home | Stormwind City 35.7 63.2 | Nara Meideros
 accept Tome of Divinity | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
 accept The Symbol of Life | Stormwind City 50.5 47.5 | Duthorian Rall
 accept The Tome of Divinity | Stormwind City 50.5 47.5 | Duthorian Rall
-turnin The Symbol of Life | Stormwind City 50.5 47.5 | Duthorian Rall
 accept The Hunter's Path | Stormwind City 67.4 36.2 | Einris Brightspear
 turnin The Tome of Divinity | Stormwind City 63.8 72.2 | Stephanie Turner
 accept The Tome of Divinity | Stormwind City 63.8 72.2 | Stephanie Turner
@@ -11698,44 +11541,41 @@ turnin The Tome of Divinity | Stormwind City 49.5 45.0 | Gazin Tenorm
 accept The Tome of Divinity | Stormwind City 49.5 45.0 | Gazin Tenorm
 accept Collecting Memories | Stormwind City 70.3 40.8 | Wilder Thistlenettle
 accept The Defias Brotherhood | Stormwind City 78.3 70.7 | Master Mathias Shaw
+turnin Investigate the Scourge of Stormwind | Stormwind City 69.0 82.8 | Lieutenant Orrin
 accept Messenger to Stormwind | Stormwind City 69.2 82.7 | General Marcus Jonathan
 do The Tome of Divinity | Elwynn Forest 72.6 51.4
 do Collecting Memories | Westfall 40.7 81.8
-turnin Collecting Memories | Stormwind City 70.3 40.8 | Wilder Thistlenettle
 accept Oh Brother. . . | Stormwind City 70.3 40.8 | Wilder Thistlenettle
 accept Underground Assault | Stormwind City 62.6 34.1 | Shoni the Shilent
-turnin Underground Assault | Stormwind City 62.6 34.1 | Shoni the Shilent
 accept The Tome of Divinity | Stormwind City 49.5 45.0 | Gazin Tenorm
-turnin The Tome of Divinity | Stormwind City 50.5 47.5 | Duthorian Rall
 accept Redridge Rendezvous | Stormwind City 78.3 71.1 | Renzik "The Shiv"
 accept Investigate the Blue Recluse | Stormwind City 49.6 85.8 | Jennea Cannon
 do Oh Brother. . . | Westfall 42.2 82.6
 do Investigate the Blue Recluse | Undercity 85.7 9.9
-turnin Oh Brother. . . | Stormwind City 70.3 40.8 | Wilder Thistlenettle
 turnin Investigate the Blue Recluse | Stormwind City 49.6 85.8 | Jennea Cannon
 accept Gathering Materials | Stormwind City 49.6 85.8 | Jennea Cannon
 do Gathering Materials | Duskwood 25.1 38.2
 turnin Gathering Materials | Stormwind City 51.8 83.5 | Wynne Larson
 accept Manaweave Robe | Stormwind City 51.8 83.5 | Wynne Larson
-turnin Manaweave Robe | Stormwind City 51.8 83.5 | Wynne Larson
 accept Devils in Westfall | Stormwind City 53.0 86.6 | Collin Mauren
 accept Bazil Thredd | Stormwind City 57.7 47.9 | Baros Alexston
-turnin Bazil Thredd | Stormwind City 51.5 69.4 | Warden Thelwater
 do Devils in Westfall | Westfall 68.6 73.5
 turnin Devils in Westfall | Stormwind City 53.0 86.6 | Collin Mauren
 accept Special Delivery for Gaxim | Stormwind City 53.0 86.6 | Collin Mauren
+accept Retrieval for Mauren | Stormwind City 53.0 86.6 | Collin Mauren
 accept The Corruption Abroad | Stormwind City 36.2 67.6 | Argos Nightwhisper
+turnin The Binding | Stormwind City 39.2 85.2 | Gakin the Darkbinder
 accept Devourer of Souls | Stormwind City 39.2 85.2 | Gakin the Darkbinder
 accept The Binding | Stormwind City 39.2 85.2 | Gakin the Darkbinder
-turnin The Binding | Stormwind City 39.2 85.2 | Gakin the Darkbinder
 accept Speaking of Fortitude | Stormwind City 55.0 54.2 | Brother Kristoff
+accept Children's Week | Stormwind City 56.3 54.0 | Orphan Matron Nightingale
 accept The Tome of Valor | Stormwind City 50.5 47.5 | Duthorian Rall
 accept The Test of Righteousness | Stormwind City 50.5 47.5 | Duthorian Rall
 accept Tinkmaster Overspark | Stormwind City 51.0 48.4 | Brother Sarno
 accept A Lack of Fear | Stormwind City 49.5 44.6 | High Priestess Laurena
 accept Arcane Feedback | Stormwind City 49.5 45.2 | Brother Joshua
 accept Elune's Grace | Stormwind City 49.5 44.6 | High Priestess Laurena
-turnin Arcane Feedback | Stormwind City 49.5 44.6 | High Priestess Laurena
+accept The Doomed Fleet | Stormwind City 49.9 46.0 | Bishop Farthing
 turnin The Tome of Valor | Stormwind City 50.5 47.5 | Duthorian Rall
 accept The Tome of Valor | Stormwind City 50.5 47.5 | Duthorian Rall
 accept Yorus Barleybrew | Stormwind City 80.6 59.9 | Wu Shen
@@ -11752,12 +11592,12 @@ turnin The Touch of Zanzil | Stormwind City 80.1 69.9 | Doc Mixilpixil
 accept The Color of Blood | Stormwind City 73.8 54.6 | Nikova Raskol
 turnin The Color of Blood | Stormwind City 73.8 54.6 | Nikova Raskol
 accept Fire Hardened Mail | Stormwind City 64.6 37.2 | Furen Longbeard
+turnin Bazil Thredd | Stormwind City 51.5 69.4 | Warden Thelwater
 accept Quell The Uprising | Stormwind City 51.5 69.4 | Warden Thelwater
 accept The Stockade Riots | Stormwind City 51.5 69.4 | Warden Thelwater
 accept The Legend of Stalvan | Stormwind City 42.5 72.4 | Caretaker Folsom
 turnin The Legend of Stalvan | Stormwind City 42.5 72.0 | Sealed Crate
 accept The Legend of Stalvan | Stormwind City 42.5 72.0 | Sealed Crate
-accept Retrieval for Mauren | Stormwind City 53.0 86.6 | Collin Mauren
 turnin Quell The Uprising | Stormwind City 51.5 69.4 | Warden Thelwater
 turnin The Stockade Riots | Stormwind City 51.5 69.4 | Warden Thelwater
 accept The Curious Visitor | Stormwind City 51.5 69.4 | Warden Thelwater
@@ -11767,7 +11607,6 @@ turnin Shadow of the Past | Stormwind City 78.3 70.7 | Master Mathias Shaw
 accept Look to an Old Friend | Stormwind City 78.3 70.7 | Master Mathias Shaw
 turnin Look to an Old Friend | Stormwind City 66.0 74.1 | Elling Trias
 accept Infiltrating the Castle | Stormwind City 66.0 74.1 | Elling Trias
-accept The Doomed Fleet | Stormwind City 49.9 46.0 | Bishop Farthing
 accept Armed and Ready | Stormwind City 59.7 33.8 | Grimand Elmore
 turnin Infiltrating the Castle | Stormwind City 73.2 35.6 | Tyrion
 accept Items of Some Consequence | Stormwind City 73.2 35.6 | Tyrion
@@ -11785,6 +11624,7 @@ accept Burning Blood | Stormwind City 59.7 33.8 | Grimand Elmore
 turnin Items of Some Consequence | Stormwind City 73.2 35.6 | Tyrion
 accept The Attack! | Stormwind City 73.2 35.6 | Tyrion
 do The Attack! | Stormwind City 76.4 29.1
+accept Southshore | Stormwind City 77.1 30.2 | Milton Sheaf
 accept Gyrodrillmatic Excavationators | Stormwind City 62.6 34.1 | Shoni the Shilent
 turnin The Attack! | Stormwind City 66.0 74.1 | Elling Trias
 accept The Head of the Beast | Stormwind City 66.0 74.1 | Elling Trias
@@ -11797,23 +11637,23 @@ turnin High Sorcerer Andromath | Stormwind City 48.7 87.6 | High Sorcerer Androm
 accept Ur's Treatise on Shadow Magic | Stormwind City 48.7 87.6 | High Sorcerer Andromath
 turnin Brotherhood's End | Stormwind City 57.7 47.9 | Baros Alexston
 accept An Audience with the King | Stormwind City 57.7 47.9 | Baros Alexston
-turnin An Audience with the King | Stormwind City 80.1 38.2 | Lady Katrana Prestor
 do Burning Blood | Duskwood 65.4 67.8
 do A Noble Brew | Duskwood 78.4 36.0
 do Gyrodrillmatic Excavationators | Dun Morogh 21.8 33.1
 do Ur's Treatise on Shadow Magic | Redridge Mountains 73.8 47.6
 turnin Burning Blood | Stormwind City 59.7 33.8 | Grimand Elmore
 accept Grimand's Armor | Stormwind City 59.7 33.8 | Grimand Elmore
-turnin Grimand's Armor | Stormwind City 59.7 33.8 | Grimand Elmore
+turnin Underground Assault | Stormwind City 62.6 34.1 | Shoni the Shilent
 turnin Gyrodrillmatic Excavationators | Stormwind City 62.6 34.1 | Shoni the Shilent
 turnin Ur's Treatise on Shadow Magic | Stormwind City 48.7 87.6 | High Sorcerer Andromath
 accept Pristine Spider Silk | Stormwind City 48.7 87.6 | High Sorcerer Andromath
 turnin A Noble Brew | Stormwind City 40.1 85.3 | Zardeth of the Black Claw
 accept A Noble Brew | Stormwind City 40.1 85.3 | Zardeth of the Black Claw
-turnin A Noble Brew | Stormwind City 77.9 49.0 | Lord Baurles K. Wishock
 accept You Have Served Us Well | Stormwind City 40.1 85.3 | Zardeth of the Black Claw
-turnin You Have Served Us Well | Stormwind City 40.2 85.3 | Zggi
+turnin A Noble Brew | Stormwind City 77.9 49.0 | Lord Baurles K. Wishock
 do Pristine Spider Silk | Duskwood 21.5 46.3
+turnin Manaweave Robe | Stormwind City 51.8 83.5 | Wynne Larson
+turnin Package for Thurman | Stormwind City 52.6 83.4 | Thurman Schneider
 turnin Pristine Spider Silk | Stormwind City 51.8 83.5 | Wynne Larson
 accept Astral Knot Garment | Stormwind City 51.8 83.5 | Wynne Larson
 turnin Astral Knot Garment | Stormwind City 51.8 83.5 | Wynne Larson
@@ -11836,16 +11676,15 @@ accept The Missing Diplomat | Stormwind City 66.0 74.1 | Elling Trias
 accept James Hyal | Stormwind City 51.1 95.5 | Connor Rivers
 accept In Search of Menara Voidrender | Stormwind City 39.2 85.0 | Demisette Cloyce
 accept Feast at the Blue Recluse | Stormwind City 51.8 93.6 | Angus Stern
-turnin Feast at the Blue Recluse | Stormwind City 51.8 93.6 | Angus Stern
 accept Morgan Stern | Stormwind City 51.8 93.6 | Angus Stern
+turnin Mirror Lake | Stormwind City 49.6 85.8 | Jennea Cannon
 accept Journey to the Marsh | Stormwind City 49.6 85.8 | Jennea Cannon
-accept Southshore | Stormwind City 77.1 30.2 | Milton Sheaf
 accept Brother Anton | Stormwind City 52.6 43.2 | Brother Crowley
 accept The Perenolde Tiara | Stormwind City 76.9 47.8 | Count Remington Ridgewell
 accept A Meal Served Cold | Stormwind City 51.8 93.6 | Angus Stern
 do The Perenolde Tiara | Alterac Mountains 35.6 54.4
 do A Meal Served Cold | Stranglethorn Vale 28.7 40.9
-turnin The Perenolde Tiara | Stormwind City 76.9 47.8 | Count Remington Ridgewell
+turnin Feast at the Blue Recluse | Stormwind City 51.8 93.6 | Angus Stern
 turnin A Meal Served Cold | Stormwind City 51.8 93.6 | Angus Stern
 accept Mazen's Behest | Stormwind City 51.8 74.2 | Mazen Mac'Nadir
 turnin Mazen's Behest | Stormwind City 51.4 73.8 | Acolyte Dellis
@@ -11855,11 +11694,9 @@ accept In Search of The Temple | Stormwind City 69.4 40.4 | Brohann Caskbelly
 turnin In Search of The Temple | Stormwind City 69.4 40.4 | Brohann Caskbelly
 accept To The Hinterlands | Stormwind City 69.4 40.4 | Brohann Caskbelly
 accept Bring the Light | Stormwind City 50.3 45.5 | Archbishop Benedictus
-turnin Bring the Light | Stormwind City 50.3 45.5 | Archbishop Benedictus
 accept The Tome of Nobility | Stormwind City 50.5 47.5 | Duthorian Rall
 turnin The Tome of Nobility | Stormwind City 50.5 47.5 | Duthorian Rall
 accept The Tome of Nobility | Stormwind City 49.6 49.8 | Arthur the Faithful
-turnin The Tome of Nobility | Stormwind City 50.5 47.5 | Duthorian Rall
 accept The Origins of Smithing | Stormwind City 62.8 36.8 | Hank the Hammer
 turnin The Origins of Smithing | Stormwind City 62.8 36.8 | Hank the Hammer
 accept In Search of Galvan | Stormwind City 62.8 36.8 | Hank the Hammer
@@ -11867,15 +11704,22 @@ accept Vital Supplies | Stormwind City 48.7 87.6 | High Sorcerer Andromath
 accept Summon Felsteed | Stormwind City 39.2 85.0 | Demisette Cloyce
 accept Gnome Engineering | Stormwind City 62.1 30.3 | Lilliam Sparkspindle
 accept Goblin Engineering | Stormwind City 62.1 30.3 | Lilliam Sparkspindle
+turnin Collecting Memories | Stormwind City 70.3 40.8 | Wilder Thistlenettle
+turnin Oh Brother. . . | Stormwind City 70.3 40.8 | Wilder Thistlenettle
 accept Into The Temple of Atal'Hakkar | Stormwind City 69.4 40.4 | Brohann Caskbelly
 do Into The Temple of Atal'Hakkar | Swamp of Sorrows 76.2 43.8
 turnin Into The Temple of Atal'Hakkar | Stormwind City 69.4 40.4 | Brohann Caskbelly
 accept Assisting Arch Druid Staghelm | Stormwind City 60.4 75.3 | Innkeeper Allison
+accept Flexing for Nougat | Stormwind City 60.4 75.3 | Innkeeper Allison
 accept Jonespyre's Request | Stormwind City 54.3 84.1 | Tannysa
 accept The True Masters | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
 turnin The True Masters | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
 accept The True Masters | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
+turnin Humble Beginnings | Stormwind City 57.7 47.9 | Baros Alexston
 accept Good Natured Emma | Stormwind City 57.2 48.1 | Royal Factor Bathrilor
+turnin Bring the Light | Stormwind City 50.3 45.5 | Archbishop Benedictus
+turnin Desperate Prayer | Stormwind City 49.5 44.6 | High Priestess Laurena
+turnin Arcane Feedback | Stormwind City 49.5 44.6 | High Priestess Laurena
 accept Cenarion Aid | Stormwind City 49.5 44.6 | High Priestess Laurena
 accept Chillwind Point | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
 turnin Good Natured Emma | Stormwind City 60.2 57.0 | Ol' Emma
@@ -11886,13 +11730,10 @@ accept An Imp's Request | Stormwind City 39.2 85.0 | Demisette Cloyce
 do An Imp's Request | Blasted Lands 57.7 50.6
 accept The New Frontier | Stormwind City 56.4 74.1 | Crier Goodman
 accept Feathermoon Stronghold | Stormwind City 56.4 74.1 | Crier Goodman
-accept Flexing for Nougat | Stormwind City 60.4 75.3 | Innkeeper Allison
 accept One Commendation Signet | Stormwind City 62.4 74.5 | Officer Maloof
 accept Ten Commendation Signets | Stormwind City 62.4 74.5 | Officer Maloof
 accept The Alliance Needs Your Help! | Stormwind City 61.5 70.6 | Master Sergeant Maclure
 accept Dearest Colara, | Stormwind City 63.8 70.6 | Lieutenant Jocryn Heldric
-turnin One Commendation Signet | Stormwind City 62.4 74.5 | Officer Maloof
-turnin Ten Commendation Signets | Stormwind City 62.4 74.5 | Officer Maloof
 turnin Dearest Colara, | Stormwind City 61.7 75.5 | Colara Dean
 accept Dangerous Love | Stormwind City 61.9 75.0 | Aristan Mottar
 turnin Dangerous Love | Stormwind City 61.9 75.0 | Aristan Mottar
@@ -11901,13 +11742,14 @@ accept A Donation of Mageweave | Stormwind City 53.9 81.7 | Clavicus Knavingham
 accept A Donation of Silk | Stormwind City 53.9 81.7 | Clavicus Knavingham
 accept A Donation of Wool | Stormwind City 53.9 81.7 | Clavicus Knavingham
 turnin Flexing for Nougat | Stormwind City 60.4 75.3 | Innkeeper Allison
+turnin Ten Commendation Signets | Stormwind City 62.4 74.5 | Officer Maloof
+turnin One Commendation Signet | Stormwind City 62.4 74.5 | Officer Maloof
 turnin Aristan's Hunch | Stormwind City 63.2 74.4 | Morgan Pestle
 accept Morgan's Discovery | Stormwind City 63.2 74.4 | Morgan Pestle
 turnin Morgan's Discovery | Stormwind City 61.9 75.0 | Aristan Mottar
 accept Tracing the Source | Stormwind City 61.9 75.0 | Aristan Mottar
 turnin Tracing the Source | Stormwind City 60.4 75.3 | Innkeeper Allison
 accept Tracing the Source | Stormwind City 60.4 75.3 | Innkeeper Allison
-accept Children's Week | Stormwind City 56.3 54.0 | Orphan Matron Nightingale
 accept Hallow's End Treats for Jesper! | Stormwind City 56.5 51.8 | Jesper
 turnin Hallow's End Treats for Jesper! | Stormwind City 56.5 51.8 | Jesper
 turnin Children's Week | Stormwind City 56.3 54.0 ?
@@ -11916,10 +11758,12 @@ accept The Source Revealed | Stormwind City 50.8 60.1 | Evert Sorisam
 accept The Lunar Festival | Stormwind City 37.1 64.7 | Lunar Festival Emissary
 accept Hammershout the Elder | Stormwind City 36.3 66.1 | Elder Hammershout
 turnin Hammershout the Elder | Stormwind City 36.3 66.1 | Elder Hammershout
+turnin The Perenolde Tiara | Stormwind City 76.9 47.8 | Count Remington Ridgewell
 accept Mayara Brightwing | Stormwind City 76.9 47.8 | Count Remington Ridgewell
 accept Order Must Be Restored | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
 accept The Dragon's Eye | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
 accept The First and the Last | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
+turnin Snatch and Grab | Stormwind City 78.3 70.7 | Master Mathias Shaw
 turnin The First and the Last | Stormwind City 78.3 70.7 | Master Mathias Shaw
 accept Honor the Dead | Stormwind City 78.3 70.7 | Master Mathias Shaw
 turnin Honor the Dead | Stormwind City 78.3 70.7 | Master Mathias Shaw
@@ -11932,14 +11776,14 @@ turnin A Donation of Mageweave | Stormwind City 53.9 81.7 | Clavicus Knavingham
 turnin A Donation of Silk | Stormwind City 53.9 81.7 | Clavicus Knavingham
 turnin A Donation of Wool | Stormwind City 53.9 81.7 | Clavicus Knavingham
 accept A Donation of Runecloth | Stormwind City 53.9 81.7 | Clavicus Knavingham
-turnin Order Must Be Restored | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
 do A Donation of Runecloth | Elwynn Forest 32.1 50.0
 turnin A Donation of Runecloth | Stormwind City 53.9 81.7 | Clavicus Knavingham
 accept Additional Runecloth | Stormwind City 53.9 81.7 | Clavicus Knavingham
 do Additional Runecloth | Elwynn Forest 32.1 50.0
 turnin Additional Runecloth | Stormwind City 53.9 81.7 | Clavicus Knavingham
 accept The Journey Has Just Begun | Stormwind City 67.2 85.5 | Major Mattingly
-turnin The Journey Has Just Begun | Stormwind City 67.2 85.5 | Major Mattingly
+turnin You Have Served Us Well | Stormwind City 40.2 85.3 | Zggi
+turnin The Binding | Stormwind City 39.2 85.2 | Gakin the Darkbinder
 accept Mor'zul Bloodbringer | Stormwind City 39.5 84.5 | Spackle Thornberry
 accept The Lunar Festival | Stormwind City 37.1 64.7 | Lunar Festival Emissary
 accept Again Into the Great Ossuary | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
@@ -11949,23 +11793,30 @@ accept Exorcising Terrordale | Stormwind City 48.4 50.2 | Lord Grayson Shadowbre
 accept Judgment and Redemption | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
 accept The Divination Scryer | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
 accept The Work of Grimand Elmore | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
+turnin The Tome of Nobility | Stormwind City 50.5 47.5 | Duthorian Rall
+turnin The Tome of Divinity | Stormwind City 50.5 47.5 | Duthorian Rall
+turnin The Symbol of Life | Stormwind City 50.5 47.5 | Duthorian Rall
 accept Lord Grayson Shadowbreaker | Stormwind City 50.5 47.5 | Duthorian Rall
+turnin The Work of Grimand Elmore | Stormwind City 59.7 33.8 | Grimand Elmore
+accept Collection of Goods | Stormwind City 59.7 33.8 | Grimand Elmore
+accept Grimand's Finest Work | Stormwind City 59.7 33.8 | Grimand Elmore
+turnin Order Must Be Restored | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
+turnin An Audience with the King | Stormwind City 80.1 38.2 | Lady Katrana Prestor
+accept Celebrating Good Times | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
+accept The Lord of Blackrock | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
+turnin The Lord of Blackrock | Stormwind City 71.5 80.4 | Field Marshal Afrasiabi
+turnin The Journey Has Just Begun | Stormwind City 67.2 85.5 | Major Mattingly
+turnin Celebrating Good Times | Stormwind City 67.2 85.5 | Major Mattingly
+do The Divination Scryer | Western Plaguelands 43.8 63.1
+do Collection of Goods | Western Plaguelands 45.8 67.2
+turnin Grimand's Finest Work | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
 turnin Again Into the Great Ossuary | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
 turnin Ancient Equine Spirit | Stormwind City 48.4 50.2 ?
 turnin Exorcising Terrordale | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
 turnin Judgment and Redemption | Stormwind City 48.4 50.2 ?
 turnin Lord Grayson Shadowbreaker | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
-turnin The Work of Grimand Elmore | Stormwind City 59.7 33.8 | Grimand Elmore
-accept Collection of Goods | Stormwind City 59.7 33.8 | Grimand Elmore
-accept Grimand's Finest Work | Stormwind City 59.7 33.8 | Grimand Elmore
-accept Celebrating Good Times | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
-accept The Lord of Blackrock | Stormwind City 80.2 38.4 | Highlord Bolvar Fordragon
-turnin Grimand's Finest Work | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
-turnin The Lord of Blackrock | Stormwind City 71.5 80.4 | Field Marshal Afrasiabi
-turnin Celebrating Good Times | Stormwind City 67.2 85.5 | Major Mattingly
-do The Divination Scryer | Western Plaguelands 43.8 63.1
-do Collection of Goods | Western Plaguelands 45.8 67.2
 turnin The Divination Scryer | Stormwind City 48.4 50.2 | Lord Grayson Shadowbreaker
+turnin Grimand's Armor | Stormwind City 59.7 33.8 | Grimand Elmore
 turnin Collection of Goods | Stormwind City 59.7 33.8 | Grimand Elmore
 accept The Lunar Festival | Stormwind City 37.1 64.7 | Lunar Festival Emissary
 # Turned in outside Stormwind City: on your way out of the zone.
@@ -12068,20 +11919,15 @@ accept The Horde Needs Spotted Yellowtail! | Orgrimmar 29.1 68.9 | Fisherman Lin
 accept The Horde Needs Wool Bandages! | Orgrimmar 31.0 74.2 | Healer Longrunner
 turnin The Horde Needs Wool Bandages! | Orgrimmar 31.0 74.2 | Healer Longrunner
 accept The Horde Needs More Wool Bandages! | Orgrimmar 31.0 74.2 | Healer Longrunner
-turnin The Horde Needs More Wool Bandages! | Orgrimmar 31.0 74.2 | Healer Longrunner
-turnin The Horde Needs More Rugged Leather! | Orgrimmar 35.2 72.5 | Doctor Serratus
 turnin The Horde Needs Copper Bars! | Orgrimmar 31.6 66.7 | Miner Cromwell
-turnin The Horde Needs More Mithril Bars! | Orgrimmar 31.3 66.1 | Senior Sergeant T'kelah
 accept The Horde Needs More Copper Bars! | Orgrimmar 31.6 66.7 | Miner Cromwell
 accept The Horde Needs Firebloom! | Orgrimmar 33.4 69.3 | Batrider Pele'keiki
 accept The Horde Needs Mageweave Bandages! | Orgrimmar 31.2 75.1 | Lady Callow
 turnin The Horde Needs Mageweave Bandages! | Orgrimmar 31.2 75.1 | Lady Callow
 accept The Horde Needs More Mageweave Bandages! | Orgrimmar 31.2 75.1 | Lady Callow
-turnin The Horde Needs More Mageweave Bandages! | Orgrimmar 31.2 75.1 | Lady Callow
 turnin The Horde Needs Lean Wolf Steaks! | Orgrimmar 28.8 67.4 | Bloodguard Rawtar
-turnin The Horde Needs More Baked Salmon! | Orgrimmar 28.8 68.4 | Chief Sharpclaw
 accept The Horde Needs More Lean Wolf Steaks! | Orgrimmar 28.8 67.4 | Bloodguard Rawtar
-turnin The Horde Needs More Lean Wolf Steaks! | Orgrimmar 28.8 67.4 | Bloodguard Rawtar
+turnin The Horde Needs More Mithril Bars! | Orgrimmar 31.3 66.1 | Senior Sergeant T'kelah
 turnin The Horde Needs More Copper Bars! | Orgrimmar 31.6 66.7 | Miner Cromwell
 turnin The Horde Needs Tin Bars! | Orgrimmar 31.2 65.0 | Grunt Maug
 accept The Horde Needs More Tin Bars! | Orgrimmar 31.2 65.0 | Grunt Maug
@@ -12102,6 +11948,8 @@ turnin The Horde Needs Peacebloom! | Orgrimmar 33.2 70.4 | Herbalist Proudfeathe
 turnin The Horde Needs Firebloom! | Orgrimmar 33.4 69.3 | Batrider Pele'keiki
 accept The Horde Needs More Firebloom! | Orgrimmar 33.4 69.3 | Batrider Pele'keiki
 accept The Horde Needs Peacebloom! | Orgrimmar 33.2 70.4 | Herbalist Proudfeather
+turnin The Horde Needs More Wool Bandages! | Orgrimmar 31.0 74.2 | Healer Longrunner
+turnin The Horde Needs More Mageweave Bandages! | Orgrimmar 31.2 75.1 | Lady Callow
 accept The Horde Needs Runecloth Bandages! | Orgrimmar 31.6 75.8 | Stoneguard Clayhoof
 turnin The Horde Needs Runecloth Bandages! | Orgrimmar 31.6 75.8 | Stoneguard Clayhoof
 accept The Horde Needs More Runecloth Bandages! | Orgrimmar 31.6 75.8 | Stoneguard Clayhoof
@@ -12116,11 +11964,14 @@ do The Horde Needs More Firebloom! | Badlands 45.4 81.4
 do The Horde Needs Peacebloom! | Westfall 49.0 33.8
 do The Horde Needs More Spotted Yellowtail! | The Hinterlands 28.0 58.0
 do The Horde Needs More Purple Lotus! | Stranglethorn Vale 29.8 19.1
+turnin The Horde Needs More Rugged Leather! | Orgrimmar 35.2 72.5 | Doctor Serratus
 turnin The Horde Needs More Heavy Leather! | Orgrimmar 35.6 73.3 | Skinner Jamani
 turnin The Horde Needs More Thick Leather! | Orgrimmar 34.1 72.8 | Sergeant Umala
 turnin The Horde Needs More Firebloom! | Orgrimmar 33.4 69.3 | Batrider Pele'keiki
 turnin The Horde Needs Peacebloom! | Orgrimmar 33.2 70.4 | Herbalist Proudfeather
 turnin The Horde Needs More Purple Lotus! | Orgrimmar 32.9 68.5 | Apothecary Jezel
+turnin The Horde Needs More Lean Wolf Steaks! | Orgrimmar 28.8 67.4 | Bloodguard Rawtar
+turnin The Horde Needs More Baked Salmon! | Orgrimmar 28.8 68.4 | Chief Sharpclaw
 turnin The Horde Needs More Spotted Yellowtail! | Orgrimmar 29.1 68.9 | Fisherman Lin'do
 # Turned in outside Orgrimmar: on your way out of the zone.
 turnin In Search of Menara Voidrender | The Barrens 62.5 35.4 | Menara Voidrender
@@ -12139,13 +11990,11 @@ accept Ak'Zeloth | Orgrimmar 49.5 50.6 | Neeru Fireblade
 accept Slaying the Beast | Orgrimmar 49.5 50.6 | Neeru Fireblade
 accept Finding the Antidote | Orgrimmar 47.2 53.6 | Kor'ghan
 accept The Shattered Hand | Orgrimmar 42.7 53.6 | Therzok
-turnin Slaying the Beast | Orgrimmar 49.5 50.6 | Neeru Fireblade
 accept Doras the Wind Rider Master | Orgrimmar 54.1 68.4 | Innkeeper Gryshka
 accept Investigate the Scourge of Orgrimmar | Orgrimmar 51.6 81.4 | Lieutenant Dagel
 accept Speak with Un'thuwa | Orgrimmar 39.2 86.3 | Uthel'nay
 accept Hex of Weakness | Orgrimmar 35.6 87.8 | Ur'kyo
 accept Touch of Weakness | Orgrimmar 35.6 87.8 | Ur'kyo
-turnin Hex of Weakness | Orgrimmar 35.6 87.8 | Ur'kyo
 turnin Doras the Wind Rider Master | Orgrimmar 45.1 63.9 | Doras
 accept Return to the Crossroads. | Orgrimmar 45.1 63.9 | Doras
 accept The Hunter's Path | Orgrimmar 68.0 17.8 | Sian'dur
@@ -12162,44 +12011,40 @@ turnin Hidden Enemies | Orgrimmar 31.7 37.8 | Thrall
 accept Hidden Enemies | Orgrimmar 31.7 37.8 | Thrall
 turnin Creature of the Void | Orgrimmar 48.2 45.3 | Gan'rul Bloodeye
 accept The Binding | Orgrimmar 48.2 45.3 | Gan'rul Bloodeye
-turnin The Binding | Orgrimmar 48.2 45.3 | Gan'rul Bloodeye
 turnin Hidden Enemies | Orgrimmar 49.5 50.6 | Neeru Fireblade
 accept Hidden Enemies | Orgrimmar 49.5 50.6 | Neeru Fireblade
 turnin Finding the Antidote | Orgrimmar 47.2 53.6 | Kor'ghan
 turnin The Shattered Hand | Orgrimmar 42.7 53.6 | Therzok
 accept The Shattered Hand | Orgrimmar 42.7 53.6 | Therzok
-turnin The Shattered Hand | Orgrimmar 42.7 53.6 | Therzok
 accept The Spirits of Stonetalon | Orgrimmar 38.9 38.4 | Zor Lonetree
-turnin Hidden Enemies | Orgrimmar 31.7 37.8 | Thrall
 turnin Investigate the Scourge of Orgrimmar | Orgrimmar 51.6 81.4 | Lieutenant Dagel
 accept Report to Anastasia | Orgrimmar 39.2 86.3 | Uthel'nay
 accept Five Signets for War Supplies | Orgrimmar 34.9 74.9 | Warlord Gorchuk
-turnin Five Signets for War Supplies | Orgrimmar 34.9 74.9 ?
 accept Samophlange Manual | Orgrimmar 76.5 24.4 | Rilli Greasygob
-turnin Samophlange Manual | Orgrimmar 76.5 24.4 | Rilli Greasygob
 accept The Hunter's Path | Orgrimmar 68.0 17.8 | Sian'dur
 accept Zando'zan | Orgrimmar 43.0 53.7 | Shenthul
 turnin Zando'zan | Orgrimmar 42.7 53.0 | Zando'zan
 accept Wrenix of Ratchet | Orgrimmar 42.7 53.0 | Zando'zan
 accept The Shattered Salute | Orgrimmar 43.0 53.7 | Shenthul
 accept Hinott's Assistance | Orgrimmar 43.0 53.7 | Shenthul
+turnin The Binding | Orgrimmar 48.2 45.3 | Gan'rul Bloodeye
 accept Devourer of Souls | Orgrimmar 48.2 45.3 | Gan'rul Bloodeye
 accept The Binding | Orgrimmar 48.2 45.3 | Gan'rul Bloodeye
-turnin The Binding | Orgrimmar 48.2 45.3 | Gan'rul Bloodeye
 turnin Devourer of Souls | Orgrimmar 47.1 46.4 | Cazul
 accept Blind Cazul | Orgrimmar 47.1 46.4 | Cazul
 accept Call of Water | Orgrimmar 38.0 37.7 | Searn Firewarder
+turnin The Shattered Hand | Orgrimmar 42.7 53.6 | Therzok
 turnin The Shattered Salute | Orgrimmar 43.0 53.7 | Shenthul
 accept Deep Cover | Orgrimmar 43.0 53.7 | Shenthul
 turnin Blind Cazul | Orgrimmar 37.0 59.4 | Zankaja
 accept News of Dogran | Orgrimmar 37.0 59.4 | Zankaja
 accept The Ashenvale Hunt | Orgrimmar 37.6 75.4 | Warcaller Gorlach
+turnin Hex of Weakness | Orgrimmar 35.6 87.8 | Ur'kyo
 accept Devouring Plague | Orgrimmar 35.7 86.9 | Zayus
 accept Shadowguard | Orgrimmar 35.7 86.9 | Zayus
 turnin Shadowguard | Orgrimmar 35.6 87.8 | Ur'kyo
 accept Speak with Ruga | Orgrimmar 80.4 32.4 | Sorek
 accept Ten Signets for War Supplies | Orgrimmar 34.9 74.9 | Warlord Gorchuk
-turnin Ten Signets for War Supplies | Orgrimmar 34.9 74.9 ?
 accept Waters of Xavian | Orgrimmar 38.4 86.1 | Deino
 turnin Waters of Xavian | Orgrimmar 38.4 86.1 | Deino
 accept Laughing Sisters | Orgrimmar 38.4 86.1 | Deino
@@ -12208,8 +12053,10 @@ accept The Swarm Grows | Orgrimmar 75.2 34.2 | Belgrom Rockmaul
 accept Alliance Relations | Orgrimmar 51.3 45.9 | Craven Drok
 accept Seeking Strahad | Orgrimmar 48.2 45.3 | Gan'rul Bloodeye
 accept Call of Air | Orgrimmar 38.0 37.7 | Searn Firewarder
+accept Service to the Horde | Orgrimmar 38.9 38.4 | Zor Lonetree
 turnin Alliance Relations | Orgrimmar 22.6 52.6 | Keldran
 accept Alliance Relations | Orgrimmar 22.6 52.6 | Keldran
+turnin Samophlange Manual | Orgrimmar 76.5 24.4 | Rilli Greasygob
 accept Chief Engineer Scooty | Orgrimmar 75.5 25.4 | Sovik
 accept Nogg's Ring Redo | Orgrimmar 76.0 25.4 | Nogg
 accept Rig Wars | Orgrimmar 76.0 25.4 | Nogg
@@ -12226,20 +12073,18 @@ turnin Trampled Under Foot | Orgrimmar 79.2 22.4 | Orokk Omosh
 accept Horns of Frenzy | Orgrimmar 79.2 22.4 | Orokk Omosh
 turnin Horns of Frenzy | Orgrimmar 79.2 22.4 | Orokk Omosh
 accept Joys of Omosh | Orgrimmar 79.2 22.4 | Orokk Omosh
-turnin Joys of Omosh | Orgrimmar 79.2 22.4 | Orokk Omosh
 accept Fifteen Signets for War Supplies | Orgrimmar 34.9 74.9 | Warlord Gorchuk
-turnin Fifteen Signets for War Supplies | Orgrimmar 34.9 74.9 ?
 accept Necklace Recovery | Orgrimmar 59.5 36.6 | Dran Droffers
 do Necklace Recovery | Badlands 41.1 15.3
 turnin Necklace Recovery | Orgrimmar 59.5 36.6 | Dran Droffers
 accept Necklace Recovery, Take 2 | Orgrimmar 59.5 36.6 | Dran Droffers
-turnin Necklace Recovery, Take 2 | Orgrimmar 59.5 36.6 ?
 accept Shadowshard Fragments | Orgrimmar 39.2 86.3 | Uthel'nay
 do Shadowshard Fragments | Desolace 26.6 53.4
 turnin Shadowshard Fragments | Orgrimmar 39.2 86.3 | Uthel'nay
 accept A Threat in Feralas | Orgrimmar 75.2 34.2 | Belgrom Rockmaul
 accept The Art of the Armorsmith | Orgrimmar 79.8 24.1 | Okothos Ironrager
 accept The Old Ways | Orgrimmar 80.9 23.3 | Aturk the Anvil
+turnin Joys of Omosh | Orgrimmar 79.2 22.4 | Orokk Omosh
 accept The Way of the Weaponsmith | Orgrimmar 79.4 23.7 | Borgosh Corebender
 turnin The Art of the Armorsmith | Orgrimmar 79.8 24.1 | Okothos Ironrager
 turnin The Old Ways | Orgrimmar 80.9 23.3 | Aturk the Anvil
@@ -12247,25 +12092,26 @@ turnin The Way of the Weaponsmith | Orgrimmar 79.4 23.7 | Borgosh Corebender
 accept Booty Bay or Bust! | Orgrimmar 80.4 23.5 | Ox
 accept You Too Good. | Orgrimmar 69.8 29.2 | Lumak
 accept Necklace Recovery, Take 3 | Orgrimmar 59.5 36.6 | Dran Droffers
+turnin The Binding | Orgrimmar 48.2 45.3 | Gan'rul Bloodeye
 accept Summon Felsteed | Orgrimmar 48.5 45.4 | Zevrost
+turnin Slaying the Beast | Orgrimmar 49.5 50.6 | Neeru Fireblade
 accept Return to Witch Doctor Uzer'i | Orgrimmar 49.5 50.6 | Neeru Fireblade
 accept To Gadgetzan You Go! | Orgrimmar 57.4 54.0 | Zamja
-accept Service to the Horde | Orgrimmar 38.9 38.4 | Zor Lonetree
 turnin Service to the Horde | Orgrimmar 38.9 38.4 | Zor Lonetree
 accept Horde Trauma | Orgrimmar 34.2 84.6 | Arnok
+turnin Necklace Recovery, Take 2 | Orgrimmar 59.5 36.6 ?
 accept Ripple Recovery | Orgrimmar 59.5 36.6 | Dran Droffers
 turnin Ripple Recovery | Orgrimmar 59.6 36.9 | Malton Droffers
 accept Ripple Recovery | Orgrimmar 59.6 36.9 | Malton Droffers
 accept Twenty Signets for War Supplies | Orgrimmar 34.9 74.9 | Warlord Gorchuk
-turnin Twenty Signets for War Supplies | Orgrimmar 34.9 74.9 ?
 accept Assisting Arch Druid Runetotem | Orgrimmar 54.1 68.4 | Innkeeper Gryshka
+accept Flexing for Nougat | Orgrimmar 54.1 68.4 | Innkeeper Gryshka
 accept Bone-Bladed Weapons | Orgrimmar 55.5 34.1 | Jes'rimon
 accept Jes'rimon's Payment to Jediga | Orgrimmar 55.5 34.1 | Jes'rimon
 do Bone-Bladed Weapons | Un'Goro Crater 61.4 75.8
 turnin Bone-Bladed Weapons | Orgrimmar 55.5 34.1 | Jes'rimon
 accept Betrayed | Orgrimmar 75.2 34.2 | Belgrom Rockmaul
 accept The Eastern Kingdom | Orgrimmar 31.7 37.8 | Thrall
-turnin The Eastern Kingdom | Orgrimmar 31.7 37.8 | Thrall
 accept A Simple Request | Orgrimmar 43.9 54.6 | Ormok
 accept March of the Silithid | Orgrimmar 56.3 46.7 | Zilzibin Drumlore
 accept Calm Before the Storm | Orgrimmar 56.3 46.7 | Zilzibin Drumlore
@@ -12274,9 +12120,9 @@ accept A Call to Arms: The Plaguelands! | Orgrimmar 37.6 75.4 | Warcaller Gorlac
 accept The New Frontier | Orgrimmar 37.6 75.4 | Warcaller Gorlach
 accept Camp Mojache | Orgrimmar 37.6 75.4 | Warcaller Gorlach
 accept Taking Back Silithus | Orgrimmar 47.6 65.8 | Cenarion Emissary Blackhoof
+turnin The Eastern Kingdom | Orgrimmar 31.7 37.8 | Thrall
 accept The Royal Rescue | Orgrimmar 31.7 37.8 | Thrall
 accept For The Horde! | Orgrimmar 31.7 37.8 | Thrall
-turnin The Royal Rescue | Orgrimmar 31.7 37.8 ?
 turnin For The Horde! | Orgrimmar 31.7 37.8 | Thrall
 accept What the Wind Carries | Orgrimmar 31.7 37.8 | Thrall
 turnin What the Wind Carries | Orgrimmar 31.7 37.8 | Thrall
@@ -12293,12 +12139,9 @@ accept Stolen Winter Veil Treats | Orgrimmar 53.3 66.5 | Kaymard Copperpinch
 accept The Darkmoon Faire | Orgrimmar 52.9 66.6 | Kruban Darkblade
 accept The Horde Needs Your Help! | Orgrimmar 51.6 66.4 | Senior Sergeant Kai'jin
 accept The Reason for the Season | Orgrimmar 50.8 65.3 | Furmund
-turnin A Smokywood Pastures Thank You! | Orgrimmar 52.5 69.2 | Great-father Winter
-turnin Great-father Winter is Here! | Orgrimmar 52.5 69.2 | Great-father Winter
 accept Treats for Great-father Winter | Orgrimmar 52.5 69.2 | Great-father Winter
 accept Dearest Elenia, | Orgrimmar 51.3 70.2 | Orok Deathbane
 accept In Defense of Frostwolf | Orgrimmar 49.6 71.2 | Frostwolf Ambassador Rokhstrom
-accept Flexing for Nougat | Orgrimmar 54.1 68.4 | Innkeeper Gryshka
 turnin Flexing for Nougat | Orgrimmar 54.1 68.4 | Innkeeper Gryshka
 accept The Horde Needs Heavy Leather! | Orgrimmar 35.6 73.3 | Skinner Jamani
 accept The Horde Needs Rugged Leather! | Orgrimmar 35.2 72.5 | Doctor Serratus
@@ -12308,8 +12151,6 @@ accept The Horde Needs Thick Leather! | Orgrimmar 34.1 72.8 | Sergeant Umala
 accept One Commendation Signet | Orgrimmar 33.0 71.6 | Thunder Bluff Commendation Officer
 accept Ten Commendation Signets | Orgrimmar 33.0 71.6 | Thunder Bluff Commendation Officer
 accept The Horde Needs Peacebloom! | Orgrimmar 33.2 70.4 | Herbalist Proudfeather
-turnin The Horde Needs More Rugged Leather! | Orgrimmar 35.2 72.5 | Doctor Serratus
-turnin The Horde Needs Your Help! | Orgrimmar 34.9 74.9 | Warlord Gorchuk
 accept Thirty Signets for War Supplies | Orgrimmar 34.9 74.9 | Warlord Gorchuk
 accept The Horde Needs Mageweave Bandages! | Orgrimmar 31.2 75.1 | Lady Callow
 accept The Horde Needs Wool Bandages! | Orgrimmar 31.0 74.2 | Healer Longrunner
@@ -12317,8 +12158,6 @@ turnin The Horde Needs Mageweave Bandages! | Orgrimmar 31.2 75.1 | Lady Callow
 turnin The Horde Needs Wool Bandages! | Orgrimmar 31.0 74.2 | Healer Longrunner
 accept The Horde Needs More Mageweave Bandages! | Orgrimmar 31.2 75.1 | Lady Callow
 accept The Horde Needs More Wool Bandages! | Orgrimmar 31.0 74.2 | Healer Longrunner
-turnin The Horde Needs More Mageweave Bandages! | Orgrimmar 31.2 75.1 | Lady Callow
-turnin The Horde Needs More Wool Bandages! | Orgrimmar 31.0 74.2 | Healer Longrunner
 accept The Horde Needs Firebloom! | Orgrimmar 33.4 69.3 | Batrider Pele'keiki
 accept The Horde Needs Purple Lotus! | Orgrimmar 32.9 68.5 | Apothecary Jezel
 accept The Horde Needs Copper Bars! | Orgrimmar 31.6 66.7 | Miner Cromwell
@@ -12326,28 +12165,29 @@ turnin The Horde Needs Copper Bars! | Orgrimmar 31.6 66.7 | Miner Cromwell
 accept The Horde Needs Mithril Bars! | Orgrimmar 31.3 66.1 | Senior Sergeant T'kelah
 turnin The Horde Needs Mithril Bars! | Orgrimmar 31.3 66.1 | Senior Sergeant T'kelah
 accept The Horde Needs More Copper Bars! | Orgrimmar 31.6 66.7 | Miner Cromwell
-turnin The Horde Needs More Copper Bars! | Orgrimmar 31.6 66.7 | Miner Cromwell
 accept The Horde Needs More Mithril Bars! | Orgrimmar 31.3 66.1 | Senior Sergeant T'kelah
-turnin The Horde Needs More Mithril Bars! | Orgrimmar 31.3 66.1 | Senior Sergeant T'kelah
 accept The Horde Needs Tin Bars! | Orgrimmar 31.2 65.0 | Grunt Maug
 turnin The Horde Needs Tin Bars! | Orgrimmar 31.2 65.0 | Grunt Maug
 accept The Horde Needs More Tin Bars! | Orgrimmar 31.2 65.0 | Grunt Maug
-turnin The Horde Needs More Tin Bars! | Orgrimmar 31.2 65.0 | Grunt Maug
 accept The Horde Needs Baked Salmon! | Orgrimmar 28.8 68.4 | Chief Sharpclaw
 turnin The Horde Needs Baked Salmon! | Orgrimmar 28.8 68.4 | Chief Sharpclaw
 accept The Horde Needs Lean Wolf Steaks! | Orgrimmar 28.8 67.4 | Bloodguard Rawtar
 turnin The Horde Needs Lean Wolf Steaks! | Orgrimmar 28.8 67.4 | Bloodguard Rawtar
 accept The Horde Needs More Baked Salmon! | Orgrimmar 28.8 68.4 | Chief Sharpclaw
-turnin The Horde Needs More Baked Salmon! | Orgrimmar 28.8 68.4 | Chief Sharpclaw
 accept The Horde Needs More Lean Wolf Steaks! | Orgrimmar 28.8 67.4 | Bloodguard Rawtar
-turnin The Horde Needs More Lean Wolf Steaks! | Orgrimmar 28.8 67.4 | Bloodguard Rawtar
 accept The Horde Needs Spotted Yellowtail! | Orgrimmar 29.1 68.9 | Fisherman Lin'do
+turnin The Horde Needs Your Help! | Orgrimmar 34.9 74.9 | Warlord Gorchuk
+turnin Fifteen Signets for War Supplies | Orgrimmar 34.9 74.9 ?
+turnin Five Signets for War Supplies | Orgrimmar 34.9 74.9 ?
+turnin Ten Signets for War Supplies | Orgrimmar 34.9 74.9 ?
+turnin Twenty Signets for War Supplies | Orgrimmar 34.9 74.9 ?
 turnin Thirty Signets for War Supplies | Orgrimmar 34.9 74.9 ?
 accept The Horde Needs Runecloth Bandages! | Orgrimmar 31.6 75.8 | Stoneguard Clayhoof
 turnin The Horde Needs Runecloth Bandages! | Orgrimmar 31.6 75.8 | Stoneguard Clayhoof
 accept The Horde Needs More Runecloth Bandages! | Orgrimmar 31.6 75.8 | Stoneguard Clayhoof
-turnin The Horde Needs More Runecloth Bandages! | Orgrimmar 31.6 75.8 | Stoneguard Clayhoof
 accept An Earnest Proposition | Orgrimmar 35.0 38.3 | Mokvar
+accept Bodley's Unfortunate Fate | Orgrimmar 35.0 38.3 | Mokvar
+accept Just Compensation | Orgrimmar 35.0 38.3 | Mokvar
 turnin The Reason for the Season | Orgrimmar 38.7 35.9 | Sagorne Creststrider
 accept Material Assistance | Orgrimmar 38.7 35.9 | Sagorne Creststrider
 turnin One Commendation Signet | Orgrimmar 46.3 35.1 | Officer Vu'Shalay
@@ -12355,7 +12195,6 @@ accept One Commendation Signet | Orgrimmar 46.3 35.1 | Officer Vu'Shalay
 turnin One Commendation Signet | Orgrimmar 46.3 35.1 | Officer Vu'Shalay
 accept The Feast of Winter Veil | Orgrimmar 38.7 35.9 | Sagorne Creststrider
 do A Donation of Mageweave | Hillsbrad Foothills 45.2 28.3
-turnin A Donation of Mageweave | Orgrimmar 63.6 51.2 | Rashona Straglash
 accept Children's Week | Orgrimmar 70.7 25.2 | Orphan Matron Battlewail
 turnin Children's Week | Orgrimmar 70.7 25.2 ?
 accept Hallow's End Treats for Spoops! | Orgrimmar 71.4 22.8 | Spoops
@@ -12366,13 +12205,11 @@ accept Wolf Swapping - Arctic Wolf | Orgrimmar 69.4 12.2 | Ogunaro Wolfrunner
 turnin Wolf Swapping - Arctic Wolf | Orgrimmar 69.4 12.2 | Ogunaro Wolfrunner
 accept Wolf Swapping - Red Wolf | Orgrimmar 69.4 12.2 | Ogunaro Wolfrunner
 turnin Wolf Swapping - Red Wolf | Orgrimmar 69.4 12.2 | Ogunaro Wolfrunner
-accept Bodley's Unfortunate Fate | Orgrimmar 35.0 38.3 | Mokvar
-turnin Bodley's Unfortunate Fate | Orgrimmar 35.0 38.3 ?
-accept Just Compensation | Orgrimmar 35.0 38.3 | Mokvar
 turnin Just Compensation | Orgrimmar 35.0 38.3 | Mokvar
 accept In Search of Anthion | Orgrimmar 35.0 38.3 | Mokvar
 do A Donation of Silk | Duskwood 25.1 38.2
 do A Donation of Wool | Duskwood 25.1 38.2
+turnin A Donation of Mageweave | Orgrimmar 63.6 51.2 | Rashona Straglash
 turnin A Donation of Silk | Orgrimmar 63.6 51.2 | Rashona Straglash
 turnin A Donation of Wool | Orgrimmar 63.6 51.2 | Rashona Straglash
 accept A Donation of Runecloth | Orgrimmar 63.6 51.2 | Rashona Straglash
@@ -12389,7 +12226,6 @@ turnin Just Compensation | Orgrimmar 35.0 38.3 | Mokvar
 accept Just Compensation | Orgrimmar 35.0 38.3 | Mokvar
 turnin Just Compensation | Orgrimmar 35.0 38.3 | Mokvar
 accept Just Compensation | Orgrimmar 35.0 38.3 | Mokvar
-turnin Just Compensation | Orgrimmar 35.0 38.3 | Mokvar
 accept Saving the Best for Last | Orgrimmar 35.0 38.3 | Mokvar
 turnin Saving the Best for Last | Orgrimmar 35.0 38.3 | Mokvar
 accept Saving the Best for Last | Orgrimmar 35.0 38.3 | Mokvar
@@ -12405,11 +12241,9 @@ turnin Saving the Best for Last | Orgrimmar 35.0 38.3 | Mokvar
 accept Saving the Best for Last | Orgrimmar 35.0 38.3 | Mokvar
 turnin Saving the Best for Last | Orgrimmar 35.0 38.3 | Mokvar
 accept Saving the Best for Last | Orgrimmar 35.0 38.3 | Mokvar
-turnin Saving the Best for Last | Orgrimmar 35.0 38.3 | Mokvar
 accept For All To See | Orgrimmar 31.7 37.8 | Thrall
 turnin For All To See | Orgrimmar 51.7 75.5 | Overlord Runthak
 accept The Journey Has Just Begun | Orgrimmar 51.7 75.5 | Overlord Runthak
-turnin The Journey Has Just Begun | Orgrimmar 51.7 75.5 | Overlord Runthak
 accept A Donation of Mageweave | Orgrimmar 37.7 87.9 | Vehena
 do Metzen the Reindeer | Badlands 41.1 15.3
 do The Horde Needs Firebloom! | Badlands 45.4 81.4
@@ -12419,6 +12253,8 @@ turnin The Horde Needs Firebloom! | Orgrimmar 33.4 69.3 | Batrider Pele'keiki
 accept The Horde Needs More Firebloom! | Orgrimmar 33.4 69.3 | Batrider Pele'keiki
 do Treats for Great-father Winter | Westfall 46.6 19.6
 do The Horde Needs Peacebloom! | Westfall 49.0 33.8
+turnin Great-father Winter is Here! | Orgrimmar 52.5 69.2 | Great-father Winter
+turnin A Smokywood Pastures Thank You! | Orgrimmar 52.5 69.2 | Great-father Winter
 turnin Treats for Great-father Winter | Orgrimmar 52.5 69.2 | Great-father Winter
 turnin The Horde Needs Peacebloom! | Orgrimmar 33.2 70.4 | Herbalist Proudfeather
 accept The Horde Needs Peacebloom! | Orgrimmar 33.2 70.4 | Herbalist Proudfeather
@@ -12447,17 +12283,18 @@ do A Donation of Runecloth | Elwynn Forest 32.1 50.0
 turnin A Donation of Runecloth | Orgrimmar 63.6 51.2 | Rashona Straglash
 accept Additional Runecloth | Orgrimmar 63.6 51.2 | Rashona Straglash
 do A Donation of Mageweave | Hillsbrad Foothills 45.2 28.3
-turnin A Donation of Mageweave | Orgrimmar 37.7 87.9 | Vehena
 accept A Donation of Silk | Orgrimmar 37.7 87.9 | Vehena
 do The Hero of the Day | Badlands 45.4 81.4
 do The Horde Needs More Firebloom! | Badlands 45.4 81.4
-turnin The Horde Needs More Firebloom! | Orgrimmar 33.4 69.3 | Batrider Pele'keiki
 accept A Donation of Wool | Orgrimmar 37.7 87.9 | Vehena
 do The Horde Needs Peacebloom! | Westfall 49.0 33.8
-turnin The Horde Needs Peacebloom! | Orgrimmar 33.2 70.4 | Herbalist Proudfeather
+turnin Hidden Enemies | Orgrimmar 31.7 37.8 | Thrall
+turnin The Royal Rescue | Orgrimmar 31.7 37.8 ?
 accept The Lord of Blackrock | Orgrimmar 31.7 37.8 | Thrall
+turnin The Journey Has Just Begun | Orgrimmar 51.7 75.5 | Overlord Runthak
 turnin The Lord of Blackrock | Orgrimmar 51.0 75.7 | High Overlord Saurfang
 do The Horde Needs More Heavy Leather! | The Barrens 39.2 11.8
+turnin The Horde Needs More Rugged Leather! | Orgrimmar 35.2 72.5 | Doctor Serratus
 turnin The Horde Needs More Heavy Leather! | Orgrimmar 35.6 73.3 | Skinner Jamani
 do The Horde Needs More Thick Leather! | Dustwallow Marsh 43.0 82.1
 turnin The Horde Needs More Thick Leather! | Orgrimmar 34.1 72.8 | Sergeant Umala
@@ -12467,8 +12304,10 @@ do An Earnest Proposition | Silithus 36.7 51.1
 do Additional Runecloth | Elwynn Forest 32.1 50.0
 do A Donation of Silk | Duskwood 25.1 38.2
 do A Donation of Wool | Duskwood 25.1 38.2
+turnin The Horde Needs Peacebloom! | Orgrimmar 33.2 70.4 | Herbalist Proudfeather
+turnin The Horde Needs More Firebloom! | Orgrimmar 33.4 69.3 | Batrider Pele'keiki
 turnin The Horde Needs More Purple Lotus! | Orgrimmar 32.9 68.5 | Apothecary Jezel
-turnin The Horde Needs More Spotted Yellowtail! | Orgrimmar 29.1 68.9 | Fisherman Lin'do
+turnin A Donation of Mageweave | Orgrimmar 37.7 87.9 | Vehena
 turnin A Donation of Silk | Orgrimmar 37.7 87.9 | Vehena
 turnin A Donation of Wool | Orgrimmar 37.7 87.9 | Vehena
 accept A Donation of Runecloth | Orgrimmar 37.7 87.9 | Vehena
@@ -12484,6 +12323,9 @@ accept An Earnest Proposition | Orgrimmar 35.0 38.3 | Mokvar
 do Additional Runecloth | Elwynn Forest 32.1 50.0
 do An Earnest Proposition | Silithus 36.7 51.1
 turnin Additional Runecloth | Orgrimmar 37.7 87.9 | Vehena
+turnin Bodley's Unfortunate Fate | Orgrimmar 35.0 38.3 ?
+turnin Just Compensation | Orgrimmar 35.0 38.3 | Mokvar
+turnin Saving the Best for Last | Orgrimmar 35.0 38.3 | Mokvar
 turnin An Earnest Proposition | Orgrimmar 35.0 38.3 | Mokvar
 accept An Earnest Proposition | Orgrimmar 35.0 38.3 | Mokvar
 do An Earnest Proposition | Silithus 36.7 51.1
@@ -12503,10 +12345,19 @@ turnin One Commendation Signet | Orgrimmar 42.5 38.7 | Officer Redblade
 turnin Ten Commendation Signets | Orgrimmar 42.5 38.7 | Officer Redblade
 accept Ten Commendation Signets | Orgrimmar 46.3 35.1 | Officer Vu'Shalay
 turnin Ten Commendation Signets | Orgrimmar 46.3 35.1 | Officer Vu'Shalay
+turnin The Horde Needs More Copper Bars! | Orgrimmar 31.6 66.7 | Miner Cromwell
+turnin The Horde Needs More Tin Bars! | Orgrimmar 31.2 65.0 | Grunt Maug
+turnin The Horde Needs More Mithril Bars! | Orgrimmar 31.3 66.1 | Senior Sergeant T'kelah
 accept One Commendation Signet | Orgrimmar 30.4 65.6 | Undercity Commendation Officer
 accept Ten Commendation Signets | Orgrimmar 30.4 65.6 | Undercity Commendation Officer
 turnin Ten Commendation Signets | Orgrimmar 46.3 35.1 | Officer Vu'Shalay
+turnin The Horde Needs More Lean Wolf Steaks! | Orgrimmar 28.8 67.4 | Bloodguard Rawtar
+turnin The Horde Needs More Baked Salmon! | Orgrimmar 28.8 68.4 | Chief Sharpclaw
+turnin The Horde Needs More Spotted Yellowtail! | Orgrimmar 29.1 68.9 | Fisherman Lin'do
 accept Ten Commendation Signets | Orgrimmar 30.0 70.1 | Darkspear Commendation Officer
+turnin The Horde Needs More Runecloth Bandages! | Orgrimmar 31.6 75.8 | Stoneguard Clayhoof
+turnin The Horde Needs More Mageweave Bandages! | Orgrimmar 31.2 75.1 | Lady Callow
+turnin The Horde Needs More Wool Bandages! | Orgrimmar 31.0 74.2 | Healer Longrunner
 accept One Commendation Signet | Orgrimmar 30.8 73.7 | Orgrimmar Commendation Officer
 accept Ten Commendation Signets | Orgrimmar 30.8 73.7 | Orgrimmar Commendation Officer
 turnin One Commendation Signet | Orgrimmar 42.5 38.7 | Officer Redblade
@@ -12586,16 +12437,12 @@ accept Return to Brock | Ironforge 55.5 47.7 | Gryth Thurden
 accept A Carefully Wrapped Present | Ironforge 33.9 65.7 | Carefully Wrapped Present
 accept A Gently Shaken Gift | Ironforge 33.5 65.6 | Gently Shaken Gift
 accept A Festive Gift | Ironforge 34.0 65.9 | Festive Gift
-turnin A Carefully Wrapped Present | Ironforge 33.9 65.7 | Carefully Wrapped Present
 turnin A Gently Shaken Gift | Ironforge 33.5 65.6 | Gently Shaken Gift
-turnin A Festive Gift | Ironforge 34.0 65.9 | Festive Gift
 accept A Gently Shaken Gift | Ironforge 33.5 65.6 | Gently Shaken Gift
-turnin A Gently Shaken Gift | Ironforge 33.5 65.6 | Gently Shaken Gift
 accept The Hunter's Path | Ironforge 69.9 82.9 | Regnus Thundergranite
 accept Vejrek | Ironforge 70.8 90.3 | Muren Stormpike
 do Mage-tastic Gizmonitor | Dun Morogh 27.7 36.4
 do Vejrek | Dun Morogh 27.8 58.0
-turnin Mage-tastic Gizmonitor | Ironforge 27.2 8.3 | Bink
 turnin Vejrek | Ironforge 70.8 90.3 | Muren Stormpike
 accept Tormus Deepforge | Ironforge 70.8 90.3 | Muren Stormpike
 turnin Tormus Deepforge | Ironforge 48.6 42.5 | Tormus Deepforge
@@ -12603,12 +12450,10 @@ accept Ironband's Compound | Ironforge 48.6 42.5 | Tormus Deepforge
 do Ironband's Compound | Dun Morogh 78.0 62.2
 turnin Ironband's Compound | Ironforge 48.6 42.5 | Tormus Deepforge
 accept Grey Iron Weapons | Ironforge 48.6 42.5 | Tormus Deepforge
-turnin Grey Iron Weapons | Ironforge 48.6 42.5 | Tormus Deepforge
 accept Find Bingles | Ironforge 69.2 50.6 | Gnoarn
 accept The Symbol of Life | Ironforge 27.6 12.2 | Tiza Battleforge
 accept The Tome of Divinity | Ironforge 27.6 12.2 | Tiza Battleforge
 accept Tome of Divinity | Ironforge 23.1 6.1 | Brandur Ironhammer
-turnin The Symbol of Life | Ironforge 27.6 12.2 | Tiza Battleforge
 turnin The Tome of Divinity | Ironforge 27.6 12.2 | Tiza Battleforge
 accept The Tome of Divinity | Ironforge 27.6 12.2 | Tiza Battleforge
 turnin The Tome of Divinity | Ironforge 23.3 61.9 | John Turner
@@ -12616,11 +12461,13 @@ accept The Tome of Divinity | Ironforge 23.3 61.9 | John Turner
 do The Tome of Divinity | Duskwood 25.1 38.2
 turnin The Tome of Divinity | Ironforge 23.3 61.9 | John Turner
 accept The Tome of Divinity | Ironforge 23.3 61.9 | John Turner
+turnin The Symbol of Life | Ironforge 27.6 12.2 | Tiza Battleforge
 turnin The Tome of Divinity | Ironforge 27.6 12.2 | Tiza Battleforge
 accept The Tome of Divinity | Ironforge 27.6 12.2 | Tiza Battleforge
 turnin The Tome of Divinity | Ironforge 23.5 8.3 | Muiredon Battleforge
 accept The Tome of Divinity | Ironforge 23.5 8.3 | Muiredon Battleforge
 do The Tome of Divinity | Dun Morogh 78.3 58.1
+turnin Mage-tastic Gizmonitor | Ironforge 27.2 8.3 | Bink
 accept Report to Jennea | Ironforge 27.2 8.6 | Dink
 accept The Tome of Divinity | Ironforge 23.5 8.3 | Muiredon Battleforge
 accept Tome of Divinity | Ironforge 23.1 6.1 | Brandur Ironhammer
@@ -12628,7 +12475,6 @@ turnin The Tome of Divinity | Ironforge 27.6 12.2 | Tiza Battleforge
 turnin Tome of Divinity | Ironforge 27.6 12.2 | Tiza Battleforge
 accept Speak with Shoni | Ironforge 69.2 50.6 | Gnoarn
 accept Five Signets for War Supplies | Ironforge 61.0 73.8 | Field Marshal Snowfall
-turnin Five Signets for War Supplies | Ironforge 61.0 73.8 | Field Marshal Snowfall
 accept The Hunter's Path | Ironforge 69.9 82.9 | Regnus Thundergranite
 accept Kingly Shakedown | Ironforge 52.0 14.8 | Hulfdan Blackbeard
 accept Ineptitude + Chemicals = Fun | Ironforge 72.1 51.9 | Lomac Gearstrip
@@ -12637,31 +12483,22 @@ turnin Ineptitude + Chemicals = Fun | Ironforge 72.1 51.9 | Lomac Gearstrip
 accept Ineptitude + Chemicals = Fun | Ironforge 72.1 51.9 | Lomac Gearstrip
 accept Knowledge in the Deeps | Ironforge 50.8 5.6 | Gerrig Bonegrip
 do Knowledge in the Deeps | Thousand Needles 33.8 40.0
-turnin Knowledge in the Deeps | Ironforge 50.8 5.6 | Gerrig Bonegrip
 accept Gakin's Summons | Ironforge 47.6 9.3 | Lago Blackwrench
 accept A Lack of Fear | Ironforge 25.2 10.8 | Toldren Deepiron
-turnin A Lack of Fear | Ironforge 24.7 8.2 | High Priest Rohan
 accept Arcane Feedback | Ironforge 24.7 8.2 | High Priest Rohan
 accept Elune's Grace | Ironforge 24.7 8.2 | High Priest Rohan
 accept The Tome of Valor | Ironforge 23.1 6.1 | Brandur Ironhammer
-turnin The Tome of Valor | Ironforge 23.1 6.1 | Brandur Ironhammer
 accept A Gaily Wrapped Present | Ironforge 33.8 66.4 | Gaily Wrapped Present
-turnin A Gaily Wrapped Present | Ironforge 33.8 66.4 | Gaily Wrapped Present
 accept Save Techbot's Brain! | Ironforge 69.6 50.3 | Tinkmaster Overspark
 accept The Day After | Ironforge 69.2 50.6 | Gnoarn
 do Save Techbot's Brain! | Dun Morogh 19.8 31.9
-turnin Save Techbot's Brain! | Ironforge 69.6 50.3 | Tinkmaster Overspark
 accept Iron Coral | Ironforge 67.9 46.1 | Klockmort Spannerspan
 accept Essential Artificials | Ironforge 67.9 46.1 | Klockmort Spannerspan
-turnin Essential Artificials | Ironforge 67.9 46.1 | Klockmort Spannerspan
 accept Ten Signets for War Supplies | Ironforge 61.0 73.8 | Field Marshal Snowfall
-turnin Ten Signets for War Supplies | Ironforge 61.0 73.8 ?
 do Iron Coral | Wetlands 10.8 65.9
 turnin Iron Coral | Ironforge 67.9 46.1 | Klockmort Spannerspan
 accept Klockmort's Creation | Ironforge 67.9 46.1 | Klockmort Spannerspan
-turnin Klockmort's Creation | Ironforge 67.9 46.1 | Klockmort Spannerspan
 accept Data Rescue | Ironforge 69.8 48.1 | Master Mechanic Castpipe
-turnin Data Rescue | Ironforge 69.8 48.1 | Master Mechanic Castpipe
 accept Sara Balloo's Plea | Ironforge 63.5 67.3 | Sara Balloo
 turnin Sara Balloo's Plea | Ironforge 39.1 56.2 | King Magni Bronzebeard
 accept A King's Tribute | Ironforge 39.1 56.2 | King Magni Bronzebeard
@@ -12670,56 +12507,54 @@ accept A King's Tribute | Ironforge 39.0 88.0 | Grand Mason Marblesten
 do A King's Tribute | Hillsbrad Foothills 45.2 28.3
 turnin A King's Tribute | Ironforge 39.0 88.0 | Grand Mason Marblesten
 accept A King's Tribute | Ironforge 39.0 88.0 | Grand Mason Marblesten
-turnin A King's Tribute | Ironforge 39.1 56.2 | King Magni Bronzebeard
 accept The Brassbolts Brothers | Ironforge 72.7 94.0 | Pilot Longbeard
 accept Reclaimers' Business in Desolace | Ironforge 70.0 21.3 | Roetten Stonehammer
 accept Further Mysteries | Ironforge 74.6 11.7 | Prospector Stormpike
+accept Ironband Wants You! | Ironforge 74.6 11.7 | Prospector Stormpike
+accept Mythology of the Titans | Ironforge 75.0 12.5 | Librarian Mae Paledust
 accept Tome of the Cabal | Ironforge 74.2 9.4 | Krom Stoutarm
 do Tome of the Cabal | Hillsbrad Foothills 27.8 72.8
 turnin Tome of the Cabal | Ironforge 74.2 9.4 | Krom Stoutarm
 accept Tome of the Cabal | Ironforge 74.2 9.4 | Krom Stoutarm
 accept Gnome Improvement | Ironforge 36.4 3.6 | Talvash del Kissel
+turnin Data Rescue | Ironforge 69.8 48.1 | Master Mechanic Castpipe
 accept The Grand Betrayal | Ironforge 68.8 49.0 | High Tinker Mekkatorque
 turnin The Grand Betrayal | Ironforge 68.8 49.0 | High Tinker Mekkatorque
 do Tome of the Cabal | Wetlands 49.6 46.4
 do Gnome Improvement | Duskwood 25.1 38.2
-turnin Gnome Improvement | Ironforge 36.4 3.6 | Talvash del Kissel
-accept Ironband Wants You! | Ironforge 74.6 11.7 | Prospector Stormpike
-accept Mythology of the Titans | Ironforge 75.0 12.5 | Librarian Mae Paledust
-turnin Mythology of the Titans | Ironforge 75.0 12.5 | Librarian Mae Paledust
 accept Fifteen Signets for War Supplies | Ironforge 61.0 73.8 | Field Marshal Snowfall
-turnin Fifteen Signets for War Supplies | Ironforge 61.0 73.8 ?
 accept Knowledge of the Orb of Orahil | Ironforge 50.4 5.7 | Briarthorn
 accept Theldurin the Lost | Ironforge 50.8 5.6 | Gerrig Bonegrip
+accept The Star, the Hand and the Heart | Ironforge 50.8 5.6 | Gerrig Bonegrip
+turnin Mythology of the Titans | Ironforge 75.0 12.5 | Librarian Mae Paledust
 accept The Lost Dwarves | Ironforge 74.6 11.7 | Prospector Stormpike
 accept Passing Word of a Threat | Ironforge 77.5 11.8 | Historian Karnik
 turnin Passing Word of a Threat | Ironforge 77.3 9.7 | Advisor Belgrum
 accept Passing Word of a Threat | Ironforge 77.3 9.7 | Advisor Belgrum
-turnin Passing Word of a Threat | Ironforge 77.5 11.8 | Historian Karnik
 turnin The Lost Dwarves | Ironforge 74.6 11.7 ?
 accept Lore for a Price | Ironforge 36.4 3.6 | Talvash del Kissel
 accept Replacement Phial | Ironforge 36.4 3.6 | Talvash del Kissel
 turnin Lore for a Price | Ironforge 36.4 3.6 | Talvash del Kissel
 accept Back to Uldaman | Ironforge 36.4 3.6 | Talvash del Kissel
-turnin Back to Uldaman | Ironforge 36.4 3.6 ?
 do Replacement Phial | Stranglethorn Vale 22.3 13.1
-turnin Replacement Phial | Ironforge 36.4 3.6 | Talvash del Kissel
 accept Restoring the Necklace | Ironforge 36.4 3.6 | Talvash del Kissel
-turnin Restoring the Necklace | Ironforge 36.4 3.6 | Talvash del Kissel
 accept Reclaimed Treasures | Ironforge 74.2 9.4 | Krom Stoutarm
 do Reclaimed Treasures | Badlands 35.6 23.5
 turnin Reclaimed Treasures | Ironforge 74.2 9.4 | Krom Stoutarm
+turnin Passing Word of a Threat | Ironforge 77.5 11.8 | Historian Karnik
 accept An Ambassador of Evil | Ironforge 77.5 11.8 | Historian Karnik
-accept The Star, the Hand and the Heart | Ironforge 50.8 5.6 | Gerrig Bonegrip
 do An Ambassador of Evil | Badlands 42.1 28.9
 do The Star, the Hand and the Heart | Alterac Mountains 35.6 54.4
 turnin An Ambassador of Evil | Ironforge 77.3 9.7 | Advisor Belgrum
 accept The Lost Tablets of Will | Ironforge 77.3 9.7 | Advisor Belgrum
 turnin The Lost Tablets of Will | Ironforge 77.3 9.7 | Advisor Belgrum
+turnin Knowledge in the Deeps | Ironforge 50.8 5.6 | Gerrig Bonegrip
 turnin The Star, the Hand and the Heart | Ironforge 50.8 5.6 | Gerrig Bonegrip
 accept Forbidden Knowledge | Ironforge 50.8 5.6 | Gerrig Bonegrip
 accept Summon Felsteed | Ironforge 50.4 5.7 | Briarthorn
+turnin The Tome of Valor | Ironforge 23.1 6.1 | Brandur Ironhammer
 accept The Tome of Nobility | Ironforge 23.1 6.1 | Brandur Ironhammer
+turnin Grey Iron Weapons | Ironforge 48.6 42.5 | Tormus Deepforge
 accept The Art of the Armorsmith | Ironforge 50.0 42.8 | Grumnus Steelshaper
 accept The Way of the Weaponsmith | Ironforge 50.3 43.6 | Ironus Coldsteel
 turnin The Art of the Armorsmith | Ironforge 50.0 42.8 | Grumnus Steelshaper
@@ -12727,11 +12562,18 @@ turnin The Way of the Weaponsmith | Ironforge 50.3 43.6 | Ironus Coldsteel
 accept I Know A Guy... | Ironforge 60.1 36.4 | Daryl Riknussun
 accept Alliance Trauma | Ironforge 55.1 58.3 | Nissa Firestone
 accept A Ticking Present | Ironforge 33.9 66.7 | Ticking Present
-turnin A Ticking Present | Ironforge 33.9 66.7 | Ticking Present
+accept Dearest Colara, | Ironforge 32.6 66.2 | Tormek Stoneriver
+accept A Smokywood Pastures Thank You! | Ironforge 33.7 67.2 | Wulmort Jinglepocket
+accept Metzen the Reindeer | Ironforge 33.7 67.2 | Wulmort Jinglepocket
+accept Stolen Winter Veil Treats | Ironforge 33.7 67.2 | Wulmort Jinglepocket
+accept Treats for Greatfather Winter | Ironforge 33.2 65.4 | Greatfather Winter
 accept I Got Nothin' Left! | Ironforge 48.1 6.9 | Grimnur Stonebrand
+turnin Klockmort's Creation | Ironforge 67.9 46.1 | Klockmort Spannerspan
+turnin Essential Artificials | Ironforge 67.9 46.1 | Klockmort Spannerspan
 accept The Brassbolts Brothers | Ironforge 67.9 46.1 | Klockmort Spannerspan
 accept Gnome Engineering | Ironforge 68.5 43.5 | Springspindle Fizzlegear
 accept Goblin Engineering | Ironforge 68.5 43.5 | Springspindle Fizzlegear
+turnin Save Techbot's Brain! | Ironforge 69.6 50.3 | Tinkmaster Overspark
 turnin Gnome Engineering | Ironforge 69.6 50.3 | Tinkmaster Overspark
 accept The Pledge of Secrecy | Ironforge 69.6 50.3 | Tinkmaster Overspark
 turnin The Pledge of Secrecy | Ironforge 69.6 50.3 | Tinkmaster Overspark
@@ -12741,9 +12583,9 @@ accept Membership Card Renewal | Ironforge 69.6 50.3 | Tinkmaster Overspark
 turnin Membership Card Renewal | Ironforge 69.6 50.3 | Tinkmaster Overspark
 accept The Platinum Discs | Ironforge 69.9 18.6 | High Explorer Magellas
 accept At Last! | Ironforge 71.5 15.7 | Curator Thorius
+accept Dwarven Justice | Ironforge 71.5 15.7 | Curator Thorius
 turnin The Platinum Discs | Ironforge 33.9 59.2 | Dinita Stonemantle
 accept Twenty Signets for War Supplies | Ironforge 61.0 73.8 | Field Marshal Snowfall
-turnin Twenty Signets for War Supplies | Ironforge 61.0 73.8 ?
 accept Portents of Uldum | Ironforge 69.9 18.6 | High Explorer Magellas
 turnin Portents of Uldum | Ironforge 77.5 11.8 | Historian Karnik
 accept A Future Task | Ironforge 77.5 11.8 | Historian Karnik
@@ -12770,24 +12612,15 @@ turnin The Smoldering Ruins of Thaurissan | Ironforge 38.4 55.3 | Royal Historia
 accept The Smoldering Ruins of Thaurissan | Ironforge 38.4 55.3 | Royal Historian Archesonus
 accept A Call to Arms: The Plaguelands! | Ironforge 55.9 81.4 | Courier Hammerfall
 do The Smoldering Ruins of Thaurissan | Burning Steppes 60.3 35.1
-turnin The Smoldering Ruins of Thaurissan | Ironforge 38.4 55.3 | Royal Historian Archesonus
-accept Dwarven Justice | Ironforge 71.5 15.7 | Curator Thorius
 accept Taking Back Silithus | Ironforge 58.5 47.3 | Cenarion Emissary Jademoon
 accept The New Frontier | Ironforge 55.9 81.4 | Courier Hammerfall
+turnin The Smoldering Ruins of Thaurissan | Ironforge 38.4 55.3 | Royal Historian Archesonus
 accept Kharan Mighthammer | Ironforge 39.1 56.2 | King Magni Bronzebeard
 accept The Fate of the Kingdom | Ironforge 39.1 56.2 | King Magni Bronzebeard
-turnin Kharan Mighthammer | Ironforge 39.1 56.2 ?
-turnin The Fate of the Kingdom | Ironforge 39.1 56.2 ?
 accept The Reason for the Season | Ironforge 30.3 59.4 | Goli Krumn
 accept The Sovereign Imperative | Ironforge 32.2 63.3 | Lieutenant Rotimer
-accept Dearest Colara, | Ironforge 32.6 66.2 | Tormek Stoneriver
-accept Treats for Greatfather Winter | Ironforge 33.2 65.4 | Greatfather Winter
-accept A Smokywood Pastures Thank You! | Ironforge 33.7 67.2 | Wulmort Jinglepocket
-accept Metzen the Reindeer | Ironforge 33.7 67.2 | Wulmort Jinglepocket
-accept Stolen Winter Veil Treats | Ironforge 33.7 67.2 | Wulmort Jinglepocket
 accept The Alliance Needs Your Help! | Ironforge 27.5 73.3 | Master Sergeant Fizzlebolt
 accept The Darkmoon Faire | Ironforge 31.6 78.4 | Melnan Darkstone
-turnin A Smokywood Pastures Thank You! | Ironforge 33.2 65.4 | Greatfather Winter
 accept Arrows Are For Sissies | Ironforge 19.6 51.8 | Artilleryman Sheldonore
 accept Chicken Clucking for a Mint | Ironforge 18.2 51.4 | Innkeeper Firebrew
 turnin Arrows Are For Sissies | Ironforge 19.6 51.8 | Artilleryman Sheldonore
@@ -12797,6 +12630,10 @@ accept A Donation of Silk | Ironforge 43.2 31.6 | Mistina Steelshield
 accept A Donation of Wool | Ironforge 43.2 31.6 | Mistina Steelshield
 accept Bronzebeard the Elder | Ironforge 29.2 17.0 | Elder Bronzebeard
 turnin Bronzebeard the Elder | Ironforge 29.2 17.0 | Elder Bronzebeard
+turnin Restoring the Necklace | Ironforge 36.4 3.6 | Talvash del Kissel
+turnin Replacement Phial | Ironforge 36.4 3.6 | Talvash del Kissel
+turnin Back to Uldaman | Ironforge 36.4 3.6 ?
+turnin Gnome Improvement | Ironforge 36.4 3.6 | Talvash del Kissel
 accept Incoming Gumdrop | Ironforge 36.4 3.6 | Talvash del Kissel
 turnin Incoming Gumdrop | Ironforge 36.4 3.6 | Talvash del Kissel
 turnin The Reason for the Season | Ironforge 77.5 11.8 | Historian Karnik
@@ -12808,6 +12645,10 @@ turnin The Alliance Needs Thorium Bars! | Ironforge 63.9 68.4 | Dame Twinbraid
 accept One Commendation Signet | Ironforge 63.3 69.3 | Stormwind Commendation Officer
 accept Ten Commendation Signets | Ironforge 63.3 69.3 | Stormwind Commendation Officer
 accept The Alliance Needs More Thorium Bars! | Ironforge 63.9 68.4 | Dame Twinbraid
+turnin Twenty Signets for War Supplies | Ironforge 61.0 73.8 ?
+turnin Ten Signets for War Supplies | Ironforge 61.0 73.8 ?
+turnin Five Signets for War Supplies | Ironforge 61.0 73.8 | Field Marshal Snowfall
+turnin Fifteen Signets for War Supplies | Ironforge 61.0 73.8 ?
 turnin The Alliance Needs Your Help! | Ironforge 61.0 73.8 | Field Marshal Snowfall
 accept Thirty Signets for War Supplies | Ironforge 61.0 73.8 | Field Marshal Snowfall
 accept The Alliance Needs Medium Leather! | Ironforge 58.5 75.2 | Private Porter
@@ -12815,7 +12656,6 @@ accept The Alliance Needs Thick Leather! | Ironforge 59.0 75.9 | Marta Finespind
 accept The Alliance Needs Light Leather! | Ironforge 57.6 76.4 | Bonnie Stoneflayer
 turnin The Alliance Needs Light Leather! | Ironforge 57.6 76.4 | Bonnie Stoneflayer
 accept The Alliance Needs Light Leather! | Ironforge 57.6 76.4 | Bonnie Stoneflayer
-turnin The Alliance Needs Light Leather! | Ironforge 57.6 76.4 | Bonnie Stoneflayer
 accept The Alliance Needs Linen Bandages! | Ironforge 55.4 76.3 | Sentinel Silversky
 accept The Alliance Needs Silk Bandages! | Ironforge 55.1 77.7 | Nurse Stonefield
 turnin The Alliance Needs Linen Bandages! | Ironforge 55.4 76.3 | Sentinel Silversky
@@ -12846,8 +12686,6 @@ turnin The Alliance Needs Rainbow Fin Albacore! | Ironforge 71.0 69.9 | Slicky G
 turnin The Alliance Needs Roast Raptor! | Ironforge 71.4 70.4 | Sarah Sadwhistle
 accept The Alliance Needs More Rainbow Fin Albacore! | Ironforge 71.0 69.9 | Slicky Gastronome
 accept The Alliance Needs More Roast Raptor! | Ironforge 71.4 70.4 | Sarah Sadwhistle
-turnin The Alliance Needs More Rainbow Fin Albacore! | Ironforge 71.0 69.9 | Slicky Gastronome
-turnin The Alliance Needs More Roast Raptor! | Ironforge 71.4 70.4 | Sarah Sadwhistle
 turnin One Commendation Signet | Ironforge 69.7 46.0 | Officer Porterhouse
 turnin Ten Commendation Signets | Ironforge 69.7 46.0 | Officer Porterhouse
 accept One Commendation Signet | Ironforge 69.7 46.0 | Officer Porterhouse
@@ -12858,10 +12696,12 @@ accept One Commendation Signet | Ironforge 61.2 69.4 | Darnassus Commendation Of
 accept Ten Commendation Signets | Ironforge 61.2 69.4 | Darnassus Commendation Officer
 accept An Earnest Proposition | Ironforge 43.5 52.6 | Deliana
 accept Bodley's Unfortunate Fate | Ironforge 43.5 52.6 | Deliana
-turnin Bodley's Unfortunate Fate | Ironforge 43.5 52.6 ?
 accept Just Compensation | Ironforge 43.5 52.6 | Deliana
 turnin Just Compensation | Ironforge 43.5 52.6 | Deliana
 accept In Search of Anthion | Ironforge 43.5 52.6 | Deliana
+turnin The Fate of the Kingdom | Ironforge 39.1 56.2 ?
+turnin Kharan Mighthammer | Ironforge 39.1 56.2 ?
+turnin A King's Tribute | Ironforge 39.1 56.2 | King Magni Bronzebeard
 turnin The Feast of Winter Veil | Ironforge 39.1 56.2 | King Magni Bronzebeard
 accept Just Compensation | Ironforge 43.5 52.6 | Deliana
 turnin Just Compensation | Ironforge 43.5 52.6 | Deliana
@@ -12876,7 +12716,6 @@ turnin Just Compensation | Ironforge 43.5 52.6 | Deliana
 accept Just Compensation | Ironforge 43.5 52.6 | Deliana
 turnin Just Compensation | Ironforge 43.5 52.6 | Deliana
 accept Just Compensation | Ironforge 43.5 52.6 | Deliana
-turnin Just Compensation | Ironforge 43.5 52.6 | Deliana
 accept Saving the Best for Last | Ironforge 43.5 52.6 | Deliana
 turnin Saving the Best for Last | Ironforge 43.5 52.6 | Deliana
 accept Saving the Best for Last | Ironforge 43.5 52.6 | Deliana
@@ -12892,14 +12731,20 @@ turnin Saving the Best for Last | Ironforge 43.5 52.6 | Deliana
 accept Saving the Best for Last | Ironforge 43.5 52.6 | Deliana
 turnin Saving the Best for Last | Ironforge 43.5 52.6 | Deliana
 accept Saving the Best for Last | Ironforge 43.5 52.6 | Deliana
-turnin Saving the Best for Last | Ironforge 43.5 52.6 | Deliana
+turnin A Lack of Fear | Ironforge 24.7 8.2 | High Priest Rohan
 accept To Show Due Judgment | Ironforge 24.7 8.2 | High Priest Rohan
 do Treats for Greatfather Winter | Westfall 46.6 19.6
 do The Alliance Needs Stranglekelp! | Westfall 28.4 70.3
-turnin Treats for Greatfather Winter | Ironforge 33.2 65.4 | Greatfather Winter
 turnin The Alliance Needs Stranglekelp! | Ironforge 70.9 72.6 | Private Draxlegauge
 accept The Alliance Needs More Stranglekelp! | Ironforge 70.9 72.6 | Private Draxlegauge
 do Metzen the Reindeer | Badlands 41.1 15.3
+turnin Treats for Greatfather Winter | Ironforge 33.2 65.4 | Greatfather Winter
+turnin A Gaily Wrapped Present | Ironforge 33.8 66.4 | Gaily Wrapped Present
+turnin A Carefully Wrapped Present | Ironforge 33.9 65.7 | Carefully Wrapped Present
+turnin A Festive Gift | Ironforge 34.0 65.9 | Festive Gift
+turnin A Gently Shaken Gift | Ironforge 33.5 65.6 | Gently Shaken Gift
+turnin A Smokywood Pastures Thank You! | Ironforge 33.2 65.4 | Greatfather Winter
+turnin A Ticking Present | Ironforge 33.9 66.7 | Ticking Present
 turnin Metzen the Reindeer | Ironforge 33.7 67.2 | Wulmort Jinglepocket
 accept The Hero of the Day | Ironforge 33.7 67.2 | Wulmort Jinglepocket
 do A Donation of Mageweave | Hillsbrad Foothills 45.2 28.3
@@ -12931,16 +12776,15 @@ do An Earnest Proposition | Winterspring 54.6 10.7
 turnin An Earnest Proposition | Ironforge 43.5 52.6 | Deliana
 accept A Supernatural Device | Ironforge 43.5 52.6 | Deliana
 do The Alliance Needs More Stranglekelp! | Westfall 28.4 70.3
-turnin The Alliance Needs More Stranglekelp! | Ironforge 70.9 72.6 | Private Draxlegauge
 accept An Earnest Proposition | Ironforge 43.5 52.6 | Deliana
 do The Hero of the Day | Badlands 45.4 81.4
 do A Donation of Mageweave | Hillsbrad Foothills 45.2 28.3
-turnin A Donation of Mageweave | Ironforge 74.1 48.2 | Bubulo Acerbus
 do A Donation of Runecloth | Elwynn Forest 32.1 50.0
 turnin A Donation of Runecloth | Ironforge 43.2 31.6 | Mistina Steelshield
 accept Additional Runecloth | Ironforge 43.2 31.6 | Mistina Steelshield
 do A Donation of Silk | Duskwood 25.1 38.2
 do A Donation of Wool | Duskwood 25.1 38.2
+turnin A Donation of Mageweave | Ironforge 74.1 48.2 | Bubulo Acerbus
 turnin A Donation of Silk | Ironforge 74.1 48.2 | Bubulo Acerbus
 turnin A Donation of Wool | Ironforge 74.1 48.2 | Bubulo Acerbus
 accept A Donation of Runecloth | Ironforge 74.1 48.2 | Bubulo Acerbus
@@ -12953,14 +12797,18 @@ do The Alliance Needs More Spotted Yellowtail! | The Hinterlands 28.0 58.0
 do An Earnest Proposition | Winterspring 54.6 10.7
 do Additional Runecloth | Elwynn Forest 32.1 50.0
 do A Donation of Runecloth | Elwynn Forest 32.1 50.0
+turnin The Alliance Needs Light Leather! | Ironforge 57.6 76.4 | Bonnie Stoneflayer
 turnin The Alliance Needs More Thick Leather! | Ironforge 59.0 75.9 | Marta Finespindle
+turnin The Alliance Needs More Rainbow Fin Albacore! | Ironforge 71.0 69.9 | Slicky Gastronome
+turnin The Alliance Needs More Roast Raptor! | Ironforge 71.4 70.4 | Sarah Sadwhistle
+turnin The Alliance Needs More Stranglekelp! | Ironforge 70.9 72.6 | Private Draxlegauge
 turnin The Alliance Needs More Arthas' Tears! | Ironforge 70.9 71.8 | Sergeant Major Germaine
 turnin The Alliance Needs More Purple Lotus! | Ironforge 71.9 71.3 | Master Nightsong
 turnin The Alliance Needs More Spotted Yellowtail! | Ironforge 71.5 69.1 | Huntress Swiftriver
-turnin A Donation of Runecloth | Ironforge 74.1 48.2 | Bubulo Acerbus
 turnin An Earnest Proposition | Ironforge 43.5 52.6 | Deliana
 accept An Earnest Proposition | Ironforge 43.5 52.6 | Deliana
 turnin Additional Runecloth | Ironforge 43.2 31.6 | Mistina Steelshield
+turnin A Donation of Runecloth | Ironforge 74.1 48.2 | Bubulo Acerbus
 accept Additional Runecloth | Ironforge 74.1 48.2 | Bubulo Acerbus
 do An Earnest Proposition | Winterspring 54.6 10.7
 do Additional Runecloth | Elwynn Forest 32.1 50.0
@@ -12968,6 +12816,9 @@ turnin An Earnest Proposition | Ironforge 43.5 52.6 | Deliana
 accept An Earnest Proposition | Ironforge 43.5 52.6 | Deliana
 turnin Additional Runecloth | Ironforge 74.1 48.2 | Bubulo Acerbus
 do An Earnest Proposition | Winterspring 54.6 10.7
+turnin Saving the Best for Last | Ironforge 43.5 52.6 | Deliana
+turnin Just Compensation | Ironforge 43.5 52.6 | Deliana
+turnin Bodley's Unfortunate Fate | Ironforge 43.5 52.6 ?
 turnin An Earnest Proposition | Ironforge 43.5 52.6 | Deliana
 accept An Earnest Proposition | Ironforge 43.5 52.6 | Deliana
 do An Earnest Proposition | Winterspring 54.6 10.7
@@ -13055,16 +12906,16 @@ turnin Ten Commendation Signets | Darnassus 38.2 38.6 | Officer Lunalight
 accept A Carefully Wrapped Present | Ironforge 33.9 65.7 | Carefully Wrapped Present
 accept A Gently Shaken Gift | Ironforge 33.5 65.6 | Gently Shaken Gift
 accept A Festive Gift | Ironforge 34.0 65.9 | Festive Gift
-turnin A Carefully Wrapped Present | Ironforge 33.9 65.7 | Carefully Wrapped Present
 turnin A Gently Shaken Gift | Ironforge 33.5 65.6 | Gently Shaken Gift
-turnin A Festive Gift | Ironforge 34.0 65.9 | Festive Gift
 accept A Gently Shaken Gift | Ironforge 33.5 65.6 | Gently Shaken Gift
-turnin A Gently Shaken Gift | Ironforge 33.5 65.6 | Gently Shaken Gift
 accept A Gaily Wrapped Present | Ironforge 33.8 66.4 | Gaily Wrapped Present
-turnin A Gaily Wrapped Present | Ironforge 33.8 66.4 | Gaily Wrapped Present
 accept In Search of Menara Voidrender | Ironforge 50.4 5.7 | Briarthorn
 accept Forbidden Knowledge | Ironforge 50.8 5.6 | Gerrig Bonegrip
 accept Theldurin the Lost | Ironforge 50.8 5.6 | Gerrig Bonegrip
+turnin A Gaily Wrapped Present | Ironforge 33.8 66.4 | Gaily Wrapped Present
+turnin A Gently Shaken Gift | Ironforge 33.5 65.6 | Gently Shaken Gift
+turnin A Festive Gift | Ironforge 34.0 65.9 | Festive Gift
+turnin A Carefully Wrapped Present | Ironforge 33.9 65.7 | Carefully Wrapped Present
 accept A Ticking Present | Ironforge 33.9 66.7 | Ticking Present
 turnin A Ticking Present | Ironforge 33.9 66.7 | Ticking Present
 accept Membership Card Renewal | Ironforge 69.6 50.3 | Tinkmaster Overspark
@@ -13081,9 +12932,7 @@ accept The Alliance Needs More Roast Raptor! | Ironforge 71.4 70.4 | Sarah Sadwh
 accept The Alliance Needs Purple Lotus! | Ironforge 71.9 71.3 | Master Nightsong
 accept The Alliance Needs Stranglekelp! | Ironforge 70.9 72.6 | Private Draxlegauge
 turnin The Alliance Needs Rainbow Fin Albacore! | Ironforge 71.0 69.9 | Slicky Gastronome
-turnin The Alliance Needs More Roast Raptor! | Ironforge 71.4 70.4 | Sarah Sadwhistle
 accept The Alliance Needs More Rainbow Fin Albacore! | Ironforge 71.0 69.9 | Slicky Gastronome
-turnin The Alliance Needs More Rainbow Fin Albacore! | Ironforge 71.0 69.9 | Slicky Gastronome
 accept The Alliance Needs Light Leather! | Ironforge 57.6 76.4 | Bonnie Stoneflayer
 accept The Alliance Needs Medium Leather! | Ironforge 58.5 75.2 | Private Porter
 accept The Alliance Needs Thick Leather! | Ironforge 59.0 75.9 | Marta Finespindle
@@ -13101,7 +12950,6 @@ accept The Alliance Needs More Linen Bandages! | Ironforge 55.4 76.3 | Sentinel 
 turnin The Alliance Needs More Linen Bandages! | Ironforge 55.4 76.3 | Sentinel Silversky
 turnin The Alliance Needs Light Leather! | Ironforge 57.6 76.4 | Bonnie Stoneflayer
 accept The Alliance Needs Light Leather! | Ironforge 57.6 76.4 | Bonnie Stoneflayer
-turnin The Alliance Needs Light Leather! | Ironforge 57.6 76.4 | Bonnie Stoneflayer
 turnin The Alliance Needs Copper Bars! | Ironforge 64.4 67.3 | Sergeant Stonebrow
 turnin The Alliance Needs Thorium Bars! | Ironforge 63.9 68.4 | Dame Twinbraid
 accept The Alliance Needs More Copper Bars! | Ironforge 64.4 67.3 | Sergeant Stonebrow
@@ -13139,11 +12987,14 @@ do The Alliance Needs More Purple Lotus! | Stranglethorn Vale 29.8 19.1
 do The Alliance Needs More Stranglekelp! | Westfall 28.4 70.3
 do The Alliance Needs More Medium Leather! | The Barrens 39.2 11.8
 do The Alliance Needs More Thick Leather! | Dustwallow Marsh 43.0 82.1
+turnin The Alliance Needs More Roast Raptor! | Ironforge 71.4 70.4 | Sarah Sadwhistle
+turnin The Alliance Needs More Rainbow Fin Albacore! | Ironforge 71.0 69.9 | Slicky Gastronome
 turnin The Alliance Needs More Spotted Yellowtail! | Ironforge 71.5 69.1 | Huntress Swiftriver
 turnin The Alliance Needs More Arthas' Tears! | Ironforge 70.9 71.8 | Sergeant Major Germaine
 turnin The Alliance Needs More Purple Lotus! | Ironforge 71.9 71.3 | Master Nightsong
 turnin The Alliance Needs More Stranglekelp! | Ironforge 70.9 72.6 | Private Draxlegauge
 turnin The Alliance Needs More Medium Leather! | Ironforge 58.5 75.2 | Private Porter
+turnin The Alliance Needs Light Leather! | Ironforge 57.6 76.4 | Bonnie Stoneflayer
 turnin The Alliance Needs More Thick Leather! | Ironforge 59.0 75.9 | Marta Finespindle
 # Turned in outside Ironforge: on your way out of the zone.
 turnin In Search of Menara Voidrender | The Barrens 62.5 35.4 | Menara Voidrender
@@ -13173,30 +13024,25 @@ accept Sergra Darkthorn | Thunder Bluff 61.5 80.9 | Melor Stonehoof
 accept The Hunter's Path | Thunder Bluff 58.5 88.3 | Kary Thunderhorn
 turnin Tal the Wind Rider Master | Thunder Bluff 47.0 49.8 | Tal
 accept Return to Jahan | Thunder Bluff 47.0 49.8 | Tal
-turnin Heeding the Call | Thunder Bluff 76.5 27.2 | Turak Runetotem
 accept Body and Heart | Thunder Bluff 76.5 27.2 | Turak Runetotem
 accept Moonglade | Thunder Bluff 76.5 27.2 | Turak Runetotem
 accept The Barrens Oases | Thunder Bluff 78.6 28.6 | Arch Druid Hamuul Runetotem
 accept Testing an Enemy's Strength | Thunder Bluff 70.1 29.5 | Rahauro
 accept Searching for the Lost Satchel | Thunder Bluff 70.1 29.5 | Rahauro
-turnin Testing an Enemy's Strength | Thunder Bluff 70.1 29.5 | Rahauro
-turnin Searching for the Lost Satchel | Thunder Bluff 70.1 29.5 ?
-turnin Body and Heart | Thunder Bluff 76.5 27.2 | Turak Runetotem
 accept Touch of Weakness | Thunder Bluff 25.3 15.3 | Miles Welsh
 accept Call of Fire | Thunder Bluff 22.0 18.8 | Beram Skychaser
 accept Until Death Do Us Part | Thunder Bluff 28.9 26.4 | Clarice Foster
 accept Nara Wildmane | Thunder Bluff 78.6 28.6 | Arch Druid Hamuul Runetotem
-turnin Nara Wildmane | Thunder Bluff 75.6 31.6 | Nara Wildmane
 accept Forsaken Aid | Thunder Bluff 69.8 30.9 | Magatha Grimtotem
 turnin Forsaken Aid | Thunder Bluff 22.8 20.9 | Apothecary Zamah
 accept Journey to Tarren Mill | Thunder Bluff 22.8 20.9 | Apothecary Zamah
 accept Serpentbloom | Thunder Bluff 22.8 20.9 | Apothecary Zamah
 accept Lessons Anew | Thunder Bluff 76.5 27.2 | Turak Runetotem
 do Serpentbloom | The Barrens 49.1 33.5
-turnin Serpentbloom | Thunder Bluff 22.8 20.9 | Apothecary Zamah
 accept A Lesson to Learn | Thunder Bluff 76.5 27.2 | Turak Runetotem
+turnin Nara Wildmane | Thunder Bluff 75.6 31.6 | Nara Wildmane
 accept Leaders of the Fang | Thunder Bluff 75.6 31.6 | Nara Wildmane
-turnin Leaders of the Fang | Thunder Bluff 75.6 31.6 | Nara Wildmane
+turnin Serpentbloom | Thunder Bluff 22.8 20.9 | Apothecary Zamah
 accept The Flying Machine Airport | Thunder Bluff 22.8 20.9 | Apothecary Zamah
 turnin The Flying Machine Airport | Thunder Bluff 22.8 20.9 | Apothecary Zamah
 accept Call of Water | Thunder Bluff 25.2 20.5 | Xanis Flameweaver
@@ -13204,8 +13050,8 @@ accept Devouring Plague | Thunder Bluff 25.6 20.7 | Father Cobb
 accept Shadowguard | Thunder Bluff 25.3 15.3 | Miles Welsh
 accept The Ashenvale Hunt | Thunder Bluff 44.3 58.8 | Bluff Runner Windstrider
 accept The Sacred Flame | Thunder Bluff 55.0 51.4 | Zangen Stonehoof
-turnin The Sacred Flame | Thunder Bluff 55.0 51.4 | Zangen Stonehoof
 accept Arikara | Thunder Bluff 69.8 30.9 | Magatha Grimtotem
+turnin The Sacred Flame | Thunder Bluff 55.0 51.4 | Zangen Stonehoof
 accept The Sacred Flame | Thunder Bluff 55.0 51.4 | Zangen Stonehoof
 accept Chimaeric Horn | Thunder Bluff 39.0 56.0 | Orm Stonehoof
 accept Steelsnap | Thunder Bluff 61.5 80.9 | Melor Stonehoof
@@ -13214,15 +13060,14 @@ do Steelsnap | Thousand Needles 17.8 19.8
 turnin Chimaeric Horn | Thunder Bluff 39.0 56.0 | Orm Stonehoof
 accept Brutal Helm | Thunder Bluff 39.0 56.0 | Orm Stonehoof
 turnin Brutal Helm | Thunder Bluff 39.0 56.0 | Orm Stonehoof
-turnin Steelsnap | Thunder Bluff 61.5 80.9 | Melor Stonehoof
 accept A Vengeful Fate | Thunder Bluff 36.0 59.9 | Auld Stonespire
 turnin A Vengeful Fate | Thunder Bluff 36.0 59.9 | Auld Stonespire
 accept The Islander | Thunder Bluff 57.2 87.4 | Torm Ragetotem
 accept Call of Air | Thunder Bluff 25.2 20.5 | Xanis Flameweaver
+turnin Steelsnap | Thunder Bluff 61.5 80.9 | Melor Stonehoof
 accept Frostmaw | Thunder Bluff 61.5 80.9 | Melor Stonehoof
-turnin Frostmaw | Thunder Bluff 61.5 80.9 | Melor Stonehoof
 accept Compendium of the Fallen | Thunder Bluff 34.4 46.9 | Sage Truthseeker
-turnin Compendium of the Fallen | Thunder Bluff 34.4 46.9 | Sage Truthseeker
+turnin Frostmaw | Thunder Bluff 61.5 80.9 | Melor Stonehoof
 accept Deadmire | Thunder Bluff 61.5 80.9 | Melor Stonehoof
 do Deadmire | Dustwallow Marsh 48.8 56.8
 turnin Deadmire | Thunder Bluff 61.5 80.9 | Melor Stonehoof
@@ -13230,30 +13075,37 @@ accept Tabetha's Task | Thunder Bluff 25.7 14.2 | Ursyn Ghull
 accept The Platinum Discs | Thunder Bluff 34.4 46.9 | Sage Truthseeker
 turnin The Platinum Discs | Thunder Bluff 46.6 33.2 | Bena Winterhoof
 accept Portents of Uldum | Thunder Bluff 34.4 46.9 | Sage Truthseeker
+turnin Leaders of the Fang | Thunder Bluff 75.6 31.6 | Nara Wildmane
 turnin Portents of Uldum | Thunder Bluff 75.6 31.6 | Nara Wildmane
 accept A Future Task | Thunder Bluff 75.6 31.6 | Nara Wildmane
 accept Seeing What Happens | Thunder Bluff 75.6 31.6 | Nara Wildmane
+turnin Compendium of the Fallen | Thunder Bluff 34.4 46.9 | Sage Truthseeker
 turnin A Future Task | Thunder Bluff 34.4 46.9 | Sage Truthseeker
 accept Assisting Arch Druid Runetotem | Thunder Bluff 45.8 64.7 | Innkeeper Pala
-turnin Assisting Arch Druid Runetotem | Thunder Bluff 78.6 28.6 | Arch Druid Hamuul Runetotem
+accept Dancing for Marzipan | Thunder Bluff 45.8 64.7 | Innkeeper Pala
 accept Un'Goro Soil | Thunder Bluff 78.6 28.6 | Arch Druid Hamuul Runetotem
 do Un'Goro Soil | Un'Goro Crater 57.3 61.8
 turnin Un'Goro Soil | Thunder Bluff 77.5 22.0 | Ghede
 accept Morrowgrain Research | Thunder Bluff 78.6 28.6 | Arch Druid Hamuul Runetotem
+turnin Searching for the Lost Satchel | Thunder Bluff 70.1 29.5 ?
+turnin Testing an Enemy's Strength | Thunder Bluff 70.1 29.5 | Rahauro
 accept Magatha's Payment to Jediga | Thunder Bluff 69.8 30.9 | Magatha Grimtotem
 turnin Morrowgrain Research | Thunder Bluff 71.1 34.2 | Bashana Runetotem
 accept Morrowgrain Research | Thunder Bluff 71.1 34.2 | Bashana Runetotem
-turnin Morrowgrain Research | Thunder Bluff 71.1 34.2 | Bashana Runetotem
+turnin Body and Heart | Thunder Bluff 76.5 27.2 | Turak Runetotem
+turnin Heeding the Call | Thunder Bluff 76.5 27.2 | Turak Runetotem
 accept Torwa Pathfinder | Thunder Bluff 76.5 27.2 | Turak Runetotem
 accept A Call to Arms: The Plaguelands! | Thunder Bluff 44.3 58.8 | Bluff Runner Windstrider
 accept A Troubled Spirit | Thunder Bluff 57.2 87.4 | Torm Ragetotem
 accept The Hunter's Charm | Thunder Bluff 58.5 88.3 | Kary Thunderhorn
 accept Magecraft | Thunder Bluff 25.2 21.0 | Thurston Xane
+turnin Morrowgrain Research | Thunder Bluff 71.1 34.2 | Bashana Runetotem
 accept Morrowgrain to Thunder Bluff | Thunder Bluff 71.1 34.2 | Bashana Runetotem
 turnin Morrowgrain to Thunder Bluff | Thunder Bluff 71.1 34.2 | Bashana Runetotem
 accept Rabine Saturna | Thunder Bluff 78.6 28.6 | Arch Druid Hamuul Runetotem
 accept The New Frontier | Thunder Bluff 44.3 58.8 | Bluff Runner Windstrider
 accept Dearest Elenia, | Thunder Bluff 44.8 60.1 | Temma of the Wells
+turnin Assisting Arch Druid Runetotem | Thunder Bluff 78.6 28.6 | Arch Druid Hamuul Runetotem
 turnin The New Frontier | Thunder Bluff 78.6 28.6 | Arch Druid Hamuul Runetotem
 accept Proudhorn the Elder | Thunder Bluff 73.0 23.4 | Elder Proudhorn
 turnin Proudhorn the Elder | Thunder Bluff 73.0 23.4 | Elder Proudhorn
@@ -13263,7 +13115,6 @@ accept A Donation of Wool | Thunder Bluff 43.0 42.7 | Rumstag Proudstrider
 accept The Horde Needs Your Help! | Thunder Bluff 39.9 51.6 | Senior Sergeant Taiga
 accept One Commendation Signet | Thunder Bluff 42.4 57.0 | Officer Thunderstrider
 accept Ten Commendation Signets | Thunder Bluff 42.4 57.0 | Officer Thunderstrider
-accept Dancing for Marzipan | Thunder Bluff 45.8 64.7 | Innkeeper Pala
 turnin Dancing for Marzipan | Thunder Bluff 45.8 64.7 | Innkeeper Pala
 turnin One Commendation Signet | Thunder Bluff 42.4 57.0 | Officer Thunderstrider
 turnin Ten Commendation Signets | Thunder Bluff 42.4 57.0 | Officer Thunderstrider
@@ -13318,7 +13169,6 @@ turnin The Horde Needs Your Help! | Orgrimmar 34.9 74.9 | Warlord Gorchuk
 accept Tumors | Darnassus 38.2 21.6 | Rellian Greenspyre
 accept Grove of the Ancients | Darnassus 34.8 9.3 | Arch Druid Fandral Staghelm
 accept The Temple of the Moon | Darnassus 28.9 45.8 | Sister Aquinne
-turnin The Temple of the Moon | Darnassus 36.6 85.9 | Priestess A'moora
 accept Tears of the Moon | Darnassus 36.6 85.9 | Priestess A'moora
 accept Investigate the Scourge of Darnassus | Darnassus 77.8 42.4 | Lieutenant Beitha
 do Tumors | Teldrassil 41.9 33.9
@@ -13327,12 +13177,12 @@ do Investigate the Scourge of Darnassus | Elwynn Forest 34.0 55.6
 turnin Tumors | Darnassus 38.2 21.6 | Rellian Greenspyre
 accept Return to Denalan | Darnassus 38.2 21.6 | Rellian Greenspyre
 turnin Investigate the Scourge of Darnassus | Darnassus 77.8 42.4 | Lieutenant Beitha
+turnin The Temple of the Moon | Darnassus 36.6 85.9 | Priestess A'moora
 turnin Tears of the Moon | Darnassus 36.6 85.9 | Priestess A'moora
 accept Sathrah's Sacrifice | Darnassus 36.6 85.9 | Priestess A'moora
 turnin Sathrah's Sacrifice | Darnassus 36.6 85.9 | Priestess A'moora
 accept Desperate Prayer | Darnassus 40.4 88.7 | Lariia
 accept Stars of Elune | Darnassus 39.5 81.2 | Priestess Alathea
-turnin Stars of Elune | Darnassus 39.5 81.2 | Priestess Alathea
 accept Nessa Shadowsong | Darnassus 70.7 45.4 | Mydrannul
 accept Vorlus Vilehoof | Darnassus 57.3 34.6 | Elanaria
 accept Destiny Calls | Darnassus 37.0 21.9 | Syurna
@@ -13341,10 +13191,8 @@ accept Body and Heart | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
 accept Heeding the Call | Darnassus 34.8 7.4 | Denatharion
 accept Moonglade | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
 accept The Hunter's Path | Darnassus 40.4 8.6 | Jocaste
-turnin Body and Heart | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
 turnin Heeding the Call | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
 accept Heeding the Call | Darnassus 33.5 8.4 | Fylerian Nightwing
-turnin Heeding the Call | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
 do Vorlus Vilehoof | Teldrassil 47.2 63.6
 turnin Vorlus Vilehoof | Darnassus 57.3 34.6 | Elanaria
 accept The Shade of Elura | Darnassus 57.3 34.6 | Elanaria
@@ -13353,10 +13201,8 @@ turnin The Shade of Elura | Darnassus 57.3 34.6 | Elanaria
 accept Smith Mathiel | Darnassus 57.3 34.6 | Elanaria
 turnin Smith Mathiel | Darnassus 59.5 45.4 | Mathiel
 accept Weapons of Elunite | Darnassus 59.5 45.4 | Mathiel
-turnin Weapons of Elunite | Darnassus 59.5 45.4 | Mathiel
 accept The Hunter's Path | Darnassus 42.2 7.3 | Dorion
 accept Moonglow Vest | Darnassus 64.4 22.2 | Lotherias
-turnin Moonglow Vest | Darnassus 64.4 22.2 | Lotherias
 accept Lessons Anew | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
 accept Trouble In Darkshore? | Darnassus 31.2 84.5 | Chief Archaeologist Greywhisker
 accept The Absent Minded Prospector | Darnassus 31.2 84.5 | Chief Archaeologist Greywhisker
@@ -13366,6 +13212,7 @@ accept In Search of Thaelrid | Darnassus 55.4 25.0 | Dawnwatcher Shaedlass
 turnin In Search of Thaelrid | Darnassus 55.4 25.0 ?
 accept Twilight Falls | Darnassus 55.2 24.0 | Argent Guard Manados
 turnin Twilight Falls | Darnassus 55.2 24.0 | Argent Guard Manados
+turnin Stars of Elune | Darnassus 39.5 81.2 | Priestess Alathea
 accept Elune's Grace | Darnassus 38.3 81.0 | Astarii Starseeker
 accept A Lack of Fear | Darnassus 40.4 88.7 | Lariia
 turnin Elune's Grace | Darnassus 39.5 81.2 | Priestess Alathea
@@ -13376,28 +13223,32 @@ do Velinde's Effects | Darnassus 62.3 83.3
 turnin Velinde's Effects | Darnassus 61.8 39.2 | Thyn'tel Bladeweaver
 accept The Barrens Port | Darnassus 61.8 39.2 | Thyn'tel Bladeweaver
 do Sunscorched Shells | Thousand Needles 13.5 37.0
+turnin Weapons of Elunite | Darnassus 59.5 45.4 | Mathiel
 turnin Sunscorched Shells | Darnassus 59.5 45.4 | Mathiel
 accept Mathiel's Armor | Darnassus 59.5 45.4 | Mathiel
 turnin Mathiel's Armor | Darnassus 59.5 45.4 | Mathiel
 accept Assisting Arch Druid Staghelm | Darnassus 67.4 15.6 | Innkeeper Saelienne
-turnin Assisting Arch Druid Staghelm | Darnassus 34.8 9.3 | Arch Druid Fandral Staghelm
+accept Dancing for Marzipan | Darnassus 67.4 15.6 | Innkeeper Saelienne
 accept Un'Goro Soil | Darnassus 34.8 9.3 | Arch Druid Fandral Staghelm
 do Un'Goro Soil | Un'Goro Crater 57.3 61.8
 turnin Un'Goro Soil | Darnassus 31.5 8.2 | Jenal
 accept Morrowgrain Research | Darnassus 34.8 9.3 | Arch Druid Fandral Staghelm
 turnin Morrowgrain Research | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
 accept Morrowgrain Research | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
-turnin Morrowgrain Research | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
 accept A Call to Arms: The Plaguelands! | Darnassus 47.8 82.0 | Herald Moonstalker
 accept March of the Silithid | Darnassus 41.8 85.6 | Gracina Spiritmight
 accept Calm Before the Storm | Darnassus 41.8 85.6 | Gracina Spiritmight
 turnin Calm Before the Storm | Darnassus 39.4 42.4 | Idriana
+turnin Morrowgrain Research | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
 accept Morrowgrain to Darnassus | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
-turnin Morrowgrain to Darnassus | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
 accept The New Frontier | Darnassus 34.8 9.3 | Arch Druid Fandral Staghelm
 turnin The New Frontier | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
 accept Rabine Saturna | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
 accept The New Frontier | Darnassus 47.8 82.0 | Herald Moonstalker
+turnin Morrowgrain to Darnassus | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
+turnin Heeding the Call | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
+turnin Body and Heart | Darnassus 35.4 8.4 | Mathrengyl Bearwalker
+turnin Assisting Arch Druid Staghelm | Darnassus 34.8 9.3 | Arch Druid Fandral Staghelm
 turnin The New Frontier | Darnassus 34.8 9.3 | Arch Druid Fandral Staghelm
 accept Bladeswift the Elder | Darnassus 33.5 14.3 | Elder Bladeswift
 turnin Bladeswift the Elder | Darnassus 33.5 14.3 | Elder Bladeswift
@@ -13407,10 +13258,10 @@ accept Dearest Colara, | Darnassus 42.0 42.3 | Aldris Fourclouds
 accept The Alliance Needs Your Help! | Darnassus 41.9 41.5 | Master Sergeant Moonshadow
 turnin One Commendation Signet | Darnassus 38.2 38.6 | Officer Lunalight
 turnin Ten Commendation Signets | Darnassus 38.2 38.6 | Officer Lunalight
+turnin Moonglow Vest | Darnassus 64.4 22.2 | Lotherias
 accept A Donation of Mageweave | Darnassus 64.0 23.0 | Raedon Duskstriker
 accept A Donation of Silk | Darnassus 64.0 23.0 | Raedon Duskstriker
 accept A Donation of Wool | Darnassus 64.0 23.0 | Raedon Duskstriker
-accept Dancing for Marzipan | Darnassus 67.4 15.6 | Innkeeper Saelienne
 turnin Dancing for Marzipan | Darnassus 67.4 15.6 | Innkeeper Saelienne
 do A Donation of Mageweave | Hillsbrad Foothills 45.2 28.3
 do A Donation of Silk | Duskwood 25.1 38.2
@@ -13457,15 +13308,14 @@ turnin The Alliance Needs Your Help! | Ironforge 61.0 73.8 | Field Marshal Snowf
 accept Sample for Helbrim | Undercity 50.1 68.0 | Apothecary Zinge
 accept A Recipe For Death | Undercity 48.8 69.3 | Master Apothecary Faranell
 accept The Power to Destroy... | Undercity 56.2 92.2 | Varimathras
-turnin The Power to Destroy... | Undercity 56.2 92.2 | Varimathras
 accept The Deathstalkers | Undercity 83.5 69.1 | Mennet Carkad
 accept Michael Garrett | Undercity 61.5 41.8 | Gordon Wendham
+accept A Husband's Revenge | Undercity 62.0 42.8 | Raleigh Andrean
 turnin Michael Garrett | Undercity 63.2 48.6 | Michael Garrett
 accept Return to Podrig | Undercity 63.2 48.6 | Michael Garrett
 accept Investigate the Scourge of the Undercity | Undercity 66.0 22.0 | Lieutenant Rukag
 accept Hex of Weakness | Undercity 49.1 14.6 | Father Lankester
 accept Touch of Weakness | Undercity 49.1 14.6 | Father Lankester
-turnin Touch of Weakness | Undercity 49.3 17.1 | Aelthalyste
 accept The Lich's Identity | Undercity 84.1 17.4 | Bethor Iceshard
 accept Thule Ravenclaw | Undercity 84.1 17.4 | Bethor Iceshard
 accept The Balnir Farmstead | Undercity 85.1 10.0 | Anastasia Hartwell
@@ -13483,19 +13333,15 @@ accept The Deathstalkers | Undercity 54.8 76.3 | Andron Gant
 do The Deathstalkers | Undercity 55.4 77.0
 turnin The Deathstalkers | Undercity 83.5 69.1 | Mennet Carkad
 accept The Deathstalkers | Undercity 83.5 69.1 | Mennet Carkad
-turnin The Deathstalkers | Undercity 56.2 92.2 | Varimathras
 turnin Investigate the Scourge of the Undercity | Undercity 66.0 22.0 | Lieutenant Rukag
 turnin The Lich's Identity | Undercity 84.1 17.4 | Bethor Iceshard
 accept Return the Book | Undercity 84.1 17.4 | Bethor Iceshard
-turnin The Balnir Farmstead | Undercity 85.1 10.0 | Anastasia Hartwell
 turnin Creature of the Void | Undercity 85.1 26.0 | Carendin Halgar
 accept The Binding | Undercity 85.1 26.0 | Carendin Halgar
-turnin The Binding | Undercity 85.1 26.0 | Carendin Halgar
 accept Investigate the Alchemist Shop | Undercity 85.1 10.0 | Anastasia Hartwell
 do Investigate the Alchemist Shop | Undercity 85.7 9.9
 turnin Investigate the Alchemist Shop | Undercity 85.1 10.0 | Anastasia Hartwell
 accept Gathering Materials | Undercity 85.1 10.0 | Anastasia Hartwell
-accept A Husband's Revenge | Undercity 62.0 42.8 | Raleigh Andrean
 do Gathering Materials | Duskwood 25.1 38.2
 do A Husband's Revenge | Silverpine Forest 44.6 84.7
 turnin Gathering Materials | Undercity 70.8 30.7 | Josef Gregorian
@@ -13514,13 +13360,13 @@ turnin Devourer of Souls | Undercity 84.8 14.8 | Godrick Farsan
 accept Hearts of the Pure | Undercity 84.8 14.8 | Godrick Farsan
 accept Devouring Plague | Undercity 49.1 14.6 | Father Lankester
 accept Shadowguard | Undercity 49.1 14.6 | Father Lankester
+turnin Touch of Weakness | Undercity 49.3 17.1 | Aelthalyste
 turnin Devouring Plague | Undercity 49.3 17.1 | Aelthalyste
 do Hearts of the Pure | Silverpine Forest 47.6 85.6
+turnin The Binding | Undercity 85.1 26.0 | Carendin Halgar
 turnin Hearts of the Pure | Undercity 85.1 26.0 | Carendin Halgar
 accept The Binding | Undercity 85.1 26.0 | Carendin Halgar
-turnin The Binding | Undercity 85.1 26.0 | Carendin Halgar
 accept The Book of Ur | Undercity 53.7 54.5 | Keeper Bel'dugur
-turnin The Book of Ur | Undercity 53.7 54.5 | Keeper Bel'dugur
 accept Elixir of Agony | Undercity 48.8 69.3 | Master Apothecary Faranell
 accept Dragonmaw Shinbones | Undercity 62.1 39.1 | Velora Nitely
 turnin Dragonmaw Shinbones | Undercity 62.1 39.1 | Velora Nitely
@@ -13528,6 +13374,7 @@ accept Brutal Legguards | Undercity 62.1 39.1 | Velora Nitely
 turnin Brutal Legguards | Undercity 62.1 39.1 | Velora Nitely
 do Elixir of Agony | Hillsbrad Foothills 30.9 74.2
 accept Speak with Deino | Undercity 85.1 10.0 | Anastasia Hartwell
+turnin The Binding | Undercity 85.1 26.0 | Carendin Halgar
 accept Seeking Strahad | Undercity 85.1 26.0 | Carendin Halgar
 accept Tome of the Cabal | Undercity 75.9 37.9 | Jorah Annison
 accept Going, Going, Guano! | Undercity 48.8 69.3 | Master Apothecary Faranell
@@ -13549,17 +13396,15 @@ accept An Unholy Alliance | Undercity 56.2 92.2 | Varimathras
 do To Steal From Thieves | Arathi Highlands 56.4 36.1
 do An Unholy Alliance | The Barrens 47.8 90.7
 turnin To Steal From Thieves | Undercity 63.8 49.4 | Genavie Callow
-turnin An Unholy Alliance | Undercity 56.2 92.2 | Varimathras
 accept The Crown of Will | Undercity 57.6 93.8 | Sharlindra
 accept Knowledge of the Orb of Orahil | Undercity 86.2 15.9 | Kaal Soulreaper
+turnin The Balnir Farmstead | Undercity 85.1 10.0 | Anastasia Hartwell
 accept Return to the Marsh | Undercity 85.1 10.0 | Anastasia Hartwell
 accept Bring the End | Undercity 74.0 33.3 | Andrew Brownell
-turnin Bring the End | Undercity 74.0 33.3 | Andrew Brownell
 accept Into The Scarlet Monastery | Undercity 56.2 92.2 | Varimathras
-turnin Into The Scarlet Monastery | Undercity 56.2 92.2 | Varimathras
 accept Reclaimed Treasures | Undercity 62.3 48.6 | Patrick Garrett
 do Reclaimed Treasures | Loch Modan 33.9 93.0
-turnin Reclaimed Treasures | Undercity 62.3 48.6 | Patrick Garrett
+turnin The Book of Ur | Undercity 53.7 54.5 | Keeper Bel'dugur
 accept The Star, the Hand and the Heart | Undercity 53.7 54.5 | Keeper Bel'dugur
 do The Star, the Hand and the Heart | Alterac Mountains 35.6 54.4
 turnin The Star, the Hand and the Heart | Undercity 53.7 54.5 | Keeper Bel'dugur
@@ -13571,12 +13416,15 @@ turnin Errand for Apothecary Zinge | Undercity 50.1 68.0 | Apothecary Zinge
 accept Into the Field | Undercity 50.1 68.0 | Apothecary Zinge
 accept Gnome Engineering | Undercity 75.3 73.1 | Graham Van Talen
 accept Goblin Engineering | Undercity 75.3 73.1 | Graham Van Talen
+turnin Bring the End | Undercity 74.0 33.3 | Andrew Brownell
 accept Lines of Communication | Undercity 73.1 32.8 | Oran Snakewrithe
 accept Oran's Gratitude | Undercity 73.1 32.8 | Oran Snakewrithe
 turnin Oran's Gratitude | Undercity 73.1 32.8 | Oran Snakewrithe
 do Lines of Communication | The Hinterlands 32.0 46.8
 turnin Lines of Communication | Undercity 73.1 32.8 | Oran Snakewrithe
 accept Assisting Arch Druid Runetotem | Undercity 67.7 37.9 | Innkeeper Norman
+accept Chicken Clucking for a Mint | Undercity 67.7 37.9 | Innkeeper Norman
+accept Great-father Winter is Here! | Undercity 68.2 38.9 | Nardstrum Copperpinch
 accept Seeping Corruption | Undercity 48.7 71.4 | Chemist Cuely
 accept Andron's Payment to Jediga | Undercity 54.8 76.3 | Andron Gant
 turnin Seeping Corruption | Undercity 48.7 71.4 | Chemist Cuely
@@ -13586,16 +13434,15 @@ accept Seeping Corruption | Undercity 48.7 71.4 | Chemist Cuely
 accept A Sample of Slime... | Undercity 47.4 73.4 | Chemist Fuely
 accept Testing for Corruption - Felwood | Undercity 47.8 73.5 | Testing Equipment
 accept Testing for Impurities - Un'Goro Crater | Undercity 47.7 73.6 | Testing Equipment
-turnin A Sample of Slime... | Undercity 47.4 73.4 | Chemist Fuely
 turnin Seeping Corruption | Undercity 48.7 71.4 | Chemist Cuely
 do Testing for Corruption - Felwood | Felwood 40.0 48.1
 do Testing for Impurities - Un'Goro Crater | Un'Goro Crater 61.8 25.4
-turnin Testing for Corruption - Felwood | Undercity 47.8 73.5 | Testing Equipment
-turnin Testing for Impurities - Un'Goro Crater | Undercity 47.7 73.6 | Testing Equipment
 accept A Call to Arms: The Plaguelands! | Undercity 63.9 44.1 | Harbinger Balthazad
 accept The Jeremiah Blues | Undercity 69.8 43.2 | Royal Overseer Bauhaus
-turnin The Jeremiah Blues | Undercity 67.6 44.2 | Jeremiah Payson
 accept Vivian Lagrave | Undercity 50.1 68.0 | Apothecary Zinge
+turnin Testing for Impurities - Un'Goro Crater | Undercity 47.7 73.6 | Testing Equipment
+turnin Testing for Corruption - Felwood | Undercity 47.8 73.5 | Testing Equipment
+turnin A Sample of Slime... | Undercity 47.4 73.4 | Chemist Fuely
 accept ... and a Batch of Ooze | Undercity 47.4 73.4 | Chemist Fuely
 turnin ... and a Batch of Ooze | Undercity 47.4 73.4 | Chemist Fuely
 accept Melding of Influences | Undercity 47.4 73.4 | Chemist Fuely
@@ -13604,11 +13451,9 @@ accept The Champion of the Banshee Queen | Undercity 58.0 91.8 | Lady Sylvanas W
 accept The New Frontier | Undercity 63.9 44.1 | Harbinger Balthazad
 accept One Commendation Signet | Undercity 61.9 45.3 | Officer Gothena
 accept Ten Commendation Signets | Undercity 61.9 45.3 | Officer Gothena
+turnin Reclaimed Treasures | Undercity 62.3 48.6 | Patrick Garrett
 accept The Horde Needs Your Help! | Undercity 62.6 47.7 | Senior Sergeant Grimsford
 accept Dangerous Love | Undercity 66.7 44.7 | Fenstad Argyle
-accept Chicken Clucking for a Mint | Undercity 67.7 37.9 | Innkeeper Norman
-accept Great-father Winter is Here! | Undercity 68.2 38.9 | Nardstrum Copperpinch
-turnin Chicken Clucking for a Mint | Undercity 67.7 37.9 | Innkeeper Norman
 accept A Thief's Reward | Undercity 66.5 37.8 | Festival Talespinner
 accept Darkcore the Elder | Undercity 66.6 38.2 | Elder Darkcore
 accept The Festival of Fire | Undercity 66.5 37.8 | Festival Talespinner
@@ -13616,8 +13461,6 @@ accept The Lunar Festival | Undercity 66.0 37.5 | Lunar Festival Herald
 turnin The Lunar Festival | Undercity 65.6 36.0 | Lunar Festival Harbinger
 accept Lunar Fireworks | Undercity 65.6 36.0 | Lunar Festival Harbinger
 do Lunar Fireworks | Undercity 66.0 36.9
-turnin A Thief's Reward | Undercity 66.5 37.8 | Festival Talespinner
-turnin Darkcore the Elder | Undercity 66.6 38.2 | Elder Darkcore
 accept The Lunar Festival | Undercity 66.0 37.5 | Lunar Festival Herald
 accept A Donation of Mageweave | Undercity 71.7 29.2 | Ralston Farnsley
 accept A Donation of Silk | Undercity 71.7 29.2 | Ralston Farnsley
@@ -13635,8 +13478,13 @@ turnin Fenstad's Hunch | Undercity 50.1 68.0 | Apothecary Zinge
 accept Vivian Lagrave and the Darkstone Tablet | Undercity 50.1 68.0 | Apothecary Zinge
 accept Zinge's Assessment | Undercity 50.1 68.0 | Apothecary Zinge
 accept Gift Giving | Undercity 55.2 90.0 | Kwee Q. Peddlefeet
+turnin Into The Scarlet Monastery | Undercity 56.2 92.2 | Varimathras
+turnin The Power to Destroy... | Undercity 56.2 92.2 | Varimathras
+turnin The Deathstalkers | Undercity 56.2 92.2 | Varimathras
+turnin An Unholy Alliance | Undercity 56.2 92.2 | Varimathras
 accept The Crimson Courier | Undercity 56.2 92.2 | Varimathras
 turnin Gift Giving | Undercity 55.2 90.0 | Kwee Q. Peddlefeet
+turnin The Jeremiah Blues | Undercity 67.6 44.2 | Jeremiah Payson
 turnin Zinge's Assessment | Undercity 66.7 44.7 | Fenstad Argyle
 accept Tracing the Source | Undercity 66.7 44.7 | Fenstad Argyle
 turnin Tracing the Source | Undercity 67.7 37.9 | Innkeeper Norman
@@ -13648,6 +13496,9 @@ do A Donation of Mageweave | Hillsbrad Foothills 45.2 28.3
 do A Donation of Silk | Duskwood 25.1 38.2
 do A Donation of Wool | Duskwood 25.1 38.2
 do The Crimson Courier | Eastern Plaguelands 51.4 30.6
+turnin Chicken Clucking for a Mint | Undercity 67.7 37.9 | Innkeeper Norman
+turnin Darkcore the Elder | Undercity 66.6 38.2 | Elder Darkcore
+turnin A Thief's Reward | Undercity 66.5 37.8 | Festival Talespinner
 turnin The Festival of Fire | Undercity 66.5 37.8 | Festival Talespinner
 turnin A Donation of Mageweave | Undercity 71.7 29.2 | Ralston Farnsley
 turnin A Donation of Silk | Undercity 71.7 29.2 | Ralston Farnsley

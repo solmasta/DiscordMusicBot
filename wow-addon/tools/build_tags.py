@@ -76,6 +76,19 @@ hdr = """-- QUESTrightTags.lua: group (elite), dungeon and raid quests, generate
 QUESTRIGHT_TAGS = {
 """
 rows = ["[%d]=\"%s\"" % (k, tags[k]) for k in sorted(tags)]
-open(out, "w", encoding="utf-8").write(hdr + ",".join(rows) + "\n}\n")
+# who can take it: requiredClasses (class bitmask) and requiredSkill (a profession)
+cls = ["[%d]=%d" % (k, int(quests[k][7])) for k in sorted(ids) if quests[k][7]]
+sk = ["[%d]=%d" % (k, int(quests[k][18][1])) for k in sorted(ids) if quests[k][18] is not None and quests[k][18][1]]
+hdr2 = """
+-- Only for these classes (bitmask: 1 Warrior, 2 Paladin, 4 Hunter, 8 Rogue, 16 Priest, 64 Shaman,
+-- 128 Mage, 256 Warlock, 1024 Druid), from QuestieDB's requiredClasses.
+QUESTRIGHT_CLASSES = {
+"""
+hdr3 = """
+-- Only with this profession (skill line ID), from QuestieDB's requiredSkill.
+QUESTRIGHT_SKILLS = {
+"""
+open(out, "w", encoding="utf-8").write(hdr + ",".join(rows) + "\n}\n" + hdr2 + ",".join(cls) + "\n}\n" + hdr3 + ",".join(sk) + "\n}\n")
+print(len(cls), "class quests,", len(sk), "profession quests")
 from collections import Counter
 print(len(tags), Counter(tags.values()))

@@ -26,7 +26,7 @@ QUESTright asks once per character ("How will you quest?"). The guide's **Solo /
 
 **Routes and guides**
 - **Choose area:** pick a zone and the route starts there (hub, then quest pickups for your level). Your quest log joins in once you are in the area
-- **Zone guides:** 133 built-in guides for every zone, the six cities and the dungeons, listed under Guides with faction filter and paging. Each one takes you through the questing like a player would: at every quest giver you pick up everything you can take there (follow-ups included, right after the turn-in that unlocks them), then the nearest objective or turn-in next, so you don't walk back for quests you could have taken the first time. Where the exact spot isn't known, the arrow follows the game's own quest marker
+- **Zone guides:** 133 built-in guides for every zone, the six cities and the dungeons, listed under Guides with faction filter and paging. Each one takes you through the questing like a player would: at every quest giver you pick up everything you can take there (follow-ups included, right after the turn-in that unlocks them), then the nearest objective or turn-in next, so you don't walk back for quests you could have taken the first time. Each step tells you what to do and where: the quest's own task and who to hand it in to, and for WoW Forever's new quests the place names, coordinates and elites nearby. Quests for other classes, or for professions you don't have, are left out. Where the exact spot isn't known, the arrow follows the game's own quest marker
 - Leveling paths for Alliance and Horde (1-60); importable quest guides
 - No suggestions for quests more than 1 level above you (or 2-4, with a warning, if you want)
 - Dungeons window: Forever's new dungeons and the classic dungeons, with levels, quest lists (marked Unverified where not confirmed), info and entrance waypoints
@@ -51,4 +51,4 @@ QUESTright asks once per character ("How will you quest?"). The guide's **Solo /
 
 **License:** GPL-3.0 (free and open source).
 
-**Credits:** quest data derived from QuestieDB/Questie (GPL-3). Quest facts for Forever-only content (givers, levels, minimum levels, quest chains) from bindonforever.com and wowforeveraddon.com, with thanks. Routes are QUESTright's own ordering.
+**Credits:** quest data derived from QuestieDB/Questie (GPL-3). Quest facts for Forever-only content (givers, levels, minimum levels, quest chains, objective places) from bindonforever.com and wowforeveraddon.com, with thanks. Routes are QUESTright's own ordering.

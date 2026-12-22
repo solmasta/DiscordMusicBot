@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.79-beta
+
+- **Guide steps say what to do and where.** A do step now shows what the quest asks. For WoW Forever's own quests it also shows, where known, the place and coordinates of each objective, elites nearby, and who to hand it in to and where. The arrow's short text shows the place too.
+- **Fixed: the arrow could lead to empty ground.** Since 0.9.78, a quest with no known objective spot sent you to the middle of the zone. WoW Forever's own quests now use their real objective and hand-in spots where known. For the rest, the arrow follows the game's own quest marker; if there isn't one it points to the quest giver, and the step says the exact spot isn't known.
+- **Less walking back.** Hand-ins at an NPC you'll return to anyway are saved for that visit, and pick-ups move to your first visit when you can already take them.
+- Quests for another class, or for a profession you don't have, are left out of your guide.
+- Party: followers got only the first 80 steps of the leader's guide. They now get all of it, and much faster. Everyone in the party should update.
+
 ## 0.9.78-beta
 
 - **More efficient zone guides.** The guides are now planned as one walk through the zone: at every quest giver you pick up everything you can take there, and at every turn-in you also pick up what that NPC offers next (follow-ups in a chain included), so you no longer walk back to a hub for quests you could have taken the first time. After that it's always the nearest objective, pick-up or turn-in, and turn-ins wait a little while there's still something to do nearby, so you go back once with several quests instead of once per quest.

@@ -77,8 +77,8 @@ T = tt.Team(["Alice", "Bob", "Carol"]); check = T.check
 T.slash("Alice", "area The Barrens"); T.pump(1)
 T.set_party(["Alice", "Bob", "Carol"], "Alice"); T.pump(8)
 T.slash("Carol", "area Durotar"); T.pump(1)
-T.clients["Carol"][0].execute('FQ_StartGuideByName("Durotar 1-55 pickups (Horde)")'); T.pump(1)
-T.slash("Carol", "team share"); T.pump(20)
+T.clients["Carol"][0].execute('FQ_StartGuideByName("Durotar 1-45 quests (Horde)")'); T.pump(1)
+T.slash("Carol", "team share"); T.pump(45)
 check(T.state("Bob") == T.state("Carol") and not popup_shown(T, "Bob"),
       "Carol (not party leader) shares: Bob, who was following, now follows Carol with no pop-up %s" % (T.state("Bob"),))
 rc = T.clients["Carol"][0].execute("local r, i = FQ_RouteSnapshot() return #r .. '/' .. i")

@@ -9,6 +9,7 @@ them in (nearest turn-in next). Where an objective or turn-in spot isn't known, 
 marked "?" (about here) and the addon follows the game's quest marker. No guide's own route or
 text is used.
 """
+import re
 import math, os, sys
 here = os.path.dirname(os.path.abspath(__file__))
 zones = [("Zephras Isle", "zephras_isle"), ("Riverglades", "riverglades"), ("Shen'dralas", "shendralas"), ("Mount Hyjal", "mount_hyjal")]
@@ -81,11 +82,11 @@ def plan_zone(qs, zone):
     L = max(min((q["min"] or q["lvl"]) for q in qs), lv[len(lv) // 10] - 2)
     done, log, ready, remaining = set(), [], [], list(qs)
     pos, lines, later, force = None, [], [], False
-    # where an unknown objective is: out in the zone (the middle of its quest givers)
-    cx = sum(q["gx"] for q in qs) / len(qs); cy = sum(q["gy"] for q in qs) / len(qs)
+    # an objective whose spot isn't known: the arrow follows the game's quest marker ("?");
+    # for planning it's near the quest giver (never the middle of nowhere)
     def dospot(q):
         if q["do"]: return q["do"], False
-        return (zone, cx, cy), True
+        return (zone, q["gx"], q["gy"]), True
     def tispot(q):
         return (q["ti"][:3], False) if q["ti"] else ((zone, q["gx"], q["gy"]), True)
     def pre_ok(q):
@@ -135,7 +136,7 @@ def plan_zone(qs, zone):
             if sp[0] == zone: tasks.append((dist(pos, sp) + hold, sp, "t", q))
         for q in log:
             sp, ap = dospot(q)
-            tasks.append((dist(pos, sp) + (5 if ap else 0), sp, "d", q))
+            tasks.append((dist(pos, sp) + (30 if ap else 0), sp, "d", q))
         for q in remaining:
             if can_take(q, False): tasks.append((dist(pos, (zone, q["gx"], q["gy"])), (zone, q["gx"], q["gy"]), "a", q))
         if not tasks:
@@ -157,11 +158,66 @@ def plan_zone(qs, zone):
             continue
         pos = sp
         at_spot(sp)
+    lines = no_backtrack(lines, qs)
     if later:
         lines.append("# Turned in outside %s: on your way out of the zone." % zone)
         for q in sorted(later, key=lambda q: q["lvl"]):
             t = q["ti"]
             lines.append("turnin %s | %s %.1f %.1f%s" % (q["name"], t[0], t[1], t[2], (" | " + t[3]) if t[3] else ""))
+    return lines
+
+STEP = re.compile(r"^(accept|do|turnin) (.*?) \| (.*?) ([\d.]+) ([\d.]+)")
+def no_backtrack(lines, qs):
+    """No walking back: a hand-in at a spot you come back to later waits for that later visit
+    (unless something before then needs it turned in), and a pick-up at a spot you were at
+    earlier moves to that first visit (if you could take it then). Repeated until nothing moves."""
+    byname = {}
+    for q in qs: byname.setdefault(q["name"], []).append(q)
+    def parse(l):
+        m = STEP.match(l)
+        return (m.group(1), m.group(2), m.group(3), float(m.group(4)), float(m.group(5))) if m else None
+    def near(a, b): return a and b and a[2] == b[2] and math.hypot(a[3] - b[3], a[4] - b[4]) < 1.5
+    def unlocks(name, other):
+        ids = {q["id"] for q in byname.get(name, [])}
+        return any((q["pre_all"] | q["pre_any"]) & ids for q in byname.get(other, []))
+    def minlvl(name):
+        return min(((q["min"] or q["lvl"]) for q in byname.get(name, [])), default=0)
+    for _ in range(400):
+        P = [parse(l) for l in lines]
+        moved = False
+        for i, a in enumerate(P):
+            if not a: continue
+            # the next time you're back here after leaving
+            j, left = None, False
+            for k in range(i + 1, len(P)):
+                if not P[k]: continue
+                if not near(P[k], a):
+                    if P[k][2] == a[2] and math.hypot(P[k][3] - a[3], P[k][4] - a[4]) > 8: left = True
+                elif left: j = k; break
+            if a[0] == "turnin" and j is not None:
+                mid = P[i + 1:j]
+                # nothing in between needs this turned in (a follow-up, or its own next part)
+                if not any(m and (m[1] == a[1] or (m[0] == "accept" and unlocks(a[1], m[1]))) for m in mid):
+                    l = lines.pop(i); lines.insert(j - 1, l); moved = True; break
+            if a[0] == "accept":
+                # an earlier visit to this spot (after which you left)
+                e = None
+                for k in range(i - 1, -1, -1):
+                    if P[k] and near(P[k], a):
+                        if any(m and m[2] == a[2] and math.hypot(m[3] - a[3], m[4] - a[4]) > 8 for m in P[k + 1:i]): e = k
+                        break
+                if e is None: continue
+                before = [m for m in P[:e + 1] if m]
+                done_before = {m[1] for m in before if m[0] == "turnin"}
+                need = [q for q in byname.get(a[1], [])]
+                ok_pre = need and all(all(any(t["id"] == pid and t["name"] in done_before for t in qs) or pid not in {t["id"] for t in qs}
+                                          for pid in q["pre_all"]) and
+                                      (not (q["pre_any"] & {t["id"] for t in qs}) or any(t["id"] in q["pre_any"] and t["name"] in done_before for t in qs))
+                                      for q in need[:1])
+                taken = [minlvl(m[1]) for m in before if m[0] == "accept"]
+                if ok_pre and taken and minlvl(a[1]) <= max(taken) and not any(m[1] == a[1] for m in before):
+                    l = lines.pop(i); lines.insert(e + 1, l); moved = True; break
+        if not moved: break
     return lines
 
 LOGSTAT = []
@@ -219,6 +275,28 @@ def fv_pre(s_):
     s_ = s_ or ""
     if s_.startswith("|"): return set(), {int(x) for x in s_[1:].split(",") if x}
     return {int(x) for x in s_.split(",") if x}, set()
+NL = lp.LuaRuntime(); NL.execute(open(os.path.join(here, "..", "QUESTright", "QUESTrightNotes.lua"), encoding="utf-8").read())
+NOTES = NL.eval("QUESTRIGHT_NOTES")
+MAPNAME = {v: k for k, v in ZN.items()}
+MAPNAME.update({2548: "Riverglades", 2652: "Shen'dralas", 2521: "Zephras Isle", 2482: "Mount Hyjal"})
+DELIVER = re.compile(r"^(Deliver|Take|Bring|Speak|Talk|Report|Locate|Find|Return|Seek|Travel|Go|Meet|Visit|Give|Carry|Show|Ask|Tell|Inform)\b", re.I)
+def is_delivery(fid):
+    """a quest with no objectives whose text says deliver / speak to / report to: no 'do' step"""
+    n = NOTES[fid] if fid else None
+    return bool(n is not None and n.o is None and n.t and DELIVER.match(n.t))
+def note_spots(fid):
+    """(pick up, do, hand in) from the notes: (zone, x, y[, npc]) or None"""
+    n = NOTES[fid] if fid else None
+    if n is None: return None, None, None
+    def sp(t, npc=False):
+        if t is None or t[3] not in MAPNAME: return None
+        v = (MAPNAME[t[3]], t[4] / 10, t[5] / 10)
+        return v + ((t[1],) if npc else ())
+    do = None
+    if n.o is not None:
+        o = n.o[1]
+        if o is not None and o[4] in MAPNAME: do = (MAPNAME[o[4]], o[5] / 10, o[6] / 10)
+    return sp(n.p), do, sp(n.h, True)
 for zone, fn in zones:
     rows = load(fn)
     for fac, label in (("A", "Alliance"), ("H", "Horde")):
@@ -231,9 +309,12 @@ for zone, fn in zones:
             fid = idl[0] if idl else None
             pa, py = fv_pre(FV[fid][5]) if fid else (set(), set())
             inf = info(name, giver)
+            npick, ndo, nhand = note_spots(fid)
+            if npick and npick[0] == zone: x, y = npick[1], npick[2]
             qs.append({"id": fid or ("n:" + name), "name": name, "lvl": lvl, "min": int(FV[fid][3]) if fid else 0,
-                       "giver": giver, "gx": x, "gy": y, "do": inf.get("do"), "known": inf.get("known", False),
-                       "ti": inf.get("turnin"), "pre_all": pa, "pre_any": py})
+                       "giver": giver, "gx": x, "gy": y, "do": ndo or inf.get("do"),
+                       "known": inf.get("known", False) or is_delivery(fid),
+                       "ti": nhand or inf.get("turnin"), "pre_all": pa, "pre_any": py})
         if not qs: continue
         lines = ["# Zone guide for %s (%s): pick up quests, do them, turn them in." % (zone, label),
                  "# '?' = about here: the arrow follows the game's quest marker for that step.",
