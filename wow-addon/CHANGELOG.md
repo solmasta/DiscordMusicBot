@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.76-beta
+
+- Clean up log: new **Show all my quests** tick box lists every quest in your log, not just the ones you don't need, and a **Select all** button ticks them all (click again for Select none). With both you can abandon your whole quest log in one go; Abandon still needs a second click to confirm.
+- The clean up window is also in Settings > Maintenance ("Clean up quest log...", opens with all your quests shown), so you can reach it even when the guide has no Clean up log button. /fq cleanup all does the same.
+
 ## 0.9.75-beta
 
 - New: choose whether your route includes **group quests (elite)** and **dungeon quests**: Settings > "Include group quests (elite)" and "Include dungeon quests", or /fq group on|off and /fq dungeons on|off. Both are off by default and saved per character. When they're on, the guide marks those steps ("Group quest (elite): bring help", "Dungeon quest: bring a group", with the dungeon's name when known). Picking a dungeon in Guides > Dungeons still plans that dungeon's quests either way. Raid quests are never suggested.

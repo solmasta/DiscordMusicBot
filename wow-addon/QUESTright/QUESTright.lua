@@ -861,7 +861,7 @@ function usage()
     print("  /fq point <quest>         guide to a quest in your log (same as clicking it in the quest log)")
     print("  /fq summary               what you got done this session")
     print("  /fq mode [solo|coop]      how you quest: solo, or co-op with your party")
-    print("  /fq cleanup               clean up your quest log: abandon quests you don't need")
+    print("  /fq cleanup [all]         clean up your quest log: abandon quests you don't need (all: every quest)")
     print("  /fq group [on|off]        include group (elite) quests on your route")
     print("  /fq dungeons [on|off]     include dungeon quests on your route")
     print("  /fq list                  show saved quest waypoints and route")
@@ -2542,6 +2542,7 @@ optButton("Restore all defaults", 160, function()
     refreshOptions()
     say("Settings restored (learned data and saved stops kept).")
 end)
+optButton("Clean up quest log...", 150, function() if FQ_OpenCleanup then FQ_OpenCleanup(true) end end, 190)
 oy = oy - 34
 opt:SetHeight(-oy + 12)
 -- shrink the Settings window to fit small screens / big UI scales
@@ -7378,7 +7379,7 @@ local function entry(i)
 end
 
 -- { title, level, why, tick } for each quest in your log you don't need; tick = picked by default
-function FQ_CleanupList()
+function FQ_CleanupList(all)
     local out, me = {}, UnitLevel("player") or 1
     local solo = FQ_QuestMode and FQ_QuestMode() == "solo"
     for i = 1, logCount() do
@@ -7397,6 +7398,10 @@ function FQ_CleanupList()
                 elseif db.inclGroup ~= true and ((group and group > 1) or tag == "G") then
                     out[#out + 1] = { title = t, level = lvl, why = (group and group > 1) and ("group quest (" .. group .. " players)") or "group quest (elite)", tick = false }
                 end
+            end
+            -- "Show all my quests": the rest too (not ticked)
+            if all and not (out[#out] and out[#out].title == t) then
+                out[#out + 1] = { title = t, level = lvl, why = complete and "ready to turn in" or nil, tick = false }
             end
         end
     end
@@ -7428,27 +7433,37 @@ cTitle:SetText("Clean up your quest log")
 local cSub = mkText(cp, "GameFontHighlightSmall", 330)
 cSub:SetPoint("TOPLEFT", 14, -38)
 local rows, ticked, list = {}, {}, {}
-local go = mkButton(cp, "Abandon", 170, 24)
-local cancel = mkButton(cp, "Close", 80, 24)
-cp.go, cp.cancel = go, cancel
+local showAll = false
+local allChk = CreateFrame("CheckButton", nil, cp, "UICheckButtonTemplate")
+allChk:SetSize(22, 22)
+allChk:SetPoint("TOPLEFT", 12, -64)
+local allLbl = mkText(cp, "GameFontNormalSmall", 280)
+allLbl:SetPoint("LEFT", allChk, "RIGHT", 2, 0)
+allLbl:SetText("Show all my quests")
+local go = mkButton(cp, "Abandon", 150, 24)
+local selAll = mkButton(cp, "Select all", 90, 24)
+local cancel = mkButton(cp, "Close", 70, 24)
+cp.go, cp.cancel, cp.selAll, cp.allChk = go, cancel, selAll, allChk
 cancel:SetScript("OnClick", function() cp:Hide() end)
 local function countTicked() local n = 0 for _, e in ipairs(list) do if ticked[e.title] then n = n + 1 end end return n end
 local function setGo()
     local n = countTicked()
     go.confirm = nil
+    selAll:SetText((#list > 0 and n == #list) and "Select none" or "Select all")
     go:SetText(n > 0 and ("Abandon " .. n .. (n == 1 and " quest" or " quests")) or "Abandon")
     if n > 0 then go:Enable() else go:Disable() end
 end
 local function refresh()
-    list = FQ_CleanupList()
+    list = FQ_CleanupList(showAll)
+    allChk:SetChecked(showAll)
     local keep = {}
     for _, e in ipairs(list) do
         if ticked[e.title] == nil then keep[e.title] = e.tick else keep[e.title] = ticked[e.title] end
     end
     ticked = keep
     cSub:SetText(#list > 0 and "Tick the quests to get rid of. Abandoned quests leave your log for good (you can pick them up again later)."
-        or "Nothing to clean up: every quest in your log is still worth doing.")
-    local y = -70
+        or (showAll and "Your quest log is empty." or "Nothing to clean up: every quest in your log is still worth doing."))
+    local y = -90
     for i, e in ipairs(list) do
         local r = rows[i]
         if not r then
@@ -7463,18 +7478,28 @@ local function refresh()
         r.title = e.title
         r:ClearAllPoints(); r:SetPoint("TOPLEFT", 12, y)
         r:SetChecked(ticked[e.title] and true or false)
-        r.label:SetText(("|cff9d9d9d[%s]|r %s  |cffaaaaaa- %s|r"):format(tostring(e.level or "?"), e.title, e.why))
+        r.label:SetText(("|cff9d9d9d[%s]|r %s"):format(tostring(e.level or "?"), e.title) .. (e.why and ("  |cffaaaaaa- " .. e.why .. "|r") or ""))
         r:Show(); r.label:Show()
         y = y - 22
     end
     for i = #list + 1, #rows do rows[i]:Hide(); rows[i].label:Hide() end
     go:ClearAllPoints(); go:SetPoint("TOPLEFT", 14, y - 10)
-    cancel:ClearAllPoints(); cancel:SetPoint("LEFT", go, "RIGHT", 6, 0)
-    if #list > 0 then go:Show() else go:Hide() end
+    selAll:ClearAllPoints(); selAll:SetPoint("LEFT", go, "RIGHT", 6, 0)
+    cancel:ClearAllPoints(); cancel:SetPoint("LEFT", selAll, "RIGHT", 6, 0)
+    if #list > 0 then go:Show(); selAll:Show() else go:Hide(); selAll:Hide() end
+    if #list == 0 then cancel:ClearAllPoints(); cancel:SetPoint("TOPLEFT", 14, y - 10) end
     cp:SetHeight(-y + 46)
     setGo()
 end
 FQ_CleanupRefresh = function() if cp:IsShown() then refresh() end end
+allChk:SetScript("OnClick", function(self) showAll = self:GetChecked() and true or false; refresh() end)
+selAll:SetScript("OnClick", function()
+    -- ticks every quest listed, or clears them all when they're all ticked
+    local every = countTicked() == #list
+    for _, e in ipairs(list) do ticked[e.title] = not every end
+    for _, r in ipairs(rows) do if r:IsShown() then r:SetChecked(not every) end end
+    setGo()
+end)
 cp:SetScript("OnShow", refresh)
 go:SetScript("OnClick", function(self)
     if not self.confirm then
@@ -7492,15 +7517,18 @@ go:SetScript("OnClick", function(self)
     if C_Timer then C_Timer.After(0.5, function() FQ_CleanupRefresh(); if FQ_GuideRefresh then FQ_GuideRefresh() end end) end
     cp:Hide()
 end)
-function FQ_OpenCleanup() cp:Show() end
-handlers.cleanup = function() FQ_OpenCleanup() end
+function FQ_OpenCleanup(all)
+    if all ~= nil then showAll = all and true or false end
+    if cp:IsShown() then refresh() else cp:Show() end
+end
+handlers.cleanup = function(args) FQ_OpenCleanup((args or ""):lower():find("all") and true or nil) end
 handlers.clean = handlers.cleanup
 
 -- the guide's button: only shown when there's something to clean up
 local cb = mkButton(guide, "Clean up log", 140, 22)
 guide.cleanBtn = cb
 cb:Hide()
-cb:SetScript("OnClick", FQ_OpenCleanup)
+cb:SetScript("OnClick", function() FQ_OpenCleanup(false) end)
 cb:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
     GameTooltip:SetText("Clean up your quest log", 1, 1, 1)
