@@ -1,0 +1,28 @@
+name: QUESTright tests
+
+on:
+  pull_request:
+    paths:
+      - 'wow-addon/**'
+      - '.github/workflows/questright-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'wow-addon/**'
+      - '.github/workflows/questright-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install lupa==2.9
+      - run: sh wow-addon/tools/stress/run_all.sh
