@@ -1,0 +1,156 @@
+A Gift From Our Enemies | 36 | H | Krom'rosh | 59.4, 45.6
+A Message in Blood | 36 | H | Krom'rosh | 59.4, 45.6
+Food for the Taking | 36 | H | Krom'rosh | 59.4, 45.6
+Frazzlespark's Crate | 36 | H | Friz Frazzlespark | 77.1, 52.9
+The Goblin Trader | 36 | H | Kreza Darkthorn | 59.9, 46.0
+A Feast for Buzzards | 38 | H | Picked Carcass | 61.6, 58.8
+A Serving of Strength | 38 | H | Gorg | 58.6, 44.6
+Borrowed Blades | 38 | H | Kreza Darkthorn | 59.9, 46.0
+Bristle Hills Bandits | 38 | H | Kreza Darkthorn | 59.9, 46.0
+Fetch 'n' Fletch | 38 | H | Tan'jani | 58.1, 45.3
+Gnoll Infestation | 38 | H | Neza Bloodsnout | 60.5, 47.9
+Show Them How It's Done | 39 | H | Krom'rosh | 59.4, 45.6
+Song of the Strider | 39 | H | Neza Bloodsnout | 60.5, 47.9
+Stick 'Em | 39 | H | Tan'jani | 58.1, 45.3
+A Hunter's Quiver | 40 | H | Neza Bloodsnout | 60.5, 47.9
+Digging for Answers | 40 | H | Tran'gul | 59.5, 44.0
+Drive Them Back | 40 | H | Na'zok | 70.7, 28.1
+Feathers for Fletching | 40 | H | Neza Bloodsnout | 60.5, 47.9
+Land of Giants | 40 | H | Tran'gul | 59.5, 44.0
+Poison Tips | 40 | H | Neza Bloodsnout | 60.5, 47.9
+Sickening Lights | 40 | H | Clubtoe | 50.0, 47.0
+Snargl's Snout | 40 | H | Neza Bloodsnout | 60.5, 47.9
+Spread the Word | 40 | H | Clubtoe | 50.0, 47.0
+The Purple Ones | 40 | H | Clubtoe | 50.0, 47.0
+A Boar's Delight | 41 | H | Gobam | 67.0, 17.2
+A Treat for a Friend | 41 | H | Gobam | 67.0, 17.2
+Bloodmaster's Ring | 41 | H | Clugfist | 64.2, 15.7
+Clugfist's Decree | 41 | H | Clugfist | 64.2, 15.7
+Encroaching Twilight | 41 | H | Tran'gul | 59.5, 44.0
+Key Ingredients | 41 | H | Kreza Darkthorn | 59.9, 46.0
+King of the Wild Plains | 41 | H | Neza Bloodsnout | 60.5, 47.9
+Might Makes Right | 41 | H | Clugfist | 64.2, 15.7
+On the Other Side | 41 | H | Tan'jani | 58.1, 45.3
+Our Ogre Friend | 41 | H | Jezap Jinglesprocket | 65.6, 21.4
+Paletusk Harvesting | 41 | H | Na'zok | 70.7, 28.1
+Pay to Play | 41 | H | Jezap Jinglesprocket | 65.6, 21.4
+Rumblings of Discontent | 41 | H | Da'grosh | 33.5, 37.9
+Step One: Rock | 41 | H | Gorgegut | 69.7, 25.9
+Step Two: More Rock | 41 | H | Hamur | 67.2, 21.8
+Twilight Missives | 41 | H | Tran'gul | 59.5, 44.0
+Twilight No More! | 41 | H | Clubtoe | 50.0, 47.0
+A Token of Vengeance | 42 | H | Da'grosh | 33.5, 37.9
+Jom-jom's Escape | 42 | H | Jom-jom | 73.4, 24.7
+Unworthy Champion | 42 | H | Clugfist | 64.2, 15.7
+WANTED: Ghostmaw | 42 | H | WANTED! | 59.5, 47.0
+Rise Up! | 43 | H | Crag'rog | 27.7, 36.5
+The Wayward Warrior | 43 | H | Krom'rosh | 59.4, 45.6
+WANTED: Scoutmaster Vargas | 43 | H | Wanted | 59.6, 47.0
+Break Their Chains | 44 | H | Da'grosh | 33.5, 37.9
+Carving a Path | 44 | H | Da'grosh | 33.5, 37.9
+Tome of Twilight | 44 | H | Tran'gul | 59.5, 44.0
+Eye of Mugg | 45 | H | Krom'rosh | 59.4, 45.6
+It Is Time, Brother... | 45 | H | Da'grosh | 33.5, 37.9
+Bring Me His Head | 46 | H | Da'grosh | 33.5, 37.9
+Death to the Executioner | 46 | H | Crag'rog | 27.7, 36.5
+Eyes for the Watchman | 36 | A | Eleanor Holmsby | 43.4, 82.4
+Frazzlespark's Crate | 36 | A | Friz Frazzlespark | 77.1, 52.9
+Love Thy Neighbor | 37 | A | Cassandra Wheeler | 64.7, 82.9
+Southern Watch Gnoll Report | 37 | A | Cedric Dalton | 39.6, 74.7
+Stuff 'Em and Stick 'Em | 37 | A | Ember Bladewhisper | 66.2, 79.6
+The Lost Scout | 37 | A | Scout Bolain | 23.7, 67.8
+A Feast for Buzzards | 38 | A | Picked Carcass | 61.6, 58.8
+Apple of My Eye | 38 | A | Tessa Dawnbright | 63.9, 82.2
+Bats in the Belfry | 38 | A | Sister Rowland | 61.8, 83.1
+Coyote Huntin' | 38 | A | Benjy Wheeler | 54.9, 73.0
+Curious Trinkets | 38 | A | Ashe Amberhall | 66.8, 81.1
+Drink Up! | 38 | A | Innkeeper Zizplink | 78.8, 54.0
+Fit for a Princess | 38 | A | Tessa Dawnbright | 63.9, 82.2
+Foal Play | 38 | A | Benjy Wheeler | 54.9, 73.0
+Foreman's Plight | 38 | A | Bertrand Ironbrow | 63.4, 80.6
+Freshwater Fiends | 38 | A | Benjy Wheeler | 54.9, 73.0
+From Seed to Sprout | 38 | A | Halligan Turner | 41.2, 62.9
+Gnoll Infestation | 38 | A | Cedric Dalton | 39.6, 74.7
+Goes Down Smooth | 38 | A | Innkeeper Zizplink | 78.8, 54.0
+Hats Off | 38 | A | Robbie Holmsby | 43.3, 82.7
+High Stakes | 38 | A | Bertrand Ironbrow | 63.4, 80.6
+In Memoriam | 38 | A | Sister Rowland | 61.8, 83.1
+Keeping the Light On | 38 | A | Sister Rowland | 61.8, 83.1
+My Kingdom for a Horse | 38 | A | Demar Brant | 66.7, 81.0
+Out in the Field | 38 | A | Demar Brant | 66.7, 81.0
+Rescue Roundup | 38 | A | Lost Horse | 54.9, 73.0
+Stepped Out | 38 | A | Tessa Dawnbright | 63.9, 82.2
+Stolen Saws | 38 | A | Halligan Turner | 41.2, 62.9
+The Sharpest of Blades | 38 | A | Ember Bladewhisper | 66.2, 79.6
+Unsavory Plant Food | 38 | A | Halligan Turner | 41.2, 62.9
+Wheeler's Fleeing Steeds | 38 | A | Benjy Wheeler | 54.9, 73.0
+A Few Furs for Friz | 39 | A | Watcher Cornelius | 59.5, 64.0
+A Fur Trade | 39 | A | Watcher Cornelius | 59.5, 64.0
+Helping Hands | 39 | A | Hurley | 41.4, 64.5
+Hunting the Hunters | 39 | A | Watcher Cornelius | 59.5, 64.0
+If a Tree Falls, and No One Hears... | 39 | A | Curly | 46.1, 71.0
+Preventative Measures | 39 | A | Watcher Cornelius | 59.5, 64.0
+Rog'mar Supplies | 39 | A | Watcher Cornelius | 59.5, 64.0
+Song of the Strider | 39 | A | Watcher Cornelius | 59.5, 64.0
+The Rog'mar Situation | 39 | A | Watcher Cornelius | 59.5, 64.0
+Abominable Magics | 40 | A | Apprentice Claire | 47.7, 47.3
+All That's Left | 40 | A | Farmer Elbrim | 52.8, 42.4
+Clerical Quarantine | 40 | A | Brother Lowley | 65.5, 79.0
+Doctor's Orderly | 40 | A | Brother Lowley | 65.5, 79.0
+Indiscriminate Purge | 40 | A | Apprentice Claire | 47.7, 47.3
+Saving Sunnyglade | 40 | A | Demar Brant | 66.7, 81.0
+Scraps of Knowledge | 40 | A | Ashe Amberhall | 66.8, 81.1
+Snargl's Snout | 40 | A | Cedric Dalton | 39.6, 74.7
+Something's in the Water | 40 | A | Sister Rowland | 61.8, 83.1
+What We Lost | 40 | A | Farmer Elbrim | 52.8, 42.4
+Wound Dressings | 40 | A | Brother Lowley | 65.5, 79.0
+An Unsettling Discovery | 41 | A | Apprentice Claire | 47.7, 47.3
+Cut Off the Heads | 41 | A | Apprentice Claire | 47.7, 47.3
+From Port to Port | 41 | A | Friz Frazzlespark | 77.1, 52.9
+Her World | 41 | A | Gray Dawnbright | 78.8, 54.2
+Key Ingredients | 41 | A | Alphonse Dumas | 64.5, 82.0
+King of the Wild Plains | 41 | A | Watcher Cornelius | 59.5, 64.0
+Curios of Curiosity | 42 | A | Ashe Amberhall | 66.8, 81.1
+Lingering Essence | 42 | A | Sergeant Riftan | 30.7, 49.1
+Twilight Mementos | 42 | A | Sergeant Riftan | 30.7, 49.1
+Upstream Contamination | 42 | A | Sister Rowland | 61.8, 83.1
+WANTED: Blademaster Kaijo | 42 | A | Wanted | 65.9, 81.1
+WANTED: Ghostmaw | 42 | A | WANTED! | 65.6, 80.8
+A Miner Problem | 43 | A | Sergeant Riftan | 30.7, 49.1
+In Need of Relief | 43 | A | Watcher Cornelius | 59.5, 64.0
+A Small Favor | 44 | A | Ashe Amberhall | 66.8, 81.1
+An Ogre's Captive | 44 | A | Dunston Willis | 68.6, 12.7
+Carving a Path | 44 | A | Sergeant Riftan | 30.7, 49.1
+Dunston Checks Out | 44 | A | Dunston Willis | 68.6, 12.7
+No Soldier Left Behind | 44 | A | Sergeant Riftan | 30.7, 49.1
+The Western Front | 44 | A | Demar Brant | 66.7, 81.0
+Tome of Twilight | 44 | A | Ashe Amberhall | 66.8, 81.1
+Eye of Mugg | 45 | A | Demar Brant | 66.7, 81.0
+The Twilight Threat | 45 | A | Demar Brant | 66.7, 81.0
+Bring Me His Head | 46 | A | Sergeant Riftan | 30.7, 49.1
+News to Farholde | 46 | A | Sergeant Riftan | 30.7, 49.1
+Delivering Closure | 47 | A | Demar Brant | 66.7, 81.0
+Dying Wish | 47 | A | Marshal Ryan | 26.1, 40.8
+Saving Marshal Ryan | 47 | A | Demar Brant | 66.7, 81.0
+Gaseous Gold | 38 | B | Sleebo Fizzlespout | 68.2, 48.6
+Not My Circus | 38 | B | Jasper Geartoggle | 76.0, 52.6
+A Taste of the Sea | 40 | B | Fimbo Greasemitz | 79.0, 54.2
+Biting the Hand | 40 | B | Fuzzle | 47.3, 51.4
+I Know a Guy | 40 | B | Friz Frazzlespark | 77.1, 52.9
+Rock 'em and Sock 'em | 40 | B | Sleebo Fizzlespout | 68.2, 48.6
+Shipping and Handling | 40 | B | Friz Frazzlespark | 77.1, 52.9
+Saltwater Savages | 41 | B | Wharfmaster Whizzbuzz | 79.5, 52.7
+Clear 'em Out | 42 | B | Gelinda Coppergleam | 30.2, 69.1
+It Takes Guts | 42 | B | Argo Brinewhistle | 80.0, 52.5
+Proof of Profit | 42 | B | Gelinda Coppergleam | 30.2, 69.1
+Smuggler's Bargain | 42 | B | Captain Haynes | 91.2, 39.8
+Smuggler's Special | 42 | B | Friz Frazzlespark | 77.1, 52.9
+Terrors From the Deep | 42 | B | Painted Hide | 72.3, 61.9
+The Monster Surfaces | 42 | B | Argo Brinewhistle | 80.0, 52.5
+WANTED: Trapclaw | 42 | B | WANTED! | 78.5, 53.9
+Smuggler's Paradise | 43 | B | Friz Frazzlespark | 77.1, 52.9
+Unfriendly Competition | 43 | B | Wharfmaster Whizzbuzz | 79.5, 52.7
+A Blast Ye Scurvy Dogs! | 44 | B | Wharfmaster Whizzbuzz | 79.5, 52.7
+See Ya, Scallywags! | 44 | B | Wharfmaster Whizzbuzz | 79.5, 52.7
+Unchecked Expansion | 44 | B | Wharfmaster Whizzbuzz | 79.5, 52.7
+Admiral Lamora | 45 | B | Wharfmaster Whizzbuzz | 79.5, 52.7

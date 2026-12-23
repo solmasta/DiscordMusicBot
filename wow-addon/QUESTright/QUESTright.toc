@@ -1,0 +1,15 @@
+## Interface: 16001, 11507, 20504, 30403, 40402, 50503
+## Title: QUESTright
+## Notes: Zygor-style questing helper: arrow, step-by-step guide, quest order from your log and location, flight plans, leveling paths, dungeons.
+## X-License: GPL-3.0-or-later
+## Author: solmasta
+## Category: Quests
+## Version: 0.9.82-beta
+## OptionalDeps: Questie, QuestieDB
+## SavedVariables: QUESTrightDB, ForeverQuestingDB
+
+QUESTrightData.lua
+QUESTrightRoutes.lua
+QUESTrightTags.lua
+QUESTrightNotes.lua
+QUESTright.lua

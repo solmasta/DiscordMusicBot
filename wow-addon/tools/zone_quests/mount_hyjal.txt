@@ -1,0 +1,139 @@
+More Work? | 55 | A | Sefira Everbright | 15.7, 54.7
+Area Denial Skunks | 56 | A | Johun "Punchy" Dillas | 43.9, 37.8
+Branch Out | 56 | A | Fenwick Togglespring | 25.3, 75.9
+Ewe Wandered Off | 56 | A | Mirt | 15.9, 52.7
+More of the Same | 56 | A | Daythor Brellan | 15.6, 52.1
+Tree Free | 56 | A | Fenwick Togglespring | 25.3, 75.9
+Venom Maws | 56 | A | Quintus Wainworth | 79.8, 70.7
+Contents Under Pressure | 57 | A | Personal Survival Pack | 25.5, 74.6
+Feathers in Flight | 57 | A | Hnaz Blunderflame | 15.6, 50.0
+Fox Hole | 57 | A | Johun "Punchy" Dillas | 43.9, 37.8
+Now We're Cooking | 57 | A | Hnaz Blunderflame | 15.6, 50.0
+Resupply | 57 | A | Johun "Punchy" Dillas | 43.9, 37.8
+Supply Drop | 57 | A | Fenwick Togglespring | 25.3, 75.9
+The Western Post | 57 | A | Curious Crow | 48.3, 85.7
+Belle's Ring | 58 | A | Sefira Everbright | 15.7, 54.7
+Blight No More | 58 | A | Sefira Everbright | 15.7, 54.7
+Disturbed Grave | 58 | A | Unmarked Grave | 22.5, 48.7
+A Shaw Deal | 59 | A | Johun "Punchy" Dillas | 43.9, 37.8
+Avalanche of Corruption | 59 | A | Johun "Punchy" Dillas | 43.9, 37.8
+Final Death | 59 | A | Sefira Everbright | 15.7, 54.7
+Gathering Storm | 59 | A | Johun "Punchy" Dillas | 43.9, 37.8
+To the Summit of Eternity | 59 | A | Sefira Everbright | 15.7, 54.7
+A Rest Without Pain | 57 | H | Ortak Lomgok | 12.9, 52.9
+Farsight Guided | 57 | H | Thark Gorax | 79.9, 70.7
+Feathers in Flight | 57 | H | Zet'gan | 13.8, 54.8
+Herbs for the Bruised and Weary | 57 | H | Ortak Lomgok | 12.9, 52.9
+Leather for Inclement Weather | 57 | H | Zet'gan | 13.8, 54.8
+Now We're Cooking | 57 | H | Ortak Lomgok | 13.0, 52.8
+The Western Post | 57 | H | Curious Crow | 48.3, 85.7
+Blight No More | 58 | H | Zet'gan | 13.8, 54.8
+Tribal Colors | 58 | H | Troll Remains | 61.6, 41.5
+Wrap Return | 58 | H | Zet'gan | 13.8, 54.8
+Final Death | 59 | H | Zet'gan | 13.8, 54.8
+Flags of Our Forebears | 59 | H | Kal'tinzan | 13.8, 53.1
+To the Summit of Eternity | 59 | H | Zet'gan | 13.8, 54.8
+Head Scratcher | 60 | H | Zet'gan | 13.8, 54.8
+Beads for Brerufa | 1 | B | Brerufa | 20.6, 71.7
+Ancient Allies | 56 | B | Ketharas | 73.3, 81.9
+Bark Bite | 56 | B | Hyacinth | 54.0, 84.4
+Fine Feathered Friend | 56 | B | Fraxinus | 53.4, 84.3
+Hope for Hatchlings | 56 | B | Ketharas | 73.3, 81.9
+Kindling, Kinda | 56 | B | Kaylaena Springwhisper | 60.1, 61.2
+Leaves to Ligatures | 56 | B | Hyacinth | 54.0, 84.4
+One Person's Trash | 56 | B | Loose Cog | 75.3, 77.4
+Premiere Parts | 56 | B | Kaylaena Springwhisper | 60.1, 61.2
+Rites of Respect | 56 | B | Ketharas | 73.3, 81.9
+Rub Some Dirt In It | 56 | B | Hyacinth | 54.0, 84.4
+Seeds for a New Season | 56 | B | Ketharas | 73.3, 81.9
+Siegecraft | 56 | B | Kaylaena Springwhisper | 60.1, 61.2
+The Bounty of Nature | 56 | B | Ketharas | 73.3, 81.9
+The Dying Ancients | 56 | B | Fraxinus | 53.4, 84.3
+Violence Into Verdure | 56 | B | Ketharas | 73.3, 81.9
+Woods Workshop | 56 | B | Ketharas | 73.3, 81.9
+A Curious Question | 57 | B | Curious Crow | 48.3, 85.7
+A Prolific Source | 57 | B | Curious Crow | 48.3, 85.7
+Balance Through Strength | 57 | B | Brerufa | 20.6, 71.7
+Barkbound Blessings | 57 | B | Suma Mossmane | 20.8, 79.8
+Barkskin Beginnings | 57 | B | Elder Mistpaw | 21.8, 79.0
+Burrow Beetles | 57 | B | Dala Fairmaw | 21.0, 78.6
+Burrow Bonding | 57 | B | Elder Pinespeaker | 21.8, 79.4
+Celastrus the Bitter | 57 | B | Thylaen | 54.8, 84.6
+Crystalline Collection | 57 | B | Felflick | 48.6, 73.5
+Deal Dread to Deadwood | 57 | B | Elder Mistpaw | 21.8, 79.0
+Herbs of the Hollow | 57 | B | Fennar Mossmane | 20.2, 78.0
+Kits and Cats | 57 | B | Shalla'kal | 31.3, 50.3
+Meet the Elders | 57 | B | Osi Mistpaw | 21.1, 80.2
+Notation, Notation, Notation | 57 | B | Curious Crow | 48.3, 85.7
+Of Friend and Fur | 57 | B | Brerufa | 20.6, 71.7
+Prey and Predator | 57 | B | Kala'th | 28.7, 43.0
+Prickly Pinecones | 57 | B | Curious Crow | 48.3, 85.7
+Sacred Refreshment | 57 | B | Galvinquam Leafsyre | 32.9, 54.4
+Sweetpaw Jam | 57 | B | Osi Mistpaw | 21.1, 80.2
+Taste of Ash | 57 | B | Felflick | 48.6, 73.5
+The Experimental Method | 57 | B | Curious Crow | 48.3, 85.7
+The Staff of the Mountain | 57 | B | Ketharas | 73.3, 81.9
+Violent Venison | 57 | B | Jereman | 41.3, 45.3
+Water of Hyjal | 57 | B | Fennar Mossmane | 20.2, 78.0
+Wicked Wisdom | 57 | B | Elder Pinespeaker | 21.8, 79.4
+A Bit of the Sky | 58 | B | Skylord Omnuron | 54.3, 64.0
+A Fitting End | 58 | B | Felflick | 48.6, 73.5
+A Revenge Now Bitter | 58 | B | Felflick | 48.6, 73.5
+A Revenge So Sweet | 58 | B | Felflick | 48.6, 73.5
+Aid from Moonglade | 58 | B | Ketharas | 73.3, 81.9
+Amalgamated Marrow | 58 | B | Bone Pile | 40.8, 80.2
+Anywhere But Here | 58 | B | Veteran of the Third War | 20.4, 59.4
+Barkskin Breakout | 58 | B | Barkskin Matriarch | 31.5, 58.6
+Battle Recall | 58 | B | Embroidered Scabbard | 8.8, 46.5
+Bone Sweet Bone | 58 | B | Marrosis | 27.1, 50.0
+Ends Meet | 58 | B | Veteran of the Third War | 27.5, 50.9
+Eyes of the Watchers | 58 | B | Eluneth | 18.8, 62.0
+Fetid Corruption | 58 | B | Corrupted Growth | 48.5, 56.4
+Heading Up the Mountain | 58 | B | Curious Crow | 48.3, 85.7
+Highfeather Helper | 58 | B | Phoebe Highfeather | 54.5, 63.9
+Lifted by Legacy | 58 | B | Veteran of the Third War | 8.8, 46.5
+Mending Communications | 58 | B | Sebelia | 70.9, 51.5
+Open Season | 58 | B | Barkskin Matriarch | 31.5, 58.6
+Past Wing and Claw | 58 | B | Lisbael Highfeather | 42.1, 52.1
+Rubble Rummage | 58 | B | Kaylaena Springwhisper | 60.1, 61.2
+Stolen Life | 58 | B | Marrosis | 27.1, 50.0
+Taking to New Heights | 58 | B | Ketharas | 73.3, 81.9
+Tarnished Treasures | 58 | B | Phoebe Highfeather | 54.5, 63.9
+The Balance of Life and Death | 58 | B | Jereman | 41.3, 45.3
+The Capricious Corvid | 58 | B | Ketharas | 73.3, 81.9
+The Dying God | 58 | B | Velician | 36.7, 78.3
+The Hydra's Head | 58 | B | Felflick | 48.6, 73.5
+Wake Memories | 58 | B | Veteran of the Third War | 8.8, 46.5
+Windswept Wards | 58 | B | Thobon Sapclaw | 18.5, 78.6
+A Clever Creature | 59 | B | Jereman | 41.3, 45.3
+As the Crow Flies | 59 | B | Elaena Moonwhisper | 43.8, 32.2
+Ashes of the Legion Ascent | 59 | B | Renalard | 60.0, 49.4
+Blademaster's Bonfires | 59 | B | Yashiro | 49.3, 32.6
+Blind Vengeance | 59 | B | Maerion Thaelemaches | 63.3, 25.9
+Cleansing Winds | 59 | B | Marn Euhorn | 68.3, 46.7
+Maerion's Misery | 59 | B | Maerion Thaelemaches | 63.3, 25.9
+Paying Back the Pact | 59 | B | Tiala Whitemane | 68.8, 50.6
+Siphoned Ephemeral Essence | 59 | B | Elaena Moonwhisper | 43.8, 32.2
+Spear of the Skylord | 59 | B | Skylord Omnuron | 54.3, 64.0
+Stemming the Demon Tide | 59 | B | Witherbeard | 43.7, 31.9
+To Outfox a Demon | 59 | B | Renalard | 60.0, 49.4
+Trail Assist | 59 | B | Galvinquam Leafsyre | 32.9, 54.4
+A Thorn in the Paw | 60 | B | Tiala Whitemane | 68.8, 50.6
+A Thorny Solution | 60 | B | Tiala Whitemane | 68.8, 50.6
+Arch Absolution | 60 | B | Marn Euhorn | 68.3, 46.7
+Bait the Beast | 60 | B | Fayran Elthas | 68.7, 46.8
+Blackthorne Blackout | 60 | B | Rhylin Stonethorn | 70.7, 51.2
+Challenger of the Gods | 60 | B | Bookshelf | 76.9, 35.4
+Cult Closure | 60 | B | Thisalee Crow | 69.0, 50.0
+Drawing Down the Malevolent | 60 | B | Elaena Moonwhisper | 43.8, 32.2
+Drum Up Trouble | 60 | B | Kaylaena Springwhisper | 60.1, 61.2
+Memory Mist | 60 | B | Thisalee Crow | 69.0, 50.0
+Power Wash | 60 | B | Marn Euhorn | 68.3, 46.7
+Return to Jereman | 60 | B | Tiala Whitemane | 68.8, 50.6
+Rootwork | 60 | B | Marn Euhorn | 68.3, 46.7
+Soldier's Solace | 60 | B | Veteran of the Third War | 27.5, 50.9
+Summit Sentries | 60 | B | Tiala Whitemane | 68.8, 50.6
+Twisted Tools | 60 | B | Toron Rockhoof | 68.9, 48.4
+Ve'han's Fall | 60 | B | Tiala Whitemane | 68.8, 50.6
+Work Well Done | 60 | B | Tiala Whitemane | 68.8, 50.6
+Yashiro's Windwalk | 60 | B | Yashiro | 49.3, 32.6
