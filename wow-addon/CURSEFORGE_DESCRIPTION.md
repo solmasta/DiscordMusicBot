@@ -53,7 +53,7 @@ QUESTright asks once per character ("How will you quest?"). The guide's **Solo /
 **Useful commands**
 - `/fq`: open the guide
 - `/fq guides`: built-in guides, leveling paths and imported guides
-- `/fq area`: choose a zone
+- `/fq pick`: choose a zone
 - `/fq team`: co-op window
 - `/fq options`: settings
 - `/fq why`: where the current step's location came from (handy for bug reports)
