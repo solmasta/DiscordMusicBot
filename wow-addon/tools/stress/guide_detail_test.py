@@ -11,17 +11,20 @@ L.execute("MOCK.player.faction = 'Horde'")
 for mid, nm in ((2652, "Shen'dralas"), (2548, "Riverglades"), (2521, "Zephras Isle"), (2482, "Mount Hyjal")):
     L.execute("MOCK.ensureMap(%d); MOCK.maps[%d].name = %r; MOCK.maps[%d].mapType = 3" % (mid, mid, nm, mid))
 # 1. A Boar's Delight: what, where, elites, hand in
-L.execute("MOCK.questLog = { { title = \"A Boar's Delight\", level = 41, questID = 94734, objectives = { { text = 'Sweetberry: 0/8', type = 'item', finished = false } } } }")
+L.execute("MOCK.questLog = { { title = \"A Boar's Delight\", level = 41, questID = 94734, objectives = { { text = 'Sweetberry: 0/8', type = 'item', finished = false }, { text = 'Riverweed: 0/12', type = 'item', finished = false } } } }")
 t = L.execute("return FQ_HintTextFor({ key = \"A Boar's Delight\", stage = 2, map = 2548, x = 0.79, y = 0.36 })")
 check("Gather 8 Sweetberry and 12 Riverweed" in t, "the do step says what the quest asks")
-check("8 Sweetberry - Windstead (79.1, 36.2)" in t and "12 Riverweed - Rog'mar (59.2, 40.5)" in t, "and where each objective is, with coordinates")
+spots = L.execute("local o = {} for _, g in ipairs(FQ_ObjectiveGroups(\"A Boar's Delight\")) do for _, p in ipairs(g.pts) do o[#o+1] = string.format('%s (%.1f, %.1f)', g.name, p.x * 100, p.y * 100) end end return table.concat(o, '|')").split('|')
+import re
+said = re.findall(r'\d+ (Sweetberry|Riverweed) - [^(]+(\([\d., ]+\))', t)
+check(len(said) == 2 and all('%s %s' % x in spots for x in said), "and where each objective is, at the arrow's own spots (%s)" % said)
 check("Gul'gash (49)" in t, "and the elites nearby")
 check("hand in to Gobam at Bolder'ok (67.0, 17.2)" in t, "and who to hand it in to, where")
 t1 = L.execute("return FQ_HintTextFor({ key = 'A Treat for a Friend', stage = 1, map = 2548, x = 0.67, y = 0.17, npc = 'Gobam' })")
 check("Pick up from" in t1, "a pick-up step says who gives it and where (%s)" % t1.split("\n")[0])
 # 2. the arrow: the objective spots of a Forever quest
 g = L.execute("local g = FQ_ObjectiveGroups(\"A Boar's Delight\") return g and (#g .. ':' .. g[1].name .. ':' .. g[1].pts[1].map .. ':' .. g[1].pts[1].x) or 'none'")
-check(g == "2:Sweetberry:2548:0.791", "the arrow knows the real objective spots (%s)" % g)
+check(g == "2:Sweetberry:2548:0.787", "the arrow knows the real objective spots (%s)" % g)
 # 3. another class's quest leaves the guide, silently
 L.execute("UnitClass = function() return 'Warrior', 'WARRIOR', 1 end")
 cls = L.execute("for id, m in pairs(QUESTRIGHT_CLASSES) do if m == 64 and QUESTRIGHT_DATA[id] and QUESTRIGHT_DATA[id][4] ~= 'A' then return id end end")

@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.9.82-beta
+
+**Dead ends**
+- **All guides are rebuilt from corrected quest data.** The old guides held about 750 quests that aren't in the game (or not yet) and 175 holiday quests. Those are gone.
+- **Steps that were missing are in.** Around 1,000 quests went straight from pick-up to hand-in without saying what to do. They now have their "do" step, with the place.
+- **Fixed: "go and talk to X" quests got stuck.** The game never marks them complete, so the guide waited forever. They now count as ready to hand in.
+- **Dungeon entrances corrected.** The Stockade and Ruins of Lordaeron pointed to the wrong place, and nine dungeons had no entrance at all.
+- Steps say when something is inside a dungeon, who drops it, or who sells it.
+- More of WoW Forever's own quests with elite targets are marked as group quests. Quests for one race only show for that race. Battleground quests stay out of the guides.
+- Zone guides are planned for solo play first, with less walking back and forth. Group, class and dungeon quests are fitted in where they cost the least extra walking.
+
+**Arrow**
+- **The arrow stays with you while you work a camp.** It used to jump to another spot the moment you arrived. It now moves on when you've left, or after a minute and a half without progress.
+- On the way it keeps to one spot instead of switching between two.
+- Fixed: it could keep pointing at a mob you'd finished when its name was part of another one (Plaguehound and Plaguehound Runt).
+- The places listed in the text are now the same spots the arrow uses.
+
+**Co-op**
+- **The guide waits for your party.** A step moves on when everyone who is with you and can do it has done it. Before, it moved on as soon as the leader was done. Nobody is waited for when they're offline, far away, on their own route or stuck, and Skip always goes on. You can switch it off: Settings > Wait for my party.
+- **Everyone's arrow is useful to them.** Done before your partner? It leads you to them and shows what they still need. Missing the quest? It takes you to the quest giver first, if that's close.
+- Fixed: with different versions in one party, followers lost the leader's route every 30 seconds.
+- Fixed: a leader who updated in the middle of a guide could send followers the wrong steps.
+- Everyone in the party should update.
+
+If you're in the middle of a guide, it restarts with the corrections. Quests you've done or skipped stay out.
+
 ## 0.9.81-beta
 
 - **Fixed: the guide text and the arrow could give different directions.** The text measured to a different place than the arrow. The arrow, the distance line, the text and your route now all use the same spot and show the same number.

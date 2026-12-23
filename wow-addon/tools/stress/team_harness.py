@@ -1,9 +1,14 @@
 """Shared helpers: several simulated QUESTright clients with party addon messages between them."""
-import os, sys
+import re, os, sys
 from lupa import lua51
 HERE = os.path.dirname(os.path.abspath(__file__))
 ADDON = os.environ.get("QR_ADDON") or os.path.join(HERE, "..", "..", "QUESTright")
 FILES = [l.strip() for l in open(os.path.join(ADDON, "QUESTright.toc"), encoding="utf-8") if l.strip().endswith(".lua")]
+
+def guide_name(zone, side):
+    """the built-in guide for a zone (its levels, in the name, change with the data)"""
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "QUESTright", "QUESTrightRoutes.lua"), encoding="utf-8").read()
+    return re.search(r'name = "(%s \d+-\d+ quests \(%s\))"' % (re.escape(zone), side), src).group(1)
 
 class Team:
     def __init__(self, names, levels=None, surnames=False):
@@ -27,6 +32,7 @@ class Team:
         G = L.globals()
         L.execute(open(os.path.join(HERE, "mock_wow.lua"), encoding="utf-8").read())
         G.MOCK.installQuestAPI("classic")
+        G.MOCK.version = getattr(self, "version", None)
         G.MOCK.surnames = getattr(self, "surnames", False)
         p = G.MOCK.player
         p.name, p.faction, p.race, p.level, p.map, p.x, p.y = name, "Horde", "Orc", self.levels[name], 1411, 0.5, 0.5
@@ -134,8 +140,17 @@ class Team:
                                 self.clients[t][1].MOCK.event(ev, m.msg, n + "-Forever")
             if self.drop_until > 0:
                 self.drop_until -= 1
+            self.places()
             for L, G in self.clients.values():
                 G.MOCK.advance(0.5)
+
+    def places(self):
+        """tell every client where the other party members are, and who is offline"""
+        at = {n: (G.MOCK.player.map, G.MOCK.player.x, G.MOCK.player.y) for n, (L, G) in self.clients.items()}
+        for n, (L, G) in self.clients.items():
+            L.execute("MOCK.where = {" + ",".join(
+                "[%s] = { map = %d, x = %r, y = %r }" % (('"%s"' % o,) + at[o]) if o in at else '["%s"] = { offline = true }' % o
+                for o in set(self.party) - {n} if o in at or o in self.saved) + "}")   # (never had a client: plays without QUESTright)
 
     def state(self, n):
         L = self.clients[n][0]

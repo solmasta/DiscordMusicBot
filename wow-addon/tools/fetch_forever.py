@@ -2,7 +2,7 @@
 one page per second: quest number, name, level, minimum level, faction, "Complete first" quests
 and quest giver. Writes bof.json (and a page cache) in the current folder (or $FV_OUT).
 Usage: python3 tools/fetch_forever.py riverglades zephras-isle shendralas mount-hyjal
-Then: python3 tools/build_forever.py bof.json QUESTright/QUESTrightForever.lua"""
+Then: python3 tools/build_forever.py bof.json tools/data/forever_facts.lua"""
 import re, json, os, sys, time, subprocess, html
 OUT = os.environ.get("FV_OUT") or os.getcwd(); CACHE = os.path.join(OUT, "cache"); os.makedirs(CACHE, exist_ok=True)
 UA = "QUESTright-data-builder (one request per second)"

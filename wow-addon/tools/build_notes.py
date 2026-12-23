@@ -3,21 +3,19 @@
 WoW Forever's own quests, where each objective is (place name and coordinates), who takes the
 quest back and where, and elites nearby.
 
-Usage: build_notes.py <questiedb checkout> <bindonforever cache dir> <out.lua>
+Usage: build_notes.py <dump folder (dump_questiedb.lua)> <bindonforever cache dir> <out.lua>
 Sources: QuestieDB's Forever data (objective text, GPL v3) and bindonforever.com quest pages
 (facts only, with credit; cached by fetch_forever.py at one request a second).
 """
-import glob, os, re, sys, lupa
+import glob, os, re, sys
+from lupa import lua51 as lupa
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, here)
 from parse_bof_quest import parse
 qdb, cache, out = sys.argv[1], sys.argv[2], sys.argv[3]
 L = lupa.LuaRuntime(unpack_returned_tuples=True)
-def block(path, marker):
-    s = open(path, encoding="utf-8").read()
-    i = s.index(marker); i = s.index("[[", i) + 2; j = s.index("]]", i)
-    return L.execute(s[i:j])
-quests = block(qdb + "/data/Forever/foreverQuestDB.lua", "QuestieDB.questData")
+quests, hid = [L.execute(open(os.path.join(qdb, f + ".lua"), encoding="utf-8").read()) for f in ("quest", "hidden")]
+HIDDEN = {int(k) for k in hid.hidden.keys()} | {int(k) for k in hid.event.keys()}
 # zone names -> uiMapID, as QUESTright knows them
 src = open(os.path.join(here, "..", "QUESTright", "QUESTright.lua"), encoding="utf-8").read()
 ZN = {}
@@ -43,6 +41,7 @@ rows, nf, ns = [], 0, 0
 seen = set()
 for f in sorted(glob.glob(os.path.join(cache, "quest_*.html"))):
     qid = int(re.search(r"quest_(\d+)", f).group(1))
+    if qid in HIDDEN: continue
     p = parse(open(f, encoding="utf-8", errors="ignore").read())
     if not p or not p["text"]: continue
     parts = ["t=" + esc(short(p["text"]))]
@@ -60,7 +59,7 @@ for f in sorted(glob.glob(os.path.join(cache, "quest_*.html"))):
     rows.append("[%d]={%s}" % (qid, ",".join(parts))); seen.add(qid); nf += 1
 for k in sorted(quests.keys()):
     qid = int(k)
-    if qid in seen: continue
+    if qid in seen or qid in HIDDEN: continue
     t = quests[k][8]
     if t is None: continue
     txt = " ".join(str(t[i]) for i in sorted(t.keys()) if t[i])

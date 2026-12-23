@@ -32,11 +32,25 @@ check("(nearest spot)" in str(arrow_title), "arrow says it's the nearest spot: %
 A.execute("FQ_GuideRefresh()")
 sub = A.execute("return ForeverQuestingGuide.sub:GetText()")
 check("to the nearest" in str(sub) and "spot" in str(sub), "guide shows the distance to the nearest spot: %s" % sub)
-# walk onto it: the arrow moves on to another spot
+# walk onto it: the arrow stays there while you work the camp...
 x, y = s1.split("@")[1].split(",")
 A.execute("MOCK.player.x, MOCK.player.y = %s, %s" % (x, y))
 s2 = spot()
-check(s2 and s2 != s1, "reached that spot: the arrow moves on to the next one (%s)" % s2)
+check(s2 == s1, "reached that spot: the arrow stays there (%s)" % s2)
+here = A.execute("return ForeverQuestingArrow.dist:GetText()")
+check("You're here" in str(here), "and says you're there: %s" % here)
+A.execute("MOCK.player.x = MOCK.player.x + 0.008")          # 40 yards off, after another sailor
+check(spot() == s1, "still the same spot a few steps away")
+A.execute("MOCK.advance(60); MOCK.questLog[1].objectives[1].text = 'Kul Tiras Sailor slain: 5/10'"); spot(); A.execute("MOCK.advance(60)")
+check(spot() == s1, "and while you make progress there")
+A.execute("MOCK.advance(95)")
+s2 = spot()
+check(s2 and s2 != s1, "nothing for a minute and a half: on to the next one (%s)" % s2)
+# a name that's part of another name (Plaguehound / Plaguehound Runt): the finished one is left alone
+A.execute("QS0 = MOCK.questLog; MOCK.questLog = { { title = 'Demon Dogs', level = 55, questID = 5542, objectives = { { text = 'Plaguehound Runt slain: 0/20' }, { text = 'Plaguehound slain: 10/10', done = true }, { text = 'Frenzied Plaguehound slain: 0/5' } } } }")
+dogs = A.execute("local o = {} for _, l in ipairs(FQ_WhereLines('Demon Dogs')) do o[#o + 1] = l:match('^(.-) %-') end return table.concat(o, ', ')")
+check(dogs == "Plaguehound Runt, Frenzied Plaguehound", "a finished mob whose name is part of another's isn't looked for any more (%s)" % dogs)
+A.execute("MOCK.questLog = QS0")
 # finish the sailors and marines: only the lieutenant is left
 A.execute("for i = 1, 2 do MOCK.questLog[1].objectives[i].done = true end")
 s3 = spot()

@@ -4,7 +4,7 @@ import os, sys, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("tt", os.path.join(HERE, "team_harness.py"))
 tt = importlib.util.module_from_spec(spec); spec.loader.exec_module(tt)
-GUIDE = os.environ.get("QR_GUIDE", "Durotar 1-45 quests (Horde)")
+GUIDE = os.environ.get("QR_GUIDE") or tt.guide_name("Durotar", "Horde")
 
 def snap(T, n):
     L = T.clients[n][0]

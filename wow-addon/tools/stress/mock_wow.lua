@@ -196,7 +196,7 @@ function GetCursorPosition() return 500, 400 end
 function IsShiftKeyDown() return MOCK.shift or false end
 function GetTime() return MOCK.now end
 function GetRealmName() return "Forever" end
-function GetAddOnMetadata(_, field) if field == "Version" then return "test" end end
+function GetAddOnMetadata(_, field) if field == "Version" then return MOCK.version or "test" end end
 C_AddOns = { GetAddOnMetadata = GetAddOnMetadata }
 
 C_Timer = {}
@@ -261,14 +261,25 @@ function CreateVector2D(x, y)
     return v
 end
 
+MOCK.where = {}          -- party members: name -> { map, x, y, offline }
 C_Map = {}
 function C_Map.GetMapInfo(id)
     local m = MOCK.maps[id]
     if not m then return nil end
     return { mapID = id, name = m.name, parentMapID = m.parentMapID, mapType = m.mapType }
 end
-function C_Map.GetBestMapForUnit() return MOCK.player.map end
-function C_Map.GetPlayerMapPosition(map)
+function C_Map.GetBestMapForUnit(unit)
+    local i = tonumber(tostring(unit):match("^party(%d)$"))
+    if i then local w = MOCK.where[MOCK.party[i] or ""] return w and not w.offline and not MOCK.inInstance and w.map or nil end
+    return MOCK.player.map
+end
+function C_Map.GetPlayerMapPosition(map, unit)
+    if unit and unit ~= "player" then
+        local i = tonumber(tostring(unit):match("^party(%d)$"))
+        local w = i and MOCK.where[MOCK.party[i] or ""]
+        if not w or w.offline or w.map ~= map or MOCK.inInstance then return nil end
+        return CreateVector2D(w.x, w.y)
+    end
     if map ~= MOCK.player.map then return nil end
     return CreateVector2D(MOCK.player.x, MOCK.player.y)
 end
@@ -326,6 +337,11 @@ function MOCK.systemMessage(msg)
         if fn(nil, "CHAT_MSG_SYSTEM", msg) then return end
     end
     MOCK.systemShown[#MOCK.systemShown + 1] = msg
+end
+function UnitIsConnected(u)
+    local i = type(u) == "string" and tonumber(u:match("^party(%d)$"))
+    local w = i and MOCK.where[MOCK.party[i] or ""]
+    return not (w and w.offline)
 end
 function UnitExists(u)
     if u == "player" then return true end
@@ -401,7 +417,7 @@ function MOCK.installQuestAPI(style)
             local q = MOCK.questLog[i or MOCK.selected]
             local o = q and q.objectives and q.objectives[j]
             if not o then return nil end
-            return o.text, "monster", o.done
+            return o.text, "monster", (o.done or o.finished)
         end
         function GetQuestsCompleted() local t = {}; for k in pairs(MOCK.completed) do t[k] = true end; return t end
     else
@@ -416,7 +432,7 @@ function MOCK.installQuestAPI(style)
             for _, q in ipairs(MOCK.questLog) do
                 if q.questID == id then
                     local out = {}
-                    for _, o in ipairs(q.objectives or {}) do out[#out + 1] = { text = o.text, type = "monster", finished = o.done, numFulfilled = o.done and 1 or 0 } end
+                    for _, o in ipairs(q.objectives or {}) do out[#out + 1] = { text = o.text, type = "monster", finished = (o.done or o.finished) and true or false, numFulfilled = (o.done or o.finished) and 1 or 0 } end
                     return out
                 end
             end

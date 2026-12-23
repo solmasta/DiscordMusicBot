@@ -1,5 +1,5 @@
 """Simulated test (0.9.72): Riverglades pickups you can't take yet (Gobam's chain) aren't in the
-route at all, and join it when they unlock. Uses the real QUESTrightForever.lua. Mock client only."""
+route at all, and join it when they unlock. Uses the real quest data. Mock client only."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import team_harness as tt
@@ -7,9 +7,9 @@ T = tt.Team(["Alice"], levels={"Alice": 42}); check = T.check
 L, G = T.clients["Alice"]
 L.execute("MOCK.player.faction = 'Horde'")
 m = L.execute("return MOCK.player.map")
-ids = L.execute("""local o = {} for id, r in pairs(QUESTRIGHT_FOREVER) do if r[1] == "Bloodmaster's Ring" or r[1] == "Our Ogre Friend" then o[#o+1] = r[1] .. "=" .. id end end table.sort(o) return table.concat(o, ",")""")
+ids = L.execute("""local o = {} for id, r in pairs(QUESTRIGHT_DATA) do if r[1] == "Bloodmaster's Ring" or r[1] == "Our Ogre Friend" then o[#o+1] = r[1] .. "=" .. id end end table.sort(o) return table.concat(o, ",")""")
 print("ids", ids)
-ring = int(L.execute("return tonumber(QUESTRIGHT_FOREVER[94733][5])"))       # the ring quest Our Ogre Friend needs
+ring = int(L.execute("return tonumber((QUESTRIGHT_DATA[94733][11]:match('%d+')))"))       # the ring quest Our Ogre Friend needs
 ogre = 94733
 L.execute("MOCK.questLog = { { title = \"Bloodmaster's Ring\", level = 41, questID = %d, objectives = {} } }" % ring)
 steps = [("A Treat for a Friend", "Gobam", 1), ("A Boar's Delight", "Gobam", 1), ("Our Ogre Friend", "Jezap Jinglesprocket", 1),
@@ -33,13 +33,13 @@ check(cur() == "Our Ogre Friend", "and it's the next step, you're at the camp (%
 L.execute("MOCK.event('QUEST_TURNED_IN', %d, 0, 0); FQ_CheckProgress()" % ogre)
 check("A Boar's Delight" in keys() and "A Treat for a Friend" not in keys(), "then A Boar's Delight (%s)" % keys())
 # level: a quest with a higher minimum level stays out
-hi = L.execute("for id, r in pairs(QUESTRIGHT_FOREVER) do if r[3] >= 45 and r[5] == '' and (r[4] == '' or r[4] == 'H') then return r[1] end end")
+hi = L.execute("for id, r in pairs(QUESTRIGHT_DATA) do if id > 90000 and r[3] >= 45 and r[11] == '' and (r[4] == '' or r[4] == 'H') and not FQ_SharedName(r[1]) and not FQ_NotForMe(id) then return r[1] end end")
 if hi:
     check(L.execute("return FQ_PickupBlocked(%r)" % hi) is not None, "a quest needing a higher level is held back (%s)" % hi)
 # the other faction's quests stay out
-al = L.execute("for id, r in pairs(QUESTRIGHT_FOREVER) do if r[4] == 'A' and r[3] <= 42 and r[5] == '' then local n = 0 for _, r2 in pairs(QUESTRIGHT_FOREVER) do if r2[1] == r[1] then n = n + 1 end end if n == 1 then return r[1] end end end")
+al = L.execute("for id, r in pairs(QUESTRIGHT_DATA) do if id > 90000 and r[4] == 'A' and r[3] <= 42 and r[11] == '' and not FQ_SharedName(r[1]) then return r[1] end end")
 if al:
-    check(L.execute("return FQ_PickupBlocked(%r)" % al) == "faction", "Alliance-only quests are left out for Horde (%s)" % al)
+    check(L.execute("return FQ_PickupBlocked(%r)" % al) == "done", "Alliance-only quests are left out for Horde (%s)" % al)
 # Friz: Smuggler's Paradise needs one of two quests; I Know a Guy is three quests further on
 L.execute("FQ_DBView().doneIds = FQ_DBView().doneIds or {}; FQ_DBView().doneIds[94928] = true")
 check(L.execute("return FQ_PickupBlocked(\"Smuggler's Paradise\", 'Friz Frazzlespark')") is None, "Smuggler's Paradise: one of its two earlier quests is enough")

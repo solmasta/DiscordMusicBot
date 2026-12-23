@@ -1,64 +1,64 @@
 #!/usr/bin/env python3
 """Builds QUESTright/QUESTrightTags.lua: which WoW Forever quests are group (elite), dungeon
-or raid quests. From QuestieDB's Forever data (a quest whose zone is a dungeon) and Questie's
-quest tag corrections (GPL-3). The game is asked too, at run time (GetQuestTagInfo).
+or raid quests. From QuestieDB's corrected Forever data (a quest done inside a dungeon, or one
+that has you kill elites) and Questie's quest tag corrections (GPL-3). The game is asked too, at
+run time (GetQuestTagInfo).
 
-Usage: build_tags.py <questiedb checkout> <questie checkout> <output.lua>
+Usage: build_tags.py <dump folder> <questiedb checkout> <questie checkout> <QUESTrightData.lua> <output.lua>
 """
-import re, sys, lupa
-qdb, questie, out = sys.argv[1], sys.argv[2], sys.argv[3]
+import os, re, sys
+from lupa import lua51 as lupa
+dump, qdb, questie, data, out = sys.argv[1:6]
 L = lupa.LuaRuntime(unpack_returned_tuples=True)
-
-def block(path, marker):
-    s = open(path, encoding="utf-8").read()
-    i = s.index(marker); i = s.index("[[", i) + 2; j = s.index("]]", i)
-    return L.execute(s[i:j])
-
-quests = block(qdb + "/data/Forever/foreverQuestDB.lua", "QuestieDB.questData")
-ids = {int(k) for k in quests.keys()}
+quests, npcs, items = [L.execute(open(os.path.join(dump, f + ".lua"), encoding="utf-8").read()) for f in ("quest", "npc", "item")]
+L.execute(open(data, encoding="utf-8").read())
+D = L.eval("QUESTRIGHT_DATA")
+ids = {int(k) for k in D.keys()}
 
 # dungeon (and raid) area IDs, with their alternative IDs
 dz = open(qdb + "/support/Forever/Zones/dungeons.lua", encoding="utf-8").read()
-area = {}
-for m in re.finditer(r'\[(\d+)\]\s*=\s*\{"([^"]+)",(nil|\{[\d,\s]*\})', dz):
+area, names = {}, set()
+for m in re.finditer(r'^\s*\[(\d+)\]\s*=\s*\{"([^"]+)",\s*(nil|\{[\d,\s]*\})', dz, re.M):
     area[int(m.group(1))] = m.group(2)
     if m.group(3) != "nil":
         for a in re.findall(r"\d+", m.group(3)): area[int(a)] = m.group(2)
-RAIDS = ("Molten Core", "Onyxia", "Blackwing Lair", "Zul'Gurub", "Ahn'Qiraj", "Naxxramas", "Ruins of Ahn'Qiraj")
-npcs = block(qdb + "/data/Forever/foreverNpcDB.lua", "QuestieDB.npcData")
-objs = block(qdb + "/data/Forever/foreverObjectDB.lua", "QuestieDB.objectData")
-items = block(qdb + "/data/Forever/foreverItemDB.lua", "QuestieDB.itemData")
+RAIDS = ("Molten Core", "Onyxia", "Blackwing Lair", "Zul'Gurub", "Ahn'Qiraj", "Naxxramas", "Ruins of Ahn'Qiraj", "Hyjal Summit", "Karazhan")
 def keys(t): return [t[k] for k in t.keys()] if t is not None else []
-def spawn_areas(ent, idx):
-    sp = ent[idx] if ent is not None else None
-    return [int(a) for a in sp.keys()] if sp is not None else []
-def objective_areas(q):
-    """the areas where the quest's objectives spawn (creatures, objects, item drops)"""
-    out, ob = [], q[10]
-    if ob is None: return out
-    for c in keys(ob[1]):
-        if c and c[1] and npcs[c[1]] is not None: out += spawn_areas(npcs[c[1]], 7)
-    for o in keys(ob[2]):
-        if o and o[1] and objs[o[1]] is not None: out += spawn_areas(objs[o[1]], 4)
+def raid(n): return "R" if any(r in n for r in RAIDS) else "D"
+# A quest is a dungeon quest when something it needs is only found inside one ("@i=" in our data),
+# or when it's filed under a dungeon and no place outside is known for it. Filed under a dungeon
+# but done outside (Pool of Tears, at the pool) it isn't one.
+tags = {}
+# battlegrounds (Alterac Valley, Warsong Gulch, Arathi Basin, Darkspear Islands): by area and map
+BG_AREA, BG_MAP = {2597, 3277, 3358, 16606}, {1459, 1460, 1461, 2524}
+def battle(qid):
+    if int(quests[qid][17] or 0) in BG_AREA: return True
+    if re.search(r"Darkspear Islands|Alterac Valley|Warsong Gulch|Arathi Basin|Care Package$", str(D[qid][1])): return True
+    m = {int(x) for x in re.findall(r"(\d+):\d+:\d+", (D[qid][10] or "") + (D[qid][7] or ""))}
+    return bool(m & BG_MAP)
+for qid in ids:
+    if battle(qid): tags[qid] = "P"; continue
+    g = D[qid][10] or ""
+    ins = re.search(r"@i=([^|@]+)", g)
+    z = int(quests[qid][17] or 0)
+    if ins: tags[qid] = raid(ins.group(1))
+    elif z in area and not g and "d" not in (D[qid][12] or ""): tags[qid] = raid(area[z])
+# Something to kill that's elite (and isn't your side's own, to talk to): a group quest
+def elite(n):
+    e = npcs[n]
+    return e is not None and int(e[6] or 0) in (1, 2, 3) and not e[13]
+ne = 0
+for qid in ids:
+    ob = quests[qid][10]
+    if qid in tags or ob is None: continue
+    hit = any(elite(c[1]) for c in keys(ob[1]) if c and c[1])
     for it in keys(ob[3]):
         e = items[it[1]] if it and it[1] else None
-        if e is None: continue
-        for nid in keys(e[2]):
-            if npcs[nid] is not None: out += spawn_areas(npcs[nid], 7)
-        for oid in keys(e[3]):
-            if objs[oid] is not None: out += spawn_areas(objs[oid], 4)
-    return out
-# A quest filed under a dungeon (its quest log category) is a dungeon quest when its objectives
-# are inside a dungeon, or when there are no objective locations to tell (e.g. "kill the boss").
-# Filed under a dungeon but done outside (Pool of Tears, at the pool) it isn't one.
-tags = {}
-for qid in ids:
-    z = quests[qid][17]
-    if z and int(z) in area:
-        oa = objective_areas(quests[qid])
-        if oa and not any(a in area for a in oa): continue
-        n = area[int(z)]
-        tags[qid] = "R" if any(r in n for r in RAIDS) else "D"
+        if e is None or keys(e[3]) or keys(e[4]) or keys(e[14]): continue
+        who = [n for n in keys(e[2]) if npcs[n] is not None]
+        if who and all(elite(n) for n in who): hit = True
+    if hit: tags[qid] = "G"; ne += 1
+print(ne, "quests with an elite to kill")
 
 # Questie's tag corrections that apply to Era (Forever is built on Era)
 cf = open(questie + "/Database/Corrections/questTagInfoCorrections.lua", encoding="utf-8").read()
@@ -67,12 +67,13 @@ for m in re.finditer(r"^\s*\[(\d+)\]\s*=\s*(.*?)\{(\d+),\s*l10n", cf, re.M):
     qid, cond, t = int(m.group(1)), m.group(2), int(m.group(3))
     if qid not in ids or t not in TAG: continue
     if "Expansions" in cond and not re.search(r"(==|<=)\s*Expansions\.Era", cond): continue
+    if tags.get(qid) == "P": continue
     tags.setdefault(qid, TAG[t]) if TAG[t] == "G" else tags.__setitem__(qid, TAG[t])
 
 hdr = """-- QUESTrightTags.lua: group (elite), dungeon and raid quests, generated by tools/build_tags.py.
 -- From QuestieDB's Forever data (quests set in a dungeon) and Questie's quest tag corrections
 -- (https://github.com/Questie/Questie), used under the GNU GPL v3; see LICENSE.md.
--- G = group (elite) quest, D = dungeon quest, R = raid quest.
+-- G = group (elite) quest, D = dungeon quest, R = raid quest, P = battleground quest.
 QUESTRIGHT_TAGS = {
 """
 rows = ["[%d]=\"%s\"" % (k, tags[k]) for k in sorted(tags)]
@@ -88,6 +89,14 @@ hdr3 = """
 -- Only with this profession (skill line ID), from QuestieDB's requiredSkill.
 QUESTRIGHT_SKILLS = {
 """
+# only for some races (the race mask, when it isn't a whole side; 2^32 and 2^33 are the Skyborne)
+SIDE = {0, 1101 | 1 << 32, 690 | 1 << 33, 1101, 690, 77, 178, 77 | 1 << 32, 178 | 1 << 33, 255 | 3 << 32}
+rc = ["[%d]=%d" % (k, int(quests[k][6])) for k in sorted(ids) if quests[k][6] and int(quests[k][6]) not in SIDE]
+hdr6 = """
+-- Only for these races (bitmask: 1 Human, 2 Orc, 4 Dwarf, 8 Night Elf, 16 Undead, 32 Tauren, 64 Gnome,
+-- 128 Troll, 2^32 Skyborne of the Alliance, 2^33 of the Horde), from QuestieDB's requiredRaces.
+QUESTRIGHT_RACES = {
+"""
 # quests that rule each other out (exclusiveTo): do one and the others are gone
 ex = {}
 for k in ids:
@@ -100,7 +109,28 @@ hdr4 = """
 -- (QuestieDB's exclusiveTo).
 QUESTRIGHT_EXCLUSIVE = {
 """
-open(out, "w", encoding="utf-8").write(hdr + ",".join(rows) + "\n}\n" + hdr4 + ",".join(exr) + "\n}\n" + hdr2 + ",".join(cls) + "\n}\n" + hdr3 + ",".join(sk) + "\n}\n")
+# each dungeon's quests: done inside it, or filed under it in the quest log
+def dname(n):
+    n = re.sub(r"^The (?=Shaper|Hall of)", "", n.split(":")[0])
+    return n
+dl = {}
+for k in sorted(ids, key=lambda k: (int(D[k][2]), k)):
+    if tags.get(k) == "P" or "r" in (D[k][12] or ""): continue
+    m = re.search(r"@i=([^|@]+)", D[k][10] or "")
+    z = int(quests[k][17] or 0)
+    n = m.group(1) if m else area.get(z)
+    if not n or raid(n) == "R" or n in ("Alterac Valley", "Warsong Gulch", "Arathi Basin", "Deeprun Tram"): continue
+    dl.setdefault(dname(n), []).append(k)
+if "Blackrock Spire" in dl:
+    dl["Lower Blackrock Spire"] = dl["Upper Blackrock Spire"] = dl.pop("Blackrock Spire")
+hdr5 = """
+-- Each dungeon's quests (done inside it, or filed under it in the quest log), by level.
+QUESTRIGHT_DUNGEONS = {
+"""
+dlr = ['["%s"]="%s"' % (n, ",".join(map(str, dl[n]))) for n in sorted(dl)]
+print({n: len(v) for n, v in dl.items()})
+open(out, "w", encoding="utf-8").write(hdr + ",".join(rows) + "\n}\n" + hdr4 + ",".join(exr) + "\n}\n" + hdr2 + ",".join(cls) + "\n}\n" + hdr3 + ",".join(sk) + "\n}\n" + hdr6 + ",".join(rc) + "\n}\n" + hdr5 + ",\n".join(dlr) + "\n}\n")
+print(len(rc), "race quests")
 print(len(cls), "class quests,", len(sk), "profession quests,", len(ex), "quests with exclusives,", sum(1 for k in ex for v in ex[k] if k < v and str(quests[k][1]) == str(quests[v][1])), "same-name pairs")
 from collections import Counter
 print(len(tags), Counter(tags.values()))

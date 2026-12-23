@@ -28,7 +28,7 @@ e2 = T.whisper_errors
 shown = sum(int(T.clients[n][0].execute("return #MOCK.systemShown")) for n in ("Alice", "Bob"))
 check(e2 - e1 == 0 and e1 <= 4, "whispers to someone the server can't find stop at once (%d errors, then %d more in a minute)" % (e1, e2 - e1))
 check(shown == 0, "the 'No player named' lines are hidden (%d shown)" % shown)
-T.clients["Alice"][0].execute('FQ_StartGuideByName("Durotar 1-45 quests (Horde)")'); T.pump(50)
+T.clients["Alice"][0].execute('FQ_StartGuideByName("%s")' % tt.guide_name("Durotar", "Horde")); T.pump(50)
 a = T.clients["Alice"][0].execute("local r, i = FQ_RouteSnapshot() return #r .. '/' .. i")
 b = T.clients["Bob"][0].execute("local r, i = FQ_RouteSnapshot() return #r .. '/' .. i")
 check(a == b and a != "0/0", "Bob shows Alice's route with surnames (%s vs %s)" % (a, b))

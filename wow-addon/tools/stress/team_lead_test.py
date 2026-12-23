@@ -21,7 +21,7 @@ def text_rows(n):
         return out""")
 
 # Carol doesn't have QUESTright: her client never runs (she's only in the party roster)
-T.logout("Carol")
+T.logout("Carol"); T.saved.pop("Carol", None)   # (in the party, online, without QUESTright)
 T.slash("Alice", "area The Barrens"); T.pump(1)
 T.set_party(["Alice", "Bob", "Carol"], "Alice"); T.pump()
 L, G = T.clients["Alice"]

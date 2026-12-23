@@ -1,4 +1,4 @@
-"""Build QUESTright/QUESTrightForever.lua from bof.json (made by tools/fetch_forever.py).
+"""Build tools/data/forever_facts.lua from bof.json (made by tools/fetch_forever.py).
 Facts only (numbers and names), with credit to bindonforever.com."""
 import json, sys
 src, dst = sys.argv[1], sys.argv[2]

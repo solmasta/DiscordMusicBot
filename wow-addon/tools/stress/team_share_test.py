@@ -77,7 +77,7 @@ T = tt.Team(["Alice", "Bob", "Carol"]); check = T.check
 T.slash("Alice", "area The Barrens"); T.pump(1)
 T.set_party(["Alice", "Bob", "Carol"], "Alice"); T.pump(8)
 T.slash("Carol", "area Durotar"); T.pump(1)
-T.clients["Carol"][0].execute('FQ_StartGuideByName("Durotar 1-45 quests (Horde)")'); T.pump(1)
+T.clients["Carol"][0].execute('FQ_StartGuideByName("%s")' % tt.guide_name("Durotar", "Horde")); T.pump(1)
 T.slash("Carol", "team share"); T.pump(45)
 check(T.state("Bob") == T.state("Carol") and not popup_shown(T, "Bob"),
       "Carol (not party leader) shares: Bob, who was following, now follows Carol with no pop-up %s" % (T.state("Bob"),))
@@ -103,7 +103,7 @@ T.finish(exit=False); ok = ok and T.ok
 
 # ---------------- 4. a member whose only message is a Test-connection ping ----------------
 T = tt.Team(["Alice", "Bob", "Carol"]); check = T.check
-T.logout("Carol")                       # Carol's client is "quiet": we only inject her ping
+T.logout("Carol"); T.saved.pop("Carol", None)                       # Carol's client is "quiet": we only inject her ping
 T.set_party(["Alice", "Bob", "Carol"], "Alice"); T.pump(12)
 row(T, "Alice", "Carol"); T.pump(9)
 before = row(T, "Alice", "Carol")

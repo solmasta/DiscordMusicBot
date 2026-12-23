@@ -30,6 +30,7 @@ do
         [1455] = "Ironforge", [1456] = "Thunder Bluff", [1457] = "Darnassus", [1458] = "Undercity",
         [2521] = "Zephras Isle", [2548] = "Riverglades", [2652] = "Shen'dralas", [2482] = "Mount Hyjal",
         [2524] = "Darkspear Islands" }
+    function FQ_ForeverMapName(id) return EN[id] end
     local real, back = C_Map, nil
     if FQ_FOREIGN and real and real.GetMapInfo then
         local function en(info, id)
@@ -67,7 +68,7 @@ end
 -- a quest's English name, by its ID
 function FQ_EnTitle(id, title)
     if not FQ_FOREIGN or not id then return title end
-    local r = (QUESTRIGHT_DATA and QUESTRIGHT_DATA[id]) or (QUESTRIGHT_FOREVER and QUESTRIGHT_FOREVER[id])
+    local r = QUESTRIGHT_DATA and QUESTRIGHT_DATA[id]
     return r and r[1] or title
 end
 -- the quest window's title
@@ -132,6 +133,36 @@ local function logCount()
     return n
 end
 
+-- A quest with nothing to do ("go and talk to X") is ready to hand in as soon as you have it, but
+-- the game doesn't flag it as complete. As Questie does, go by its objectives: none = ready.
+-- At once when the quest data says it's only a talk or a delivery; otherwise only after the log
+-- has gone on showing none for a while (it can be empty for a moment after a loading screen).
+do
+    local since, had, seen = {}, {}, {}
+    function FQ_NothingToDo(id, i)
+        local now = GetTime()
+        local c = seen[id]
+        if c and now - c.at < 1 and now >= c.at then return c.v end
+        c = { at = now, v = false }
+        seen[id] = c
+        local n
+        if QL and QL.GetQuestObjectives then n = #(QL.GetQuestObjectives(id) or {})
+        elseif GetNumQuestLeaderBoards then n = GetNumQuestLeaderBoards(i) or 0 end
+        if n ~= 0 then
+            if n then had[id] = true end
+            since[id] = nil
+            return false
+        end
+        if had[id] or (HaveQuestData and not HaveQuestData(id)) or (QL and QL.IsFailed and QL.IsFailed(id)) then return false end
+        local r = QUESTRIGHT_DATA and QUESTRIGHT_DATA[id]
+        local kind = r and (r[12] or "")
+        since[id] = since[id] or now
+        c.v = (kind and kind:find("d", 1, true) and true) or now - since[id] >= (r and 15 or 3)
+        return c.v
+    end
+    function FQ_ForgetQuestRows(id) since[id], had[id], seen[id] = nil, nil, nil end      -- (it left your log)
+end
+
 -- returns title, level, isHeader, isComplete, questID
 local function logInfo(i)
     if heldLog and heldLog.at == GetTime() and heldLog[i] then local e = heldLog[i] return e[1], e[2], e[3], e[4], e[5] end
@@ -143,13 +174,16 @@ local function logInfo(i)
             if QL.ReadyForTurnIn then complete = QL.ReadyForTurnIn(q.questID)
             elseif QL.IsComplete then complete = QL.IsComplete(q.questID) end
         end
+        if not complete and not q.isHeader and q.questID and q.questID > 0 then complete = FQ_NothingToDo(q.questID, i) end
         local t = q.isHeader and FQ_EnZone(q.title) or FQ_EnTitle(q.questID, q.title)
         return t, q.level, q.isHeader and true or false, complete and true or false, q.questID
     end
     if GetQuestLogTitle then
         local t, lvl, _, isHeader, _, isComplete, _, questID = GetQuestLogTitle(i)
         if FQ_FOREIGN then t = isHeader and FQ_EnZone(t) or FQ_EnTitle(questID, t) end
-        return t, lvl, isHeader and true or false, (isComplete == 1 or isComplete == true) and true or false, questID   -- (-1 is failed)
+        local complete = isComplete == 1 or isComplete == true
+        if not isComplete and not isHeader and questID and questID > 0 then complete = FQ_NothingToDo(questID, i) end
+        return t, lvl, isHeader and true or false, complete and true or false, questID   -- (-1 is failed)
     end
 end
 
@@ -443,12 +477,20 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     local spot = (target == goal and not legLabel and routeIndex > 0 and FQ_ObjectiveTarget) and FQ_ObjectiveTarget(active) or nil
     if spot then
         target = spot
-        legLabel = (spot.title or active.title or "Objective") .. (spot.leader and (" (" .. spot.leader .. "'s spot)") or " (nearest spot)")
+        if spot.help then legLabel = "Help " .. spot.help .. (spot.need ~= "" and (" (" .. spot.need .. ")") or "")
+        elseif spot.pickup then legLabel = "Pick up: " .. spot.title
+        elseif spot.inside then legLabel = spot.inside .. " (way in)"
+        else legLabel = (spot.title or active.title or "Objective") .. (spot.leader and (" (" .. spot.leader .. "'s spot)") or " (nearest spot)") end
     end
+    local co = routeIndex > 0 and FQ_TeamStepNote and FQ_TeamStepNote(active) or nil       -- co-op: waiting for someone, or not my quest
+    if co and co.label and target == goal then legLabel = legLabel or co.label end
     -- On the ground: steer round water and mountains along ground you've travelled before.
     if (target == goal or spot) and FQ_TrailSteer then target = FQ_TrailSteer(target) or target end
     local yards, bearing, why = vectorToWaypoint(target)
     if not yards then
+        if spot and spot.inside and IsInInstance and IsInInstance() then
+            legLabel, why = spot.title, "Inside: look for " .. ((spot.from or spot.title or "it"):match("^[^,]+"))
+        end
         self.title:SetText(legLabel or active.title or "Waypoint")
         self.dist:SetText(why or "No direction available")
         self.tex:SetVertexColor(1, 0.6, 0.3)
@@ -476,16 +518,25 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     -- direction swings wildly as you step around, so the arrow says you're there instead.
     local waits = routeIndex > 0 and active.key and not active.entrance and target == goal
     local here = waits and realYards and (realYards <= arriveAt or (self.here == active and realYards <= arriveAt * 1.6 + 3))
+    -- a spot for an objective: a camp to work in, so you're "here" anywhere in it
+    local atSpot = spot and FQ_AtSpot(spot)
+    here = here or atSpot
     self.here = here and active or nil
     if FQ_ArrowTextMode() == "short" then self.hint:SetShown(not (here and active.stage ~= 2)) end
     self.title:SetText(legLabel or active.title or "Waypoint")
     if here then
         rotate(self.tex, 0)
         self.tex:SetVertexColor(0.3, 1, 0.5)
-        updateBar(0, realYards)
+        updateBar(0, atSpot and yards or realYards)
         local npc = active.npc or (active.stage ~= 2 and FQ_LearnedNpc(active.key, active.stage, active.qid)) or nil
-        if active.stage == 1 then self.dist:SetText(npc and ("You're here: talk to " .. npc) or "You're here: find the quest giver")
+        if co and co.here and not spot then self.dist:SetText(co.here)
+        elseif spot and spot.help then self.dist:SetText("You're with " .. spot.help .. ": give them a hand")
+        elseif spot and spot.pickup then self.dist:SetText("You're here: talk to " .. spot.pickup)
+        elseif active.stage == 1 then self.dist:SetText(npc and ("You're here: talk to " .. npc) or "You're here: find the quest giver")
         elseif active.stage == 3 then self.dist:SetText(npc and ("You're here: turn in to " .. npc) or "You're here: turn it in")
+        elseif spot and spot.inside then self.dist:SetText("You're here: go in")
+        elseif spot and spot.buy then self.dist:SetText("You're here: buy it from " .. spot.buy)
+        elseif spot then self.dist:SetText("You're here: look for " .. ((spot.from or spot.title or "it"):match("^[^,]+")))
         else self.dist:SetText("You're here") end
     else
         local rel = bearing + (GetPlayerFacing() or 0)
@@ -582,19 +633,8 @@ local function questNote(title, npc, id)
         local qid = select(5, logInfo(li))
         if qid and N[qid] then return N[qid], qid end
     end
-    local FVQ = QUESTRIGHT_FOREVER
-    if FVQ then
-        local first
-        for id, r in pairs(FVQ) do
-            if r[1] == title and N[id] then
-                if npc and r[6] == npc then return N[id], id end
-                first = first or id
-            end
-        end
-        if first then return N[first], first end
-    end
     if FQ_QuestRow then
-        local _, rid = FQ_QuestRow(title)
+        local _, rid = FQ_QuestRow(title, nil, npc)
         if rid and N[rid] then return N[rid], rid end
     end
 end
@@ -679,7 +719,7 @@ local function buildHintText(wp, inGuide)      -- inGuide: under the plain-langu
         end
     end
     do
-        local tag = FQ_QuestTag and FQ_QuestTag(nil, wp.key)
+        local tag = FQ_QuestTag and FQ_QuestTag(wp.qid, wp.key)
         if not tag and qi and qi.group then tag = "G" end
         local lbl = tag and FQ_TagLabel(tag, wp.key)
         if lbl then out[#out + 1] = "|cffff6666" .. lbl .. ".|r" end
@@ -690,11 +730,16 @@ local function buildHintText(wp, inGuide)      -- inGuide: under the plain-langu
     end
     if wp.stage == 2 and note then
         if note.t then out[#out + 1] = "|cffffd100What:|r " .. note.t end
+    end
+    if wp.stage == 2 then
+        for i, l in ipairs(FQ_WhereLines and FQ_WhereLines(wp.key, wp.qid, note) or {}) do
+            out[#out + 1] = (i == 1 and "|cffffd100Where:|r " or "            ") .. l
+        end
+    end
+    if wp.stage == 2 and note then
         if note.o then
             local elites = {}
-            for i, o in ipairs(note.o) do
-                local what = (o[2] and o[2] > 0 and (o[2] .. " ") or "") .. o[1]
-                out[#out + 1] = (i == 1 and "|cffffd100Where:|r " or "            ") .. what .. " - " .. placeText(o[3], o[5], o[6])
+            for _, o in ipairs(note.o) do
                 if o[7] and o[7] ~= "" then elites[#elites + 1] = o[7] end
             end
             if #elites > 0 then out[#out + 1] = "|cffff6666Elites nearby:|r " .. table.concat(elites, ", ") end
@@ -763,17 +808,9 @@ local function shortHintText(wp)
         end
         if todo > shown and wp.stage ~= 1 then out[#out + 1] = string.format("+%d more", todo - shown) end
         local note = questNote(wp.key, wp.stage == 1 and wp.npc or nil, wp.qid)
-        if wp.stage == 2 and note and note.o then
-            -- where: the first objective that isn't finished
-            local pick = note.o[1]
-            for _, o in ipairs(note.o) do
-                local fin = false
-                for _, lo in ipairs(objs) do
-                    if lo.done and (lo.text or ""):lower():find(o[1]:lower(), 1, true) then fin = true end
-                end
-                if not fin then pick = o break end
-            end
-            out[#out + 1] = "|cffffd100At|r " .. placeText(pick[3], pick[5], pick[6])
+        local where = wp.stage == 2 and FQ_WhereLines and FQ_WhereLines(wp.key, wp.qid, note)[1]
+        if where then
+            out[#out + 1] = where
         elseif wp.stage == 2 and note and note.t and (todo == 0 or wp.src) then
             out[#out + 1] = note.t
         end
@@ -1208,10 +1245,10 @@ FQ_QuestState = questState
 function FQ_StepState(step)
     local qid = step.qid
     if not qid then return questState(step.key) end
-    local D, F = QUESTRIGHT_DATA or {}, QUESTRIGHT_FOREVER or {}
+    local D = QUESTRIGHT_DATA or {}
     for i = 1, logCount() do
         local t, _, isHeader, isComplete, id = logInfo(i)
-        if not isHeader and (id == qid or (t == step.key and not (id and (D[id] or F[id])))) then return true, isComplete end
+        if not isHeader and (id == qid or (t == step.key and not (id and D[id]))) then return true, isComplete end
     end
     return false, false
 end
@@ -1246,7 +1283,7 @@ function FQ_SyncCompleted(force)
     local added, names = 0, {}
     if D then
         for id in pairs(ids) do
-            local r = D[id] or (QUESTRIGHT_FOREVER and QUESTRIGHT_FOREVER[id])
+            local r = D[id]
             if r and r[1] and not (db.doneIds and db.doneIds[id]) then names[r[1]] = true end
         end
     end
@@ -1556,10 +1593,6 @@ local function dataHub(area)
                 end
             end
         end
-        local zq = QUESTRIGHT_ZONEQ and QUESTRIGHT_ZONEQ[area]
-        for _, r in ipairs(zq or {}) do
-            if r[3] == "" or r[3] == fac then pts[#pts + 1] = { x = r[5] / 1000, y = r[6] / 1000, w = (r[3] == fac) and 2 or 1 } end
-        end
     end
     local best, bestN
     for _, p in ipairs(pts) do
@@ -1720,7 +1753,7 @@ local function npcNames(ids, qdb, zdb, pts)
 end
 
 -- Group and dungeon quests. FQ_QuestTag gives "G" (group / elite), "D" (dungeon), "R" (raid)
--- or nil: from QUESTrightTags.lua, the dungeon quest lists, and the game itself.
+-- or "P" (battleground), or nil: from QUESTrightTags.lua and the game itself.
 do
     local TAGS = QUESTRIGHT_TAGS or {}
     local byName
@@ -1756,14 +1789,12 @@ do
             t = byName[name]
             if t and t ~= "?" then return t end
         end
-        name = name or (qid and QUESTRIGHT_DATA and QUESTRIGHT_DATA[qid] and QUESTRIGHT_DATA[qid][1])
-        if name and ((FQ_DUNGEON_QUEST and FQ_DUNGEON_QUEST[name]) or (QUESTRIGHT_EXTRA and QUESTRIGHT_EXTRA[name])) then return "D" end
         return gameTag(qid)
     end
     -- whether a quest with this tag may go on your route (a chosen dungeon always allows its own quests)
     function FQ_TagAllowed(tag, dg)
         if not tag then return true end
-        if tag == "R" then return false end
+        if tag == "R" or tag == "P" then return false end      -- raids, battlegrounds
         if dg then return true end
         if tag == "G" then return db.inclGroup == true end
         if tag == "D" then return db.inclDungeon == true end
@@ -1772,10 +1803,11 @@ do
     function FQ_TagLabel(tag, name)
         if tag == "G" then return "Group quest (elite): bring help" end
         if tag == "D" then
-            local dn = name and ((FQ_DUNGEON_QUEST and FQ_DUNGEON_QUEST[name]) or (QUESTRIGHT_EXTRA and QUESTRIGHT_EXTRA[name] and QUESTRIGHT_EXTRA[name][5]))
+            local dn = name and FQ_DUNGEON_QUEST and FQ_DUNGEON_QUEST[name]
             return "Dungeon quest" .. (dn and (" (" .. dn .. ")") or "") .. ": bring a group"
         end
         if tag == "R" then return "Raid quest" end
+        if tag == "P" then return "Battleground quest" end
     end
 end
 
@@ -1930,7 +1962,7 @@ do
         if #fp == 0 then fp = parse(r[7]) end
         local pt = nearestPoint(fp)
         if pt and r[6] ~= "" then info.finisher = { map = pt.map, x = pt.x, y = pt.y, npc = r[6] } end
-        local op = nearestPoint(parse(r[9]))
+        local op = nearestPoint(parse(r[10]))
         if op then info.objective = { map = op.map, x = op.x, y = op.y } end
         return info
     end
@@ -1945,44 +1977,24 @@ do
         local pm, ppos = playerWorldPos()
         local me = pm and { map = pm, x = ppos.x, y = ppos.y }
         local out = {}
-        for qid, r in pairs(D) do
-            if r[2] >= lo and r[2] <= hi and (r[4] == "" or r[4] == fac) and r[7] ~= "" and not (FQ_QuestGone and FQ_QuestGone(qid))
+        local only      -- a chosen dungeon: its own quests, wherever they start
+        if dg and QUESTRIGHT_DUNGEONS and QUESTRIGHT_DUNGEONS[dg[1]] then
+            only = {}
+            for id in QUESTRIGHT_DUNGEONS[dg[1]]:gmatch("%d+") do only[tonumber(id)] = D[tonumber(id)] end
+            lo, hi = 0, 63
+        end
+        for qid, r in pairs(only or D) do
+            if r[2] >= lo and r[2] <= hi and not (r[12] or ""):find("[?r]") and (r[4] == "" or r[4] == fac) and r[7] ~= "" and not (FQ_QuestGone and FQ_QuestGone(qid))
                 and not (FQ_LockedById and FQ_LockedById(qid)) and FQ_TagAllowed(FQ_QuestTag(qid, r[1]), dg) then
                 local inArea = {}
                 for _, pt in ipairs(parse(r[7])) do
                     local mn = uiMapName(pt.map)
-                    if mn == area or (dg and mn == dg[1]) then inArea[#inArea + 1] = pt end
+                    if only or mn == area or (dg and mn == dg[1]) then inArea[#inArea + 1] = pt end
                 end
                 local pt = nearestPoint(inArea)
                 if pt then
                     local d = me and legYards(pt, me) or 1e9
                     out[#out + 1] = { name = r[1], map = pt.map, x = pt.x, y = pt.y, npc = r[5], level = r[2], d = d or 1e9, qid = FQ_SharedName(r[1]) and qid or nil }
-                end
-            end
-        end
-        -- Forever-only zones (Zephras Isle, Riverglades, Shen'dralas, Mount Hyjal): givers compiled from community guides
-        local zq = QUESTRIGHT_ZONEQ and not dg and QUESTRIGHT_ZONEQ[area]
-        if zq and FQ_FindMapByName then
-            local zmap = FQ_FindMapByName(area)
-            if zmap then
-                for _, r in ipairs(zq) do
-                    if r[2] >= lo and r[2] <= hi and (r[3] == "" or r[3] == fac)
-                        and not (FQ_PickupBlocked and FQ_PickupBlocked(r[1], r[4])) and FQ_TagAllowed(FQ_QuestTag(nil, r[1])) then
-                        local pt = { map = zmap, x = r[5] / 1000, y = r[6] / 1000 }
-                        local d = me and legYards(pt, me) or 1e9
-                        out[#out + 1] = { name = r[1], map = zmap, x = pt.x, y = pt.y, npc = r[4], level = r[2], d = d or 1e9 }
-                    end
-                end
-            end
-        end
-        -- Forever-only dungeon quests that QuestieDB lacks (placed at their giver's spawn)
-        for name, r in pairs(QUESTRIGHT_EXTRA or {}) do
-            if (r[2] == "" or r[2] == fac) and ((dg and r[5] == dg[1]) or (not dg and db.inclDungeon == true and r[1] >= lo and r[1] <= hi)) then
-                local pts = parse(r[4])
-                local pt = nearestPoint(pts)
-                if pt and (dg or uiMapName(pt.map) == area) then
-                    local d = me and legYards(pt, me) or 1e9
-                    out[#out + 1] = { name = name, map = pt.map, x = pt.x, y = pt.y, npc = r[3], level = r[1], d = d or 1e9 }
                 end
             end
         end
@@ -2067,13 +2079,13 @@ local function effectiveStops()
     end
     if areaFirst then return out end
     if db.autoStops == false then return out end
-    local mine = {}
+    local mine, had = {}, {}
     for i = 1, logCount() do
         local t, _, isHeader, isComplete, id = logInfo(i)
         if t and not isHeader then
             local shared = id and FQ_SharedName(t) and FQ_KnownQuest(id) and id or nil
-            if not mine[shared or t] then
-                mine[shared or t] = true
+            if not had[shared or t] then
+                had[shared or t] = true
                 mine[#mine + 1] = { t, isComplete, shared }
             end
         end
@@ -2411,7 +2423,7 @@ function handlers.undone(args)
     say("'" .. args .. "' can be suggested again.")
 end
 
-function handlers.next() if not nextInRoute() then say("No more stops.") end end
+function handlers.next() if FQ_TeamSkipHold then FQ_TeamSkipHold() end if not nextInRoute() then say("No more stops.") end end
 
 function handlers.prev()
     routeIndex = math.max(0, routeIndex - 2)
@@ -2775,6 +2787,8 @@ optCheck("Auto accept / turn in", function() return db.autoQuest == true end, fu
     "Accepts quests in your route (and quests the team leader shares) and turns in finished ones. Never picks a reward for you when there's a choice. Hold Shift when talking to the NPC to do it yourself.")
 optCheck("Share quests I accept", function() return db.autoShareTeam ~= false end, function(v) db.autoShareTeam = v end, 2,
     "When you're the team leader, a quest you accept is shared with the party.")
+optCheck("Wait for my party", function() return db.teamWait ~= false end, function(v) db.teamWait = v end, nil,
+    "When you're the team leader, the guide stays on a step until party members who are with you have done it too. Nobody is waited for when they're offline, far away, can't do the step or make no progress for a while. Skip always goes on.")
 optCheck("Quest item button", function() return db.itemButton ~= false end,
     function(v) db.itemButton = v; if FQ_ItemButtonUpdate then FQ_ItemButtonUpdate(db.route and db.route[routeIndex]) end end, 1,
     "A button beside the guide for the quest item this step needs (also a key binding: Use quest item).")
@@ -3036,6 +3050,15 @@ local function stepDone(step)
     else return not inLog end
 end
 
+-- A new plan because your quest log changed. Not while the party is still busy with this step:
+-- it would take the step away from them. Then it's made when the step is over.
+local replanDue = false
+function FQ_AutoReplan()
+    replanDue = false
+    if active and FQ_TeamHolding and FQ_TeamHolding(active) then replanDue = true return end
+    FQ_Replan(true)
+end
+
 function FQ_CheckProgress()
     if not db then return end
     if FQ_TeamMirroring and FQ_TeamMirroring() then return end   -- the leader moves the steps
@@ -3043,11 +3066,12 @@ function FQ_CheckProgress()
     if FQ_RestoreUnlocked then FQ_RestoreUnlocked() end
     if FQ_SweepRoute then FQ_SweepRoute() end
     local guard = 0
-    while routeIndex > 0 and active and guard < 20 and stepDone(active) do
+    while routeIndex > 0 and active and guard < 20 and stepDone(active) and not (FQ_TeamHold and FQ_TeamHold(active)) do
         guard = guard + 1
         if FQ_SessionStep then FQ_SessionStep() end
         if not nextInRoute() then break end
     end
+    if replanDue and guard > 0 then FQ_AutoReplan() end
     if guard > 0 and FQ_SweepRoute then FQ_SweepRoute(true) end   -- (the new step may be one you can't take yet)
     if active and active.stage == 1 and active.key and routeIndex > 0 and active == db.route[routeIndex] then FQ_MakeRoom() end
 end
@@ -3354,8 +3378,13 @@ function guideUpdate()
     if spot and spot.leader then
         parts[#parts + 1] = (yards and (fmtYards(yards) .. " to ") or "") .. spot.leader .. "'s spot" .. (spot.title and (": " .. spot.title) or "")
     elseif spot then
-        parts[#parts + 1] = (yards and (fmtYards(yards) .. " to the nearest ") or "nearest ") .. spot.title .. " spot" ..
-            (spot.spots > 1 and (" (" .. spot.spots .. " known)") or "")
+        local d = yards and (fmtYards(yards) .. " to ") or ""
+        if spot.help then parts[#parts + 1] = d .. spot.help
+        elseif spot.pickup then parts[#parts + 1] = d .. spot.pickup .. ", who gives this quest"
+        elseif spot.inside and IsInInstance and IsInInstance() then parts[#parts + 1] = "inside " .. spot.inside
+        elseif spot.inside then parts[#parts + 1] = d .. "the way into " .. spot.inside
+        elseif spot.buy then parts[#parts + 1] = d .. spot.buy .. ", who sells " .. spot.title
+        else parts[#parts + 1] = d .. "the nearest " .. spot.title .. " spot" .. (spot.spots > 1 and (" (" .. spot.spots .. " known)") or "") end
     else
         parts[#parts + 1] = yards and fmtYards(yards) .. " away" or "in another zone"
     end
@@ -3976,6 +4005,12 @@ local function builtinRoute(name)
     end
 end
 FQ_BuiltinRoute = builtinRoute
+-- the same built-in guide, though another version calls it "Durotar 1-45" instead of "Durotar 2-12"?
+function FQ_SameGuide(a, b)
+    if a == b then return true end
+    if not a or not b or a == "" or b == "" or (db and db.guides and (db.guides[a] or db.guides[b])) then return false end
+    return routeKey(a) == routeKey(b) and builtinRoute(a) ~= nil
+end
 
 local lastGuideErr, lastGuideErrAt = nil, -100
 -- a guide step as a route stop (gi: its place in a built-in guide, so the party leader can send
@@ -4100,7 +4135,18 @@ function FQ_ResumeAtLogin()
     local inParty = IsInGroup and IsInGroup() and db.teamFollow ~= false
     local real
     if ag and ag.kind == "quest" and not db.guides[ag.name] then real = select(2, builtinRoute(ag.name)) end
-    if real and db.guideVer ~= FQ_Version() and not inParty then
+    local mine = not inParty or (FQ_TeamILead and FQ_TeamILead())
+    if route.builtin and not real and ag and ag.kind == "quest" and not db.guides[ag.name] and mine then
+        -- a guide this version no longer has (its quests aren't in the game): plan from your log
+        say("'" .. ag.name .. "' isn't in this version of QUESTright any more. Pick another under Guides.")
+        db.activeGuide, db.route = nil, {}
+        if not FQ_Replan(true) then clearActive() end
+        if not wasOpen then FQ_HideGuide() end
+        return
+    end
+    local stale = real and db.guideVer ~= FQ_Version()
+    if stale then route.builtin = nil end        -- (its step numbers are those of the older edition: don't send them)
+    if stale and mine then
         local passed = {}
         for i = 1, at - 1 do
             local st = route[i]
@@ -4133,7 +4179,7 @@ gpTitle:SetPoint("TOPLEFT", 14, -14)
 gpTitle:SetText("Guides")
 local gpNote = mkText(gp, "GameFontDisableSmall", 350)
 gpNote:SetPoint("TOPLEFT", 14, -40)
-gpNote:SetText("Leveling paths switch your questing area as you level (zone ranges and towns are approximate). Imported quest guides give exact steps and tick off as you play. Built-in zone guides (one per zone and dungeon) take you through picking up, doing and turning in quests, a few levels at a time; they're built from quest data: QuestieDB (GPL) and, for the Forever-only zones, wowforeveraddon.com and bindonforever.com.")
+gpNote:SetText("Leveling paths switch your questing area as you level (zone ranges and towns are approximate). Imported quest guides give exact steps and tick off as you play. Built-in zone guides (one per zone and dungeon) take you through picking up, doing and turning in quests, a few levels at a time; they're built from QuestieDB's quest data (GPL). Thanks also to bindonforever.com.")
 
 local GP_ROWS = 15
 local gpRows = {}
@@ -4228,54 +4274,78 @@ do
 -- little, so treat as a good starting point), plus a plain-language note.
 local DUNGEONS = {
     { "Hall of Thanes", 13, 18, "A", "Dun Morogh",
-      "Under Ironforge: go down from The High Seat (throne room) to the bottom of Old Ironforge. Guarded; risky for Horde.",
-      { "Ironforge", 39.4, 55.8 } },
+      "Under Ironforge: go down from The High Seat (throne room) to Old Ironforge. Guarded; risky for Horde.",
+      { "Ironforge", 27.6, 47.8 } },
     { "Ruins of Lordaeron", 15, 20, nil, "Tirisfal Glades",
-      "Portal up the stairs past the front gate of the ruined keep, above the Undercity.",
-      { "Tirisfal Glades", 71.6, 11.4 } },
+      "The ruined keep above the Undercity: up the stairs past the front gate.",
+      { "Undercity", 72.4, 11.4 } },
     { "Excavation Site", 24, 29, nil, "Wetlands",
-      "Whelgar's Excavation Site, NE of Menethil Harbor. Meeting Stone near the Dun Algaz entrance; the path up starts south of Thelgen Rock. Guides disagree on exact coordinates." },
+      "Whelgar's Excavation Site, north-east of Menethil Harbor.",
+      { "Wetlands", 47.8, 56.2 } },
     { "City of Dalaran", 28, 33, nil, "Alterac Mountains",
       "Sewer grate on the western wall of Dalaran (Alterac Mountains). Horde swim across Lordamere Lake from Silverpine. Attunement first: Alliance: Emissary Jacques in Southshore (An Alarming Request). Horde: Magus Wordeen Voidglare in Tarren Mill (Key to the City, Prison Break-In).",
-      { "Alterac Mountains", 8, 61 } },
+      { "Alterac Mountains", 8.5, 59.2 } },
     { "The Drowned City", 35, 40, nil, "Stranglethorn Vale",
       "Underwater entrance south of the Haunted isle, due west of Grom'gol Base Camp. Dive to reach it.",
-      { "Stranglethorn Vale", 21, 28 } },
-    { "Krol'dok Stronghold", 40, 45, nil, "The Riverglades",
-      "In the Riverglades (unconfirmed). No entrance location published yet." },
+      { "Stranglethorn Vale", 21.2, 27.8 } },
+    { "Krol'dok Stronghold", 40, 45, nil, "Riverglades",
+      "In the Riverglades.",
+      { "Riverglades", 37.5, 37.3 } },
     { "Alcaz Prison", 48, 53, nil, "Dustwallow Marsh",
-      "Alcaz Island, near Theramore (unconfirmed). No entrance coordinates published yet." },
+      "On Alcaz Island, off the coast north-east of Theramore.",
+      { "Dustwallow Marsh", 75.3, 14.1 } },
     { "Blackmaw Hold", 55, 60, nil, "Azshara",
-      "Azshara. No entrance location published yet." },
+      "In Azshara.",
+      { "Azshara", 38.6, 33.2 } },
     { "Shaper's Terrace", 58, 60, nil, "Un'Goro Crater",
-      "Un'Goro Crater (unconfirmed). No entrance coordinates published yet." },
+      "At the northern edge of Un'Goro Crater.",
+      { "Un'Goro Crater", 48.0, 6.0 } },
 }
 
--- Classic dungeons: levels and zones are the standard ones; entrance coordinates are approximate
--- (omitted when unsure). No quest lists are bundled for these yet.
+-- Classic dungeons: levels and zones are the standard ones. Entrances: QuestieDB (GPL v3).
 local CLASSIC_A = {
-    { "Ragefire Chasm", 13, 18, nil, "Durotar", "Inside Orgrimmar, down the cleft in the Cleft of Shadow area." },
-    { "Wailing Caverns", 15, 25, nil, "The Barrens", "Northern Barrens, west of the Crossroads. Approximate entrance.", { "The Barrens", 46, 36 } },
-    { "The Deadmines", 17, 26, nil, "Westfall", "Westfall, in the Gold Coast Quarry by Moonbrook. Approximate entrance.", { "Westfall", 43, 73 } },
-    { "Shadowfang Keep", 22, 30, nil, "Silverpine Forest", "Silverpine Forest, on the hill above the Sepulcher road. Approximate entrance.", { "Silverpine Forest", 44, 67 } },
-    { "Blackfathom Deeps", 24, 32, nil, "Ashenvale", "Ashenvale's coast, by Zoram Strand. Approximate entrance.", { "Ashenvale", 14, 14 } },
-    { "The Stockade", 24, 32, nil, "Elwynn Forest", "Stormwind City, Mage Quarter canal area. Approximate entrance.", { "Stormwind City", 41, 58 } },
-    { "Gnomeregan", 29, 38, nil, "Dun Morogh", "Dun Morogh, the irradiated gnome city by Kharanos. Approximate entrance.", { "Dun Morogh", 24, 38 } },
-    { "Razorfen Kraul", 30, 40, nil, "The Barrens", "Southern Barrens, near Razorfen Kraul's thorny gate." },
-    { "Scarlet Monastery", 34, 45, nil, "Tirisfal Glades", "Northeast Tirisfal Glades: four wings (Graveyard, Library, Armory, Cathedral). Approximate entrance.", { "Tirisfal Glades", 85, 32 } },
+    { "Ragefire Chasm", 13, 18, nil, "Durotar", "Inside Orgrimmar, down the cleft in the Cleft of Shadow area.",
+      { "Orgrimmar", 52.6, 49.0 } },
+    { "Wailing Caverns", 15, 25, nil, "The Barrens", "Northern Barrens, west of the Crossroads.",
+      { "The Barrens", 46.0, 36.5 } },
+    { "The Deadmines", 17, 26, nil, "Westfall", "Westfall, in the Gold Coast Quarry by Moonbrook.",
+      { "Westfall", 42.5, 71.7 } },
+    { "Shadowfang Keep", 22, 30, nil, "Silverpine Forest", "Silverpine Forest, on the hill above the Sepulcher road.",
+      { "Silverpine Forest", 44.8, 67.8 } },
+    { "Blackfathom Deeps", 24, 32, nil, "Ashenvale", "Ashenvale's coast, by Zoram Strand.",
+      { "Ashenvale", 14.5, 14.2 } },
+    { "The Stockade", 24, 32, nil, "Elwynn Forest", "Stormwind City, Mage Quarter canal area.",
+      { "Stormwind City", 52.4, 70.0 } },
+    { "Gnomeregan", 29, 38, nil, "Dun Morogh", "Dun Morogh, the irradiated gnome city by Kharanos.",
+      { "Dun Morogh", 24.3, 39.8 } },
+    { "Razorfen Kraul", 30, 40, nil, "The Barrens", "Southern Barrens, near Razorfen Kraul's thorny gate.",
+      { "The Barrens", 42.9, 90.2 } },
+    { "Scarlet Monastery", 34, 45, nil, "Tirisfal Glades", "Northeast Tirisfal Glades: four wings (Graveyard, Library, Armory, Cathedral).",
+      { "Tirisfal Glades", 82.6, 33.8 } },
 }
 local CLASSIC_B = {
-    { "Razorfen Downs", 40, 50, nil, "The Barrens", "Southern Barrens, near the Razorfen Downs entrance." },
-    { "Uldaman", 41, 51, nil, "Badlands", "The Badlands, north of Kargath. Approximate entrance.", { "Badlands", 42, 12 } },
-    { "Zul'Farrak", 44, 54, nil, "Tanaris", "Tanaris, the troll city to the northwest of Gadgetzan. Approximate entrance.", { "Tanaris", 39, 21 } },
-    { "Maraudon", 46, 55, nil, "Desolace", "Desolace, the Maraudon valley. Approximate entrance.", { "Desolace", 29, 62 } },
-    { "The Temple of Atal'Hakkar", 50, 60, nil, "Swamp of Sorrows", "Swamp of Sorrows, on the island in the northeast. Approximate entrance.", { "Swamp of Sorrows", 70, 54 } },
-    { "Blackrock Depths", 52, 60, nil, "Searing Gorge", "Blackrock Mountain, between Searing Gorge and Burning Steppes. Approximate entrance.", { "Searing Gorge", 35, 84 } },
-    { "Lower Blackrock Spire", 55, 60, nil, "Burning Steppes", "Blackrock Mountain, through the Spire entrance." },
-    { "Upper Blackrock Spire", 58, 60, nil, "Burning Steppes", "Blackrock Mountain, above Lower Blackrock Spire." },
-    { "Dire Maul", 58, 60, nil, "Feralas", "Feralas, the ruined elven city, with East, West and North wings. Approximate entrance.", { "Feralas", 59, 44 } },
-    { "Stratholme", 58, 60, nil, "Eastern Plaguelands", "Eastern Plaguelands, the burning city. Approximate entrance.", { "Eastern Plaguelands", 31, 14 } },
-    { "Scholomance", 58, 60, nil, "Western Plaguelands", "Western Plaguelands, the school of necromancy. Approximate entrance.", { "Western Plaguelands", 69, 73 } },
+    { "Razorfen Downs", 40, 50, nil, "The Barrens", "Southern Barrens, near the Razorfen Downs entrance.",
+      { "The Barrens", 49.0, 93.9 } },
+    { "Uldaman", 41, 51, nil, "Badlands", "The Badlands, north of Kargath.",
+      { "Badlands", 44.6, 12.1 } },
+    { "Zul'Farrak", 44, 54, nil, "Tanaris", "Tanaris, the troll city to the northwest of Gadgetzan.",
+      { "Tanaris", 38.7, 20.1 } },
+    { "Maraudon", 46, 55, nil, "Desolace", "Desolace, the Maraudon valley.",
+      { "Desolace", 29.1, 62.5 } },
+    { "The Temple of Atal'Hakkar", 50, 60, nil, "Swamp of Sorrows", "Swamp of Sorrows, on the island in the northeast.",
+      { "Swamp of Sorrows", 69.9, 53.5 } },
+    { "Blackrock Depths", 52, 60, nil, "Searing Gorge", "Blackrock Mountain, between Searing Gorge and Burning Steppes.",
+      { "Searing Gorge", 34.8, 85.3 } },
+    { "Lower Blackrock Spire", 55, 60, nil, "Burning Steppes", "Blackrock Mountain, through the Spire entrance.",
+      { "Searing Gorge", 34.8, 85.3 } },
+    { "Upper Blackrock Spire", 58, 60, nil, "Burning Steppes", "Blackrock Mountain, above Lower Blackrock Spire.",
+      { "Searing Gorge", 34.8, 85.3 } },
+    { "Dire Maul", 58, 60, nil, "Feralas", "Feralas, the ruined elven city, with East, West and North wings.",
+      { "Feralas", 59.0, 44.0 } },
+    { "Stratholme", 58, 60, nil, "Eastern Plaguelands", "Eastern Plaguelands, the burning city.",
+      { "Eastern Plaguelands", 26.5, 10.4 } },
+    { "Scholomance", 58, 60, nil, "Western Plaguelands", "Western Plaguelands, the school of necromancy.",
+      { "Western Plaguelands", 69.7, 73.2 } },
 }
 local dgSets = { DUNGEONS, CLASSIC_A, CLASSIC_B }
 local dgSetNames = { "Forever dungeons", "Classic dungeons 13-45", "Classic dungeons 40-60" }
@@ -4318,248 +4388,26 @@ for i = 1, math.max(#DUNGEONS, #CLASSIC_A, #CLASSIC_B) do
 end
 
 
--- Quests tied to each dungeon (quest, level, faction, who gives it, where). Compiled from the
--- public Method.gg WoW Forever dungeon pages; the game gives addons no such list, and turn-in
--- NPCs / coordinates weren't published, so this is a checklist, not a waypoint source.
-local DUNGEON_QUESTS = {
-    ["Hall of Thanes"] = {
-        { "Important Heirlooms", 10, "A", "Thom Filch", "Old Ironforge" },
-        { "The Restless Dead", 10, nil, "Afadra Dunwall", "Old Ironforge" },
-        { "Old Ironforge Incursion", 9, "A", "Earthseer Farsen", "Dun Morogh (needs Underground Map, a Dark Iron drop)" },
-        { "The Treaty of Understanding", 9, "A", "inside the Hall of Thanes", "Hall of Thanes" },
-        { "An Ancient Grudge", 10, nil, "inside the Hall of Thanes", "Hall of Thanes" },
-    },
-    ["Ruins of Lordaeron"] = {
-        { "Abominable Creatures", 16, "A", "Captain Truman", "Ruins of Lordaeron" },
-        { "Crest of Lordaeron", 16, nil, "item found in the dungeon", "Ruins of Lordaeron" },
-        { "Bloodied Insignia", 16, "A", "dropped by skeletons", "Ruins of Lordaeron" },
-        { "Remember That I Love You", 16, "A", "Blood-stained Letter near Rath'Mael", "Ruins of Lordaeron" },
-        { "The Wrath of Rath'mael", 16, "H", "Deathguard Kristof (after Rear Guard Patrol)", "Tirisfal Glades" },
-        { "A Frightened Request", 16, "H", "Tabitha Heartweaver", "Silverpine Forest" },
-        { "Light's Justice", 16, "H", "Morbin Lightbane", "Undercity" },
-        { "The New Plague", 16, "H", "Theodore Griffs (after A Recipe For Death)", "Undercity" },
-        { "Unending Torment", 16, "H", "dropped by The Baron", "Ruins of Lordaeron" },
-    },
-    ["Excavation Site"] = {
-        { "Songblade Search", 24, "A", "Dorin Songblade", "Lakeshire, Redridge Mountains" },
-        { "Lost in the Thicket Things", 24, "A", "Caitlin Grassman", "Menethil Harbor" },
-        { "Highland Hides", 24, "A", "James Halloran", "Menethil Harbor" },
-        { "Horrors in the Highland", 24, "A", "The Greenwarden", "Wetlands" },
-        { "Lost Relic Carry", 24, "A", "Relic Guardian", "inside the dungeon" },
-        { "Changing Tastes", 24, "H", "Borstan", "Orgrimmar" },
-        { "Open the Maw", 24, "H", "Deathstalker Agent", "Wetlands" },
-        { "Elder Knowledge", 24, "H", "Relic Guardian", "inside the dungeon" },
-    },
-    ["City of Dalaran"] = {
-        { "An Alarming Request", 24, "A", "Emissary Jacques (attunement)", "Southshore" },
-        { "Heart of Disruption", 24, nil, "Archmage Modera", "Silverpine Forest" },
-        { "Starving Arcane", 24, "A", "Archmage Modera", "Silverpine Forest" },
-        { "Power Overwhelming", 24, "A", "High Sorcerer Andromath", "Stormwind, Mage Quarter" },
-        { "A Green Sample", 24, "A", "Shylamiir", "Stormwind, Park" },
-        { "Key to the City", 24, "H", "Magus Wordeen Voidglare (attunement)", "Tarren Mill" },
-        { "Source of Power", 24, "H", "Doctor Martin Felben", "Undercity, Apothecarium" },
-        { "The Grave Knight", 24, "H", "Melisara", "Tarren Mill" },
-        { "Opportunistic Education", 24, "H", "Rexxie Copperclutch", "inside Dalaran" },
-    },
-    ["The Drowned City"] = {
-        { "Magics of the Drowned City", 30, "A", "Loremaster Dibbs", "Southshore" },
-        { "Take Two With Water", 30, "A", "Loremaster Dibbs", "Southshore" },
-        { "Ancient Gurubashi Secrets", 34, "A", "Archmage Timear", "Dalaran" },
-        { "Shady Saltseers", 34, nil, "Krazek", "Booty Bay" },
-        { "The Saltseer Captain", 34, nil, "Krazek", "Booty Bay" },
-        { "The Drowned City", 30, "H", "Kin'weelay", "Grom'gol Base Camp" },
-        { "The Only Good Brinescale...", 30, "H", "Commander Aggro'gosh", "Grom'gol Base Camp" },
-        { "Ancient Gurubashi Idol", 28, "H", "Mazu'kon", "Skywatcher Plateau, Mulgore" },
-    },
-    ["Krol'dok Stronghold"] = {
-        { "Vengeance of the Highborne", 37, "A", "Ranath Nightstride", "Dalaran" },
-        { "Curios of Curiosity", 38, "A", "Seargant Riftan (after Twilight Mementos)", "Twilight's Shroud" },
-        { "Tome of Twilight", 39, "A", "Ashe Amberhall", "Farholde Keep" },
-        { "Eye of Mugg", 40, "A", "Demar Brant", "Farholde Keep" },
-        { "Key Ingredients", 38, nil, "dropped by Tunk (after Krol'dok Moulding)", "Krol'dok Stronghold" },
-        { "A Token of Vengeance", 38, "H", "Da'grosh", "near the stronghold" },
-        { "Tome of Twilight", 38, "H", "Tran'gul", "Rom'gar" },
-        { "Eye of Mugg", 38, "H", "Krom'rosh", "Rom'gar" },
-    },
-    ["Alcaz Prison"] = {
-        { "The Dragon's Journal", 46, "A", "Archmage Lan'dalock", "Dalaran" },
-        { "A Bit of Wet Work", 48, "A", "Sully McCleary (sent by Master Mathias Shaw, Stormwind)", "Dustwallow Marsh" },
-        { "The Secret Prison", 48, "A", "Sully McCleary", "Dustwallow Marsh" },
-        { "Somber News", 48, "A", "Perfumed Note", "Alcaz Prison" },
-        { "The Man in the Iron Chains", 48, nil, "Mason Connery", "Alcaz Prison" },
-        { "More Valuable than Gold", 48, nil, "Mason Connery", "Alcaz Prison" },
-        { "Blood Red Bandanas", 48, "H", "Sergeant Ulka (sent by Eitrigg, Orgrimmar)", "Dustwallow Marsh" },
-        { "A Little Payback", 48, "H", "Sergeant Ulka", "Dustwallow Marsh" },
-        { "No Orc Left Behind", 48, "H", "Sergeant Ulka", "Dustwallow Marsh" },
-        { "The Honor of the Kor'kron", 48, "H", "Commander Folkar", "Alcaz Prison" },
-        { "Bad News for Folkar", 48, "H", "Perfumed Note", "Alcaz Prison" },
-        { "Thrall Needs to Know", 48, "H", "Commander Folkar", "Alcaz Prison" },
-    },
-    ["Blackmaw Hold"] = {
-        { "Get to the Roots of It", 45, "A", "Mathrengyl Bearwalker (sent by Commander Truesong, Azshara)", "Darnassus" },
-        { "Blackmaw Magic", 52, "A", "Archmage Timear", "Dalaran" },
-        { "Claws that Rend, Tusks that Gore", 45, nil, "Ogtinc", "Azshara" },
-        { "Blackmaw Pouches", 55, nil, "Ekkal", "Azshara" },
-        { "A Lost Memento", 47, nil, "Feathered Charm Necklace (needs Neutral with Timbermaw Hold)", "Blackmaw Hold" },
-        { "The Twin Bears", 47, nil, "Lorekeeper Nok (needs Neutral with Timbermaw Hold)", "Azshara" },
-        { "Blackmaw Reclamation", 47, nil, "Gatekeeper Rageroar (needs Neutral with Timbermaw Hold)", "Azshara" },
-        { "Get to the Roots of It", 45, "H", "Nara Wildmane (sent by Jediga, Azshara)", "Thunder Bluff" },
-        { "Blackmaw Magic", 52, "H", "Muln Earthfury", "Mulgore" },
-        { "The Reliquary of Tyr", 50, "H", "Knight of Mourning (Paladins only)", "Tirisfal Glades" },
-    },
-    ["Shaper's Terrace"] = {
-        { "Panic at the Digsite", 55, "A", "Curator Thorius", "Hall of Explorers, Ironforge" },
-        { "Mapping the Way Forward", 55, "A", "Curator Thorius", "Hall of Explorers, Ironforge" },
-        { "Digestible Research", 55, "A", "inside the dungeon, at the start", "Shaper's Terrace" },
-        { "Crystalline Elements", 55, "H", "Mayena Earthseeker", "Skywatcher Plateau, Mulgore" },
-        { "Essence of Seeping Slimes", 55, "H", "Chemist Fuely", "Undercity, Apothecarium" },
-        { "The Dark Crystal", 55, "H", "Master Apothecary Faranell", "Undercity, Apothecarium" },
-    },
-    ["Ragefire Chasm"] = {
-        { "Slaying the Beast", nil, nil },
-        { "The Power to Destroy...", nil, nil },
-        { "Testing an Enemy's Strength", nil, nil },
-        { "Searching for the Lost Satchel", nil, nil },
-        { "Hidden Enemies", nil, nil },
-    },
-    ["Wailing Caverns"] = {
-        { "Deviate Hides", nil, nil },
-        { "Smart Drinks", nil, nil },
-        { "Leaders of the Fang", nil, nil },
-        { "Trouble at the Docks", nil, nil },
-        { "The Glowing Shard", nil, nil },
-        { "Serpentbloom", nil, nil },
-    },
-    ["The Deadmines"] = {
-        { "The Defias Brotherhood", nil, nil },
-        { "Underground Assault", nil, nil },
-        { "Collecting Memories", nil, nil },
-        { "Red Silk Bandanas", nil, nil },
-        { "Oh Brother...", nil, nil },
-    },
-    ["Shadowfang Keep"] = {
-        { "Arugal Must Die", nil, nil },
-        { "Deathstalkers in Shadowfang", nil, nil },
-        { "The Book of Ur", nil, nil },
-        { "The Orb of Soran'ruk", nil, nil },
-        { "Doom Weed", nil, nil },
-    },
-    ["Blackfathom Deeps"] = {
-        { "Twilight Falls", nil, nil },
-        { "In Search of Thaelrid", nil, nil },
-        { "Allegiance to the Old Gods", nil, nil },
-        { "Knowledge in the Deeps", nil, nil },
-        { "Researching the Corruption", nil, nil },
-    },
-    ["The Stockade"] = {
-        { "The Color of Blood", nil, nil },
-        { "Quell The Uprising", nil, nil },
-        { "What Comes Around...", nil, nil },
-        { "Crime and Punishment", nil, nil },
-    },
-    ["Gnomeregan"] = {
-        { "The Grand Betrayal", nil, nil },
-        { "Data Rescue", nil, nil },
-        { "Essential Artificials", nil, nil },
-        { "Rig Wars", nil, nil },
-        { "Tinkmaster Overspark", nil, nil },
-        { "Save Techbot's Brain!", nil, nil },
-    },
-    ["Razorfen Kraul"] = {
-        { "Going, Going, Guano!", nil, nil },
-        { "Willix the Importer", nil, nil },
-        { "Blueleaf Tubers", nil, nil },
-        { "Mortality Wanes", nil, nil },
-        { "A Vengeful Fate", nil, nil },
-        { "Agamaggan's Charge", nil, nil },
-    },
-    ["Scarlet Monastery"] = {
-        { "In the Name of the Light", nil, nil },
-        { "Mythology of the Titans", nil, nil },
-        { "Brother Anton", nil, nil },
-        { "Down the Scarlet Path", nil, nil },
-        { "Compendium of the Fallen", nil, nil },
-        { "Vorrel's Revenge", nil, nil },
-    },
-    ["Razorfen Downs"] = {
-        { "Bring the End", nil, nil },
-        { "Bring the Light", nil, nil },
-        { "The Dead Heroes", nil, nil },
-        { "Agamaggan's Blood", nil, nil },
-    },
-    ["Uldaman"] = {
-        { "Reclaimed Treasures", nil, nil },
-        { "The Lost Dwarves", nil, nil },
-        { "Power Stones", nil, nil },
-        { "Solution to Doom", nil, nil },
-        { "The Hidden Chamber", nil, nil },
-    },
-    ["Zul'Farrak"] = {
-        { "Divino-matic Rod", nil, nil },
-        { "Troll Temper", nil, nil },
-        { "The Prophecy of Mosh'aru", nil, nil },
-        { "Nekrum's Medallion", nil, nil },
-        { "Tiara of the Deep", nil, nil },
-    },
-    ["Maraudon"] = {
-        { "Corruption of Earth and Seed", nil, nil },
-        { "Vyletongue Corruption", nil, nil },
-        { "The Pariah's Instructions", nil, nil },
-        { "Shadowshard Fragments", nil, nil },
-        { "Seed of Life", nil, nil },
-    },
-    ["The Temple of Atal'Hakkar"] = {
-        { "The God Hakkar", nil, nil },
-        { "The Prophecy of Mosh'aru", nil, nil },
-        { "Into the Depths", nil, nil },
-        { "Jammal'an the Prophet", nil, nil },
-        { "Haze of Evil", nil, nil },
-    },
-    ["Blackrock Depths"] = {
-        { "The Challenge", nil, nil },
-        { "The Love Potion", nil, nil },
-        { "A Crumpled Up Note", nil, nil },
-        { "A Taste of Flame", nil, nil },
-        { "The Princess Saved?", nil, nil },
-        { "Dark Iron Legacy", nil, nil },
-    },
-    ["Dire Maul"] = {
-        { "Libram of Focus", nil, nil },
-        { "Libram of Rapidity", nil, nil },
-        { "Falrin's Vendetta", nil, nil },
-        { "Elven Legends", nil, nil },
-        { "The Instigator's Enchantment", nil, nil },
-    },
-    ["Scholomance"] = {
-        { "Kirtonos the Herald", nil, nil },
-        { "Doctor Theolen Krastinov, the Butcher", nil, nil },
-        { "Dawn's Gambit", nil, nil },
-        { "Viewing Room", nil, nil },
-        { "Barov Family Fortune", nil, nil },
-    },
-    ["Stratholme"] = {
-        { "Of Love and Family", nil, nil },
-        { "Dead Man's Plea", nil, nil },
-        { "The Archivist", nil, nil },
-        { "Houses of the Holy", nil, nil },
-        { "The Restless Souls", nil, nil },
-    },
-    ["Upper Blackrock Spire"] = {
-        { "Warlord's Command", nil, nil },
-        { "General Drakkisath's Demise", nil, nil },
-        { "For The Horde!", nil, "H" },
-        { "Seal of Ascension", nil, nil },
-        { "Dragonkin Menace", nil, nil },
-    },
-}
+-- Each dungeon's quests, from the quest data (QUESTRIGHT_DUNGEONS): { name, level, faction,
+-- who gives it, where, quest ID }.
+local DUNGEON_QUESTS = {}
 FQ_DUNGEON_QUEST = {}   -- quest name -> dungeon
-for dn, list in pairs(DUNGEON_QUESTS) do
-    for _, e in ipairs(list) do
-        local n = type(e) == "table" and e[1] or e
-        if type(n) == "string" then FQ_DUNGEON_QUEST[n] = dn end
+do
+    local D = QUESTRIGHT_DATA or {}
+    for dn, list in pairs(QUESTRIGHT_DUNGEONS or {}) do
+        local t = {}
+        for id in list:gmatch("%d+") do
+            id = tonumber(id)
+            local r = D[id]
+            if r then
+                local m = tonumber((r[7] or ""):match("^(%d+):"))
+                t[#t + 1] = { r[1], r[2], r[4] ~= "" and r[4] or nil, r[5] ~= "" and r[5] or nil, m and FQ_ForeverMapName(m), id }
+                FQ_DUNGEON_QUEST[r[1]] = dn
+            end
+        end
+        DUNGEON_QUESTS[dn] = t
     end
 end
-
 -- Quest list window for one dungeon.
 local dqp = makePanel("ForeverQuestingDungeonQuests", 460, 420)
 dqp:SetPoint("CENTER", 40, 0)
@@ -4568,20 +4416,13 @@ local dqTitle = mkText(dqp, "GameFontNormalLarge", 400)
 dqTitle:SetPoint("TOPLEFT", 14, -14)
 local dqNote = mkText(dqp, "GameFontDisableSmall", 430)
 dqNote:SetPoint("TOPLEFT", 14, -40)
-dqNote:SetText("|cff66ccffblue|r = in your log, |cff55ff55green|r = done, white = not picked up yet. Forever dungeons from Method.gg; classic lists are quest names only (no level or giver). Questie shows exact spots if you have it.")
+dqNote:SetText("|cff66ccffblue|r = in your log, |cff55ff55green|r = done, white = not picked up yet.")
 local dqBody = mkText(dqp, "GameFontHighlightSmall", 430)
 dqBody:SetMaxLines(0)
 dqBody:SetSpacing(3)
 local dqBack = mkButton(dqp, "< Back", 80)
 local dqPlan = mkButton(dqp, "Plan these", 110)
 local dqCur
-local UNVERIFIED = {}
-for _, n in ipairs({ "Wailing Caverns", "The Deadmines", "Shadowfang Keep", "The Stockade", "Excavation Site", "City of Dalaran",
-    "Gnomeregan", "Razorfen Kraul", "Scarlet Monastery", "Razorfen Downs", "Uldaman", "Zul'Farrak", "Maraudon",
-    "The Temple of Atal'Hakkar" }) do UNVERIFIED[n] = "|cffff8040Unverified:|r quest names and levels in this list are not confirmed yet." end
-for _, n in ipairs({ "Blackrock Depths", "Dire Maul", "Scholomance", "Stratholme", "Upper Blackrock Spire" }) do
-    UNVERIFIED[n] = "|cffffd040Partly verified:|r quest givers and locations in this list are mostly unconfirmed."
-end
 local function showDungeonQuests(d)
     dqCur = d
     local f = myFaction()
@@ -4591,14 +4432,13 @@ local function showDungeonQuests(d)
     for _, q in ipairs(list) do
         if not q[3] or q[3] == f then
             n = n + 1
-            local inLog = FQ_QuestState(q[1])
-            local col = db.done[q[1]] and "|cff55ff55" or (inLog and "|cff66ccff" or "|cffffffff")
+            local inLog = FQ_StepState({ key = q[1], qid = q[6] })
+            local col = FQ_QuestGone(q[6]) and "|cff55ff55" or (inLog and "|cff66ccff" or "|cffffffff")
             out[#out + 1] = col .. (q[2] and ("[" .. q[2] .. "] ") or "") .. q[1] .. "|r"
                 .. (q[4] and ("  -  " .. q[4] .. (q[5] and (", " .. q[5]) or "")) or "")
         end
     end
     if n == 0 then out[1] = "No quests listed for this dungeon yet." end
-    if UNVERIFIED[d[1]] then table.insert(out, 1, UNVERIFIED[d[1]] .. "\n") end
     dqBody:SetText(table.concat(out, "\n"))
     dqBody:ClearAllPoints(); dqBody:SetPoint("TOPLEFT", dqp, "TOPLEFT", 14, -80)
     local h = math.max(dqBody:GetStringHeight() or 0, 20)
@@ -4616,7 +4456,7 @@ dqPlan:SetScript("OnClick", function()
         say("Dungeon quests cleared.")
     else
         db.dungeon = d[1]
-        say(d[1] .. ": planning its quests. Needs Questie for the spots, or quests you have already picked up there.")
+        say(d[1] .. ": planning its quests.")
     end
     if FQ_Replan then FQ_Replan(true) end
     showDungeonQuests(d)
@@ -5342,10 +5182,11 @@ function FQ_DescribeStep(step, withNext)
     local spot = FQ_ObjectiveTarget and FQ_ObjectiveTarget(step)
     local trav = travelAdvice(spot or step)
     local where, zone = dirPhrase(step, trav ~= nil, spot), zonePhrase(spot or step)
-    local here = where == "right here"
+    local here = where == "right here" or (not trav and spot and FQ_AtSpot(spot)) or false
     local out = {}
     if trav then out[1] = trav end
-    local caution = FQ_LevelCaution(step)
+    local team = FQ_TeamStepNote and FQ_TeamStepNote(step)
+    local caution = not (team and team.only) and FQ_LevelCaution(step)
     if caution then
         out[#out + 1] = step.stage == 1 and (caution .. " Think before you accept it.") or caution
     end
@@ -5355,6 +5196,11 @@ function FQ_DescribeStep(step, withNext)
         if not trav then out[#out + 1] = "Look for NPCs with a yellow ! above their head." end
     elseif not step.key then
         out[#out + 1] = (step.title or "The waypoint") .. (here and " is right here." or (" is " .. where .. zone .. "."))
+    elseif team and team.only then
+        out[#out + 1] = team.text
+        if not here then
+            out[#out + 1] = (spot and (spot.help or spot.pickup) or npc or "The place") .. " is " .. where .. zone .. "."
+        end
     elseif step.stage == 1 then
         local who = npc or "the quest giver"
         if here then
@@ -5363,14 +5209,22 @@ function FQ_DescribeStep(step, withNext)
             out[#out + 1] = "Go to " .. who .. zone .. ": " .. where .. ". Accept " .. q .. "."
         end
     elseif step.stage == 2 then
+        if team then out[#out + 1] = team.text end
         local place = spot and spot.title and ((spot.leader and (spot.leader .. "'s spot for ") or "the nearest spot for ") .. spot.title)
-        if place then out[#out + 1] = here and ("You're at " .. place .. ".") or ("Go to " .. place .. zone .. ": " .. where .. ".")
+        local from = spot and spot.from and (spot.title .. " (from " .. spot.from .. ")") or (spot and spot.title)
+        if spot and spot.inside and IsInInstance and IsInInstance() then
+            out[#out + 1] = "You're inside. Look for " .. from .. "."
+        elseif spot and spot.inside then
+            out[#out + 1] = (here and ("You're at the way into " .. spot.inside .. ".") or ("Go to the way into " .. spot.inside .. zone .. ": " .. where .. ".")) .. " Inside: " .. from .. "."
+        elseif spot and spot.buy then
+            out[#out + 1] = (here and ("You're at " .. spot.buy .. ".") or ("Go to " .. spot.buy .. zone .. ": " .. where .. ".")) .. " Buy " .. spot.title .. "."
+        elseif place then out[#out + 1] = here and ("You're at " .. place .. ".") or ("Go to " .. place .. zone .. ": " .. where .. ".")
         else out[#out + 1] = here and ("You're in the objective area for " .. q .. ".") or ("Go to the objective area for " .. q .. zone .. ": " .. where .. ".") end
         local items = objectiveList(step.key, step.qid)
         if #items > 0 then out[#out + 1] = "Objectives: " .. table.concat(items, "; ") .. "." end
         local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(step.key, step.qid)
         local turnNpc = (qi and qi.finisher and qi.finisher.npc) or FQ_LearnedNpc(step.key, 3, step.qid)
-        out[#out + 1] = "Then turn it in" .. (turnNpc and (" to " .. turnNpc) or "") .. "."
+        if not (team and team.notMine) then out[#out + 1] = "Then turn it in" .. (turnNpc and (" to " .. turnNpc) or "") .. "." end
     else
         local items, unfinished, inLog = objectiveList(step.key, step.qid)
         local who = npc or "the quest giver"
@@ -5884,13 +5738,13 @@ FQ_TeamLevelWarn = levelWarn
 local function apply(area, guideName, from)
     local key = area .. SEP .. guideName
     local myArea, myGuide = myState()
-    if myArea == area and myGuide == guideName then lastApplied = key return end
+    if myArea == area and FQ_SameGuide(myGuide, guideName) then lastApplied = key return end
     syncing = true
     local ok = pcall(function()
         local started = false
         if guideName ~= "" and FQ_StartGuideByName then
             local cur = db.activeGuide and db.activeGuide.name
-            if cur ~= guideName then started = FQ_StartGuideByName(guideName) else started = true end
+            if not FQ_SameGuide(cur, guideName) then started = FQ_StartGuideByName(guideName) else started = true end
         elseif guideName == "" and db.activeGuide then
             db.activeGuide = nil
         end
@@ -5951,19 +5805,21 @@ local function guideList(route)
     out[#out + 1] = (a == b) and tostring(a) or (a .. "-" .. b)
     return name, table.concat(out, ",")
 end
--- QUESTright before 0.9.80 doesn't know the short form (RH)
-local function oldVersion(name)
+-- does this member have a QUESTright before 0.9.<patch>?
+local function before(name, patch)
     local m = members[short(name):lower()]
     local a, b, c = tostring(m and m.ver or ""):match("^(%d+)%.(%d+)%.?(%d*)")
     if not a then return false end
     a, b, c = tonumber(a), tonumber(b), tonumber(c) or 0
-    return a == 0 and (b < 9 or (b == 9 and c < 80))
+    return a == 0 and (b < 9 or (b == 9 and c < patch))
 end
+local function oldVersion(name) return before(name, 80) end      -- (doesn't know the short form, RH)
 -- where my arrow leads for the current "do" step, for the followers: "map~x~y~what"
 local function mySpot(route, idx)
     local st = route and route[idx or 0]
     if not (st and st.stage == 2 and st.key and not st.entrance) then return "" end
     local sp = FQ_ObjectiveTarget and FQ_ObjectiveTarget(st) or st
+    if sp.help or FQ_TeamHolding(st) then return "" end          -- (I'm done: they go by their own arrow)
     if not (sp.map and sp.x and sp.y) then return "" end
     return table.concat({ sp.map, math.floor(sp.x * 10000 + 0.5), math.floor(sp.y * 10000 + 0.5), sp ~= st and clean(sp.title) or "" }, SEP)
 end
@@ -6548,7 +6404,7 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
         if iLead() and f[5] ~= "1" then
             local area, gname = myState()
             -- (at most every 10 seconds, so a member who can't load my guide doesn't cause a flood)
-            if (clean(f[2]) ~= area or clean(f[3]) ~= gname) and GetTime() - sentAt > 10 then lastSent = nil end
+            if (clean(f[2]) ~= area or not FQ_SameGuide(clean(f[3]), gname)) and GetTime() - sentAt > 10 then lastSent = nil end
         end
         FQ_RefreshTeam()
     elseif kind == "RG" then                          -- 0.9.79's short form: ask for the stops instead
@@ -6635,6 +6491,8 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
     elseif kind == "PG" then
         prog[from:lower()] = { q = clean(f[2]), st = f[3] or "n", obj = clean(f[4]), qid = tonumber(f[5]), t = GetTime() }
         if guideUpdate then guideUpdate() end
+    elseif kind == "PS" then
+        FQ_TeamGotSteps(from, f[2], f[3], f[4])
     elseif kind == "PONG" then
         if FQ_TeamPong then FQ_TeamPong(from, channel, clean(f[2])) end
     elseif kind == "RQF" then
@@ -6708,6 +6566,235 @@ local function sendProgress(now)
         if not heardParty[m.name:lower()] and inMyGroup(m.name) then send(msg, "WHISPER", m.name) end
     end
 end
+---------------------------------------------------------------------------
+-- The party keeps together: the leader's step moves on once everyone who can do it, and is
+-- with them, has done it. Followers tell the leader how they stand with the next steps (PS);
+-- nobody is waited for when they're offline, far away, can't do the step, or nothing has come
+-- from them for a while. Everyone's arrow and text say what's useful for them meanwhile.
+---------------------------------------------------------------------------
+do
+    local WINDOW, NEAR, PICKUP = 12, 1000, 600     -- steps told ahead; yards: still with us; ... worth going back for a quest
+    local PATIENCE = { 60, 240, 60 }               -- seconds without any progress: pick up, do, hand in
+    local sent, order, newest, sentRouteAt = {}, {}, nil, -100     -- the last routes I sent: id -> step keys
+    local reports, waits = {}, {}
+    local hold                                     -- { step, names = { { name, unit, obj } } }
+    local function stepKey(st) return (st.key or "") .. SEP .. (st.qid or "") .. SEP .. (st.stage or 0) end
+    local lastNear, BEHIND = {}, 60                -- seconds: someone who was with us a moment ago is on their way
+    function FQ_TeamForget() reports, waits, hold, lastNear = {}, {}, nil, {} end
+
+    -- how I stand with a step: 1 = done, 0 = still to do, x = nothing I can do about it
+    local function codeFor(st)
+        if not st.key or st.entrance then return "-" end
+        local s = myProgress(st.key, st.qid)
+        if st.stage == 1 then
+            if s ~= "n" then return "1" end
+            if FQ_PickupBlocked(st.key, st.npc, st.qid) then return "x" end
+            local n, max = FQ_LogRoom()
+            return n >= max and "x" or "0"
+        elseif st.stage == 2 then return s == "l" and "0" or (s == "n" and "x" or "1") end
+        return s == "c" and "0" or (s == "d" and "1" or "x")
+    end
+    local lastMsg, lastAt, count = nil, 0, 0
+    function FQ_TeamSendSteps(now)
+        if not FQ_TeamMirroring() or routeIndex < 1 or not FQ_LogTrusted() or before(mirror.from, 82) then return end
+        local codes = {}
+        FQ_HoldLog(true)
+        for i = routeIndex, math.min(#db.route, routeIndex + WINDOW - 1) do codes[#codes + 1] = codeFor(db.route[i]) end
+        FQ_HoldLog(false)
+        local msg = table.concat({ "PS", mirror.id, routeIndex, table.concat(codes) }, SEP)
+        if msg == lastMsg and now - lastAt < 30 then return end
+        lastMsg, lastAt, count = msg, now, (count + 1) % 100
+        msg = msg .. SEP .. count                  -- (numbered, or going back to an earlier state looks like a repeat)
+        if heardParty[mirror.from:lower()] then send(msg, groupChannel()) else send(msg, "WHISPER", mirror.from) end
+    end
+    function FQ_TeamNoteRoute(id, route)
+        if #bulkq > 0 then sentRouteAt = GetTime() end                 -- (still on its way: about a message a second)
+        newest = id
+        if sent[id] then return end
+        local list = {}
+        for i, st in ipairs(route) do list[i] = stepKey(st) end
+        sent[id], sentRouteAt = list, GetTime()
+        order[#order + 1] = id
+        if #order > 4 then sent[table.remove(order, 1)] = nil end
+    end
+    function FQ_TeamGotSteps(from, id, at, codes)
+        local list = id and sent[id]
+        at = tonumber(at)
+        if not (list and at and at >= 1 and at <= #list and at % 1 == 0 and codes) then return end
+        local r = { t = GetTime(), id = id, codes = {} }
+        for i = 1, math.min(#codes, 40) do
+            local k = list[at + i - 1]
+            if k then r.codes[k] = codes:sub(i, i) end
+        end
+        reports[from:lower()] = r
+        if hold then FQ_CheckProgress() end
+    end
+    local function codeOf(name, step)
+        local now, k = GetTime(), name:lower()
+        local m = members[k]
+        if not m or m.paused then return nil end                       -- (on their own route)
+        local r = reports[k]
+        local c = r and now - r.t < 75 and r.codes[stepKey(step)]
+        if c then return c end
+        if before(name, 82) then                                       -- (they only tell about the step they're on)
+            local p = prog[k]
+            if not (p and now - p.t < 75 and p.q == clean(step.key) and p.qid == step.qid) then return nil end
+            if step.stage == 1 then return p.st == "n" and "0" or "1"
+            elseif step.stage == 2 then return p.st == "l" and "0" or "1" end
+            return p.st == "c" and "0" or "1"
+        end
+        -- the route has only just gone out to them: give them a moment to answer
+        if m.ver and now - sentRouteAt < 8 and not (r and r.id == newest) then return "0" end
+    end
+    -- yards to a party member and where they are; nil: not with us
+    local function partner(unit)
+        if UnitIsConnected and not UnitIsConnected(unit) then return nil end
+        local best = C_Map and C_Map.GetBestMapForUnit
+        local map = best and (best(unit) or best("player"))             -- (they may be just across a zone border)
+        local pos = map and C_Map.GetPlayerMapPosition and C_Map.GetPlayerMapPosition(map, unit)
+        if pos then
+            local x, y = pos.x, pos.y
+            if pos.GetXY then x, y = pos:GetXY() end
+            if x and y and (x > 0 or y > 0) then
+                local d = FQ_Yards({ map = map, x = x, y = y })
+                if d then return d, map, x, y end
+            end
+        end
+        if UnitIsVisible and UnitIsVisible(unit) then return 0 end      -- (in a dungeon the game gives no positions)
+    end
+    -- Leader, done with this step: who is it waiting for? nil: move on
+    function FQ_TeamHold(step)
+        hold = nil
+        if not (db and step and step.key and step.stage and not step.entrance) or db.teamWait == false then return nil end
+        if not iLead() or FQ_QuestMode() ~= "coop" then return nil end
+        local now, key, names = GetTime(), stepKey(step), {}
+        for _, e in ipairs(roster()) do
+            if not e.me and e.addon and codeOf(e.name, step) == "0" then
+                local d, m, x, y = partner(e.unit)
+                local p = prog[e.name:lower()]
+                local sig = p and p.q == clean(step.key) and p.qid == step.qid and (p.st .. (p.obj or "")) or ""
+                local wk = e.name:lower() .. SEP .. key
+                local w = waits[wk]
+                if not w then w = { since = now, sig = sig, d = d }; waits[wk] = w end
+                if w.sig ~= sig or (d and (not w.d or d < w.d - 15)) then w.since, w.sig, w.d = now, sig, d end   -- getting there
+                local on = not UnitIsConnected or UnitIsConnected(e.unit)
+                if on and not w.over and ((d and d <= NEAR) or now - (lastNear[e.name] or -1e9) < BEHIND) then
+                    if now - w.since > PATIENCE[step.stage] then
+                        w.over = true
+                        say(string.format("Going on without %s (no progress on '%s' for a while).", e.name, step.key))
+                    else
+                        names[#names + 1] = { name = e.name, d = d or 1e9, map = m, x = x, y = y, obj = p and p.st == "l" and p.obj or "" }
+                    end
+                end
+            end
+        end
+        if #names == 0 then return nil end
+        table.sort(names, function(a, b) return a.d < b.d end)
+        hold = { step = step, key = key, names = names }
+        return hold
+    end
+    function FQ_TeamHolding(step) return hold and hold.step == step and iLead() and hold or nil end
+    -- Next / Skip while waiting: go on without them
+    function FQ_TeamSkipHold()
+        if not hold then return end
+        for _, n in ipairs(hold.names) do
+            local w = waits[n.name:lower() .. SEP .. hold.key]
+            if w then w.over = true end
+        end
+        hold = nil
+    end
+    function FQ_TeamHoldTick()
+        for _, e in ipairs(roster()) do
+            if not e.me and e.addon then
+                local d = partner(e.unit)
+                if d and d <= NEAR then lastNear[e.name] = GetTime() end
+            end
+        end
+        if hold and hold.step ~= db.route[routeIndex] then hold = nil end
+        if hold then FQ_CheckProgress() end
+    end
+    -- "Waiting for" only names people the step waits for
+    function FQ_TeamWaitsFor(name, step)
+        local w = waits[name:lower() .. SEP .. stepKey(step)]
+        return codeOf(name, step) ~= "x" and not (w and w.over)
+    end
+
+    -- Where my arrow goes for a "do" step instead of an objective: the partner we're waiting for,
+    -- or (following, and I don't have the quest) whoever gives it.
+    local aim = {}
+    function FQ_TeamAim(step)
+        if not (step and db and routeIndex > 0 and step == db.route[routeIndex] and inGroup()) then return nil end
+        local now = GetTime()
+        if aim.step == step and now - aim.at < 0.5 and now >= aim.at then return aim.v end
+        local was = aim.step == step and aim.v
+        aim = { step = step, at = now }
+        local h = FQ_TeamHolding(step)
+        if h then
+            for _, n in ipairs(h.names) do
+                if n.map then
+                    for _, e in ipairs(roster()) do                    -- (where they are now)
+                        if e.name == n.name then
+                            local d, m, x, y = partner(e.unit)
+                            if m then n.d, n.map, n.x, n.y = d, m, x, y end
+                        end
+                    end
+                    aim.v = { map = n.map, x = n.x, y = n.y, title = n.name, help = n.name, need = n.obj, spots = 1 }
+                    break
+                end
+            end
+        elseif FQ_TeamMirroring() and codeFor(step) == "x" and FQ_LogTrusted() then
+            for i = routeIndex - 1, 1, -1 do
+                local st = db.route[i]
+                if st.stage == 1 and st.key == step.key and st.qid == step.qid then
+                    if codeFor(st) == "0" then
+                        local d = FQ_Yards(st)
+                        if d and (d <= PICKUP or (was and was.pickup)) then
+                            aim.v = { map = st.map, x = st.x, y = st.y, title = step.key, pickup = st.npc or "the quest giver", spots = 1, near = 10 }
+                        end
+                    end
+                    break
+                end
+            end
+        end
+        return aim.v
+    end
+    -- What this step means for me when it isn't simply "do it": { text, only = nothing else to say, here = at the spot, label }
+    local note = {}
+    function FQ_TeamStepNote(step)
+        if not (step and step.key and step.stage and not step.entrance and db and routeIndex > 0 and step == db.route[routeIndex] and inGroup()) then return nil end
+        local now = GetTime()
+        if note.step == step and now - note.at < 0.5 and now >= note.at then return note.v end
+        note = { step = step, at = now }
+        local h = FQ_TeamHolding(step)
+        if h then
+            local names = {}
+            for i, n in ipairs(h.names) do names[i] = n.name .. (n.obj ~= "" and (" (" .. n.obj .. ")") or "") end
+            local who, one = table.concat(names, ", "), #names == 1
+            local what = ({ "to pick it up", "to finish", "to hand it in" })[step.stage]
+            note.v = { only = true, here = "Waiting for " .. h.names[1].name .. (one and "" or " +" .. (#names - 1)), label = "Waiting for " .. h.names[1].name,
+                text = "You're done here. Waiting for " .. who .. " " .. what .. (step.stage == 2 and ": give them a hand." or ".") .. " (Skip goes on without them.)" }
+            return note.v
+        end
+        if not FQ_TeamMirroring() or not FQ_LogTrusted() then return nil end
+        local lead, s, c = mirror.from, myProgress(step.key, step.qid), codeFor(step)
+        local q = '"' .. step.key .. '"'
+        if step.stage == 1 then
+            if c == "1" then note.v = { only = true, here = "You're here: wait for " .. lead, text = (s == "d" and "You've done " or "You have ") .. q .. " already. Go along with " .. lead .. "." }
+            elseif c == "x" then note.v = { only = true, here = "You're here: wait for " .. lead, text = lead .. " picks up " .. q .. " here. Nothing for you to do: go along with them." } end
+        elseif step.stage == 2 then
+            if s == "c" then note.v = { text = "You're done with this one: help the others finish." }
+            elseif s == "d" then note.v = { notMine = true, text = "You've done this quest already: help " .. lead .. " with it." }
+            elseif s == "n" then
+                local a = FQ_TeamAim(step)
+                if a and a.pickup then note.v = { only = true, text = "You don't have " .. q .. " yet: get it from " .. a.pickup .. " first." }
+                else note.v = { notMine = true, text = "You don't have this quest: help " .. lead .. " with it." } end
+            end
+        elseif s == "d" then note.v = { only = true, here = "You're here: wait for " .. lead, text = "You've handed in " .. q .. ". Go along with " .. lead .. "." }
+        elseif s == "n" then note.v = { only = true, here = "You're here: wait for " .. lead, text = lead .. " hands in " .. q .. " here. Nothing for you to do: go along with them." }
+        end
+        return note.v
+    end
+end
 -- what each stage needs before the team can move on
 local NEED = { { l = true, c = true, d = true }, { c = true, d = true }, { d = true } }
 function FQ_TeamProgressText(step)
@@ -6728,7 +6815,7 @@ function FQ_TeamProgressText(step)
                 elseif p.st == "l" then txt = p.obj ~= "" and p.obj or "has it"
                 elseif p.obj ~= "" then txt = "|cffff9933is on " .. (p.obj:find("^earlier") and "an " or "a ") .. p.obj .. "|r"
                 else txt = "|cffff9933doesn't have it|r" end
-                if not need[p.st] then
+                if not need[p.st] and FQ_TeamWaitsFor(e.name, step) then
                     waiting[#waiting + 1] = e.name .. ((p.st == "l" and p.obj ~= "") and (" " .. p.obj) or (p.st == "n" and (p.obj ~= "" and (" (" .. p.obj .. ")") or " (no quest)") or ""))
                 end
             elseif e.addon then
@@ -6749,6 +6836,7 @@ FQ_TeamILead = function() return iLead() end
 -- The leader sends its area and guide whenever they change (and to anyone who joins).
 local acc = 0
 local qacc = 8
+local toldOwn
 ev:SetScript("OnUpdate", function(_, el)
     -- the game allows about one addon message a second after a short burst: stay inside that
     qacc = math.min(qacc + el, 8)
@@ -6766,21 +6854,36 @@ ev:SetScript("OnUpdate", function(_, el)
     if leader ~= lastLeader then
         lastLeader, lastSent, paused, syncedWith, reqTries = leader, nil, false, nil, 0
         mirror, rtSentId, rtParts = nil, nil, {}
+        FQ_TeamForget()
     end
     local now = GetTime()
     sendProgress(now)
+    FQ_TeamSendSteps(now)
+    local own = paused or db.teamFollow == false
+    if own ~= toldOwn then                            -- on my own route now, or following again: tell them
+        if toldOwn ~= nil then hello() end
+        toldOwn = own
+    end
     if leader == myName then
+        FQ_TeamHoldTick()
         -- send on every change, and every 30 seconds anyway so anyone who missed it catches up
         local area, gname, lv = myState()
         local key = area .. SEP .. gname
         local resend = key ~= lastSent or now - sentAt > 30
         if resend then
             lastSent, sentAt = key, now
-            bcast(table.concat({ "STATE", area, gname, lv, MYVER }, SEP))
+            -- (QUESTright before 0.9.82 starts its own copy of the guide again unless the name is the
+            -- one it uses: say that one, newer versions know it's the same)
+            local wire = gname
+            for _, e in ipairs(roster()) do
+                if e.addon and before(e.name, 82) and FQ_SameGuide(e.addon.guide, gname) then wire = e.addon.guide end
+            end
+            bcast(table.concat({ "STATE", area, wire, lv, MYVER }, SEP))
         end
         -- the route itself, so everyone following sees the same steps
         local route, idx = FQ_RouteSnapshot()
         local id = routeId(route or {})
+        FQ_TeamNoteRoute(id, route or {})
         if id ~= rtSentId or (resend and key ~= rtKey) then
             rtKey, rtWant = key, {}
             sendRoute()
@@ -6813,6 +6916,9 @@ function handlers.team(args)
     args = (args or ""):lower()
     if args == "follow" or args == "follow on" then FQ_TeamFollow()
     elseif args == "follow off" then db.teamFollow = false; say("You won't follow the party leader's guide.")
+    elseif args == "wait on" or args == "wait off" then
+        db.teamWait = args == "wait on"
+        say(db.teamWait and "The guide waits for party members who are with you and still busy with the step." or "The guide moves on as soon as you're done, whatever the party is doing.")
     elseif args == "share" then FQ_TeamShareChat()
     elseif args == "test" then FQ_TeamTest()
     elseif args == "tell" then FQ_TeamTellOthers()
@@ -7068,13 +7174,13 @@ f:SetScript("OnEvent", function(_, event, arg1)
         FQ_CheckProgress()
         if nowComplete and C_Timer and (routeIndex > 0 or db.area) then
             say("Quest objectives complete: updating your route.")
-            C_Timer.After(1, function() FQ_Replan(true) end)
+            C_Timer.After(1, FQ_AutoReplan)
         end
         if active then refreshHint() end
     elseif event == "QUEST_QUERY_COMPLETE" then
         FQ_SyncCompleted(true)
     elseif event == "QUEST_TURNED_IN" then
-        local r = (QUESTRIGHT_DATA and QUESTRIGHT_DATA[arg1]) or (QUESTRIGHT_FOREVER and QUESTRIGHT_FOREVER[arg1])
+        local r = QUESTRIGHT_DATA and QUESTRIGHT_DATA[arg1]
         if type(arg1) == "number" then db.doneIds = db.doneIds or {}; db.doneIds[arg1] = true end
         if r and r[1] then FQ_MarkDone(r[1], arg1) end
     elseif event == "PLAYER_ENTERING_WORLD" then
@@ -7111,7 +7217,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
         FQ_CheckProgress()
         -- New quest in the log: rebuild the route so its objective and turn-in are included.
         if C_Timer and (routeIndex > 0 or db.area) then
-            C_Timer.After(1, function() FQ_Replan(true) end)
+            C_Timer.After(1, FQ_AutoReplan)
         end
     elseif event == "QUEST_COMPLETE" then
         local map, x, y = hereMapPos()
@@ -7126,6 +7232,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
     elseif event == "SUPER_TRACKING_CHANGED" then
         FQ_AdoptSuperTracked()
     elseif event == "QUEST_REMOVED" then
+        if arg1 then FQ_ForgetQuestRows(arg1) end
         FQ_LogRemoved()
         -- Quest turned in or abandoned: drop its waypoint.
         for i = #db.stops, 1, -1 do
@@ -7430,12 +7537,10 @@ end
 
 ---------------------------------------------------------------------------
 -- Objective spots: on a "do" step the arrow points at the nearest spot (from the quest data)
--- for an objective you haven't finished. Reach a spot and it moves on to the next nearest
--- one, so you sweep the camp instead of standing on a single point.
+-- for an objective you haven't finished.
 ---------------------------------------------------------------------------
 do
 local D = QUESTRIGHT_DATA
-local VISIT = 30                      -- yards: close enough to count a spot as checked
 local nameIndex
 local function idsForName(title)
     if not nameIndex then
@@ -7453,7 +7558,8 @@ local function parseGroups(str)
     for part in (str or ""):gmatch("[^|]+") do
         local name, pts = part:match("^(.-)@(.*)$")
         if name and pts then
-            local g = { name = name, pts = {} }
+            local g = { name = name, pts = {}, inside = pts:match("@i=([^@]+)"), from = pts:match("@f=([^@]+)"), buy = pts:match("@b=([^@]+)") }
+            pts = pts:match("^[^@]*")
             for m, x, y in pts:gmatch("(%d+):(%d+):(%d+)") do
                 g.pts[#g.pts + 1] = { map = tonumber(m), x = tonumber(x) / 1000, y = tonumber(y) / 1000 }
             end
@@ -7463,7 +7569,7 @@ local function parseGroups(str)
     return out
 end
 -- the quest's row: by the quest ID in your log, else by name (your faction first)
-local function questRow(title, id)
+local function questRow(title, id, npc)
     if not D then return end
     if id and D[id] then return D[id], id end
     local li = FQ_LogIndexOf and FQ_LogIndexOf(title)
@@ -7476,6 +7582,7 @@ local function questRow(title, id)
     for _, id in ipairs(idsForName(title) or {}) do
         local r = D[id]
         if r[4] == "" or r[4] == fac then
+            if npc and (r[5] or ""):find(npc, 1, true) then return r, id end
             if not best or ((r[10] or "") ~= "" and (best[10] or "") == "") then best, bestId = r, id end
         end
     end
@@ -7506,92 +7613,183 @@ function FQ_ObjectiveGroups(title, id)
 end
 
 local st = { key = nil, visited = {}, at = -10 }
+local HERE, AROUND = 45, 100          -- yards: at the spot; still working around it
+local BARREN, AGAIN = 90, 300         -- seconds without progress there before trying another spot; before going back to one
 local function spotKey(p) return p.map .. ":" .. p.x .. ":" .. p.y end
--- the objectives still to do, with their spots (a group with no matching log line counts as open)
+-- the objectives still to do, with their spots
 local function openGroups(title, qid)
     local groups = FQ_ObjectiveGroups(title, qid)
     if not groups then return nil end
     local objs = FQ_LogObjectives and FQ_LogObjectives(title, qid) or {}
-    local want = {}
-    for _, g in ipairs(groups) do
-        local finished = false
-        local lname = g.name:lower()
-        for _, o in ipairs(objs) do
-            if o.done and (o.text or ""):lower():find(lname, 1, true) then finished = true end
+    local want, unsure, matched = {}, {}, {}
+    -- which spots a line of the log is about: the longest name in it ("Plaguehound Runt: 0/8" isn't
+    -- about the Plaguehound)
+    local names, longest = {}, {}
+    for _, g in ipairs(groups) do names[#names + 1] = g.name:lower() end
+    for i, o in ipairs(objs) do
+        local text = (o.text or ""):lower()
+        for _, n in ipairs(names) do
+            if #n > (longest[i] or 0) and text:find(n, 1, true) then longest[i] = #n end
         end
-        if not finished then want[#want + 1] = g end
     end
+    for _, g in ipairs(groups) do
+        local state
+        local lname = g.name:lower()
+        for i, o in ipairs(objs) do
+            if longest[i] == #lname and (o.text or ""):lower():find(lname, 1, true) then
+                matched[i] = true
+                if not o.done then state = "open" else state = state or "done" end
+            end
+        end
+        if state == "open" then want[#want + 1] = g
+        elseif not state then unsure[#unsure + 1] = g end
+    end
+    -- a spot that matches no line of the log (a part of what it asks for, or a client in another
+    -- language): still to do while a line that matches no spot is
+    local left = #objs == 0
+    for i, o in ipairs(objs) do if not o.done and not matched[i] then left = true end end
+    if left then for _, g in ipairs(unsure) do want[#want + 1] = g end end
     return want
 end
 -- the nearest one from here: where a route puts the "do" step (the same place the arrow goes)
 function FQ_NearestObjective(title, qid)
     if db.objectiveSpots == false then return nil end
-    local best, bestD
+    local best, bestD, first
     for _, g in ipairs(openGroups(title, qid) or {}) do
         for _, p in ipairs(g.pts) do
             local d = FQ_Yards(p)
+            first = first or p
             if d and (not bestD or d < bestD) then best, bestD = p, d end
         end
     end
-    return best
+    return best or first
 end
+-- how far along the quest is, as one number
+local function progressOf(title, qid)
+    local n = 0
+    for _, o in ipairs(FQ_LogObjectives and FQ_LogObjectives(title, qid) or {}) do
+        n = n + (tonumber(o.have) or tonumber((o.text or ""):match("(%d+)%s*/%s*%d+")) or 0) + (o.done and 1000 or 0)
+    end
+    return n
+end
+local function asSpot(p, g)
+    return { map = p.map, x = p.x, y = p.y, title = g.name, objective = g.name, spots = #g.pts, inside = g.inside, from = g.from, buy = g.buy }
+end
+-- Where a "do" step's arrow goes: the nearest spot for something that's still to do. At a spot it
+-- stays put while you work there; when you've left it, or nothing has come of it for a while, it
+-- goes on to the next one.
 function FQ_ObjectiveTarget(step)
-    if not (db and step and step.stage == 2 and step.key and not step.entrance) or db.objectiveSpots == false then return nil end
+    if not (db and step and step.stage == 2 and step.key and not step.entrance) then return nil end
+    local co = FQ_TeamAim and FQ_TeamAim(step)
+    if co then return co end
+    if db.objectiveSpots == false then return nil end
     -- in co-op, following: the team leader's spot, so the party goes to the same place
     local lead = FQ_TeamLeaderSpot and FQ_TeamLeaderSpot(step)
     if lead then return lead end
     if FQ_TeamMirroring and FQ_TeamMirroring() and not step.qid and FQ_SharedName(step.key) then return nil end   -- (can't tell which part they mean)
     local now = GetTime()
     if st.key ~= step.key or st.qid ~= step.qid then st = { key = step.key, qid = step.qid, visited = {}, at = -10 } end
-    if now - st.at < 2 then return st.cur or nil end
+    if now - st.at < 1 then return st.cur or nil end
     st.at = now
     local want = openGroups(step.key, step.qid)
-    if not want then st.cur = nil return nil end
-    if #want == 0 then st.cur = nil return nil end
-    local best, bestD, bestG, curD, total = nil, nil, nil, nil, 0
-    local function pick(skipVisited)
-        best, bestD, bestG, total = nil, nil, nil, 0
-        for _, g in ipairs(want) do
-            for _, p in ipairs(g.pts) do
-                total = total + 1
-                local d = FQ_Yards(p)
-                if d and d < VISIT then st.visited[spotKey(p)] = true end
-                if d and not (skipVisited and st.visited[spotKey(p)]) and (not bestD or d < bestD) then best, bestD, bestG = p, d, g end
-                if st.cur and st.cur.map == p.map and st.cur.x == p.x and st.cur.y == p.y then curD = d end
-            end
+    if not want or #want == 0 then st.cur = nil return nil end
+    local prog = progressOf(step.key, step.qid)
+    if prog ~= st.prog then st.prog, st.progAt = prog, now end
+    -- the spot you're heading for or working at
+    local cur, curD = st.cur, nil
+    if cur then
+        local still = false
+        for _, g in ipairs(want) do if g.name == cur.objective then still = true end end
+        if not still then cur = nil end
+    end
+    if cur then
+        curD = FQ_Yards(cur)
+        if not curD then return cur end              -- (no position: inside, or on a loading screen)
+        if curD <= HERE then st.arrived = st.arrived or now end
+        if st.arrived then
+            local quiet = now - math.max(st.arrived, st.progAt or 0) >= BARREN
+            if curD <= AROUND and not quiet or cur.inside then return cur end
+            st.visited[spotKey(cur)] = now
         end
     end
-    pick(true)
-    if not best then st.visited = {}; pick(true) end   -- checked them all: start over
-    if not best then st.cur = nil return nil end
-    -- keep heading for the current spot unless another is clearly closer (no flip-flopping)
-    if st.cur and curD and not st.visited[spotKey(st.cur)] and bestD > curD * 0.75 then return st.cur end
-    st.cur = { map = best.map, x = best.x, y = best.y, title = bestG.name, spots = #bestG.pts, objective = bestG.name }
+    local best, bestD, bestG, first, firstG
+    for pass = 1, 2 do
+        for _, g in ipairs(want) do
+            for _, p in ipairs(g.pts) do
+                if not first then first, firstG = p, g end
+                local d = FQ_Yards(p)
+                local v = st.visited[spotKey(p)]
+                if d and not (v and now - v < AGAIN) and (not bestD or d < bestD) then best, bestD, bestG = p, d, g end
+            end
+        end
+        if best or not next(st.visited) then break end
+        st.visited = {}                               -- tried them all: start over
+    end
+    if not best then
+        st.cur, st.arrived = first and asSpot(first, firstG) or nil, nil
+        return st.cur
+    end
+    -- on the way: keep heading for the same one unless another is clearly closer (no flip-flopping)
+    if cur and curD and not st.arrived and bestD > curD * 0.75 then st.cur = cur return cur end
+    st.arrived = nil
+    st.cur = asSpot(best, bestG)
+    if bestD <= HERE then st.arrived = now end
     return st.cur
+end
+-- at it? (it takes a few steps more to leave than to arrive; the arrow and the text both ask here)
+local hereAt
+function FQ_AtSpot(spot)
+    if not spot then return false end
+    local d, r = FQ_Yards(spot), spot.near or (spot.buy and 10) or HERE
+    local key = spot.help or spotKey(spot)
+    local inside = d and d <= (hereAt == key and r * 1.5 or r) or false
+    if inside then hereAt = key elseif hereAt == key then hereAt = nil end
+    return inside
+end
+
+-- "What - where": one line for each objective that's still to do, by the spots the arrow uses.
+-- note: QUESTrightNotes' entry, for the counts and the names of the places
+function FQ_WhereLines(title, qid, note)
+    local out = {}
+    for _, g in ipairs(openGroups(title, qid) or {}) do
+        local p, pd = g.pts[1], nil
+        local aim = st.cur and st.key == title and st.qid == qid and st.cur.objective == g.name and st.cur
+        if aim then p = aim
+        else
+            for _, q in ipairs(g.pts) do
+                local d = FQ_Yards(q)
+                if d and (not pd or d < pd) then p, pd = q, d end
+            end
+        end
+        local count, place = "", nil
+        for _, o in ipairs(note and note.o or {}) do
+            if o[1] == g.name and (o[2] or 0) > 0 then count = o[2] .. " " end
+            if o[4] == p.map and math.abs(o[5] / 1000 - p.x) < 0.03 and math.abs(o[6] / 1000 - p.y) < 0.03 then place = place or o[3] end
+        end
+        local info = not place and C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(p.map)
+        place = place and place ~= "" and place or (info and info.name) or "here"
+        local at = string.format("%s (%.1f, %.1f)", place, p.x * 100, p.y * 100)
+        local l = count .. g.name .. " - "
+        if g.inside then l = l .. "inside " .. g.inside .. (g.from and (", from " .. g.from) or "") .. ". Way in: " .. at
+        elseif g.buy then l = l .. "sold by " .. g.buy .. ", " .. at
+        else l = l .. at .. (g.from and (", from " .. g.from) or "") end
+        out[#out + 1] = l
+    end
+    return out
 end
 
 ---------------------------------------------------------------------------
 -- Only quests you can pick up: a pickup is left out of your route (not shown, not
 -- mentioned) while it isn't offered to you yet, and joins the route once it is.
 -- Not offered yet = needs another quest turned in first, a higher level, or the other
--- faction. Sources: the quest data (QuestieDB-derived) and, for WoW Forever's own quests,
--- QUESTRIGHT_FOREVER (facts from bindonforever.com). If the data misses something and the
+-- faction. Source: the quest data. If it misses something and the
 -- quest giver turns out not to offer it, the guide quietly moves on to what they do offer.
 ---------------------------------------------------------------------------
-local FV = QUESTRIGHT_FOREVER or {}
 local function myLevel() return (UnitLevel and UnitLevel("player")) or 1 end
 local function myFac() return (UnitFactionGroup and UnitFactionGroup("player") == "Horde") and "H" or "A" end
-local fvIndex
-local function foreverIds(title)
-    if not fvIndex then
-        fvIndex = {}
-        for id, r in pairs(FV) do local t = fvIndex[r[1]] or {}; t[#t + 1] = id; fvIndex[r[1]] = t end
-    end
-    return fvIndex[title]
-end
 local function turnedIn(id)
     if db.doneIds and db.doneIds[id] then return true end
-    local r = (D and D[id]) or FV[id]
+    local r = D and D[id]
     -- by name too, unless several quests share the name (a chain like Bloodmaster's Ring)
     if r and db.done and db.done[r[1]] and not FQ_SharedName(r[1]) then return true end
     local flagged = (C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted) or IsQuestFlaggedCompleted
@@ -7622,7 +7820,7 @@ function FQ_LockedById(id)
     end
     return nil
 end
--- a quest for another class, or for a profession you don't have: never yours to take
+-- a quest for another class or race, or for a profession you don't have: never yours to take
 local SKILL_NAME = { [129] = "First Aid", [164] = "Blacksmithing", [165] = "Leatherworking", [171] = "Alchemy",
     [182] = "Herbalism", [185] = "Cooking", [186] = "Mining", [197] = "Tailoring", [202] = "Engineering",
     [333] = "Enchanting", [356] = "Fishing", [393] = "Skinning" }
@@ -7648,40 +7846,28 @@ local function notForMe(id)
         local _, _, ci = UnitClass("player")
         if ci and ci > 0 and math.floor(cm / 2 ^ (ci - 1)) % 2 == 0 then return true end
     end
+    local rm = QUESTRIGHT_RACES and QUESTRIGHT_RACES[id]
+    if rm and UnitRace then
+        local _, _, ri = UnitRace("player")
+        local bit = ri and (ri == 95 and 32 or ri == 96 and 33 or ri >= 1 and ri <= 8 and ri - 1)      -- (95, 96: the Skyborne)
+        if bit and math.floor(rm / 2 ^ bit) % 2 == 0 then return true end
+    end
     local sk = QUESTRIGHT_SKILLS and QUESTRIGHT_SKILLS[id]
     if sk and not hasSkill(sk) then return true end
     return false
 end
 FQ_NotForMe = notForMe
-local function foreverLocked(id)
-    local r = FV[id]
-    if r[4] ~= "" and r[4] ~= myFac() then return "faction" end
-    if r[3] and r[3] > myLevel() then return "level " .. r[3] end
-    local pre = r[5] or ""
-    local anyOf = pre:sub(1, 1) == "|"
-    local missing
-    for x in pre:gmatch("%d+") do
-        local i = tonumber(x)
-        if turnedIn(i) then
-            if anyOf then return nil end
-        else
-            missing = missing or (FV[i] and FV[i][1]) or (D and D[i] and D[i][1]) or ("quest " .. i)
-            if not anyOf then return missing end
-        end
-    end
-    return missing
-end
 -- do several quests have this name?
 function FQ_SharedName(title)
-    local a, b = idsForName(title), foreverIds(title)
-    return (a and #a or 0) + (b and #b or 0) > 1
+    local a = idsForName(title)
+    return (a and #a or 0) > 1
 end
 local plainName
-function FQ_KnownQuest(id) return ((D and D[id]) or FV[id]) and true or false end
+function FQ_KnownQuest(id) return (D and D[id]) and true or false end
 -- over for you: turned in, or ruled out by one you did instead, or not for your side or class
 local function gone(id)
     if turnedIn(id) then return true end
-    local r = (D and D[id]) or FV[id]
+    local r = D and D[id]
     if r and r[4] and r[4] ~= "" and r[4] ~= myFac() then return true end
     if notForMe(id) then return true end
     local ex = QUESTRIGHT_EXCLUSIVE and QUESTRIGHT_EXCLUSIVE[id]
@@ -7699,7 +7885,7 @@ FQ_QuestGone = gone
 function FQ_AllDone(title)
     if not FQ_SharedName(title) then return true end
     local any = false
-    for _, list in ipairs({ idsForName(title) or {}, foreverIds(title) or {} }) do
+    for _, list in ipairs({ idsForName(title) or {} }) do
         for _, id in ipairs(list) do
             if not gone(id) then return false end
             any = any or turnedIn(id)
@@ -7711,7 +7897,7 @@ function FQ_MarkDone(title, id, all)
     db.doneIds = db.doneIds or {}
     if type(id) == "number" then db.doneIds[id] = true end
     if all then
-        for _, list in ipairs({ idsForName(title) or {}, foreverIds(title) or {} }) do
+        for _, list in ipairs({ idsForName(title) or {} }) do
             for _, i in ipairs(list) do db.doneIds[i] = true end
         end
     end
@@ -7719,7 +7905,7 @@ function FQ_MarkDone(title, id, all)
 end
 function FQ_MarkUndone(title)
     db.done[title] = nil
-    for _, list in ipairs({ idsForName(title) or {}, foreverIds(title) or {} }) do
+    for _, list in ipairs({ idsForName(title) or {} }) do
         for _, i in ipairs(list) do if db.doneIds then db.doneIds[i] = nil end end
     end
 end
@@ -7728,21 +7914,20 @@ function plainName(n) return n and tostring(n):gsub('"', ""):lower() or nil end
 local offeredNow = {}      -- title -> when a quest giver offered it (this session)
 function FQ_PickupBlocked(title, npc, qid)
     if not (db and title) then return nil end
-    if qid and not ((D and D[qid]) or FV[qid]) then qid = nil end
+    if qid and not (D and D[qid]) then qid = nil end
     if qid then
         if FQ_StepState({ key = title, qid = qid }) then return nil end
         if gone(qid) then return "done" end
         if db.notOffered and db.notOffered[title] then return "not offered" end
         if offeredNow[qid] and GetTime() - offeredNow[qid] < 1800 then return nil end
-        if D and D[qid] then return FQ_LockedById(qid) end
-        return foreverLocked(qid)
+        return FQ_LockedById(qid)
     end
     if FQ_QuestState(title) then return nil end
     if db.notOffered and db.notOffered[title] then return "not offered" end
     if offeredNow[title] and GetTime() - offeredNow[title] < 1800 and not db.done[title] then
         -- (unless you've since done it, or taken the one that rules it out)
         local over
-        for _, list in ipairs({ idsForName(title) or {}, foreverIds(title) or {} }) do
+        for _, list in ipairs({ idsForName(title) or {} }) do
             for _, id in ipairs(list) do if gone(id) then over = over ~= false else over = false end end
         end
         return over and "done" or nil
@@ -7756,25 +7941,6 @@ function FQ_PickupBlocked(title, npc, qid)
             if not gone(id) then
                 left = true
                 local n = FQ_LockedById(id)
-                if not n then return nil end
-                need = need or n
-            end
-        end
-        if not left then return "done" end
-        return need
-    end
-    local fids = foreverIds(title)
-    if fids then
-        local pn, need, left, matched = plainName(npc), nil, false, false
-        for _, id in ipairs(fids) do
-            local r = FV[id]
-            if not pn or not r[6] or plainName(r[6]) == pn then matched = true end
-        end
-        for _, id in ipairs(fids) do
-            local r = FV[id]
-            if (not matched or not pn or not r[6] or plainName(r[6]) == pn) and not turnedIn(id) and not notForMe(id) then
-                left = true
-                local n = foreverLocked(id)
                 if not n then return nil end
                 need = need or n
             end
@@ -8030,7 +8196,7 @@ function FQ_PointAtQuest(title, quiet)
         if t then wp, what = { map = t.map, x = t.x, y = t.y, title = title .. " (turn in)", key = title, stage = 3, qid = qid }, "turn-in" end
     elseif inLog then
         local spot = FQ_ObjectiveTarget({ stage = 2, key = title, qid = qid })
-        local o = spot or (L and L.objective) or (r and pt(r[9]))
+        local o = spot or (L and L.objective) or (r and pt(r[10]))
         if o then wp, what = { map = o.map, x = o.x, y = o.y, title = title, key = title, stage = 2, qid = qid }, spot and (spot.objective .. " spot") or "objective" end
     end
     if not wp then

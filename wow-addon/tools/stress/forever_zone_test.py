@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import team_harness as tt
 
 ok = True
-T = tt.Team(["Alice"]); check = T.check
+T = tt.Team(["Alice"], levels={"Alice": 58}); check = T.check
 L = T.clients["Alice"][0]
 # the mock's stand-in numbers (2001-2004) are replaced by the real ones
 L.execute("for id, m in pairs(MOCK.maps) do if id >= 2001 and id <= 2004 then m.name = 'Old ' .. id end end")

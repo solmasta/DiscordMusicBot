@@ -22,7 +22,7 @@ OLD = "FQ_DBView().learned[%r] = { level = 42, spots = { { map = 1418, x = 0.188
 def txt(L, what): return str(L.execute("local g = ForeverQuestingGuide return (g.%s:GetText())" % what) or "")
 def arrow(L): return str(L.execute("return (ForeverQuestingArrow.title:GetText() or '') .. ' / ' .. (ForeverQuestingArrow.dist:GetText() or '')"))
 def yd(s):
-    m = re.search(r"([\d.]+) ?(thousand )?ya?r?d", s); return None if not m else float(m.group(1)) * (1000 if m.group(2) else 1)
+    m = re.search(r"([\d.]+)(k?) ?ya?r?d", s); return None if not m else float(m.group(1)) * (1000 if m.group(2) else 1)
 def step(L, what): return L.execute("local r, i = FQ_RouteSnapshot() return r[i] and r[i].%s" % what)
 def target(L): return L.execute("local r, i = FQ_RouteSnapshot() local s = FQ_ObjectiveTarget(r[i]) if s then return string.format('%s@%.3f,%.3f', tostring(s.title), s.x, s.y) end return 'none'")
 
@@ -89,7 +89,7 @@ for i in random.sample(shared, 300) + random.sample(ids, 300):
     a, h, s = arrow(L), txt(L, "how"), txt(L, "sub")
     if "You're here" in a or "right here" in h or "You're at" in h or "You're in" in h: continue
     ya, yh, ys = yd(a), yd(h), yd(s)
-    if None in (ya, yh, ys) or max(ya, yh, ys) - min(ya, yh, ys) > 2: bad.append((i, stage, a, s, h[:160]))
+    if None in (ya, yh, ys) or max(ya, yh, ys) - min(ya, yh, ys) > (2 if ya < 10000 else 60): bad.append((i, stage, a, s, h[:160]))
 for b in bad[:6]: print("   ", b)
 check(n > 400 and not bad, "%d quests at random places: arrow, distance line and text agree (%d don't)" % (n, len(bad)))
 T.finish(exit=False); sys.exit(0 if ok and T.ok else 1)

@@ -22,9 +22,6 @@ function GAME_OFFER(name, only)
   end
   local list = {}
   for id, r in pairs(QUESTRIGHT_DATA) do if r[1] == name then list[#list + 1] = { id, r[3], r[4], r[11] and r[11]:match(';(.*)$') or '', r[11] and r[11]:match('^([^;]*)') or '' } end end
-  for id, r in pairs(QUESTRIGHT_FOREVER) do if r[1] == name and not QUESTRIGHT_DATA[id] then
-    local p = r[5] or ''; local any = p:sub(1, 1) == '|'
-    list[#list + 1] = { id, r[3], r[4], any and '' or p, any and p or '' } end end
   table.sort(list, function(a, b) return a[1] < b[1] end)
   if #list == 0 then return 900000 + #name, 'not in data' end
   if only then for i = #list, 1, -1 do if list[i][1] ~= only then table.remove(list, i) end end end
@@ -47,7 +44,6 @@ function TALK(npc)
   if not npc then return end
   if not GIVES then GIVES = {}
     for id, r in pairs(QUESTRIGHT_DATA) do for n in (r[5] or ''):gmatch('[^,]+') do n = n:gsub('^ ', ''); GIVES[n] = GIVES[n] or {}; table.insert(GIVES[n], { id, r[1] }) end end
-    for id, r in pairs(QUESTRIGHT_FOREVER) do if r[6] and not QUESTRIGHT_DATA[id] then GIVES[r[6]] = GIVES[r[6]] or {}; table.insert(GIVES[r[6]], { id, r[1] }) end end
   end
   local set = {}
   for _, q in ipairs(GIVES[npc] or {}) do if GAME_OFFER(q[2], q[1]) and not LOGI(q[2], q[1]) then set[q[1]] = true; set[q[2]] = true end end
@@ -67,7 +63,7 @@ for gi in range(1, n + 1):
     P = G.MOCK.player; P.faction = "Horde" if fac == "H" else "Alliance"
     L.execute(GAME + "UnitClass = function() return 'Warrior', 'WARRIOR', 1 end; FQ_DBView().modeChosen = true; FQ_DBView().seenWizard = true; FQ_DBView().inclGroup = true; FQ_DBView().inclDungeon = true")
     if "--60" in sys.argv:       # quests that aren't in this guide are done already
-        L.execute("""local t = QUESTRIGHT_ROUTES[%d].text; for _, src in ipairs({ QUESTRIGHT_DATA, QUESTRIGHT_FOREVER }) do for id, r in pairs(src) do
+        L.execute("""local t = QUESTRIGHT_ROUTES[%d].text; for _, src in ipairs({ QUESTRIGHT_DATA }) do for id, r in pairs(src) do
           if not t:find('accept ' .. r[1] .. ' |', 1, true) and not t:find('accept ' .. r[1] .. ' #' .. id .. ' |', 1, true) and not QUESTRIGHT_EXCLUSIVE[id] then MOCK.completed[id] = true end end end""" % gi)
     L.execute("FQ_StartGuideByName(%r)" % name); T.pump(1)
     prev, same, turned, steps, big, skips, stuck = None, 0, 0, 0, 0, collections.Counter(), None
@@ -93,11 +89,14 @@ for gi in range(1, n + 1):
             elif L.execute("return #MOCK.questLog") >= 20:
                 skips["quest log full"] += 1; notes.append("%s: step %d asks for '%s': quest log full" % (name, i, key)); T.slash("P", "next")
             else:
-                L.execute("table.insert(MOCK.questLog, { title = %r, level = 10, questID = %d, complete = false, objectives = { { text = 'Thing: 0/8', type = 'monster', finished = false } } }); MOCK.event('QUEST_ACCEPTED', #MOCK.questLog, %d); MOCK.event('QUEST_LOG_UPDATE')" % (key, qid, qid))
+                # a quest that's only a talk or delivery has no objectives, and the game never flags it complete
+                L.execute("table.insert(MOCK.questLog, { title = %r, level = 10, questID = %d, complete = nil, objectives = (QUESTRIGHT_DATA[%d] and (QUESTRIGHT_DATA[%d][12] or ''):find('d')) and {} or { { text = 'Thing: 0/8', type = 'monster', finished = false } } }); MOCK.event('QUEST_ACCEPTED', #MOCK.questLog, %d); MOCK.event('QUEST_LOG_UPDATE')" % (key, qid, qid, qid, qid))
                 big = max(big, L.execute("return #MOCK.questLog"))
         elif st == 2:
-            L.execute("local i = LOGI(%r, %s) if i then local q = MOCK.questLog[i]; q.complete = true; q.objectives[1].finished = true; q.objectives[1].text = 'Thing: 8/8' end MOCK.event('QUEST_LOG_UPDATE')" % (key, Q))
+            L.execute("local i = LOGI(%r, %s) if i then local q = MOCK.questLog[i]; if q.objectives[1] then q.complete = true; q.objectives[1].finished = true; q.objectives[1].text = 'Thing: 8/8' else NODO = (NODO or 0) + 1 end end MOCK.event('QUEST_LOG_UPDATE')" % (key, Q))
         elif st == 3:
+            if L.execute("local i = LOGI(%r, %s) local q = i and MOCK.questLog[i] return q and #q.objectives > 0 and not q.complete" % (key, Q)):
+                stat["DEAD END: sent to hand in a quest it never said to do"] += 1; print("DEAD END %s: step %d, %s" % (name, i, key))
             L.execute("""local i = LOGI(%r, %s) if i then local q = table.remove(MOCK.questLog, i); MOCK.completed[q.questID] = true
               MOCK.dialogTitle = q.title; TALKED = nil; MOCK.event('QUEST_COMPLETE'); MOCK.event('QUEST_TURNED_IN', q.questID, 100, 0); MOCK.event('QUEST_REMOVED', q.questID); end MOCK.event('QUEST_LOG_UPDATE')""" % (key, Q))
             turned += 1
