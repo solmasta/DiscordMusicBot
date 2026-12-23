@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.81-beta
+
+- **Fixed: the guide text and the arrow could give different directions.** The text measured to a different place than the arrow. The arrow, the distance line, the text and your route now all use the same spot and show the same number.
+- **Fixed: quests that share a name, in routes made from your quest log.** On part 3 of a chain like Study of the Elements: Rock, spots you learned on part 1 were still used, which gave wrong directions and a wrong route order. Spots are now kept for each part.
+- **Party: everyone goes to the same place.** While you follow the leader, your arrow leads to the leader's spot and says so. Before, each player's arrow went to the spot nearest to them, or even to another part's enemies.
+- **Party: the team line is about the same quest.** Someone who had handed in part 1 could show as "turned in" for part 3. It now goes by the exact quest, and says when a teammate is on an earlier or later part.
+- The guide shows the level warning and the quest text once instead of twice.
+- Everyone in the party should update: players on an older version can't say which part of a chain they're on.
+
 ## 0.9.80-beta
 
 A full check of the addon for the public release. Everything below was found and fixed in that check.

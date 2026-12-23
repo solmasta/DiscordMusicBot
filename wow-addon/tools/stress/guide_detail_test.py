@@ -35,7 +35,7 @@ sk = L.execute("for id, s in pairs(QUESTRIGHT_SKILLS) do if s == 197 then return
 check(L.execute("return FQ_NotForMe(%d)" % sk), "a tailoring quest is not for a miner")
 L.execute("MOCK.prints = {}")
 L.execute("MOCK.questLog = {}")
-t2 = L.execute("return FQ_HintTextFor({ key = 'Hogger Nowhere', stage = 2, map = 2548, x = 0.5, y = 0.5, src = 'marker' })")
+t2 = L.execute("return FQ_HintTextFor({ key = 'Hogger Nowhere', stage = 2, map = 2548, x = 0.5, y = 0.5, src = [[the game\'s quest marker]] })")
 check("Exact spot not known" in t2, "a step whose spot isn't known says so")
 check("Exact spot not known" not in t, "and one with a known spot doesn't")
 T.finish()

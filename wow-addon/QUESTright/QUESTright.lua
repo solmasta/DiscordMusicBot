@@ -414,7 +414,7 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
         -- an older route may hold a stale spot)
         if (active.stage == 2 or active.stage == 3) and active.src == "the game's quest marker" and FQ_GameQuestPos and FQ_LogQuestID
            and FQ_QuestState then
-            local inLog, complete = FQ_QuestState(active.key)
+            local inLog, complete = FQ_StepState(active)
             -- the marker shows the objective area until the quest is finished, then where to hand it in
             local fits = inLog and ((active.stage == 2 and not complete) or (active.stage == 3 and complete))
             self.mt = (self.mt or 0) + 1
@@ -422,7 +422,7 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
             if not fits then self.mt = 0 end
             if self.mt >= 3 then
                 self.mt = 0
-                local m, x, y = FQ_GameQuestPos(FQ_LogQuestID(active.key))
+                local m, x, y = FQ_GameQuestPos(FQ_LogQuestID(active.key, active.qid))
                 if m and x and y and (m ~= active.map or math.abs(x - active.x) > 0.002 or math.abs(y - active.y) > 0.002) then
                     active.map, active.x, active.y = m, x, y
                 end
@@ -441,7 +441,10 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
     if target == active then target = goal end
     -- "Do" steps: the nearest spot for an objective you haven't finished
     local spot = (target == goal and not legLabel and routeIndex > 0 and FQ_ObjectiveTarget) and FQ_ObjectiveTarget(active) or nil
-    if spot then target, legLabel = spot, (spot.title or "Objective") .. " (nearest spot)" end
+    if spot then
+        target = spot
+        legLabel = (spot.title or active.title or "Objective") .. (spot.leader and (" (" .. spot.leader .. "'s spot)") or " (nearest spot)")
+    end
     -- On the ground: steer round water and mountains along ground you've travelled before.
     if (target == goal or spot) and FQ_TrailSteer then target = FQ_TrailSteer(target) or target end
     local yards, bearing, why = vectorToWaypoint(target)
@@ -480,9 +483,7 @@ arrow:SetScript("OnUpdate", function(self, elapsed)
         rotate(self.tex, 0)
         self.tex:SetVertexColor(0.3, 1, 0.5)
         updateBar(0, realYards)
-        local L = db.learned and db.learned[active.key]
-        local npc = active.npc or (L and active.stage == 1 and L.pickup and L.pickup.npc)
-            or (L and active.stage == 3 and (L.turnin or L.pickup) and (L.turnin or L.pickup).npc)
+        local npc = active.npc or (active.stage ~= 2 and FQ_LearnedNpc(active.key, active.stage, active.qid)) or nil
         if active.stage == 1 then self.dist:SetText(npc and ("You're here: talk to " .. npc) or "You're here: find the quest giver")
         elseif active.stage == 3 then self.dist:SetText(npc and ("You're here: turn in to " .. npc) or "You're here: turn it in")
         else self.dist:SetText("You're here") end
@@ -556,13 +557,16 @@ end
 ---------------------------------------------------------------------------
 local NEARBY_YARDS = 150
 
-local function logObjectives(title)
+local function logIndexOf(title, qid)
     for i = 1, logCount() do
-        local t, _, isHeader, _, questID = logInfo(i)
-        if not isHeader and t == title then
-            return logObjectivesAt(i, questID), true
-        end
+        local t, _, isHeader, _, id = logInfo(i)
+        if not isHeader and t == title and (not qid or not id or id == qid) then return i, id end
     end
+end
+FQ_LogIndexOf = logIndexOf
+local function logObjectives(title, qid)
+    local i, id = logIndexOf(title, qid)
+    if i then return logObjectivesAt(i, id), true end
     return {}, false
 end
 FQ_LogObjectives = logObjectives
@@ -599,7 +603,7 @@ local function placeText(place, x10, y10)
     return string.format("%s (%.1f, %.1f)", place ~= "" and place or "here", x10 / 10, y10 / 10)
 end
 
-local function buildHintText(wp)
+local function buildHintText(wp, inGuide)      -- inGuide: under the plain-language text, which has the warning
     local flight = wp and FQ_FlightText and FQ_FlightText(wp)
     if not wp or not wp.key then
         local base = wp and wp.title or ""
@@ -608,8 +612,8 @@ local function buildHintText(wp)
     local out = {}
     if flight then out[#out + 1] = flight end
     local caution = FQ_LevelCaution and FQ_LevelCaution(wp)
-    if caution then out[#out + 1] = caution end
-    local objs, inLog = logObjectives(wp.key)
+    if caution and not inGuide then out[#out + 1] = caution end
+    local objs, inLog = logObjectives(wp.key, wp.qid)
 
     local note = questNote(wp.key, wp.stage == 1 and wp.npc or nil, wp.qid)
     if wp.stage == 1 then
@@ -636,33 +640,37 @@ local function buildHintText(wp)
 
     local L = db.learned and db.learned[wp.key]
     if L then
-        if wp.stage == 1 and L.pickup and L.pickup.npc then
+        if wp.stage == 1 and L.pickup and L.pickup.npc and not wp.qid then
             out[#out + 1] = "Quest giver: " .. L.pickup.npc
-        elseif wp.stage == 3 then
+        elseif wp.stage == 3 and not wp.qid then
             local t = L.turnin or L.pickup
-            local qf = not L.turnin and FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(wp.key)
+            local qf = not L.turnin and FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(wp.key, wp.qid)
             if qf and qf.finisher and qf.finisher.npc then t = nil end   -- Questie knows the real one; shown below
             if t and t.npc then
                 out[#out + 1] = "Turn in to: " .. t.npc .. (L.turnin and "" or " (assumed, same as giver)")
             end
         elseif wp.stage == 2 then
-            if #(L.spots or {}) > 0 then
-                out[#out + 1] = string.format("Learned %d spot(s) from your earlier progress.", #L.spots)
-            elseif not (FQ_ObjectiveGroups and #(FQ_ObjectiveGroups(wp.key, wp.qid) or {}) > 0) then
+            local learnt = 0
+            for _, sp in ipairs(L.spots or {}) do if not wp.qid or sp.q == wp.qid then learnt = learnt + 1 end end
+            if FQ_ObjectiveGroups and #(FQ_ObjectiveGroups(wp.key, wp.qid) or {}) > 0 then
+                learnt = 0      -- (the arrow goes by the quest data's spots)
+            elseif learnt > 0 then
+                out[#out + 1] = string.format("Learned %d spot(s) from your earlier progress.", learnt)
+            elseif not (FQ_ObjectiveTarget and FQ_ObjectiveTarget(wp)) then
                 out[#out + 1] = "Spot not learned yet: make progress once and I'll remember where."
             end
         end
     end
 
-    if wp.stage == 1 and wp.npc and not (L and L.pickup and L.pickup.npc == wp.npc) then
+    if wp.stage == 1 and wp.npc and (wp.qid or not (L and L.pickup and L.pickup.npc == wp.npc)) then
         out[#out + 1] = "Quest giver: " .. wp.npc
     end
-    local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(wp.key)
+    local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(wp.key, wp.qid)
     if qi then
-        if wp.stage == 3 and qi.finisher and qi.finisher.npc and not (L and L.turnin and L.turnin.npc) then
+        if wp.stage == 3 and qi.finisher and qi.finisher.npc and (wp.qid and not (note and note.h) or not wp.qid and not (L and L.turnin and L.turnin.npc)) then
             out[#out + 1] = "Turn in to: " .. qi.finisher.npc
         end
-        if wp.stage == 2 and qi.description then
+        if wp.stage == 2 and qi.description and not (note and note.t) then
             local d = table.concat(qi.description, " ")
             if #d > 0 then
                 if #d > 180 then d = d:sub(1, 177) .. "..." end
@@ -677,7 +685,7 @@ local function buildHintText(wp)
         if lbl then out[#out + 1] = "|cffff6666" .. lbl .. ".|r" end
     end
 
-    if wp.stage == 2 and wp.src and not (note and note.o) and not (FQ_GameQuestPos and FQ_LogQuestID and FQ_LogQuestID(wp.key) and FQ_GameQuestPos(FQ_LogQuestID(wp.key))) then
+    if wp.stage == 2 and wp.src == "the game's quest marker" and not (FQ_ObjectiveTarget and FQ_ObjectiveTarget(wp)) and not (note and note.o) and not (FQ_GameQuestPos and FQ_LogQuestID and FQ_LogQuestID(wp.key, wp.qid) and FQ_GameQuestPos(FQ_LogQuestID(wp.key, wp.qid))) then
         out[#out + 1] = "|cffff9933Exact spot not known:|r the arrow points to the quest giver's area. Go by the quest text below."
     end
     if wp.stage == 2 and note then
@@ -739,12 +747,13 @@ local function shortHintText(wp)
     local out = {}
     if wp.key and wp.stage and db then
         local L = db.learned[wp.key]
-        local lvl = wp.level or (L and L.level)
+        local row = wp.qid and QUESTRIGHT_DATA and QUESTRIGHT_DATA[wp.qid]
+        local lvl = wp.level or (row and row[2]) or (L and L.level)
         local me = UnitLevel("player") or 1
         if lvl and lvl >= me + 2 then
             out[#out + 1] = string.format("%sLevel %d quest (+%d)|r", lvl >= me + 4 and "|cffff3333" or "|cffff9933", lvl, lvl - me)
         end
-        local objs = logObjectives(wp.key)
+        local objs = logObjectives(wp.key, wp.qid)
         local todo, shown = 0, 0
         for _, o in ipairs(objs) do
             if not o.done then
@@ -769,18 +778,18 @@ local function shortHintText(wp)
             out[#out + 1] = note.t
         end
         if wp.stage == 1 then
-            local npc = wp.npc or (L and L.pickup and L.pickup.npc) or (note and note.p and note.p[1])
+            local npc = wp.npc or FQ_LearnedNpc(wp.key, 1, wp.qid) or (note and note.p and note.p[1])
             local full = FQ_LogFullText and FQ_LogFullText()
             if full then out[#out + 1] = full end
             if npc then out[#out + 1] = "From " .. npc .. ((note and note.p) and (" at " .. placeText(note.p[2], note.p[4], note.p[5])) or "") end
         elseif wp.stage == 3 and todo == 0 then
-            local t = L and (L.turnin or nil)
-            local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(wp.key)
+            local t = L and not wp.qid and L.turnin or nil
+            local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(wp.key, wp.qid)
             local npc = (t and t.npc) or wp.npc or (qi and qi.finisher and qi.finisher.npc)
             if note and note.h then npc = note.h[1] .. " at " .. placeText(note.h[2], note.h[4], note.h[5]) end
             if npc then out[#out + 1] = "Turn in to " .. npc end
         end
-        local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(wp.key)
+        local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(wp.key, wp.qid)
         if qi and qi.group then out[#out + 1] = "|cffff6666Group quest|r" end
     end
     return table.concat(out, "\n")
@@ -881,8 +890,8 @@ end
 
 function fmtYards(y)
     if not y then return "?" end
-    if y >= 1000 then return string.format("%.1fk yd", y / 1000) end
-    return string.format("%d yd", y)
+    if y >= 10000 then return string.format("%.1fk yd", y / 1000) end
+    return string.format("%d yd", y)      -- (the same number as the arrow)
 end
 
 local function updateHud()
@@ -1285,6 +1294,16 @@ end
 -- Where you (or another of your characters) actually stood talking to this step's NPC.
 -- Quest data gives one spot per NPC, rounded and sometimes a few yards off; a place you
 -- really picked up or turned in the quest is better, if it's near the data's spot.
+-- Who to talk to for a pickup (stage 1) or hand-in (3), from your own play. Where several quests
+-- share the name, the quest data for this one: you may have learned another part's NPC.
+function FQ_LearnedNpc(title, stage, qid)
+    local r = qid and QUESTRIGHT_DATA and QUESTRIGHT_DATA[qid]
+    local who = r and r[stage == 1 and 5 or 6]
+    if who and who ~= "" then return who end
+    local L = not qid and title and db and db.learned and db.learned[title]
+    local e = L and (stage == 1 and L.pickup or stage ~= 1 and (L.turnin or L.pickup))
+    return e and e.npc or nil
+end
 local EXACT_NEAR = 150
 local exactCache = setmetatable({}, { __mode = "k" })
 function FQ_ExactSpot(step)
@@ -1305,12 +1324,18 @@ function FQ_ExactSpot(step)
     return e
 end
 
-local function recordSpot(title, obj)
+-- (q: the quest's ID, where several quests share the name)
+local function recordSpot(title, obj, qid)
     local map, x, y = hereMapPos()
     if not map then return end
     local e = learnedEntry(title)
+    if not (qid and FQ_SharedName(title)) then qid = nil end
+    if qid then
+        -- (before 0.9.81 it wasn't noted which part a spot was for: those are no use)
+        for i = #e.spots, 1, -1 do if not e.spots[i].q then table.remove(e.spots, i) end end
+    end
     for _, sp in ipairs(e.spots) do
-        if sp.map == map and sp.obj == obj then
+        if sp.map == map and sp.obj == obj and sp.q == qid then
             local d = legYards(sp, { map = map, x = x, y = y })
             if d and d <= MERGE_YARDS then
                 sp.x = (sp.x * sp.n + x) / (sp.n + 1)
@@ -1324,7 +1349,7 @@ local function recordSpot(title, obj)
         table.sort(e.spots, function(a, b) return a.n > b.n end)
         table.remove(e.spots)
     end
-    e.spots[#e.spots + 1] = { map = map, x = x, y = y, n = 1, obj = obj }
+    e.spots[#e.spots + 1] = { map = map, x = x, y = y, n = 1, obj = obj, q = qid }
 end
 
 -- Around a loading screen the log can be empty or show wrong progress for a moment. Nothing
@@ -1371,7 +1396,7 @@ function scanLog(record)
                 for o, v in ipairs(prog) do
                     -- progress on this objective, or it just finished (e.g. "find where X is held")
                     if v > (old.progress[o] or 0) or (dones[o] and not (old.done and old.done[o])) then
-                        recordSpot(title, o)
+                        recordSpot(title, o, questID)
                         break
                     end
                 end
@@ -1392,10 +1417,10 @@ end
 -- Best remembered spot for an objective that is STILL TO DO. Spots from objectives you've
 -- already finished (or old spots that don't say which objective) are ignored once any
 -- objective is done, so the arrow never sends you back to where you already finished.
-local function bestSpot(e, title)
+local function bestSpot(e, title, qid)
     local open, anyDone
     if title then
-        local objs, inLog = logObjectives(title)
+        local objs, inLog = logObjectives(title, qid)
         if inLog and #objs > 0 then
             open = {}
             for o, ob in ipairs(objs) do
@@ -1406,6 +1431,7 @@ local function bestSpot(e, title)
     local best
     for _, sp in ipairs(e.spots or {}) do
         local ok = (not open) or (sp.obj and open[sp.obj]) or (sp.obj == nil and not anyDone)
+        if qid and sp.q ~= qid then ok = false end
         if ok and (not best or sp.n > best.n) then best = sp end
     end
     return best
@@ -1577,11 +1603,8 @@ end
 
 -- The game's own quest marker for a quest in your log (objective area, or the
 -- turn-in spot once it's complete), when this client provides it.
-local function logQuestID(title)
-    for i = 1, logCount() do
-        local t, _, isHeader, _, questID = logInfo(i)
-        if not isHeader and t == title then return questID end
-    end
+local function logQuestID(title, qid)
+    return (select(2, FQ_LogIndexOf(title, qid)))
 end
 FQ_LogQuestID = logQuestID
 
@@ -1784,7 +1807,7 @@ function FQ_QuestieInfo(questId)
 
         -- Only objectives still to do (matched by name); all of them if the names don't match.
         local needles = {}
-        local lobjs = logObjectives(q.name)
+        local lobjs = logObjectives(q.name, questId)
         for _, ob in ipairs(lobjs) do
             if not ob.done and ob.text then needles[#needles + 1] = ob.text:lower() end
         end
@@ -1832,8 +1855,8 @@ function FQ_QuestieInfo(questId)
     return info
 end
 
-function FQ_QuestieInfoByTitle(title)
-    local id = title and logQuestID(title)
+function FQ_QuestieInfoByTitle(title, qid)
+    local id = title and logQuestID(title, qid)
     return id and FQ_QuestieInfo(id) or nil
 end
 
@@ -1870,7 +1893,8 @@ function FQ_QuestieAvailable(area, lvl, dg)
                 local pt = nearestPoint(inArea)
                 if pt then
                     local d = me and legYards(pt, me) or 1e9
-                    out[#out + 1] = { name = q.name, map = pt.map, x = pt.x, y = pt.y, npc = who, level = qlevel, d = d or 1e9 }
+                    out[#out + 1] = { name = q.name, map = pt.map, x = pt.x, y = pt.y, npc = who, level = qlevel, d = d or 1e9,
+                        qid = FQ_SharedName(q.name) and FQ_KnownQuest(questId) and questId or nil }
                 end
             end
         end
@@ -1922,7 +1946,7 @@ do
         local me = pm and { map = pm, x = ppos.x, y = ppos.y }
         local out = {}
         for qid, r in pairs(D) do
-            if r[2] >= lo and r[2] <= hi and (r[4] == "" or r[4] == fac) and r[7] ~= ""
+            if r[2] >= lo and r[2] <= hi and (r[4] == "" or r[4] == fac) and r[7] ~= "" and not (FQ_QuestGone and FQ_QuestGone(qid))
                 and not (FQ_LockedById and FQ_LockedById(qid)) and FQ_TagAllowed(FQ_QuestTag(qid, r[1]), dg) then
                 local inArea = {}
                 for _, pt in ipairs(parse(r[7])) do
@@ -1932,7 +1956,7 @@ do
                 local pt = nearestPoint(inArea)
                 if pt then
                     local d = me and legYards(pt, me) or 1e9
-                    out[#out + 1] = { name = r[1], map = pt.map, x = pt.x, y = pt.y, npc = r[5], level = r[2], d = d or 1e9 }
+                    out[#out + 1] = { name = r[1], map = pt.map, x = pt.x, y = pt.y, npc = r[5], level = r[2], d = d or 1e9, qid = FQ_SharedName(r[1]) and qid or nil }
                 end
             end
         end
@@ -1997,7 +2021,7 @@ local function effectiveStops()
         if qc and #qc > 0 then
             for _, c in ipairs(qc) do
                 if not db.done[c.name] and not manualHas(c.name, 1) and not questState(c.name) then
-                    cands[#cands + 1] = { title = c.name, pt = c, npc = c.npc, d = c.d, level = c.level }
+                    cands[#cands + 1] = { title = c.name, pt = c, npc = c.npc, d = c.d, level = c.level, qid = c.qid }
                 end
             end
         else
@@ -2012,7 +2036,7 @@ local function effectiveStops()
         end
         for i = 1, math.min(12, #cands) do
             local c = cands[i]
-            out[#out + 1] = { map = c.pt.map, x = c.pt.x, y = c.pt.y, stage = 1, key = c.title, title = c.title, npc = c.npc, level = c.level }
+            out[#out + 1] = { map = c.pt.map, x = c.pt.x, y = c.pt.y, stage = 1, key = c.title, title = c.title, npc = c.npc, level = c.level, qid = c.qid }
         end
     end
     local dg = db.dungeon and FQ_FindDungeon and FQ_FindDungeon(db.dungeon)
@@ -2024,7 +2048,7 @@ local function effectiveStops()
         if qc and #qc > 0 then
             for _, c in ipairs(qc) do
                 if not db.done[c.name] and not manualHas(c.name, 1) and not questState(c.name) then
-                    cands[#cands + 1] = { title = c.name, pt = c, npc = c.npc, d = c.d, level = c.level }
+                    cands[#cands + 1] = { title = c.name, pt = c, npc = c.npc, d = c.d, level = c.level, qid = c.qid }
                 end
             end
         else
@@ -2038,34 +2062,50 @@ local function effectiveStops()
         end
         for i = 1, math.min(12, #cands) do
             local c = cands[i]
-            out[#out + 1] = { map = c.pt.map, x = c.pt.x, y = c.pt.y, stage = 1, key = c.title, title = c.title, npc = c.npc, level = c.level }
+            out[#out + 1] = { map = c.pt.map, x = c.pt.x, y = c.pt.y, stage = 1, key = c.title, title = c.title, npc = c.npc, level = c.level, qid = c.qid }
         end
     end
     if areaFirst then return out end
     if db.autoStops == false then return out end
-    for title, e in pairs(db.learned) do
-        local inLog, complete = questState(title)
-        if inLog then
-            local spot = bestSpot(e, title)
-            local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(title)
+    local mine = {}
+    for i = 1, logCount() do
+        local t, _, isHeader, isComplete, id = logInfo(i)
+        if t and not isHeader then
+            local shared = id and FQ_SharedName(t) and FQ_KnownQuest(id) and id or nil
+            if not mine[shared or t] then
+                mine[shared or t] = true
+                mine[#mine + 1] = { t, isComplete, shared }
+            end
+        end
+    end
+    for _, m in ipairs(mine) do
+        local title, complete, qid = m[1], m[2], m[3]
+        local e = learnedEntry(title)
+        do
+            local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(title, qid)
+            local spot = not complete and FQ_NearestObjective and FQ_NearestObjective(title, qid)
+            local ssrc = "quest data: the nearest spot"
+            if not spot then spot, ssrc = bestSpot(e, title, qid), "where you made progress" end
             local gm, gx, gy
             if (not spot) or (complete and not (qi and qi.finisher)) then
-                gm, gx, gy = gameQuestPos(logQuestID(title))
+                gm, gx, gy = gameQuestPos(logQuestID(title, qid))
             end
             local hasDo = manualHas(title, 2)
             if not complete and not hasDo then
                 if spot then
-                    out[#out + 1] = { map = spot.map, x = spot.x, y = spot.y, stage = 2, key = title, title = title, src = "where you made progress" }
+                    out[#out + 1] = { map = spot.map, x = spot.x, y = spot.y, stage = 2, key = title, title = title, qid = qid, src = ssrc }
                     hasDo = true
                 elseif gm then
-                    out[#out + 1] = { map = gm, x = gx, y = gy, stage = 2, key = title, title = title, src = "the game's quest marker" }
+                    out[#out + 1] = { map = gm, x = gx, y = gy, stage = 2, key = title, title = title, qid = qid, src = "the game's quest marker" }
                     hasDo = true
                 elseif qi and qi.objective then
-                    out[#out + 1] = { map = qi.objective.map, x = qi.objective.x, y = qi.objective.y, stage = 2, key = title, title = title, src = "Questie data" }
+                    out[#out + 1] = { map = qi.objective.map, x = qi.objective.x, y = qi.objective.y, stage = 2, key = title, title = title, qid = qid, src = "Questie data" }
                     hasDo = true
                 end
             end
             local t, assumed, npc = e.turnin, false, e.turnin and e.turnin.npc
+            -- (another part of the chain may have been handed in to someone else)
+            if t and qid and qi and qi.finisher and not (npc and qi.finisher.npc and qi.finisher.npc:find(npc, 1, true)) then t, npc = nil, nil end
             local tsrc = "a turn-in you did before"
             if not t and qi and qi.finisher then
                 t, npc, tsrc = qi.finisher, qi.finisher.npc, "Questie data"
@@ -2077,7 +2117,7 @@ local function effectiveStops()
             if t and not manualHas(title, 3) then
                 -- Turn-in always gets a step. If the objectives aren't done and I don't know
                 -- where they are, it goes at the end of the route ("late") instead of first.
-                out[#out + 1] = { map = t.map, x = t.x, y = t.y, stage = 3, key = title, title = title, src = tsrc,
+                out[#out + 1] = { map = t.map, x = t.x, y = t.y, stage = 3, key = title, title = title, qid = qid, src = tsrc,
                                   guess = assumed, npc = npc, late = not (complete or hasDo) }
             end
         end
@@ -2096,19 +2136,20 @@ local function buildPlan()
     local entranceSt
     local lateStops = {}
     for _, wp in ipairs(effectiveStops()) do
-        local inLog, complete = questState(wp.key)
+        local inLog, complete = FQ_StepState(wp)
+        local pk = wp.qid and (wp.key .. "#" .. wp.qid) or wp.key      -- (one plan entry per quest)
         local skip = (wp.stage == 1 and inLog) or (wp.stage == 2 and complete)
         local w, inst = waypointWorldPos(wp)
         if not skip and w then
-            local st = { wp = wp, key = wp.key, stage = wp.stage, wx = w.x, wy = w.y, instance = inst }
+            local st = { wp = wp, key = pk, stage = wp.stage, wx = w.x, wy = w.y, instance = inst }
             if wp.entrance then
                 entranceSt = st
             elseif wp.late then
                 lateStops[#lateStops + 1] = st
             else
                 stops[#stops + 1] = st
-                needs[wp.key] = needs[wp.key] or {}
-                needs[wp.key][wp.stage] = true
+                needs[pk] = needs[pk] or {}
+                needs[pk][wp.stage] = true
             end
         end
     end
@@ -2233,10 +2274,10 @@ local function planRoute(silent)
     for i, st in ipairs(seq) do
         local wp = st.wp
         db.route[i] = {
-            map = wp.map, x = wp.x, y = wp.y, questID = wp.questID, key = wp.key, stage = wp.stage,
+            map = wp.map, x = wp.x, y = wp.y, questID = wp.questID, key = wp.key, stage = wp.stage, qid = wp.qid,
             entrance = wp.entrance, guess = wp.guess, npc = wp.npc, late = wp.late, level = wp.level, src = wp.src,
             title = string.format("%s: %s%s%s", STAGE_NAME[wp.stage], wp.key, wp.guess and " (assumed)" or "",
-                (FQ_LevelCaution and FQ_LevelCaution({ key = wp.key, stage = wp.stage, level = wp.level })) and " |cffff6666(!)|r" or ""),
+                (FQ_LevelCaution and FQ_LevelCaution({ key = wp.key, stage = wp.stage, level = wp.level, qid = wp.qid })) and " |cffff6666(!)|r" or ""),
         }
         if not silent then print(string.format("  %d. %s", i, db.route[i].title)) end
     end
@@ -2296,13 +2337,7 @@ function handlers.route()
 end
 
 -- Share a quest from your log with your party (the game's own "Share" action).
-local function logIndexOf(title)
-    for i = 1, logCount() do
-        local t, _, isHeader = logInfo(i)
-        if not isHeader and t == title then return i end
-    end
-end
-FQ_LogIndexOf = logIndexOf
+local logIndexOf = FQ_LogIndexOf
 
 local function inParty()
     return (IsInGroup and IsInGroup()) or (GetNumPartyMembers and GetNumPartyMembers() > 0)
@@ -3310,14 +3345,15 @@ function guideUpdate()
     local L = step.key and db.learned[step.key]
     if L then
         local who
-        if step.stage == 1 then who = L.pickup and L.pickup.npc
-        elseif step.stage == 3 then who = (L.turnin or L.pickup) and (L.turnin or L.pickup).npc end
+        if step.stage ~= 2 then who = FQ_LearnedNpc(step.key, step.stage, step.qid) end
         if who then parts[#parts + 1] = who end
     end
     if #parts == 0 and step.npc then parts[1] = step.npc end
     local spot = FQ_ObjectiveTarget and FQ_ObjectiveTarget(step)
     local yards = vectorToWaypoint(spot or step)
-    if spot then
+    if spot and spot.leader then
+        parts[#parts + 1] = (yards and (fmtYards(yards) .. " to ") or "") .. spot.leader .. "'s spot" .. (spot.title and (": " .. spot.title) or "")
+    elseif spot then
         parts[#parts + 1] = (yards and (fmtYards(yards) .. " to the nearest ") or "nearest ") .. spot.title .. " spot" ..
             (spot.spots > 1 and (" (" .. spot.spots .. " known)") or "")
     else
@@ -3331,7 +3367,7 @@ function guideUpdate()
         local ft = FQ_FlightText and FQ_FlightText(step)
         guide.hint:SetText((ft and (ft .. "\n") or "") .. "At the quest hub, look for NPCs with a yellow ! above their head.")
     else
-        guide.hint:SetText(buildHintText(step))
+        guide.hint:SetText(buildHintText(step, true))
     end
 
     for i = 1, 4 do
@@ -5209,15 +5245,15 @@ do
 local COMPASS8 = { "north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west" }
 
 -- "about 340 yards to the north-east (to your right)"
-local function dirPhrase(step, crow)
-    local yards, bearing, why = vectorToWaypoint(FQ_ExactSpot(step) or step)
+local function dirPhrase(step, crow, spot)
+    local yards, bearing, why = vectorToWaypoint(spot or FQ_ExactSpot(step) or step)
     if not yards then return why or "somewhere I can't measure from here" end
     if yards < 40 then return "right here" end
     local idx = math.floor((bearing + math.pi / 8) / (math.pi / 4)) % 8
     local rel = normAngle(bearing + (GetPlayerFacing() or 0))
     local a = math.abs(rel)
     local side = (a < 0.5 and "straight ahead") or (a > 2.6 and "behind you") or (rel > 0 and "to your right" or "to your left")
-    local dist = yards >= 1000 and string.format("%.1f thousand yards", yards / 1000) or string.format("%d yards", yards)
+    local dist = string.format("%d yards", yards)
     if crow then return string.format("about %s to the %s as the crow flies", dist, COMPASS8[idx + 1]) end
     return string.format("about %s to the %s (%s)", dist, COMPASS8[idx + 1], side)
 end
@@ -5272,8 +5308,8 @@ local function zonePhrase(step)
     return ""
 end
 
-local function objectiveList(title)
-    local objs, inLog = logObjectives(title)
+local function objectiveList(title, qid)
+    local objs, inLog = logObjectives(title, qid)
     local items, unfinished = {}, false
     for _, o in ipairs(objs) do
         if o.text then items[#items + 1] = (o.done and "done - " or "still to do - ") .. o.text end
@@ -5286,7 +5322,8 @@ end
 function FQ_LevelCaution(step)
     if not (step and step.key and step.stage and db) then return end
     local L = db.learned[step.key]
-    local lvl = step.level or (L and L.level)
+    local row = step.qid and QUESTRIGHT_DATA and QUESTRIGHT_DATA[step.qid]
+    local lvl = step.level or (row and row[2]) or (L and L.level)
     local me = UnitLevel("player") or 1
     if not lvl or lvl < me + 2 then return end
     local gap = lvl - me
@@ -5300,12 +5337,11 @@ function FQ_DescribeStep(step, withNext)
     local q = step.key and ('"' .. step.key .. '"') or nil
     local L = step.key and db.learned[step.key]
     local npc = step.npc
-    if not npc and L then
-        if step.stage == 1 then npc = L.pickup and L.pickup.npc
-        elseif step.stage == 3 then local t = L.turnin or L.pickup; npc = t and t.npc end
-    end
-    local trav = travelAdvice(step)
-    local where, zone = dirPhrase(step, trav ~= nil), zonePhrase(step)
+    if not npc and step.key and step.stage ~= 2 then npc = FQ_LearnedNpc(step.key, step.stage, step.qid) end
+    -- where the arrow leads for this step: the nearest spot for what's still to do
+    local spot = FQ_ObjectiveTarget and FQ_ObjectiveTarget(step)
+    local trav = travelAdvice(spot or step)
+    local where, zone = dirPhrase(step, trav ~= nil, spot), zonePhrase(spot or step)
     local here = where == "right here"
     local out = {}
     if trav then out[1] = trav end
@@ -5327,16 +5363,16 @@ function FQ_DescribeStep(step, withNext)
             out[#out + 1] = "Go to " .. who .. zone .. ": " .. where .. ". Accept " .. q .. "."
         end
     elseif step.stage == 2 then
-        out[#out + 1] = (here and ("You're in the objective area for " .. q .. ".")
-            or ("Go to the objective area for " .. q .. zone .. ": " .. where .. ".")) 
-        local items = objectiveList(step.key)
+        local place = spot and spot.title and ((spot.leader and (spot.leader .. "'s spot for ") or "the nearest spot for ") .. spot.title)
+        if place then out[#out + 1] = here and ("You're at " .. place .. ".") or ("Go to " .. place .. zone .. ": " .. where .. ".")
+        else out[#out + 1] = here and ("You're in the objective area for " .. q .. ".") or ("Go to the objective area for " .. q .. zone .. ": " .. where .. ".") end
+        local items = objectiveList(step.key, step.qid)
         if #items > 0 then out[#out + 1] = "Objectives: " .. table.concat(items, "; ") .. "." end
-        local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(step.key)
-        local t = L and (L.turnin or L.pickup)
-        local turnNpc = (qi and qi.finisher and qi.finisher.npc) or (t and t.npc)
+        local qi = FQ_QuestieInfoByTitle and FQ_QuestieInfoByTitle(step.key, step.qid)
+        local turnNpc = (qi and qi.finisher and qi.finisher.npc) or FQ_LearnedNpc(step.key, 3, step.qid)
         out[#out + 1] = "Then turn it in" .. (turnNpc and (" to " .. turnNpc) or "") .. "."
     else
-        local items, unfinished, inLog = objectiveList(step.key)
+        local items, unfinished, inLog = objectiveList(step.key, step.qid)
         local who = npc or "the quest giver"
         if unfinished and inLog then
             out[#out + 1] = "Not ready to turn in yet. Finish your objectives first: " .. table.concat(items, "; ") .. "."
@@ -5350,12 +5386,13 @@ function FQ_DescribeStep(step, withNext)
 
     if withNext and db.route and routeIndex > 0 then
         local n = db.route[routeIndex + 1]
+        if n and step.stage == 2 and n.stage == 3 and n.key == step.key and n.qid == step.qid then n = db.route[routeIndex + 2] end   -- (said already)
         if n then
             local a = actionFor(n)
             out[#out + 1] = "|cffbbbbbbAfter that: " .. a[3] .. " " ..
                 (n.entrance and (db.area or "the area") or (n.key and ('"' .. n.key .. '"') or n.title or "the next stop")) .. ".|r"
         else
-            out[#out + 1] = "|cffbbbbbbThat's the last step of this route.|r"
+            out[#out + 1] = "|cffbbbbbbThat's the end of this route.|r"
         end
     end
     return table.concat(out, " ")
@@ -5635,6 +5672,7 @@ local sentAt = 0              -- when the leader last sent its state
 local mirror                  -- follower: { id, from } of the leader's route we show
 local rtParts = {}            -- follower: route pieces being received
 local rtSentId, rtIdxSent, rtIdxAt = nil, nil, 0   -- leader: what we last sent
+local rtSpotSent = ""         -- ... and the spot our arrow was on
 local rqrAt = 0
 local rtKey
 local rtWant = {}             -- leader: who asked for the route (full names)
@@ -5804,6 +5842,12 @@ function FQ_TeamMirroring()
     return mirror ~= nil and db ~= nil and inGroup() and not iLead() and not paused and db.teamFollow ~= false
         and mirror.from == followLeader()
 end
+-- the spot the leader's arrow is on for this step, when they've said so
+function FQ_TeamLeaderSpot(step)
+    if not (ixSeen and ixSeen.spot and FQ_TeamMirroring()) then return nil end
+    if ixSeen.id ~= mirror.id or ixSeen.from ~= mirror.from or ixSeen.idx ~= routeIndex or step ~= db.route[routeIndex] then return nil end
+    return ixSeen.spot
+end
 function FQ_TeamMirrorName() return FQ_TeamMirroring() and mirror.from or nil end
 
 local function myState()
@@ -5883,7 +5927,10 @@ local function enc(s) return (tostring(s or ""):gsub("[~|`%^\n\r]", ""):sub(1, 6
 local function routeId(route)
     local h = #route
     for i, st in ipairs(route) do
-        local s = (st.map or 0) .. ":" .. math.floor((st.x or 0) * 10000) .. ":" .. math.floor((st.y or 0) * 10000) .. ":" .. (st.stage or 0) .. (st.key or st.title or "")
+        -- (a "do" step's spot moves with you: it goes with the step number, not with the route)
+        local where = (st.stage == 2 or st.src == "the game's quest marker") and "" or
+            ((st.map or 0) .. ":" .. math.floor((st.x or 0) * 10000) .. ":" .. math.floor((st.y or 0) * 10000))
+        local s = where .. ":" .. (st.stage or 0) .. (st.key or st.title or "") .. (st.qid or "")
         for j = 1, #s do h = (h * 31 + s:byte(j) + i) % 2147483629 end
     end
     return tostring(h)
@@ -5911,6 +5958,14 @@ local function oldVersion(name)
     if not a then return false end
     a, b, c = tonumber(a), tonumber(b), tonumber(c) or 0
     return a == 0 and (b < 9 or (b == 9 and c < 80))
+end
+-- where my arrow leads for the current "do" step, for the followers: "map~x~y~what"
+local function mySpot(route, idx)
+    local st = route and route[idx or 0]
+    if not (st and st.stage == 2 and st.key and not st.entrance) then return "" end
+    local sp = FQ_ObjectiveTarget and FQ_ObjectiveTarget(st) or st
+    if not (sp.map and sp.x and sp.y) then return "" end
+    return table.concat({ sp.map, math.floor(sp.x * 10000 + 0.5), math.floor(sp.y * 10000 + 0.5), sp ~= st and clean(sp.title) or "" }, SEP)
 end
 local sendRoute
 function sendRoute(only, full)
@@ -5962,7 +6017,7 @@ function sendRoute(only, full)
         local m = (st.map == prevMap) and "" or (st.map or 0)
         prevMap = st.map
         stops[#stops + 1] = table.concat({ m, math.floor((st.x or 0) * 1000 + 0.5), math.floor((st.y or 0) * 1000 + 0.5),
-            st.stage or 0, (st.entrance and "E" or "") .. (st.guess and "G" or ""), enc(st.key or ""), enc(st.key and "" or st.title), enc(st.npc) }, "`")
+            st.stage or 0, (st.entrance and "E" or "") .. (st.guess and "G" or ""), enc(st.key or ""), enc(st.key and "" or st.title), enc(st.npc), st.qid or "" }, "`")
     end
     local chunks, cur = {}, ""
     for _, s in ipairs(stops) do
@@ -6002,6 +6057,8 @@ local function decodeRoute(parts, n)
                 if f[6] and f[6] ~= "" then st.key = f[6] end
                 if f[7] and f[7] ~= "" then st.title = f[7] end
                 if f[8] and f[8] ~= "" then st.npc = f[8] end
+                local q = tonumber(f[9])
+                if q and st.key and FQ_KnownQuest(q) then st.qid = q end
                 st.title = FQ_StopTitle(st)
                 if st.map then route[#route + 1] = st end
             end
@@ -6509,7 +6566,7 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
         local rp = rtParts[from]
         if not rp or rp.id ~= id or rp.kind ~= kind or rp.n ~= n then rp = { id = id, n = n, got = 0, parts = {}, kind = kind }; rtParts[from] = rp end
         if not rp.parts[p] then rp.parts[p] = payload; rp.got = rp.got + 1 end
-        rp.idx = idx
+        rp.idx, rp.t = idx, GetTime()
         if rp.got >= rp.n then
             rtParts[from] = nil
             if db.teamFollow == false or paused then return end
@@ -6555,9 +6612,16 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
         if not id or not (idx >= 0 and idx < 1e5) then return end
         idx = math.floor(idx)
         ixSeen = { id = id, idx = idx, from = from }   -- (kept even while not following)
+        local sm, sx, sy = tonumber(f[4]), tonumber(f[5]), tonumber(f[6])
+        if sm and sx and sy and sm > 0 and sm < 1e6 and sm % 1 == 0 and sx >= 0 and sx <= 10000 and sy >= 0 and sy <= 10000 then
+            local what = clean(f[7])
+            ixSeen.spot = { map = sm, x = sx / 10000, y = sy / 10000, title = what ~= "" and what or nil, spots = 1, leader = from }
+        end
         if db.teamFollow == false or paused then return end
         if mirror and mirror.id == id and mirror.from == from then
             FQ_SetRouteIndex(idx)
+        elseif rtParts[from] and rtParts[from].id == id and GetTime() - (rtParts[from].t or 0) < 15 then
+            return                                  -- it's on its way
         elseif GetTime() - rqrAt > 8 then
             rqrAt = GetTime()
             bcast("RQR")                            -- I don't have this route yet: please send it
@@ -6569,7 +6633,7 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
         send("PONG~" .. MYVER .. "~" .. (f[2] or ""), channel == "WHISPER" and "WHISPER" or groupChannel(), channel == "WHISPER" and sender or nil)
         hello()
     elseif kind == "PG" then
-        prog[from:lower()] = { q = clean(f[2]), st = f[3] or "n", obj = clean(f[4]), t = GetTime() }
+        prog[from:lower()] = { q = clean(f[2]), st = f[3] or "n", obj = clean(f[4]), qid = tonumber(f[5]), t = GetTime() }
         if guideUpdate then guideUpdate() end
     elseif kind == "PONG" then
         if FQ_TeamPong then FQ_TeamPong(from, channel, clean(f[2])) end
@@ -6599,9 +6663,9 @@ end)
 -- current step, so the guide shows "Team: Circe 3/8, Bob ready" and the team leader sees
 -- who they are waiting for before moving on.
 ---------------------------------------------------------------------------
-local function objSummary(title)
+local function objSummary(title, qid)
     local out = {}
-    for _, o in ipairs((FQ_LogObjectives(title))) do
+    for _, o in ipairs((FQ_LogObjectives(title, qid))) do
         local a, b = tostring(o.text or ""):match("(%d+)%s*/%s*(%d+)")
         if a then out[#out + 1] = a .. "/" .. b end
         if #out >= 4 then break end
@@ -6609,11 +6673,18 @@ local function objSummary(title)
     return table.concat(out, " ")
 end
 -- n = not in the log, l = in the log (working on it), c = complete, ready to turn in, d = turned in
-local function myProgress(title)
-    local inLog, complete = FQ_QuestState(title)
+-- (n with "earlier part" / "later part": they're on another quest of the same name)
+local function myProgress(title, qid)
+    local inLog, complete = FQ_StepState({ key = title, qid = qid })
     if inLog then
         if complete then return "c", "" end
-        return "l", objSummary(title)
+        return "l", objSummary(title, qid)
+    end
+    if qid then
+        if (db.doneIds and db.doneIds[qid]) or FQ_QuestGone(qid) then return "d", "" end
+        local other = FQ_LogQuestID(title)
+        if other then return "n", other < qid and "earlier part" or "later part" end
+        return "n", ""
     end
     if db.done[title] then return "d", "" end
     return "n", ""
@@ -6621,15 +6692,15 @@ end
 FQ_TeamMyProgress = myProgress
 local function stepQuest()
     local st = routeIndex > 0 and db.route and db.route[routeIndex]
-    if st and not st.entrance and st.key then return st.key end
+    if st and not st.entrance and st.key then return st.key, st.qid end
 end
 local pgLast, pgAt = nil, 0
 local function sendProgress(now)
     if not next(members) then return end          -- nobody else has QUESTright
-    local q = stepQuest()
+    local q, qid = stepQuest()
     if not q then return end
-    local st, obj = myProgress(q)
-    local msg = table.concat({ "PG", clean(q), st, clean(obj) }, SEP)
+    local st, obj = myProgress(q, qid)
+    local msg = table.concat({ "PG", clean(q), st, clean(obj), qid or "" }, SEP)
     if msg == pgLast and now - pgAt < 30 then return end
     pgLast, pgAt = msg, now
     send(msg, groupChannel())
@@ -6648,13 +6719,17 @@ function FQ_TeamProgressText(step)
         if not e.me then
             local p = prog[e.name:lower()]
             local txt
-            if p and p.q == clean(step.key) and now - p.t < 180 then
+            if p and p.q == clean(step.key) and p.qid ~= step.qid and now - p.t < 180 then
+                -- several quests have this name, and they don't say they mean this one
+                txt = p.qid and "|cff888888on another step|r" or "|cff888888(needs the newest QUESTright)|r"
+            elseif p and p.q == clean(step.key) and now - p.t < 180 then
                 if p.st == "d" then txt = "|cff55ff55turned in|r"
                 elseif p.st == "c" then txt = "|cff55ff55ready|r"
                 elseif p.st == "l" then txt = p.obj ~= "" and p.obj or "has it"
+                elseif p.obj ~= "" then txt = "|cffff9933is on " .. (p.obj:find("^earlier") and "an " or "a ") .. p.obj .. "|r"
                 else txt = "|cffff9933doesn't have it|r" end
                 if not need[p.st] then
-                    waiting[#waiting + 1] = e.name .. ((p.st == "l" and p.obj ~= "") and (" " .. p.obj) or (p.st == "n" and " (no quest)" or ""))
+                    waiting[#waiting + 1] = e.name .. ((p.st == "l" and p.obj ~= "") and (" " .. p.obj) or (p.st == "n" and (p.obj ~= "" and (" (" .. p.obj .. ")") or " (no quest)") or ""))
                 end
             elseif e.addon then
                 txt = "|cff888888on another step|r"
@@ -6714,9 +6789,13 @@ ev:SetScript("OnUpdate", function(_, el)
             for n in pairs(rtWant) do list[#list + 1] = n end
             rtWant = {}
             sendRoute(list)
-        elseif idx ~= rtIdxSent or now - rtIdxAt > 30 then
-            rtIdxSent, rtIdxAt = idx, now
-            bcast(table.concat({ "IX", id, idx or 0 }, SEP))
+        else
+            local spot = mySpot(route, idx)
+            -- (the spot changes as you go round: at most every 5 seconds, and after the route is out)
+            if idx ~= rtIdxSent or now - rtIdxAt > 30 or (spot ~= rtSpotSent and #bulkq == 0 and now - rtIdxAt >= 5) then
+                rtIdxSent, rtIdxAt, rtSpotSent = idx, now, spot
+                bcast(table.concat({ "IX", id, idx or 0, spot ~= "" and spot or nil }, SEP))
+            end
         end
     elseif leader and syncedWith ~= leader and not paused and db.teamFollow ~= false then
         -- not caught up with this leader yet (logged in, joined, leader changed): ask, every
@@ -7126,18 +7205,18 @@ local function usableQuestItems()
 end
 local function pickItem(step)
     if not (step and step.key and not step.entrance and step.stage ~= 1) then return nil end
-    if not FQ_QuestState(step.key) then return nil end
+    if not FQ_StepState(step) then return nil end
     local items = usableQuestItems()
     if #items == 0 then return nil end
     -- the client knows the quest's own item on newer versions
-    local li = FQ_LogIndexOf and FQ_LogIndexOf(step.key)
+    local li = FQ_LogIndexOf and FQ_LogIndexOf(step.key, step.qid)
     if li and GetQuestLogSpecialItemInfo then
         local link = GetQuestLogSpecialItemInfo(li)
         local id = link and tonumber(tostring(link):match("item:(%d+)"))
         if id then for _, it in ipairs(items) do if it.id == id then return it end end end
     end
     local text = {}
-    for _, o in ipairs((FQ_LogObjectives(step.key))) do text[#text + 1] = (o.text or ""):lower() end
+    for _, o in ipairs((FQ_LogObjectives(step.key, step.qid))) do text[#text + 1] = (o.text or ""):lower() end
     text = table.concat(text, " ")
     for _, it in ipairs(items) do
         if it.name and text:find(it.name:lower(), 1, true) then return it end
@@ -7428,16 +7507,11 @@ end
 
 local st = { key = nil, visited = {}, at = -10 }
 local function spotKey(p) return p.map .. ":" .. p.x .. ":" .. p.y end
-function FQ_ObjectiveTarget(step)
-    if not (db and step and step.stage == 2 and step.key and not step.entrance) or db.objectiveSpots == false then return nil end
-    local now = GetTime()
-    if st.key ~= step.key or st.qid ~= step.qid then st = { key = step.key, qid = step.qid, visited = {}, at = -10 } end
-    if now - st.at < 2 then return st.cur or nil end
-    st.at = now
-    local groups = FQ_ObjectiveGroups(step.key, step.qid)
-    if not groups then st.cur = nil return nil end
-    -- only objectives that aren't finished (a group with no matching log line counts as open)
-    local objs = FQ_LogObjectives and FQ_LogObjectives(step.key) or {}
+-- the objectives still to do, with their spots (a group with no matching log line counts as open)
+local function openGroups(title, qid)
+    local groups = FQ_ObjectiveGroups(title, qid)
+    if not groups then return nil end
+    local objs = FQ_LogObjectives and FQ_LogObjectives(title, qid) or {}
     local want = {}
     for _, g in ipairs(groups) do
         local finished = false
@@ -7447,6 +7521,32 @@ function FQ_ObjectiveTarget(step)
         end
         if not finished then want[#want + 1] = g end
     end
+    return want
+end
+-- the nearest one from here: where a route puts the "do" step (the same place the arrow goes)
+function FQ_NearestObjective(title, qid)
+    if db.objectiveSpots == false then return nil end
+    local best, bestD
+    for _, g in ipairs(openGroups(title, qid) or {}) do
+        for _, p in ipairs(g.pts) do
+            local d = FQ_Yards(p)
+            if d and (not bestD or d < bestD) then best, bestD = p, d end
+        end
+    end
+    return best
+end
+function FQ_ObjectiveTarget(step)
+    if not (db and step and step.stage == 2 and step.key and not step.entrance) or db.objectiveSpots == false then return nil end
+    -- in co-op, following: the team leader's spot, so the party goes to the same place
+    local lead = FQ_TeamLeaderSpot and FQ_TeamLeaderSpot(step)
+    if lead then return lead end
+    if FQ_TeamMirroring and FQ_TeamMirroring() and not step.qid and FQ_SharedName(step.key) then return nil end   -- (can't tell which part they mean)
+    local now = GetTime()
+    if st.key ~= step.key or st.qid ~= step.qid then st = { key = step.key, qid = step.qid, visited = {}, at = -10 } end
+    if now - st.at < 2 then return st.cur or nil end
+    st.at = now
+    local want = openGroups(step.key, step.qid)
+    if not want then st.cur = nil return nil end
     if #want == 0 then st.cur = nil return nil end
     local best, bestD, bestG, curD, total = nil, nil, nil, nil, 0
     local function pick(skipVisited)
@@ -7577,6 +7677,7 @@ function FQ_SharedName(title)
     return (a and #a or 0) + (b and #b or 0) > 1
 end
 local plainName
+function FQ_KnownQuest(id) return ((D and D[id]) or FV[id]) and true or false end
 -- over for you: turned in, or ruled out by one you did instead, or not for your side or class
 local function gone(id)
     if turnedIn(id) then return true end
@@ -7917,17 +8018,20 @@ function FQ_PointAtQuest(title, quiet)
     local inLog, complete = FQ_QuestState(title)
     local r = questRow(title)
     local L = db.learned and db.learned[title]
+    local qid = FQ_SharedName(title) and FQ_LogQuestID(title) or nil
+    if qid and not FQ_KnownQuest(qid) then qid = nil end
+    if qid then L = nil end            -- (learned places can be another part's)
     local wp, what
     local function pt(str)
         for m, x, y in (str or ""):gmatch("(%d+):(%d+):(%d+)") do return { map = tonumber(m), x = tonumber(x) / 1000, y = tonumber(y) / 1000 } end
     end
     if complete then
         local t = (L and L.turnin) or (r and pt(r[8]))
-        if t then wp, what = { map = t.map, x = t.x, y = t.y, title = title .. " (turn in)", key = title, stage = 3 }, "turn-in" end
+        if t then wp, what = { map = t.map, x = t.x, y = t.y, title = title .. " (turn in)", key = title, stage = 3, qid = qid }, "turn-in" end
     elseif inLog then
-        local spot = FQ_ObjectiveTarget({ stage = 2, key = title })
+        local spot = FQ_ObjectiveTarget({ stage = 2, key = title, qid = qid })
         local o = spot or (L and L.objective) or (r and pt(r[9]))
-        if o then wp, what = { map = o.map, x = o.x, y = o.y, title = title, key = title, stage = 2 }, spot and (spot.objective .. " spot") or "objective" end
+        if o then wp, what = { map = o.map, x = o.x, y = o.y, title = title, key = title, stage = 2, qid = qid }, spot and (spot.objective .. " spot") or "objective" end
     end
     if not wp then
         if not quiet then say("No known location for '" .. title .. "' yet.") end
