@@ -10,7 +10,7 @@ marked "?" (about here) and the addon follows the game's quest marker. No guide'
 text is used.
 """
 import re
-import math, os, sys
+import collections, math, os, sys
 here = os.path.dirname(os.path.abspath(__file__))
 zones = [("Zephras Isle", "zephras_isle"), ("Riverglades", "riverglades"), ("Shen'dralas", "shendralas"), ("Mount Hyjal", "mount_hyjal")]
 
@@ -66,13 +66,18 @@ def nn(items, pos, key):
 # up to WIN levels above you (WIN + 2 when you're standing at the giver). Your level goes up
 # about one per 6 quests. Earlier quests outside the guide are not waited for.
 # ---------------------------------------------------------------------------------------------
-LOG_MAX = 20
+LOG_MAX = 18        # of 20 (a full log: the addon does a hand-in first)
+LOG_HARD = 19       # what moving a step may bring it to
 WIN = 5
 TI_HOLD = 10
 def dist(a, b):
     if a is None or b is None: return 0
     if a[0] != b[0]: return 150.0
     return math.hypot(a[1] - b[1], a[2] - b[2])
+
+def tag(q):
+    """the quest's name in a guide, with its ID when several quests share the name"""
+    return "%s #%d" % (q["name"], q["id"]) if isinstance(q["id"], int) and SHARED[q["name"]] > 1 else q["name"]
 
 def plan_zone(qs, zone):
     """One continuous walk: always the nearest useful thing next (a turn-in that's ready, a quest
@@ -102,7 +107,7 @@ def plan_zone(qs, zone):
         if any(t["name"] == q["name"] for t in busy()): return False
         return pre_ok(q)
     def accept(q):
-        lines.append("accept %s | %s %.1f %.1f | %s" % (q["name"], zone, q["gx"], q["gy"], q["giver"]))
+        lines.append("accept %s | %s %.1f %.1f | %s" % (tag(q), zone, q["gx"], q["gy"], q["giver"]))
         remaining.remove(q)
         if q["known"] and not q["do"]: ready.append(q)      # delivery / talk: done on pick-up
         else: log.append(q)
@@ -113,7 +118,7 @@ def plan_zone(qs, zone):
             later.append(q)
         else:
             npc = q["ti"][3] if q["ti"] else ""
-            lines.append("turnin %s | %s %.1f %.1f%s%s" % (q["name"], spot[0], spot[1], spot[2], " ?" if approx else "", (" | " + npc) if npc else ""))
+            lines.append("turnin %s | %s %.1f %.1f%s%s" % (tag(q), spot[0], spot[1], spot[2], " ?" if approx else "", (" | " + npc) if npc else ""))
         ready.remove(q); done.add(q["id"])
         L += 1 / 6.0                                         # about 6 quests of your level make a level
     def at_spot(spot):
@@ -122,7 +127,7 @@ def plan_zone(qs, zone):
         for q in sorted([q for q in remaining if dist(spot, (zone, q["gx"], q["gy"])) < 1.5], key=lambda q: (q["lvl"], q["name"])):
             if can_take(q, True): accept(q)
         for q in [q for q in log if dist(spot, dospot(q)[0]) < 1.5 and not dospot(q)[1]]:
-            lines.append("do %s | %s %.1f %.1f" % (q["name"], spot[0], dospot(q)[0][1], dospot(q)[0][2]))
+            lines.append("do %s | %s %.1f %.1f" % (tag(q), spot[0], dospot(q)[0][1], dospot(q)[0][2]))
             log.remove(q); ready.append(q)
     guard = 0
     while (remaining or log or ready) and guard < 5000:
@@ -130,7 +135,7 @@ def plan_zone(qs, zone):
         tasks = []
         # turn-ins wait while there are objectives or pick-ups to do (come back once, with
         # several quests), unless the log is nearly full
-        hold = TI_HOLD if (log or any(can_take(q, False) for q in remaining)) and len(busy()) < LOG_MAX - 2 else 0
+        hold = TI_HOLD if (log or any(can_take(q, False) for q in remaining)) and len(busy()) < LOG_MAX - 1 else 0
         for q in ready:
             sp = tispot(q)[0]
             if sp[0] == zone: tasks.append((dist(pos, sp) + hold, sp, "t", q))
@@ -152,7 +157,7 @@ def plan_zone(qs, zone):
         LOGSTAT.append(len(busy()))
         d, sp, kind, q = min(tasks, key=lambda t: t[0])
         if kind == "d" and dospot(q)[1]:
-            lines.append("do %s | %s %.1f %.1f ?" % (q["name"], sp[0], sp[1], sp[2]))
+            lines.append("do %s | %s %.1f %.1f ?" % (tag(q), sp[0], sp[1], sp[2]))
             log.remove(q); ready.append(q)
             pos = sp
             continue
@@ -163,16 +168,17 @@ def plan_zone(qs, zone):
         lines.append("# Turned in outside %s: on your way out of the zone." % zone)
         for q in sorted(later, key=lambda q: q["lvl"]):
             t = q["ti"]
-            lines.append("turnin %s | %s %.1f %.1f%s" % (q["name"], t[0], t[1], t[2], (" | " + t[3]) if t[3] else ""))
+            lines.append("turnin %s | %s %.1f %.1f%s" % (tag(q), t[0], t[1], t[2], (" | " + t[3]) if t[3] else ""))
     return lines
 
+def base(label): return re.sub(r" #\d+$", "", label)
 STEP = re.compile(r"^(accept|do|turnin) (.*?) \| (.*?) ([\d.]+) ([\d.]+)")
 def no_backtrack(lines, qs):
     """No walking back: a hand-in at a spot you come back to later waits for that later visit
     (unless something before then needs it turned in), and a pick-up at a spot you were at
     earlier moves to that first visit (if you could take it then). Repeated until nothing moves."""
     byname = {}
-    for q in qs: byname.setdefault(q["name"], []).append(q)
+    for q in qs: byname.setdefault(tag(q), []).append(q)
     def parse(l):
         m = STEP.match(l)
         return (m.group(1), m.group(2), m.group(3), float(m.group(4)), float(m.group(5))) if m else None
@@ -182,6 +188,13 @@ def no_backtrack(lines, qs):
         return any((q["pre_all"] | q["pre_any"]) & ids for q in byname.get(other, []))
     def minlvl(name):
         return min(((q["min"] or q["lvl"]) for q in byname.get(name, [])), default=0)
+    def fits(ls):
+        n = 0
+        for l in ls:
+            if l.startswith("accept "): n += 1
+            elif l.startswith("turnin "): n -= 1
+            if n > LOG_HARD: return False
+        return True
     for _ in range(400):
         P = [parse(l) for l in lines]
         moved = False
@@ -197,8 +210,9 @@ def no_backtrack(lines, qs):
             if a[0] == "turnin" and j is not None:
                 mid = P[i + 1:j]
                 # nothing in between needs this turned in (a follow-up, or its own next part)
-                if not any(m and (m[1] == a[1] or (m[0] == "accept" and unlocks(a[1], m[1]))) for m in mid):
-                    l = lines.pop(i); lines.insert(j - 1, l); moved = True; break
+                if not any(m and (base(m[1]) == base(a[1]) or (m[0] == "accept" and unlocks(a[1], m[1]))) for m in mid):
+                    new = lines[:i] + lines[i + 1:]; new.insert(j - 1, lines[i])
+                    if fits(new): lines = new; moved = True; break
             if a[0] == "accept":
                 # an earlier visit to this spot (after which you left)
                 e = None
@@ -210,13 +224,14 @@ def no_backtrack(lines, qs):
                 before = [m for m in P[:e + 1] if m]
                 done_before = {m[1] for m in before if m[0] == "turnin"}
                 need = [q for q in byname.get(a[1], [])]
-                ok_pre = need and all(all(any(t["id"] == pid and t["name"] in done_before for t in qs) or pid not in {t["id"] for t in qs}
+                ok_pre = need and all(all(any(t["id"] == pid and tag(t) in done_before for t in qs) or pid not in {t["id"] for t in qs}
                                           for pid in q["pre_all"]) and
-                                      (not (q["pre_any"] & {t["id"] for t in qs}) or any(t["id"] in q["pre_any"] and t["name"] in done_before for t in qs))
+                                      (not (q["pre_any"] & {t["id"] for t in qs}) or any(t["id"] in q["pre_any"] and tag(t) in done_before for t in qs))
                                       for q in need[:1])
                 taken = [minlvl(m[1]) for m in before if m[0] == "accept"]
-                if ok_pre and taken and minlvl(a[1]) <= max(taken) and not any(m[1] == a[1] for m in before):
-                    l = lines.pop(i); lines.insert(e + 1, l); moved = True; break
+                if ok_pre and taken and minlvl(a[1]) <= max(taken) and not any(base(m[1]) == base(a[1]) for m in before):
+                    new = lines[:i] + lines[i + 1:]; new.insert(e + 1, lines[i])
+                    if fits(new): lines = new; moved = True; break
         if not moved: break
     return lines
 
@@ -271,6 +286,7 @@ fv_by = {}
 for k in FV.keys():
     r = FV[k]
     fv_by.setdefault((r[1], r[6] or ""), []).append(int(k)); fv_by.setdefault((r[1], None), []).append(int(k))
+SHARED = collections.Counter([D[k][1] for k in D.keys()] + [FV[k][1] for k in FV.keys()])
 def fv_pre(s_):
     s_ = s_ or ""
     if s_.startswith("|"): return set(), {int(x) for x in s_[1:].split(",") if x}
@@ -377,6 +393,7 @@ for line in blk.splitlines():
     if m: cur = m.group(1); dq[cur] = []; continue
     q = re.match(r'\s*\{ "((?:[^"\\]|\\.)*)", (\d+|nil), (nil|"[AH]")', line)
     if q and cur: dq[cur].append((q.group(1).replace('\\"', '"'), int(q.group(2)) if q.group(2) != "nil" else 0, q.group(3).strip('"') if q.group(3) != "nil" else "B"))
+dtag = lambda nm, qid: tag({"name": nm, "id": qid})
 for dname, qs in dq.items():
     for fac, label in (("A", "Alliance"), ("H", "Horde")):
         placed, missing = [], []
@@ -399,20 +416,20 @@ for dname, qs in dq.items():
             rows = [(nm, l, "B", g, x, y) for zz, x, y, g, l, nm, qid in placed if zz == z]
             for st in route(rows, "B"):
                 for nm, l in st["q"]:
-                    lines.append("accept %s | %s %.1f %.1f | %s" % (nm, ZN[z], st["x"], st["y"], st["giver"]))
+                    lines.append("accept %s | %s %.1f %.1f | %s" % (dtag(nm, ids.get(nm)), ZN[z], st["x"], st["y"], st["giver"]))
                     got.append((nm, ZN[z], st["x"], st["y"], ids.get(nm)))
         if dname in ent:
             ez, ex, ey = ent[dname]
             lines.append("goto %s %.1f %.1f | %s entrance" % (ez, ex, ey, dname))
             for nm, z, x, y, g in got:
-                lines.append("do %s | %s %.1f %.1f ?" % (nm, ez, ex, ey))
+                lines.append("do %s | %s %.1f %.1f ?" % (dtag(nm, g), ez, ex, ey))
         else:
             for nm, z, x, y, g in got:
-                lines.append("do %s | %s %.1f %.1f ?" % (nm, z, x, y))
+                lines.append("do %s | %s %.1f %.1f ?" % (dtag(nm, g), z, x, y))
         for nm, z, x, y, g in got:
             t = (INFO.get(g) if g else info(nm)).get("turnin") if (g or info(nm)) else None
-            if t: lines.append("turnin %s | %s %.1f %.1f%s" % (nm, t[0], t[1], t[2], (" | " + t[3]) if t[3] else ""))
-            else: lines.append("turnin %s | %s %.1f %.1f ?" % (nm, z, x, y))
+            if t: lines.append("turnin %s | %s %.1f %.1f%s" % (dtag(nm, g), t[0], t[1], t[2], (" | " + t[3]) if t[3] else ""))
+            else: lines.append("turnin %s | %s %.1f %.1f ?" % (dtag(nm, g), z, x, y))
         if missing: lines.append("# Not placed (no giver position known): " + "; ".join(missing))
         lvs = sorted(p[4] for p in placed) or sorted(l for _, l, f in qs if l)
         gname = "%s quests %d-%d (%s)" % (dname, lvs[0] if lvs else 0, lvs[-1] if lvs else 0, label)

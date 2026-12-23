@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.9.80-beta
+
+A full check of the addon for the public release. Everything below was found and fixed in that check.
+
+- **Your guide carries on after you log out or /reload**, on the step you were on. Before, you lost your place. When an update changes the guides, the one you're on restarts with the corrections; quests you've done or skipped stay out.
+- **Fixed: quest chains where every part has the same name** (The People's Militia, Bloodmaster's Ring and over 400 more names). Handing in the first part counted as finishing them all, so the later parts dropped out of your guide. Each part now counts by itself, with its own text and objective spots.
+- **Fixed: loading screens could skip steps.** Your quest log is empty for a moment then, and the guide took that as quests handed in.
+- **Fixed: a quest log with closed-up headings** hid those quests from the guide.
+- **Full quest log:** when your log is full, the guide does your next hand-in first instead of sending you to a quest you can't take. Guides also keep a slot free where they can.
+- Quests ruled out by another one you chose, and the other faction's version of a quest, no longer show up as pick-ups. When your last hand-in gives you a level, the guide carries on with quests that needed it.
+- Quest text and enemies for Classic quests now show before you pick the quest up, as intended in 0.9.79.
+- Auto turn-in only hands in quests from your log, so it no longer gives away cloth or marks on repeatable hand-ins.
+- The arrow text size setting works again, and a leveling path shows where you are in it.
+- **Other game languages:** guides now start on clients that aren't in English. Quest and zone names are shown in English.
+- **Party:** a broken or hostile message can no longer freeze the game or cause errors. Members on an older version get the leader's steps, up to the length their version accepts. Everyone in the party should update.
+- Damaged saved settings are repaired at login instead of causing errors.
+
 ## 0.9.79-beta
 
 - **Guide steps say what to do and where.** A do step now shows what the quest asks. For WoW Forever's own quests it also shows, where known, the place and coordinates of each objective, elites nearby, and who to hand it in to and where. The arrow's short text shows the place too.

@@ -88,7 +88,19 @@ hdr3 = """
 -- Only with this profession (skill line ID), from QuestieDB's requiredSkill.
 QUESTRIGHT_SKILLS = {
 """
-open(out, "w", encoding="utf-8").write(hdr + ",".join(rows) + "\n}\n" + hdr2 + ",".join(cls) + "\n}\n" + hdr3 + ",".join(sk) + "\n}\n")
-print(len(cls), "class quests,", len(sk), "profession quests")
+# quests that rule each other out (exclusiveTo): do one and the others are gone
+ex = {}
+for k in ids:
+    if quests[k][16] is not None:
+        for v in quests[k][16].values():
+            if int(v) in ids and int(v) != k: ex.setdefault(k, set()).add(int(v))
+exr = ["[%d]=\"%s\"" % (k, ",".join(str(v) for v in sorted(ex[k]))) for k in sorted(ex)]
+hdr4 = """
+-- Quests that rule each other out: once one of the listed ones is done, this one is gone
+-- (QuestieDB's exclusiveTo).
+QUESTRIGHT_EXCLUSIVE = {
+"""
+open(out, "w", encoding="utf-8").write(hdr + ",".join(rows) + "\n}\n" + hdr4 + ",".join(exr) + "\n}\n" + hdr2 + ",".join(cls) + "\n}\n" + hdr3 + ",".join(sk) + "\n}\n")
+print(len(cls), "class quests,", len(sk), "profession quests,", len(ex), "quests with exclusives,", sum(1 for k in ex for v in ex[k] if k < v and str(quests[k][1]) == str(quests[v][1])), "same-name pairs")
 from collections import Counter
 print(len(tags), Counter(tags.values()))

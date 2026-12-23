@@ -9,6 +9,79 @@ local ADDON = "QUESTright"
 local PREFIX = "|cff33ccffFQ|r "
 local ARRIVE_YARDS = 12
 
+---------------------------------------------------------------------------
+-- Other client languages: the guides and quest data use English names. On a client in
+-- another language, zone names (by map ID) and quest names (by quest ID) are turned into
+-- the English ones as they're read, so everything else can compare names as usual.
+---------------------------------------------------------------------------
+FQ_FOREIGN = (GetLocale and tostring(GetLocale()):sub(1, 2) ~= "en") or false
+local C_Map = C_Map
+do
+    local EN = { [1411] = "Durotar", [1412] = "Mulgore", [1413] = "The Barrens", [1416] = "Alterac Mountains",
+        [1417] = "Arathi Highlands", [1418] = "Badlands", [1419] = "Blasted Lands", [1420] = "Tirisfal Glades",
+        [1421] = "Silverpine Forest", [1422] = "Western Plaguelands", [1423] = "Eastern Plaguelands",
+        [1424] = "Hillsbrad Foothills", [1425] = "The Hinterlands", [1426] = "Dun Morogh", [1427] = "Searing Gorge",
+        [1428] = "Burning Steppes", [1429] = "Elwynn Forest", [1430] = "Deadwind Pass", [1431] = "Duskwood",
+        [1432] = "Loch Modan", [1433] = "Redridge Mountains", [1434] = "Stranglethorn Vale", [1435] = "Swamp of Sorrows",
+        [1436] = "Westfall", [1437] = "Wetlands", [1438] = "Teldrassil", [1439] = "Darkshore", [1440] = "Ashenvale",
+        [1441] = "Thousand Needles", [1442] = "Stonetalon Mountains", [1443] = "Desolace", [1444] = "Feralas",
+        [1445] = "Dustwallow Marsh", [1446] = "Tanaris", [1447] = "Azshara", [1448] = "Felwood", [1449] = "Un'Goro Crater",
+        [1450] = "Moonglade", [1451] = "Silithus", [1452] = "Winterspring", [1453] = "Stormwind City", [1454] = "Orgrimmar",
+        [1455] = "Ironforge", [1456] = "Thunder Bluff", [1457] = "Darnassus", [1458] = "Undercity",
+        [2521] = "Zephras Isle", [2548] = "Riverglades", [2652] = "Shen'dralas", [2482] = "Mount Hyjal",
+        [2524] = "Darkspear Islands" }
+    local real, back = C_Map, nil
+    if FQ_FOREIGN and real and real.GetMapInfo then
+        local function en(info, id)
+            local n = info and EN[info.mapID or id]
+            if not n then return info end
+            local t = {}
+            for k, v in pairs(info) do t[k] = v end
+            t.name = n
+            return t
+        end
+        C_Map = setmetatable({
+            GetMapInfo = function(id) return en(real.GetMapInfo(id), id) end,
+            GetMapChildrenInfo = real.GetMapChildrenInfo and function(...)
+                local list = real.GetMapChildrenInfo(...)
+                if type(list) ~= "table" then return list end
+                local out = {}
+                for i, k in ipairs(list) do out[i] = en(k, k.mapID) end
+                return out
+            end or nil,
+        }, { __index = real })
+    end
+    -- a zone name as the client shows it (a quest log header) -> the English one
+    function FQ_EnZone(name)
+        if not FQ_FOREIGN or not name or not (real and real.GetMapInfo) then return name end
+        if not back then
+            back = {}
+            for id, n in pairs(EN) do
+                local info = real.GetMapInfo(id)
+                if info and info.name then back[info.name] = n end
+            end
+        end
+        return back[name] or name
+    end
+end
+-- a quest's English name, by its ID
+function FQ_EnTitle(id, title)
+    if not FQ_FOREIGN or not id then return title end
+    local r = (QUESTRIGHT_DATA and QUESTRIGHT_DATA[id]) or (QUESTRIGHT_FOREVER and QUESTRIGHT_FOREVER[id])
+    return r and r[1] or title
+end
+-- the quest window's title
+function FQ_TitleText()
+    local t = GetTitleText and GetTitleText()
+    if FQ_FOREIGN and GetQuestID then return FQ_EnTitle(GetQuestID(), t) end
+    return t
+end
+local function greetTitle(i)          -- quest i an NPC offers in the greeting window
+    local t = GetAvailableTitle and GetAvailableTitle(i)
+    if FQ_FOREIGN and GetAvailableQuestInfo then return FQ_EnTitle((select(5, GetAvailableQuestInfo(i))), t) end
+    return t
+end
+
 local db            -- saved variables
 local active        -- currently targeted waypoint {map,x,y,title,questID}
 local routeIndex = 0
@@ -18,6 +91,11 @@ local updateHudNow  -- set once the HUD exists
 local refreshHint   -- defined below; updates the hint text under the arrow
 
 local function say(msg) print(PREFIX .. msg) end
+function FQ_Version()
+    local getMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+    local v = tostring((getMeta and getMeta(ADDON, "Version")) or "?"):gsub("%-beta", ""):gsub("[~|]", "")
+    return v
+end
 
 -- WoW Forever's own zones have map IDs above the classic ones (from Questie's Forever zone
 -- table). Used when the game's map list can't find a zone by name.
@@ -36,14 +114,27 @@ function FQ_ForeverMapIds() local t = {} for _, v in pairs(FOREVER_MAPS) do t[#t
 ---------------------------------------------------------------------------
 local QL = C_QuestLog
 
+-- The game's count can leave out quests under a collapsed heading; they follow after it, so
+-- look on until the entries run out (as Questie does).
+-- While the whole route is checked against your log, the log is read once and kept (for this
+-- frame only): FQ_HoldLog(true) ... FQ_HoldLog(false)
+local heldLog
 local function logCount()
-    if QL and QL.GetNumQuestLogEntries then return (QL.GetNumQuestLogEntries()) or 0 end
-    if GetNumQuestLogEntries then return (GetNumQuestLogEntries()) or 0 end
-    return 0
+    if heldLog and heldLog.at == GetTime() then return heldLog.n end
+    local n = 0
+    if QL and QL.GetNumQuestLogEntries then
+        n = (QL.GetNumQuestLogEntries()) or 0
+        if QL.GetInfo then while n < 75 and QL.GetInfo(n + 1) do n = n + 1 end end
+    elseif GetNumQuestLogEntries then
+        n = (GetNumQuestLogEntries()) or 0
+        if GetQuestLogTitle then while n < 75 and GetQuestLogTitle(n + 1) do n = n + 1 end end
+    end
+    return n
 end
 
 -- returns title, level, isHeader, isComplete, questID
 local function logInfo(i)
+    if heldLog and heldLog.at == GetTime() and heldLog[i] then local e = heldLog[i] return e[1], e[2], e[3], e[4], e[5] end
     if QL and QL.GetInfo then
         local q = QL.GetInfo(i)
         if not q then return end
@@ -52,12 +143,24 @@ local function logInfo(i)
             if QL.ReadyForTurnIn then complete = QL.ReadyForTurnIn(q.questID)
             elseif QL.IsComplete then complete = QL.IsComplete(q.questID) end
         end
-        return q.title, q.level, q.isHeader and true or false, complete and true or false, q.questID
+        local t = q.isHeader and FQ_EnZone(q.title) or FQ_EnTitle(q.questID, q.title)
+        return t, q.level, q.isHeader and true or false, complete and true or false, q.questID
     end
     if GetQuestLogTitle then
         local t, lvl, _, isHeader, _, isComplete, _, questID = GetQuestLogTitle(i)
+        if FQ_FOREIGN then t = isHeader and FQ_EnZone(t) or FQ_EnTitle(questID, t) end
         return t, lvl, isHeader and true or false, (isComplete == 1 or isComplete == true) and true or false, questID   -- (-1 is failed)
     end
+end
+
+FQ_LogCount = logCount
+function FQ_HoldLog(on)
+    heldLog = nil
+    if not on then return end
+    local h = { n = logCount() }
+    for i = 1, h.n do h[i] = { logInfo(i) } end
+    h.at = GetTime()
+    heldLog = h
 end
 
 -- list of { text, kind, done, have } for the quest at log index i
@@ -272,7 +375,12 @@ function nextInRoute()
     local route = db.route
     if #route == 0 then clearActive() return false end
     routeIndex = routeIndex + 1
+    -- the last step may have opened up quests that were set aside
+    if routeIndex > #route and route.locked and FQ_RestoreUnlocked and not (FQ_TeamMirroring and FQ_TeamMirroring()) then
+        FQ_RestoreUnlocked(true)
+    end
     if routeIndex > #route then
+        FQ_JustFinished = { route = route, guide = db.activeGuide, at = GetTime() }
         routeIndex = 0
         clearActive()
         if db.activeGuide and db.activeGuide.kind == "quest" then
@@ -286,6 +394,7 @@ function nextInRoute()
         return false
     end
     active = route[routeIndex]
+    db.routeAt = routeIndex          -- (your place, for the next login)
     arrow:Show()
     refreshHint()
     if FQ_ShowHud then FQ_ShowHud() end
@@ -460,9 +569,10 @@ FQ_LogObjectives = logObjectives
 
 -- What a quest asks and where (QUESTrightNotes.lua): by the quest ID in your log, else by name
 -- (the quest that NPC gives, for names several quests share).
-local function questNote(title, npc)
+local function questNote(title, npc, id)
     local N = QUESTRIGHT_NOTES
     if not (N and title) then return end
+    if id then return N[id], id end
     local li = FQ_LogIndexOf and FQ_LogIndexOf(title)
     if li then
         local qid = select(5, logInfo(li))
@@ -479,8 +589,10 @@ local function questNote(title, npc)
         end
         if first then return N[first], first end
     end
-    local _, rid = FQ_QuestRow and FQ_QuestRow(title)
-    if rid and N[rid] then return N[rid], rid end
+    if FQ_QuestRow then
+        local _, rid = FQ_QuestRow(title)
+        if rid and N[rid] then return N[rid], rid end
+    end
 end
 FQ_QuestNote = questNote
 local function placeText(place, x10, y10)
@@ -499,7 +611,7 @@ local function buildHintText(wp)
     if caution then out[#out + 1] = caution end
     local objs, inLog = logObjectives(wp.key)
 
-    local note = questNote(wp.key, wp.stage == 1 and wp.npc or nil)
+    local note = questNote(wp.key, wp.stage == 1 and wp.npc or nil, wp.qid)
     if wp.stage == 1 then
         if note and note.p then
             out[#out + 1] = "|cffffd100Pick up from|r " .. note.p[1] .. " at " .. placeText(note.p[2], note.p[4], note.p[5]) .. "."
@@ -507,6 +619,8 @@ local function buildHintText(wp)
             out[#out + 1] = "Pick it up at the waypoint."
         end
         if note and note.t then out[#out + 1] = "|cffffd100The quest:|r " .. note.t end
+        local full = FQ_LogFullText and FQ_LogFullText()
+        if full then out[#out + 1] = full end
     elseif wp.stage == 3 then
         if note and note.h then
             out[#out + 1] = "|cffffd100Hand in to|r " .. note.h[1] .. " at " .. placeText(note.h[2], note.h[4], note.h[5]) .. "."
@@ -534,7 +648,7 @@ local function buildHintText(wp)
         elseif wp.stage == 2 then
             if #(L.spots or {}) > 0 then
                 out[#out + 1] = string.format("Learned %d spot(s) from your earlier progress.", #L.spots)
-            elseif not (FQ_ObjectiveGroups and #(FQ_ObjectiveGroups(wp.key) or {}) > 0) then
+            elseif not (FQ_ObjectiveGroups and #(FQ_ObjectiveGroups(wp.key, wp.qid) or {}) > 0) then
                 out[#out + 1] = "Spot not learned yet: make progress once and I'll remember where."
             end
         end
@@ -639,7 +753,7 @@ local function shortHintText(wp)
             end
         end
         if todo > shown and wp.stage ~= 1 then out[#out + 1] = string.format("+%d more", todo - shown) end
-        local note = questNote(wp.key, wp.stage == 1 and wp.npc or nil)
+        local note = questNote(wp.key, wp.stage == 1 and wp.npc or nil, wp.qid)
         if wp.stage == 2 and note and note.o then
             -- where: the first objective that isn't finished
             local pick = note.o[1]
@@ -656,6 +770,8 @@ local function shortHintText(wp)
         end
         if wp.stage == 1 then
             local npc = wp.npc or (L and L.pickup and L.pickup.npc) or (note and note.p and note.p[1])
+            local full = FQ_LogFullText and FQ_LogFullText()
+            if full then out[#out + 1] = full end
             if npc then out[#out + 1] = "From " .. npc .. ((note and note.p) and (" at " .. placeText(note.p[2], note.p[4], note.p[5])) or "") end
         elseif wp.stage == 3 and todo == 0 then
             local t = L and (L.turnin or nil)
@@ -686,7 +802,8 @@ function FQ_ApplyArrowText()
     local sc = db.arrowTextScale or 1
     local function font(fs, obj)
         local f = _G[obj]
-        local path, size, flags = f and f.GetFont and f:GetFont()
+        if not (f and f.GetFont) then return end
+        local path, size, flags = f:GetFont()
         if path and size and fs.SetFont then fs:SetFont(path, size * sc, flags) end
     end
     font(arrow.title, "GameFontNormal"); font(arrow.dist, "GameFontHighlightSmall"); font(arrow.hint, "GameFontNormalSmall")
@@ -1077,6 +1194,18 @@ local function questState(title)
     return false, false
 end
 FQ_QuestState = questState
+-- The same for a guide step. Several quests can share a name (The People's Militia is three in
+-- a row): those steps carry the quest's ID, and only that quest in your log counts.
+function FQ_StepState(step)
+    local qid = step.qid
+    if not qid then return questState(step.key) end
+    local D, F = QUESTRIGHT_DATA or {}, QUESTRIGHT_FOREVER or {}
+    for i = 1, logCount() do
+        local t, _, isHeader, isComplete, id = logInfo(i)
+        if not isHeader and (id == qid or (t == step.key and not (id and (D[id] or F[id])))) then return true, isComplete end
+    end
+    return false, false
+end
 
 -- Completed quests: the game remembers every quest this character has finished. Read that
 -- list, match the IDs to quest names in our data, and remember them as done so they are
@@ -1105,15 +1234,22 @@ function FQ_SyncCompleted(force)
             if ok2 and v then ids[id] = true end
         end
     end
-    local added = 0
+    local added, names = 0, {}
     if D then
         for id in pairs(ids) do
             local r = D[id] or (QUESTRIGHT_FOREVER and QUESTRIGHT_FOREVER[id])
-            if r and r[1] and not db.done[r[1]] then db.done[r[1]] = true; added = added + 1 end
+            if r and r[1] and not (db.doneIds and db.doneIds[id]) then names[r[1]] = true end
         end
     end
     db.doneIds = db.doneIds or {}
     for id in pairs(ids) do db.doneIds[id] = true end
+    for n in pairs(names) do
+        if not db.done[n] and FQ_AllDone(n) then db.done[n] = true; added = added + 1 end
+    end
+    -- (before 0.9.80 one part of a chain with one name counted as all of it)
+    if next(ids) then
+        for n in pairs(db.done) do if not FQ_AllDone(n) then db.done[n] = nil end end
+    end
     return added
 end
 
@@ -1154,6 +1290,10 @@ local exactCache = setmetatable({}, { __mode = "k" })
 function FQ_ExactSpot(step)
     if not (step and step.key and db and db.learned) or step.entrance then return end
     local L = db.learned[step.key]
+    if step.qid and L then
+        local e = L[step.stage == 1 and "pickup" or "turnin"]
+        if not (e and e.npc and step.npc and e.npc == step.npc) then return end
+    end
     local p = L and ((step.stage == 1 and L.pickup) or (step.stage == 3 and L.turnin))
     if not (p and p.map and p.x) then return end
     if p.map == step.map and math.abs(p.x - step.x) < 1e-4 and math.abs(p.y - step.y) < 1e-4 then return end
@@ -1187,6 +1327,25 @@ local function recordSpot(title, obj)
     e.spots[#e.spots + 1] = { map = map, x = x, y = y, n = 1, obj = obj }
 end
 
+-- Around a loading screen the log can be empty or show wrong progress for a moment. Nothing
+-- is read from it then: a step must never be skipped, or a spot learned, because of that.
+local settleUntil, lastRemoved, emptySince = 0, -100, nil
+function FQ_LogSettle(secs) settleUntil = GetTime() + secs end
+function FQ_LogRemoved() lastRemoved = GetTime() end
+function FQ_LogTrusted()
+    local now = GetTime()
+    if now < settleUntil then return false end
+    -- quests a moment ago, now none, and the game didn't say any was removed
+    if snapshot and next(snapshot) and logCount() == 0 and now - lastRemoved > 5 then
+        emptySince = emptySince or now
+        return now - emptySince > 15
+    end
+    emptySince = nil
+    return true
+end
+
+function FQ_LogRead() return logCount() > 0 end
+
 -- Read the whole log. With record=true, any objective that gained progress
 -- since the last scan counts as a hotspot at your current position.
 function scanLog(record)
@@ -1207,6 +1366,7 @@ function scanLog(record)
             end
             e.objectives = texts
             local old = snapshot and snapshot[title]
+            if old and old.id ~= questID then old = nil end
             if record and old then
                 for o, v in ipairs(prog) do
                     -- progress on this objective, or it just finished (e.g. "find where X is held")
@@ -1216,13 +1376,13 @@ function scanLog(record)
                     end
                 end
             end
-            new[title] = { progress = prog, done = dones, complete = isComplete }
+            new[title] = { id = questID, progress = prog, done = dones, complete = isComplete }
             if old and isComplete and not old.complete then newlyComplete = true end
         end
     end
     if snapshot then
-        for title in pairs(snapshot) do
-            if not new[title] and title == lastTurnin then db.done[title] = true end
+        for title, was in pairs(snapshot) do
+            if not new[title] and title == lastTurnin then FQ_MarkDone(title, was.id) end
         end
     end
     snapshot = new
@@ -2204,7 +2364,7 @@ function handlers.done(args)
         for _ in pairs(db.done) do total = total + 1 end
         say(string.format("Read your completed quests from the game: %d new, %d known in all. Done quests are not suggested or put in guides. /fq done <quest> marks one by hand; /fq undone <quest> takes it back.", n, total))
     else
-        db.done[args] = true
+        FQ_MarkDone(args, nil, true)
         say("Marked '" .. args .. "' as done.")
     end
 end
@@ -2212,7 +2372,7 @@ end
 function handlers.undone(args)
     args = (args or ""):gsub("^%s+", ""):gsub("%s+$", "")
     if args == "" then say("Usage: /fq undone <quest name>") return end
-    db.done[args] = nil
+    FQ_MarkUndone(args)
     say("'" .. args .. "' can be suggested again.")
 end
 
@@ -2834,7 +2994,7 @@ local emptyEls = { guide.emptyText, guide.empty1, guide.empty2 }
 local function stepDone(step)
     if step.entrance then return FQ_InArea() end
     if not step.key then return false end
-    local inLog, complete = questState(step.key)
+    local inLog, complete = FQ_StepState(step)
     if step.stage == 1 then
         return inLog and true or false
     elseif step.stage == 2 then return complete or not inLog
@@ -2844,6 +3004,7 @@ end
 function FQ_CheckProgress()
     if not db then return end
     if FQ_TeamMirroring and FQ_TeamMirroring() then return end   -- the leader moves the steps
+    if not FQ_LogTrusted() then return end                       -- a loading screen: look again later
     if FQ_RestoreUnlocked then FQ_RestoreUnlocked() end
     if FQ_SweepRoute then FQ_SweepRoute() end
     local guard = 0
@@ -2852,7 +3013,55 @@ function FQ_CheckProgress()
         if FQ_SessionStep then FQ_SessionStep() end
         if not nextInRoute() then break end
     end
+    if guard > 0 and FQ_SweepRoute then FQ_SweepRoute(true) end   -- (the new step may be one you can't take yet)
+    if active and active.stage == 1 and active.key and routeIndex > 0 and active == db.route[routeIndex] then FQ_MakeRoom() end
 end
+
+-- quests in your log, and how many fit
+function FQ_LogRoom()
+    local n = 0
+    for i = 1, logCount() do
+        local t, _, header = logInfo(i)
+        if t and not header then n = n + 1 end
+    end
+    local max = QL and QL.GetMaxNumQuestsCanAccept and QL.GetMaxNumQuestsCanAccept()
+    if type(max) ~= "number" or max < 1 then max = MAX_QUESTLOG_QUESTS or MAX_QUESTS or 20 end
+    return n, max
+end
+-- The next step is a pick-up but your log is full: the next hand-in comes first, then the
+-- pick-ups (with any of their own steps from before that hand-in).
+function FQ_MakeRoom()
+    local n, max = FQ_LogRoom()
+    if n < max then return end
+    local r, moved, hand, behind = db.route, 0, nil, 0      -- behind: how many wait after this hand-in
+    for _ = 1, 40 do
+        local st = r[routeIndex]
+        if not (st and st.stage == 1 and st.key) then break end
+        local j
+        for k = routeIndex + 1, #r do
+            if r[k].stage == 3 and r[k].key and not (r[k].key == st.key and r[k].qid == st.qid) and FQ_StepState(r[k]) then j = k break end
+        end
+        if not j then break end                 -- nothing to hand in: the hint says the log is full
+        local take = {}
+        for k = j - 1, routeIndex, -1 do
+            if r[k].key == st.key and r[k].qid == st.qid then table.insert(take, 1, table.remove(r, k)) end
+        end
+        j = j - #take
+        if r[j] ~= hand then hand, behind = r[j], 0 end
+        for i, t in ipairs(take) do table.insert(r, math.min(j + behind + i, #r + 1), t) end
+        behind = behind + #take
+        moved = moved + #take
+    end
+    if moved > 0 then
+        routeIndex = routeIndex - 1
+        nextInRoute()
+    end
+end
+local function logFullText()
+    local n, max = FQ_LogRoom()
+    if n >= max then return string.format("|cffff9933Your quest log is full (%d of %d):|r hand in or abandon a quest first.", n, max) end
+end
+FQ_LogFullText = logFullText
 
 local function setupEmpty(btn, label, fn)
     if label then btn:SetText(label); btn.fn = fn; btn:Show() else btn:Hide() end
@@ -3032,6 +3241,12 @@ function guideUpdate()
         setupEmpty(guide.empty1, (db.route and #db.route > 0) and "Back to my route" or "Build my route", function()
             if db.route and #db.route > 0 then FQ_ResumeRoute() else local ok, info = FQ_Replan(true); if not ok then say(info) end end
         end)
+        setupEmpty(guide.empty2, "Choose where to quest", function() FQ_OpenPicker() end)
+        return
+    end
+    if not step and db.route and #db.route > 0 and db.activeGuide and db.activeGuide.kind == "quest" then
+        guide.emptyText:SetText("|cffffd100Guide:|r " .. tostring(db.activeGuide.name) .. "\n\nYour guide is waiting where you left it.")
+        setupEmpty(guide.empty1, "Carry on with my guide", function() FQ_ResumeRoute(); guideUpdate() end)
         setupEmpty(guide.empty2, "Choose where to quest", function() FQ_OpenPicker() end)
         return
     end
@@ -3641,7 +3856,8 @@ function FQ_GuideStatus()
     if not ag then return nil end
     if ag.kind == "path" then
         local g = findPath(ag.name)
-        local i, st = g and currentPathStep(g)
+        local st
+        if g then st = select(2, currentPathStep(g)) end
         if st then
             local zone = st[1] == "RACIAL" and racialZone() or st[1]
             local hub = hubFor(zone)
@@ -3696,7 +3912,8 @@ local function parseQuestGuide(text)
             if x > 1 or y > 1 then x, y = x / 100, y / 100 end
             if stage then
                 if not parts[1] or parts[1] == "" then return nil, "Line " .. n .. ": missing the quest name." end
-                steps[#steps + 1] = { map = map, x = x, y = y, key = parts[1], stage = stage, npc = parts[3] ~= "" and parts[3] or nil,
+                local key, qid = parts[1]:match("^(.-)%s+#(%d+)$")      -- (the quest's ID, where several share the name)
+                steps[#steps + 1] = { map = map, x = x, y = y, key = key or parts[1], qid = tonumber(qid), stage = stage, npc = parts[3] ~= "" and parts[3] or nil,
                                       src = approx and "the game's quest marker" or nil }
             else
                 steps[#steps + 1] = { map = map, x = x, y = y, title = (parts[2] and parts[2] ~= "") and parts[2] or "Go here" }
@@ -3729,15 +3946,27 @@ local lastGuideErr, lastGuideErrAt = nil, -100
 -- just the step numbers)
 local function guideStop(st)
     return {
-        map = st.map, x = st.x, y = st.y, key = st.key, stage = st.stage, src = st.src, gi = st.gi,
-        npc = st.stage == 3 and st.npc or nil,
+        map = st.map, x = st.x, y = st.y, key = st.key, stage = st.stage, src = st.src, gi = st.gi, qid = st.qid,
+        npc = (st.stage == 3 or st.qid) and st.npc or nil,
         title = st.key and (STAGE_NAME[st.stage] .. ": " .. st.key) or st.title,
     }
 end
--- a built-in guide's steps, rebuilt from step numbers (a follower, from the leader's list)
-function FQ_BuiltinStops(name, list)
+-- a fingerprint of a built-in guide's text: step numbers only fit the same edition of it
+local guidePrints = {}
+function FQ_GuidePrint(name)
     local text = builtinRoute(name)
-    if not text then return nil end
+    if not text then return "0" end
+    if not guidePrints[name] then
+        local h = #text
+        for i = 1, #text do h = (h * 31 + text:byte(i)) % 2147483629 end
+        guidePrints[name] = tostring(h)
+    end
+    return guidePrints[name]
+end
+-- a built-in guide's steps, rebuilt from step numbers (a follower, from the leader's list)
+function FQ_BuiltinStops(name, list, print)
+    local text = builtinRoute(name)
+    if not text or FQ_GuidePrint(name) ~= print then return nil end
     local steps = parseQuestGuide(text)
     if not steps then return nil end
     local out = {}
@@ -3750,7 +3979,7 @@ function FQ_BuiltinStops(name, list)
     return out
 end
 
-local function startQuestGuide(name)
+local function startQuestGuide(name, passed)      -- passed: quests to leave out (you skipped them before)
     local text = db.guides[name]
     if not text then
         local real
@@ -3772,24 +4001,36 @@ local function startQuestGuide(name)
     local kept, skipped = {}, 0
     local isBuiltin = not db.guides[name]
     for gi, st in ipairs(steps) do
-        if st.key and db.done[st.key] and not FQ_QuestState(st.key) then skipped = skipped + 1
+        local over
+        if st.qid then over = FQ_QuestGone(st.qid) else over = st.key and db.done[st.key] end
+        if st.key and (over or (passed and passed[st.qid or st.key])) and not FQ_StepState(st) then skipped = skipped + 1
         else st.gi = isBuiltin and gi or nil; kept[#kept + 1] = st end
     end
     if #kept == 0 then say("You have already finished every quest in '" .. name .. "'.") return end
     steps = kept
     db.route = {}
     for i, st in ipairs(steps) do
-        if st.key and st.npc and not st.src then
+        if st.key and st.npc and not st.src and not st.qid then
             local field = (st.stage == 1 and "pickup") or (st.stage == 3 and "turnin") or nil
             if field then learnedEntry(st.key)[field] = { map = st.map, x = st.x, y = st.y, npc = st.npc } end
         end
         db.route[i] = guideStop(st)
     end
     db.route.builtin = isBuiltin and name or nil
+    db.guideVer = isBuiltin and FQ_Version() or nil
     db.activeGuide = { kind = "quest", name = name }
     handlers.route()
     -- set aside what you can't take yet now, so the party gets the guide once, as you'll play it
     if FQ_SweepRoute then FQ_SweepRoute(true) end
+    local open = false
+    for _, st in ipairs(db.route) do if st.key then open = true break end end
+    if not open then
+        db.activeGuide, routeIndex = nil, 0
+        db.route = {}
+        clearActive()
+        say("No quests in '" .. name .. "' are open to you right now: they need a higher level, or earlier quests first.")
+        return
+    end
     FQ_CheckProgress()
     say(string.format("Started '%s' (%d steps%s).", name, #steps, skipped > 0 and (", " .. skipped .. " skipped: already done") or ""))
 end
@@ -3802,6 +4043,43 @@ local function startPathGuide(g)
 end
 
 -- Start a guide by its name (used when teaming up). Returns true if it was found.
+-- After logging in (or /reload): carry on with the guide or route where you were. A built-in
+-- guide from an older version of the addon is started afresh, so corrections to the guides
+-- reach you; quests you had skipped stay skipped.
+local resumed, resumeTries = false, 0
+function FQ_ResumeAtLogin()
+    if resumed or not db then return end
+    if db.hadQuests and not FQ_LogRead() and resumeTries < 6 then      -- the quest log isn't there yet
+        resumeTries = resumeTries + 1
+        FQ_LogSettle(3)
+        C_Timer.After(3.1, FQ_ResumeAtLogin)
+        return
+    end
+    resumed = true
+    local route, at = FQ_RouteSnapshot()
+    if at > 0 or not route or #route == 0 or (db.routeAt or 0) < 1 or db.routeOn == false then return end   -- already going, or you'd stopped
+    at = math.min(db.routeAt, #route)
+    local wasOpen = db.guideOpen ~= false
+    local ag = db.activeGuide
+    local inParty = IsInGroup and IsInGroup() and db.teamFollow ~= false
+    local real
+    if ag and ag.kind == "quest" and not db.guides[ag.name] then real = select(2, builtinRoute(ag.name)) end
+    if real and db.guideVer ~= FQ_Version() and not inParty then
+        local passed = {}
+        for i = 1, at - 1 do
+            local st = route[i]
+            if st.stage == 1 and st.key and not FQ_StepState(st) then passed[st.qid or st.key] = true end
+        end
+        say("QUESTright was updated: restarting your guide with its corrections.")
+        startQuestGuide(real, passed)
+    else
+        FQ_SetRouteIndex(at)
+        local _, i = FQ_RouteSnapshot()
+        if i > 0 then say(string.format("Carrying on with %s: step %d of %d.", ag and ag.name and ("'" .. ag.name .. "'") or "your route", i, #db.route)) end
+    end
+    if not wasOpen then FQ_HideGuide() end
+end
+
 function FQ_StartGuideByName(name)
     if not name or name == "" then return false end
     local g = findPath(name)
@@ -4277,7 +4555,7 @@ local function showDungeonQuests(d)
     for _, q in ipairs(list) do
         if not q[3] or q[3] == f then
             n = n + 1
-            local inLog = questState and questState(q[1])
+            local inLog = FQ_QuestState(q[1])
             local col = db.done[q[1]] and "|cff55ff55" or (inLog and "|cff66ccff" or "|cffffffff")
             out[#out + 1] = col .. (q[2] and ("[" .. q[2] .. "] ") or "") .. q[1] .. "|r"
                 .. (q[4] and ("  -  " .. q[4] .. (q[5] and (", " .. q[5]) or "")) or "")
@@ -4771,7 +5049,7 @@ local function flightPlanFor(wp)
     local c = planCache[wp]
     if c and GetTime() - c.t < 2 then return c.plan end
     local plan
-    local pm, ppos, me = playerWorldPos()
+    local pm, _, me = playerWorldPos()
     local dest = waypointWorldPos(wp)
     if pm and me and dest then
         local pc, wc = continentOf(pm), continentOf(wp.map)
@@ -5370,12 +5648,7 @@ end
 local myName = short(UnitName and UnitName("player") or "?")
 local badWhisper = {}     -- names the server said aren't there: no more whispers to them
 local whisperedAt = {}
-local MYVER
-do
-    local getMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
-    MYVER = (getMeta and getMeta("QUESTright", "Version")) or "?"
-    MYVER = tostring(MYVER):gsub("%-beta", ""):gsub("[~|]", "")
-end
+local MYVER = FQ_Version()
 local askedAt = -100      -- when we last asked the party who has QUESTright
 local function clean(s) return (tostring(s or ""):gsub("[~|\n\r]", ""):sub(1, 60)) end
 
@@ -5631,28 +5904,56 @@ local function guideList(route)
     out[#out + 1] = (a == b) and tostring(a) or (a .. "-" .. b)
     return name, table.concat(out, ",")
 end
-local function sendRoute(only, full)
+-- QUESTright before 0.9.80 doesn't know the short form (RH)
+local function oldVersion(name)
+    local m = members[short(name):lower()]
+    local a, b, c = tostring(m and m.ver or ""):match("^(%d+)%.(%d+)%.?(%d*)")
+    if not a then return false end
+    a, b, c = tonumber(a), tonumber(b), tonumber(c) or 0
+    return a == 0 and (b < 9 or (b == 9 and c < 80))
+end
+local sendRoute
+function sendRoute(only, full)
     local route, idx = FQ_RouteSnapshot()
     route = route or {}
     local id = routeId(route)
+    local old, new = {}, {}
+    for _, n in ipairs(only or others()) do
+        if oldVersion(n) then old[#old + 1] = n else new[#new + 1] = n end
+    end
+    if full and only then
+        -- still on its way to them? then don't queue it again
+        for i = #only, 1, -1 do
+            for _, m in ipairs(bulkq) do
+                if m[1]:sub(1, 3 + #id + 1) == "RT" .. SEP .. id .. SEP and (not m[3] or short(m[3]):lower() == short(only[i]):lower()) then
+                    table.remove(only, i)
+                    break
+                end
+            end
+        end
+        if #only == 0 then return end
+    end
     -- a built-in guide: everyone has it, so just its step numbers (a message or two, not forty)
     local gname, glist = guideList(route)
     if gname and not full then
-        local payload = enc(gname) .. "`" .. glist
+        if only and #new == 0 then sendRoute(old, true) return end
+        if only then only = new end
+        local payload = enc(gname) .. "`" .. FQ_GuidePrint(gname) .. "`" .. glist
         local chunks = {}
         for i = 1, #payload, 200 do chunks[#chunks + 1] = payload:sub(i, i + 199) end
         if not only then
             for i = #bulkq, 1, -1 do
                 local m = bulkq[i][1]
-                if (m:sub(1, 3) == "RT" .. SEP or m:sub(1, 3) == "RG" .. SEP) and m:sub(4, 3 + #id) ~= id then table.remove(bulkq, i) end
+                if (m:sub(1, 3) == "RT" .. SEP or m:sub(1, 3) == "RH" .. SEP) and m:sub(4, 3 + #id) ~= id then table.remove(bulkq, i) end
             end
         end
         for p, c in ipairs(chunks) do
-            bulkSend(table.concat({ "RG", id, p, #chunks, idx or 0, c }, SEP), only, members)
+            bulkSend(table.concat({ "RH", id, p, #chunks, idx or 0, c }, SEP), only, members)
         end
         if not only then rtSentId, rtIdxSent, rtIdxAt = id, idx, GetTime() end
         tlog(string.format("sent my route to %s: guide '%s', %d steps as step numbers in %d pieces, on step %d",
             only and table.concat(only, ", ") or "the party", gname, #route, #chunks, idx or 0))
+        if #old > 0 then sendRoute(old, true) end          -- (after it: this one takes a while)
         return
     end
     local stops, prevMap = {}, nil
@@ -5669,11 +5970,13 @@ local function sendRoute(only, full)
         cur = cur == "" and s or (cur .. "^" .. s)
     end
     chunks[#chunks + 1] = cur
+    -- (older versions refuse more than 60 pieces: they get the first part of a long guide)
+    if #old > 0 then while #chunks > 60 do chunks[#chunks] = nil end end
     -- a newer route replaces pieces of an older one that are still waiting to go out
     if not only then
         for i = #bulkq, 1, -1 do
             local m = bulkq[i][1]
-            if (m:sub(1, 3) == "RT" .. SEP or m:sub(1, 3) == "RG" .. SEP) and m:sub(4, 3 + #id) ~= id then table.remove(bulkq, i) end
+            if (m:sub(1, 3) == "RT" .. SEP or m:sub(1, 3) == "RH" .. SEP) and m:sub(4, 3 + #id) ~= id then table.remove(bulkq, i) end
         end
     end
     for p, c in ipairs(chunks) do
@@ -6191,13 +6494,20 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
             if (clean(f[2]) ~= area or clean(f[3]) ~= gname) and GetTime() - sentAt > 10 then lastSent = nil end
         end
         FQ_RefreshTeam()
-    elseif kind == "RT" or kind == "RG" then
+    elseif kind == "RG" then                          -- 0.9.79's short form: ask for the stops instead
+        if from == followLeader() and not (db.teamFollow == false or paused) and GetTime() - rqrAt > 8 then
+            rqrAt = GetTime()
+            send("RQF", "WHISPER", sender)
+        end
+    elseif kind == "RT" or kind == "RH" then
         if from ~= followLeader() then return end
         local id, p, n, idx = f[2], tonumber(f[3]), tonumber(f[4]), tonumber(f[5]) or 0
-        if not (id and p and n) or n > 60 then return end
-        local payload = table.concat(f, SEP, 6)
+        if not (id and p and n) or n > 120 or n < 1 or p < 1 or p > n or p % 1 ~= 0 or n % 1 ~= 0 or #f < 6 then return end
+        if not (idx >= 0 and idx < 1e5) then idx = 0 end
+        idx = math.floor(idx)
+        local payload = table.concat(f, SEP, 6):gsub("|", "")       -- (never colour codes or links from outside)
         local rp = rtParts[from]
-        if not rp or rp.id ~= id or rp.kind ~= kind then rp = { id = id, n = n, got = 0, parts = {}, kind = kind }; rtParts[from] = rp end
+        if not rp or rp.id ~= id or rp.kind ~= kind or rp.n ~= n then rp = { id = id, n = n, got = 0, parts = {}, kind = kind }; rtParts[from] = rp end
         if not rp.parts[p] then rp.parts[p] = payload; rp.got = rp.got + 1 end
         rp.idx = idx
         if rp.got >= rp.n then
@@ -6211,16 +6521,18 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
                 return
             end
             local route
-            if kind == "RG" then
+            if kind == "RH" then
                 local all = table.concat(rp.parts, "", 1, rp.n)
-                local gname, glist = all:match("^(.-)`(.*)$")
+                local gname, gprint, glist = all:match("^(.-)`(%d+)`(.*)$")
                 local list = {}
                 for part in (glist or ""):gmatch("[^,]+") do
                     local a, b = part:match("^(%d+)%-(%d+)$")
-                    if a then for k = tonumber(a), tonumber(b) do list[#list + 1] = k end
-                    elseif tonumber(part) then list[#list + 1] = tonumber(part) end
+                    a, b = tonumber(a or part), tonumber(b or part)
+                    -- (a guide has a few hundred steps: anything more is a broken message)
+                    if not (a and b) or b - a > 2000 or #list > 2000 then list = {} break end
+                    for k = a, b do list[#list + 1] = k end
                 end
-                route = gname and #list > 0 and FQ_BuiltinStops(gname, list)
+                route = gname and #list > 0 and FQ_BuiltinStops(gname, list, gprint)
                 if not route then
                     -- I don't have that guide (another version): ask for the stops themselves
                     tlog("couldn't rebuild " .. from .. "'s guide '" .. tostring(gname) .. "' here: asking for the full route")
@@ -6240,6 +6552,8 @@ ev:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
     elseif kind == "IX" then
         if from ~= followLeader() then return end
         local id, idx = f[2], tonumber(f[3]) or 0
+        if not id or not (idx >= 0 and idx < 1e5) then return end
+        idx = math.floor(idx)
         ixSeen = { id = id, idx = idx, from = from }   -- (kept even while not following)
         if db.teamFollow == false or paused then return end
         if mirror and mirror.id == id and mirror.from == from then
@@ -6492,13 +6806,107 @@ end
 -- settings, window positions and learned quest spots are shared by the whole account.
 local CHAR_KEYS = { area = true, stops = true, activeGuide = true, route = true, done = true, doneIds = true,
     suggestPickups = true, planLevel = true, dungeon = true, seenWizard = true, teamLog = true, trailRoute = true, lastSession = true, notOffered = true, inclGroup = true, inclDungeon = true,
-    teamFollow = true, modeChosen = true }
+    teamFollow = true, modeChosen = true, routeAt = true, routeOn = true, guideOpen = true, guideVer = true, hadQuests = true }
 function FQ_CharKey()
     local n = (UnitName and UnitName("player")) or "?"
     local r = (GetRealmName and GetRealmName()) or ""
     return r ~= "" and (n .. "-" .. r) or n
 end
 function FQ_DBView() return db end   -- (for the test tools)
+-- Saved data from another version, a hand edit or a crash: anything of the wrong kind is
+-- dropped at login, so it falls back to its default instead of breaking the addon.
+local SAVED_TYPES = {
+    table = { "stops", "route", "learned", "entrances", "saved", "guides", "taxiByChar", "taxiReach", "taxiCross", "minimap", "done",
+        "hud", "doneIds", "teamLog", "lastSession", "hints", "notOffered", "arrowPos", "barPos", "activeGuide", "trail", "pos", "chars" },
+    string = { "area", "addonLink", "arrowText", "style", "dungeon", "guideVer" },
+    number = { "planLevel", "barScale", "guideBg", "guideAlpha", "guideWidth", "guideScale", "arrowTextScale", "arrowScale",
+        "arrive", "nearby", "trailCount", "routeAt" },
+}
+local LIMITS = { barScale = { 0.3, 4 }, guideBg = { 0, 1 }, guideAlpha = { 0.3, 1 }, guideScale = { 0.4, 2 }, arrowScale = { 0.5, 3 },
+    arrowTextScale = { 0.6, 1.5 }, guideWidth = { 200, 1000 }, planLevel = { 1, 100 } }
+local function goodPoint(p)
+    return type(p) == "table" and type(p.map) == "number" and type(p.x) == "number" and type(p.y) == "number"
+end
+local function keepIf(t, ok, list)          -- drop the entries that fail the check
+    if type(t) ~= "table" then return end
+    if list then
+        local n, out = 0, {}
+        for k in pairs(t) do if type(k) == "number" and k > n and k < 1e5 then n = k end end
+        for i = 1, n do if ok(t[i]) then out[#out + 1] = t[i] end end
+        for k in pairs(t) do if type(k) == "number" then t[k] = nil end end
+        for i, v in ipairs(out) do t[i] = v end
+    else
+        for k, v in pairs(t) do if not ok(v, k) then t[k] = nil end end
+    end
+end
+local function goodStep(st)
+    if not goodPoint(st) then return false end
+    for _, k in ipairs({ "key", "title", "npc", "src" }) do if st[k] ~= nil and type(st[k]) ~= "string" then st[k] = nil end end
+    for _, k in ipairs({ "stage", "level", "gi", "qid", "questID" }) do if st[k] ~= nil and type(st[k]) ~= "number" then st[k] = nil end end
+    if st.stage and not STAGE_NAME[st.stage] then st.stage = nil end
+    if st.key and not st.stage then return false end
+    st.title = st.title or st.key or "Stop"
+    return true
+end
+local function goodPos(p) return type(p) == "table" and type(p[1]) == "string" and type(p[2]) == "string" and type(p[3]) == "number" and type(p[4]) == "number" end
+local function isTable(v) return type(v) == "table" end
+function FQ_CleanSaved(t)
+    for kind, keys in pairs(SAVED_TYPES) do
+        for _, k in ipairs(keys) do if t[k] ~= nil and type(t[k]) ~= kind then t[k] = nil end end
+    end
+    for k, r in pairs(LIMITS) do if t[k] and not (t[k] >= r[1] and t[k] <= r[2]) then t[k] = nil end end
+    if t.routeAt then t.routeAt = math.floor(math.max(0, math.min(1e4, t.routeAt))) end
+    keepIf(t.route, goodStep, true)
+    if t.route then
+        if t.route.builtin ~= nil and type(t.route.builtin) ~= "string" then t.route.builtin = nil end
+        if t.route.locked ~= nil and not isTable(t.route.locked) then t.route.locked = nil end
+        keepIf(t.route.locked, function(e)
+            if not goodStep(e) or not e.key then return false end
+            if e.follow ~= nil and not isTable(e.follow) then e.follow = nil end
+            keepIf(e.follow, goodStep, true)
+            return true
+        end, true)
+    end
+    keepIf(t.stops, goodStep, true)
+    keepIf(t.saved, function(w) return goodPoint(w) and (w.title == nil or type(w.title) == "string") end, true)
+    keepIf(t.entrances, goodPoint)
+    keepIf(t.guides, function(v, k) return type(v) == "string" and type(k) == "string" end)
+    keepIf(t.hints, function(v) return type(v) == "string" or type(v) == "table" end)
+    keepIf(t.notOffered, isTable)
+    keepIf(t.pos, goodPos)
+    if t.arrowPos and not goodPos(t.arrowPos) then t.arrowPos = nil end
+    if t.barPos and not goodPos(t.barPos) then t.barPos = nil end
+    if t.activeGuide and not (type(t.activeGuide.name) == "string" and type(t.activeGuide.kind) == "string") then t.activeGuide = nil end
+    if t.hud and t.hud.pos and not goodPos(t.hud.pos) then t.hud.pos = nil end
+    if t.hud then for _, k in ipairs({ "scale", "alpha" }) do if type(t.hud[k]) ~= "number" then t.hud[k] = nil end end end
+    if t.minimap and type(t.minimap.angle) ~= "number" then t.minimap.angle = 225 end
+    if t.arrowText and not (t.arrowText == "off" or t.arrowText == "short" or t.arrowText == "full") then t.arrowText = nil end
+    keepIf(t.teamLog, function(v) return type(v) == "string" end, true)
+    if t.lastSession then
+        local ls = t.lastSession
+        for _, k in ipairs({ "secs", "from", "to", "turned", "accepted", "steps" }) do if type(ls[k]) ~= "number" then t.lastSession = nil end end
+    end
+    for _, k in ipairs({ "taxiByChar", "taxiReach", "taxiCross", "trail" }) do
+        keepIf(t[k], function(v)
+            if not isTable(v) then return false end
+            keepIf(v, isTable)
+            return true
+        end)
+    end
+    keepIf(t.learned, function(e)
+        if type(e) ~= "table" then return false end
+        for _, k in ipairs({ "pickup", "turnin", "objective" }) do
+            if e[k] ~= nil and not goodPoint(e[k]) then e[k] = nil
+            elseif e[k] and e[k].npc ~= nil and type(e[k].npc) ~= "string" then e[k].npc = nil end
+        end
+        if e.level ~= nil and type(e.level) ~= "number" then e.level = nil end
+        if e.zone ~= nil and type(e.zone) ~= "string" then e.zone = nil end
+        if type(e.spots) ~= "table" then e.spots = {} end
+        keepIf(e.spots, function(p) if not goodPoint(p) then return false end p.n = tonumber(p.n) or 1 return true end, true)
+        if e.objectives ~= nil and type(e.objectives) ~= "table" then e.objectives = nil end
+        return true
+    end)
+end
 function FQ_CharDB(root)
     root.chars = root.chars or {}
     local ck = FQ_CharKey()
@@ -6524,6 +6932,10 @@ end
 f:SetScript("OnEvent", function(_, event, arg1)
     if event == "ADDON_LOADED" and arg1 == ADDON then
         QUESTrightDB = QUESTrightDB or ForeverQuestingDB or {}   -- picks up data from the pre-release name
+        if type(QUESTrightDB) ~= "table" then QUESTrightDB = {} end
+        FQ_CleanSaved(QUESTrightDB)
+        keepIf(QUESTrightDB.chars, isTable)
+        for _, c in pairs(QUESTrightDB.chars or {}) do FQ_CleanSaved(c) end
         db = FQ_CharDB(QUESTrightDB)
         db.stops = db.stops or {}
         db.route = db.route or {}
@@ -6572,6 +6984,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
     elseif not db then
         return
     elseif event == "QUEST_LOG_UPDATE" then
+        if not FQ_LogTrusted() then return end
         local nowComplete = scanLog(true)
         FQ_CheckProgress()
         if nowComplete and C_Timer and (routeIndex > 0 or db.area) then
@@ -6583,10 +6996,19 @@ f:SetScript("OnEvent", function(_, event, arg1)
         FQ_SyncCompleted(true)
     elseif event == "QUEST_TURNED_IN" then
         local r = (QUESTRIGHT_DATA and QUESTRIGHT_DATA[arg1]) or (QUESTRIGHT_FOREVER and QUESTRIGHT_FOREVER[arg1])
-        if r and r[1] then db.done[r[1]] = true end
         if type(arg1) == "number" then db.doneIds = db.doneIds or {}; db.doneIds[arg1] = true end
+        if r and r[1] then FQ_MarkDone(r[1], arg1) end
     elseif event == "PLAYER_ENTERING_WORLD" then
-        scanLog(false)
+        if C_Timer then
+            FQ_LogSettle(3)
+            C_Timer.After(3.2, function()
+                if FQ_LogTrusted() then scanLog(false) end
+                if FQ_ResumeAtLogin then FQ_ResumeAtLogin() end
+                FQ_CheckProgress()
+            end)
+        else
+            scanLog(false)
+        end
         if QueryQuestsCompleted then pcall(QueryQuestsCompleted) end   -- older clients answer with an event
         FQ_SyncCompleted(true)
         if C_Timer then
@@ -6601,7 +7023,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
         end
     elseif event == "QUEST_DETAIL" then
         local map, x, y = hereMapPos()
-        pendingGiver = { title = GetTitleText(), npc = UnitName("npc"), map = map, x = x, y = y }
+        pendingGiver = { title = FQ_TitleText(), npc = UnitName("npc"), map = map, x = x, y = y }
     elseif event == "QUEST_ACCEPTED" then
         local g = pendingGiver
         if g and g.title then recordPoint(g.title, "pickup", g.npc, g.map, g.x, g.y) end
@@ -6614,7 +7036,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
         end
     elseif event == "QUEST_COMPLETE" then
         local map, x, y = hereMapPos()
-        lastTurnin = GetTitleText()
+        lastTurnin = FQ_TitleText()
         recordPoint(lastTurnin, "turnin", UnitName("npc"), map, x, y)
     elseif event == "TAXIMAP_OPENED" then
         FQ_CaptureTaxi()
@@ -6625,6 +7047,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
     elseif event == "SUPER_TRACKING_CHANGED" then
         FQ_AdoptSuperTracked()
     elseif event == "QUEST_REMOVED" then
+        FQ_LogRemoved()
         -- Quest turned in or abandoned: drop its waypoint.
         for i = #db.stops, 1, -1 do
             if db.stops[i].questID == arg1 then table.remove(db.stops, i) end
@@ -6793,7 +7216,7 @@ local function handleGossip()
             if q.isComplete and q.questID then G.SelectActiveQuest(q.questID) return end
         end
         for _, q in ipairs(G.GetAvailableQuests and G.GetAvailableQuests() or {}) do
-            if q.questID and wantPickup(q.title) then G.SelectAvailableQuest(q.questID) return end
+            if q.questID and wantPickup(FQ_EnTitle(q.questID, q.title)) then G.SelectAvailableQuest(q.questID) return end
         end
     end
 end
@@ -6803,7 +7226,7 @@ local function handleGreeting()
         if complete or (t and select(2, FQ_QuestState(t))) then SelectActiveQuest(i) return end
     end
     for i = 1, (GetNumAvailableQuests and GetNumAvailableQuests() or 0) do
-        if wantPickup(GetAvailableTitle(i)) then SelectAvailableQuest(i) return end
+        if wantPickup(greetTitle(i)) then SelectAvailableQuest(i) return end
     end
 end
 local aq = CreateFrame("Frame")
@@ -6813,14 +7236,16 @@ end
 aq:SetScript("OnEvent", function(_, event)
     if not autoOn() then return end
     if event == "QUEST_DETAIL" then
-        local t = GetTitleText and GetTitleText()
+        local t = FQ_TitleText()
         if wantPickup(t) or fromLeader() then
             if AcceptQuest then AcceptQuest() end
         end
     elseif event == "QUEST_PROGRESS" then
-        if IsQuestCompletable and IsQuestCompletable() and CompleteQuest then CompleteQuest() end
+        -- (only a quest from your log: not a repeatable hand-in that would take your cloth or marks)
+        if IsQuestCompletable and IsQuestCompletable() and CompleteQuest and FQ_QuestState(FQ_TitleText()) then CompleteQuest() end
     elseif event == "QUEST_COMPLETE" then
         if GetQuestMoneyToGet and (GetQuestMoneyToGet() or 0) > 0 then return end
+        if not FQ_QuestState(FQ_TitleText()) then return end
         local n = GetNumQuestChoices and GetNumQuestChoices() or 0
         if n > 1 then
             say("Choose your reward for '" .. tostring(GetTitleText and GetTitleText() or "") .. "'.")
@@ -6843,7 +7268,7 @@ shareQ:RegisterEvent("QUEST_ACCEPTED")
 local lastDetail
 shareQ:SetScript("OnEvent", function(_, event, a1, a2)
     if event == "QUEST_DETAIL" then
-        lastDetail = { title = GetTitleText and GetTitleText(), shared = UnitIsPlayer and UnitIsPlayer("npc") }
+        lastDetail = { title = FQ_TitleText(), shared = UnitIsPlayer and UnitIsPlayer("npc") }
         return
     end
     if not (db and db.autoShareTeam ~= false and FQ_TeamILead and FQ_TeamILead()) then return end
@@ -6959,8 +7384,9 @@ local function parseGroups(str)
     return out
 end
 -- the quest's row: by the quest ID in your log, else by name (your faction first)
-local function questRow(title)
+local function questRow(title, id)
     if not D then return end
+    if id and D[id] then return D[id], id end
     local li = FQ_LogIndexOf and FQ_LogIndexOf(title)
     if li then
         local qid = select(5, logInfo(li))
@@ -6978,14 +7404,16 @@ local function questRow(title)
 end
 FQ_QuestRow = questRow
 local groupCache = {}
-function FQ_ObjectiveGroups(title)
-    local c = groupCache[title]
+function FQ_ObjectiveGroups(title, id)
+    local r, rid = questRow(title, id)
+    local li = not rid and FQ_LogIndexOf and FQ_LogIndexOf(title)
+    local ck = rid or id or (li and select(5, logInfo(li))) or title      -- (names can be shared)
+    local c = groupCache[ck]
     if c == nil then
-        local r = questRow(title)
         c = r and r[10] and r[10] ~= "" and parseGroups(r[10]) or false
         if not c and FQ_QuestNote then
             -- WoW Forever's own quests: the objective places from QUESTrightNotes.lua
-            local n = FQ_QuestNote(title)
+            local n = FQ_QuestNote(title, nil, id)
             if n and n.o then
                 c = {}
                 for _, o in ipairs(n.o) do
@@ -6993,7 +7421,7 @@ function FQ_ObjectiveGroups(title)
                 end
             end
         end
-        groupCache[title] = c
+        groupCache[ck] = c
     end
     return c or nil
 end
@@ -7003,10 +7431,10 @@ local function spotKey(p) return p.map .. ":" .. p.x .. ":" .. p.y end
 function FQ_ObjectiveTarget(step)
     if not (db and step and step.stage == 2 and step.key and not step.entrance) or db.objectiveSpots == false then return nil end
     local now = GetTime()
-    if st.key ~= step.key then st = { key = step.key, visited = {}, at = -10 } end
+    if st.key ~= step.key or st.qid ~= step.qid then st = { key = step.key, qid = step.qid, visited = {}, at = -10 } end
     if now - st.at < 2 then return st.cur or nil end
     st.at = now
-    local groups = FQ_ObjectiveGroups(step.key)
+    local groups = FQ_ObjectiveGroups(step.key, step.qid)
     if not groups then st.cur = nil return nil end
     -- only objectives that aren't finished (a group with no matching log line counts as open)
     local objs = FQ_LogObjectives and FQ_LogObjectives(step.key) or {}
@@ -7065,7 +7493,7 @@ local function turnedIn(id)
     if db.doneIds and db.doneIds[id] then return true end
     local r = (D and D[id]) or FV[id]
     -- by name too, unless several quests share the name (a chain like Bloodmaster's Ring)
-    if r and db.done and db.done[r[1]] and not (FV[id] and #(foreverIds(r[1]) or {}) > 1) then return true end
+    if r and db.done and db.done[r[1]] and not FQ_SharedName(r[1]) then return true end
     local flagged = (C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted) or IsQuestFlaggedCompleted
     if flagged then local ok, v = pcall(flagged, id); if ok and v then return true end end
     return false
@@ -7104,11 +7532,13 @@ local function hasSkill(sid)
     if not name or not GetNumSkillLines then return true end
     if not skillCache or GetTime() - skillAt > 30 then
         skillCache, skillAt = {}, GetTime()
+        local closed = FQ_FOREIGN          -- (skill names are in the client's language)
         for i = 1, GetNumSkillLines() do
-            local n, header = GetSkillLineInfo(i)
+            local n, header, open = GetSkillLineInfo(i)
             if n and not header then skillCache[n] = true end
+            if header and not open then closed = true end      -- a heading closed up hides what's under it
         end
-        if not next(skillCache) then skillCache = nil return true end
+        if closed or not next(skillCache) then skillCache = nil return true end
     end
     return skillCache[name] or false
 end
@@ -7141,20 +7571,88 @@ local function foreverLocked(id)
     end
     return missing
 end
-local function plainName(n) return n and tostring(n):gsub('"', ""):lower() or nil end
+-- do several quests have this name?
+function FQ_SharedName(title)
+    local a, b = idsForName(title), foreverIds(title)
+    return (a and #a or 0) + (b and #b or 0) > 1
+end
+local plainName
+-- over for you: turned in, or ruled out by one you did instead, or not for your side or class
+local function gone(id)
+    if turnedIn(id) then return true end
+    local r = (D and D[id]) or FV[id]
+    if r and r[4] and r[4] ~= "" and r[4] ~= myFac() then return true end
+    if notForMe(id) then return true end
+    local ex = QUESTRIGHT_EXCLUSIVE and QUESTRIGHT_EXCLUSIVE[id]
+    if ex then
+        for x in ex:gmatch("%d+") do
+            x = tonumber(x)
+            if turnedIn(x) then return true end
+            for i = 1, FQ_LogCount() do if select(5, logInfo(i)) == x then return true end end
+        end
+    end
+    return false
+end
+FQ_QuestGone = gone
+-- a name is done when every quest of that name you could take is
+function FQ_AllDone(title)
+    if not FQ_SharedName(title) then return true end
+    local any = false
+    for _, list in ipairs({ idsForName(title) or {}, foreverIds(title) or {} }) do
+        for _, id in ipairs(list) do
+            if not gone(id) then return false end
+            any = any or turnedIn(id)
+        end
+    end
+    return any
+end
+function FQ_MarkDone(title, id, all)
+    db.doneIds = db.doneIds or {}
+    if type(id) == "number" then db.doneIds[id] = true end
+    if all then
+        for _, list in ipairs({ idsForName(title) or {}, foreverIds(title) or {} }) do
+            for _, i in ipairs(list) do db.doneIds[i] = true end
+        end
+    end
+    if all or FQ_AllDone(title) then db.done[title] = true end
+end
+function FQ_MarkUndone(title)
+    db.done[title] = nil
+    for _, list in ipairs({ idsForName(title) or {}, foreverIds(title) or {} }) do
+        for _, i in ipairs(list) do if db.doneIds then db.doneIds[i] = nil end end
+    end
+end
+function plainName(n) return n and tostring(n):gsub('"', ""):lower() or nil end
 -- the reason a pickup can't be taken now: nil = it can; "done" = you've turned it in
 local offeredNow = {}      -- title -> when a quest giver offered it (this session)
-function FQ_PickupBlocked(title, npc)
-    if not (db and title) or FQ_QuestState(title) then return nil end
+function FQ_PickupBlocked(title, npc, qid)
+    if not (db and title) then return nil end
+    if qid and not ((D and D[qid]) or FV[qid]) then qid = nil end
+    if qid then
+        if FQ_StepState({ key = title, qid = qid }) then return nil end
+        if gone(qid) then return "done" end
+        if db.notOffered and db.notOffered[title] then return "not offered" end
+        if offeredNow[qid] and GetTime() - offeredNow[qid] < 1800 then return nil end
+        if D and D[qid] then return FQ_LockedById(qid) end
+        return foreverLocked(qid)
+    end
+    if FQ_QuestState(title) then return nil end
     if db.notOffered and db.notOffered[title] then return "not offered" end
-    if offeredNow[title] and GetTime() - offeredNow[title] < 1800 and not db.done[title] then return nil end
+    if offeredNow[title] and GetTime() - offeredNow[title] < 1800 and not db.done[title] then
+        -- (unless you've since done it, or taken the one that rules it out)
+        local over
+        for _, list in ipairs({ idsForName(title) or {}, foreverIds(title) or {} }) do
+            for _, id in ipairs(list) do if gone(id) then over = over ~= false else over = false end end
+        end
+        return over and "done" or nil
+    end
     local ids = idsForName(title)
     if ids then
         -- several quests can share a name (part 1 and 2): blocked only if every one you
         -- haven't turned in yet is
         local need, left = nil, false
         for _, id in ipairs(ids) do
-            if not turnedIn(id) and not notForMe(id) then
+            if not gone(id) then
                 left = true
                 local n = FQ_LockedById(id)
                 if not n then return nil end
@@ -7194,16 +7692,17 @@ end
 -- them aside; put back the ones that can be done now.
 local function setAside(r, st, why, follow)
     r.locked = r.locked or {}
-    for _, e in ipairs(r.locked) do if e.key == st.key then return end end
+    for _, e in ipairs(r.locked) do if e.key == st.key and e.qid == st.qid then return end end
     r.locked[#r.locked + 1] = { map = st.map, x = st.x, y = st.y, key = st.key, stage = 1, title = st.title, npc = st.npc,
-                                level = st.level, why = why, follow = follow, gi = st.gi }
+                                level = st.level, why = why, follow = follow, gi = st.gi, qid = st.qid }
 end
 -- a held-back quest's later steps (do, turn in) in a guide: set aside with it, back with it
-local function takeFollow(r, from, key)
+local function takeFollow(r, from, key, qid)
     local out, j = {}, from
     while j <= #r do
         local s2 = r[j]
-        if s2.key == key and (s2.stage == 2 or s2.stage == 3) then
+        if s2.key == key and s2.qid == qid and s2.stage == 1 then break end      -- (the next part)
+        if s2.key == key and s2.qid == qid and (s2.stage == 2 or s2.stage == 3) then
             out[#out + 1] = table.remove(r, j)
         else
             j = j + 1
@@ -7235,39 +7734,44 @@ function FQ_SweepRoute(force)
         end
         return false
     end
+    FQ_HoldLog(true)
     while i <= #r do
         local st = r[i]
-        local why = st.stage == 1 and st.key and not st.entrance and FQ_PickupBlocked(st.key, st.npc)
+        local why = st.stage == 1 and st.key and not st.entrance and FQ_PickupBlocked(st.key, st.npc, st.qid)
         if why and unlocksBefore(i, why) then why = nil end
         if why then
             table.remove(r, i)
-            local follow = takeFollow(r, i, st.key)
+            local follow = takeFollow(r, i, st.key, st.qid)
             if why ~= "done" then setAside(r, st, why, follow) end
             if i == routeIndex then removedCurrent = true end
         else
             i = i + 1
         end
     end
+    FQ_HoldLog(false)
     if removedCurrent then
         routeIndex = routeIndex - 1
         nextInRoute()
     end
 end
-function FQ_RestoreUnlocked()
+function FQ_RestoreUnlocked(atEnd)      -- atEnd: called for the end of the route: only add them there
     local r = db and db.route
     local lk = r and r.locked
     if not lk or #lk == 0 or routeIndex < 1 then return end
     local back = {}
     for i = #lk, 1, -1 do
         local st = lk[i]
-        local why = FQ_PickupBlocked(st.key, st.npc)
+        local why = FQ_PickupBlocked(st.key, st.npc, st.qid)
         if not why or why == "done" then
             table.remove(lk, i)
-            if not why and not FQ_QuestState(st.key) then
-                local step = { map = st.map, x = st.x, y = st.y, key = st.key, stage = 1, title = st.title, npc = st.npc, level = st.level, gi = st.gi }
+            if not why and not FQ_StepState(st) then
+                local step = { map = st.map, x = st.x, y = st.y, key = st.key, stage = 1, title = st.title, npc = st.npc, level = st.level, gi = st.gi, qid = st.qid }
                 local yards = FQ_Yards(step)
                 local at
-                if yards and yards < 250 then
+                if atEnd then
+                    at = #r + 1
+                    table.insert(r, at, step)
+                elseif yards and yards < 250 then
                     -- right here (often the NPC you just turned in to): do it next
                     at = routeIndex
                     table.insert(r, at, step)
@@ -7276,7 +7780,7 @@ function FQ_RestoreUnlocked()
                     table.insert(r, at, step)
                 end
                 for k, f in ipairs(st.follow or {}) do table.insert(r, at + k, f) end
-                if at == routeIndex then
+                if at == routeIndex and not atEnd then
                     routeIndex = routeIndex - 1
                     nextInRoute()
                 end
@@ -7285,6 +7789,25 @@ function FQ_RestoreUnlocked()
         end
     end
     if #back > 0 then say("Now offered to you: " .. table.concat(back, ", ") .. ". Added to your route.") end
+end
+
+---------------------------------------------------------------------------
+-- The guide's last hand-in gave you a level: quests that waited for it carry the guide on.
+---------------------------------------------------------------------------
+function FQ_CarryOnAfterLevel()
+    local j = FQ_JustFinished
+    if not (j and db and db.route == j.route and routeIndex == 0 and GetTime() - j.at < 5) then return end
+    FQ_JustFinished = nil
+    local n = #j.route
+    if n == 0 then return end
+    routeIndex = n
+    FQ_RestoreUnlocked(true)
+    if #j.route > n then
+        db.activeGuide = db.activeGuide or j.guide
+        nextInRoute()
+    else
+        routeIndex = 0
+    end
 end
 
 ---------------------------------------------------------------------------
@@ -7297,13 +7820,13 @@ local function offeredByNpc(event)
     if event == "QUEST_GREETING" then
         if GetNumAvailableQuests then
             ok = true
-            for i = 1, GetNumAvailableQuests() or 0 do local t = GetAvailableTitle(i); if t then set[t] = true end end
+            for i = 1, GetNumAvailableQuests() or 0 do local t = greetTitle(i); if t then set[t] = true end end
         end
     else
         local G = C_GossipInfo
         if G and G.GetAvailableQuests then
             ok = true
-            for _, q in ipairs(G.GetAvailableQuests() or {}) do if q.title then set[q.title] = true end end
+            for _, q in ipairs(G.GetAvailableQuests() or {}) do if q.title then set[FQ_EnTitle(q.questID, q.title)] = true end if q.questID then set[q.questID] = true end end
         elseif GetGossipAvailableQuests then
             ok = true
             for _, v in ipairs({ GetGossipAvailableQuests() }) do if type(v) == "string" then set[v] = true end end
@@ -7327,7 +7850,7 @@ function FQ_NpcOffers(npc, set)
         for i = routeIndex, #r do
             local st = r[i]
             if st.stage == 1 and st.key and not st.entrance and not set[st.key] and not FQ_QuestState(st.key)
-                and not db.done[st.key] and stepNpc(st) == npc then
+                and not db.done[st.key] and stepNpc(st) == npc and not FQ_PickupBlocked(st.key, st.npc, st.qid) then
                 db.notOffered[st.key] = { npc = st.npc or npc, t = time and time() or 0 }
             end
         end
@@ -7363,6 +7886,7 @@ asker:SetScript("OnEvent", function(_, event)
         turnNpc = nil
     elseif event == "PLAYER_LEVEL_UP" then
         retry(nil)
+        if C_Timer then C_Timer.After(0.5, FQ_CarryOnAfterLevel) end
     end
 end)
 
@@ -7378,8 +7902,9 @@ function FQ_PointAtQuest(title, quiet)
         if not quiet then say("You're following " .. (FQ_TeamMirrorName() or "the leader") .. "'s route, so the guide stays on their step.") end
         return false
     end
+    local have = FQ_QuestState(title)
     for i, s in ipairs(db.route or {}) do
-        if s.key == title and not s.entrance and i >= 1 then
+        if s.key == title and not s.entrance and not (s.qid and have and not FQ_StepState(s)) then
             if i ~= routeIndex then
                 FQ_SetRouteIndex(i)
                 if not quiet then say(string.format("Guide: step %d, %s.", i, title)) end
@@ -7429,6 +7954,7 @@ end
 function FQ_ResumeRoute()
     local r = pointed and pointed.resume
     pointed = nil
+    r = r or db.routeAt
     if r and db.route and db.route[r] then FQ_SetRouteIndex(r) elseif db.route and #db.route > 0 then FQ_SetRouteIndex(1) end
     if FQ_CheckProgress then FQ_CheckProgress() end
     if FQ_GuideRefresh then FQ_GuideRefresh() end
@@ -7519,6 +8045,11 @@ ss:SetScript("OnEvent", function(_, event, a1, a2, a3)
         sess.accepted = sess.accepted + 1
     elseif event == "PLAYER_LOGOUT" then
         if db and (#sess.turned > 0 or sess.steps > 0 or sess.accepted > 0) then db.lastSession = snapshot() end
+        if db then
+            local _, i = FQ_RouteSnapshot()
+            if i > 0 then db.routeAt = i end
+            db.routeOn, db.guideOpen, db.hadQuests = i > 0, FQ_GuideShown() and true or false, FQ_LogRead()
+        end
     elseif event == "PLAYER_ENTERING_WORLD" and a1 then   -- first login (not a /reload)
         newSession()
         local s = db and db.lastSession
@@ -7638,11 +8169,11 @@ local function entry(i)
         if not q then return end
         local _, _, _, complete = logInfo(i)
         local failed = q.questID and QL.IsFailed and QL.IsFailed(q.questID) or false
-        return q.title, q.level, q.isHeader, complete, failed, q.suggestedGroup, q.questID
+        return FQ_EnTitle(q.questID, q.title), q.level, q.isHeader, complete, failed, q.suggestedGroup, q.questID
     end
     if GetQuestLogTitle then
         local t, lvl, group, isHeader, _, isComplete, _, questID = GetQuestLogTitle(i)
-        return t, lvl, isHeader and true or false, isComplete == 1 or isComplete == true, isComplete == -1, tonumber(group), questID
+        return FQ_EnTitle(questID, t), lvl, isHeader and true or false, isComplete == 1 or isComplete == true, isComplete == -1, tonumber(group), questID
     end
 end
 

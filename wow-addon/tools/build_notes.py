@@ -27,7 +27,15 @@ ZN.update({"Riverglades": 2548, "Shen'dralas": 2652, "Zephras Isle": 2521, "Moun
 bt = open(os.path.join(here, "build_routes.py"), encoding="utf-8").read()
 for m in re.finditer(r'(\d{4}): "([^"]+)"', bt): ZN[m.group(2)] = int(m.group(1))
 
-def esc(s): return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ") + '"'
+def plain(s):
+    """the game's own markup out: $B line breaks, $N your name, |n, colours"""
+    import re
+    s = re.sub(r"\|c[0-9a-fA-F]{8}|\|r", "", str(s))
+    s = re.sub(r"\$[Bb]|\|n", " ", s)
+    s = re.sub(r"\$[Gg] ?([^:;]*):([^;]*);", r"\1/\2", s)
+    s = re.sub(r",? ?\$[NnRrCc]\b", "", s)
+    return re.sub(r" {2,}", " ", s).strip()
+def esc(s): return '"' + plain(s).replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ") + '"'
 def short(s, n=220):
     s = re.sub(r"\s+", " ", s or "").strip()
     return s if len(s) <= n else s[:n - 3].rsplit(" ", 1)[0] + "..."

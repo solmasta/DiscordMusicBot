@@ -41,7 +41,7 @@ class Team:
             for m in (r[i] or ""):gmatch("(%d+):%d+:%d+") do MOCK.ensureMap(tonumber(m)) end end end""")
         G.MOCK.event("ADDON_LOADED", "QUESTright")
         G.MOCK.event("PLAYER_ENTERING_WORLD", True, False)
-        G.MOCK.advance(1)
+        G.MOCK.advance(4)     # (past the loading-screen pause)
         return [L, G]
 
     def _party_into(self, n, G, L):

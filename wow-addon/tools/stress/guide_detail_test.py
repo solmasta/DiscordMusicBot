@@ -30,7 +30,7 @@ check(L.execute("return FQ_NotForMe(%d)" % cls), "a shaman quest is not for a wa
 check(L.execute("return FQ_PickupBlocked(%r)" % nm) == "done", "so the guide drops it")
 L.execute("UnitClass = function() return 'Shaman', 'SHAMAN', 7 end")
 check(not L.execute("return FQ_NotForMe(%d)" % cls), "but a shaman keeps it")
-L.execute("GetNumSkillLines = function() return 2 end; GetSkillLineInfo = function(i) if i == 1 then return 'Professions', 1 end return 'Mining', nil end")
+L.execute("GetNumSkillLines = function() return 2 end; GetSkillLineInfo = function(i) if i == 1 then return 'Professions', 1, 1 end return 'Mining', nil end")
 sk = L.execute("for id, s in pairs(QUESTRIGHT_SKILLS) do if s == 197 then return id end end")
 check(L.execute("return FQ_NotForMe(%d)" % sk), "a tailoring quest is not for a miner")
 L.execute("MOCK.prints = {}")
